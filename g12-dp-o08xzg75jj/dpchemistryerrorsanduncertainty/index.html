@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Propagation of Uncertainty — IB Chemistry</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --ink-soft:#475569;
+    --muted:#94a3b8;
+    --line:#e2e8f0;
+    --blue:#2563eb;
+    --blue-soft:#dbeafe;
+    --orange:#ea580c;
+    --orange-soft:#ffedd5;
+    --green:#16a34a;
+    --green-soft:#dcfce7;
+    --red:#dc2626;
+    --red-soft:#fee2e2;
+    --purple:#7c3aed;
+    --purple-soft:#ede9fe;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  head, title, meta, link, style, script { display: none !important; }
+  html,body{margin:0;padding:0}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ===== Header ===== */
+  header{
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+    color: #fff;
+    padding: 56px 24px 64px;
+    text-align: center;
+    position: relative;
+  }
+  header .tag{
+    display:inline-block;
+    background: rgba(255,255,255,.16);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1{
+    font-size: 40px;
+    margin: 0 0 10px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  header p{
+    margin: 0;
+    font-size: 17px;
+    opacity: .9;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+  /* ===== Nav ===== */
+  nav.section-nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    justify-content: center;
+  }
+  nav.section-nav button{
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+    font-weight: 500;
+  }
+  nav.section-nav button:hover{ border-color: var(--blue); color: var(--blue); }
+  nav.section-nav button.active{
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+  /* ===== Main layout ===== */
+  main{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  section.card{
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    border: 1px solid var(--line);
+  }
+  section.card h2{
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  section.card .subtitle{
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+    font-size: 15px;
+  }
+  section.card p{ margin: 14px 0; color: var(--ink); }
+  section.card h3{
+    margin: 28px 0 10px;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  /* ===== Rule highlight boxes ===== */
+  .rule-banner{
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 18px 0;
+    font-size: 16px;
+    color: #1e3a8a;
+  }
+  .rule-banner strong{ color: #1e40af; }
+  .rule-banner.orange{ background: var(--orange-soft); border-color: var(--orange); color:#9a3412;}
+  .rule-banner.orange strong{ color:#7c2d12;}
+  .rule-banner.purple{ background: var(--purple-soft); border-color: var(--purple); color:#5b21b6;}
+  .rule-banner.purple strong{ color:#4c1d95;}
+  /* ===== Tables (textbook style) ===== */
+  table.data{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+  table.data th, table.data td{
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  table.data th{
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  /* ===== Live calc ===== */
+  .calc{
+    background:#f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+  }
+  .calc h4{
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .calc .input-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .calc label{
+    font-size: 14px;
+    color: var(--ink-soft);
+    min-width: 100px;
+  }
+  .calc .pm{
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .calc input[type=number]{
+    width: 110px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    color: var(--ink);
+  }
+  .calc input[type=number]:focus{
+    outline: 2px solid var(--blue);
+    outline-offset: -1px;
+    border-color: var(--blue);
+  }
+  .calc .unit{ color: var(--ink-soft); font-size: 14px; }
+  .calc .steps{
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .calc .steps .step{ padding: 3px 0; }
+  .calc .steps .step .lbl{ color: var(--ink-soft); }
+  .calc .steps .final{
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .calc .visual{
+    margin-top: 14px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  /* ===== Worked-example reveal ===== */
+  .reveal{
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 12px 0;
+    overflow: hidden;
+    background: white;
+  }
+  .reveal-head{
+    padding: 12px 16px;
+    background: #f8fafc;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--ink);
+    user-select: none;
+  }
+  .reveal-head:hover{ background: #f1f5f9; }
+  .reveal-head .step-num{
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    margin-right: 10px;
+    font-weight: 700;
+  }
+  .reveal-head .chev{ color: var(--muted); transition: transform .2s; }
+  .reveal.open .chev{ transform: rotate(90deg); }
+  .reveal-body{
+    display: none;
+    padding: 14px 18px 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+  .reveal.open .reveal-body{ display: block; }
+  .reveal-body .calc-block{
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: ui-monospace, monospace;
+    margin: 8px 0;
+    font-size: 13.5px;
+  }
+  /* ===== Practice ===== */
+  .quiz{
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    margin: 18px 0;
+  }
+  .quiz .q-text{ font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+  .quiz .q-data{
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin: 10px 0;
+  }
+  .quiz .q-data table{ width: 100%; border-collapse: collapse; }
+  .quiz .q-data td{ padding: 4px 8px; font-size: 14px; }
+  .quiz .q-data td:first-child{ color: var(--ink-soft); }
+  .quiz .answer-row{
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0;
+  }
+  .quiz input[type=number]{
+    width: 110px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+  }
+  .quiz button{
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .quiz button:hover{ background: #1d4ed8; }
+  .quiz .feedback{ display:none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 14px; line-height: 1.65; }
+  .quiz .feedback.ok{ background: var(--green-soft); color: #14532d; border: 1px solid #86efac; display: block; }
+  .quiz .feedback.bad{ background: var(--red-soft); color: #7f1d1d; border: 1px solid #fca5a5; display: block; }
+  .quiz .feedback.partial{ background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; display: block; }
+  /* ===== Misc ===== */
+  .pill{
+    display: inline-block;
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .pill.orange{ background: var(--orange-soft); color: #9a3412; }
+  .pill.green{ background: var(--green-soft); color: #14532d; }
+  .pill.purple{ background: var(--purple-soft); color: #5b21b6; }
+  .num{ font-family: ui-monospace, monospace; color: var(--blue); font-weight: 600; }
+  .num.o{ color: var(--orange); }
+  .num.g{ color: var(--green); }
+  .formula{
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: ui-monospace, monospace;
+    font-size: 15px;
+    margin: 10px 0;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .syllabus-ref{
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: -4px;
+  }
+  .grid-2{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+  @media (max-width: 640px){
+    .grid-2{ grid-template-columns: 1fr; }
+    header h1{ font-size: 28px; }
+    section.card{ padding: 22px 18px; }
+  }
+  .footer{
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px 0 0;
+  }
+  /* ===== Errors-vs-uncertainty section ===== */
+  .compare-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .compare-card{
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-left: 5px solid;
+  }
+  .compare-card.unc{ background: var(--blue-soft); border-left-color: var(--blue); }
+  .compare-card.err{ background: var(--orange-soft); border-left-color: var(--orange); }
+  .compare-card h3{
+    margin: 0 0 12px;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .compare-card .row{
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+    font-size: 14px;
+    margin: 8px 0;
+    align-items: start;
+  }
+  .compare-card .row .k{ color: var(--ink-soft); font-weight: 600; }
+  .err-type{
+    background: white;
+    border: 1px solid var(--line);
+    border-left: 5px solid;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .err-type.rand{ border-left-color: var(--green); }
+  .err-type.sys{ border-left-color: var(--red); }
+  .err-type.pct{ border-left-color: var(--blue); }
+  .err-type h4{
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .err-type h4 .badge{
+    font-size: 11px;
+    letter-spacing: .1em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .err-type.rand h4 .badge{ background: var(--green-soft); color:#14532d; }
+  .err-type.sys h4 .badge{ background: var(--red-soft); color:#7f1d1d; }
+  .err-type.pct h4 .badge{ background: var(--blue-soft); color:#1e40af; }
+  .err-type p{ margin: 6px 0; font-size: 14.5px; }
+  .err-type .meta{
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .diag-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .diag-box{
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .diag-box.ok{ background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .diag-box.bad{ background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .diag-box .hd{
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  /* MCQ */
+  .mcq{
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 14px 0;
+  }
+  .mcq .stem{ font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+  .mcq .opts{ display: flex; flex-direction: column; gap: 8px; }
+  .mcq .opt{
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    transition: all .12s ease;
+  }
+  .mcq .opt:hover{ border-color: var(--blue); background: white; }
+  .mcq .opt.correct{ background: var(--green-soft); border-color: #86efac; color: #14532d; font-weight: 600; }
+  .mcq .opt.wrong{ background: var(--red-soft); border-color: #fca5a5; color: #7f1d1d; }
+  .mcq .mcq-fb{ display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 14px; background: #f1f5f9; color: var(--ink); border-left: 3px solid var(--blue); }
+  .mcq.answered .mcq-fb{ display: block; }
+  @media (max-width: 720px){
+    .compare-row, .diag-row{ grid-template-columns: 1fr; }
+  }
+  /* ===== Targets (accuracy / precision dartboards) ===== */
+  .targets-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .target-cell{
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .target-cell svg{
+    display: block;
+    margin: 0 auto 10px;
+    width: 180px;
+    height: 180px;
+  }
+  .target-cell h4{
+    margin: 8px 0 4px;
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+  .target-cell h4 .tag{
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--blue-soft);
+    color: #1e40af;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .target-cell h4 .tag.warn{ background: var(--orange-soft); color: #9a3412; }
+  .target-cell h4 .tag.good{ background: var(--green-soft); color: #14532d; }
+  .target-cell h4 .tag.bad{ background: var(--red-soft); color: #7f1d1d; }
+  .target-cell .desc{
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 6px 0 8px;
+  }
+  .target-cell .meaning{
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: left;
+    color: var(--ink);
+    line-height: 1.55;
+    border-left: 3px solid var(--line);
+  }
+  .target-cell .meaning.good{ border-left-color: var(--green); background: #f0fdf4; }
+  .target-cell .meaning.bad{ border-left-color: var(--red); background: #fef2f2; }
+  .target-cell .meaning.warn{ border-left-color: var(--orange); background: #fff7ed; }
+  @media (max-width: 720px){
+    .targets-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">IB DP Chemistry · Tool 3 Mathematics</span>
+  <h1>Propagation of Uncertainty</h1>
+  <p>Every measurement carries an uncertainty. When you combine measurements in a calculation, those uncertainties combine too — and your final answer can only be as good as the worst measurement in the chain.</p>
+</header>
+
+<nav class="section-nav" id="sectionNav"></nav>
+
+<main>
+
+  <!-- ============ SECTION 1: Recap ============ -->
+  <section class="card" id="s-recap">
+    <span class="pill">Quick recap</span>
+    <h2 style="margin-top:8px">Two ways to write an uncertainty</h2>
+    <p class="subtitle">Before we propagate, make sure you can switch between absolute and percentage uncertainty in your head.</p>
+
+    <div class="grid-2">
+      <div>
+        <h3>Absolute uncertainty</h3>
+        <p style="margin-top:4px">Has the same units as the measurement.</p>
+        <div class="formula">1.23 ± <span class="num">0.02</span> g</div>
+      </div>
+      <div>
+        <h3>Percentage uncertainty</h3>
+        <p style="margin-top:4px">A unitless ratio × 100.</p>
+        <div class="formula">1.23 g ± <span class="num o">1.6%</span></div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <strong>% uncertainty</strong> &nbsp;=&nbsp; (absolute uncertainty ÷ value) × 100
+    </div>
+
+    <div class="calc">
+      <h4>Live converter</h4>
+      <div class="input-row">
+        <label>Value</label>
+        <input type="number" id="conv-val" value="0.257" step="any" />
+        <span class="pm">±</span>
+        <input type="number" id="conv-abs" value="0.005" step="any" />
+        <span class="unit">(units)</span>
+      </div>
+      <div class="steps" id="conv-out"></div>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:18px">
+      Uncertainties are usually quoted to <strong>1 significant figure</strong>, and the measurement is then rounded so the uncertainty lies in its last significant figure. So <span class="num">1.735 ± 0.1</span> is properly quoted as <span class="num">1.7 ± 0.1</span>.
+    </p>
+
+    <div style="background:#f1f5f9;border-left:4px solid var(--muted);padding:12px 16px;border-radius:0 8px 8px 0;margin-top:18px;font-size:14px;color:var(--ink-soft);">
+      <strong style="color:var(--ink)">A note on terminology.</strong> In this lesson we propagate <strong>uncertainty</strong> — the ± range that comes from the limits of your apparatus. Don't confuse this with:
+      <span style="display:block;margin-top:6px"><strong>· systematic error</strong> — a one-sided bias from a faulty instrument or method (a different topic).</span>
+      <span style="display:block"><strong>· percentage error</strong> — how far your experimental value is from a literature/accepted value (a different calculation).</span>
+      All three appear in IB chemistry, but they're separate ideas. Propagation rules only deal with uncertainty.
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2: Rule 1 ============ -->
+  <section class="card" id="s-add">
+    <span class="pill">Rule 1</span>
+    <h2 style="margin-top:8px">Addition &amp; Subtraction</h2>
+    <p class="subtitle">Temperature changes, mass differences, volume differences — anywhere two readings combine by + or −.</p>
+
+    <div class="rule-banner">
+      <strong>When you add or subtract quantities, ADD their absolute uncertainties.</strong>
+    </div>
+
+    <p>Imagine the initial temperature of water is <span class="num">23.42 ± 0.02 °C</span> and the maximum temperature is <span class="num">57.58 ± 0.02 °C</span>. What is the temperature change?</p>
+
+    <div class="formula">
+      ΔT &nbsp;=&nbsp; 57.58 − 23.42 &nbsp;=&nbsp; <strong>34.16 °C</strong>
+    </div>
+    <div class="formula">
+      uncertainty in ΔT &nbsp;=&nbsp; 0.02 + 0.02 &nbsp;=&nbsp; <strong>0.04 °C</strong>
+    </div>
+    <div class="formula" style="background:var(--blue-soft);border-color:var(--blue);color:#1e40af">
+      <strong>ΔT = 34.16 ± 0.04 °C</strong>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft)"><strong>Why?</strong> The smallest possible ΔT is (57.58 − 0.02) − (23.42 + 0.02) = 34.12 °C. The largest is (57.58 + 0.02) − (23.42 − 0.02) = 34.20 °C. Both deviate from 34.16 by 0.04 — the absolute uncertainties have added.</p>
+
+    <div class="calc">
+      <h4>Try it yourself</h4>
+      <div class="input-row">
+        <label>Reading A</label>
+        <input type="number" id="add-a-val" value="105.23" step="any" />
+        <span class="pm">±</span>
+        <input type="number" id="add-a-unc" value="0.01" step="any" />
+      </div>
+      <div class="input-row">
+        <label>Reading B</label>
+        <input type="number" id="add-b-val" value="5.00" step="any" />
+        <span class="pm">±</span>
+        <input type="number" id="add-b-unc" value="0.01" step="any" />
+      </div>
+      <div class="input-row">
+        <label>Operation</label>
+        <select id="add-op" style="padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:white;">
+          <option value="-">A − B (subtract)</option>
+          <option value="+">A + B (add)</option>
+        </select>
+      </div>
+      <div class="steps" id="add-out"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3: Rule 2 ============ -->
+  <section class="card" id="s-mul">
+    <span class="pill orange">Rule 2</span>
+    <h2 style="margin-top:8px">Multiplication &amp; Division</h2>
+    <p class="subtitle">Concentration calculations, mcΔT, moles from mass and Mr, density — any time measurements are multiplied or divided.</p>
+
+    <div class="rule-banner orange">
+      <strong>When you multiply or divide quantities, ADD their percentage uncertainties.</strong>
+    </div>
+
+    <p>Multiply <span class="num">2.57 ± 0.01</span> by <span class="num">3.456 ± 0.007</span>:</p>
+
+    <div class="formula">2.57 × 3.456 = 8.88192</div>
+    <div class="formula">
+      % unc of 2.57 = (0.01 ÷ 2.57) × 100 = <strong>0.39%</strong><br/>
+      % unc of 3.456 = (0.007 ÷ 3.456) × 100 = <strong>0.20%</strong>
+    </div>
+    <div class="formula" style="background:var(--orange-soft);border-color:var(--orange);color:#9a3412">
+      total % unc = 0.39 + 0.20 = <strong>0.59%</strong>
+    </div>
+    <div class="formula">
+      absolute uncertainty = (0.59 ÷ 100) × 8.88192 = <strong>0.05</strong> (to 1 sig fig)
+    </div>
+    <div class="formula" style="background:var(--blue-soft);border-color:var(--blue);color:#1e40af">
+      <strong>Result: 8.88 ± 0.05</strong>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft)"><strong>Note:</strong> The final value is rounded so its last digit matches the uncertainty's decimal place. <span class="num">8.88192</span> becomes <span class="num">8.88</span> because the uncertainty is in the hundredths place.</p>
+
+    <div class="calc">
+      <h4>Try it yourself</h4>
+      <div class="input-row">
+        <label>Value A</label>
+        <input type="number" id="mul-a-val" value="2.57" step="any" />
+        <span class="pm">±</span>
+        <input type="number" id="mul-a-unc" value="0.01" step="any" />
+      </div>
+      <div class="input-row">
+        <label>Value B</label>
+        <input type="number" id="mul-b-val" value="3.456" step="any" />
+        <span class="pm">±</span>
+        <input type="number" id="mul-b-unc" value="0.007" step="any" />
+      </div>
+      <div class="input-row">
+        <label>Operation</label>
+        <select id="mul-op" style="padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:white;">
+          <option value="*">A × B (multiply)</option>
+          <option value="/">A ÷ B (divide)</option>
+        </select>
+      </div>
+      <div class="steps" id="mul-out"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4: Rule 3 ============ -->
+  <section class="card" id="s-const">
+    <span class="pill purple">Rule 3</span>
+    <h2 style="margin-top:8px">Multiplying by a pure number</h2>
+    <p class="subtitle">Specific heat capacity, molar mass, the integer 2 in 2NaOH — values that have no measurement uncertainty.</p>
+
+    <div class="rule-banner purple">
+      <strong>When a measurement is multiplied (or divided) by a pure number, the percentage uncertainty is unchanged.</strong>
+    </div>
+
+    <p>The <em>absolute</em> uncertainty scales with the number, but the <em>percentage</em> uncertainty does not.</p>
+
+    <div class="grid-2">
+      <div class="formula">
+        12.12 ± <span class="num">0.01</span> &nbsp;(0.083%)<br/>
+        × 3 →<br/>
+        <strong>36.36 ± 0.03</strong> &nbsp;(0.083%)
+      </div>
+      <div class="formula">
+        2.00 ± <span class="num">0.03</span> &nbsp;(1.5%)<br/>
+        ÷ 3 →<br/>
+        <strong>0.67 ± 0.01</strong> &nbsp;(1.5%)
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft)">This matters in IB chemistry because constants like <em>c</em> = 4.18 J g⁻¹ °C⁻¹, molar masses from the periodic table, and stoichiometric integers (the "2" in 2NaOH) carry <strong>no uncertainty</strong> — only your measurements do.</p>
+  </section>
+
+  <!-- ============ SECTION 5: Dominant uncertainty ============ -->
+  <section class="card" id="s-dom">
+    <span class="pill green">Insight</span>
+    <h2 style="margin-top:8px">The dominant uncertainty</h2>
+    <p class="subtitle">Often one measurement is so much less precise than the others that it controls the whole answer.</p>
+
+    <p>Suppose three measurements contribute the following percentage uncertainties to a final answer:</p>
+
+    <div class="formula">
+      Mass of water: &nbsp;&nbsp;<span class="num">0.02%</span><br/>
+      Mass of KBr: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="num">0.3%</span><br/>
+      Temperature change: &nbsp;<span class="num o">9.5%</span> ← dominates
+    </div>
+
+    <p>Total: 0.02 + 0.3 + 9.5 = <strong>9.82%</strong>. But to 2 sig figs, that's still <strong>~9.5%</strong> — the temperature uncertainty has swallowed the other two whole.</p>
+
+    <div class="rule-banner">
+      <strong>Practical shortcut:</strong> If one uncertainty is ~10× larger than the others, you can quote the final % uncertainty as that one alone. In an IB answer, <em>show</em> the sum first, then note the dominant term.
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft)">This also tells you <em>what to improve</em>. Buying a 4-decimal balance won't help if your thermometer is the bottleneck.</p>
+  </section>
+
+  <!-- ============ SECTION 6: Big worked example ============ -->
+  <section class="card" id="s-worked">
+    <span class="pill">The finale</span>
+    <h2 style="margin-top:8px">Walk-through — Enthalpy of solution of KBr</h2>
+    <p class="subtitle">All three propagation rules in one calculation. Worked Example 11.3 from Steve Owen.</p>
+
+    <p>A student dissolves potassium bromide in water in a polystyrene cup and records the temperature drop. From this they calculate the enthalpy change of solution.</p>
+
+    <div style="background:var(--purple-soft);border-left:4px solid var(--purple);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0 6px;font-size:14.5px;color:#4c1d95;">
+      <strong>How to use this walk-through:</strong> Each step asks a question. <strong>Pause and predict</strong> — which rule applies? What will the % uncertainty be? — <em>before</em> you click to reveal. The point is to think, not to read.
+    </div>
+
+    <table class="data">
+      <tr><th>Measurement</th><th>Value ± uncertainty</th></tr>
+      <tr><td>Mass of polystyrene cup</td><td>5.00 ± 0.01 g</td></tr>
+      <tr><td>Mass of cup + water</td><td>105.23 ± 0.01 g</td></tr>
+      <tr><td>Initial temperature of water</td><td>21.1 ± 0.1 °C</td></tr>
+      <tr><td>Minimum temperature of water</td><td>19.0 ± 0.1 °C</td></tr>
+      <tr><td>Mass of weighing boat</td><td>0.50 ± 0.01 g</td></tr>
+      <tr><td>Mass of weighing boat + KBr</td><td>6.61 ± 0.01 g</td></tr>
+    </table>
+
+    <p style="font-size:14px;color:var(--ink-soft)">
+      Specific heat capacity of water <em>c</em> = 4.18 J g⁻¹ °C⁻¹. &nbsp; Molar mass of KBr = 119.00 g mol⁻¹. <em>(Treated as pure numbers — no uncertainty.)</em>
+    </p>
+
+    <!-- Step 1 -->
+    <div class="reveal">
+      <div class="reveal-head" onclick="this.parentElement.classList.toggle('open')">
+        <span><span class="step-num">1</span>How do we find the mass of water — and what's its uncertainty?</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="reveal-body">
+        <div class="calc-block">
+          m(water) = 105.23 − 5.00 = <strong>100.23 g</strong><br/>
+          uncertainty = 0.01 + 0.01 = <strong>0.02 g</strong><br/>
+          % uncertainty = (0.02 ÷ 100.23) × 100 = <strong>0.02%</strong>
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft)">Rule 1 (add/subtract) → absolute uncertainties added.</p>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="reveal">
+      <div class="reveal-head" onclick="this.parentElement.classList.toggle('open')">
+        <span><span class="step-num">2</span>Same idea for KBr — but watch what happens to the % uncertainty.</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="reveal-body">
+        <div class="calc-block">
+          m(KBr) = 6.61 − 0.50 = <strong>6.11 g</strong><br/>
+          uncertainty = 0.01 + 0.01 = <strong>0.02 g</strong><br/>
+          % uncertainty = (0.02 ÷ 6.11) × 100 = <strong>0.3%</strong>
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft)">Same rule. Note: the smaller the measured value, the bigger the percentage uncertainty for the same absolute uncertainty.</p>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="reveal">
+      <div class="reveal-head" onclick="this.parentElement.classList.toggle('open')">
+        <span><span class="step-num">3</span>The temperature change ΔT is small. What does that do to its % uncertainty?</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="reveal-body">
+        <div class="calc-block">
+          ΔT = 21.1 − 19.0 = <strong>2.1 °C</strong><br/>
+          uncertainty = 0.1 + 0.1 = <strong>0.2 °C</strong><br/>
+          % uncertainty = (0.2 ÷ 2.1) × 100 = <strong style="color:var(--orange)">9.5%</strong> ← largest
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft)">A small ΔT divided by the same ±0.2 produces a large percentage uncertainty. This will dominate the final answer.</p>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="reveal">
+      <div class="reveal-head" onclick="this.parentElement.classList.toggle('open')">
+        <span><span class="step-num">4</span>Now we combine: Q = mcΔT. Which rule? And what does <em>c</em> contribute?</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="reveal-body">
+        <div class="calc-block">
+          Q = 100.23 × 4.18 × 2.1 = <strong>879.82 J</strong><br/>
+          <em>c</em> is a pure number → 0% uncertainty<br/>
+          % uncertainty in Q = 0.02 + 0 + 9.5 = <strong>9.5%</strong>
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft)">Rules 2 and 3 together. The 0.02% from the mass barely matters next to 9.5%.</p>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="reveal">
+      <div class="reveal-head" onclick="this.parentElement.classList.toggle('open')">
+        <span><span class="step-num">5</span>Moles of KBr: n = m / M. Does dividing by 119.00 add any uncertainty?</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="reveal-body">
+        <div class="calc-block">
+          n(KBr) = 6.11 ÷ 119.00 = <strong>0.0513 mol</strong><br/>
+          Molar mass is a pure number → no uncertainty added<br/>
+          % uncertainty in n = <strong>0.3%</strong> (unchanged from mass of KBr)
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft)">Rule 3 in action.</p>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="reveal">
+      <div class="reveal-head" onclick="this.parentElement.classList.toggle('open')">
+        <span><span class="step-num">6</span>Bring it home: ΔH = Q ÷ n. How many sig figs should the final answer have?</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="reveal-body">
+        <div class="calc-block">
+          ΔH = 879.82 ÷ 0.0513 = <strong>17,150 J mol⁻¹ = 17.15 kJ mol⁻¹</strong><br/>
+          % uncertainty = 9.5 + 0.3 ≈ <strong>9.5%</strong> (dominant term wins)<br/>
+          absolute uncertainty = (9.5 ÷ 100) × 17.15 = <strong>~1.6 ≈ 2 kJ mol⁻¹</strong> (1 sig fig)
+        </div>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft)">Round the value so its last digit matches the uncertainty's place.</p>
+      </div>
+    </div>
+
+    <div class="formula" style="background:var(--green-soft);border-color:var(--green);color:#14532d;font-size:18px;text-align:center;margin-top:20px;padding:18px;">
+      <strong>ΔH<sub>solution</sub> = +17 ± 2 kJ mol⁻¹</strong>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:12px">
+      <strong>Sign check:</strong> The water cooled (21.1 → 19.0 °C), so the dissolution absorbed heat from the water → endothermic → ΔH is positive. ✓
+    </p>
+  </section>
+
+  <!-- ============ SECTION 7: Practice ============ -->
+  <section class="card" id="s-practice">
+    <span class="pill green">Your turn</span>
+    <h2 style="margin-top:8px">Practice problems</h2>
+    <p class="subtitle">Type your answer (value and absolute uncertainty), then check. Round to the appropriate sig figs.</p>
+
+    <!-- Q1 -->
+    <div class="quiz" id="q1">
+      <div class="q-text">1. A student measures the mass of an evaporating dish and the mass of the dish + salt:</div>
+      <div class="q-data">
+        <table>
+          <tr><td>Mass of dish</td><td><strong>43.27 ± 0.01 g</strong></td></tr>
+          <tr><td>Mass of dish + salt</td><td><strong>48.93 ± 0.01 g</strong></td></tr>
+        </table>
+      </div>
+      <p>What is the mass of salt (value and absolute uncertainty)?</p>
+      <div class="answer-row">
+        <span>Mass =</span>
+        <input type="number" id="q1-val" step="any" placeholder="value" />
+        <span class="pm">±</span>
+        <input type="number" id="q1-unc" step="any" placeholder="uncertainty" />
+        <span class="unit">g</span>
+        <button onclick="checkQ1()">Check</button>
+      </div>
+      <div class="feedback" id="q1-fb"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz" id="q2">
+      <div class="q-text">2. A volume of <strong>25.00 ± 0.04 cm³</strong> of sodium hydroxide solution of concentration <strong>0.200 ± 0.002 mol dm⁻³</strong> is taken.</div>
+      <p>What are the moles of NaOH (value and absolute uncertainty)?</p>
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:-4px">Hint: n = c × V (remember to convert cm³ → dm³, which is dividing by 1000 — a pure number).</p>
+      <div class="answer-row">
+        <span>n =</span>
+        <input type="number" id="q2-val" step="any" placeholder="value" />
+        <span class="pm">±</span>
+        <input type="number" id="q2-unc" step="any" placeholder="uncertainty" />
+        <span class="unit">mol</span>
+        <button onclick="checkQ2()">Check</button>
+      </div>
+      <div class="feedback" id="q2-fb"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz" id="q3">
+      <div class="q-text">3. Using E = mcΔT for a cooling solution:</div>
+      <div class="q-data">
+        <table>
+          <tr><td>Mass of solution m</td><td><strong>43.27 ± 0.01 g</strong></td></tr>
+          <tr><td>Temperature change ΔT</td><td><strong>22.8 ± 0.2 °C</strong></td></tr>
+          <tr><td>Specific heat capacity c</td><td><strong>4.18 J g⁻¹ °C⁻¹</strong> (pure)</td></tr>
+        </table>
+      </div>
+      <p>What is the energy released, with uncertainty?</p>
+      <div class="answer-row">
+        <span>E =</span>
+        <input type="number" id="q3-val" step="any" placeholder="value" />
+        <span class="pm">±</span>
+        <input type="number" id="q3-unc" step="any" placeholder="uncertainty" />
+        <span class="unit">J</span>
+        <button onclick="checkQ3()">Check</button>
+      </div>
+      <div class="feedback" id="q3-fb"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 8: Errors vs uncertainty (the wider picture) ============ -->
+  <section class="card" id="s-errors">
+    <span class="pill orange">The wider picture</span>
+    <h2 style="margin-top:8px">Errors vs uncertainty — and how they fit in your IA</h2>
+    <p class="subtitle">Everything we just did was uncertainty. Errors are a separate (but related) idea. You need both in your IA — and they live in different sections of the report. Here's the full map.</p>
+
+    <h3>Start here: accuracy and precision</h3>
+    <p>Before we separate errors from uncertainty, we need the two qualities of data they describe.</p>
+
+    <div class="grid-2" style="margin:14px 0;">
+      <div class="formula" style="background:var(--green-soft);border-color:var(--green);color:#14532d;">
+        <strong>Precision</strong> — how reproducible your measurements are. Tight, consistent repeat readings = high precision.
+      </div>
+      <div class="formula" style="background:var(--orange-soft);border-color:var(--orange);color:#9a3412;">
+        <strong>Accuracy</strong> — how close your measurements are to the true value. Mean near the truth = high accuracy.
+      </div>
+    </div>
+
+    <p>The classic picture is the dartboard. Each blue dot is one measurement. The red bullseye is the true value:</p>
+
+    <div class="targets-grid">
+
+      <!-- Target 1: Precise AND accurate (the goal) -->
+      <div class="target-cell">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-label="Tight cluster on the bullseye">
+          <circle cx="90" cy="90" r="80" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="60" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="40" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="20" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+          <circle cx="88" cy="87" r="4" fill="#1e40af"/>
+          <circle cx="93" cy="91" r="4" fill="#1e40af"/>
+          <circle cx="90" cy="93" r="4" fill="#1e40af"/>
+          <circle cx="87" cy="92" r="4" fill="#1e40af"/>
+          <circle cx="92" cy="88" r="4" fill="#1e40af"/>
+        </svg>
+        <h4>Precise <em>and</em> accurate <span class="tag good">The goal</span></h4>
+        <p class="desc">Tight cluster, on the bullseye.</p>
+        <div class="meaning good">
+          <strong>In your data:</strong> Low random uncertainty (tight cluster) AND no systematic error (cluster centred on truth). What every IA aims for.
+        </div>
+      </div>
+
+      <!-- Target 2: Precise but inaccurate (systematic error) -->
+      <div class="target-cell">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-label="Tight cluster offset from the bullseye">
+          <circle cx="90" cy="90" r="80" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="60" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="40" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="20" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+          <circle cx="125" cy="55" r="4" fill="#1e40af"/>
+          <circle cx="128" cy="58" r="4" fill="#1e40af"/>
+          <circle cx="122" cy="56" r="4" fill="#1e40af"/>
+          <circle cx="124" cy="51" r="4" fill="#1e40af"/>
+          <circle cx="129" cy="54" r="4" fill="#1e40af"/>
+        </svg>
+        <h4>Precise but <em>inaccurate</em> <span class="tag warn">Systematic error</span></h4>
+        <p class="desc">Tight cluster, but consistently off-target.</p>
+        <div class="meaning warn">
+          <strong>In your data:</strong> Low random uncertainty (tight cluster), BUT a systematic error pushes the mean away from the truth. <em>This is what the % error vs % uncertainty diagnostic catches.</em>
+        </div>
+      </div>
+
+      <!-- Target 3: Imprecise but accurate (lucky average) -->
+      <div class="target-cell">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-label="Scattered around the bullseye">
+          <circle cx="90" cy="90" r="80" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="60" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="40" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="20" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+          <circle cx="65" cy="72" r="4" fill="#1e40af"/>
+          <circle cx="115" cy="95" r="4" fill="#1e40af"/>
+          <circle cx="85" cy="115" r="4" fill="#1e40af"/>
+          <circle cx="118" cy="65" r="4" fill="#1e40af"/>
+          <circle cx="72" cy="105" r="4" fill="#1e40af"/>
+        </svg>
+        <h4>Accurate but <em>imprecise</em> <span class="tag">Lucky average</span></h4>
+        <p class="desc">Widely scattered, but the mean happens to be on the bullseye.</p>
+        <div class="meaning">
+          <strong>In your data:</strong> High random uncertainty (wide scatter), but no systematic bias. The mean is near the truth — but only by averaging out a lot of noise. Repeats matter here.
+        </div>
+      </div>
+
+      <!-- Target 4: Neither -->
+      <div class="target-cell">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" aria-label="Scattered and offset from the bullseye">
+          <circle cx="90" cy="90" r="80" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="60" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="40" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="20" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+          <circle cx="115" cy="48" r="4" fill="#1e40af"/>
+          <circle cx="138" cy="70" r="4" fill="#1e40af"/>
+          <circle cx="105" cy="62" r="4" fill="#1e40af"/>
+          <circle cx="132" cy="50" r="4" fill="#1e40af"/>
+          <circle cx="118" cy="72" r="4" fill="#1e40af"/>
+        </svg>
+        <h4>Neither precise <em>nor</em> accurate <span class="tag bad">Poor design</span></h4>
+        <p class="desc">Scattered, AND the cluster is off-centre.</p>
+        <div class="meaning bad">
+          <strong>In your data:</strong> High random uncertainty AND a systematic error. The experiment needs rethinking — both the apparatus and the method need improvement.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rule-banner orange" style="margin-top:18px;">
+      <strong>The mapping that ties everything together:</strong><br/>
+      • <strong>Precision ↔ uncertainty</strong> — how tightly your repeats cluster is the <em>precision</em>; the ± you calculate <em>quantifies</em> it.<br/>
+      • <strong>Accuracy ↔ errors</strong> — how close your mean is to the truth is the <em>accuracy</em>; <em>errors</em> (random and systematic) are what move it.
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:14px;"><strong>One more thing:</strong> a result can be precise without being accurate (target 2) but rarely the other way around in a real experiment — accuracy by luck (target 3) means you cannot trust the value as a measurement. Aim for target 1, and use repeats to confirm.</p>
+
+    <h3>The core distinction</h3>
+    <div class="compare-row">
+      <div class="compare-card unc">
+        <h3>Uncertainty</h3>
+        <div class="row"><span class="k">What it is</span><span>The ± range from the <strong>limits of your apparatus</strong>.</span></div>
+        <div class="row"><span class="k">Behaviour</span><span><strong>Quantitative</strong> — you calculate it and propagate it through equations.</span></div>
+        <div class="row"><span class="k">Tells you about</span><span><strong>Precision</strong> — how reproducible your measurements are.</span></div>
+        <div class="row"><span class="k">IA section</span><span>Data collection &amp; <strong>processing</strong>.</span></div>
+        <div class="row"><span class="k">Example</span><span><span class="num">"Mass of salt = 5.66 ± 0.02 g"</span></span></div>
+      </div>
+      <div class="compare-card err">
+        <h3>Errors</h3>
+        <div class="row"><span class="k">What they are</span><span>Things that make your result <strong>deviate from the true value</strong>.</span></div>
+        <div class="row"><span class="k">Behaviour</span><span><strong>Mostly qualitative</strong> — you describe the sources and the direction of the effect.</span></div>
+        <div class="row"><span class="k">Tells you about</span><span><strong>Accuracy</strong> — how close your value is to the truth.</span></div>
+        <div class="row"><span class="k">IA section</span><span><strong>Evaluation</strong>.</span></div>
+        <div class="row"><span class="k">Example</span><span>"Heat escaped from the cup, so the recorded ΔT is too small."</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:8px"><strong>One-line summary:</strong> Uncertainty is what you <em>calculate</em>; errors are what you <em>describe</em>.</p>
+
+    <h3>"Error" actually means three different things</h3>
+    <p>This is where students get tangled. When IB chemistry uses the word "error", it can mean any of three distinct things. Only one of them is calculated.</p>
+
+    <div class="err-type rand">
+      <h4>Random errors <span class="badge">Describe — don't calculate</span></h4>
+      <p><strong>What:</strong> Uncontrollable sources of variability that make repeated measurements scatter — air currents, parallax when reading, slight differences in mixing speed, fluctuations in room temperature.</p>
+      <p><strong>How to handle in the IA:</strong> List the specific sources you noticed. Note that they can be reduced by <em>repeating measurements and taking the mean</em>, but never eliminated.</p>
+      <p class="meta"><strong>Watch out:</strong> the <em>quantified</em> version of random scatter is "random uncertainty" — that ± on your measurement. So random errors and random uncertainty are linked, but the first is a description, the second is a number.</p>
+    </div>
+
+    <div class="err-type sys">
+      <h4>Systematic errors <span class="badge">Describe with direction</span></h4>
+      <p><strong>What:</strong> Consistent one-sided bias from a faulty method or apparatus — heat loss from a calorimeter (always loses heat, never gains), an uncalibrated balance that reads 0.05 g high every time, a thermometer that responds too slowly to record the true maximum.</p>
+      <p><strong>How to handle in the IA:</strong> Identify the source AND state the <em>direction</em>: does it make your value too high or too low? Suggest a <em>specific</em> methodological fix (insulated calorimeter, recalibrate balance, use a faster sensor).</p>
+      <p class="meta"><strong>Critical:</strong> repeating measurements does <em>not</em> reduce systematic errors. You have to change the method.</p>
+    </div>
+
+    <div class="err-type pct">
+      <h4>Percentage error <span class="badge">Calculate it</span></h4>
+      <p><strong>What:</strong> A number telling you how far your experimental value is from a literature/accepted value.</p>
+      <div class="formula" style="margin:8px 0;">% error = |experimental − literature| ÷ |literature| × 100</div>
+      <p><strong>How to handle in the IA:</strong> Calculate it. Then compare it to your propagated % uncertainty — that's the diagnostic move below. This is the <em>only</em> error term that's quantitative.</p>
+    </div>
+
+    <h3>Which is which? — examples to pin down the distinction</h3>
+    <table class="data">
+      <tr><th style="width:55%">Scenario</th><th>Category</th></tr>
+      <tr><td>"The smallest division on my burette is 0.1 cm³, so each reading is ± 0.05 cm³."</td><td><span class="pill" style="font-size:11px">Random uncertainty</span></td></tr>
+      <tr><td>"My five repeat masses scattered by ~0.04 g either side of the mean."</td><td><span class="pill green" style="font-size:11px">Random errors (sources of scatter)</span></td></tr>
+      <tr><td>"Heat leaked from the polystyrene cup throughout the reaction."</td><td><span class="pill orange" style="font-size:11px">Systematic error</span></td></tr>
+      <tr><td>"My calculated ΔH was 17 kJ mol⁻¹; the data booklet gives ~20 kJ mol⁻¹."</td><td><span class="pill" style="font-size:11px;background:var(--blue-soft);color:#1e40af">Percentage error</span></td></tr>
+      <tr><td>"My burette and pipette uncertainties combined to ±1.2% on the final concentration."</td><td><span class="pill" style="font-size:11px">Percentage uncertainty (propagated)</span></td></tr>
+    </table>
+
+    <h3>The diagnostic move — the key IA skill</h3>
+    <p>The whole reason we calculate both <strong>% uncertainty</strong> AND <strong>% error</strong> is so we can <em>compare them</em>. The comparison tells you whether systematic errors are present.</p>
+
+    <div class="diag-row">
+      <div class="diag-box ok">
+        <span class="hd">If % error ≤ % uncertainty</span>
+        Your experimental value agrees with the literature <em>within your uncertainty bars</em>. Only random uncertainty is at play. The experiment is well-designed. To improve: refine the apparatus (more precise instruments, more repeats) to shrink the uncertainty further.
+      </div>
+      <div class="diag-box bad">
+        <span class="hd">If % error &gt; % uncertainty</span>
+        Systematic errors <em>must</em> be present — something is consistently pushing your value away from the truth, by more than your uncertainty can account for. <strong>This is your hook into the Evaluation</strong>: identify what, in what direction, and how to fix it methodologically.
+      </div>
+    </div>
+
+    <p>Let's run our own KBr enthalpy calculation through this diagnostic:</p>
+    <div class="formula">
+      Our experimental ΔH = <span class="num">17 ± 2 kJ mol⁻¹</span> &nbsp; → &nbsp; % uncertainty ≈ <span class="num o">9.5%</span><br/>
+      Literature ΔH<sub>sol</sub>(KBr) ≈ <span class="num">+19.9 kJ mol⁻¹</span><br/>
+      % error = |17 − 19.9| ÷ 19.9 × 100 = <span class="num o">14.6%</span>
+    </div>
+    <div class="formula" style="background:var(--red-soft);border-color:var(--red);color:#7f1d1d;">
+      <strong>14.6% &gt; 9.5%</strong> &nbsp;→&nbsp; systematic errors are present.
+    </div>
+    <p>So in the Evaluation, the student must now identify <em>what</em> systematic errors. Note that our value is <em>lower</em> than the literature — so we're looking for systematic effects that push ΔH <strong>down</strong>:</p>
+    <ul style="margin:8px 0 0 18px;padding:0;line-height:1.7;font-size:14.5px;">
+      <li><strong>Heat exchange with surroundings</strong> — the cup loses heat to the air during the reaction, so the recorded minimum temperature is higher than it would have been, making ΔT smaller and ΔH smaller. ✓ direction matches.</li>
+      <li><strong>Slow dissolution</strong> — if the KBr hasn't fully dissolved when we read the minimum T, the recorded ΔT is smaller than the true ΔT. ✓ direction matches.</li>
+      <li><strong>Heat capacity of the cup ignored</strong> — some of the heat absorbed by the cup itself isn't counted, so the calculated Q underestimates the heat actually absorbed. ✓ direction matches.</li>
+    </ul>
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:10px">All three systematic effects push the result in the <em>same</em> direction we observe (too low). That's strong evidence that one or more are operating. A good IA evaluation names these, ranks them by likely magnitude, and proposes specific methodological fixes (better insulation, faster stirring, accounting for cup heat capacity).</p>
+
+    <h3>Where each term lives in your IA</h3>
+    <table class="data">
+      <tr><th>Term</th><th>Quantitative?</th><th>Section of the IA</th></tr>
+      <tr><td><strong>Random uncertainty (±)</strong></td><td>Yes — read off the apparatus</td><td>Data table</td></tr>
+      <tr><td><strong>Percentage uncertainty</strong></td><td>Yes — propagated</td><td>Data processing</td></tr>
+      <tr><td><strong>Percentage error</strong></td><td>Yes — vs literature</td><td>Data processing → bridge to evaluation</td></tr>
+      <tr><td><strong>Random errors</strong></td><td>No — described as sources</td><td>Evaluation</td></tr>
+      <tr><td><strong>Systematic errors</strong></td><td>No — described with direction</td><td>Evaluation</td></tr>
+    </table>
+
+    <h3>Quick check</h3>
+    <p>Click the option you think is right. The right one will go green; wrong choices stay red.</p>
+
+    <!-- MCQ 1 -->
+    <div class="mcq" id="mcq1" data-correct="b">
+      <div class="stem">1. During a titration, a student notices that the burette readings vary slightly each time they repeat the titration, even with care. This variability is an example of:</div>
+      <div class="opts">
+        <button class="opt" data-key="a">a) Systematic error</button>
+        <button class="opt" data-key="b">b) Random errors</button>
+        <button class="opt" data-key="c">c) Percentage error</button>
+        <button class="opt" data-key="d">d) Random uncertainty (in the apparatus itself)</button>
+      </div>
+      <div class="mcq-fb">Random errors are the sources of unpredictable scatter between repeat readings (slight differences in technique, parallax, mixing, etc). They're <em>described</em> in the evaluation. The ± marked on the apparatus (option d) is random uncertainty — that's the quantified version, but the <em>scatter you observe</em> is the random-error description.</div>
+    </div>
+
+    <!-- MCQ 2 -->
+    <div class="mcq" id="mcq2" data-correct="c">
+      <div class="stem">2. A student calculates the enthalpy change of combustion of ethanol as −650 kJ mol⁻¹. The literature value is −1367 kJ mol⁻¹. Their propagated percentage uncertainty is 5%. What can they conclude?</div>
+      <div class="opts">
+        <button class="opt" data-key="a">a) The experiment is sound; only random uncertainty is at play.</button>
+        <button class="opt" data-key="b">b) The result is wrong because the calculation must contain a numerical error.</button>
+        <button class="opt" data-key="c">c) Systematic errors are present — the % error (~52%) is much larger than the 5% uncertainty.</button>
+        <button class="opt" data-key="d">d) Nothing — % error and % uncertainty cannot be meaningfully compared.</button>
+      </div>
+      <div class="mcq-fb">% error = |−650 − (−1367)| / 1367 × 100 ≈ 52%. That's ~10× the propagated uncertainty, so systematic errors must dominate. (In a combustion experiment: heat loss to the surroundings, incomplete combustion producing soot/CO, and heat absorbed by the calorimeter walls all push the measured ΔH<sub>c</sub> way down in magnitude.)</div>
+    </div>
+
+    <!-- MCQ 3 -->
+    <div class="mcq" id="mcq3" data-correct="b">
+      <div class="stem">3. Which of the following statements about the IA is correct?</div>
+      <div class="opts">
+        <button class="opt" data-key="a">a) Repeating measurements reduces both random and systematic errors.</button>
+        <button class="opt" data-key="b">b) Repeating reduces random uncertainty (via averaging), but systematic errors require a methodological change.</button>
+        <button class="opt" data-key="c">c) Systematic errors are calculated as a percentage and added to the percentage uncertainty.</button>
+        <button class="opt" data-key="d">d) Percentage error is calculated by adding the percentage uncertainties of all measured quantities.</button>
+      </div>
+      <div class="mcq-fb">Averaging tightens random scatter around the mean (random uncertainty decreases with √n repeats). Systematic errors all bias the measurements the same way each time — averaging doesn't help. You have to identify the source and change the method (better insulation, recalibrated instrument, faster sensor, etc).</div>
+    </div>
+
+    <div style="background:var(--blue-soft);border-radius:10px;padding:14px 18px;margin-top:24px;font-size:14.5px;color:#1e3a8a;">
+      <strong>Takeaway for your IA:</strong> Quantify uncertainty in the processing section. Calculate percentage error if you have a literature value. Compare the two — that comparison is what licenses your evaluation discussion of systematic errors. Without the comparison, your evaluation has no evidence behind it.
+    </div>
+  </section>
+
+  <div class="footer">
+    Based on Section 11.1 of Steve Owen, <em>IB Chemistry</em> (2nd edition). Aligned to IB DP Chemistry Tool 3 — Mathematics and Inquiry 3 — Concluding and evaluating.
+  </div>
+
+</main>
+
+<script>
+  /* ===== Helpers ===== */
+  const fmt = (n, p = 3) => {
+    if (!isFinite(n)) return '—';
+    if (Math.abs(n) >= 100) return n.toFixed(Math.max(0, p - Math.floor(Math.log10(Math.abs(n))) - 1));
+    return Number(n.toPrecision(p)).toString();
+  };
+  const oneSF = (n) => {
+    if (!isFinite(n) || n === 0) return 0;
+    const sign = n < 0 ? -1 : 1;
+    const abs = Math.abs(n);
+    const mag = Math.floor(Math.log10(abs));
+    const factor = Math.pow(10, mag);
+    return sign * Math.round(abs / factor) * factor;
+  };
+  // Round value so its last decimal place matches the uncertainty's first sig fig
+  const roundToUnc = (val, unc) => {
+    if (!isFinite(unc) || unc === 0) return val;
+    const mag = Math.floor(Math.log10(Math.abs(unc)));
+    const factor = Math.pow(10, mag);
+    return Math.round(val / factor) * factor;
+  };
+  const decimalsOf = (n) => {
+    if (!isFinite(n) || n === 0) return 0;
+    const s = Math.abs(n).toString();
+    if (s.includes('e')) {
+      const [, exp] = s.split('e');
+      return Math.max(0, -parseInt(exp));
+    }
+    if (s.includes('.')) return s.split('.')[1].length;
+    return 0;
+  };
+  const fmtMatchUnc = (val, unc) => {
+    const u1sf = oneSF(unc);
+    const mag = Math.floor(Math.log10(Math.abs(u1sf)));
+    const places = Math.max(0, -mag);
+    const r = roundToUnc(val, u1sf);
+    return r.toFixed(places);
+  };
+  const fmtUnc1sf = (unc) => {
+    const u = oneSF(unc);
+    const mag = Math.floor(Math.log10(Math.abs(u)));
+    const places = Math.max(0, -mag);
+    return u.toFixed(places);
+  };
+
+  /* ===== Converter ===== */
+  function updateConv(){
+    const v = parseFloat(document.getElementById('conv-val').value);
+    const a = parseFloat(document.getElementById('conv-abs').value);
+    const out = document.getElementById('conv-out');
+    if (!isFinite(v) || !isFinite(a) || v === 0){
+      out.innerHTML = '<span style="color:var(--muted)">Enter a non-zero value and an uncertainty…</span>';
+      return;
+    }
+    const pct = (a / Math.abs(v)) * 100;
+    out.innerHTML = `
+      <div class="step"><span class="lbl">% uncertainty =</span> (${a} ÷ ${v}) × 100 = <span class="num o">${pct.toFixed(pct < 1 ? 2 : 1)}%</span></div>
+      <div class="step final">${v} ± ${a} &nbsp;⇌&nbsp; ${v} ± ${pct.toFixed(pct < 1 ? 2 : 1)}%</div>
+    `;
+  }
+
+  /* ===== Add/Sub ===== */
+  function updateAdd(){
+    const aV = parseFloat(document.getElementById('add-a-val').value);
+    const aU = parseFloat(document.getElementById('add-a-unc').value);
+    const bV = parseFloat(document.getElementById('add-b-val').value);
+    const bU = parseFloat(document.getElementById('add-b-unc').value);
+    const op = document.getElementById('add-op').value;
+    const out = document.getElementById('add-out');
+    if (![aV,aU,bV,bU].every(isFinite)){
+      out.innerHTML = '<span style="color:var(--muted)">Enter all values…</span>';
+      return;
+    }
+    const result = op === '+' ? aV + bV : aV - bV;
+    const unc = aU + bU;
+    out.innerHTML = `
+      <div class="step"><span class="lbl">Result:</span> ${aV} ${op === '+' ? '+' : '−'} ${bV} = <span class="num">${result.toFixed(Math.max(decimalsOf(aV),decimalsOf(bV)))}</span></div>
+      <div class="step"><span class="lbl">Add absolute uncertainties:</span> ${aU} + ${bU} = <span class="num">${unc.toFixed(Math.max(decimalsOf(aU),decimalsOf(bU)))}</span></div>
+      <div class="step final">${fmtMatchUnc(result, unc)} ± ${fmtUnc1sf(unc)}</div>
+    `;
+  }
+
+  /* ===== Mul/Div ===== */
+  function updateMul(){
+    const aV = parseFloat(document.getElementById('mul-a-val').value);
+    const aU = parseFloat(document.getElementById('mul-a-unc').value);
+    const bV = parseFloat(document.getElementById('mul-b-val').value);
+    const bU = parseFloat(document.getElementById('mul-b-unc').value);
+    const op = document.getElementById('mul-op').value;
+    const out = document.getElementById('mul-out');
+    if (![aV,aU,bV,bU].every(isFinite) || aV === 0 || bV === 0){
+      out.innerHTML = '<span style="color:var(--muted)">Enter non-zero values…</span>';
+      return;
+    }
+    const result = op === '*' ? aV * bV : aV / bV;
+    const pA = (aU / Math.abs(aV)) * 100;
+    const pB = (bU / Math.abs(bV)) * 100;
+    const pTot = pA + pB;
+    const absUnc = (pTot / 100) * Math.abs(result);
+    out.innerHTML = `
+      <div class="step"><span class="lbl">Result:</span> ${aV} ${op === '*' ? '×' : '÷'} ${bV} = <span class="num">${fmt(result, 5)}</span></div>
+      <div class="step"><span class="lbl">% unc A:</span> (${aU} ÷ ${aV}) × 100 = <span class="num o">${pA.toFixed(2)}%</span></div>
+      <div class="step"><span class="lbl">% unc B:</span> (${bU} ÷ ${bV}) × 100 = <span class="num o">${pB.toFixed(2)}%</span></div>
+      <div class="step"><span class="lbl">Sum:</span> <span class="num o">${pTot.toFixed(2)}%</span></div>
+      <div class="step"><span class="lbl">Absolute uncertainty:</span> (${pTot.toFixed(2)} ÷ 100) × ${fmt(Math.abs(result),5)} = <span class="num">${absUnc.toPrecision(2)}</span></div>
+      <div class="step final">${fmtMatchUnc(result, absUnc)} ± ${fmtUnc1sf(absUnc)}</div>
+    `;
+  }
+
+  /* ===== Practice ===== */
+  function checkAnswer(qid, expVal, expUnc, valTol, uncTol, explanation){
+    const v = parseFloat(document.getElementById(qid+'-val').value);
+    const u = parseFloat(document.getElementById(qid+'-unc').value);
+    const fb = document.getElementById(qid+'-fb');
+    if (!isFinite(v) || !isFinite(u)){
+      fb.className = 'feedback bad';
+      fb.innerHTML = 'Please enter both a value and an absolute uncertainty.';
+      return;
+    }
+    const valOK = Math.abs(v - expVal) <= valTol;
+    const uncOK = Math.abs(u - expUnc) <= uncTol;
+    if (valOK && uncOK){
+      fb.className = 'feedback ok';
+      fb.innerHTML = '<strong>Correct.</strong> ' + explanation;
+    } else if (valOK || uncOK){
+      fb.className = 'feedback partial';
+      fb.innerHTML = `<strong>Partly right.</strong> Expected ${expVal} ± ${expUnc}. ${explanation}`;
+    } else {
+      fb.className = 'feedback bad';
+      fb.innerHTML = `<strong>Not quite.</strong> Expected ${expVal} ± ${expUnc}. ${explanation}`;
+    }
+  }
+
+  function checkQ1(){
+    checkAnswer('q1', 5.66, 0.02, 0.005, 0.005,
+      'Subtraction → add absolute uncertainties: 48.93 − 43.27 = 5.66 g; 0.01 + 0.01 = 0.02 g.');
+  }
+  function checkQ2(){
+    // n = c × V (with V in dm³). V = 25.00/1000 = 0.02500 dm³, ±0.04/1000 = ±0.00004 dm³
+    // c = 0.200 ± 0.002
+    // % unc V = 0.04/25.00 × 100 = 0.16% (unchanged after ÷1000)
+    // % unc c = 0.002/0.200 × 100 = 1.0%
+    // total = 1.16% on n = 0.00500 mol → abs = 5.8e-5 ≈ 6e-5 mol
+    checkAnswer('q2', 0.00500, 0.00006, 0.00005, 0.00002,
+      'n = 0.200 × 0.02500 = 0.00500 mol. % unc(V) = 0.16%, % unc(c) = 1.0%, total ≈ 1.2%. Absolute uncertainty ≈ 0.00006 mol (6 × 10⁻⁵).');
+  }
+  function checkQ3(){
+    // E = 43.27 × 4.18 × 22.8 = 4123.8 J
+    // % unc m = 0.01/43.27 × 100 = 0.023%
+    // % unc ΔT = 0.2/22.8 × 100 = 0.877%
+    // total ≈ 0.9% → abs ≈ 37 J ≈ 40 J (1 sf)
+    checkAnswer('q3', 4120, 40, 20, 10,
+      'E = mcΔT = 43.27 × 4.18 × 22.8 ≈ 4120 J. ΔT contributes ~0.9%, mass ~0.02%, so ~0.9% total → absolute uncertainty ≈ 40 J. Quote as 4120 ± 40 J or 4.12 ± 0.04 kJ.');
+  }
+
+  /* ===== Section nav ===== */
+  const sections = [
+    ['s-recap',    'Recap'],
+    ['s-add',      'Rule 1: Add/Sub'],
+    ['s-mul',      'Rule 2: Mul/Div'],
+    ['s-const',    'Rule 3: Constants'],
+    ['s-dom',      'Dominant unc.'],
+    ['s-worked',   'Worked example'],
+    ['s-practice', 'Practice'],
+    ['s-errors',   'Errors vs unc.'],
+  ];
+  const nav = document.getElementById('sectionNav');
+  sections.forEach(([id,label]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+    b.dataset.target = id;
+    nav.appendChild(b);
+  });
+  // Highlight current section on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        document.querySelectorAll('nav.section-nav button').forEach(b => {
+          b.classList.toggle('active', b.dataset.target === e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(([id]) => observer.observe(document.getElementById(id)));
+
+  /* ===== Wire up listeners ===== */
+  ['conv-val','conv-abs'].forEach(id => document.getElementById(id).addEventListener('input', updateConv));
+  ['add-a-val','add-a-unc','add-b-val','add-b-unc','add-op'].forEach(id => document.getElementById(id).addEventListener('input', updateAdd));
+  ['mul-a-val','mul-a-unc','mul-b-val','mul-b-unc','mul-op'].forEach(id => document.getElementById(id).addEventListener('input', updateMul));
+
+  // Initial render
+  updateConv();
+  updateAdd();
+  updateMul();
+
+  /* ===== MCQ handlers ===== */
+  document.querySelectorAll('.mcq').forEach(mcq => {
+    const correctKey = mcq.dataset.correct;
+    mcq.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (mcq.classList.contains('answered')) return;
+        mcq.classList.add('answered');
+        mcq.querySelectorAll('.opt').forEach(b => {
+          if (b.dataset.key === correctKey) b.classList.add('correct');
+          else if (b === btn) b.classList.add('wrong');
+        });
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
