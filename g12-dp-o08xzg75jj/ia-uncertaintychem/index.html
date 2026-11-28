@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry IA: Uncertainties Deep Dive</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#faf8f4;--surface:#fff;--surface2:#f7f5f0;--border:#e0dbd2;--border-lt:#eeebe4;
+  --txt:#2b2924;--body:#3d3a33;--muted:#7a756b;--accent:#1b6b42;--accent-s:#e4f0e9;--accent-d:#134e30;
+  --blue:#2c5f8a;--blue-bg:#edf3f8;--orange:#b8700a;--orange-bg:#fdf5e8;--red:#9e3a3a;--red-bg:#fdf0f0;
+  --purple:#5c4b8a;--purple-bg:#f0edf6;--yellow-bg:#fff8e1;--yellow-bdr:#e6d490;
+  --radius:10px;--shadow:0 1px 3px rgba(0,0,0,.05);--shadow-md:0 4px 16px rgba(0,0,0,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+@media print{
+  body{background:#fff;font-size:9pt;line-height:1.4}
+  .top-bar,.scenario-nav,.calc-box{display:none!important}
+  .layout{display:block}.content{max-width:100%;padding:0}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  .card.collapsed .card-body{display:block!important}
+}
+
+/* TOP BAR */
+.top-bar{background:var(--accent-d);color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top-bar-inner{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+.top-bar-left{display:flex;align-items:center;gap:10px}
+.top-bar-icon{width:30px;height:30px;background:rgba(255,255,255,.15);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.top-bar-icon svg{width:16px;height:16px}
+.top-bar h1{font-size:.9rem;font-weight:700}.top-bar .sub{font-size:.72rem;opacity:.7}
+.tb-btn{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;transition:.15s}
+.tb-btn:hover{background:rgba(255,255,255,.2)}.tb-btn svg{width:14px;height:14px}
+
+.content{max-width:900px;margin:0 auto;padding:24px 24px 60px}
+
+/* HERO */
+.hero{padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.hero h1{font-family:'Newsreader',serif;font-size:1.9rem;font-weight:700;color:var(--txt);letter-spacing:-.03em;line-height:1.2;margin-bottom:8px}
+.hero p{font-size:.92rem;color:var(--muted);max-width:680px}
+.hero-tags{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hero-tag{font-size:.73rem;font-weight:600;padding:4px 12px;border-radius:20px;background:var(--accent-s);color:var(--accent-d)}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.card-hdr{padding:16px 22px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border-lt);transition:.12s}
+.card-hdr:hover{background:#fdfcf9}
+.card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;font-weight:700}
+.card-title-g{flex:1}.card-title{font-family:'Newsreader',serif;font-size:1.1rem;font-weight:700;color:var(--txt)}.card-sub{font-size:.76rem;color:var(--muted);margin-top:1px}
+.card-chev{width:18px;height:18px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.card.collapsed .card-chev{transform:rotate(-90deg)}.card.collapsed .card-body{display:none}
+.card-body{padding:22px}
+
+/* SECTION STYLING */
+h3.sec{font-family:'Newsreader',serif;font-size:1.02rem;font-weight:700;color:var(--txt);margin:20px 0 8px}
+h3.sec:first-child{margin-top:0}
+p.body,li.body{font-size:.86rem;line-height:1.7;color:var(--body)}
+ul.body,ol.body{padding-left:20px;margin-top:4px}
+li.body{margin-bottom:4px}
+
+/* INFO / FORMULA / WARN BOXES */
+.box{border-radius:8px;padding:14px 18px;margin:12px 0;font-size:.84rem;line-height:1.6}
+.box.formula{background:var(--blue-bg);border:1px solid #b3c9dc}
+.box.formula .lbl{color:var(--blue)}
+.box.warn{background:var(--yellow-bg);border:1px solid var(--yellow-bdr)}
+.box.warn .lbl{color:#8a7330}
+.box.good{background:var(--accent-s);border:1px solid #b3d6c2}
+.box.good .lbl{color:var(--accent)}
+.box.bad{background:var(--red-bg);border:1px solid #e0bfbf}
+.box.bad .lbl{color:var(--red)}
+.box.hl{background:var(--purple-bg);border:1px solid #c4b8dc}
+.box.hl .lbl{color:var(--purple)}
+.box.orange{background:var(--orange-bg);border:1px solid #e0c89e}
+.box.orange .lbl{color:var(--orange)}
+.lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.box code,.code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:rgba(0,0,0,.06);padding:2px 6px;border-radius:3px}
+
+/* EQUIPMENT TABLE */
+.eq-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:12px 0}
+.eq-table th{background:var(--surface2);font-weight:600;text-align:left;padding:8px 12px;border:1px solid var(--border)}
+.eq-table td{padding:8px 12px;border:1px solid var(--border);vertical-align:top}
+.eq-table tr:hover{background:#fdfcf9}
+
+/* SCENARIO SELECTOR */
+.scenario-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.scenario-btn{font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:8px;border:2px solid var(--border);background:var(--surface);color:var(--body);cursor:pointer;transition:.15s}
+.scenario-btn:hover{border-color:var(--accent);color:var(--accent)}
+.scenario-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.scenario-panel{display:none}.scenario-panel.active{display:block}
+
+/* STEP BLOCKS */
+.step{background:var(--surface2);border:1px solid var(--border-lt);border-radius:8px;padding:14px 18px;margin:10px 0}
+.step-num{font-family:'Newsreader',serif;font-size:.9rem;font-weight:700;color:var(--accent);margin-bottom:4px}
+.step p{font-size:.84rem}
+
+/* CALCULATOR */
+.calc-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0}
+.calc-box h4{font-family:'Newsreader',serif;font-size:.95rem;font-weight:700;margin-bottom:10px;color:var(--txt)}
+.calc-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.calc-row label{font-size:.8rem;font-weight:600;width:180px;flex-shrink:0;color:var(--body)}
+.calc-row input{font-family:'JetBrains Mono',monospace;font-size:.84rem;padding:7px 10px;border:1px solid var(--border);border-radius:6px;width:120px;background:#fff;color:var(--txt);outline:none;transition:.15s}
+.calc-row input:focus{border-color:var(--accent)}
+.calc-row .unit{font-size:.78rem;color:var(--muted)}
+.calc-result{margin-top:12px;padding:12px 16px;background:var(--accent-s);border-radius:8px;font-size:.85rem;font-family:'JetBrains Mono',monospace;color:var(--accent-d);min-height:40px}
+
+/* DIVIDER */
+hr.sep{border:none;border-top:1px solid var(--border);margin:22px 0}
+
+/* FOOTER */
+.footer{text-align:center;padding:28px 24px;font-size:.74rem;color:var(--muted);border-top:1px solid var(--border)}
+
+@media(max-width:700px){
+  .content{padding:14px 14px 40px}
+  .calc-row{flex-direction:column;align-items:flex-start;gap:4px}
+  .calc-row label{width:auto}
+  .eq-table{font-size:.75rem}
+  .scenario-btn{font-size:.74rem;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <div class="top-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+      <div><h1>Uncertainties Deep Dive</h1><div class="sub">IB Chemistry IA: A complete practical guide</div></div>
+    </div>
+    <button class="tb-btn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / PDF</button>
+  </div>
+</div>
+
+<div class="content">
+
+<div class="hero">
+  <h1>Uncertainties in Your Chemistry IA</h1>
+  <p>This guide teaches you exactly how to handle uncertainties, from recording equipment precision all the way through to connecting them to your conclusion. Find your experiment type, follow the steps, and use the built-in calculators to check your work.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">SL &amp; HL</span>
+    <span class="hero-tag">Criterion B2</span>
+    <span class="hero-tag">Interactive Calculators</span>
+    <span class="hero-tag">6 Experiment Scenarios</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 1: THE BASICS -->
+<!-- ============================================================ -->
+<div class="card" id="c1">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--blue-bg);color:var(--blue)">1</div>
+    <div class="card-title-g"><div class="card-title">What Are Uncertainties and Why Do They Matter?</div><div class="card-sub">The concept, the types, and what the IB actually wants to see</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">The short version</h3>
+    <p class="body">Every measurement you take has a limit to how precise it can be. That limit is the uncertainty. The IB wants you to: record it, propagate it through your calculations, show it on your graphs, and discuss what it means for your conclusion. If you skip any of these steps, you cannot reach the 5-6 band for Criterion B.</p>
+
+    <h3 class="sec">Two types of error you must distinguish</h3>
+    <div class="box formula">
+      <div class="lbl">Random errors</div>
+      <p>Unpredictable variations that go in both directions. Example: slightly different readings each time you read a burette. Random errors reduce <strong>precision</strong> (your data scatter). They are reduced by repeating measurements.</p>
+    </div>
+    <div class="box orange">
+      <div class="lbl">Systematic errors</div>
+      <p>Consistent errors in the same direction every time. Example: a balance that always reads 0.005 g too high, or heat loss in a calorimetry experiment. Systematic errors reduce <strong>accuracy</strong> (your average is shifted from the true value). They are NOT reduced by repeating measurements.</p>
+    </div>
+
+    <h3 class="sec">Three ways to express uncertainty</h3>
+    <table class="eq-table">
+      <tr><th>Type</th><th>What it is</th><th>Example</th></tr>
+      <tr><td><strong>Absolute</strong></td><td>The raw +/- value, in the same units as the measurement</td><td>25.00 +/- 0.05 cm<sup>3</sup></td></tr>
+      <tr><td><strong>Fractional (relative)</strong></td><td>Absolute uncertainty divided by the measured value</td><td>0.05 / 25.00 = 0.002</td></tr>
+      <tr><td><strong>Percentage</strong></td><td>Fractional uncertainty multiplied by 100</td><td>0.002 x 100 = 0.2%</td></tr>
+    </table>
+    <p class="body">You will use all three at different stages. Absolute for recording raw data. Percentage for propagating through multiplication/division. Absolute again for your final reported result.</p>
+
+    <div class="box warn">
+      <div class="lbl">SL vs HL distinction</div>
+      <p>SL students must propagate uncertainties through addition, subtraction, multiplication, and division. HL students must also propagate through exponents (powers). If you are HL, see the exponents section later in this guide.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 2: EQUIPMENT REFERENCE -->
+<!-- ============================================================ -->
+<div class="card" id="c2">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--orange-bg);color:var(--orange)">2</div>
+    <div class="card-title-g"><div class="card-title">Equipment Uncertainty Reference Table</div><div class="card-sub">The uncertainties of every common piece of school lab equipment</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="body">Before you can propagate uncertainties, you need to know the uncertainty of every instrument you used. Copy the relevant values into your apparatus list.</p>
+
+    <h3 class="sec">Volume measurement</h3>
+    <table class="eq-table">
+      <tr><th>Equipment</th><th>Typical capacity</th><th>Uncertainty (+/-)</th><th>Notes</th></tr>
+      <tr><td>Burette</td><td>50.00 cm<sup>3</sup></td><td>0.05 cm<sup>3</sup></td><td>Read twice (initial + final), so total uncertainty = 0.10 cm<sup>3</sup> per titre</td></tr>
+      <tr><td>Graduated pipette</td><td>10.0 cm<sup>3</sup></td><td>0.1 cm<sup>3</sup></td><td>Less precise than a volumetric pipette</td></tr>
+      <tr><td>Volumetric pipette</td><td>25.00 cm<sup>3</sup></td><td>0.06 cm<sup>3</sup></td><td>Single volume only; most precise for that volume</td></tr>
+      <tr><td>Measuring cylinder (small)</td><td>10 cm<sup>3</sup></td><td>0.5 cm<sup>3</sup></td><td>Acceptable for non-critical volumes only</td></tr>
+      <tr><td>Measuring cylinder (large)</td><td>100 cm<sup>3</sup></td><td>1 cm<sup>3</sup></td><td>Often used for gas collection over water</td></tr>
+      <tr><td>Volumetric flask</td><td>250.00 cm<sup>3</sup></td><td>0.30 cm<sup>3</sup></td><td>For making standard solutions</td></tr>
+      <tr><td>Gas syringe</td><td>100 cm<sup>3</sup></td><td>1 cm<sup>3</sup></td><td>May stick; check for smooth movement</td></tr>
+      <tr><td>Dropper / plastic pipette</td><td>~1 cm<sup>3</sup></td><td>0.5 cm<sup>3</sup></td><td>Very imprecise; avoid for quantitative work</td></tr>
+    </table>
+
+    <h3 class="sec">Mass measurement</h3>
+    <table class="eq-table">
+      <tr><th>Equipment</th><th>Reads to</th><th>Uncertainty (+/-)</th><th>Notes</th></tr>
+      <tr><td>Analytical balance (3 d.p.)</td><td>0.001 g</td><td>0.001 g</td><td>Best available in most schools</td></tr>
+      <tr><td>Top-pan balance (2 d.p.)</td><td>0.01 g</td><td>0.01 g</td><td>Common for everyday weighing</td></tr>
+      <tr><td>Top-pan balance (1 d.p.)</td><td>0.1 g</td><td>0.1 g</td><td>Only for rough measurements</td></tr>
+    </table>
+
+    <h3 class="sec">Temperature measurement</h3>
+    <table class="eq-table">
+      <tr><th>Equipment</th><th>Reads to</th><th>Uncertainty (+/-)</th><th>Notes</th></tr>
+      <tr><td>Standard thermometer</td><td>1 degrees C</td><td>0.5 degrees C</td><td>Read twice for change in T, so total = 1.0 degrees C</td></tr>
+      <tr><td>Digital thermometer/probe</td><td>0.1 degrees C</td><td>0.1 degrees C (or as stated)</td><td>Varies by manufacturer; check specs</td></tr>
+      <tr><td>Datalogger probe</td><td>0.01 degrees C</td><td>0.5 degrees C (typical accuracy)</td><td>Precision is not the same as accuracy; check specs</td></tr>
+    </table>
+
+    <h3 class="sec">Time, pH, and other</h3>
+    <table class="eq-table">
+      <tr><th>Equipment</th><th>Reads to</th><th>Uncertainty (+/-)</th><th>Notes</th></tr>
+      <tr><td>Stopwatch (manual)</td><td>0.01 s</td><td>0.3-0.5 s (reaction time)</td><td>Human reaction time dominates; instrument precision is irrelevant</td></tr>
+      <tr><td>Datalogger (time)</td><td>0.001 s</td><td>0.001 s</td><td>Negligible uncertainty</td></tr>
+      <tr><td>pH meter</td><td>0.01</td><td>0.01 (precision), but accuracy +/- 0.05 typical</td><td>Must be calibrated; state calibration</td></tr>
+      <tr><td>Colorimeter</td><td>0.01 Abs</td><td>0.01 Abs (or as stated)</td><td>Warm up for 10 min; calibrate with blank</td></tr>
+      <tr><td>Conductivity meter</td><td>varies</td><td>varies by model</td><td>Check manufacturer specs</td></tr>
+    </table>
+
+    <div class="box warn">
+      <div class="lbl">Important: always check your specific equipment</div>
+      <p>The values above are typical for school labs. Your specific instruments may differ. Check the label on the instrument or its manual. If you cannot find the stated uncertainty, use half the smallest division for analog instruments.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 3: PROPAGATION RULES -->
+<!-- ============================================================ -->
+<div class="card" id="c3">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--accent-s);color:var(--accent)">3</div>
+    <div class="card-title-g"><div class="card-title">The Four Propagation Rules</div><div class="card-sub">How uncertainties carry through each type of calculation</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="body">Every calculation in your IA uses one (or more) of these four operations. Each has a specific rule for how uncertainty travels through it.</p>
+
+    <h3 class="sec">Rule 1: Addition and Subtraction</h3>
+    <div class="box formula">
+      <div class="lbl">Rule: Add the ABSOLUTE uncertainties</div>
+      <p>If your calculation is <code>Result = A + B</code> or <code>Result = A - B</code></p>
+      <p>Then: <code>Absolute uncertainty of Result = absolute uncertainty of A + absolute uncertainty of B</code></p>
+    </div>
+    <div class="step">
+      <div class="step-num">Worked Example: Temperature change</div>
+      <p>Initial temperature = 22.0 +/- 0.5 degrees C<br>Final temperature = 35.5 +/- 0.5 degrees C<br>Change in temperature = 35.5 - 22.0 = 13.5 degrees C<br>Uncertainty = 0.5 + 0.5 = <strong>+/- 1.0 degrees C</strong><br>Report: 13.5 +/- 1.0 degrees C</p>
+    </div>
+    <p class="body">This is why temperature change experiments (like enthalpy) have large percentage uncertainties: the absolute uncertainty doubles, and for small temperature changes, the percentage can be very high.</p>
+
+    <div class="calc-box">
+      <h4>Calculator: Addition / Subtraction</h4>
+      <div class="calc-row"><label>Measurement A:</label><input id="as-a" type="number" step="any" placeholder="e.g. 35.5"> <span class="unit">+/-</span> <input id="as-ua" type="number" step="any" placeholder="e.g. 0.5"></div>
+      <div class="calc-row"><label>Measurement B:</label><input id="as-b" type="number" step="any" placeholder="e.g. 22.0"> <span class="unit">+/-</span> <input id="as-ub" type="number" step="any" placeholder="e.g. 0.5"></div>
+      <div class="calc-row"><label>Operation:</label><select id="as-op" style="font-family:'DM Sans';font-size:.84rem;padding:7px 10px;border:1px solid var(--border);border-radius:6px"><option value="add">A + B</option><option value="sub">A - B</option></select></div>
+      <button onclick="calcAS()" style="font-family:'DM Sans';font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer;margin-top:6px">Calculate</button>
+      <div class="calc-result" id="as-result">Result will appear here</div>
+    </div>
+
+    <hr class="sep">
+
+    <h3 class="sec">Rule 2: Multiplication and Division</h3>
+    <div class="box formula">
+      <div class="lbl">Rule: Add the PERCENTAGE uncertainties</div>
+      <p>If your calculation is <code>Result = A x B</code> or <code>Result = A / B</code></p>
+      <p>Then: <code>% uncertainty of Result = % uncertainty of A + % uncertainty of B</code></p>
+      <p>To get the absolute uncertainty of the result: multiply the percentage uncertainty by the result value and divide by 100.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Worked Example: Concentration from titration</div>
+      <p>Moles of NaOH = concentration x volume = 0.100 mol/dm<sup>3</sup> x 0.02500 dm<sup>3</sup><br>
+      Volume uncertainty: 0.06 cm<sup>3</sup> from pipette. % uncertainty of volume = (0.06/25.00) x 100 = 0.24%<br>
+      Concentration of NaOH (standard solution) assumed exact for this step.<br>
+      Titre volume from burette = 23.45 cm<sup>3</sup> +/- 0.10 cm<sup>3</sup>. % uncertainty = (0.10/23.45) x 100 = 0.43%<br>
+      If calculating unknown concentration = (moles of NaOH / titre volume):<br>
+      Total % uncertainty = 0.24% + 0.43% = <strong>0.67%</strong></p>
+    </div>
+
+    <div class="calc-box">
+      <h4>Calculator: Multiplication / Division</h4>
+      <div class="calc-row"><label>Value A:</label><input id="md-a" type="number" step="any" placeholder="e.g. 25.00"> <span class="unit">% unc:</span> <input id="md-pa" type="number" step="any" placeholder="e.g. 0.24"></div>
+      <div class="calc-row"><label>Value B:</label><input id="md-b" type="number" step="any" placeholder="e.g. 23.45"> <span class="unit">% unc:</span> <input id="md-pb" type="number" step="any" placeholder="e.g. 0.43"></div>
+      <div class="calc-row"><label>Operation:</label><select id="md-op" style="font-family:'DM Sans';font-size:.84rem;padding:7px 10px;border:1px solid var(--border);border-radius:6px"><option value="mul">A x B</option><option value="div">A / B</option></select></div>
+      <button onclick="calcMD()" style="font-family:'DM Sans';font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer;margin-top:6px">Calculate</button>
+      <div class="calc-result" id="md-result">Result will appear here</div>
+    </div>
+
+    <hr class="sep">
+
+    <h3 class="sec">Rule 3: Multiplying by a Constant</h3>
+    <div class="box formula">
+      <div class="lbl">Rule: Multiply the ABSOLUTE uncertainty by the same constant</div>
+      <p>If <code>Result = k x A</code> where k is an exact constant (like a molar mass, or the number 2):</p>
+      <p><code>Absolute uncertainty of Result = k x absolute uncertainty of A</code></p>
+      <p>The percentage uncertainty stays the same.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Worked Example: Calculating moles from mass</div>
+      <p>Mass of CaCO<sub>3</sub> = 2.50 +/- 0.01 g<br>Molar mass of CaCO<sub>3</sub> = 100.09 g/mol (exact constant from periodic table)<br>Moles = 2.50 / 100.09 = 0.02498 mol<br>% uncertainty = (0.01/2.50) x 100 = 0.4%<br>Absolute uncertainty = 0.004 x 0.02498 = <strong>+/- 0.0001 mol</strong><br>Report: 0.0250 +/- 0.0001 mol</p>
+    </div>
+
+    <hr class="sep">
+
+    <h3 class="sec">Rule 4: Exponents (HL ONLY)</h3>
+    <div class="box hl">
+      <div class="lbl">HL only: Powers and roots</div>
+      <p>If <code>Result = A<sup>n</sup></code></p>
+      <p><code>% uncertainty of Result = n x % uncertainty of A</code></p>
+      <p>This applies to square roots (n = 0.5), squares (n = 2), cubes (n = 3), etc.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">Worked Example: Rate law with squared concentration</div>
+      <p>If Rate = k[A]<sup>2</sup> and [A] = 0.100 +/- 0.002 mol/dm<sup>3</sup><br>% uncertainty of [A] = (0.002/0.100) x 100 = 2.0%<br>% uncertainty of [A]<sup>2</sup> = 2 x 2.0% = <strong>4.0%</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 4: FIND YOUR EXPERIMENT -->
+<!-- ============================================================ -->
+<div class="card" id="c4">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--purple-bg);color:var(--purple)">4</div>
+    <div class="card-title-g"><div class="card-title">Find Your Experiment Type</div><div class="card-sub">Click your experiment to see exactly which uncertainties apply and how to propagate them</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="body">Select the type of experiment that is closest to yours. Each scenario shows: what you measure, which equipment uncertainties matter, how to propagate step by step, and how to report the final answer.</p>
+
+    <div class="scenario-nav" id="scnav">
+      <button class="scenario-btn active" onclick="showSc('sc-titr',this)">Titration</button>
+      <button class="scenario-btn" onclick="showSc('sc-enth',this)">Enthalpy / Calorimetry</button>
+      <button class="scenario-btn" onclick="showSc('sc-rate',this)">Reaction Rate (gas / time)</button>
+      <button class="scenario-btn" onclick="showSc('sc-elec',this)">Electrochemistry / Mass Change</button>
+      <button class="scenario-btn" onclick="showSc('sc-colr',this)">Colorimetry / Absorbance</button>
+      <button class="scenario-btn" onclick="showSc('sc-db',this)">Database Investigation</button>
+    </div>
+
+    <!-- TITRATION -->
+    <div class="scenario-panel active" id="sc-titr">
+      <h3 class="sec">Titration Experiments</h3>
+      <p class="body">Acid-base titrations, redox titrations, back titrations. Your DV is typically a volume (titre) from which you calculate concentration, moles, or molar mass.</p>
+
+      <div class="box formula"><div class="lbl">Equipment uncertainties involved</div>
+        <p><strong>Burette:</strong> +/- 0.05 cm<sup>3</sup> per reading, two readings per titre = +/- 0.10 cm<sup>3</sup> per titre<br>
+        <strong>Volumetric pipette:</strong> +/- 0.06 cm<sup>3</sup> (for 25.00 cm<sup>3</sup>)<br>
+        <strong>Volumetric flask:</strong> +/- 0.30 cm<sup>3</sup> (for 250.00 cm<sup>3</sup>) if you made a standard solution<br>
+        <strong>Balance:</strong> +/- 0.001 g if you weighed a primary standard</p>
+      </div>
+
+      <div class="step"><div class="step-num">Step 1: Record raw titres with uncertainty</div>
+        <p>Each titre reading = final burette reading - initial burette reading. Uncertainty per titre = 0.05 + 0.05 = 0.10 cm<sup>3</sup>.<br>Example: 23.45 +/- 0.10 cm<sup>3</sup></p>
+      </div>
+      <div class="step"><div class="step-num">Step 2: Calculate mean titre</div>
+        <p>Use concordant results (within 0.10 cm<sup>3</sup> of each other). If you have 3 concordant titres, the uncertainty of the mean is still +/- 0.10 cm<sup>3</sup> (the equipment uncertainty does not decrease with repeats; what changes is your confidence that you have the right value).</p>
+      </div>
+      <div class="step"><div class="step-num">Step 3: Propagate through concentration calculation</div>
+        <p>Typical calculation: c(unknown) = c(standard) x V(pipette) / V(titre)<br>This is multiplication and division, so add percentage uncertainties:<br>
+        % unc(pipette) = (0.06/25.00) x 100 = 0.24%<br>
+        % unc(titre) = (0.10/23.45) x 100 = 0.43%<br>
+        If c(standard) was made from a primary standard, include its uncertainty too (from balance and volumetric flask).<br>
+        Total % uncertainty = sum of all percentage uncertainties</p>
+      </div>
+      <div class="step"><div class="step-num">Step 4: Convert back to absolute and report</div>
+        <p>If c(unknown) = 0.1067 mol/dm<sup>3</sup> and total % unc = 0.67%:<br>
+        Absolute = 0.0067 x 0.1067 = 0.0007 mol/dm<sup>3</sup><br>
+        Report: <strong>0.1067 +/- 0.0007 mol/dm<sup>3</sup></strong> (or 0.107 +/- 0.001 to appropriate sig figs)</p>
+      </div>
+
+      <div class="box warn"><div class="lbl">Common titration mistakes</div>
+        <p>Forgetting that the burette is read twice (so uncertainty is 0.10, not 0.05). Using a measuring cylinder instead of a pipette for the aliquot and then claiming high precision. Not including the volumetric flask uncertainty when you made your own standard solution.</p>
+      </div>
+    </div>
+
+    <!-- ENTHALPY -->
+    <div class="scenario-panel" id="sc-enth">
+      <h3 class="sec">Enthalpy / Calorimetry Experiments</h3>
+      <p class="body">Heat of reaction, heat of combustion, heat of neutralisation, heat of dissolution. Your DV is typically a temperature change, from which you calculate q = mcT and then enthalpy.</p>
+
+      <div class="box formula"><div class="lbl">Equipment uncertainties involved</div>
+        <p><strong>Thermometer:</strong> +/- 0.5 degrees C per reading (standard), or +/- 0.1 degrees C (digital). Two readings (initial and final), so uncertainty doubles.<br>
+        <strong>Measuring cylinder:</strong> +/- 0.5 or +/- 1 cm<sup>3</sup> (for volume of solution used to calculate mass)<br>
+        <strong>Balance:</strong> +/- 0.01 g or +/- 0.001 g (for mass of solid reactant)</p>
+      </div>
+
+      <div class="step"><div class="step-num">Step 1: Temperature change uncertainty</div>
+        <p>T(initial) = 22.0 +/- 0.5, T(final) = 35.5 +/- 0.5<br>
+        Delta T = 13.5 degrees C. Absolute uncertainty = 0.5 + 0.5 = 1.0 degrees C<br>
+        % uncertainty of Delta T = (1.0/13.5) x 100 = <strong>7.4%</strong><br>
+        Notice how large this is. This is almost always the dominant source of uncertainty in calorimetry.</p>
+      </div>
+      <div class="step"><div class="step-num">Step 2: Propagate through q = mcT</div>
+        <p>m (mass of solution) = 50.0 +/- 0.5 cm<sup>3</sup> (assumed density 1 g/cm<sup>3</sup>, so 50.0 g). % unc = (0.5/50.0) x 100 = 1.0%<br>
+        c (specific heat capacity) = 4.18 J/g/degrees C = exact constant<br>
+        Delta T: % unc = 7.4% (from step 1)<br>
+        Total % uncertainty of q = 1.0% + 7.4% = <strong>8.4%</strong></p>
+      </div>
+      <div class="step"><div class="step-num">Step 3: Propagate to enthalpy per mole</div>
+        <p>If you divided q by moles of reactant, and those moles came from weighing 2.50 +/- 0.01 g of solid:<br>
+        % unc(mass) = (0.01/2.50) x 100 = 0.4%<br>
+        Molar mass = exact constant, so no additional uncertainty.<br>
+        Total % uncertainty of enthalpy = 8.4% + 0.4% = <strong>8.8%</strong></p>
+      </div>
+
+      <div class="box warn"><div class="lbl">Key insight for calorimetry</div>
+        <p>The temperature measurement dominates. Your uncertainty from the thermometer (+/- 1.0 degrees C for the change) will almost always dwarf the mass and volume uncertainties. In your evaluation, this is usually your most significant weakness, and using a digital temperature probe is a realistic improvement.</p>
+      </div>
+    </div>
+
+    <!-- RATE -->
+    <div class="scenario-panel" id="sc-rate">
+      <h3 class="sec">Reaction Rate Experiments</h3>
+      <p class="body">Gas collection over time, disappearing cross, colour change timing, mass loss over time. Your DV is typically a volume of gas, a mass loss, or a time measurement.</p>
+
+      <div class="box formula"><div class="lbl">Equipment uncertainties involved</div>
+        <p><strong>Gas syringe:</strong> +/- 1 cm<sup>3</sup><br>
+        <strong>Measuring cylinder (inverted, gas collection):</strong> +/- 0.5 or +/- 1 cm<sup>3</sup><br>
+        <strong>Stopwatch (manual):</strong> +/- 0.3 to 0.5 s (human reaction time, NOT the 0.01 s on the display)<br>
+        <strong>Balance:</strong> +/- 0.01 g (for mass loss method)<br>
+        <strong>Burette / pipette:</strong> for measuring volumes of liquid reactants</p>
+      </div>
+
+      <div class="step"><div class="step-num">Scenario A: Initial rate from gas volume</div>
+        <p>If rate = volume of gas collected / time:<br>
+        Volume = 24 +/- 1 cm<sup>3</sup>. % unc = (1/24) x 100 = 4.2%<br>
+        Time = 30.0 +/- 0.5 s. % unc = (0.5/30.0) x 100 = 1.7%<br>
+        % unc(rate) = 4.2% + 1.7% = <strong>5.9%</strong></p>
+      </div>
+      <div class="step"><div class="step-num">Scenario B: Disappearing cross (1/t as proxy for rate)</div>
+        <p>Time to disappear = 45 +/- 1 s (reaction time uncertainty is larger here: +/- 1 s is reasonable for a subjective endpoint).<br>
+        Rate = 1/t = 1/45 = 0.0222 s<sup>-1</sup><br>
+        % unc = (1/45) x 100 = 2.2%<br>
+        Note: The endpoint is subjective, which is a systematic error you should discuss in your evaluation.</p>
+      </div>
+      <div class="step"><div class="step-num">Scenario C: Mass loss over time</div>
+        <p>Mass reading every 30 seconds. Each reading +/- 0.01 g.<br>
+        Mass loss = initial mass - mass at time t. Absolute unc = 0.01 + 0.01 = 0.02 g.<br>
+        For small mass losses (e.g., 0.15 g), % unc = (0.02/0.15) x 100 = 13.3% (very large!).<br>
+        For larger mass losses (e.g., 1.50 g), % unc = (0.02/1.50) x 100 = 1.3% (acceptable).</p>
+      </div>
+
+      <div class="box warn"><div class="lbl">Rates and uncertainty: the key issue</div>
+        <p>If your measured values are small (small gas volumes, small mass changes, short times), your percentage uncertainties become huge. This is a real methodological issue you should flag in your evaluation. The improvement: extend the measurement time/range, or use a more sensitive instrument.</p>
+      </div>
+    </div>
+
+    <!-- ELECTROCHEMISTRY -->
+    <div class="scenario-panel" id="sc-elec">
+      <h3 class="sec">Electrochemistry / Mass Change Experiments</h3>
+      <p class="body">Electroplating, electrolysis, Faraday's law investigations. Your DV is typically mass deposited or mass lost, from which you calculate moles of electrons or verify Faraday's constant.</p>
+
+      <div class="box formula"><div class="lbl">Equipment uncertainties involved</div>
+        <p><strong>Balance:</strong> +/- 0.001 g (analytical) or +/- 0.01 g (top-pan)<br>
+        <strong>Ammeter / current sensor:</strong> check instrument specs; if not stated, determine experimentally (as in the IB exemplar: record current fluctuation over time and use half-range)<br>
+        <strong>Stopwatch / timer:</strong> +/- 0.5 s (manual) or negligible (datalogger)<br>
+        <strong>Power supply:</strong> may fluctuate; current is not always constant</p>
+      </div>
+
+      <div class="step"><div class="step-num">Step 1: Mass change uncertainty</div>
+        <p>Mass of cathode before = 13.199 +/- 0.001 g<br>
+        Mass of cathode after = 13.211 +/- 0.001 g<br>
+        Mass deposited = 0.012 g. Absolute unc = 0.001 + 0.001 = 0.002 g<br>
+        % unc = (0.002/0.012) x 100 = <strong>16.7%</strong><br>
+        This is extremely high because the mass change is very small relative to the balance precision.</p>
+      </div>
+      <div class="step"><div class="step-num">Step 2: Current uncertainty</div>
+        <p>If current fluctuated between 0.492 A and 0.505 A:<br>
+        Mean = 0.499 A. Uncertainty = (0.505 - 0.492) / 2 = +/- 0.007 A<br>
+        % unc = (0.007/0.499) x 100 = 1.4%</p>
+      </div>
+      <div class="step"><div class="step-num">Step 3: Propagate to theoretical mass (m = ItM/zF)</div>
+        <p>This involves multiplication of I, t, and M, then division by z and F.<br>
+        z and F are exact constants. M is exact (periodic table).<br>
+        % unc(I) = 1.4%, % unc(t) = (0.5/600) x 100 = 0.08%<br>
+        Total % unc(theoretical mass) = 1.4% + 0.08% = <strong>1.5%</strong></p>
+      </div>
+
+      <div class="box warn"><div class="lbl">Key issue in electrochemistry IAs</div>
+        <p>The mass deposited is often very small (0.01 to 0.1 g), making the percentage uncertainty from the balance very large. This is your dominant uncertainty. In your evaluation, suggest: running the experiment longer to deposit more mass, or using an analytical balance (+/- 0.001 g) rather than a top-pan balance (+/- 0.01 g).</p>
+      </div>
+    </div>
+
+    <!-- COLORIMETRY -->
+    <div class="scenario-panel" id="sc-colr">
+      <h3 class="sec">Colorimetry / Absorbance Experiments</h3>
+      <p class="body">Beer-Lambert law, concentration determination by colour, vitamin C degradation, food dye analysis. Your DV is absorbance, from which you determine concentration using a calibration curve.</p>
+
+      <div class="box formula"><div class="lbl">Equipment uncertainties involved</div>
+        <p><strong>Colorimeter:</strong> +/- 0.01 absorbance units (typical)<br>
+        <strong>Volumetric pipette / graduated pipette:</strong> for preparing serial dilutions<br>
+        <strong>Volumetric flask:</strong> for making standard solutions<br>
+        <strong>Balance:</strong> for weighing solutes</p>
+      </div>
+
+      <div class="step"><div class="step-num">Step 1: Absorbance reading uncertainty</div>
+        <p>Each absorbance reading has an instrument uncertainty of +/- 0.01 Abs.<br>
+        For low absorbance values (e.g., 0.05), % unc = (0.01/0.05) x 100 = 20% (very large!).<br>
+        For higher values (e.g., 0.80), % unc = (0.01/0.80) x 100 = 1.25% (much better).<br>
+        This is why you should work in the absorbance range of roughly 0.1 to 1.0.</p>
+      </div>
+      <div class="step"><div class="step-num">Step 2: Calibration curve uncertainty</div>
+        <p>Your calibration curve introduces additional uncertainty. Report the R<sup>2</sup> value. If R<sup>2</sup> is less than 0.99, discuss what this means: the calibration is not perfect, so any concentration derived from it has additional imprecision beyond the instrument alone.</p>
+      </div>
+      <div class="step"><div class="step-num">Step 3: Propagate dilution uncertainties</div>
+        <p>If you made serial dilutions, each dilution step adds uncertainty from the pipette and volumetric flask. For 5 dilutions using a 25.00 cm<sup>3</sup> pipette (+/- 0.06 cm<sup>3</sup>) into a 250.00 cm<sup>3</sup> flask (+/- 0.30 cm<sup>3</sup>):<br>
+        Each dilution: % unc = (0.06/25.00 + 0.30/250.00) x 100 = 0.24% + 0.12% = 0.36% per dilution step.<br>
+        These accumulate if you use diluted standards.</p>
+      </div>
+
+      <div class="box warn"><div class="lbl">Colorimetry tip</div>
+        <p>Do not ignore the calibration curve uncertainty. Many students propagate the instrument precision perfectly but then forget that the line of best fit itself is imperfect. The R<sup>2</sup> value is your tool for addressing this.</p>
+      </div>
+    </div>
+
+    <!-- DATABASE -->
+    <div class="scenario-panel" id="sc-db">
+      <h3 class="sec">Database / Secondary Data Investigations</h3>
+      <p class="body">Using published data from databases, textbooks, or the IB data booklet. No physical measurements, so your uncertainties come from the data sources themselves.</p>
+
+      <div class="box formula"><div class="lbl">Where do uncertainties come from in a database investigation?</div>
+        <p><strong>Source variation:</strong> If the same value differs between databases (e.g., two databases give different lattice enthalpy values for LiF), the spread between sources is your uncertainty.<br>
+        <strong>Stated precision:</strong> Uncertainties correspond to the last decimal place (e.g., a value stated as 960.4 kJ/mol has an uncertainty of +/- 0.1 kJ/mol).<br>
+        <strong>Calculated uncertainty:</strong> If you average values from multiple sources, use the range: uncertainty = (max value - min value) / 2.</p>
+      </div>
+
+      <div class="step"><div class="step-num">How to handle it</div>
+        <p>1. State where your data comes from (cite all databases).<br>
+        2. If multiple sources give different values, report the range and use (max - min) / 2 as your uncertainty.<br>
+        3. If only one source is available, state the uncertainty as the last decimal place.<br>
+        4. In your evaluation, discuss the limitation that you cannot verify the experimental conditions under which the published data was collected.</p>
+      </div>
+
+      <div class="box warn"><div class="lbl">The IB exemplar (Example 6) shows this approach</div>
+        <p>The student compared theoretical and experimental lattice enthalpies from multiple databases, calculated percentage differences between sources, and used the range as a measure of reliability. This approach was accepted and received credit for uncertainty treatment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 5: MEAN AND VARIATION -->
+<!-- ============================================================ -->
+<div class="card" id="c5">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--red-bg);color:var(--red)">5</div>
+    <div class="card-title-g"><div class="card-title">Mean, Standard Deviation, or Half-Range?</div><div class="card-sub">Which measure of spread to use and when</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="body">When you have repeated trials, you need to describe how much they vary. There are two common approaches, and you must justify which one you use.</p>
+
+    <table class="eq-table">
+      <tr><th></th><th>Half-range</th><th>Standard deviation</th></tr>
+      <tr><td><strong>Formula</strong></td><td>(max value - min value) / 2</td><td>The formal statistical formula (use your calculator or spreadsheet)</td></tr>
+      <tr><td><strong>When to use</strong></td><td>When you have 3-4 trials (too few for meaningful statistics)</td><td>When you have 5 or more trials</td></tr>
+      <tr><td><strong>What it tells you</strong></td><td>The maximum spread in your data</td><td>A more sophisticated measure of typical spread</td></tr>
+      <tr><td><strong>For error bars</strong></td><td>Error bar = +/- half-range</td><td>Error bar = +/- 1 standard deviation</td></tr>
+    </table>
+
+    <div class="box good"><div class="lbl">Key point for your IA</div>
+      <p>Whichever you use, <strong>state your choice and justify it</strong>. Example: "Half-range was used as the measure of data spread because only three trials were conducted per concentration, which is insufficient for a meaningful standard deviation." This shows the examiner you understand the distinction, which is exactly what the B2 strand looks for.</p>
+    </div>
+
+    <h3 class="sec">Which uncertainty is larger: equipment or data spread?</h3>
+    <p class="body">Often, your data spread (from repeated trials) is larger than your equipment uncertainty. In that case, use the larger of the two for your error bars. If your equipment uncertainty is larger (which happens when measurements are consistent but the instrument is imprecise), use the equipment uncertainty. Always use whichever is larger, as this gives a more honest representation of your actual uncertainty.</p>
+
+    <div class="calc-box">
+      <h4>Calculator: Half-range from 3 trials</h4>
+      <div class="calc-row"><label>Trial 1:</label><input id="hr-a" type="number" step="any" placeholder="e.g. 23.40"></div>
+      <div class="calc-row"><label>Trial 2:</label><input id="hr-b" type="number" step="any" placeholder="e.g. 23.50"></div>
+      <div class="calc-row"><label>Trial 3:</label><input id="hr-c" type="number" step="any" placeholder="e.g. 23.45"></div>
+      <button onclick="calcHR()" style="font-family:'DM Sans';font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer;margin-top:6px">Calculate</button>
+      <div class="calc-result" id="hr-result">Result will appear here</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 6: ERROR BARS & R-SQUARED -->
+<!-- ============================================================ -->
+<div class="card" id="c6">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--accent-s);color:var(--accent)">6</div>
+    <div class="card-title-g"><div class="card-title">Error Bars and R-squared</div><div class="card-sub">How to show uncertainties on your graphs</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">Error bars</h3>
+    <p class="body">Error bars are vertical (and sometimes horizontal) lines on each data point that show the range of uncertainty. They should appear on every graph where you have processed data with a meaningful uncertainty.</p>
+
+    <div class="box formula"><div class="lbl">What to use for error bars</div>
+      <p><strong>Vertical error bars:</strong> The uncertainty of your DV. Use either propagated uncertainty OR half-range/standard deviation from repeated trials, whichever is larger.<br>
+      <strong>Horizontal error bars:</strong> The uncertainty of your IV. Only needed if your IV has significant uncertainty (e.g., if concentration was prepared with imprecise equipment). Often the IV uncertainty is negligible and horizontal error bars are not required.</p>
+    </div>
+
+    <div class="box warn"><div class="lbl">What error bars tell you</div>
+      <ul>
+        <li><strong>Overlapping error bars</strong> between adjacent data points: the difference between those points may not be significant. Discuss this.</li>
+        <li><strong>Non-overlapping error bars:</strong> the difference is likely real and not just due to uncertainty.</li>
+        <li><strong>Error bars that do not overlap with the trendline:</strong> possible outlier or systematic error at that point.</li>
+      </ul>
+    </div>
+
+    <h3 class="sec">R-squared (coefficient of determination)</h3>
+    <p class="body">R<sup>2</sup> tells you how well your trendline fits your data. It ranges from 0 to 1.</p>
+    <table class="eq-table">
+      <tr><th>R<sup>2</sup> value</th><th>What it means</th><th>What to say in your IA</th></tr>
+      <tr><td>0.99 to 1.00</td><td>Excellent fit</td><td>"The R<sup>2</sup> value of 0.995 indicates that 99.5% of the variance in [DV] is explained by [IV], supporting a strong [linear/exponential/etc.] relationship."</td></tr>
+      <tr><td>0.95 to 0.99</td><td>Good fit</td><td>Discuss the fit and note minor scatter; mention possible sources of the remaining variance.</td></tr>
+      <tr><td>0.80 to 0.95</td><td>Moderate fit</td><td>The model explains most but not all of the variation. Consider whether a different model (non-linear?) fits better, and discuss sources of scatter.</td></tr>
+      <tr><td>Below 0.80</td><td>Weak fit</td><td>Do NOT call this "strong." Discuss limitations. Consider whether your variables have the relationship you assumed.</td></tr>
+    </table>
+
+    <div class="box bad"><div class="lbl">Common mistake</div>
+      <p>"The R<sup>2</sup> value of 0.72 confirms a strong linear relationship." No, it does not. It means 28% of the variance is unexplained. Be honest about what your R<sup>2</sup> value tells you.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PART 7: REPORTING & LINKING TO CONCLUSION -->
+<!-- ============================================================ -->
+<div class="card" id="c7">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--blue-bg);color:var(--blue)">7</div>
+    <div class="card-title-g"><div class="card-title">Reporting Uncertainties and Linking to Your Conclusion</div><div class="card-sub">The final step that most students forget</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">How to report your final result</h3>
+    <div class="box good"><div class="lbl">The correct format</div>
+      <p><strong>Result = value +/- absolute uncertainty (units)</strong><br>
+      Example: "The enthalpy of neutralisation was determined to be -56.2 +/- 4.9 kJ/mol, with a percentage uncertainty of 8.8%."<br><br>
+      The absolute uncertainty should have the same number of decimal places as your result. Round the uncertainty to 1 significant figure, then round the result to match.</p>
+    </div>
+
+    <h3 class="sec">Percentage error vs percentage uncertainty</h3>
+    <table class="eq-table">
+      <tr><th></th><th>Percentage uncertainty</th><th>Percentage error</th></tr>
+      <tr><td><strong>Formula</strong></td><td>(absolute uncertainty / measured value) x 100</td><td>(|your value - literature value| / literature value) x 100</td></tr>
+      <tr><td><strong>What it tells you</strong></td><td>The precision of your measurement (how spread out your values could be)</td><td>The accuracy of your measurement (how far off you are from the accepted value)</td></tr>
+      <tr><td><strong>When to use</strong></td><td>In your data processing (Section 4)</td><td>In your conclusion (Section 5), when comparing to literature</td></tr>
+    </table>
+
+    <h3 class="sec">The critical connection: uncertainties in your conclusion</h3>
+    <p class="body">The IB clarification explicitly states: "A conclusion that is fully consistent requires the interpretation of processed data <strong>including associated uncertainties</strong>." This means you cannot reach the 5-6 band for Criterion C unless you discuss uncertainties in your conclusion.</p>
+
+    <div class="box formula"><div class="lbl">What to write in your conclusion about uncertainties</div>
+      <p>Compare your percentage uncertainty to your percentage error:</p>
+      <ul>
+        <li><strong>If % uncertainty > % error:</strong> "The percentage error (3.2%) falls within the percentage uncertainty (8.8%), suggesting that the discrepancy between my result and the literature value can be accounted for by random errors in measurement. The result is therefore consistent with the accepted value within experimental uncertainty."</li>
+        <li><strong>If % error > % uncertainty:</strong> "The percentage error (15.3%) exceeds the percentage uncertainty (8.8%), indicating that random measurement errors alone cannot account for the discrepancy. This suggests the presence of systematic errors, such as heat loss to the surroundings, which would systematically lower the measured temperature change."</li>
+      </ul>
+    </div>
+
+    <div class="box warn"><div class="lbl">This is the step most students miss</div>
+      <p>Many students calculate uncertainties beautifully in their data processing but then never mention them again. If your conclusion does not reference your uncertainty values, you have done the hard work for nothing. The examiner needs to see that your propagated uncertainties informed your interpretation of the results.</p>
+    </div>
+
+    <h3 class="sec">Quick reference: the full uncertainty workflow</h3>
+    <div class="step"><div class="step-num">1. Record</div><p>State equipment uncertainties in your apparatus list and data table headers.</p></div>
+    <div class="step"><div class="step-num">2. Propagate</div><p>Show at least one worked example propagating through your calculations using the rules from Section 3.</p></div>
+    <div class="step"><div class="step-num">3. Visualise</div><p>Add error bars to your graphs. Report R<sup>2</sup> for trendlines.</p></div>
+    <div class="step"><div class="step-num">4. Report</div><p>State your final result as value +/- uncertainty with percentage uncertainty.</p></div>
+    <div class="step"><div class="step-num">5. Interpret</div><p>In your conclusion, compare percentage uncertainty to percentage error. Discuss whether your results are reliable and what the uncertainties mean.</p></div>
+    <div class="step"><div class="step-num">6. Evaluate</div><p>In your evaluation, identify which source of uncertainty was dominant and suggest realistic improvements to reduce it.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  IB Chemistry IA Uncertainties Guide, aligned with the IB Chemistry Guide (First Assessment 2025). For formative use only.
+</div>
+
+</div><!-- /content -->
+
+<script>
+function tog(hdr){hdr.closest('.card').classList.toggle('collapsed')}
+function showSc(id,btn){
+  document.querySelectorAll('.scenario-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcAS(){
+  const a=parseFloat(document.getElementById('as-a').value),ua=parseFloat(document.getElementById('as-ua').value);
+  const b=parseFloat(document.getElementById('as-b').value),ub=parseFloat(document.getElementById('as-ub').value);
+  const op=document.getElementById('as-op').value;
+  if([a,ua,b,ub].some(isNaN)){document.getElementById('as-result').textContent='Please fill in all fields';return}
+  const res=op==='add'?a+b:a-b;
+  const unc=ua+ub;
+  const pct=(unc/Math.abs(res))*100;
+  document.getElementById('as-result').innerHTML=
+    `Result = ${res.toFixed(4)} +/- ${unc.toFixed(4)}<br>Percentage uncertainty = ${pct.toFixed(2)}%`;
+}
+
+function calcMD(){
+  const a=parseFloat(document.getElementById('md-a').value),pa=parseFloat(document.getElementById('md-pa').value);
+  const b=parseFloat(document.getElementById('md-b').value),pb=parseFloat(document.getElementById('md-pb').value);
+  const op=document.getElementById('md-op').value;
+  if([a,pa,b,pb].some(isNaN)){document.getElementById('md-result').textContent='Please fill in all fields';return}
+  const res=op==='mul'?a*b:a/b;
+  const totalPct=pa+pb;
+  const absUnc=(totalPct/100)*Math.abs(res);
+  document.getElementById('md-result').innerHTML=
+    `Result = ${res.toFixed(6)}<br>Total % uncertainty = ${pa.toFixed(2)}% + ${pb.toFixed(2)}% = ${totalPct.toFixed(2)}%<br>Absolute uncertainty = +/- ${absUnc.toFixed(6)}`;
+}
+
+function calcHR(){
+  const a=parseFloat(document.getElementById('hr-a').value);
+  const b=parseFloat(document.getElementById('hr-b').value);
+  const c=parseFloat(document.getElementById('hr-c').value);
+  if([a,b,c].some(isNaN)){document.getElementById('hr-result').textContent='Please fill in all fields';return}
+  const vals=[a,b,c];
+  const mean=vals.reduce((s,v)=>s+v,0)/3;
+  const hr=(Math.max(...vals)-Math.min(...vals))/2;
+  const pct=(hr/Math.abs(mean))*100;
+  document.getElementById('hr-result').innerHTML=
+    `Mean = ${mean.toFixed(4)}<br>Half-range = (${Math.max(...vals).toFixed(4)} - ${Math.min(...vals).toFixed(4)}) / 2 = +/- ${hr.toFixed(4)}<br>Percentage uncertainty = ${pct.toFixed(2)}%<br>Report: ${mean.toFixed(4)} +/- ${hr.toFixed(4)}`;
+}
+</script>
+</body>
+</html>

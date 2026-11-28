@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Now — Friday, April 17th, 2026 — G12 Chemistry</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #212121;
+            line-height: 1.5;
+        }
+
+        .slide {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            padding: 40px 50px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .date-header {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1F4E79;
+            margin-bottom: 6px;
+        }
+
+        .meta-line {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #D6E4F0;
+        }
+
+        .meta-line strong { color: #1F4E79; }
+
+        .do-now-box {
+            background: linear-gradient(135deg, #1F4E79 0%, #1a3a5c 100%);
+            color: #fff;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .do-now-label {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .do-now-text {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .do-now-steps {
+            margin-top: 15px;
+            padding-left: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .do-now-steps li {
+            counter-increment: step;
+            padding: 6px 0;
+            font-size: 19px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .do-now-steps li::before {
+            content: counter(step);
+            background: rgba(255,255,255,0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Reflection prompts */
+        .reflection-section {
+            margin-bottom: 30px;
+        }
+
+        .reflection-section h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1F4E79;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #D6E4F0;
+        }
+
+        .reflection-prompt {
+            background: #f8fafb;
+            border: 2px solid #D6E4F0;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+        }
+
+        .reflection-prompt h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1F4E79;
+            margin-bottom: 6px;
+        }
+
+        .reflection-prompt p {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .reflection-prompt ol {
+            padding-left: 22px;
+            margin-top: 8px;
+            font-size: 15px;
+            color: #444;
+        }
+
+        .reflection-prompt ol li {
+            padding: 3px 0;
+        }
+
+        /* Warning box for Set 3 */
+        .warning-box {
+            background: #FFF3E0;
+            border: 3px solid #E65100;
+            border-radius: 12px;
+            padding: 22px 28px;
+            margin-bottom: 30px;
+        }
+
+        .warning-box h3 {
+            color: #E65100;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .warning-box p {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .quiet-box {
+            background: #FCE4EC;
+            border: 3px solid #AD1457;
+            border-radius: 12px;
+            padding: 20px 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .quiet-box p {
+            font-size: 20px;
+            font-weight: 700;
+            color: #880E4F;
+        }
+
+        /* Set links reference */
+        .links-ref {
+            background: #ECEFF1;
+            border: 2px solid #90A4AE;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 30px;
+        }
+
+        .links-ref h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #37474F;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .links-ref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .links-ref-grid a {
+            display: block;
+            padding: 8px 14px;
+            background: #fff;
+            border-radius: 6px;
+            color: #1F4E79;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .links-ref-grid a:hover { background: #E3F2FD; }
+
+        .set3-section {
+            background: #FFF8E1;
+            border: 2px solid #F9A825;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 30px;
+        }
+
+        .set3-section h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #E65100;
+            margin-bottom: 12px;
+        }
+
+        .set3-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .set3-grid a {
+            display: block;
+            padding: 10px 14px;
+            background: #fff;
+            border: 1px solid #FFE082;
+            border-radius: 6px;
+            color: #E65100;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .set3-grid a:hover { background: #FFF3E0; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: #f8fafb;
+            border: 2px solid #D6E4F0;
+            border-radius: 8px;
+            padding: 18px 22px;
+        }
+
+        .info-card h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1F4E79;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .info-card p, .info-card ul {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+        }
+
+        .info-card ul li {
+            padding: 3px 0;
+        }
+
+        .needs-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .needs-list li {
+            background: #E3F2FD;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1F4E79;
+        }
+
+        .teacher-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 4px solid #C62828;
+        }
+
+        .teacher-banner {
+            background: #C62828;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-note {
+            background: #FFEBEE;
+            border-left: 4px solid #C62828;
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .teacher-note strong { color: #C62828; }
+
+        .teacher-checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .teacher-checklist li {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .teacher-checklist li::before {
+            content: '\2610';
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        @media print {
+            .slide { box-shadow: none; padding: 20px; }
+            .teacher-section { page-break-before: always; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 20px; }
+            .date-header { font-size: 24px; }
+            .do-now-text { font-size: 18px; }
+            .do-now-steps li { font-size: 16px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .links-ref-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+
+        <!-- DATE & PERIOD -->
+        <div class="date-header">Friday, April 17th, 2026</div>
+        <div class="meta-line">
+            <strong>Period 3</strong> &nbsp;&middot;&nbsp; Room T207 &nbsp;&middot;&nbsp; Grade 12 Chemistry &nbsp;&middot;&nbsp; Covered by <strong>Ms MaryAnn Godkin</strong>
+        </div>
+
+        <!-- QUIET NOTICE -->
+        <div class="quiet-box">
+            <p>This room is shared with the ESS class. Keep your voice down and do not disrupt the other class.</p>
+        </div>
+
+        <!-- DO NOW -->
+        <div class="do-now-box">
+            <div class="do-now-label">Do Now</div>
+            <div class="do-now-text">
+                Open your notebook. Today you are <strong>critically reflecting</strong> on mistakes you made in Paper 1 and Paper 2 (Set 4).
+            </div>
+            <ol class="do-now-steps">
+                <li>Open RevisionVillage and review your completed Paper 1 and Paper 2 answers</li>
+                <li>In your <strong>notebook</strong>, write down every question you got wrong or were unsure about</li>
+                <li>For each mistake, write down: what went wrong, why, and the correct approach</li>
+                <li>Identify your weakest topic areas and note them at the end</li>
+            </ol>
+        </div>
+
+        <!-- SET 3 WARNING -->
+        <div class="warning-box">
+            <h3>Today is the deadline for Set 3!</h3>
+            <p>If you have <strong>not completed Set 3</strong>, you must finish it <strong>today</strong>. Complete Set 3 first, then move on to your Set 4 reflection.</p>
+        </div>
+
+        <!-- REFLECTION PROMPTS -->
+        <div class="reflection-section">
+            <h2>Reflection Guide &mdash; Write This in Your Notebook</h2>
+
+            <div class="reflection-prompt">
+                <h3>Step 1: Review Your Answers</h3>
+                <p>Open your completed Set 4 Paper 1 and Paper 2 on RevisionVillage. Go through every question one by one. Mark which ones you got wrong or guessed on.</p>
+            </div>
+
+            <div class="reflection-prompt">
+                <h3>Step 2: Error Log</h3>
+                <p>For each incorrect or uncertain question, write in your notebook:</p>
+                <ol>
+                    <li><strong>Question number</strong> and paper (e.g. "Paper 1A, Q12")</li>
+                    <li><strong>What I wrote</strong> &mdash; your original answer or approach</li>
+                    <li><strong>What went wrong</strong> &mdash; did you misread the question, forget a concept, make a calculation error, or run out of time?</li>
+                    <li><strong>Correct answer &amp; method</strong> &mdash; write out the full correct solution</li>
+                </ol>
+            </div>
+
+            <div class="reflection-prompt">
+                <h3>Step 3: Pattern Analysis</h3>
+                <p>At the end of your error log, write a short summary: What are the 2&ndash;3 topic areas or question types where you lost the most marks? What specific action will you take to improve in those areas before the exam?</p>
+            </div>
+        </div>
+
+        <!-- LINKS REFERENCE (for review) -->
+        <div class="links-ref">
+            <h3>Set 4 Links &mdash; For Reviewing Your Answers</h3>
+            <div class="links-ref-grid">
+                <a href="https://www.revisionvillage.com/assessments/cmnwreo2600zdsa0h199xbd9n" target="_blank">HL Paper 1</a>
+                <a href="https://www.revisionvillage.com/assessments/cmnws32cv00y4oa0hn383gf86" target="_blank">SL Paper 1</a>
+                <a href="https://www.revisionvillage.com/assessments/cmnwrgxbz00wroa0hjdt9sxjw" target="_blank">HL Paper 2</a>
+                <a href="https://www.revisionvillage.com/assessments/cmnws46o50110sa0hrets1b6g" target="_blank">SL Paper 2</a>
+            </div>
+        </div>
+
+        <!-- SET 3 CATCH-UP LINKS -->
+        <div class="set3-section">
+            <h3>Still need to finish Set 3? Today is the deadline &mdash; here are the links:</h3>
+            <div class="set3-grid">
+                <a href="https://www.revisionvillage.com/assessments/cmno7e4n300m1o70ic6d159xv" target="_blank">HL Paper 1A + 1B (Set 3)</a>
+                <a href="https://www.revisionvillage.com/assessments/cmno7ieyg00m4o70i23twrrqt" target="_blank">SL Paper 1A + 1B (Set 3)</a>
+                <a href="https://www.revisionvillage.com/assessments/cmnqu4jr5008qlf0grogvn2y7" target="_blank">HL Paper 2 (Set 3)</a>
+                <a href="https://www.revisionvillage.com/assessments/cmnqu8p0r0090qk0h9uss3i8c" target="_blank">SL Paper 2 (Set 3)</a>
+            </div>
+        </div>
+
+        <!-- INFO GRID -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Essential Question</h3>
+                <p>What are my weakest areas, and how can I turn my mistakes into learning opportunities before the real exam?</p>
+            </div>
+            <div class="info-card">
+                <h3>Key Focus</h3>
+                <p>Critical self-reflection. This is not about the score &mdash; it's about understanding <em>why</em> you lost marks and fixing those gaps.</p>
+            </div>
+            <div class="info-card">
+                <h3>Agenda</h3>
+                <ul>
+                    <li>Do Now &mdash; open notebook and RevisionVillage (2 min)</li>
+                    <li>Review and log errors from Paper 1 (15 min)</li>
+                    <li>Review and log errors from Paper 2 (15 min)</li>
+                    <li>Write pattern analysis summary (10 min)</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Homework</h3>
+                <p>Finish your reflection if not completed in class. Use your error log to guide your revision over the weekend.</p>
+            </div>
+        </div>
+
+        <!-- THINGS YOU'LL NEED -->
+        <ul class="needs-list">
+            <li>Laptop (to view answers on RevisionVillage)</li>
+            <li>Notebook and pen</li>
+            <li>Data booklet (for checking solutions)</li>
+            <li>Calculator (for reworking problems)</li>
+        </ul>
+
+        <!-- ===== TEACHER COVER NOTES ===== -->
+        <div class="teacher-section">
+            <div class="teacher-banner">Cover Teacher Notes &mdash; Ms MaryAnn Godkin</div>
+
+            <div class="teacher-note">
+                <strong>Overview:</strong> Today is a <strong>critical reflection</strong> lesson. Students review their Set 4 Paper 1 and Paper 2 answers on RevisionVillage, then write a detailed error log and pattern analysis <strong>in their notebooks by hand</strong>. This is not a new paper &mdash; they are learning from their mistakes.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Shared room:</strong> This lesson is combined in the same room as the ESS class. Please ensure Chemistry students are <strong>quiet</strong> and do not disrupt the ESS lesson. Remind them firmly if needed.
+            </div>
+
+            <div class="teacher-note">
+                <strong>What students should be doing:</strong> Laptop open to RevisionVillage (reviewing their completed papers), notebook open, writing down their mistakes and corrections. If a student is just scrolling or not writing anything, prompt them to start their error log.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Set 3 deadline:</strong> Today is the last day to complete Set 3. Any student who has not finished Set 3 should do that <strong>first</strong> before starting their reflection.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Samuel Decobert (NB):</strong> Please check with Samuel Decobert specifically &mdash; he must have finished Set 3 by today. Confirm with him.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Students who haven't done Paper 1 or Paper 2 yet:</strong> If a student hasn't completed Set 4 Paper 1 or Paper 2, they should do the papers first (using the links on the page), then reflect on whatever they have completed.
+            </div>
+
+            <div class="teacher-note">
+                <strong>No digital submission:</strong> The reflection is written in their physical notebooks. There is nothing to submit online. Mr Lee will check notebooks when he returns.
+            </div>
+
+            <ul class="teacher-checklist">
+                <li>Project this page on the board when students arrive</li>
+                <li>Remind students this is a <strong>shared room</strong> &mdash; keep quiet, do not disrupt ESS</li>
+                <li>Ensure students have their notebooks out and are writing (not just browsing)</li>
+                <li>Check with <strong>Samuel Decobert</strong> &mdash; has he completed Set 3?</li>
+                <li>If students say they haven't done Paper 1 or Paper 2 yet, direct them to the links on this page to complete them first</li>
+                <li>Circulate to check students are genuinely reflecting (writing error logs, not just scrolling)</li>
+                <li>No additional materials or preparation needed</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

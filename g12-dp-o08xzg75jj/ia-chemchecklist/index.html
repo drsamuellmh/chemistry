@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry IA Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --border: #d4d0c8;
+    --text: #2c2a25;
+    --text-muted: #6b6760;
+    --accent: #1a5f3a;
+    --accent-light: #e8f2ec;
+    --band-low: #c4815c;
+    --band-low-bg: #fdf1eb;
+    --band-mid: #b8963e;
+    --band-mid-bg: #fdf8eb;
+    --band-high: #1a5f3a;
+    --band-high-bg: #e8f2ec;
+    --status-missing: #9e3a3a;
+    --status-missing-bg: #fdeaea;
+    --status-incomplete: #c4815c;
+    --status-incomplete-bg: #fdf1eb;
+    --status-reasonable: #b8963e;
+    --status-reasonable-bg: #fdf8eb;
+    --status-good: #1a5f3a;
+    --status-good-bg: #e8f2ec;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    body { background: white; font-size: 9pt; line-height: 1.4; }
+    .header { position: static; background: white; border-bottom: 2px solid #000; padding: 8pt 0; }
+    .header-inner { padding: 0; }
+    .header h1 { font-size: 14pt; color: #000; }
+    .header p { font-size: 8pt; color: #333; }
+    .toolbar { display: none !important; }
+    .main { padding: 0; margin-top: 0; }
+    .section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt; border: 1px solid #999; box-shadow: none; }
+    .section-header { padding: 6pt 10pt; }
+    .section-title { font-size: 11pt; }
+    .section-subtitle { font-size: 8pt; }
+    .status-badge { border: 1px solid #999; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .checklist-row { padding: 4pt 10pt; border-bottom: 1px solid #ddd; }
+    .checklist-row:last-child { border-bottom: none; }
+    .band-tag { border: 1px solid #999; font-size: 7pt; padding: 1pt 4pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .criterion-ref { font-size: 7pt; }
+    .checkbox-custom { border: 1.5px solid #000 !important; width: 14px; height: 14px; }
+    input[type="checkbox"]:checked + .checkbox-custom { background: #000 !important; }
+    input[type="checkbox"]:checked + .checkbox-custom::after { border-color: white !important; }
+    .legend { break-inside: avoid; }
+    .progress-section { display: none; }
+    .student-info { break-inside: avoid; }
+  }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 14px; }
+
+  .header-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .header-icon svg { width: 20px; height: 20px; }
+
+  .header h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .header p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; }
+
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover { background: var(--bg); border-color: #b0aca4; }
+
+  .btn-accent {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .btn-accent:hover { background: #144d2e; }
+
+  .btn svg { width: 15px; height: 15px; }
+
+  .btn-danger {
+    color: var(--status-missing);
+    border-color: #e0b0b0;
+  }
+  .btn-danger:hover { background: var(--status-missing-bg); }
+
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    margin-top: 8px;
+  }
+
+  /* STUDENT INFO */
+  .student-info {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .student-info h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .info-grid input {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .info-grid input:focus { border-color: var(--accent); }
+  .info-grid input::placeholder { color: #a8a39c; }
+
+  /* LEGEND */
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .legend h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+
+  .legend-band {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .legend-band.low { background: var(--band-low-bg); color: var(--band-low); }
+  .legend-band.mid { background: var(--band-mid-bg); color: var(--band-mid); }
+  .legend-band.high { background: var(--band-high-bg); color: var(--band-high); }
+
+  .legend-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .legend-status-item {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .legend-status-item.missing { background: var(--status-missing-bg); color: var(--status-missing); }
+  .legend-status-item.incomplete { background: var(--status-incomplete-bg); color: var(--status-incomplete); }
+  .legend-status-item.reasonable { background: var(--status-reasonable-bg); color: var(--status-reasonable); }
+  .legend-status-item.good { background: var(--status-good-bg); color: var(--status-good); }
+
+  /* PROGRESS */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .progress-section h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+
+  .progress-bars { display: flex; flex-direction: column; gap: 10px; }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    width: 160px;
+    flex-shrink: 0;
+    color: var(--text);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: #eae7e0;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.4s ease, background 0.4s ease;
+    width: 0%;
+    background: var(--status-missing);
+  }
+
+  .progress-pct {
+    font-size: 0.78rem;
+    font-weight: 600;
+    width: 40px;
+    text-align: right;
+    color: var(--text-muted);
+  }
+
+  /* SECTIONS */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .section-header:hover { background: #faf9f6; }
+
+  .section-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-number {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title-group { display: flex; flex-direction: column; }
+
+  .section-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .section-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .status-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .status-badge.missing { background: var(--status-missing-bg); color: var(--status-missing); }
+  .status-badge.incomplete { background: var(--status-incomplete-bg); color: var(--status-incomplete); }
+  .status-badge.reasonable { background: var(--status-reasonable-bg); color: var(--status-reasonable); }
+  .status-badge.good { background: var(--status-good-bg); color: var(--status-good); }
+
+  .collapse-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .section.collapsed .collapse-icon { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+
+  .section-body { padding: 0; }
+
+  /* SUB-SECTION HEADERS */
+  .subsection-header {
+    padding: 10px 20px;
+    background: #faf9f6;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .subsection-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .subsection-criterion {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  /* CHECKLIST ROWS */
+  .checklist-row {
+    padding: 10px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid #f0ede7;
+    transition: background 0.1s;
+  }
+
+  .checklist-row:last-child { border-bottom: none; }
+  .checklist-row:hover { background: #fdfcfa; }
+  .checklist-row.checked { background: #f8faf8; }
+  .checklist-row.checked .checklist-text { color: var(--text-muted); }
+
+  /* CUSTOM CHECKBOX */
+  .checkbox-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .checkbox-wrapper input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .checkbox-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #c0bbb3;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+  }
+
+  .checkbox-custom:hover { border-color: var(--accent); }
+
+  input[type="checkbox"]:checked + .checkbox-custom {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  input[type="checkbox"]:checked + .checkbox-custom::after {
+    content: '';
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-top: -2px;
+  }
+
+  .checklist-content {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .checklist-text {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .checklist-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .band-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .band-tag.low { background: var(--band-low-bg); color: var(--band-low); }
+  .band-tag.mid { background: var(--band-mid-bg); color: var(--band-mid); }
+  .band-tag.high { background: var(--band-high-bg); color: var(--band-high); }
+
+  .criterion-ref {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    background: #f0ede7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 24px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .info-grid { grid-template-columns: 1fr; }
+    .checklist-content { flex-direction: column; gap: 4px; }
+    .checklist-meta { justify-content: flex-start; }
+    .main { padding: 14px; }
+    .progress-label { width: 100px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h1>IB Chemistry IA Checklist</h1>
+        <p>Scientific Investigation: Report Structure &amp; Rubric Alignment</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" onclick="expandAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+        Expand All
+      </button>
+      <button class="btn" onclick="collapseAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 14l5-5 5 5"/></svg>
+        Collapse All
+      </button>
+      <button class="btn btn-danger" onclick="resetAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+        Reset
+      </button>
+      <button class="btn btn-accent" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- Student Info -->
+  <div class="student-info">
+    <h2>Student Information</h2>
+    <div class="info-grid">
+      <input type="text" placeholder="Student name">
+      <input type="text" placeholder="Candidate code (e.g. xyz123)">
+      <input type="text" placeholder="Investigation title">
+      <input type="text" placeholder="SL or HL">
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <h2>How to Read This Checklist</h2>
+    <div class="legend-grid">
+      <div class="legend-band low"><strong>Baseline</strong>: Needed for the 1-2 band</div>
+      <div class="legend-band mid"><strong>Developing</strong>: Needed for the 3-4 band</div>
+      <div class="legend-band high"><strong>Accomplished</strong>: Needed for the 5-6 band</div>
+    </div>
+    <div class="legend-status">
+      <span class="legend-status-item missing">MISSING: 0% checked</span>
+      <span class="legend-status-item incomplete">INCOMPLETE: under 50%</span>
+      <span class="legend-status-item reasonable">REASONABLE: 50-79%</span>
+      <span class="legend-status-item good">GOOD: 80%+</span>
+    </div>
+  </div>
+
+  <!-- Progress Overview -->
+  <div class="progress-section">
+    <h2>Overall Progress</h2>
+    <div class="progress-bars">
+      <div class="progress-row">
+        <span class="progress-label">A: Research Design</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-a"></div></div>
+        <span class="progress-pct" id="pct-a">0%</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">B: Data Analysis</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-b"></div></div>
+        <span class="progress-pct" id="pct-b">0%</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">C: Conclusion</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-c"></div></div>
+        <span class="progress-pct" id="pct-c">0%</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">D: Evaluation</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-d"></div></div>
+        <span class="progress-pct" id="pct-d">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 1: INTRODUCTION / BACKGROUND ========== -->
+  <div class="section" id="section-1" data-criteria="a">
+    <div class="section-header" onclick="toggleSection('section-1')">
+      <div class="section-header-left">
+        <div class="section-number">1</div>
+        <div class="section-title-group">
+          <div class="section-title">Introduction &amp; Background</div>
+          <div class="section-subtitle">Research question, context, and theoretical framework</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-1">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <!-- A1: RQ Context -->
+      <div class="subsection-header">
+        <span class="subsection-title">Research Question &amp; Context</span>
+        <span class="subsection-criterion">Criterion A1</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Research question is clearly stated at the beginning of the report</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Independent variable and dependent variable are clearly identified with units</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Variables described using appropriate chemical terminology</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Relevance or importance of the investigation is established (why does this matter?)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Background chemistry is described: the relevant phenomena, theory, or principles behind the investigation</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Relevant chemical formulas or equations are included</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Theoretical basis for expected results is explained (what do you predict and why?)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Connection to specific IB Chemistry syllabus concepts is made (e.g., Structure 2.2, Reactivity 2.3)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-1">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Sources are cited for all contextual and theoretical information</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 2: METHODOLOGY ========== -->
+  <div class="section" id="section-2" data-criteria="a">
+    <div class="section-header" onclick="toggleSection('section-2')">
+      <div class="section-header-left">
+        <div class="section-number">2</div>
+        <div class="section-title-group">
+          <div class="section-title">Methodology</div>
+          <div class="section-subtitle">Experimental design, variable control, and procedure</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-2">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <!-- A2: Methodological Considerations -->
+      <div class="subsection-header">
+        <span class="subsection-title">Methodological Considerations</span>
+        <span class="subsection-criterion">Criterion A2</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Method for measuring the independent variable is described</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Method for measuring the dependent variable is described</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">IV levels (range and intervals) are identified with units</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Control variables are identified, with explanation of why they matter and how they are controlled</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Number of trials or repeats is stated and justified (linked to reliability)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Choice of method is justified (why this technique over alternatives?)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Safety, environmental, and/or ethical considerations are addressed</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A2</span></div>
+        </div>
+      </div>
+
+      <!-- A3: Description of Methodology -->
+      <div class="subsection-header">
+        <span class="subsection-title">Procedure Description (Reproducibility)</span>
+        <span class="subsection-criterion">Criterion A3</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Materials and apparatus are listed with precision/uncertainty values (e.g., 25.00 cm3 burette, +/- 0.05 cm3)</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">A3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Step-by-step procedure is described clearly enough for another student to follow</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Method for controlling variables is detailed (not just listed)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Diagram or photograph of experimental setup is included and labelled</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">A3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Preliminary trials are described, or their absence is acknowledged</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-2">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Methodology contains no ambiguities: specific volumes, concentrations, temperatures, and timing are all stated</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">A3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 3: RAW DATA ========== -->
+  <div class="section" id="section-3" data-criteria="b">
+    <div class="section-header" onclick="toggleSection('section-3')">
+      <div class="section-header-left">
+        <div class="section-number">3</div>
+        <div class="section-title-group">
+          <div class="section-title">Raw Data</div>
+          <div class="section-subtitle">Recording, presentation, and qualitative observations</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-3">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="subsection-header">
+        <span class="subsection-title">Data Recording and Communication</span>
+        <span class="subsection-criterion">Criterion B1</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Raw data is presented in properly formatted tables (not screenshots or images)</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">All trials are shown (data for every repeat of every IV level)</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Tables are sequentially numbered with clear, descriptive titles</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Column headers include variable names and units</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Significant figures are consistent and appropriate for the measuring equipment used</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Uncertainties of measuring equipment are recorded in the data tables (e.g., +/- values in headers)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-3">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Qualitative observations are recorded where relevant (colour changes, precipitate formation, etc.)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 4: DATA PROCESSING ========== -->
+  <div class="section" id="section-4" data-criteria="b">
+    <div class="section-header" onclick="toggleSection('section-4')">
+      <div class="section-header-left">
+        <div class="section-number">4</div>
+        <div class="section-title-group">
+          <div class="section-title">Data Processing &amp; Analysis</div>
+          <div class="section-subtitle">Calculations, graphs, uncertainties, and statistical treatment</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-4">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="subsection-header">
+        <span class="subsection-title">Calculations and Processing</span>
+        <span class="subsection-criterion">Criterion B3</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Sample calculations are shown (at least one worked example for each type of calculation)</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Mean values are calculated where multiple trials exist</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Chemical principles and equations are correctly applied in calculations</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Processing directly addresses the research question (not tangential calculations)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">No mathematical errors in calculations</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="subsection-header">
+        <span class="subsection-title">Graphs and Visual Representation</span>
+        <span class="subsection-criterion">Criterion B1 / B3</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Appropriate graph type is selected for the data (scatter, bar, line, etc.)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Graphs have descriptive titles, labelled axes with units, and appropriate scale</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Trendline or line/curve of best fit is added where appropriate, with R2 value</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">B3</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Error bars are shown on graphs where appropriate</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">B2</span></div>
+        </div>
+      </div>
+
+      <div class="subsection-header">
+        <span class="subsection-title">Uncertainty Propagation</span>
+        <span class="subsection-criterion">Criterion B2</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Propagation of uncertainties through calculations is shown (addition/subtraction, multiplication/division)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Variation in data is discussed (spread, outliers identified or excluded with justification)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">B2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-4">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Percentage uncertainty or percentage error is calculated and reported</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">B2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 5: CONCLUSION ========== -->
+  <div class="section" id="section-5" data-criteria="c">
+    <div class="section-header" onclick="toggleSection('section-5')">
+      <div class="section-header-left">
+        <div class="section-number">5</div>
+        <div class="section-title-group">
+          <div class="section-title">Conclusion</div>
+          <div class="section-subtitle">Answering the research question and scientific context</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-5">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="subsection-header">
+        <span class="subsection-title">Conclusion Quality</span>
+        <span class="subsection-criterion">Criterion C1</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">A conclusion is stated that directly answers the research question</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">References specific processed data (values, percentages, trends from Section 4)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Patterns and trends in the data are explained (not just described)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Uses appropriate chemical terminology to explain results</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Uncertainties are considered: does the data reliably support the conclusion?</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Avoids overgeneralization (conclusion stays within scope of the data collected)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Does not claim to "prove" the hypothesis; uses appropriate scientific language</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">C1</span></div>
+        </div>
+      </div>
+
+      <div class="subsection-header">
+        <span class="subsection-title">Scientific Context</span>
+        <span class="subsection-criterion">Criterion C2</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Results are compared to published data, literature values, or accepted theory</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">C2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Results are explained using established chemical principles (not just described)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">C2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Relevant scientific literature is cited with proper references</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">C2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Discrepancies between results and expected values are discussed and explained</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">C2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-5">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Findings are placed within broader chemistry understanding or real-world application</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">C2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 6: EVALUATION ========== -->
+  <div class="section" id="section-6" data-criteria="d">
+    <div class="section-header" onclick="toggleSection('section-6')">
+      <div class="section-header-left">
+        <div class="section-number">6</div>
+        <div class="section-title-group">
+          <div class="section-title">Evaluation</div>
+          <div class="section-subtitle">Weaknesses, limitations, and improvements</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-6">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="subsection-header">
+        <span class="subsection-title">Weaknesses and Limitations</span>
+        <span class="subsection-criterion">Criterion D1</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Methodological weaknesses are identified (not generic "human error")</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">D1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Weaknesses are specific to your experiment, not general to all lab work</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">D1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Equipment and measurement limitations are identified</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">D1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Systematic and random errors are distinguished and explained</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">D1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">The impact of each weakness on the results is explained (how much does it matter, and in what direction?)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">D1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Limitations in scope are discussed (e.g., range of data, assumptions made, confines of the system)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">D1</span></div>
+        </div>
+      </div>
+
+      <div class="subsection-header">
+        <span class="subsection-title">Suggested Improvements</span>
+        <span class="subsection-criterion">Criterion D2</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Realistic improvements are suggested (achievable in a school lab setting)</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">D2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Each improvement directly addresses a specific weakness identified above</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">D2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">The expected impact of each improvement is explained (how would it make the results better?)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">D2</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-6">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Alternative techniques or equipment are suggested where relevant</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">D2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 7: FORMATTING & GENERAL ========== -->
+  <div class="section" id="section-7" data-criteria="gen">
+    <div class="section-header" onclick="toggleSection('section-7')">
+      <div class="section-header-left">
+        <div class="section-number">7</div>
+        <div class="section-title-group">
+          <div class="section-title">Formatting &amp; General Requirements</div>
+          <div class="section-subtitle">Word count, referencing, and presentation</div>
+        </div>
+      </div>
+      <div class="section-header-right">
+        <div class="status-badge missing" id="status-section-7">MISSING</div>
+        <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="subsection-header">
+        <span class="subsection-title">Report Formatting</span>
+        <span class="subsection-criterion">General</span>
+      </div>
+
+      <div class="checklist-row" data-section="section-7">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Report is within the 3,000 word limit (excluding tables, graphs, equations, citations, and bibliography)</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">General</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-7">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">Title, candidate code, group member codes (if applicable), and word count are stated at the start</span>
+          <div class="checklist-meta"><span class="band-tag low">Baseline</span><span class="criterion-ref">General</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-7">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">All tables and figures are referenced in the body text (not just placed without mention)</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">B1</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-7">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">A bibliography is included using a consistent referencing style</span>
+          <div class="checklist-meta"><span class="band-tag mid">Developing</span><span class="criterion-ref">General</span></div>
+        </div>
+      </div>
+
+      <div class="checklist-row" data-section="section-7">
+        <label class="checkbox-wrapper"><input type="checkbox" onchange="updateStatus()"><span class="checkbox-custom"></span></label>
+        <div class="checklist-content">
+          <span class="checklist-text">In-text citations are used for all sourced claims (not just a bibliography at the end)</span>
+          <div class="checklist-meta"><span class="band-tag high">Accomplished</span><span class="criterion-ref">General</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    IB Chemistry IA Checklist, aligned with the IB Chemistry Guide (First Assessment 2025). For formative use only.
+  </div>
+</div>
+
+<script>
+  // Map sections to criteria
+  const criteriaMap = {
+    'section-1': 'a',
+    'section-2': 'a',
+    'section-3': 'b',
+    'section-4': 'b',
+    'section-5': 'c',
+    'section-6': 'd',
+    'section-7': 'gen'
+  };
+
+  function getStatus(pct) {
+    if (pct === 0) return { label: 'MISSING', cls: 'missing' };
+    if (pct < 50) return { label: 'INCOMPLETE', cls: 'incomplete' };
+    if (pct < 80) return { label: 'REASONABLE', cls: 'reasonable' };
+    return { label: 'GOOD', cls: 'good' };
+  }
+
+  function getProgressColor(pct) {
+    if (pct === 0) return 'var(--status-missing)';
+    if (pct < 50) return 'var(--status-incomplete)';
+    if (pct < 80) return 'var(--status-reasonable)';
+    return 'var(--status-good)';
+  }
+
+  function updateStatus() {
+    const sections = ['section-1','section-2','section-3','section-4','section-5','section-6','section-7'];
+    const criteriaTotals = { a: { checked: 0, total: 0 }, b: { checked: 0, total: 0 }, c: { checked: 0, total: 0 }, d: { checked: 0, total: 0 }, gen: { checked: 0, total: 0 } };
+
+    sections.forEach(sid => {
+      const rows = document.querySelectorAll(`.checklist-row[data-section="${sid}"]`);
+      let checked = 0, total = rows.length;
+      rows.forEach(row => {
+        const cb = row.querySelector('input[type="checkbox"]');
+        if (cb.checked) {
+          checked++;
+          row.classList.add('checked');
+        } else {
+          row.classList.remove('checked');
+        }
+      });
+
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      const status = getStatus(pct);
+      const badge = document.getElementById('status-' + sid);
+      badge.textContent = status.label;
+      badge.className = 'status-badge ' + status.cls;
+
+      const crit = criteriaMap[sid];
+      criteriaTotals[crit].checked += checked;
+      criteriaTotals[crit].total += total;
+    });
+
+    // Update progress bars
+    ['a','b','c','d'].forEach(crit => {
+      const data = criteriaTotals[crit];
+      const pct = data.total > 0 ? Math.round((data.checked / data.total) * 100) : 0;
+      const fill = document.getElementById('prog-' + crit);
+      const pctEl = document.getElementById('pct-' + crit);
+      fill.style.width = pct + '%';
+      fill.style.background = getProgressColor(pct);
+      pctEl.textContent = pct + '%';
+    });
+
+    // Save state
+    saveState();
+  }
+
+  function toggleSection(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function expandAll() {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('collapsed'));
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.section').forEach(s => s.classList.add('collapsed'));
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all checkboxes? This cannot be undone.')) return;
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.querySelectorAll('.info-grid input').forEach(inp => inp.value = '');
+    updateStatus();
+  }
+
+  // Local persistence
+  function saveState() {
+    const checkboxes = [];
+    document.querySelectorAll('.checklist-row input[type="checkbox"]').forEach((cb, i) => {
+      checkboxes.push(cb.checked);
+    });
+    const inputs = [];
+    document.querySelectorAll('.info-grid input').forEach(inp => inputs.push(inp.value));
+    try {
+      localStorage.setItem('ia-checklist', JSON.stringify({ checkboxes, inputs }));
+    } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const data = JSON.parse(localStorage.getItem('ia-checklist'));
+      if (!data) return;
+      document.querySelectorAll('.checklist-row input[type="checkbox"]').forEach((cb, i) => {
+        if (data.checkboxes && data.checkboxes[i] !== undefined) cb.checked = data.checkboxes[i];
+      });
+      document.querySelectorAll('.info-grid input').forEach((inp, i) => {
+        if (data.inputs && data.inputs[i] !== undefined) inp.value = data.inputs[i];
+      });
+    } catch(e) {}
+    updateStatus();
+  }
+
+  document.querySelectorAll('.info-grid input').forEach(inp => inp.addEventListener('input', saveState));
+
+  loadState();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Lab Sessions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow lab-notebook column; graph-paper header; timeline as the spine; detail folded into expandable sections. */
+:root{
+  --bg:#fbfcfc; --paper:#ffffff; --fg:#17201f; --muted:#5a6866; --line:#d9e2e0; --grid:#e3eceb;
+  --accent:#0d6a6f; --accent-soft:#e3f1f1; --on-accent:#ffffff;
+  --warn:#b0331f; --warn-soft:#fcebe7; --amber:#94620a; --amber-soft:#fdf2db; --good:#1f7044; --good-soft:#e5f4ea;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1514; --paper:#151d1c; --fg:#e4ecea; --muted:#9aaba8; --line:#2a3634; --grid:#1c2625;
+  --accent:#4cbcc1; --accent-soft:#16302f; --on-accent:#08201f;
+  --warn:#f08a77; --warn-soft:#3a1d18; --amber:#e8b45a; --amber-soft:#33270f; --good:#6fcf98; --good-soft:#16301f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1514; --paper:#151d1c; --fg:#e4ecea; --muted:#9aaba8; --line:#2a3634; --grid:#1c2625;
+  --accent:#4cbcc1; --accent-soft:#16302f; --on-accent:#08201f;
+  --warn:#f08a77; --warn-soft:#3a1d18; --amber:#e8b45a; --amber-soft:#33270f; --good:#6fcf98; --good-soft:#16301f; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-inline:18px;padding-block:0 64px}
+h1,h2,h3{font-family:var(--display);font-stretch:85%;text-wrap:balance;margin:0}
+h2{font-size:1.45rem;font-weight:750;letter-spacing:-.01em}
+h3{font-size:1.08rem;font-weight:700}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* header on graph paper */
+header{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-bottom:1px solid var(--line)}
+header .wrap{padding-block:34px 26px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(2.1rem,7vw,3.2rem);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:.35rem 0 .5rem}
+.lede{font-size:1.08rem;max-width:58ch}
+
+/* now strip */
+.now{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.now-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.now-label{font-family:var(--display);font-stretch:85%;font-weight:750;font-size:1.15rem}
+.now-sub{color:var(--muted);font-size:.95rem}
+.meter{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.meter i{height:10px;border-radius:2px;background:var(--line)}
+.meter i.done{background:var(--accent)}
+.meter i.live{background:var(--amber)}
+.meter-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+
+/* rule */
+.rule{margin-top:28px;border:2px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:16px 18px}
+.rule h2{color:var(--warn);font-size:1.35rem;margin-bottom:6px}
+.rule p{margin:0}
+
+section{margin-top:40px}
+.sec-head{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.step{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--on-accent);background:var(--accent);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center;flex:none;transform:translateY(-3px)}
+
+/* type picker */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.types{grid-template-columns:1fr}}
+.type{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;display:grid;gap:3px;transition:border-color .15s,background .15s}
+.type:hover{border-color:var(--accent)}
+.type[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.type b{font-family:var(--display);font-stretch:85%;font-size:1.05rem}
+.type b span{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.type small{color:var(--muted);font-size:.9rem;line-height:1.35}
+.type-detail{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px}
+.type-detail .rule-line{font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.type-detail ul{margin:6px 0 0;padding-left:20px}
+.type-detail li{margin-bottom:4px}
+.hint{color:var(--muted);font-size:.92rem;margin-top:8px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:12px}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.tl li.past::before{background:var(--accent);border-color:var(--accent)}
+.tl li.current::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+.tl li.gap{padding-bottom:14px}
+.tl li.gap::before{width:10px;height:10px;left:-6px;top:8px;border-style:dashed}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row .body{flex:1;min-width:0}
+.when{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.sn{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:1.1rem;color:var(--accent)}
+.date{font-weight:700}
+.time{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.goal{margin-top:2px}
+.extra{margin-top:5px;font-size:.95rem;background:var(--accent-soft);border-radius:6px;padding:5px 9px;display:inline-block}
+.extra b{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-right:4px}
+.tag{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 6px;color:var(--on-accent);background:var(--accent)}
+.tag.due{background:var(--warn);color:var(--paper)}
+.tag.stop{background:var(--fg);color:var(--bg)}
+.tag.nowtag{background:var(--amber);color:var(--paper)}
+.tick{flex:none;width:26px;height:26px;margin-top:2px;accent-color:var(--accent);cursor:pointer}
+.gapnote{font-style:italic;color:var(--muted);font-size:.95rem}
+
+/* calculator */
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.calc-grid{grid-template-columns:1fr}}
+.calc label{display:grid;gap:4px;font-size:.92rem;color:var(--muted)}
+.calc input{font-family:var(--mono);font-size:1.1rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+.calc input:focus{border-color:var(--accent);outline:none}
+.verdict{margin-top:14px;border-radius:8px;padding:12px 14px;display:grid;gap:4px}
+.verdict .big{font-family:var(--display);font-stretch:85%;font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.verdict.ok{background:var(--good-soft);color:var(--good)}
+.verdict.tight{background:var(--amber-soft);color:var(--amber)}
+.verdict.over{background:var(--warn-soft);color:var(--warn)}
+.verdict p{margin:0;color:var(--fg)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:currentColor;border-radius:5px;max-width:100%}
+
+/* details */
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;font-family:var(--display);font-stretch:85%;font-weight:700;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:1.2rem}
+details[open] summary::after{content:"–"}
+.dbody{padding:0 16px 16px}
+.dbody ol,.dbody ul{margin:0;padding-left:20px}
+.dbody li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--fg);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+td.nowrap{white-space:nowrap}
+.src{font-size:.85rem;color:var(--muted)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.donts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.donts li{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px}
+.donts b{display:block}
+.donts span{color:var(--muted);font-size:.95rem}
+.dl{display:grid;gap:8px}
+.dl-row{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.dl-row .d{font-family:var(--display);font-stretch:85%;font-weight:750}
+.dl-row .left{font-family:var(--mono);font-size:.78rem;border-radius:999px;padding:3px 9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.dl-row .left.soon{background:var(--amber-soft);color:var(--amber)}
+.dl-row .left.past{background:var(--line);color:var(--muted)}
+.dl-row.key{border-color:var(--warn)}
+@media (max-width:480px){.dl-row{grid-template-columns:1fr auto}.dl-row .d{grid-column:1/-1}}
+.logcard{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin-top:14px}
+.logcard p{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Grade 12 Chemistry · Internal Assessment · Dr. Lee</div>
+    <h1>Your 10 IA lab sessions</h1>
+    <p class="lede">Data collection runs from <b>Tue 13 Oct</b> to <b>Fri 30 Oct</b> in T307 (Chem). Mon 2 Nov is for processing. This page is the plan for everyone; your own session log has the milestones for your experiment.</p>
+    <div class="now" aria-live="polite">
+      <div class="now-top"><span class="now-label" id="nowLabel">Session 1 is today</span><span class="now-sub" id="nowSub"></span></div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <div class="meter-cap"><span id="usedCap">0 of 10 hours used</span><span>Mon 2 Nov</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="rule">
+    <h2>10 sessions, then stop.</h2>
+    <p>The IB gives about <b>10 hours of class time for the whole IA</b>, so there is no extra lab time later. If your experiment needs more than these sessions, the plan is too big: fix it in week 1, not on 30 October.</p>
+  </div>
+
+  <section id="schedule">
+    <div class="sec-head"><span class="step">1</span><h2>Schedule and what to do</h2></div>
+    <ol class="tl" id="tl"></ol>
+    <div class="logcard"><span class="step" style="transform:none">i</span><p><b>Your session log</b> has milestones written for your own experiment. Follow it, and fill in one row at the end of every session before you leave the lab.</p></div>
+  </section>
+
+  <section id="deadlines">
+    <div class="sec-head"><span class="step">2</span><h2>Deadlines</h2></div>
+    <div class="dl" id="dl"></div>
+    <p class="src" style="margin:8px 0 0">ManageBac is the final authority for submission times.</p>
+  </section>
+
+  <section id="donts">
+    <div class="sec-head"><span class="step">3</span><h2>What not to do</h2></div>
+    <ul class="donts">
+      <li><b>Don’t arrive without knowing today’s goal.</b><span>Read your session log before you walk in, and start your first run within 10 minutes.</span></li>
+      <li><b>Don’t run one sample at a time while you wait.</b><span>Start the next sample while the current one heats, cools, settles or dries.</span></li>
+      <li><b>Don’t change your method or research question on your own.</b><span>Any change is agreed with Dr. Lee and written down as an amendment.</span></li>
+      <li><b>Don’t write data on scrap paper or your phone to copy later.</b><span>Record raw data straight into your table, with units, as you measure.</span></li>
+      <li><b>Don’t redo a run just because it looks wrong.</b><span>Record it. Anomalies are evidence for your evaluation.</span></li>
+      <li><b>Don’t process data or write your report in lab time.</b><span>Lab time is for data. Process at home and on Mon 2 Nov.</span></li>
+      <li><b>Don’t share raw data or use someone else’s.</b><span>Your research question and raw data must be your own.</span></li>
+      <li><b>Don’t skip the controls in your risk assessment.</b><span>If your method needs the fume hood, goggles or a water bath, use them every run.</span></li>
+      <li><b>Don’t leave your session log blank.</b><span>Fill in your row before you leave. It is part of your Data Collection Record.</span></li>
+      <li><b>Don’t collect new data after Fri 30 Oct, or book extra lab time without approval.</b><span>Extra time needs Dr. Lee’s approval and booking in advance.</span></li>
+    </ul>
+  </section>
+
+  <section id="more">
+    <div class="sec-head"><span class="step">4</span><h2>When you need it</h2></div>
+    <details>
+      <summary>Every session: first and last 5 minutes</summary>
+      <div class="dbody">
+        <p style="margin:0 0 6px"><b>First 5 minutes</b></p>
+        <ol>
+          <li>Check today’s milestone in your session log.</li>
+          <li>Write the date, session number and goal in your notebook.</li>
+          <li>Start your first run within 10 minutes of arriving.</li>
+        </ol>
+        <p style="margin:12px 0 6px"><b>Last 5 minutes</b></p>
+        <ol>
+          <li>Stop collecting. Fill in your session log row.</li>
+          <li>Photograph your notebook pages and back them up.</li>
+          <li>Clean and return your station; label anything you are storing.</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>If you fall behind</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>Tell Dr. Lee the same day</b>, not on 30 October.</li>
+          <li><b>Range before repeats.</b> Measure every IV value at least once before adding more repeats to any one value.</li>
+          <li><b>Cut scope, not care.</b> With Dr. Lee’s agreement, reduce runs rather than rushing measurements.</li>
+          <li>Write your catch-up plan in your session log.</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>What the IB says about the IA</summary>
+      <div class="dbody">
+        <ul>
+          <li>About <b>10 hours</b> of class time is recommended for the <b>whole</b> scientific investigation, SL and HL. That covers explaining the task, working in class, talking with your teacher and progress checks. <span class="src">(Chemistry guide pp. 24, 72–73)</span></li>
+          <li>The IA is <b>20%</b> of your final grade, marked out of 24 on four criteria: Research design, Data analysis, Conclusion, Evaluation. <span class="src">(pp. 67–68, 75)</span></li>
+          <li>The report is <b>3,000 words maximum</b>. Tables, graphs, equations, calculations, references and headers do not count. <span class="src">(p. 73)</span></li>
+          <li>Your research question and your raw data must be your own. Peers can help you collect data; every report is individual. <span class="src">(p. 74)</span></li>
+          <li>Your teacher comments on <b>one draft only</b>. For us that is the 50% draft on Thu 26 Nov. <span class="src">(p. 71)</span></li>
+        </ul>
+        <p class="src" style="margin:10px 0 0">Sources: IB <i>Diploma Programme Chemistry guide</i>, first assessment 2025; <a href="https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_chemistry_subject-brief_jan_2022_e.pdf" target="_blank" rel="noopener">IB DP Chemistry subject brief</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>Grade 12 Chemistry · ISNS · Times are Shenzhen time. Ticks are saved in this browser only.</footer>
+</main>
+
+<script>
+(function(){
+  const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  const S=[
+    {n:"1",h:1,date:"Tue 13 Oct",t:"12:15–13:15",s:"2026-10-13T12:15:00+08:00",e:"2026-10-13T13:15:00+08:00",goal:"Bring your session log and approved method. Time one full run and fill in the time check on your log."},
+    {n:"2",h:1,date:"Thu 15 Oct",t:"10:15–11:10",s:"2026-10-15T10:15:00+08:00",e:"2026-10-15T11:10:00+08:00",goal:"First IV value finished, with all its repeats."},
+    {n:"3",h:1,date:"Fri 16 Oct",t:"10:15–11:10",s:"2026-10-16T10:15:00+08:00",e:"2026-10-16T11:10:00+08:00",goal:"About 40% of your runs done."},
+    {gap:true,text:"Mon 19 – Tue 20 Oct: no lessons (PD days). Tidy your raw data at home."},
+    {n:"4–5",h:2,date:"Thu 22 Oct",t:"12:15–14:20",s:"2026-10-22T12:15:00+08:00",e:"2026-10-22T14:20:00+08:00",goal:"Every IV value measured at least once.",tag:"Halfway",tc:""},
+    {n:"6",h:1,date:"Fri 23 Oct",t:"09:15–10:10",s:"2026-10-23T09:15:00+08:00",e:"2026-10-23T10:10:00+08:00",goal:"Check-in with Dr. Lee: show your log and your list of runs left to do."},
+    {n:"7",h:1,date:"Tue 27 Oct",t:"12:15–13:15",s:"2026-10-27T12:15:00+08:00",e:"2026-10-27T13:15:00+08:00",goal:"Repeats and gaps done. Last day to start any new batch or exposure."},
+    {n:"8",h:1,date:"Thu 29 Oct",t:"10:15–11:10",s:"2026-10-29T10:15:00+08:00",e:"2026-10-29T11:10:00+08:00",goal:"All data collected. Photo of your set-up taken."},
+    {n:"9",h:1,date:"Fri 30 Oct",t:"10:15–11:10",s:"2026-10-30T10:15:00+08:00",e:"2026-10-30T11:10:00+08:00",goal:"Final fixes only. Submit the Data Collection Record (Template 3) online.",tag:"Due",tc:"due"},
+    {n:"10",h:1,date:"Mon 2 Nov",t:"12:15–13:15",s:"2026-11-02T12:15:00+08:00",e:"2026-11-02T13:15:00+08:00",goal:"Processing and analysis. Bring all your raw data.",tag:"No new data",tc:"stop"}
+  ];
+  const D=[
+    {d:"Fri 30 Oct",iso:"2026-10-30",what:"Data Collection Record (Template 3), online. Your session log goes in Section 6.",key:true},
+    {d:"Mon 2 Nov",iso:"2026-11-02",what:"Processing and analysis session. No new data from here on."},
+    {d:"Thu 26 Nov",iso:"2026-11-26",what:"IA 50% draft, submit before class. The only draft your teacher comments on.",key:true},
+    {d:"Thu 18 Feb",iso:"2027-02-18",what:"IA 100% draft."},
+    {d:"Thu 18 Mar",iso:"2027-03-18",what:"IA final submission.",key:true}
+  ];
+  let ticks=store.get("ia.ticks",{});
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function day0(d){const x=new Date(d);return Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())}
+  function shanghaiToday(){const f=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return Date.parse(f+"T00:00:00Z")}
+  function renderDeadlines(){
+    const today=shanghaiToday(), box=document.getElementById("dl"); box.innerHTML="";
+    D.forEach(x=>{
+      const days=Math.round((Date.parse(x.iso+"T00:00:00Z")-today)/864e5);
+      let lab,cls="left";
+      if(days<0){lab="done";cls+=" past"} else if(days===0){lab="today";cls+=" soon"} else if(days===1){lab="tomorrow";cls+=" soon"} else {lab="in "+days+" days";if(days<=7)cls+=" soon"}
+      const r=document.createElement("div"); r.className="dl-row"+(x.key?" key":"");
+      r.innerHTML='<span class="d">'+x.d+'</span><span>'+esc(x.what)+'</span><span class="'+cls+'">'+lab+"</span>";
+      box.appendChild(r);
+    });
+  }
+  function renderTimeline(){
+    const now=new Date(), real=S.filter(x=>!x.gap);
+    let cur=-1,next=-1,used=0;
+    real.forEach((x,i)=>{const s=new Date(x.s),e=new Date(x.e);if(now>=e)used+=x.h;else if(now>=s&&cur<0)cur=i;else if(next<0&&now<s)next=i;});
+    const ol=document.getElementById("tl"); ol.innerHTML="";
+    S.forEach(x=>{
+      const li=document.createElement("li");
+      if(x.gap){li.className="gap";li.innerHTML='<span class="gapnote">'+esc(x.text)+"</span>";ol.appendChild(li);return}
+      const s=new Date(x.s),e=new Date(x.e),past=now>=e,live=now>=s&&now<e,isNext=cur<0&&next>=0&&real[next]===x;
+      li.className=past?"past":(live||isNext?"current":"");
+      const tag=x.tag?' <span class="tag '+x.tc+'">'+esc(x.tag)+"</span>":"";
+      const nowTag=live?' <span class="tag nowtag">On now</span>':(isNext?' <span class="tag nowtag">Next</span>':"");
+      li.innerHTML='<div class="row"><div class="body"><div class="when"><span class="sn">'+x.n+'</span><span class="date">'+x.date+'</span><span class="time">'+x.t+"</span>"+tag+nowTag+'</div><div class="goal">'+esc(x.goal)+'</div></div><input class="tick" type="checkbox" id="tick-'+x.n+'" aria-label="Session '+x.n+' done"'+(ticks[x.n]?" checked":"")+"></div>";
+      ol.appendChild(li);
+      li.querySelector("input").addEventListener("change",ev=>{ticks[x.n]=ev.target.checked;store.set("ia.ticks",ticks)});
+    });
+    const m=document.getElementById("meter"); m.innerHTML="";
+    real.forEach((x,i)=>{for(let k=0;k<x.h;k++){const b=document.createElement("i");if(new Date(x.e)<=now)b.className="done";else if(i===cur)b.className="live";m.appendChild(b)}});
+    const L=document.getElementById("nowLabel"),Sub=document.getElementById("nowSub");
+    if(cur>=0){L.textContent="Session "+real[cur].n+" is on now";Sub.textContent=real[cur].goal}
+    else if(next>=0){const x=real[next];const days=Math.round((day0(x.s)-day0(now))/864e5);L.textContent="Next: Session "+x.n+(days===0?" today":days===1?" tomorrow":" on "+x.date)+", "+x.t;Sub.textContent=x.goal}
+    else{L.textContent="All 10 sessions are done";Sub.textContent="Next deadline: IA 50% draft, Thu 26 Nov."}
+    document.getElementById("usedCap").textContent=used+" of 10 hours used";
+  }
+  renderTimeline(); renderDeadlines();
+  setInterval(()=>{renderTimeline();renderDeadlines()},60000);
+})();
+</script>
+</body>
+</html>
