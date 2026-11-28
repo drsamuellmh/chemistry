@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G10 MYP Chemistry — Course Structure / G10 MYP 化学 — 课程结构说明</title>
+<style>
+    :root {
+        --ink: #1a1a1a;
+        --muted: #5a5a5a;
+        --accent: #0f766e;
+        --accent-dark: #115e59;
+        --accent-light: #ccfbf1;
+        --bg: #faf9f6;
+        --card: #ffffff;
+        --border: #e5e0d5;
+        --chip: #f4f1ea;
+        --teach-bg: #e6f4ea;
+        --teach-bd: #86c69f;
+        --teach-ink: #1f6b3a;
+        --crit-bg: #eaf0fa;
+        --crit-bd: #8aa8d6;
+        --crit-ink: #1e3f7a;
+        --exam-bg: #fdf2e3;
+        --exam-bd: #e6b477;
+        --exam-ink: #8a5a10;
+        --current: #d97706;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+        margin: 0; padding: 0;
+        background: var(--bg); color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", "Source Han Sans CN", "Noto Sans CJK SC", sans-serif;
+        line-height: 1.6; font-size: 15px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 32px 28px 80px; }
+
+    /* ---------- Header ---------- */
+    .header {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 24px; padding-bottom: 22px; margin-bottom: 28px;
+        border-bottom: 2px solid var(--accent);
+    }
+    .header-text h1 {
+        font-size: 25px; line-height: 1.3; margin: 0 0 6px 0;
+        color: var(--accent-dark); letter-spacing: -0.01em;
+    }
+    .header-text h1 .cn { font-size: 21px; font-weight: 600; display: block; color: var(--ink); margin-top: 2px; }
+    .header-text .subtitle { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+    .header-right { text-align: right; font-size: 13px; color: var(--muted); min-width: 180px; }
+    .header-right .teacher { color: var(--ink); font-weight: 600; font-size: 14.5px; }
+    .print-btn {
+        margin-top: 12px; background: var(--accent); color: white; border: none;
+        padding: 8px 14px; border-radius: 6px; cursor: pointer;
+        font-size: 13px; font-family: inherit; font-weight: 500;
+    }
+    .print-btn:hover { background: var(--accent-dark); }
+
+    /* ---------- Bilingual two-column block ---------- */
+    .bilingual {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 10px; padding: 20px 24px; margin-bottom: 20px;
+    }
+    .bilingual.accent-left { border-left: 4px solid var(--accent); }
+    .bilingual .row {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+    }
+    .bilingual p { margin: 0 0 10px 0; font-size: 14.5px; color: #2a2a2a; }
+    .bilingual p:last-child { margin-bottom: 0; }
+    .bilingual h2 {
+        margin: 0 0 14px 0; font-size: 19px; color: var(--accent-dark);
+        padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .bilingual h2 .cn { font-size: 16px; color: var(--ink); font-weight: 600; margin-left: 8px; }
+
+    /* Divider between columns */
+    .bilingual .col-cn {
+        border-left: 1px dashed var(--border); padding-left: 28px;
+    }
+    .col-en, .col-cn { position: relative; }
+    .lang-tag {
+        display: inline-block; font-size: 10.5px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--muted); background: var(--chip);
+        padding: 2px 8px; border-radius: 10px; margin-bottom: 8px;
+    }
+
+    /* ---------- Resource banner (3-col with QR) ---------- */
+    .resource-banner {
+        background: linear-gradient(135deg, var(--accent-light) 0%, #e0f7f3 100%);
+        border: 1px solid #99e6d8; border-radius: 10px;
+        padding: 20px 24px; margin-bottom: 20px;
+        display: grid; grid-template-columns: 1fr auto 1fr;
+        gap: 24px; align-items: center;
+    }
+    .resource-banner.dual-qr {
+        grid-template-columns: 1fr auto auto 1fr;
+    }
+    .resource-banner .qr-block { text-align: center; }
+    .resource-banner .qr-block img {
+        width: 140px; height: 140px; display: block; margin: 0 auto 6px;
+        background: white; padding: 6px; border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .resource-banner .qr-block .qr-caption {
+        font-size: 10.5px; color: var(--accent-dark); font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3;
+    }
+    .resource-banner .qr-block .qr-caption .sub {
+        display: block; font-weight: 500; font-size: 10px;
+        letter-spacing: 0.02em; text-transform: none; color: #2a6962; margin-top: 2px;
+    }
+    .resource-banner .lang-block h3 {
+        margin: 0 0 6px 0; font-size: 14px; color: var(--accent-dark);
+        letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .resource-banner p { margin: 0 0 10px 0; font-size: 14px; }
+    .notion-link {
+        display: inline-block; background: var(--accent-dark); color: white;
+        text-decoration: none; padding: 6px 12px; border-radius: 5px;
+        font-size: 12.5px; font-weight: 500; margin-right: 6px; margin-bottom: 4px;
+    }
+    .notion-link.alt { background: #2a6962; }
+    .notion-link:hover { background: #0a4d47; }
+
+    /* ---------- MYP Criteria cards ---------- */
+    .criteria-section h2 {
+        font-size: 19px; color: var(--accent-dark); margin: 0 0 6px 0;
+    }
+    .criteria-section h2 .cn { font-size: 16px; color: var(--ink); font-weight: 600; margin-left: 8px; }
+    .criteria-section .section-lead {
+        font-size: 14px; color: #2a2a2a; margin-bottom: 14px;
+    }
+    .criteria-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+        margin-bottom: 10px;
+    }
+    .crit-card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 8px; padding: 14px 16px; position: relative;
+        break-inside: avoid; page-break-inside: avoid;
+    }
+    .crit-card.crit-A { border-top: 4px solid var(--exam-ink); }
+    .crit-card.crit-B { border-top: 4px solid var(--crit-ink); }
+    .crit-card.crit-C { border-top: 4px solid var(--crit-ink); }
+    .crit-card.crit-D { border-top: 4px solid var(--crit-ink); }
+    .crit-letter {
+        position: absolute; top: -14px; right: 12px;
+        width: 32px; height: 32px; border-radius: 50%;
+        background: var(--accent); color: white; font-weight: 700;
+        font-size: 15px; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 5px rgba(15,118,110,0.25);
+    }
+    .crit-card.crit-A .crit-letter { background: var(--exam-ink); }
+    .crit-card.crit-B .crit-letter,
+    .crit-card.crit-C .crit-letter,
+    .crit-card.crit-D .crit-letter { background: var(--crit-ink); }
+    .crit-card h4 {
+        margin: 0 0 2px 0; font-size: 14.5px; color: var(--ink);
+        line-height: 1.3;
+    }
+    .crit-card .cn-title {
+        font-size: 13px; color: var(--muted); margin-bottom: 8px;
+    }
+    .crit-card .crit-type {
+        display: inline-block; font-size: 10px; font-weight: 600;
+        letter-spacing: 0.06em; text-transform: uppercase;
+        padding: 2px 7px; border-radius: 10px; margin-bottom: 8px;
+    }
+    .crit-card.crit-A .crit-type { background: var(--exam-bg); color: var(--exam-ink); }
+    .crit-card.crit-B .crit-type,
+    .crit-card.crit-C .crit-type,
+    .crit-card.crit-D .crit-type { background: var(--crit-bg); color: var(--crit-ink); }
+    .crit-card p {
+        margin: 0 0 6px 0; font-size: 12.5px; color: #333; line-height: 1.45;
+    }
+    .crit-card p.cn { color: #444; }
+
+    .emphasis-box {
+        background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px;
+        padding: 12px 16px; margin-top: 14px;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+        font-size: 13.5px;
+    }
+    .emphasis-box strong { color: var(--current); }
+
+    /* ---------- Timeline ---------- */
+    .timeline-section h2 {
+        font-size: 19px; color: var(--accent-dark); margin: 30px 0 6px 0;
+    }
+    .timeline-section h2 .cn { font-size: 16px; color: var(--ink); font-weight: 600; margin-left: 8px; }
+    .timeline-section .section-lead { font-size: 14px; margin-bottom: 16px; }
+
+    .timeline {
+        display: grid; grid-template-columns: repeat(9, 1fr);
+        gap: 6px; margin-bottom: 10px;
+        align-items: stretch;
+    }
+    .tl-step {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 6px; padding: 10px 8px 12px;
+        position: relative; text-align: center;
+        break-inside: avoid;
+    }
+    .tl-step.teaching { background: var(--teach-bg); border-color: var(--teach-bd); }
+    .tl-step.criterion { background: var(--crit-bg); border-color: var(--crit-bd); }
+    .tl-step.exam { background: var(--exam-bg); border-color: var(--exam-bd); }
+    .tl-step.current { box-shadow: 0 0 0 3px var(--current); border-color: var(--current); }
+
+    .tl-num {
+        display: inline-block; background: rgba(0,0,0,0.08); color: var(--ink);
+        font-weight: 700; font-size: 10px; padding: 1px 6px; border-radius: 10px;
+        margin-bottom: 4px;
+    }
+    .tl-step.teaching .tl-num { background: rgba(31,107,58,0.15); color: var(--teach-ink); }
+    .tl-step.criterion .tl-num { background: rgba(30,63,122,0.15); color: var(--crit-ink); }
+    .tl-step.exam .tl-num { background: rgba(138,90,16,0.15); color: var(--exam-ink); }
+
+    .tl-step .tl-kind {
+        font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; margin-bottom: 2px;
+    }
+    .tl-step.teaching .tl-kind { color: var(--teach-ink); }
+    .tl-step.criterion .tl-kind { color: var(--crit-ink); }
+    .tl-step.exam .tl-kind { color: var(--exam-ink); }
+
+    .tl-step h5 { margin: 0 0 1px 0; font-size: 12px; font-weight: 700; line-height: 1.2; }
+    .tl-step .cn-label { font-size: 10.5px; color: #444; line-height: 1.25; }
+    .tl-step .status {
+        display: block; font-size: 9.5px; margin-top: 6px;
+        font-weight: 700; letter-spacing: 0.06em;
+    }
+    .tl-step .status.done { color: #16a34a; }
+    .tl-step .status.now { color: var(--current); }
+    .tl-step .status.next { color: var(--muted); }
+    .tl-step .here-arrow {
+        position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+        font-size: 11px; color: var(--current); font-weight: 700; white-space: nowrap;
+    }
+
+    .legend {
+        display: flex; gap: 18px; margin-top: 14px; font-size: 12px;
+        flex-wrap: wrap;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-swatch {
+        display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid;
+    }
+    .legend-swatch.teaching { background: var(--teach-bg); border-color: var(--teach-bd); }
+    .legend-swatch.criterion { background: var(--crit-bg); border-color: var(--crit-bd); }
+    .legend-swatch.exam { background: var(--exam-bg); border-color: var(--exam-bd); }
+    .legend-swatch.current { background: white; border: 3px solid var(--current); width: 12px; height: 12px; }
+
+    /* ---------- Section divider ---------- */
+    .section-title {
+        font-size: 19px; color: var(--accent-dark); margin: 30px 0 6px 0;
+    }
+    .section-title .cn { font-size: 16px; color: var(--ink); font-weight: 600; margin-left: 8px; }
+
+    /* ---------- Closing ---------- */
+    .closing .sign-off {
+        margin-top: 14px; font-weight: 600; color: var(--accent-dark);
+    }
+
+    /* ---------- Footer ---------- */
+    .footer { text-align: center; margin-top: 32px; font-size: 12px; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+        .criteria-grid { grid-template-columns: repeat(2, 1fr); }
+        .timeline { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 780px) {
+        .bilingual .row, .emphasis-box { grid-template-columns: 1fr; gap: 18px; }
+        .bilingual .col-cn { border-left: none; padding-left: 0; border-top: 1px dashed var(--border); padding-top: 14px; }
+        .resource-banner, .resource-banner.dual-qr { grid-template-columns: 1fr; gap: 18px; }
+        .header { flex-direction: column; }
+        .header-right { text-align: left; }
+        .criteria-grid { grid-template-columns: 1fr; }
+        .timeline { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+        body { background: white; font-size: 11pt; }
+        .container { max-width: none; padding: 0 10mm; }
+        .print-btn { display: none; }
+        .bilingual, .resource-banner, .crit-card, .tl-step, .emphasis-box {
+            page-break-inside: avoid; break-inside: avoid; box-shadow: none;
+        }
+        .timeline { grid-template-columns: repeat(5, 1fr) !important; gap: 6px !important; }
+        .tl-step .here-arrow { font-size: 9.5pt; }
+        @page { size: A4; margin: 12mm 10mm; }
+        .header { border-bottom: 1.5pt solid var(--accent); }
+        a { color: inherit; text-decoration: underline; }
+        .notion-link {
+            background: white !important; color: var(--accent-dark) !important;
+            border: 1px solid var(--accent-dark); padding: 4px 8px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ============ HEADER ============ -->
+    <div class="header">
+        <div class="header-text">
+            <h1>
+                Grade 10 MYP Chemistry — Course Structure
+                <span class="cn">十年级 MYP 化学 — 课程结构说明</span>
+            </h1>
+            <div class="subtitle">How the course is designed, what has been covered, what is coming next / 课程的设计、目前的进度，以及接下来的安排</div>
+        </div>
+        <div class="header-right">
+            <div class="teacher">Mr. Samuel Lee 李老师</div>
+            <div>Parent–Teacher Conference<br>家长会</div>
+            <button class="print-btn" onclick="window.print()">Print / 打印</button>
+        </div>
+    </div>
+
+    <!-- ============ INTRO ============ -->
+    <div class="bilingual accent-left">
+        <div class="row">
+            <div class="col-en">
+                <span class="lang-tag">English</span>
+                <p><strong>Dear Parents,</strong> the purpose of this document is to walk you through how the Grade 10 MYP Chemistry course is structured, what your child has covered so far, and what is to come. I have prepared this so that you have a clear view of the teaching and learning plan for the year, and so that the rationale behind the sequence of teaching weeks and assessment weeks is transparent.</p>
+                <p>Please feel free to use this as a reference point throughout the year — the Notion hub linked below contains every tutorial, video, and resource mentioned in this document.</p>
+            </div>
+            <div class="col-cn">
+                <span class="lang-tag">中文</span>
+                <p><strong>亲爱的家长：</strong>此份文件旨在向您说明十年级 MYP 化学课程的结构、您孩子目前已完成的内容，以及接下来的学习安排。我整理这份文件的用意，是让您能清楚地看到本学年的教学与学习计划，也让"教学周"与"评估周"排序背后的设计理念变得透明可见。</p>
+                <p>您可以在整个学年中将此文件作为参考——下方链接的 Notion 资源中心包含了此文件中提及的所有辅导题目、视频与学习资源。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ RESOURCES (dual QR) ============ -->
+    <div class="resource-banner dual-qr">
+        <div class="lang-block">
+            <h3>📚 Resources I've Arranged</h3>
+            <p>All tutorial questions, topic notes, and video walkthroughs are on Notion. Two QR codes: one for the main Grade 10 hub, one for the tutorial videos specifically.</p>
+            <a class="notion-link" href="https://www.notion.so/cikgukimia/1815c0dab82680abae7ee49a06ef1380?v=1815c0dab826815e95d8000c617c4ff2&source=copy_link" target="_blank" rel="noopener">Main Hub →</a>
+            <a class="notion-link alt" href="https://www.notion.so/cikgukimia/Grade-10-Tutorials-1965c0dab826802d9fcdcdae43cb24a6?source=copy_link" target="_blank" rel="noopener">Tutorial Videos →</a>
+        </div>
+        <div class="qr-block">
+            <img src="data:image/png;base64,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" alt="QR code — Grade 10 Chemistry main hub">
+            <div class="qr-caption">Main Hub<span class="sub">主资源中心</span></div>
+        </div>
+        <div class="qr-block">
+            <img src="data:image/png;base64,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" alt="QR code — Grade 10 Tutorial Videos">
+            <div class="qr-caption">Tutorials + Videos<span class="sub">辅导题与视频</span></div>
+        </div>
+        <div class="lang-block">
+            <h3>📚 我为您整理的学习资源</h3>
+            <p>所有辅导题目、课题笔记与视频讲解都已上传至 Notion。两个二维码：一个为十年级主资源中心，另一个专门连接辅导视频。</p>
+            <span style="font-size:12.5px;color:#2a6962;">扫描左侧的二维码即可进入相应页面。</span>
+        </div>
+    </div>
+
+    <!-- ============ MYP CRITERIA ============ -->
+    <div class="criteria-section">
+        <h2>The MYP Assessment Model <span class="cn">MYP 评估模式</span></h2>
+        <p class="section-lead">MYP Sciences is assessed against four criteria. Three are individual tasks completed <strong>during</strong> the year; one is a final examination <strong>at the end</strong> of the year. / MYP 理科根据四个评估标准进行评估：其中三项为学年内的<strong>个别任务</strong>，一项为学年末的<strong>最终考试</strong>。</p>
+
+        <div class="criteria-grid">
+            <div class="crit-card crit-A">
+                <div class="crit-letter">A</div>
+                <span class="crit-type">End-of-Year Exam</span>
+                <h4>Knowing &amp; Understanding</h4>
+                <div class="cn-title">认识与理解</div>
+                <p>Written examination covering all five topics taught during the year. Assesses recall, explanation, and application of chemistry content.</p>
+                <p class="cn">学年末的书面考试，涵盖全年五个课题，评估学生对化学知识的记忆、解释与应用。</p>
+            </div>
+            <div class="crit-card crit-B">
+                <div class="crit-letter">B</div>
+                <span class="crit-type">Individual Task</span>
+                <h4>Inquiring &amp; Designing</h4>
+                <div class="cn-title">探究与设计</div>
+                <p>Students design a scientific investigation — forming a research question, identifying variables, and writing a method.</p>
+                <p class="cn">学生设计一项科学探究实验——包括提出研究问题、确认变量，以及撰写实验方法。</p>
+            </div>
+            <div class="crit-card crit-C">
+                <div class="crit-letter">C</div>
+                <span class="crit-type">Individual Task</span>
+                <h4>Processing &amp; Evaluating</h4>
+                <div class="cn-title">处理与评估</div>
+                <p>Students process experimental data, draw conclusions, and critically evaluate the investigation's method and results.</p>
+                <p class="cn">学生处理实验数据、得出结论，并对实验方法与结果进行批判性评估。</p>
+            </div>
+            <div class="crit-card crit-D">
+                <div class="crit-letter">D</div>
+                <span class="crit-type">Individual Task</span>
+                <h4>Reflecting on the Impacts of Science</h4>
+                <div class="cn-title">反思科学的影响</div>
+                <p>Students explore the wider context of a chemistry topic — its applications, ethical dimensions, and societal consequences.</p>
+                <p class="cn">学生探讨某个化学课题的广泛情境——包括其应用、伦理层面与社会影响。</p>
+            </div>
+        </div>
+
+        <div class="emphasis-box">
+            <div>
+                <strong>Important:</strong> Criteria B, C, and D are designed as <strong>individual assessed work, not group work</strong>. Each contributes to your child's final MYP grade alongside Criterion A.
+            </div>
+            <div>
+                <strong>重点说明：</strong>B、C、D 为<strong>个别评估任务，非小组作业</strong>。每一项都与 Criterion A 一起计入孩子的 MYP 最终成绩。
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TIMELINE ============ -->
+    <div class="timeline-section">
+        <h2>Course Journey — What We've Covered &amp; What's Coming <span class="cn">课程进度 — 已完成与接下来的安排</span></h2>
+        <p class="section-lead">Below is the full sequence of teaching weeks and criterion assessment weeks. Your child is currently at the end of Criterion C. / 以下是完整的教学周与评估周安排。目前孩子的进度刚刚完成 Criterion C。</p>
+
+        <div class="timeline">
+            <div class="tl-step teaching">
+                <span class="tl-num">1</span>
+                <div class="tl-kind">Teaching</div>
+                <h5>Mole Concept</h5>
+                <div class="cn-label">摩尔概念</div>
+                <span class="status done">✓ Done 已完成</span>
+            </div>
+            <div class="tl-step teaching">
+                <span class="tl-num">2</span>
+                <div class="tl-kind">Teaching</div>
+                <h5>Acid &amp; Base</h5>
+                <div class="cn-label">酸与碱</div>
+                <span class="status done">✓ Done 已完成</span>
+            </div>
+            <div class="tl-step criterion">
+                <span class="tl-num">3</span>
+                <div class="tl-kind">Criterion D</div>
+                <h5>~1 week</h5>
+                <div class="cn-label">约一周</div>
+                <span class="status done">✓ Done 已完成</span>
+            </div>
+            <div class="tl-step criterion">
+                <span class="tl-num">4</span>
+                <div class="tl-kind">Criterion B</div>
+                <h5>~1 week</h5>
+                <div class="cn-label">约一周</div>
+                <span class="status done">✓ Done 已完成</span>
+            </div>
+            <div class="tl-step criterion current">
+                <span class="here-arrow">▼ We are here 现在在这里</span>
+                <span class="tl-num">5</span>
+                <div class="tl-kind">Criterion C</div>
+                <h5>Just ended</h5>
+                <div class="cn-label">刚完成</div>
+                <span class="status now">● Current 当前</span>
+            </div>
+            <div class="tl-step teaching">
+                <span class="tl-num">6</span>
+                <div class="tl-kind">Teaching</div>
+                <h5>Rate of Reaction</h5>
+                <div class="cn-label">反应速率</div>
+                <span class="status next">Upcoming 接下来</span>
+            </div>
+            <div class="tl-step teaching">
+                <span class="tl-num">7</span>
+                <div class="tl-kind">Teaching</div>
+                <h5>Organic Chemistry</h5>
+                <div class="cn-label">有机化学</div>
+                <span class="status next">Upcoming 接下来</span>
+            </div>
+            <div class="tl-step teaching">
+                <span class="tl-num">8</span>
+                <div class="tl-kind">Teaching</div>
+                <h5>Redox</h5>
+                <div class="cn-label">氧化还原</div>
+                <span class="status next">Upcoming 接下来</span>
+            </div>
+            <div class="tl-step exam">
+                <span class="tl-num">9</span>
+                <div class="tl-kind">Criterion A</div>
+                <h5>Final Exam</h5>
+                <div class="cn-label">期末考试</div>
+                <span class="status next">Year-end 学年末</span>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="legend-swatch teaching"></span> Teaching week / 教学周</div>
+            <div class="legend-item"><span class="legend-swatch criterion"></span> Criterion B / C / D assessment / 评估任务</div>
+            <div class="legend-item"><span class="legend-swatch exam"></span> Criterion A final exam / 期末考试</div>
+            <div class="legend-item"><span class="legend-swatch current"></span> Current position / 当前位置</div>
+        </div>
+    </div>
+
+    <!-- ============ RATIONALE ============ -->
+    <h2 class="section-title" style="margin-top:34px;">Why this sequence? <span class="cn">为什么是这样的排序？</span></h2>
+    <div class="bilingual">
+        <div class="row">
+            <div class="col-en">
+                <span class="lang-tag">English</span>
+                <p>There are three pedagogical reasons behind this sequence, and I want to share them openly:</p>
+                <p><strong>1. Content before assessment.</strong> Criteria B, C, and D all require students to think within a chemistry context. Hence, two full topics (Mole Concept and Acid &amp; Base) were taught first so that students have enough content to draw upon when completing these individual tasks.</p>
+                <p><strong>2. Focused blocks, not interleaved work.</strong> B, C, and D were clustered together so that students could concentrate on each criterion's specific skills (designing, evaluating, reflecting) without constantly switching context. In my experience, interleaving content teaching and criterion tasks week-by-week leads to shallow engagement with both.</p>
+                <p><strong>3. A continuous run-up to Criterion A.</strong> The final three topics (Rate, Organic, Redox) will now be taught in a continuous block leading into the end-of-year Criterion A examination. This means that when revision begins, the content is fresh and the transition from learning to revising is natural — not disrupted by new individual tasks.</p>
+            </div>
+            <div class="col-cn">
+                <span class="lang-tag">中文</span>
+                <p>这样的排序背后有三项教学上的考量，我希望向您坦白说明：</p>
+                <p><strong>1. 先学习内容，再进行评估。</strong>B、C、D 都要求学生在化学情境中思考。因此，我们先完成两个完整的课题（摩尔概念与酸碱），让学生有足够的内容基础来完成这些个别任务。</p>
+                <p><strong>2. 集中式安排，避免交错干扰。</strong>B、C、D 被安排在连续的几周内，是为了让学生能专注于各个标准所要求的具体技能（设计、评估、反思），不必每周切换学习情境。根据我的经验，若一周教内容、一周做评估地交错进行，往往两边都只能浅尝辄止。</p>
+                <p><strong>3. 为 Criterion A 准备连续的学习节奏。</strong>接下来三个课题（反应速率、有机化学、氧化还原）将会连续教授，直接衔接到学年末的 Criterion A 考试。这样的安排能让复习阶段开始时，学习内容仍在孩子脑海中；从学习过渡到复习的衔接也更自然，不会被新的个别任务打断。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ COMING NEXT ============ -->
+    <h2 class="section-title">What's Next <span class="cn">接下来</span></h2>
+    <div class="bilingual">
+        <div class="row">
+            <div class="col-en">
+                <span class="lang-tag">English</span>
+                <p>Over the coming weeks, your child will be taught <strong>Rate of Reaction</strong>, followed by <strong>Organic Chemistry</strong>, and then <strong>Redox</strong>. These are all topics that will be examined in the Criterion A end-of-year examination, alongside Mole Concept and Acid &amp; Base that they have already covered.</p>
+                <p>After the teaching of Topic 5 (Redox) concludes, students will have dedicated revision time, following which the Criterion A examination will take place. There will be no further B, C, or D tasks for the rest of the year — the focus shifts entirely to consolidation and Criterion A preparation.</p>
+            </div>
+            <div class="col-cn">
+                <span class="lang-tag">中文</span>
+                <p>接下来几周，孩子将学习<strong>反应速率</strong>，接着是<strong>有机化学</strong>，最后是<strong>氧化还原</strong>。这三个课题加上之前已教过的摩尔概念与酸碱，都会在学年末的 Criterion A 考试中出现。</p>
+                <p>第五个课题（氧化还原）教授完毕后，学生将有专属的复习时间，之后便会进行 Criterion A 考试。在接下来的时间里不会再有 B、C、D 任务——学习重心将完全转向知识巩固与 Criterion A 考试准备。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ RESOURCES + HOW TO SUPPORT ============ -->
+    <h2 class="section-title">Resources &amp; How You Can Support at Home <span class="cn">学习资源与家长如何在家支持</span></h2>
+    <div class="bilingual">
+        <div class="row">
+            <div class="col-en">
+                <span class="lang-tag">English</span>
+                <p><strong>Tutorial question bank.</strong> I have prepared tutorial questions for every topic, hosted on the Notion hub. Each tutorial has a matching video walkthrough in the "Grade 10 Tutorials" section where I explain how to approach and solve each question.</p>
+                <p><strong>A note on past year papers.</strong> Unlike the DP programme, the MYP does not have a publicly available bank of past IB examinations — the MYP eAssessment model differs from DP. Hence, the tutorial question bank and video explanations I have prepared serve the equivalent purpose, and are tailored directly to the skills your child is assessed on.</p>
+                <p><strong>How you can support at home:</strong> ask your child to walk you through one tutorial a week (if they can explain it, they understand it); protect a consistent weekly study routine; and review the Notion hub with them so that it becomes their habit, not a place they only visit when they are stuck.</p>
+            </div>
+            <div class="col-cn">
+                <span class="lang-tag">中文</span>
+                <p><strong>辅导题库。</strong>我已为每个课题准备了辅导题目，全部上传至 Notion 资源中心。每套辅导题在"Grade 10 Tutorials"页面都配有一段视频讲解，我会在视频中示范如何思考并解答每一道题。</p>
+                <p><strong>关于历届试卷。</strong>与 DP 课程不同，MYP 并没有公开的 IB 历届考卷题库——MYP 使用的 eAssessment 评估模式与 DP 不同。因此，我所准备的辅导题库与视频讲解就相当于 DP 历届试卷的角色，而且是直接针对孩子被评估的技能量身设计的。</p>
+                <p><strong>您可以如何在家支持：</strong>请孩子每周向您讲解一道辅导题（若他讲得清楚，就代表他真的理解了）；协助他维持稳定的每周学习节奏；定期与他一起浏览 Notion 资源中心，让使用这个平台成为他的日常习惯，而不是仅在卡关时才打开。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CLOSING ============ -->
+    <div class="bilingual closing">
+        <div class="row">
+            <div class="col-en">
+                <span class="lang-tag">English</span>
+                <p>Thank you for taking the time to read through this, and for making the effort to attend today. If you have specific questions about your child's progress in any of the B, C, or D assessments, or about what is coming next, I would be very happy to discuss further.</p>
+                <p class="sign-off">— Mr. Samuel Lee<br>Grade 10 MYP Chemistry Teacher</p>
+            </div>
+            <div class="col-cn">
+                <span class="lang-tag">中文</span>
+                <p>感谢您花时间阅读此文件，也感谢您今天特地出席。若您对孩子在 B、C、D 任何一项评估中的具体表现，或接下来的学习安排有任何疑问，我非常乐意与您进一步讨论。</p>
+                <p class="sign-off">— 李 老师 (Mr. Samuel Lee)<br>十年级 MYP 化学老师</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Prepared for Parent–Teacher Conference · 家长会专用 · Grade 10 MYP Chemistry
+    </div>
+
+</div>
+</body>
+</html>

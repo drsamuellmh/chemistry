@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G11 DP Chemistry — Parent Guide / G11 IBDP 化学家长指南</title>
+<style>
+    :root {
+        --ink: #1a1a1a;
+        --muted: #5a5a5a;
+        --accent: #0f766e;
+        --accent-dark: #115e59;
+        --accent-light: #ccfbf1;
+        --bg: #faf9f6;
+        --card: #ffffff;
+        --border: #e5e0d5;
+        --chip: #f4f1ea;
+        --rv-orange: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+            "PingFang SC", "Microsoft YaHei", "Source Han Sans CN", "Noto Sans CJK SC", sans-serif;
+        line-height: 1.6;
+        font-size: 15.5px;
+    }
+
+    .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 28px 80px;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 22px;
+        margin-bottom: 28px;
+        border-bottom: 2px solid var(--accent);
+    }
+
+    .header-text h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin: 0 0 6px 0;
+        color: var(--accent-dark);
+        letter-spacing: -0.01em;
+    }
+    .header-text h1 .cn { font-size: 22px; font-weight: 600; display: block; color: var(--ink); margin-top: 2px; }
+    .header-text .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .header-right {
+        text-align: right;
+        font-size: 13px;
+        color: var(--muted);
+        min-width: 180px;
+    }
+    .header-right .teacher { color: var(--ink); font-weight: 600; font-size: 14.5px; }
+    .header-right .meta { margin-top: 4px; }
+
+    .print-btn {
+        margin-top: 12px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-family: inherit;
+        font-weight: 500;
+    }
+    .print-btn:hover { background: var(--accent-dark); }
+
+    /* ---------- Intro ---------- */
+    .intro {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+    }
+    .intro .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+    .intro p { margin: 0; font-size: 14.8px; color: #2a2a2a; }
+
+    /* ---------- Resource banner ---------- */
+    .resource-banner {
+        background: linear-gradient(135deg, var(--accent-light) 0%, #e0f7f3 100%);
+        border: 1px solid #99e6d8;
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin-bottom: 28px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 24px;
+        align-items: center;
+    }
+    .resource-banner .qr-block {
+        text-align: center;
+    }
+    .resource-banner .qr-block img {
+        width: 150px;
+        height: 150px;
+        display: block;
+        margin: 0 auto 6px;
+        background: white;
+        padding: 6px;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .resource-banner .qr-block .qr-caption {
+        font-size: 11.5px;
+        color: var(--accent-dark);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+    .resource-banner .lang-block h3 {
+        margin: 0 0 6px 0;
+        font-size: 15px;
+        color: var(--accent-dark);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+    .resource-banner p { margin: 0 0 10px 0; font-size: 14.5px; }
+    .notion-link {
+        display: inline-block;
+        background: var(--accent-dark);
+        color: white;
+        text-decoration: none;
+        padding: 7px 14px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 500;
+        word-break: break-all;
+    }
+    .notion-link:hover { background: #0a4d47; }
+
+    /* ---------- Tips grid ---------- */
+    .tips {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .tip {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 22px 26px;
+        position: relative;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .tip-number {
+        position: absolute;
+        top: -14px;
+        left: 22px;
+        width: 38px;
+        height: 38px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 15px;
+        box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+
+    .tip-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 8px;
+    }
+
+    .lang-column {
+        position: relative;
+    }
+    .lang-column .lang-tag {
+        display: inline-block;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: var(--chip);
+        padding: 2px 8px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+    }
+
+    .lang-column h4 {
+        margin: 0 0 8px 0;
+        font-size: 16.5px;
+        color: var(--accent-dark);
+        line-height: 1.35;
+    }
+    .lang-column p {
+        margin: 0 0 8px 0;
+        font-size: 14.5px;
+        color: #2a2a2a;
+    }
+    .lang-column p:last-child { margin-bottom: 0; }
+
+    .lang-column.cn h4 { color: var(--ink); }
+
+    /* Divider between EN and CN columns */
+    .lang-column.cn {
+        border-left: 1px dashed var(--border);
+        padding-left: 28px;
+    }
+    .lang-column.en {
+        padding-right: 0;
+    }
+
+    /* ---------- RV callout ---------- */
+    .rv-pill {
+        display: inline-block;
+        background: #fff7ed;
+        color: var(--rv-orange);
+        border: 1px solid #fdba74;
+        padding: 1px 8px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    /* ---------- Closing ---------- */
+    .closing {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-top: 28px;
+    }
+    .closing .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+    .closing p { margin: 0 0 10px 0; font-size: 14.5px; color: #2a2a2a; }
+    .closing .sign-off {
+        margin-top: 14px;
+        font-weight: 600;
+        color: var(--accent-dark);
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+        text-align: center;
+        margin-top: 32px;
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    /* ---------- Responsive (screens) ---------- */
+    @media (max-width: 780px) {
+        .intro .row,
+        .tip-row,
+        .closing .row {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .resource-banner {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .resource-banner .qr-block {
+            order: -1;
+        }
+        .lang-column.cn {
+            border-left: none;
+            padding-left: 0;
+            border-top: 1px dashed var(--border);
+            padding-top: 14px;
+        }
+        .header {
+            flex-direction: column;
+        }
+        .header-right {
+            text-align: left;
+        }
+    }
+
+    /* ---------- Print styles ---------- */
+    @media print {
+        body { background: white; font-size: 11.5pt; }
+        .container { max-width: none; padding: 0 12mm; }
+        .print-btn { display: none; }
+        .tip, .intro, .resource-banner, .closing {
+            box-shadow: none;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .tip { border: 1px solid #bbb; }
+        .header { border-bottom: 1.5pt solid #0f766e; }
+        a { color: inherit; text-decoration: underline; }
+        .notion-link {
+            background: white;
+            color: var(--accent-dark);
+            border: 1px solid var(--accent-dark);
+            padding: 4px 8px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ============ HEADER ============ -->
+    <div class="header">
+        <div class="header-text">
+            <h1>
+                Grade 11 DP Chemistry — Parent Guide
+                <span class="cn">十一年级 IBDP 化学 — 家长指南</span>
+            </h1>
+            <div class="subtitle">How your child should study Chemistry, and how you can support them / 孩子该如何学习化学，您又该如何从旁支持</div>
+        </div>
+        <div class="header-right">
+            <div class="teacher">Mr. Samuel Lee 李老师</div>
+            <div class="meta">Parent–Teacher Conference<br>家长会</div>
+            <button class="print-btn" onclick="window.print()">Print / 打印</button>
+        </div>
+    </div>
+
+    <!-- ============ INTRO ============ -->
+    <div class="intro">
+        <div class="row">
+            <div>
+                <p><strong>Dear Parents,</strong> thank you for the trust you have placed in the school and for your continued partnership in your child's Chemistry journey. The following nine tips summarise what I share with Grade 11 DP Chemistry students in class, and what I believe will be most useful for you to reinforce at home. DP Chemistry is a demanding two-year course, and the habits formed in Grade 11 will largely determine the outcome in Grade 12.</p>
+            </div>
+            <div>
+                <p><strong>亲爱的家长：</strong>感谢您对学校的信任，以及在孩子学习化学的路上给予的持续支持。以下九条建议是我在课堂上向十一年级 IBDP 化学学生所强调的重点，我相信这些内容也能帮助您在家中给予孩子适当的引导。IBDP 化学是一门为期两年的高要求课程，十一年级所养成的学习习惯，基本上就决定了十二年级的学习成果。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ RESOURCE BANNER ============ -->
+    <div class="resource-banner">
+        <div class="lang-block">
+            <h3>📚 Resource Hub I've Arranged for You</h3>
+            <p>I have curated a dedicated Chemistry resource hub on Notion for our students and parents. It contains past year papers, marking schemes, topic notes, and the structured revision pathway. Please bookmark this link.</p>
+            <a class="notion-link" href="https://www.notion.so/cikgukimia/24e5c0dab8268095a508fa27511d9dd0?v=24e5c0dab82681dcb768000cee7089a1&source=copy_link" target="_blank" rel="noopener">Open Chemistry Hub →</a>
+        </div>
+        <div class="qr-block">
+            <img src="data:image/png;base64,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" alt="QR code linking to Notion Chemistry Hub">
+            <div class="qr-caption">Scan to open / 扫码进入</div>
+        </div>
+        <div class="lang-block">
+            <h3>📚 我为您整理的化学学习资源中心</h3>
+            <p>我已在 Notion 上为学生和家长建立了专属的化学学习资源中心，内含历届试卷、评分标准、课题笔记和结构化的复习路径，请将此链接收藏。</p>
+            <a class="notion-link" href="https://www.notion.so/cikgukimia/24e5c0dab8268095a508fa27511d9dd0?v=24e5c0dab82681dcb768000cee7089a1&source=copy_link" target="_blank" rel="noopener">进入化学资源中心 →</a>
+        </div>
+    </div>
+
+    <!-- ============ TIPS ============ -->
+    <div class="tips">
+
+        <!-- Tip 1 -->
+        <div class="tip">
+            <div class="tip-number">1</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Start with the Resource Hub I've arranged</h4>
+                    <p>Everything your child needs outside of class — past year papers, marking schemes, topic notes, data booklets, and the structured revision pathway — is already in the Notion hub. This hub is curated specifically for our cohort. Please encourage your child to treat it as the first place they go to, not a place they go to only when they are stuck.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>从我为您整理的资源中心开始</h4>
+                    <p>孩子在课外所需的一切——历届试卷、评分标准、课题笔记、数据手册，以及结构化的复习路径——皆已整理在 Notion 资源中心。此资源专为本届学生量身设计。请鼓励孩子将它当作"首选"而非"最后一招"，养成每次复习都先打开这个资源中心的习惯。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 2 -->
+        <div class="tip">
+            <div class="tip-number">2</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Chemistry is an application-based subject — not a memorisation subject</h4>
+                    <p>DP Chemistry is not a content-heavy recall subject. It is a subject where students are assessed on their ability to apply concepts within unfamiliar contexts. Hence, the notion that success can be achieved by "memorising the textbook" is one that we must actively move away from. Memorisation has its place (i.e., for definitions, formulae, and command terms), but it is not the vehicle for understanding.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>化学是一门应用性学科——不是靠死记硬背的科目</h4>
+                    <p>IBDP 化学并非以背诵内容为主的科目，而是考察学生能否在陌生情境中灵活运用概念。因此，"把课本背下来就能考好"这种观念必须摒弃。背诵当然有其用途（如定义、公式、指令词），但它不是通往理解的途径。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 3 -->
+        <div class="tip">
+            <div class="tip-number">3</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Understanding is not achieved through remembering</h4>
+                    <p>There is a common misconception that if a student can recite a definition or reproduce a mechanism, they therefore understand the concept. This is not the case. Understanding is a deeper construct; it requires the student to see the relationship between concepts, know <em>why</em> a particular step is taken, and be able to justify it. Please discourage your child from relying on re-reading notes and highlighting as their main study strategy — these feel productive but rarely translate into marks.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>理解不是通过背诵达成的</h4>
+                    <p>许多人都有一个误解：认为孩子能背出定义或写出反应机理，就代表他理解了。其实不然。理解是一种更深层的能力，它要求学生能看出概念之间的联系、知道<em>为何</em>要走这一步，并能为此提出解释与论证。请鼓励孩子不要以"反复看笔记"或"涂色划线"作为主要的学习方式——这些做法看似勤奋，却很少能转化成分数。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 4 -->
+        <div class="tip">
+            <div class="tip-number">4</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Understanding is demonstrated when they solve unfamiliar problems</h4>
+                    <p>The true test of understanding is whether your child can solve a past year question they have not seen before. If they can apply the concept to a new context, the understanding is tangible; if they cannot, then the apparent "understanding" from re-reading notes was an illusion. Hence, problem-solving must be the core of their study routine, not a supplement to it.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>能解出陌生题，才能证明已经理解</h4>
+                    <p>衡量孩子是否真正理解的唯一标准，是他能否做出一道从未见过的历届试题。若能将概念应用于新情境，就代表理解已建立；若做不出来，那之前"看懂"的感觉只是一种错觉。因此，"做题"必须成为学习的核心，而不是学习之外的附加项目。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 5 -->
+        <div class="tip">
+            <div class="tip-number">5</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Practise past year papers — they are already in Notion</h4>
+                    <p>Past year papers are organised by topic and difficulty inside the Notion hub. Your child should aim to attempt at least one past year question set per week, time themselves, and then check their answers against the marking scheme. Practising questions without checking against the marking scheme is a lost opportunity — the marking scheme is where students learn how examiners expect answers to be structured, worded, and justified.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>多做历届试卷——题目都已上传至 Notion</h4>
+                    <p>历届试卷已按课题和难度分类上传至 Notion 资源中心。建议孩子每周至少完成一套历届试题，计时作答后，再对照评分标准检查答案。若只做题而不对照评分标准，就等于白做了——评分标准正是让学生理解考官如何期望答题结构、措辞和论证方式的关键。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 6 -->
+        <div class="tip">
+            <div class="tip-number">6</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Use <span class="rv-pill">Revision Village</span> when they are stuck</h4>
+                    <p>Our school has subscribed to Revision Village, a platform that provides detailed video walkthroughs for past year questions. When your child is unable to attempt a question, they should not leave it blank or simply wait until the next lesson. The workflow I recommend is: <strong>attempt the question first → log the difficulty → watch the corresponding Revision Village video → re-attempt a similar question</strong>. This workflow is far more effective than simply watching the video without trying.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>遇到不会做的题，就使用 <span class="rv-pill">Revision Village</span></h4>
+                    <p>本校已为学生订购 Revision Village 平台，内含历届试题的详细视频讲解。当孩子遇到不会做的题目时，不应留白或等到下一堂课才处理。我所建议的流程是：<strong>先尝试作答 → 记录难点 → 观看对应的 Revision Village 视频 → 再做一道类似的题目</strong>。这样的流程远比直接看答案来得有效。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 7 -->
+        <div class="tip">
+            <div class="tip-number">7</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Critical reflection after every practice session</h4>
+                    <p>What separates a strong Grade 11 Chemistry student from an average one is not the number of questions they attempt; it is the depth of their critical reflection after each session. I encourage your child to keep a simple error log with three columns: <em>the question, the specific mistake they made, and the concept they need to revisit</em>. This small routine, done consistently over the year, will inculcate the self-regulatory habits that the IB deliberately rewards.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>每次练习后都要进行批判性反思</h4>
+                    <p>十一年级化学的优等生与一般学生的差距，往往不在于做题数量，而在于每次练习后反思的深度。我鼓励孩子建立一本简单的"错题本"，分为三栏：<em>题目、具体犯错的地方、需要重温的概念</em>。这个看似不起眼的小习惯若能持续一整年，便能有效培养出 IB 所重视的自我调节学习能力。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 8 -->
+        <div class="tip">
+            <div class="tip-number">8</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Consistency over cramming</h4>
+                    <p>DP Chemistry cannot be crammed two weeks before the exam. The syllabus is too wide and the questions too unfamiliar for last-minute preparation to be effective. A short, focused thirty-minute study session three or four times a week will yield far better outcomes than a single three-hour session on the weekend. Please help your child to protect this routine within the week, i.e., treat Chemistry revision as a non-negotiable fixture, not a fill-in when nothing else is due.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>贵在坚持，切勿临时抱佛脚</h4>
+                    <p>IBDP 化学无法在考前两周内突击完成。课程内容广、题目情境多变，临时准备几乎无法奏效。每周三到四次、每次三十分钟的专注学习，远比周末一次三小时的马拉松式复习有效。请协助孩子在日常作息中为化学复习保留固定时段，把它视为每周必做的事，而不是"没别的功课才来读"的备用选项。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tip 9 -->
+        <div class="tip">
+            <div class="tip-number">9</div>
+            <div class="tip-row">
+                <div class="lang-column en">
+                    <span class="lang-tag">English</span>
+                    <h4>Your role as a partner in the teaching and learning context</h4>
+                    <p>You do not need to know the Chemistry content to support your child. Three things will already make a significant difference: ask your child to <em>explain a concept to you as if you were a new learner</em> — if they can teach it, they understand it; ask to see their error log and what they have learned from it; and protect their weekly study routine at home. This partnership, i.e., teacher, student, and parent working within the same teaching and learning context, is what delivers the strongest outcomes.</p>
+                </div>
+                <div class="lang-column cn">
+                    <span class="lang-tag">中文</span>
+                    <h4>您作为学习伙伴的角色</h4>
+                    <p>您无需懂化学内容，也能有效支持孩子。三件事已足以带来显著改变：请孩子<em>把一个概念讲给您听，就当您是初学者</em>——若他能讲清楚，就代表他真的理解了；关心他的错题本，看看他从中学到了什么；协助他维持每周的学习节奏。老师、学生与家长在同一个教学情境中彼此配合，正是最能带出最佳成果的伙伴关系。</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============ CLOSING ============ -->
+    <div class="closing">
+        <div class="row">
+            <div>
+                <p>Thank you again for being here today and for the trust you have placed in us. If you would like to discuss anything specific about your child's progress, please reach out to me directly — I am always happy to speak further.</p>
+                <p class="sign-off">— Mr. Samuel Lee<br>Grade 11 DP Chemistry Teacher</p>
+            </div>
+            <div>
+                <p>再次感谢您今天的出席，以及您对我们的信任。若您希望就孩子的学习进度作更深入的讨论，欢迎随时与我联系——我非常乐意与您进一步交流。</p>
+                <p class="sign-off">— 李 老师 (Mr. Samuel Lee)<br>十一年级 IBDP 化学老师</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Prepared for Parent–Teacher Conference · 家长会专用 · Grade 11 DP Chemistry
+    </div>
+
+</div>
+</body>
+</html>

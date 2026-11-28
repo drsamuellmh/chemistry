@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry EE Rubric — Marking Tool</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:      #1a4b8c;
+    --blue-lt:   #2563b0;
+    --blue-dim:  #e8effa;
+    --green:     #166534;
+    --green-lt:  #dcfce7;
+    --amber:     #92400e;
+    --amber-lt:  #fef3c7;
+    --red:       #991b1b;
+    --red-lt:    #fee2e2;
+    --purple:    #5b21b6;
+    --purple-lt: #ede9fe;
+    --teal:      #0f766e;
+    --teal-lt:   #ccfbf1;
+    --gray-50:   #f9fafb;
+    --gray-100:  #f3f4f6;
+    --gray-200:  #e5e7eb;
+    --gray-400:  #9ca3af;
+    --gray-600:  #4b5563;
+    --gray-800:  #1f2937;
+    --radius:    10px;
+    --shadow:    0 2px 10px rgba(0,0,0,.08);
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f0f4f8;
+    color: var(--gray-800);
+    line-height: 1.55;
+    padding: 24px 16px 60px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    max-width: 880px;
+    margin: 0 auto 28px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-lt) 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .page-header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.3px; }
+  .page-header p  { font-size: .88rem; opacity: .85; margin-top: 4px; }
+  .header-badge {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .header-badge .total-score { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+  .header-badge .total-label { font-size: .75rem; opacity: .8; margin-top: 4px; }
+  .grade-pill {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 1.1rem;
+    border-radius: 999px;
+    padding: 3px 18px;
+    letter-spacing: 1px;
+  }
+
+  /* ── Student info strip ── */
+  .student-info {
+    max-width: 880px;
+    margin: 0 auto 24px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .field label { font-size: .75rem; font-weight: 600; color: var(--gray-600); text-transform: uppercase; letter-spacing: .5px; display: block; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: .9rem;
+    color: var(--gray-800);
+    transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--blue-lt); }
+
+  /* ── Criterion card ── */
+  .card {
+    max-width: 880px;
+    margin: 0 auto 20px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-header:hover { filter: brightness(.97); }
+  .crit-letter {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 800;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .card-title { flex: 1; }
+  .card-title h2 { font-size: 1.05rem; font-weight: 700; }
+  .card-title p  { font-size: .8rem; margin-top: 2px; opacity: .75; }
+  .card-score-badge {
+    min-width: 64px;
+    text-align: center;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .chevron { font-size: .9rem; color: var(--gray-400); transition: transform .25s; }
+  .card.collapsed .chevron { transform: rotate(-90deg); }
+
+  .card-body {
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--gray-100);
+  }
+  .card.collapsed .card-body { display: none; }
+
+  /* ── Colour palette per criterion ── */
+  .crit-a .crit-letter      { background: var(--blue); }
+  .crit-a .card-header      { background: var(--blue-dim); }
+  .crit-a .card-score-badge { background: var(--blue-dim); color: var(--blue); }
+  .crit-a .band-option.selected { background: var(--blue-dim); border-color: var(--blue); }
+  .crit-a .band-option.selected .band-label { color: var(--blue); }
+
+  .crit-b .crit-letter      { background: var(--teal); }
+  .crit-b .card-header      { background: var(--teal-lt); }
+  .crit-b .card-score-badge { background: var(--teal-lt); color: var(--teal); }
+  .crit-b .band-option.selected { background: var(--teal-lt); border-color: var(--teal); }
+  .crit-b .band-option.selected .band-label { color: var(--teal); }
+
+  .crit-c .crit-letter      { background: var(--purple); }
+  .crit-c .card-header      { background: var(--purple-lt); }
+  .crit-c .card-score-badge { background: var(--purple-lt); color: var(--purple); }
+  .crit-c .band-option.selected { background: var(--purple-lt); border-color: var(--purple); }
+  .crit-c .band-option.selected .band-label { color: var(--purple); }
+
+  .crit-d .crit-letter      { background: var(--amber); }
+  .crit-d .card-header      { background: var(--amber-lt); }
+  .crit-d .card-score-badge { background: var(--amber-lt); color: var(--amber); }
+  .crit-d .band-option.selected { background: var(--amber-lt); border-color: var(--amber); }
+  .crit-d .band-option.selected .band-label { color: var(--amber); }
+
+  .crit-e .crit-letter      { background: var(--green); }
+  .crit-e .card-header      { background: var(--green-lt); }
+  .crit-e .card-score-badge { background: var(--green-lt); color: var(--green); }
+  .crit-e .band-option.selected { background: var(--green-lt); border-color: var(--green); }
+  .crit-e .band-option.selected .band-label { color: var(--green); }
+
+  /* ── Bands ── */
+  .bands { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+  .band-option {
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    position: relative;
+  }
+  .band-option:hover { border-color: var(--gray-400); background: var(--gray-50); }
+
+  .band-top { display: flex; align-items: flex-start; gap: 12px; }
+  .band-radio {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-400);
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    transition: border-color .15s;
+  }
+  .band-option.selected .band-radio { border-color: currentColor; }
+  .band-option.selected .band-radio::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .band-label {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--gray-800);
+    min-width: 80px;
+  }
+  .band-quality {
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--gray-600);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .band-desc {
+    margin-top: 8px;
+    padding-left: 30px;
+    font-size: .82rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+  .band-desc ul { padding-left: 16px; }
+  .band-desc li { margin-bottom: 3px; }
+
+  /* ── Score selector within a band ── */
+  .score-picker {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 10px;
+    padding-left: 30px;
+  }
+  .score-picker label { font-size: .82rem; color: var(--gray-600); font-weight: 600; }
+  .score-picker .score-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .score-btn {
+    width: 34px; height: 34px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gray-300);
+    background: #fff;
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: all .15s;
+    color: var(--gray-600);
+  }
+  .score-btn:hover { border-color: var(--gray-500); background: var(--gray-100); }
+  .score-btn.active { border-color: currentColor; background: currentColor; color: #fff; }
+
+  /* ── Examiner tips box ── */
+  .tips-box {
+    margin-top: 18px;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: .82rem;
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .tips-box strong { display: block; margin-bottom: 4px; font-size: .85rem; }
+  .tips-box ul { padding-left: 16px; margin-top: 4px; }
+  .tips-box li { margin-bottom: 3px; }
+
+  /* ── Notes textarea ── */
+  .notes-area { margin-top: 16px; }
+  .notes-area label { font-size: .78rem; font-weight: 600; color: var(--gray-600); text-transform: uppercase; letter-spacing: .4px; display: block; margin-bottom: 6px; }
+  .notes-area textarea {
+    width: 100%;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: .85rem;
+    color: var(--gray-800);
+    resize: vertical;
+    min-height: 72px;
+    font-family: inherit;
+    transition: border-color .2s;
+  }
+  .notes-area textarea:focus { outline: none; border-color: var(--blue-lt); }
+
+  /* ── Score summary footer card ── */
+  .summary-card {
+    max-width: 880px;
+    margin: 0 auto 24px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+  }
+  .summary-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; color: var(--gray-800); }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .summary-cell {
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .summary-cell .sc-label { font-size: .75rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: .4px; }
+  .summary-cell .sc-score { font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1.1; }
+  .summary-cell .sc-max   { font-size: .75rem; color: rgba(255,255,255,.7); }
+
+  .grade-bands-guide { font-size: .8rem; color: var(--gray-600); line-height: 1.6; }
+  .grade-bands-guide table { width: 100%; border-collapse: collapse; }
+  .grade-bands-guide td { padding: 4px 10px; border-bottom: 1px solid var(--gray-100); }
+  .grade-bands-guide td:first-child { font-weight: 700; width: 60px; }
+  .grade-highlight { background: #fef9c3; font-weight: 700; }
+
+  /* ── Buttons ── */
+  .actions {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .15s, transform .1s;
+  }
+  .btn:hover  { filter: brightness(.93); }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-outline { background: #fff; color: var(--gray-800); border: 1.5px solid var(--gray-200); }
+  .btn-reset   { background: var(--red-lt); color: var(--red); }
+
+  /* ── Print styles ── */
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .actions, .btn { display: none; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .tips-box { display: none; }
+    .card.collapsed .card-body { display: block !important; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .page-header { padding: 20px; }
+    .page-header h1 { font-size: 1.2rem; }
+    .card-body { padding: 0 14px 18px; }
+    .band-desc, .score-picker { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ PAGE HEADER -->
+<div class="page-header">
+  <div>
+    <h1>🧪 IB Chemistry — Extended Essay Rubric</h1>
+    <p>May 2026 Session · Interactive marking tool based on EE Guide criteria &amp; examiner notes</p>
+  </div>
+  <div class="header-badge">
+    <div class="total-score" id="totalScore">0</div>
+    <div class="total-label">/ 34 marks</div>
+    <div class="grade-pill" id="totalGrade">—</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ STUDENT INFO -->
+<div class="student-info">
+  <div class="field">
+    <label>Candidate name</label>
+    <input type="text" id="studentName" placeholder="e.g. Jane Smith">
+  </div>
+  <div class="field">
+    <label>Candidate number</label>
+    <input type="text" id="candidateNo" placeholder="e.g. 000123-001">
+  </div>
+  <div class="field">
+    <label>School</label>
+    <input type="text" id="school" placeholder="School name">
+  </div>
+  <div class="field">
+    <label>Examiner</label>
+    <input type="text" id="examiner" placeholder="Your name">
+  </div>
+  <div class="field">
+    <label>Research question (brief)</label>
+    <input type="text" id="rq" placeholder="Paste or type RQ here">
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ CRITERION A -->
+<div class="card crit-a" id="card-a">
+  <div class="card-header" onclick="toggleCard('a')">
+    <div class="crit-letter">A</div>
+    <div class="card-title">
+      <h2>Criterion A — Focus &amp; Method</h2>
+      <p>Strands: Topic · Research question · Methodology &nbsp;|&nbsp; Max: 6 marks</p>
+    </div>
+    <div class="card-score-badge" id="badge-a">0 / 6</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="bands" id="bands-a">
+
+      <div class="band-option" data-crit="a" data-band="0" data-min="0" data-max="0" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">0 marks</div>
+          <div class="band-quality">Not achieved</div>
+        </div>
+        <div class="band-desc">Work does not reach a standard outlined by the descriptors below.</div>
+      </div>
+
+      <div class="band-option" data-crit="a" data-band="1" data-min="1" data-max="2" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">1–2 marks</div>
+          <div class="band-quality">Limited</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Topic:</strong> Communicated unclearly and incompletely; purpose/focus of research is unclear or does not lend itself to systematic investigation in chemistry.</li>
+            <li><strong>Research question:</strong> Stated but not clearly expressed or too broad; intent understood but not clearly expressed and/or discussion not focused on the RQ.</li>
+            <li><strong>Methodology:</strong> Limited in range; limited evidence that source/method selection was informed.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="a" data-band="3" data-min="3" data-max="4" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">3–4 marks</div>
+          <div class="band-quality">Adequate</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Topic:</strong> Communicated; purpose/focus adequately clear but only partially appropriate.</li>
+            <li><strong>Research question:</strong> Clearly stated but only partially focused; discussion in essay only partially connected to RQ.</li>
+            <li><strong>Methodology:</strong> Mostly complete; sources/methods generally relevant; some evidence of informed selection. <em>Note: if topic/RQ is inappropriate for chemistry, max 4 marks.</em></li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="a" data-band="5" data-min="5" data-max="6" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">5–6 marks</div>
+          <div class="band-quality">Effective</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Topic:</strong> Communicated accurately and effectively; purpose/focus clear and appropriate.</li>
+            <li><strong>Research question:</strong> Clearly stated and focused; addresses an issue of research appropriately connected to discussion.</li>
+            <li><strong>Methodology:</strong> Complete; appropriate range of relevant sources/methods; effective and informed selection evident.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tips-box">
+      <strong>⚗️ Chemistry-specific &amp; examiner notes (Crit A)</strong>
+      <ul>
+        <li>Topic must set the chemistry context — intro must refer to the RQ, not just give a general description of the topic.</li>
+        <li>RQ must mention variables (IV, DV); should be verifiable and <em>not</em> a yes/no answer type question.</li>
+        <li>Method should explain why the RQ was chosen, should allow for an actual answer, and should be referenced; explanation must go beyond personal interest.</li>
+        <li><strong>5–6 band:</strong> If RQ is focused with clear variables, method mentioned and referenced → award 5 or 6.</li>
+        <li><strong>3–4 band:</strong> Many IVs, method not mentioned or not focused, or RQ too general → award 3 or 4.</li>
+        <li><strong>1–2 band:</strong> RQ does not lead to a proper investigation or is a yes/no type question.</li>
+        <li>For library-based essays: process for selecting sources must be explicit; RQ must be explorable from secondary data.</li>
+        <li>Mark positively: read descriptors from the top down; award the band that most closely fits.</li>
+      </ul>
+    </div>
+
+    <div class="notes-area">
+      <label>Examiner comments for Criterion A</label>
+      <textarea id="notes-a" placeholder="Write your criterion A comments here…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ CRITERION B -->
+<div class="card crit-b" id="card-b">
+  <div class="card-header" onclick="toggleCard('b')">
+    <div class="crit-letter">B</div>
+    <div class="card-title">
+      <h2>Criterion B — Knowledge &amp; Understanding</h2>
+      <p>Strands: Context · Subject-specific terminology &amp; concepts &nbsp;|&nbsp; Max: 6 marks</p>
+    </div>
+    <div class="card-score-badge" id="badge-b">0 / 6</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="bands" id="bands-b">
+
+      <div class="band-option" data-crit="b" data-band="0" data-min="0" data-max="0" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">0 marks</div>
+          <div class="band-quality">Not achieved</div>
+        </div>
+        <div class="band-desc">Work does not reach a standard outlined by the descriptors below.</div>
+      </div>
+
+      <div class="band-option" data-crit="b" data-band="1" data-min="1" data-max="2" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">1–2 marks</div>
+          <div class="band-quality">Limited</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Knowledge &amp; understanding:</strong> Application of sources has limited relevance; knowledge is anecdotal, unstructured, mostly descriptive; sources not effectively used.</li>
+            <li><strong>Terminology &amp; concepts:</strong> Missing or inaccurate subject-specific terminology; demonstrates limited knowledge.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="b" data-band="3" data-min="3" data-max="4" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">3–4 marks</div>
+          <div class="band-quality">Good</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Knowledge &amp; understanding:</strong> Source material mostly relevant and appropriate to RQ; clear knowledge, sources understood but application only partially effective. <em>Note: if topic/RQ is inappropriate for chemistry, max 4 marks.</em></li>
+            <li><strong>Terminology &amp; concepts:</strong> Mostly accurate use of subject-specific terminology; adequate level of knowledge and understanding.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="b" data-band="5" data-min="5" data-max="6" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">5–6 marks</div>
+          <div class="band-quality">Excellent</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Knowledge &amp; understanding:</strong> Source material clearly relevant and appropriate to RQ; knowledge clear, coherent; sources used effectively and with understanding.</li>
+            <li><strong>Terminology &amp; concepts:</strong> Accurate and consistent use of subject-specific terminology; demonstrates effective knowledge and understanding.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tips-box">
+      <strong>⚗️ Chemistry-specific &amp; examiner notes (Crit B)</strong>
+      <ul>
+        <li>Scientific terms must not only be correct — they must be used in the <em>appropriate context</em>.</li>
+        <li>Beware of "cut &amp; pasted" cited pieces that don't show real command of underlying principles or findings.</li>
+        <li>Lack of SI units, incorrect significant figures or decimal places are penalised here.</li>
+        <li>Expect to read the candidate's <em>own words</em> explaining chemical principles — not just quoted or rephrased sources.</li>
+        <li>Sources must be relevant to the RQ specifically, not just address the general topic area.</li>
+        <li>Students must demonstrate understanding of theory underlying any experimental work and state assumptions made.</li>
+        <li>For secondary data essays: student must show they understand the method used and can use it to support their argument.</li>
+      </ul>
+    </div>
+
+    <div class="notes-area">
+      <label>Examiner comments for Criterion B</label>
+      <textarea id="notes-b" placeholder="Write your criterion B comments here…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ CRITERION C -->
+<div class="card crit-c" id="card-c">
+  <div class="card-header" onclick="toggleCard('c')">
+    <div class="crit-letter">C</div>
+    <div class="card-title">
+      <h2>Criterion C — Critical Thinking</h2>
+      <p>Strands: Research · Analysis · Discussion &amp; Evaluation &nbsp;|&nbsp; Max: 12 marks</p>
+    </div>
+    <div class="card-score-badge" id="badge-c">0 / 12</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="bands" id="bands-c">
+
+      <div class="band-option" data-crit="c" data-band="0" data-min="0" data-max="0" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">0 marks</div>
+          <div class="band-quality">Not achieved</div>
+        </div>
+        <div class="band-desc">Work does not reach a standard outlined by the descriptors below.</div>
+      </div>
+
+      <div class="band-option" data-crit="c" data-band="1" data-min="1" data-max="3" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">1–3 marks</div>
+          <div class="band-quality">Limited</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Research:</strong> Limited; application to support argument not clearly relevant to RQ. <em>Note: if topic/RQ inappropriate for chemistry, max 3 marks.</em></li>
+            <li><strong>Analysis:</strong> Limited analysis; conclusions to individual points are limited and inconsistent with evidence.</li>
+            <li><strong>Discussion/evaluation:</strong> Argument outlined but limited, incomplete, descriptive or narrative; construction unclear/incoherent; final conclusion limited and not consistent with evidence; evaluation is superficial.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="c" data-band="4" data-min="4" data-max="6" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">4–6 marks</div>
+          <div class="band-quality">Adequate</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Research:</strong> Some research appropriate; application partially relevant to RQ.</li>
+            <li><strong>Analysis:</strong> Analysis present but only partially relevant to RQ; inclusion of irrelevant research detracts from argument; conclusions to individual points only partially supported by evidence.</li>
+            <li><strong>Discussion/evaluation:</strong> Argument explains research but reasoning contains inconsistencies; may lack clarity but does not significantly hinder understanding; final conclusion only partially consistent with evidence; research evaluated but not critically.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="c" data-band="7" data-min="7" data-max="9" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">7–9 marks</div>
+          <div class="band-quality">Good</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Research:</strong> Majority of research appropriate; application clearly relevant to RQ.</li>
+            <li><strong>Analysis:</strong> Research analysed in a way clearly relevant to RQ; less relevant research rarely detracts; conclusions to individual points supported by evidence with minor inconsistencies.</li>
+            <li><strong>Discussion/evaluation:</strong> Effective reasoned argument developed from research with conclusion supported by evidence; argument clearly structured and coherent; minor inconsistencies may hinder overall strength; research evaluated, partially critical.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="c" data-band="10" data-min="10" data-max="12" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">10–12 marks</div>
+          <div class="band-quality">Excellent</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li><strong>Research:</strong> Appropriate and consistently relevant to RQ.</li>
+            <li><strong>Analysis:</strong> Effectively analysed and clearly focused on RQ; less relevant research does not significantly detract; conclusions to individual points effectively supported by evidence.</li>
+            <li><strong>Discussion/evaluation:</strong> Effective and focused reasoned argument with conclusion reflective of evidence; well structured and coherent; minor inconsistencies do not hinder the overall argument or final conclusion; research has been <em>critically</em> evaluated.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tips-box">
+      <strong>⚗️ Chemistry-specific &amp; examiner notes (Crit C) — AO3 determines the band</strong>
+      <ul>
+        <li><strong>Conclusion and evaluation are AO3</strong> — these higher-order skills determine the band. Analysis (AO2) and research (AO1) help determine position within the band.</li>
+        <li>Analysis must be related to the chemical question — long statistical analyses not connected to chemical principles will not advance the mark.</li>
+        <li>Evaluations that deal <em>only</em> with procedural issues (e.g. human error, equipment limitations) usually remain in the <strong>4–6 band</strong>.</li>
+        <li>Most essays fall in the <strong>4–6 band</strong>. To reach 7–9, candidate must have successfully explained results in relation to the RQ, compared to literature/accepted values, and used relevant analysis.</li>
+        <li>To reach 10–12, there must be exhaustive evaluation of the investigation beyond procedural aspects, plus highly relevant analysis throughout.</li>
+        <li>The conclusion must answer the RQ; if the RQ is not fully answered, student must acknowledge this and suggest further investigation.</li>
+        <li>Uncertainties of measurements must be evaluated and discussed for high marks.</li>
+        <li>A reasoned, logical argument that makes repeated reference to the RQ is key.</li>
+      </ul>
+    </div>
+
+    <div class="notes-area">
+      <label>Examiner comments for Criterion C</label>
+      <textarea id="notes-c" placeholder="Write your criterion C comments here…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ CRITERION D -->
+<div class="card crit-d" id="card-d">
+  <div class="card-header" onclick="toggleCard('d')">
+    <div class="crit-letter">D</div>
+    <div class="card-title">
+      <h2>Criterion D — Presentation</h2>
+      <p>Strands: Structure · Layout &nbsp;|&nbsp; Max: 4 marks</p>
+    </div>
+    <div class="card-score-badge" id="badge-d">0 / 4</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="bands" id="bands-d">
+
+      <div class="band-option" data-crit="d" data-band="0" data-min="0" data-max="0" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">0 marks</div>
+          <div class="band-quality">Not achieved</div>
+        </div>
+        <div class="band-desc">Work does not reach a standard outlined by the descriptors below.</div>
+      </div>
+
+      <div class="band-option" data-crit="d" data-band="1" data-min="1" data-max="2" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">1–2 marks</div>
+          <div class="band-quality">Acceptable</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li>Structure generally appropriate for the topic, argument and subject.</li>
+            <li>Some layout considerations may be missing or applied incorrectly.</li>
+            <li>Weaknesses in structure/layout do not significantly impact the reading, understanding or evaluation of the essay.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="d" data-band="3" data-min="3" data-max="4" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">3–4 marks</div>
+          <div class="band-quality">Good</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li>Structure clearly appropriate for the topic, argument and subject.</li>
+            <li>Layout considerations are present and applied correctly.</li>
+            <li>Structure and layout support the reading, understanding and evaluation of the essay.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tips-box">
+      <strong>⚗️ Chemistry-specific &amp; examiner notes (Crit D)</strong>
+      <ul>
+        <li>A well-presented essay should NOT have a lot of information in tables (variables lists, strengths &amp; weaknesses catalogues), preliminary lab work, preparation details, materials lists, or safety issues — these belong in the appendix.</li>
+        <li><strong>D = 3</strong> as default when: list of materials / risk assessment / preliminary experiments are in the body (not appendix). Also when information is presented in tables instead of prose.</li>
+        <li><strong>D = 4</strong> only when the sole issue is that the main experimental procedure (necessary to understand the EE) is in the body — this is acceptable.</li>
+        <li><strong>D = 2</strong> (rare): a lot of unnecessary info + materials list + information in tables + pages without numbers, etc.</li>
+        <li>Required structure elements: title page, table of contents, page numbers, bibliography.</li>
+        <li>Bibliography must be consistent and formatted in an appropriate academic style.</li>
+        <li>Graphs, charts and images: must be directly relevant to RQ, labelled, and contribute to the argument. Too many detract from quality.</li>
+        <li>Raw data belongs in the appendix; only processed data central to the argument belongs in the body.</li>
+        <li>Pictures of equipment do NOT add to understanding of the work.</li>
+        <li>Examiners do not read beyond 4,000 words.</li>
+      </ul>
+    </div>
+
+    <div class="notes-area">
+      <label>Examiner comments for Criterion D</label>
+      <textarea id="notes-d" placeholder="Write your criterion D comments here…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ CRITERION E -->
+<div class="card crit-e" id="card-e">
+  <div class="card-header" onclick="toggleCard('e')">
+    <div class="crit-letter">E</div>
+    <div class="card-title">
+      <h2>Criterion E — Engagement</h2>
+      <p>Strands: Reflections on planning &amp; progress (RPPF only, max 500 words) &nbsp;|&nbsp; Max: 6 marks</p>
+    </div>
+    <div class="card-score-badge" id="badge-e">0 / 6</div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="bands" id="bands-e">
+
+      <div class="band-option" data-crit="e" data-band="0" data-min="0" data-max="0" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">0 marks</div>
+          <div class="band-quality">Not submitted</div>
+        </div>
+        <div class="band-desc">Work does not reach a standard; RPPF has not been submitted or is in a language other than that of the essay.</div>
+      </div>
+
+      <div class="band-option" data-crit="e" data-band="1" data-min="1" data-max="2" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">1–2 marks</div>
+          <div class="band-quality">Limited</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li>Reflections on decision-making and planning are mostly <strong>descriptive</strong>.</li>
+            <li>Reflections communicate a <strong>limited degree</strong> of personal engagement with research focus and/or process.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="e" data-band="3" data-min="3" data-max="4" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">3–4 marks</div>
+          <div class="band-quality">Good</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li>Reflections are <strong>analytical</strong> and include reference to conceptual understanding and skill development.</li>
+            <li>Reflections communicate a <strong>moderate degree</strong> of personal engagement, demonstrating some intellectual initiative.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+      <div class="band-option" data-crit="e" data-band="5" data-min="5" data-max="6" onclick="selectBand(this)">
+        <div class="band-top">
+          <div class="band-radio"></div>
+          <div class="band-label">5–6 marks</div>
+          <div class="band-quality">Excellent</div>
+        </div>
+        <div class="band-desc">
+          <ul>
+            <li>Reflections are <strong>evaluative</strong> and include reference to the student's capacity to consider actions and ideas in response to challenges.</li>
+            <li>Reflections communicate a <strong>high degree</strong> of intellectual and personal engagement, demonstrating authenticity, intellectual initiative and/or creative approach in the student voice.</li>
+          </ul>
+        </div>
+        <div class="score-picker">
+          <label>Select mark:</label>
+          <div class="score-btns"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tips-box">
+      <strong>⚗️ Chemistry-specific &amp; examiner notes (Crit E)</strong>
+      <ul>
+        <li><strong>Read the RPPF twice</strong> — reflections can be descriptive and still show genuine engagement with the process and learning outcomes.</li>
+        <li>Apply this criterion <em>after</em> assessing the rest of the essay, using the EE and supervisory comments as context.</li>
+        <li>Only very poor reflections warrant a mark of 1–2. Most essays will score at least 3.</li>
+        <li>Look for: rationale for decisions made; ATL skills developed; how understanding changed; challenges and how they were overcome; forward-thinking (what they would do differently).</li>
+        <li>Student voice must be clearly present — reflections should feel personal, not formulaic or AI-generated.</li>
+        <li>Reflections that are <em>solely narrative</em> and concerned with procedural elements = limited (1–2).</li>
+        <li>Only the first 500 words of the RPPF are assessable.</li>
+      </ul>
+    </div>
+
+    <div class="notes-area">
+      <label>Examiner comments for Criterion E</label>
+      <textarea id="notes-e" placeholder="Write your criterion E comments here…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SUMMARY -->
+<div class="summary-card">
+  <h3>📊 Score Summary</h3>
+  <div class="summary-grid">
+    <div class="summary-cell" style="background:var(--blue);">
+      <div class="sc-label">Crit A</div>
+      <div class="sc-score" id="sum-a">0</div>
+      <div class="sc-max">/ 6</div>
+    </div>
+    <div class="summary-cell" style="background:var(--teal);">
+      <div class="sc-label">Crit B</div>
+      <div class="sc-score" id="sum-b">0</div>
+      <div class="sc-max">/ 6</div>
+    </div>
+    <div class="summary-cell" style="background:var(--purple);">
+      <div class="sc-label">Crit C</div>
+      <div class="sc-score" id="sum-c">0</div>
+      <div class="sc-max">/ 12</div>
+    </div>
+    <div class="summary-cell" style="background:var(--amber);">
+      <div class="sc-label">Crit D</div>
+      <div class="sc-score" id="sum-d">0</div>
+      <div class="sc-max">/ 4</div>
+    </div>
+    <div class="summary-cell" style="background:var(--green);">
+      <div class="sc-label">Crit E</div>
+      <div class="sc-score" id="sum-e">0</div>
+      <div class="sc-max">/ 6</div>
+    </div>
+    <div class="summary-cell" style="background:var(--gray-800);">
+      <div class="sc-label">Total</div>
+      <div class="sc-score" id="sum-total">0</div>
+      <div class="sc-max">/ 34</div>
+    </div>
+  </div>
+
+  <div class="grade-bands-guide">
+    <table id="grade-table">
+      <thead><tr><td><strong>Grade</strong></td><td><strong>Typical range</strong></td><td><strong>Descriptor</strong></td></tr></thead>
+      <tbody>
+        <tr id="gr-A"><td>A</td><td>28 – 34</td><td>Excellent: well-focused RQ, excellent knowledge, critically evaluated research, strong argument throughout.</td></tr>
+        <tr id="gr-B"><td>B</td><td>21 – 27</td><td>Good: appropriate RQ, good knowledge and understanding, reasoned argument often supported by evidence.</td></tr>
+        <tr id="gr-C"><td>C</td><td>14 – 20</td><td>Satisfactory: attempted analysis, partially supported conclusions, adequate presentation.</td></tr>
+        <tr id="gr-D"><td>D</td><td>7 – 13</td><td>Mediocre: limited research, mostly descriptive discussion, inconsistent conclusions.</td></tr>
+        <tr id="gr-E"><td>E ⚠️</td><td>0 – 6</td><td>Elementary (failing condition): unclear, unfocused, limited engagement, significant weaknesses throughout.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px; font-style:italic; color:var(--gray-400);">Note: Grade boundaries are set each session by senior examiners. Ranges above are indicative only.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ ACTIONS -->
+<div class="actions">
+  <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+  <button class="btn btn-outline" onclick="copyToClipboard()">📋 Copy marks summary</button>
+  <button class="btn btn-reset" onclick="resetAll()">↺ Reset all marks</button>
+</div>
+
+<script>
+// ─── State ─────────────────────────────────────────────────────────────────
+const state = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+const maxMarks = { a: 6, b: 6, c: 12, d: 4, e: 6 };
+
+// Grade boundaries (indicative)
+const gradeBounds = [
+  { grade: 'A', min: 28 },
+  { grade: 'B', min: 21 },
+  { grade: 'C', min: 14 },
+  { grade: 'D', min: 7  },
+  { grade: 'E', min: 0  },
+];
+
+// ─── Build score pickers ────────────────────────────────────────────────────
+document.querySelectorAll('.band-option[data-min]').forEach(band => {
+  if (band.dataset.min === '0' && band.dataset.max === '0') return; // skip 0-mark band
+  const min = parseInt(band.dataset.min);
+  const max = parseInt(band.dataset.max);
+  const picker = band.querySelector('.score-btns');
+  if (!picker) return;
+  for (let i = min; i <= max; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'score-btn';
+    btn.textContent = i;
+    btn.dataset.score = i;
+    btn.dataset.crit = band.dataset.crit;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      setScore(band.dataset.crit, i, band);
+    };
+    picker.appendChild(btn);
+  }
+});
+
+// ─── Band selection ─────────────────────────────────────────────────────────
+function selectBand(el) {
+  const crit = el.dataset.crit;
+  const min  = parseInt(el.dataset.min);
+  const max  = parseInt(el.dataset.max);
+
+  // Deselect all bands in this criterion
+  document.querySelectorAll(`.band-option[data-crit="${crit}"]`).forEach(b => {
+    b.classList.remove('selected');
+    b.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('active'));
+  });
+
+  el.classList.add('selected');
+
+  if (min === 0 && max === 0) {
+    setScore(crit, 0, el);
+  } else {
+    // Auto-select the lower mark of the band
+    setScore(crit, min, el);
+    const btn = el.querySelector(`.score-btn[data-score="${min}"]`);
+    if (btn) btn.classList.add('active');
+  }
+}
+
+function setScore(crit, score, bandEl) {
+  state[crit] = score;
+
+  // Update active button styling
+  if (bandEl) {
+    bandEl.querySelectorAll('.score-btn').forEach(btn => {
+      btn.classList.toggle('active', parseInt(btn.dataset.score) === score);
+    });
+  }
+
+  updateUI();
+}
+
+// ─── UI update ──────────────────────────────────────────────────────────────
+function updateUI() {
+  const total = Object.values(state).reduce((s, v) => s + v, 0);
+  const grade = getGrade(total);
+
+  // Header
+  document.getElementById('totalScore').textContent = total;
+  document.getElementById('totalGrade').textContent = grade;
+
+  // Per-criterion badges
+  ['a','b','c','d','e'].forEach(c => {
+    document.getElementById(`badge-${c}`).textContent = `${state[c]} / ${maxMarks[c]}`;
+    document.getElementById(`sum-${c}`).textContent = state[c];
+  });
+
+  document.getElementById('sum-total').textContent = total;
+
+  // Highlight current grade row
+  document.querySelectorAll('#grade-table tbody tr').forEach(row => row.classList.remove('grade-highlight'));
+  const rowId = `gr-${grade === '—' ? 'E' : grade.replace('⚠️','').trim()}`;
+  const row = document.getElementById(rowId);
+  if (row) row.classList.add('grade-highlight');
+}
+
+function getGrade(total) {
+  for (const { grade, min } of gradeBounds) {
+    if (total >= min) return grade + (grade === 'E' ? ' ⚠️' : '');
+  }
+  return '—';
+}
+
+// ─── Card toggle ────────────────────────────────────────────────────────────
+function toggleCard(id) {
+  const card = document.getElementById(`card-${id}`);
+  card.classList.toggle('collapsed');
+}
+
+// ─── Reset ──────────────────────────────────────────────────────────────────
+function resetAll() {
+  if (!confirm('Reset all marks and comments?')) return;
+  ['a','b','c','d','e'].forEach(c => {
+    state[c] = 0;
+    document.querySelectorAll(`.band-option[data-crit="${c}"]`).forEach(b => {
+      b.classList.remove('selected');
+      b.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('active'));
+    });
+    const ta = document.getElementById(`notes-${c}`);
+    if (ta) ta.value = '';
+  });
+  document.getElementById('studentName').value = '';
+  document.getElementById('candidateNo').value = '';
+  document.getElementById('school').value = '';
+  document.getElementById('examiner').value = '';
+  document.getElementById('rq').value = '';
+  updateUI();
+}
+
+// ─── Copy summary ────────────────────────────────────────────────────────────
+function copyToClipboard() {
+  const name   = document.getElementById('studentName').value || '(unnamed)';
+  const candNo = document.getElementById('candidateNo').value || '—';
+  const grade  = document.getElementById('totalGrade').textContent;
+  const total  = Object.values(state).reduce((s, v) => s + v, 0);
+
+  const lines = [
+    `IB Chemistry EE — Marking Summary`,
+    `Candidate: ${name} (${candNo})`,
+    `─────────────────────────────────`,
+    `Criterion A (Focus & Method):          ${state.a} / 6`,
+    `Criterion B (Knowledge & Understand.): ${state.b} / 6`,
+    `Criterion C (Critical Thinking):       ${state.c} / 12`,
+    `Criterion D (Presentation):            ${state.d} / 4`,
+    `Criterion E (Engagement):              ${state.e} / 6`,
+    `─────────────────────────────────`,
+    `TOTAL:                                 ${total} / 34`,
+    `PREDICTED GRADE:                       ${grade}`,
+  ];
+
+  ['a','b','c','d','e'].forEach(c => {
+    const ta = document.getElementById(`notes-${c}`);
+    if (ta && ta.value.trim()) {
+      lines.push(``, `Crit ${c.toUpperCase()} notes: ${ta.value.trim()}`);
+    }
+  });
+
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    alert('Summary copied to clipboard!');
+  }).catch(() => {
+    prompt('Copy this text:', lines.join('\n'));
+  });
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────────
+updateUI();
+</script>
+</body>
+</html>

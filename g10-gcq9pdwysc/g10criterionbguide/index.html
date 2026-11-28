@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<title>Grade 10 Precipitation Lab — Student Guide (Criterion B)</title>
+<style>
+  :root{
+    --ink:#1b2733;
+    --muted:#55636f;
+    --accent:#1e5f8e;
+    --accent-soft:#e7f0f7;
+    --warn:#a1470a;
+    --warn-soft:#fff3e0;
+    --ok:#1e6f3a;
+    --ok-soft:#e6f4ea;
+    --danger:#8b1a1a;
+    --danger-soft:#fbe8e8;
+    --border:#d6dde4;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    max-width:880px;
+    margin:0 auto;
+    padding:28px 22px 80px;
+    background:#fafbfc;
+    font-size:15px;
+  }
+  h1{
+    font-size:24px;
+    border-bottom:3px solid var(--accent);
+    padding-bottom:8px;
+    margin-bottom:4px;
+  }
+  h2{
+    font-size:19px;
+    color:var(--accent);
+    margin-top:40px;
+    border-left:5px solid var(--accent);
+    padding-left:10px;
+  }
+  h3{font-size:16px;margin-top:24px;color:#24394a}
+  p{margin:10px 0}
+  code,.chem{
+    font-family:"Courier New",monospace;
+    background:#eef2f6;
+    padding:1px 5px;
+    border-radius:3px;
+    font-size:0.93em;
+  }
+  sub{font-size:0.72em;vertical-align:sub}
+  sup{font-size:0.72em;vertical-align:super}
+  .lead{
+    background:var(--accent-soft);
+    border-left:4px solid var(--accent);
+    padding:12px 16px;
+    border-radius:4px;
+    margin:14px 0 18px;
+  }
+  .warn{
+    background:var(--warn-soft);
+    border-left:4px solid var(--warn);
+    padding:10px 14px;
+    border-radius:4px;
+    margin:14px 0;
+  }
+  .danger{
+    background:var(--danger-soft);
+    border-left:4px solid var(--danger);
+    padding:10px 14px;
+    border-radius:4px;
+    margin:14px 0;
+  }
+  .ok{
+    background:var(--ok-soft);
+    border-left:4px solid var(--ok);
+    padding:10px 14px;
+    border-radius:4px;
+    margin:14px 0;
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    margin:14px 0;
+    background:#fff;
+  }
+  th,td{
+    border:1px solid var(--border);
+    padding:8px 10px;
+    text-align:left;
+    vertical-align:top;
+    font-size:14px;
+  }
+  th{background:var(--accent-soft);color:var(--accent)}
+  .num{text-align:center;font-family:"Courier New",monospace;white-space:nowrap}
+  .step{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:14px 18px;
+    margin:12px 0;
+  }
+  .step .label{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    padding:2px 10px;
+    border-radius:10px;
+    margin-bottom:6px;
+    letter-spacing:0.3px;
+  }
+  .step .label.orange{background:var(--warn)}
+  ul,ol{margin:6px 0 10px 22px}
+  li{margin:5px 0}
+  .formula{
+    background:#fff;
+    border:1px dashed var(--border);
+    padding:10px 14px;
+    margin:10px 0;
+    font-family:"Courier New",monospace;
+    font-size:15px;
+    line-height:1.7;
+  }
+  nav.toc{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:12px 18px;
+    margin:18px 0 28px;
+  }
+  nav.toc a{color:var(--accent);text-decoration:none;display:block;padding:3px 0}
+  nav.toc a:hover{text-decoration:underline}
+  .tag{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:3px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    margin-right:6px;
+  }
+  .tag.criterion{background:#5b3a8a}
+  .small{font-size:13px;color:var(--muted)}
+  .pill{
+    display:inline-block;
+    padding:2px 9px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:600;
+  }
+  .pill.lim{background:#fde8e8;color:#8b1a1a}
+  .pill.ex{background:#e6f4ea;color:#1e6f3a}
+  .callout-title{font-weight:700;margin-bottom:4px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr}}
+  .footer-note{
+    margin-top:40px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .nobox{
+    background:#fff8e6;
+    border:2px solid #d1a341;
+    padding:12px 16px;
+    margin:16px 0;
+    border-radius:6px;
+  }
+  .tldr{
+    background:#f0e6fb;
+    border-left:4px solid #7b4db5;
+    padding:10px 14px;
+    border-radius:4px;
+    margin:14px 0;
+    font-weight:600;
+  }
+  .bignum{
+    font-size:28px;
+    font-weight:700;
+    color:var(--accent);
+    text-align:center;
+    margin:10px 0;
+    font-family:"Courier New",monospace;
+  }
+</style>
+</head>
+<body>
+
+<h1>Precipitation Lab — Student Guide</h1>
+<p class="small"><span class="tag criterion">Bii</span><span class="tag criterion">Biv</span><span class="tag criterion">Aii</span> Read this alongside your task sheet.</p>
+
+<div class="nobox">
+  <div class="callout-title" style="color:#8a6410">Before you start (and before you ask me for more marks)</div>
+  This guide helps you understand <em>how</em> to do the task. It does <strong>not</strong> guarantee you a grade of 8. Your final grade depends on the quality of <em>your</em> calculations, <em>your</em> reasoning, and <em>your</em> writing. If your work is vague, copied, or mathematically wrong, the rubric will reflect that — regardless of this guide.
+</div>
+
+<div class="warn">
+  <div class="callout-title">Academic honesty</div>
+  Your work must be your own. AI is not permitted. This guide teaches the method — it does not give you answers to copy.
+</div>
+
+<nav class="toc">
+  <strong>Jump to a section:</strong>
+  <a href="#context">1. What is this reaction?</a>
+  <a href="#tools">2. The three equations you need</a>
+  <a href="#table1">3. Table 1 — Ca(OH)<sub>2</sub> from KOH</a>
+  <a href="#table2">4. Table 2 — Ca(OH)<sub>2</sub> from CaCl<sub>2</sub></a>
+  <a href="#table3">5. Table 3 — Which one is the limiting reagent?</a>
+  <a href="#hypothesis">6. Writing the hypothesis</a>
+  <a href="#variables">7. Variables</a>
+  <a href="#apparatus">8. Apparatus</a>
+  <a href="#procedure">9. Procedure</a>
+  <a href="#checklist">10. Self-check before you submit</a>
+</nav>
+
+<!-- ======================= SECTION 1 ======================= -->
+<h2 id="context">1. What is this reaction?</h2>
+
+<p>You mix two solutions. A solid forms. That solid is what you weigh.</p>
+
+<div class="formula">
+  2KOH<sub>(aq)</sub> + CaCl<sub>2(aq)</sub> → Ca(OH)<sub>2(s)</sub> + 2KCl<sub>(aq)</sub>
+</div>
+
+<ul>
+  <li><strong>KOH</strong> = potassium hydroxide (dissolved in water).</li>
+  <li><strong>CaCl<sub>2</sub></strong> = calcium chloride (dissolved in water).</li>
+  <li><strong>Ca(OH)<sub>2</sub></strong> = calcium hydroxide. This is the <strong>precipitate</strong> — the solid you collect and weigh. The <span class="chem">(s)</span> tells you it is a solid.</li>
+  <li><strong>KCl</strong> = potassium chloride. Stays dissolved. You do not need it.</li>
+</ul>
+
+<h3>The ratio — write this down and do not lose it</h3>
+
+<div class="bignum">2 KOH &nbsp;:&nbsp; 1 CaCl<sub>2</sub> &nbsp;:&nbsp; 1 Ca(OH)<sub>2</sub></div>
+
+<div class="tldr">
+  You need <strong>2 moles of KOH</strong> for every <strong>1 mole of CaCl<sub>2</sub></strong> to make <strong>1 mole of Ca(OH)<sub>2</sub></strong>.
+</div>
+
+<p>If you forget this ratio, everything below will be wrong. Write it at the top of your page.</p>
+
+<!-- ======================= SECTION 2 ======================= -->
+<h2 id="tools">2. The three equations you need</h2>
+
+<p>You will use the same three equations over and over again. Here they are:</p>
+
+<div class="step">
+  <span class="label">EQUATION 1</span>
+  <p><strong>Moles = concentration × volume</strong></p>
+  <div class="formula">n = c × V</div>
+  <p><span class="chem">c</span> = concentration in mol dm<sup>-3</sup> (the question gives you 1 mol dm<sup>-3</sup>).<br>
+  <span class="chem">V</span> = volume in <strong>dm<sup>3</sup></strong>, <strong>NOT mL</strong>.</p>
+</div>
+
+<div class="warn">
+  <div class="callout-title">How to convert mL to dm<sup>3</sup></div>
+  <strong>Divide by 1000.</strong> That is it.<br>
+  20 mL → 20 ÷ 1000 = 0.020 dm<sup>3</sup><br>
+  30 mL → 0.030 dm<sup>3</sup><br>
+  40 mL → 0.040 dm<sup>3</sup><br>
+  50 mL → 0.050 dm<sup>3</sup><br>
+  If you forget to convert, your answer will be 1000× too big. You will know something is wrong.
+</div>
+
+<div class="step">
+  <span class="label">EQUATION 2</span>
+  <p><strong>Use the mole ratio to convert moles of one substance to moles of another.</strong></p>
+  <p>From the balanced equation:</p>
+  <ul>
+    <li>KOH → Ca(OH)<sub>2</sub>: divide moles of KOH by 2 (because 2 KOH makes 1 Ca(OH)<sub>2</sub>).</li>
+    <li>CaCl<sub>2</sub> → Ca(OH)<sub>2</sub>: moles stay the same (because 1 CaCl<sub>2</sub> makes 1 Ca(OH)<sub>2</sub>).</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="label">EQUATION 3</span>
+  <p><strong>Mass = moles × molar mass</strong></p>
+  <div class="formula">m = n × M</div>
+  <p>You need the molar mass of Ca(OH)<sub>2</sub>. Work it out from your periodic table:</p>
+  <div class="formula">M = Ca + 2 × (O + H) = <strong>___ g mol<sup>-1</sup></strong></div>
+  <p>Look up Ca, O and H on your periodic table. Add them up. Use this same number for <em>every</em> row of every table.</p>
+</div>
+
+<div class="tldr">
+  Every single calculation in this task follows the same recipe:<br>
+  <strong>Volume → moles of reactant → moles of Ca(OH)<sub>2</sub> → mass of Ca(OH)<sub>2</sub></strong>
+</div>
+
+<!-- ======================= SECTION 3 ======================= -->
+<h2 id="table1">3. Table 1 — Ca(OH)<sub>2</sub> from KOH</h2>
+
+<p>The question asks: <em>"If all the KOH reacted, how many grams of Ca(OH)<sub>2</sub> would you get?"</em></p>
+
+<p>Ignore CaCl<sub>2</sub> for now. Just focus on KOH.</p>
+
+<h3>Worked example: 20 mL of KOH — start to finish</h3>
+
+<p>This is exactly how you should write it in your book. One continuous working, top to bottom:</p>
+
+<div class="step" style="background:#fffdf5;border:2px solid var(--accent);padding:18px 22px">
+  <div class="formula" style="border:none;margin:0;padding:0;line-height:2.1">
+    <strong>20 mL KOH:</strong><br>
+    V(KOH) = 20 ÷ 1000 = 0.020 dm<sup>3</sup><br>
+    n(KOH) = c × V = 1 × 0.020 = 0.020 mol<br>
+    n(Ca(OH)<sub>2</sub>) = 0.020 ÷ 2 = 0.010 mol &nbsp;&nbsp; <span class="small" style="font-family:inherit">(÷ 2 because 2 KOH → 1 Ca(OH)<sub>2</sub>)</span><br>
+    m(Ca(OH)<sub>2</sub>) = 0.010 × M = <strong>___ g</strong>
+  </div>
+</div>
+
+<p>That is it. Four lines. Convert → moles → ratio → mass. Plug in your M from Section 2 to get the final answer.</p>
+
+<p>Now write the same thing for 30 mL — just change the starting number:</p>
+
+<div class="step" style="background:#fffdf5;border:2px solid var(--accent);padding:18px 22px">
+  <div class="formula" style="border:none;margin:0;padding:0;line-height:2.1">
+    <strong>30 mL KOH:</strong><br>
+    V(KOH) = 30 ÷ 1000 = 0.030 dm<sup>3</sup><br>
+    n(KOH) = 1 × 0.030 = 0.030 mol<br>
+    n(Ca(OH)<sub>2</sub>) = 0.030 ÷ 2 = 0.015 mol<br>
+    m(Ca(OH)<sub>2</sub>) = 0.015 × M = <strong>___ g</strong>
+  </div>
+</div>
+
+<p>See? Same pattern. Only the numbers change. Now do 40 mL and 50 mL yourself.</p>
+
+<h3>Do the same thing for 30, 40, and 50 mL</h3>
+<p>Same four steps. Only the starting volume changes. Here is the setup — <strong>you finish the last column</strong>:</p>
+
+<table>
+  <tr><th>mL KOH</th><th>Volume (dm<sup>3</sup>)</th><th>Moles of KOH</th><th>Moles of Ca(OH)<sub>2</sub></th><th>Mass (you calculate)</th></tr>
+  <tr><td class="num">20</td><td class="num">0.020</td><td class="num">0.020</td><td class="num">0.010</td><td class="num">0.010 × M = ___</td></tr>
+  <tr><td class="num">30</td><td class="num">0.030</td><td class="num">0.030</td><td class="num">0.015</td><td class="num">0.015 × M = ___</td></tr>
+  <tr><td class="num">40</td><td class="num">0.040</td><td class="num">0.040</td><td class="num">0.020</td><td class="num">0.020 × M = ___</td></tr>
+  <tr><td class="num">50</td><td class="num">0.050</td><td class="num">0.050</td><td class="num">0.025</td><td class="num">0.025 × M = ___</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Show all four steps for every row.</strong> Even if you get the right final number, writing just the answer with no working loses you marks.
+</div>
+
+<!-- ======================= SECTION 4 ======================= -->
+<h2 id="table2">4. Table 2 — Ca(OH)<sub>2</sub> from CaCl<sub>2</sub></h2>
+
+<p>Same idea, but now you treat CaCl<sub>2</sub> as the one that reacts fully.</p>
+
+<div class="danger">
+  <div class="callout-title">The one thing that changes: the ratio</div>
+  For KOH it was ÷ 2 (because 2 KOH makes 1 Ca(OH)<sub>2</sub>).<br>
+  For CaCl<sub>2</sub> it is <strong>× 1</strong> — i.e. the moles stay the same (because 1 CaCl<sub>2</sub> makes 1 Ca(OH)<sub>2</sub>).<br><br>
+  <strong>This is the #1 place students mess up.</strong> Do not use ÷ 2 for CaCl<sub>2</sub>.
+</div>
+
+<h3>Worked example: 20 mL of CaCl<sub>2</sub> — start to finish</h3>
+
+<div class="step" style="background:#fffdf5;border:2px solid var(--accent);padding:18px 22px">
+  <div class="formula" style="border:none;margin:0;padding:0;line-height:2.1">
+    <strong>20 mL CaCl<sub>2</sub>:</strong><br>
+    V(CaCl<sub>2</sub>) = 20 ÷ 1000 = 0.020 dm<sup>3</sup><br>
+    n(CaCl<sub>2</sub>) = c × V = 1 × 0.020 = 0.020 mol<br>
+    n(Ca(OH)<sub>2</sub>) = 0.020 mol &nbsp;&nbsp; <span class="small" style="font-family:inherit">(1 : 1 ratio — no division needed!)</span><br>
+    m(Ca(OH)<sub>2</sub>) = 0.020 × M = <strong>___ g</strong>
+  </div>
+</div>
+
+<p>Compare this to the KOH example. The only difference is line 3: for KOH you divided by 2, for CaCl<sub>2</sub> you don't. Everything else is identical.</p>
+
+<h3>Do the same for 30, 40, and 50 mL</h3>
+<table>
+  <tr><th>mL CaCl<sub>2</sub></th><th>Volume (dm<sup>3</sup>)</th><th>Moles of CaCl<sub>2</sub></th><th>Moles of Ca(OH)<sub>2</sub></th><th>Mass (you calculate)</th></tr>
+  <tr><td class="num">20</td><td class="num">0.020</td><td class="num">0.020</td><td class="num">0.020</td><td class="num">0.020 × M = ___</td></tr>
+  <tr><td class="num">30</td><td class="num">0.030</td><td class="num">0.030</td><td class="num">0.030</td><td class="num">0.030 × M = ___</td></tr>
+  <tr><td class="num">40</td><td class="num">0.040</td><td class="num">0.040</td><td class="num">0.040</td><td class="num">0.040 × M = ___</td></tr>
+  <tr><td class="num">50</td><td class="num">0.050</td><td class="num">0.050</td><td class="num">0.050</td><td class="num">0.050 × M = ___</td></tr>
+</table>
+
+<div class="tldr">
+  Once you finish Tables 1 and 2, compare them. At the same volume, CaCl<sub>2</sub> always gives a bigger mass than KOH. Why? Because KOH needs 2 moles to make 1, but CaCl<sub>2</sub> only needs 1. This will matter a lot in Table 3.
+</div>
+
+<!-- ======================= SECTION 5 ======================= -->
+<h2 id="table3">5. Table 3 — Which one is the limiting reagent?</h2>
+
+<p>Do not guess. Use the method below. It gives you a clear answer every time.</p>
+
+<h3>Two key words</h3>
+
+<div class="two-col">
+  <div class="step">
+    <span class="label" style="background:var(--accent)">ACTUAL</span>
+    <p>The moles you <strong>actually have</strong> in the beaker.</p>
+    <p>You get this from <span class="chem">n = c × V</span>.</p>
+    <p>Think of it as: <em>"What's in my hand?"</em></p>
+  </div>
+  <div class="step">
+    <span class="label orange">REQUIRED</span>
+    <p>The moles the equation <strong>says you need</strong> to use up all of the other reactant.</p>
+    <p>You get this from the <strong>mole ratio</strong>.</p>
+    <p>Think of it as: <em>"What does the recipe ask for?"</em></p>
+  </div>
+</div>
+
+<div class="tldr">
+  If your <strong>actual &lt; required</strong> → you do not have enough → that reactant is the <span class="pill lim">LIMITING REAGENT</span> (it runs out first).<br>
+  If your <strong>actual &gt; required</strong> → you have more than enough → that reactant is the <span class="pill ex">EXCESS</span> (leftovers).
+</div>
+
+<h3>The four moves (do this for every row)</h3>
+
+<div class="step">
+  <span class="label">MOVE 1</span>
+  <p>Find <strong>n(KOH) actual</strong> — the moles of KOH you have. Use n = c × V.</p>
+</div>
+<div class="step">
+  <span class="label">MOVE 2</span>
+  <p>From that, find <strong>n(CaCl<sub>2</sub>) required</strong> — how much CaCl<sub>2</sub> that KOH would need to fully react.</p>
+  <div class="formula">n(CaCl<sub>2</sub>) required = n(KOH) actual ÷ 2</div>
+  <p class="small">Why ÷ 2? Because 2 KOH reacts with 1 CaCl<sub>2</sub>. So you only need half as many moles of CaCl<sub>2</sub>.</p>
+</div>
+<div class="step">
+  <span class="label">MOVE 3</span>
+  <p>Find <strong>n(CaCl<sub>2</sub>) actual</strong> — the moles of CaCl<sub>2</sub> you have. Use n = c × V.</p>
+</div>
+<div class="step">
+  <span class="label">MOVE 4</span>
+  <p>From that, find <strong>n(KOH) required</strong> — how much KOH that CaCl<sub>2</sub> would need to fully react.</p>
+  <div class="formula">n(KOH) required = n(CaCl<sub>2</sub>) actual × 2</div>
+  <p class="small">Why × 2? Because 1 CaCl<sub>2</sub> needs 2 KOH. So double the moles.</p>
+</div>
+
+<h3>Worked example: 20 mL of both — start to finish</h3>
+<p>Both are 1 mol dm<sup>-3</sup>. You have 20 mL of each.</p>
+
+<div class="step" style="background:#fffdf5;border:2px solid var(--accent);padding:18px 22px">
+  <div class="formula" style="border:none;margin:0;padding:0;line-height:2.2">
+    <strong>At 20 mL:</strong><br><br>
+    <em>KOH side:</em><br>
+    n(KOH) <strong>actual</strong> = 1 × 0.020 = 0.020 mol &nbsp;&nbsp; ← what I have<br>
+    n(CaCl<sub>2</sub>) <strong>required</strong> = 0.020 ÷ 2 = 0.010 mol &nbsp;&nbsp; ← what the KOH needs<br><br>
+    <em>CaCl<sub>2</sub> side:</em><br>
+    n(CaCl<sub>2</sub>) <strong>actual</strong> = 1 × 0.020 = 0.020 mol &nbsp;&nbsp; ← what I have<br>
+    n(KOH) <strong>required</strong> = 0.020 × 2 = 0.040 mol &nbsp;&nbsp; ← what the CaCl<sub>2</sub> needs<br><br>
+    <em>Compare:</em><br>
+    KOH: &nbsp; actual (0.020) vs required (0.040) → 0.020 ___ 0.040 → KOH is ___<br>
+    CaCl<sub>2</sub>: actual (0.020) vs required (0.010) → 0.020 ___ 0.010 → CaCl<sub>2</sub> is ___
+  </div>
+</div>
+
+<p>Fill in the &lt; or &gt; signs and write "limiting" or "excess". The two answers must agree — if one says "limiting", the other must say "excess". If they contradict each other, check your maths.</p>
+
+<h3>Now do 30, 40, and 50 mL</h3>
+<p>Same four moves. The table gives you the setup — <strong>you finish the required columns and decide the limiting reagent</strong>.</p>
+
+<table>
+  <tr>
+    <th>mL</th>
+    <th>n(KOH) actual</th>
+    <th>n(CaCl<sub>2</sub>) required<br><span class="small">= actual KOH ÷ 2</span></th>
+    <th>n(CaCl<sub>2</sub>) actual</th>
+    <th>n(KOH) required<br><span class="small">= actual CaCl<sub>2</sub> × 2</span></th>
+    <th>Limiting?</th>
+  </tr>
+  <tr>
+    <td class="num">20</td><td class="num">0.020</td>
+    <td class="num">0.020 ÷ 2 = ___</td><td class="num">0.020</td>
+    <td class="num">0.020 × 2 = ___</td><td class="num">___</td>
+  </tr>
+  <tr>
+    <td class="num">30</td><td class="num">0.030</td>
+    <td class="num">0.030 ÷ 2 = ___</td><td class="num">0.030</td>
+    <td class="num">0.030 × 2 = ___</td><td class="num">___</td>
+  </tr>
+  <tr>
+    <td class="num">40</td><td class="num">0.040</td>
+    <td class="num">0.040 ÷ 2 = ___</td><td class="num">0.040</td>
+    <td class="num">0.040 × 2 = ___</td><td class="num">___</td>
+  </tr>
+  <tr>
+    <td class="num">50</td><td class="num">0.050</td>
+    <td class="num">0.050 ÷ 2 = ___</td><td class="num">0.050</td>
+    <td class="num">0.050 × 2 = ___</td><td class="num">___</td>
+  </tr>
+</table>
+
+<p>Once you finish, you should see the same reagent is limiting every time. Write one sentence explaining <em>why</em> — use the 2 : 1 mole ratio from the balanced equation in your explanation.</p>
+
+<!-- ======================= SECTION 6 ======================= -->
+<h2 id="hypothesis">6. Writing the hypothesis <span class="tag criterion">Bii</span></h2>
+
+<p>The task sheet gives you a new research question. Now <strong>CaCl<sub>2</sub> is fixed at 20 mL</strong> and you change the volume of KOH. You need to predict what happens to the mass of Ca(OH)<sub>2</sub>.</p>
+
+<h3>First: find the magic number</h3>
+
+<p>There is a specific volume of KOH where everything reacts perfectly — no leftovers of either reactant. This is called the <strong>stoichiometric point</strong>. You need to find it.</p>
+
+<div class="step">
+  <span class="label">STEP A</span>
+  <p>How many moles of CaCl<sub>2</sub> are in 20 mL?</p>
+  <div class="formula">n(CaCl<sub>2</sub>) = 1 × 0.020 = 0.020 mol</div>
+</div>
+
+<div class="step">
+  <span class="label">STEP B</span>
+  <p>How many moles of KOH does 0.020 mol of CaCl<sub>2</sub> need? (Use the ratio: 1 CaCl<sub>2</sub> needs 2 KOH.)</p>
+  <div class="formula">n(KOH) needed = 0.020 × 2 = <strong>___ mol</strong></div>
+</div>
+
+<div class="step">
+  <span class="label">STEP C</span>
+  <p>What volume of 1 mol dm<sup>-3</sup> KOH contains that many moles? (Rearrange: V = n ÷ c.)</p>
+  <div class="formula">V = ___ ÷ 1 = <strong>___ dm<sup>3</sup> = ___ mL</strong></div>
+</div>
+
+<div class="tldr">
+  That volume is the turning point. Below it → KOH is the limiting reagent → adding more KOH means more product. At or above it → CaCl<sub>2</sub> is the limiting reagent → adding more KOH does nothing because all the CaCl<sub>2</sub> is already used up.
+</div>
+
+<p>Look at the four KOH volumes in the experiment (20, 30, 40, 50 mL). Which ones are below the stoichiometric point? Which are at it or above it? This is the key to your hypothesis.</p>
+
+<h3>How to write it: "If, then, because"</h3>
+
+<p>Your hypothesis needs three parts:</p>
+
+<div class="step">
+  <span class="label">IF</span>
+  <p>State what you are changing. Include <strong>units</strong>. Example: <em>"If the volume of 1 mol dm<sup>-3</sup> KOH is increased from 20 mL to 50 mL…"</em></p>
+</div>
+<div class="step">
+  <span class="label">THEN</span>
+  <p>State what you predict will happen to the mass of Ca(OH)<sub>2</sub>. Be <strong>specific</strong>. Not just "it increases" — describe the <em>shape</em>. Does it go up the whole time? Does it level off? At what point?</p>
+</div>
+<div class="step">
+  <span class="label">BECAUSE</span>
+  <p>Explain <em>why</em> using the science: the balanced equation, the 2 : 1 ratio, which reactant is limiting before the stoichiometric point, and which becomes limiting after it.</p>
+</div>
+
+<h3>What separates a weak from a strong hypothesis</h3>
+
+<div class="danger">
+  <strong>Weak:</strong> <em>"If I add more KOH, then more Ca(OH)<sub>2</sub> will be produced because there is more reactant."</em><br>
+  No units. No specific prediction. No mention of stoichiometry. Bottom of the rubric.
+</div>
+
+<div class="ok">
+  <strong>Strong:</strong> includes units on IV and DV, describes the shape of the trend (goes up then levels off), states the stoichiometric volume, and explains the shape using limiting/excess reagents and the balanced equation.
+</div>
+
+<!-- ======================= SECTION 7 ======================= -->
+<h2 id="variables">7. Variables</h2>
+
+<div class="two-col">
+  <div class="step">
+    <span class="label">INDEPENDENT (what you change)</span>
+    <p><strong>Volume of KOH</strong> — 20, 30, 40, 50 mL of 1 mol dm<sup>-3</sup> KOH.</p>
+  </div>
+  <div class="step">
+    <span class="label">DEPENDENT (what you measure)</span>
+    <p><strong>Mass of Ca(OH)<sub>2</sub> precipitate</strong> — in grams, measured on a balance.</p>
+  </div>
+</div>
+
+<h3>Constants (controlled variables)</h3>
+
+<p>For each one: say <strong>what</strong> it is, <strong>how</strong> you keep it the same, and <strong>why</strong> it matters. Here are the ones you should think about:</p>
+
+<ul>
+  <li><strong>Volume of CaCl<sub>2</sub></strong> — fixed at 20 mL. Why: changing it would change the moles available.</li>
+  <li><strong>Concentrations</strong> — both 1 mol dm<sup>-3</sup>, from the same stock bottles. Why: different concentration = different moles.</li>
+  <li><strong>Temperature</strong> — room temperature. Why: solubility of Ca(OH)<sub>2</sub> changes with temperature.</li>
+  <li><strong>Mixing method</strong> — same stirring time. Why: incomplete mixing = incomplete reaction.</li>
+  <li><strong>Filter paper</strong> — same type, pre-weighed. Why: different paper = different mass reading.</li>
+  <li><strong>Drying</strong> — same method and time. Why: wet precipitate weighs more than dry.</li>
+  <li><strong>Balance</strong> — use the same one. Why: different balances may be calibrated differently.</li>
+</ul>
+
+<!-- ======================= SECTION 8 ======================= -->
+<h2 id="apparatus">8. Apparatus <span class="tag criterion">Biv</span></h2>
+
+<p>For a good mark, don't just write "beaker". For every piece of equipment, state <strong>what</strong>, <strong>how many</strong>, and <strong>what size/precision</strong>.</p>
+
+<p>The table below groups equipment by what you use it for. Fill in the quantity and size columns yourself — think about what volumes you are measuring and what size equipment makes sense.</p>
+
+<table>
+  <tr><th>Purpose</th><th>Equipment</th><th>Quantity</th><th>Size / precision</th></tr>
+  <tr><td rowspan="2"><strong>Measuring liquids</strong></td><td>Measuring cylinder (for KOH)</td><td class="num">___</td><td class="num">___ cm<sup>3</sup></td></tr>
+  <tr><td>Measuring cylinder (for CaCl<sub>2</sub>) — use a <em>separate</em> one to avoid contamination</td><td class="num">___</td><td class="num">___ cm<sup>3</sup></td></tr>
+  <tr><td><strong>Mixing the reaction</strong></td><td>Glass beaker (one per trial)</td><td class="num">___</td><td class="num">___ cm<sup>3</sup></td></tr>
+  <tr><td><strong>Stirring</strong></td><td>Glass stirring rod</td><td class="num">___</td><td class="num">—</td></tr>
+  <tr><td rowspan="2"><strong>Filtering the solid</strong></td><td>Filter funnel</td><td class="num">___</td><td class="num">—</td></tr>
+  <tr><td>Filter paper (pre-weighed — why?)</td><td class="num">___</td><td class="num">—</td></tr>
+  <tr><td><strong>Collecting the filtrate</strong></td><td>Conical flask (sits under the funnel)</td><td class="num">___</td><td class="num">___ cm<sup>3</sup></td></tr>
+  <tr><td><strong>Rinsing</strong></td><td>Wash bottle with distilled water</td><td class="num">1</td><td class="num">—</td></tr>
+  <tr><td><strong>Drying</strong></td><td>___ (think: how will you dry the precipitate?)</td><td class="num">___</td><td class="num">—</td></tr>
+  <tr><td><strong>Weighing</strong></td><td>Electronic balance</td><td class="num">1</td><td class="num">± ___ g</td></tr>
+  <tr><td><strong>Labelling</strong></td><td>Marker pen / labels</td><td class="num">1 set</td><td class="num">—</td></tr>
+  <tr><td><strong>Safety (PPE)</strong></td><td>Safety goggles + lab coat</td><td class="num">per student</td><td class="num">—</td></tr>
+</table>
+
+<div class="warn">
+  <strong>Think about precision.</strong> You are measuring 20 cm<sup>3</sup>. Would a 500 cm<sup>3</sup> measuring cylinder be precise enough? Probably not. Pick a size where 20 cm<sup>3</sup> is a decent chunk of the full scale.
+</div>
+
+<!-- ======================= SECTION 9 ======================= -->
+<h2 id="procedure">9. Procedure <span class="tag criterion">Biv</span></h2>
+
+<p>A good procedure means someone who was not in your class could follow it and get the same results. Below is a skeleton — the structure is done for you, but <strong>you fill in the specific details</strong> (volumes, times, temperatures, equipment names). Every blank needs a number or a specific detail.</p>
+
+<div class="warn">
+  <strong>Rule of thumb:</strong> if a step does not contain at least one number (a volume, a time, a temperature), it is too vague. Rewrite it.
+</div>
+
+<div class="step">
+  <span class="label">STEP 1 — Safety</span>
+  <p>Put on ___ and ___ before handling any chemicals.</p>
+  <p class="small">Name the PPE. Then state the hazards: KOH is ___ (irritant? corrosive?). CaCl<sub>2</sub> is ___. Ca(OH)<sub>2</sub> is ___.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 2 — Weigh the filter papers</span>
+  <p>Using the electronic balance, weigh ___ filter papers individually. Record each mass to ___ decimal places. Label them 1 to ___.</p>
+  <p class="small">Why do you do this <em>before</em> the experiment? Because later you need to subtract the paper mass from the total to get the mass of the precipitate alone.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 3 — Label your beakers</span>
+  <p>Label ___ clean beakers as: "20 mL KOH", "30 mL KOH", "40 mL KOH", "50 mL KOH".</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 4 — Measure the CaCl<sub>2</sub></span>
+  <p>Using a ___ cm<sup>3</sup> measuring cylinder, measure ___ cm<sup>3</sup> of 1 mol dm<sup>-3</sup> CaCl<sub>2</sub>. Pour it into the first beaker.</p>
+  <p class="small">This volume stays the same for every trial — it is a controlled variable.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 5 — Measure the KOH</span>
+  <p>Using a <em>separate</em> ___ cm<sup>3</sup> measuring cylinder, measure ___ cm<sup>3</sup> of 1 mol dm<sup>-3</sup> KOH (the first IV value). Pour it into the same beaker.</p>
+  <p class="small">Why a separate measuring cylinder? To avoid contamination between solutions.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 6 — Mix</span>
+  <p>Stir with a glass stirring rod for ___ seconds. Leave the mixture to settle for ___ minutes.</p>
+  <p class="small">Keep the stirring time and method the same for every trial — this is a controlled variable.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 7 — Filter</span>
+  <p>Set up a filter funnel over a ___ cm<sup>3</sup> conical flask. Place filter paper #1 in the funnel. Wet it with a few drops of distilled water so it sticks.</p>
+  <p>Pour the mixture through the filter paper.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 8 — Rinse (do not skip this)</span>
+  <p>Rinse the beaker with ___ cm<sup>3</sup> of distilled water and pour it through the filter — this gets the last bits of precipitate out. Then rinse the precipitate on the filter paper with another ___ cm<sup>3</sup> of distilled water.</p>
+  <p class="small">If you skip the rinse, some precipitate stays stuck in the beaker and your mass reading will be too low.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 9 — Dry</span>
+  <p>Place the filter paper + precipitate on a labelled ___. Dry it by ___ (state method) at ___ °C for ___ minutes.</p>
+  <p class="small">A wet precipitate weighs more than a dry one. If you skip drying, your mass will be too high.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 10 — Weigh</span>
+  <p>Once cool, weigh the filter paper + dried precipitate on the <em>same</em> balance. Record as m<sub>total</sub>.</p>
+  <p>Calculate: <strong>mass of Ca(OH)<sub>2</sub> = m<sub>total</sub> − m<sub>paper</sub></strong></p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 11 — Repeat for other volumes</span>
+  <p>Repeat Steps 4–10 for KOH volumes of ___ mL, ___ mL, and ___ mL.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 12 — Repeat for reliability</span>
+  <p>Repeat the entire experiment at least ___ more times (for a total of ___ trials per volume). Calculate a <strong>mean</strong> mass for each volume.</p>
+  <p class="small">Why repeats? One trial could be a fluke. Three trials lets you spot outliers and calculate a reliable average.</p>
+</div>
+
+<div class="step">
+  <span class="label">STEP 13 — Clean up</span>
+  <p>Dispose of filtrate by ___. Dispose of solid precipitate by ___. Wash and return all equipment.</p>
+</div>
+
+<!-- ======================= SECTION 10 ======================= -->
+<h2 id="checklist">10. Self-check before you submit</h2>
+
+<ul>
+  <li>☐ Table 1: I showed all four steps for every row (not just final answers).</li>
+  <li>☐ Table 2: I used the 1 : 1 ratio (not ÷ 2) for CaCl<sub>2</sub> → Ca(OH)<sub>2</sub>.</li>
+  <li>☐ Table 3: I used the actual-vs-required method and wrote a justification using the mole ratio.</li>
+  <li>☐ Hypothesis: "If, then, because" format with units on IV and DV.</li>
+  <li>☐ Hypothesis: I described the shape of the trend (not just "increases") and explained the stoichiometric point.</li>
+  <li>☐ Variables: I listed at least 5 constants with "how" and "why" for each.</li>
+  <li>☐ Apparatus: every item has a quantity and size.</li>
+  <li>☐ Procedure: numbered, specific, includes repeats, includes drying, includes safety.</li>
+  <li>☐ I did all of this myself without AI.</li>
+</ul>
+
+<div class="footer-note">
+  <strong>One last thing.</strong> If the calculations in Sections 3–5 are wrong, everything after them — your hypothesis, your procedure, all of it — will be wrong too. Get the moles right first. The rest follows.
+</div>
+
+</body>
+</html>

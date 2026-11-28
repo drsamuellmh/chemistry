@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5: Critical Evaluation — Titration Investigation</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1F4E79;
+            --light-blue: #D6E4F0;
+            --dark-blue: #0F3049;
+            --green: #4CAF50;
+            --amber: #FFA500;
+            --red: #DC143C;
+            --text-dark: #333;
+            --border-light: #ccc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-blue) 0%, #f5f5f5 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--navy);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--navy);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .student-info {
+            background: var(--light-blue);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid var(--navy);
+        }
+
+        .student-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--navy), var(--dark-blue));
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* Data Import Section */
+        .data-import {
+            background: linear-gradient(135deg, var(--light-blue), #e8f1f8);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid var(--navy);
+        }
+
+        .data-import h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .data-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .data-item {
+            background: white;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid var(--navy);
+        }
+
+        .data-item label {
+            font-size: 12px;
+            color: #666;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .data-item .value {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .warning-box {
+            background: #fffacd;
+            border-left: 4px solid var(--amber);
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+            display: none;
+        }
+
+        .warning-box.show {
+            display: block;
+        }
+
+        /* Mini-lessons */
+        .mini-lesson {
+            margin-bottom: 25px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .mini-lesson-header {
+            background: var(--navy);
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .mini-lesson-header:hover {
+            background: var(--dark-blue);
+        }
+
+        .mini-lesson-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .toggle-arrow {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .mini-lesson-body {
+            background: var(--light-blue);
+            padding: 20px;
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mini-lesson.collapsed .mini-lesson-body {
+            max-height: 0;
+            padding: 0 20px;
+        }
+
+        .mini-lesson.collapsed .toggle-arrow {
+            transform: rotate(-90deg);
+        }
+
+        .mini-lesson-body h4 {
+            color: var(--navy);
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .mini-lesson-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .mini-lesson-body p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .mini-lesson-body ul {
+            margin-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .mini-lesson-body li {
+            margin-bottom: 8px;
+        }
+
+        .definition {
+            background: white;
+            padding: 12px;
+            border-left: 3px solid var(--navy);
+            margin: 12px 0;
+            border-radius: 3px;
+        }
+
+        .definition strong {
+            color: var(--navy);
+        }
+
+        /* Questions */
+        .question {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--navy);
+        }
+
+        .question-label {
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .mcq-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .mcq-option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            text-align: center;
+        }
+
+        .mcq-option:hover {
+            border-color: var(--navy);
+            background: var(--light-blue);
+        }
+
+        .mcq-option.selected {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        .mcq-option.incorrect {
+            background: #ffcccc;
+            border-color: var(--red);
+        }
+
+        .mcq-option.correct {
+            background: #ccffcc;
+            border-color: var(--green);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            min-height: 120px;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.1);
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 12px 0;
+        }
+
+        .input-group input {
+            flex: 1;
+            margin: 0;
+        }
+
+        .input-group .unit {
+            font-size: 14px;
+            color: #666;
+            min-width: 100px;
+        }
+
+        /* Buttons */
+        button {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: var(--dark-blue);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .button-success {
+            background: var(--green);
+        }
+
+        .button-success:hover {
+            background: #45a049;
+        }
+
+        .button-warning {
+            background: var(--amber);
+            color: #333;
+        }
+
+        .button-warning:hover {
+            background: #ff9500;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 3px solid var(--green);
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 3px solid var(--red);
+        }
+
+        .feedback.hint {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 3px solid var(--amber);
+        }
+
+        /* Classification */
+        .classification-grid {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+            margin: 15px 0;
+            align-items: center;
+        }
+
+        .statement {
+            padding: 12px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #ddd;
+        }
+
+        .classification-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .classify-btn {
+            padding: 8px 12px;
+            font-size: 12px;
+            min-width: 70px;
+        }
+
+        .statement.classified-good {
+            border-left-color: var(--green);
+            background: #f0f8f0;
+        }
+
+        .statement.classified-bad {
+            border-left-color: var(--red);
+            background: #f8f0f0;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--navy);
+            margin: 25px 0;
+        }
+
+        .checklist h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: var(--light-blue);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            margin: 0;
+            flex: 1;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-light);
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Save Indicator */
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 15px;
+            background: var(--green);
+            color: white;
+            border-radius: 5px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+
+        /* Export Button */
+        .export-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 100;
+            transition: background 0.2s;
+        }
+
+        .export-btn:hover {
+            background: var(--dark-blue);
+        }
+
+        /* PDF Export Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .save-indicator,
+            .export-btn {
+                display: none;
+            }
+
+            .mini-lesson.collapsed .mini-lesson-body {
+                max-height: 2000px;
+                overflow: visible;
+            }
+
+            .mini-lesson.collapsed .toggle-arrow {
+                transform: none;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .data-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .mcq-options {
+                grid-template-columns: 1fr;
+            }
+
+            .classification-grid {
+                grid-template-columns: 1fr auto;
+            }
+
+            .footer {
+                font-size: 11px;
+            }
+        }
+
+        .part-title {
+            background: var(--navy);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <button class="export-btn" onclick="exportPDF()">📥 Export as PDF</button>
+    <div class="save-indicator" id="saveIndicator">✓ Saved</div>
+
+    <div class="container" id="pdfContent">
+        <!-- Header -->
+        <div class="header">
+            <h1>Lesson 5: Critical Evaluation</h1>
+            <p>Analysing Your Titration Results</p>
+            <p style="margin-top: 15px; color: #888;">Grade 11 Chemistry — Acid–Base Titration Investigation</p>
+            <p style="font-style: italic; color: #999;">Estimated time: 45 minutes</p>
+        </div>
+
+        <!-- Student Info -->
+        <div class="student-info">
+            <p><strong>Student Name:</strong> <span id="studentNameDisplay">Loading...</span></p>
+            <p><strong>Lesson:</strong> Critical Evaluation (Lesson 5 of 6)</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progress</span>
+                <span id="progressText">0/14</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Data Import Section -->
+        <div class="data-import">
+            <h3>📊 Your Titration Results (from Lesson 4)</h3>
+            <div class="warning-box" id="dataWarning">
+                ⚠️ Could not load data from Lesson 4. Please enter your values below.
+            </div>
+
+            <div class="data-summary">
+                <div class="data-item">
+                    <label>Mean Concordant Titre</label>
+                    <div class="value" id="dataTitle">—</div>
+                </div>
+                <div class="data-item">
+                    <label>NaOH Concentration</label>
+                    <div class="value" id="dataNaohConc">—</div>
+                </div>
+                <div class="data-item">
+                    <label>Pipette Volume</label>
+                    <div class="value" id="dataPipetteVol">—</div>
+                </div>
+                <div class="data-item">
+                    <label>Your Calculated Concentration</label>
+                    <div class="value" id="dataConcentration">—</div>
+                </div>
+                <div class="data-item">
+                    <label>Absolute Uncertainty</label>
+                    <div class="value" id="dataAbsUnc">—</div>
+                </div>
+                <div class="data-item">
+                    <label>Total Percentage Uncertainty</label>
+                    <div class="value" id="dataPctUnc">—</div>
+                </div>
+            </div>
+
+            <div id="manualEntrySection" style="display: none; background: white; padding: 15px; border-radius: 5px; margin-top: 15px;">
+                <p style="margin-bottom: 15px;"><strong>Enter your values manually:</strong></p>
+                <div class="input-group">
+                    <input type="number" id="manualTitle" placeholder="Mean titre (cm³)" step="0.01">
+                    <span class="unit">cm³</span>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="manualNaohConc" placeholder="NaOH concentration" step="0.0001">
+                    <span class="unit">mol dm⁻³</span>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="manualPipetteVol" placeholder="Pipette volume" step="0.1">
+                    <span class="unit">cm³</span>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="manualConcentration" placeholder="Calculated concentration" step="0.0001">
+                    <span class="unit">mol dm⁻³</span>
+                </div>
+                <button onclick="saveManualData()">✓ Save Values</button>
+            </div>
+        </div>
+
+        <!-- PART A: Understanding Errors -->
+        <div class="part-title">Part A: Understanding Errors (Systematic vs Random)</div>
+
+        <div class="mini-lesson">
+            <div class="mini-lesson-header" onclick="toggleMiniLesson(this)">
+                <h3>What Are Errors in Chemistry?</h3>
+                <span class="toggle-arrow">▶</span>
+            </div>
+            <div class="mini-lesson-body">
+                <p><strong>Key Concept:</strong> In chemistry, an error is NOT a mistake. Errors are inherent limitations in measurement that are impossible to avoid completely.</p>
+
+                <h4>Two Types of Experimental Errors</h4>
+
+                <div class="definition">
+                    <strong>Random Errors</strong> are unpredictable fluctuations in measurements that scatter results around the true value. They affect <strong>precision</strong> (how close repeated measurements are to each other).
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>Can be reduced (but not eliminated) by repeating measurements and averaging</li>
+                        <li>Example: Slight variation in reading the meniscus at the bottom of a burette — sometimes you read 0.02 cm³ too high, sometimes 0.01 cm³ too low</li>
+                    </ul>
+                </div>
+
+                <div class="definition">
+                    <strong>Systematic Errors</strong> are consistent biases in one direction. They affect <strong>accuracy</strong> (how close your result is to the true value).
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>NOT reduced by repeating measurements (all results shift in the same direction)</li>
+                        <li>Example: Always reading from the TOP of the meniscus instead of the BOTTOM — every reading is consistently 0.5 cm³ too high</li>
+                    </ul>
+                </div>
+
+                <h4>Visual Summary</h4>
+                <p><strong>Random Errors:</strong> Results scatter AROUND the bullseye (true value)</p>
+                <p><strong>Systematic Errors:</strong> All results shift in ONE DIRECTION away from the bullseye</p>
+            </div>
+        </div>
+
+        <!-- Q1a -->
+        <div class="question">
+            <div class="question-label">Q1a: Identifying Error Types</div>
+            <p style="margin-bottom: 12px;">A student always reads the burette at eye level but consistently reads from the top of the meniscus instead of the bottom. This is an example of...</p>
+            <div class="mcq-options">
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1a', 'Systematic error')">Random error</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1a', 'Systematic error')">Systematic error</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1a', 'Systematic error')">A mistake</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1a', 'Systematic error')">Not an error</div>
+            </div>
+            <div class="feedback" id="feedbackQ1a"></div>
+        </div>
+
+        <!-- Q1b -->
+        <div class="question">
+            <div class="question-label">Q1b: Reducing Errors</div>
+            <p style="margin-bottom: 12px;">Repeating titrations and averaging concordant results primarily reduces the effect of...</p>
+            <div class="mcq-options">
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1b', 'Random errors')">Systematic errors</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1b', 'Random errors')">Random errors</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1b', 'Random errors')">Both equally</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q1b', 'Random errors')">Neither</div>
+            </div>
+            <div class="feedback" id="feedbackQ1b"></div>
+        </div>
+
+        <!-- Q1c -->
+        <div class="question">
+            <div class="question-label">Q1c: Identifying Errors in YOUR Experiment</div>
+            <p style="margin-bottom: 12px;">Identify ONE systematic error and ONE random error that could affect YOUR titration experiment. Explain why each is classified as systematic or random.</p>
+            <textarea id="q1c" placeholder="Write your answer here..." oninput="updateProgress()"></textarea>
+            <div class="feedback" id="feedbackQ1c"></div>
+        </div>
+
+        <!-- PART B: Precision vs Accuracy -->
+        <div class="part-title">Part B: Precision vs Accuracy — They're Not the Same Thing</div>
+
+        <div class="mini-lesson">
+            <div class="mini-lesson-header" onclick="toggleMiniLesson(this)">
+                <h3>Precision vs Accuracy — They're Not the Same Thing</h3>
+                <span class="toggle-arrow">▶</span>
+            </div>
+            <div class="mini-lesson-body">
+                <h4>Definitions</h4>
+
+                <div class="definition">
+                    <strong>Precision</strong> is how close repeated measurements are to EACH OTHER. It indicates the spread/range of your data and relates to random error.
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>Measured by: Range of concordant titres, standard deviation, or uncertainty in the mean</li>
+                        <li>A small range = high precision</li>
+                    </ul>
+                </div>
+
+                <div class="definition">
+                    <strong>Accuracy</strong> is how close your result is to the TRUE or ACCEPTED value. It relates to systematic error.
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>Measured by: Percentage error = |your value − accepted value| / accepted value × 100</li>
+                        <li>A small percentage error = high accuracy</li>
+                    </ul>
+                </div>
+
+                <h4>The Dartboard Analogy</h4>
+                <p><strong>High Precision + High Accuracy:</strong> All arrows clustered near the bullseye ✓</p>
+                <p><strong>High Precision + Low Accuracy:</strong> All arrows clustered together but away from the bullseye (systematic error pulling them off-target)</p>
+                <p><strong>Low Precision + High Accuracy:</strong> Arrows scattered around the bullseye on average (random errors scatter your results)</p>
+                <p><strong>Low Precision + Low Accuracy:</strong> Arrows scattered and far from the bullseye</p>
+
+                <h4>In Your Titration Experiment</h4>
+                <ul>
+                    <li><strong>Precision:</strong> Did your concordant titres cluster tightly? What was the range?</li>
+                    <li><strong>Accuracy:</strong> Is your calculated concentration close to the accepted value?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q2a -->
+        <div class="question">
+            <div class="question-label">Q2a: Evaluating Precision</div>
+            <p style="margin-bottom: 12px;">Your three concordant titres are 24.80 cm³, 24.75 cm³, and 24.80 cm³. The range is 0.05 cm³. This suggests your data has...</p>
+            <div class="mcq-options">
+                <div class="mcq-option" onclick="answerMCQ(this, 'q2a', 'High precision')">High precision</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q2a', 'High precision')">Low precision</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q2a', 'High precision')">High accuracy</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q2a', 'High precision')">Low accuracy</div>
+            </div>
+            <div class="feedback" id="feedbackQ2a"></div>
+        </div>
+
+        <!-- Q2b -->
+        <div class="question">
+            <div class="question-label">Q2b: Evaluating YOUR Data's Precision</div>
+            <p style="margin-bottom: 12px;">Based on your OWN concordant titres from Lesson 4, evaluate the PRECISION of your data. Quote the range and explain what it tells you.</p>
+            <textarea id="q2b" placeholder="Write your answer here..." oninput="updateProgress()"></textarea>
+            <div class="feedback" id="feedbackQ2b"></div>
+        </div>
+
+        <!-- PART C: Percentage Error & Accuracy -->
+        <div class="part-title">Part C: Percentage Error & Accuracy</div>
+
+        <div class="mini-lesson">
+            <div class="mini-lesson-header" onclick="toggleMiniLesson(this)">
+                <h3>Calculating Percentage Error</h3>
+                <span class="toggle-arrow">▶</span>
+            </div>
+            <div class="mini-lesson-body">
+                <h4>The Formula</h4>
+                <p style="background: #f0f0f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 15px; margin: 12px 0;">
+                    % error = |experimental value − accepted value| / accepted value × 100
+                </p>
+
+                <h4>Understanding the Accepted Value</h4>
+                <p>For white vinegar, the concentration of acetic acid is typically around 0.87 mol dm⁻³ (approximately 5% w/v). <strong>However, your teacher will provide the accepted value for your specific vinegar sample.</strong> This is the "true" value against which you compare your experimental result.</p>
+
+                <h4>Interpreting Your Percentage Error</h4>
+                <ul>
+                    <li><strong>Small percentage error (&lt; 5%):</strong> Your result is close to the accepted value → good accuracy → few systematic errors</li>
+                    <li><strong>Large percentage error (&gt; 5%):</strong> Your result differs significantly from the accepted value → poor accuracy → significant systematic errors are likely present</li>
+                </ul>
+
+                <p><strong>IB Guideline:</strong> For a school-level acid–base titration, a percentage error below 5% is generally considered acceptable.</p>
+            </div>
+        </div>
+
+        <!-- Accepted Value Input -->
+        <div class="question">
+            <div class="question-label">Enter the Accepted/Literature Value</div>
+            <p style="margin-bottom: 12px;">Ask your teacher for the accepted (literature) concentration of acetic acid in your vinegar sample and enter it below:</p>
+            <div class="input-group">
+                <input type="number" id="acceptedValue" placeholder="Accepted concentration" step="0.0001" oninput="updateProgress()">
+                <span class="unit">mol dm⁻³</span>
+            </div>
+        </div>
+
+        <!-- Q3a -->
+        <div class="question">
+            <div class="question-label">Q3a: Calculate Your Percentage Error</div>
+            <p style="margin-bottom: 12px;">Using your experimental concentration from Lesson 4 and the accepted value you entered above, calculate the percentage error for your result. Enter your answer to 2 decimal places:</p>
+            <div class="input-group">
+                <input type="number" id="q3aInput" placeholder="Your answer: %" step="0.01" oninput="updateProgress()">
+                <span class="unit">%</span>
+            </div>
+            <button onclick="checkPercentageError()">✓ Check Calculation</button>
+            <div class="feedback" id="feedbackQ3a"></div>
+        </div>
+
+        <!-- Q3b -->
+        <div class="question">
+            <div class="question-label">Q3b: What Does Percentage Error Tell You?</div>
+            <p style="margin-bottom: 12px;">Your percentage error tells you about the _____ of your result.</p>
+            <div class="mcq-options">
+                <div class="mcq-option" onclick="answerMCQ(this, 'q3b', 'Accuracy')">Precision</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q3b', 'Accuracy')">Accuracy</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q3b', 'Accuracy')">Reliability</div>
+                <div class="mcq-option" onclick="answerMCQ(this, 'q3b', 'Accuracy')">Uncertainty</div>
+            </div>
+            <div class="feedback" id="feedbackQ3b"></div>
+        </div>
+
+        <!-- Q3c -->
+        <div class="question">
+            <div class="question-label">Q3c: Evaluate Your Result's Accuracy</div>
+            <p style="margin-bottom: 12px;">Evaluate the ACCURACY of your result. Is your percentage error acceptable for a school titration? What does it suggest about systematic errors in your experiment?</p>
+            <textarea id="q3c" placeholder="Write your answer here..." oninput="updateProgress()"></textarea>
+            <div class="feedback" id="feedbackQ3c"></div>
+        </div>
+
+        <!-- PART D: Writing a Proper Conclusion -->
+        <div class="part-title">Part D: Writing a Proper Conclusion</div>
+
+        <div class="mini-lesson">
+            <div class="mini-lesson-header" onclick="toggleMiniLesson(this)">
+                <h3>How to Write an IB Conclusion</h3>
+                <span class="toggle-arrow">▶</span>
+            </div>
+            <div class="mini-lesson-body">
+                <h4>The Structure (IB Examiners' Checklist)</h4>
+                <ol>
+                    <li><strong>State the research question:</strong> "This investigation aimed to determine..."</li>
+                    <li><strong>State your answer WITH uncertainty:</strong> "The concentration of CH₃COOH was found to be X.XX ± Y.YY mol dm⁻³"</li>
+                    <li><strong>Compare to the accepted value:</strong> "This compares to an accepted value of [value], giving a percentage error of [%]."</li>
+                    <li><strong>Evaluate ACCURACY (% error) and PRECISION (range):</strong> Discuss what these tell you about error in your experiment</li>
+                    <li><strong>Identify dominant errors:</strong> "The dominant source of uncertainty was... This is a [systematic/random] error."</li>
+                    <li><strong>Optional but excellent:</strong> Link your uncertainty analysis back to what limited your accuracy and precision</li>
+                </ol>
+
+                <h4>Bad Conclusion Example (What NOT to Write):</h4>
+                <p style="background: #ffcccc; padding: 12px; border-radius: 5px; margin: 12px 0; border-left: 3px solid var(--red);">
+                    "The experiment was successful and we got the right answer. The titration worked well and we followed the method properly. We are confident in our results."
+                </p>
+                <p style="color: var(--red); font-weight: bold; margin-bottom: 12px;">❌ Why this fails: Vague, no numerical values, no error analysis, no critical evaluation</p>
+
+                <h4>Good Conclusion Example (Model Answer):</h4>
+                <p style="background: #ccffcc; padding: 12px; border-radius: 5px; margin: 12px 0; border-left: 3px solid var(--green);">
+                    "This investigation aimed to determine the concentration of ethanoic acid in white vinegar using standard acid–base titration. The concentration of CH₃COOH was determined to be 0.0991 ± 0.0017 mol dm⁻³. This compares to the accepted value of 0.100 mol dm⁻³, giving a percentage error of 0.9%, which is well within the 5% threshold for acceptable accuracy in school titrations.
+                    <br><br>
+                    The range of concordant titres (0.05 cm³) indicates high precision, with values clustering closely together. The total percentage uncertainty in the final result was 1.76%, dominated by the uncertainty in the NaOH concentration (±1.0%). This suggests that systematic errors were minimal in this experiment; random errors and measurement limitations were more significant. To improve accuracy and reduce total uncertainty further, using a more precisely standardised NaOH solution would be most effective."
+                </p>
+                <p style="color: var(--green); font-weight: bold;">✓ Why this works: Specific numbers, answers research question, compares to accepted value, analyses both precision and accuracy, identifies dominant error source, proposes mechanism for improvement</p>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question">
+            <div class="question-label">Q4: Write Your Conclusion</div>
+            <p style="margin-bottom: 12px;">Write your conclusion for this investigation using the structure above. Your answer should be 200–300 words.</p>
+            <textarea id="q4" placeholder="Write your conclusion here..." oninput="updateProgress()" style="min-height: 200px;"></textarea>
+            <div class="feedback" id="feedbackQ4"></div>
+        </div>
+
+        <!-- PART E: Suggesting Real Improvements -->
+        <div class="part-title">Part E: Suggesting Real Improvements</div>
+
+        <div class="mini-lesson">
+            <div class="mini-lesson-header" onclick="toggleMiniLesson(this)">
+                <h3>What Makes a GOOD Improvement?</h3>
+                <span class="toggle-arrow">▶</span>
+            </div>
+            <div class="mini-lesson-body">
+                <p>IB examiners hate vague, generic improvements. They want to see that you understand what errors were in your experiment and how specific changes would address them.</p>
+
+                <h4>BAD Improvements (Too Vague — Don't Do This)</h4>
+                <ul style="background: #ffcccc; padding: 12px; border-radius: 5px; margin: 12px 0;">
+                    <li>"Be more careful"</li>
+                    <li>"Use better equipment"</li>
+                    <li>"Do more trials"</li>
+                    <li>"Try harder next time"</li>
+                </ul>
+                <p style="color: var(--red); font-weight: bold;">Why they fail: No specific change identified, no mechanism explained, could apply to ANY experiment</p>
+
+                <h4>GOOD Improvements (Specific, Mechanism-Based)</h4>
+                <ul style="background: #ccffcc; padding: 12px; border-radius: 5px; margin: 12px 0;">
+                    <li><strong>"Replace the burette (±0.05 cm³ uncertainty) with a digital burette (±0.01 cm³)"</strong> — This directly reduces the titre measurement uncertainty from 0.05 to 0.01 cm³, reducing the propagated uncertainty in the final concentration by ~50%.</li>
+                    <li><strong>"Use a pH meter to determine the endpoint instead of phenolphthalein"</strong> — This eliminates the systematic error from subjective colour judgement and the indicator transition range, improving accuracy.</li>
+                    <li><strong>"Record and thermostat the NaOH solution to 20°C"</strong> — NaOH concentration changes with temperature; controlling this removes a source of systematic error.</li>
+                    <li><strong>"Increase to 7 trials and select 3 concordant values using the Q-test"</strong> — This reduces the effect of random errors on the mean titre through larger sample size.</li>
+                </ul>
+                <p style="color: var(--green); font-weight: bold;">Why they work: Specific equipment/procedure change named, the source of error identified, and the mechanism explained</p>
+
+                <h4>Template for Writing Good Improvements</h4>
+                <p style="background: #fff9e6; padding: 12px; border-radius: 5px; border-left: 3px solid var(--amber); margin: 12px 0;">
+                    "<strong>[Specific change]</strong> would reduce <strong>[named error/uncertainty source]</strong> because <strong>[mechanism]</strong>, which would <strong>[expected improvement]</strong>."
+                </p>
+            </div>
+        </div>
+
+        <!-- Q5a: Classification -->
+        <div class="question">
+            <div class="question-label">Q5a: Classify Improvements (Good vs Bad)</div>
+            <p style="margin-bottom: 15px;">For each statement below, classify it as a GOOD improvement (specific, mechanism-based) or a BAD improvement (vague, generic):</p>
+
+            <div class="classification-grid" id="statement0">
+                <div class="statement">Use more accurate equipment</div>
+                <div class="classification-buttons">
+                    <button class="classify-btn button-success" onclick="classifyStatement(0, 'good')">Good</button>
+                    <button class="classify-btn button-warning" onclick="classifyStatement(0, 'bad')">Bad</button>
+                </div>
+            </div>
+
+            <div class="classification-grid" id="statement1">
+                <div class="statement">Replace the burette (±0.05 cm³) with a digital burette (±0.01 cm³) to reduce the titre uncertainty</div>
+                <div class="classification-buttons">
+                    <button class="classify-btn button-success" onclick="classifyStatement(1, 'good')">Good</button>
+                    <button class="classify-btn button-warning" onclick="classifyStatement(1, 'bad')">Bad</button>
+                </div>
+            </div>
+
+            <div class="classification-grid" id="statement2">
+                <div class="statement">Be more careful when reading the meniscus</div>
+                <div class="classification-buttons">
+                    <button class="classify-btn button-success" onclick="classifyStatement(2, 'good')">Good</button>
+                    <button class="classify-btn button-warning" onclick="classifyStatement(2, 'bad')">Bad</button>
+                </div>
+            </div>
+
+            <div class="classification-grid" id="statement3">
+                <div class="statement">Use a pH meter to determine the equivalence point, eliminating the subjective endpoint judgement</div>
+                <div class="classification-buttons">
+                    <button class="classify-btn button-success" onclick="classifyStatement(3, 'good')">Good</button>
+                    <button class="classify-btn button-warning" onclick="classifyStatement(3, 'bad')">Bad</button>
+                </div>
+            </div>
+
+            <div class="classification-grid" id="statement4">
+                <div class="statement">Do more repeats</div>
+                <div class="classification-buttons">
+                    <button class="classify-btn button-success" onclick="classifyStatement(4, 'good')">Good</button>
+                    <button class="classify-btn button-warning" onclick="classifyStatement(4, 'bad')">Bad</button>
+                </div>
+            </div>
+
+            <div class="classification-grid" id="statement5">
+                <div class="statement">Increase to 7 trials and select 3 concordant values to reduce the effect of random errors on the mean titre</div>
+                <div class="classification-buttons">
+                    <button class="classify-btn button-success" onclick="classifyStatement(5, 'good')">Good</button>
+                    <button class="classify-btn button-warning" onclick="classifyStatement(5, 'bad')">Bad</button>
+                </div>
+            </div>
+
+            <button onclick="checkClassification()" style="margin-top: 15px;">✓ Check Answers</button>
+            <div class="feedback" id="feedbackQ5a"></div>
+        </div>
+
+        <!-- Q5b -->
+        <div class="question">
+            <div class="question-label">Q5b: Suggest an Improvement for Your Dominant Uncertainty</div>
+            <p style="margin-bottom: 12px;">From your Lesson 4 analysis, identify which source of uncertainty was DOMINANT (largest) in your calculation. Suggest a specific, realistic improvement that would reduce it. Explain the mechanism.</p>
+            <textarea id="q5b" placeholder="Write your answer here..." oninput="updateProgress()"></textarea>
+            <div class="feedback" id="feedbackQ5b"></div>
+        </div>
+
+        <!-- Q5c -->
+        <div class="question">
+            <div class="question-label">Q5c: Suggest Two Additional Improvements</div>
+            <p style="margin-bottom: 12px;">Suggest TWO additional improvements to your experiment. For each, identify the specific error it addresses and explain WHY it would improve the result.</p>
+            <textarea id="q5c" placeholder="Improvement 1: ...\n\nImprovement 2: ..." oninput="updateProgress()" style="min-height: 200px;"></textarea>
+            <div class="feedback" id="feedbackQ5c"></div>
+        </div>
+
+        <!-- PART F: Self-Assessment Checklist -->
+        <div class="part-title">Part F: Self-Assessment Checklist</div>
+
+        <div class="checklist">
+            <h3>Have You Completed Everything?</h3>
+            <p style="margin-bottom: 15px; font-size: 14px; color: #666;">Tick off each item as you complete it:</p>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check1" onchange="updateProgress()">
+                <label for="check1">I have identified a random error AND a systematic error in my experiment</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check2" onchange="updateProgress()">
+                <label for="check2">I have evaluated the PRECISION of my data using the range of concordant titres</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check3" onchange="updateProgress()">
+                <label for="check3">I have calculated and evaluated the percentage error (ACCURACY)</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check4" onchange="updateProgress()">
+                <label for="check4">My conclusion states my final answer WITH uncertainty</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check5" onchange="updateProgress()">
+                <label for="check5">My conclusion compares my result to the accepted value</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check6" onchange="updateProgress()">
+                <label for="check6">My improvements are SPECIFIC (not vague like "be more careful")</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check7" onchange="updateProgress()">
+                <label for="check7">Each improvement explains WHY it would improve the result (mechanism)</label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="check8" onchange="updateProgress()">
+                <label for="check8">I have identified the DOMINANT source of uncertainty in my calculation</label>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Lesson 5: Critical Evaluation — Grade 11 IB Chemistry</p>
+            <p>This lesson is part of a 6-lesson titration investigation booklet</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== INITIALIZATION =====
+        function initLesson5() {
+            try {
+                loadStudentName();
+                loadLesson4Data();
+                restoreState();
+                updateProgress();
+            } catch (e) {
+                console.error('Init error:', e);
+            }
+        }
+
+        // ===== DATA LOADING =====
+        function loadStudentName() {
+            try {
+                var name = localStorage.getItem('lesson1_studentName') || 'Student';
+                document.getElementById('studentNameDisplay').textContent = name;
+            } catch (e) {
+                console.error('Load name error:', e);
+            }
+        }
+
+        function loadLesson4Data() {
+            try {
+                var stored = localStorage.getItem('lesson4_state');
+                if (!stored) {
+                    showDataWarning();
+                    return;
+                }
+
+                var state = JSON.parse(stored);
+                var prop = state.propagation || {};
+
+                var meanTitre = prop.meanTitre || '—';
+                var naohConc = prop.naohConc || '—';
+                var pipetteVol = prop.pipetteVol || '—';
+                var concentration = prop.concentration || '—';
+                var absUnc = prop.absUnc || '—';
+                var pctUnc = prop.totalPctUncertainty || '—';
+
+                document.getElementById('dataTitle').textContent =
+                    typeof meanTitre === 'number' ? meanTitre.toFixed(2) + ' cm³' : meanTitre;
+                document.getElementById('dataNaohConc').textContent =
+                    typeof naohConc === 'number' ? naohConc.toFixed(4) + ' mol dm⁻³' : naohConc;
+                document.getElementById('dataPipetteVol').textContent =
+                    typeof pipetteVol === 'number' ? pipetteVol.toFixed(1) + ' cm³' : pipetteVol;
+                document.getElementById('dataConcentration').textContent =
+                    typeof concentration === 'number' ? concentration.toFixed(4) + ' ± ' + (typeof absUnc === 'number' ? absUnc.toFixed(4) : '?') + ' mol dm⁻³' : concentration;
+                document.getElementById('dataAbsUnc').textContent =
+                    typeof absUnc === 'number' ? absUnc.toFixed(4) + ' mol dm⁻³' : absUnc;
+                document.getElementById('dataPctUnc').textContent =
+                    typeof pctUnc === 'number' ? pctUnc.toFixed(2) + '%' : pctUnc;
+
+                // Store for later use
+                localStorage.setItem('lesson5_lesson4Data', JSON.stringify({
+                    meanTitre: meanTitre,
+                    naohConc: naohConc,
+                    pipetteVol: pipetteVol,
+                    concentration: concentration,
+                    absUnc: absUnc,
+                    pctUnc: pctUnc
+                }));
+            } catch (e) {
+                console.error('Load Lesson 4 data error:', e);
+                showDataWarning();
+            }
+        }
+
+        function showDataWarning() {
+            try {
+                document.getElementById('dataWarning').classList.add('show');
+                document.getElementById('manualEntrySection').style.display = 'block';
+            } catch (e) {
+                console.error('Show warning error:', e);
+            }
+        }
+
+        function saveManualData() {
+            try {
+                var titre = parseFloat(document.getElementById('manualTitle').value);
+                var naohConc = parseFloat(document.getElementById('manualNaohConc').value);
+                var pipetteVol = parseFloat(document.getElementById('manualPipetteVol').value);
+                var concentration = parseFloat(document.getElementById('manualConcentration').value);
+
+                if (!titre || !naohConc || !pipetteVol || !concentration) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                document.getElementById('dataTitle').textContent = titre.toFixed(2) + ' cm³';
+                document.getElementById('dataNaohConc').textContent = naohConc.toFixed(4) + ' mol dm⁻³';
+                document.getElementById('dataPipetteVol').textContent = pipetteVol.toFixed(1) + ' cm³';
+                document.getElementById('dataConcentration').textContent = concentration.toFixed(4) + ' mol dm⁻³';
+
+                document.getElementById('dataWarning').classList.remove('show');
+                document.getElementById('manualEntrySection').style.display = 'none';
+
+                saveState();
+            } catch (e) {
+                console.error('Save manual data error:', e);
+            }
+        }
+
+        // ===== MCQ HANDLING =====
+        var mcqAnswers = {
+            'q1a': 'Systematic error',
+            'q1b': 'Random errors',
+            'q2a': 'High precision',
+            'q3b': 'Accuracy'
+        };
+
+        function answerMCQ(element, questionId, correctAnswer) {
+            try {
+                var parent = element.parentElement;
+                var options = parent.querySelectorAll('.mcq-option');
+
+                options.forEach(function(opt) {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+
+                element.classList.add('selected');
+
+                var feedbackId = 'feedback' + questionId.toUpperCase();
+                var feedback = document.getElementById(feedbackId);
+
+                if (!feedback) {
+                    console.warn('Feedback element not found for ' + feedbackId);
+                    return;
+                }
+
+                if (element.textContent.trim() === correctAnswer) {
+                    element.classList.add('correct');
+                    feedback.classList.remove('show', 'incorrect', 'hint');
+                    feedback.classList.add('show', 'correct');
+                    feedback.innerHTML = '✓ Correct!';
+
+                    localStorage.setItem('lesson5_' + questionId, correctAnswer);
+                } else {
+                    element.classList.add('incorrect');
+                    feedback.classList.remove('show', 'correct');
+                    feedback.classList.add('show', 'incorrect', 'hint');
+                    feedback.innerHTML = '✗ Not quite. Try again. Think about the definition of ' + correctAnswer + '.';
+                }
+
+                updateProgress();
+            } catch (e) {
+                console.error('MCQ error:', e);
+            }
+        }
+
+        // ===== CLASSIFICATION =====
+        var classificationAnswers = {
+            0: 'bad',
+            1: 'good',
+            2: 'bad',
+            3: 'good',
+            4: 'bad',
+            5: 'good'
+        };
+
+        var studentClassifications = {};
+
+        function classifyStatement(index, choice) {
+            try {
+                studentClassifications[index] = choice;
+
+                var statementDiv = document.getElementById('statement' + index);
+                var statement = statementDiv.querySelector('.statement');
+
+                statement.classList.remove('classified-good', 'classified-bad');
+                if (choice === 'good') {
+                    statement.classList.add('classified-good');
+                } else {
+                    statement.classList.add('classified-bad');
+                }
+
+                localStorage.setItem('lesson5_classification', JSON.stringify(studentClassifications));
+            } catch (e) {
+                console.error('Classification error:', e);
+            }
+        }
+
+        function checkClassification() {
+            try {
+                var correct = 0;
+                for (var key in classificationAnswers) {
+                    if (studentClassifications[key] === classificationAnswers[key]) {
+                        correct++;
+                    }
+                }
+
+                var feedback = document.getElementById('feedbackQ5a');
+                feedback.classList.add('show');
+
+                if (correct >= 4) {
+                    feedback.classList.remove('incorrect', 'hint');
+                    feedback.classList.add('correct');
+                    feedback.innerHTML = '✓ Excellent! You got ' + correct + '/6 correct.';
+                } else {
+                    feedback.classList.remove('correct');
+                    feedback.classList.add('incorrect', 'hint');
+                    feedback.innerHTML = '✗ You got ' + correct + '/6 correct. Remember: good improvements are specific and explain the mechanism.';
+                }
+
+                localStorage.setItem('lesson5_q5aCorrect', correct >= 4);
+                updateProgress();
+            } catch (e) {
+                console.error('Check classification error:', e);
+            }
+        }
+
+        // ===== PERCENTAGE ERROR =====
+        function checkPercentageError() {
+            try {
+                var lesson4Data = JSON.parse(localStorage.getItem('lesson5_lesson4Data') || '{}');
+                var experimental = lesson4Data.concentration;
+
+                if (typeof experimental !== 'number') {
+                    experimental = parseFloat(document.getElementById('dataConcentration').textContent);
+                }
+
+                var accepted = parseFloat(document.getElementById('acceptedValue').value);
+
+                if (!accepted || accepted <= 0) {
+                    alert('Please enter a valid accepted value');
+                    return;
+                }
+
+                var expected = Math.abs(experimental - accepted) / accepted * 100;
+                var student = parseFloat(document.getElementById('q3aInput').value);
+
+                if (!student && student !== 0) {
+                    alert('Please enter your calculated percentage error');
+                    return;
+                }
+
+                var feedback = document.getElementById('feedbackQ3a');
+                feedback.classList.add('show');
+
+                if (Math.abs(student - expected) < 0.5) {
+                    feedback.classList.remove('incorrect', 'hint');
+                    feedback.classList.add('correct');
+                    feedback.innerHTML = '✓ Correct! Your percentage error is ' + expected.toFixed(2) + '%.';
+                    localStorage.setItem('lesson5_q3aCorrect', true);
+                } else {
+                    feedback.classList.remove('correct');
+                    feedback.classList.add('incorrect', 'hint');
+                    feedback.innerHTML = '✗ Not quite. Check your calculation. Expected: ' + expected.toFixed(2) + '%.';
+                    localStorage.setItem('lesson5_q3aCorrect', false);
+                }
+
+                updateProgress();
+            } catch (e) {
+                console.error('Percentage error check error:', e);
+            }
+        }
+
+        // ===== MINI-LESSON TOGGLE =====
+        function toggleMiniLesson(header) {
+            try {
+                var lesson = header.closest('.mini-lesson');
+                lesson.classList.toggle('collapsed');
+                localStorage.setItem('lesson5_miniLessons', JSON.stringify(getCollapsedLessons()));
+            } catch (e) {
+                console.error('Toggle mini-lesson error:', e);
+            }
+        }
+
+        function getCollapsedLessons() {
+            try {
+                var collapsed = [];
+                var lessons = document.querySelectorAll('.mini-lesson');
+                lessons.forEach(function(lesson, index) {
+                    if (lesson.classList.contains('collapsed')) {
+                        collapsed.push(index);
+                    }
+                });
+                return collapsed;
+            } catch (e) {
+                console.error('Get collapsed lessons error:', e);
+                return [];
+            }
+        }
+
+        // ===== PROGRESS TRACKING =====
+        function updateProgress() {
+            try {
+                var progress = 0;
+                var items = 14;
+
+                // Q1a
+                if (localStorage.getItem('lesson5_q1a') === 'Systematic error') progress++;
+                // Q1b
+                if (localStorage.getItem('lesson5_q1b') === 'Random errors') progress++;
+                // Q1c
+                var q1c = document.getElementById('q1c').value;
+                if (q1c.length > 20) progress++;
+                // Q2a
+                if (localStorage.getItem('lesson5_q2a') === 'High precision') progress++;
+                // Q2b
+                var q2b = document.getElementById('q2b').value;
+                if (q2b.length > 20) progress++;
+                // Accepted value
+                if (document.getElementById('acceptedValue').value) progress++;
+                // Q3a correct
+                if (localStorage.getItem('lesson5_q3aCorrect') === 'true') progress++;
+                // Q3b
+                if (localStorage.getItem('lesson5_q3b') === 'Accuracy') progress++;
+                // Q3c
+                var q3c = document.getElementById('q3c').value;
+                if (q3c.length > 20) progress++;
+                // Q4
+                var q4 = document.getElementById('q4').value;
+                if (q4.length > 50) progress++;
+                // Q5a
+                if (localStorage.getItem('lesson5_q5aCorrect') === 'true') progress++;
+                // Q5b
+                var q5b = document.getElementById('q5b').value;
+                if (q5b.length > 20) progress++;
+                // Q5c
+                var q5c = document.getElementById('q5c').value;
+                if (q5c.length > 30) progress++;
+                // Checklist
+                var checked = document.querySelectorAll('.checklist-item input[type="checkbox"]:checked').length;
+                if (checked >= 6) progress++;
+
+                var percent = Math.round((progress / items) * 100);
+                document.getElementById('progressFill').style.width = percent + '%';
+                document.getElementById('progressFill').textContent = percent + '%';
+                document.getElementById('progressText').textContent = progress + '/' + items;
+
+                localStorage.setItem('lesson5_progress', progress);
+                debounced_save();
+            } catch (e) {
+                console.error('Update progress error:', e);
+            }
+        }
+
+        // ===== STATE MANAGEMENT =====
+        var saveTimeout;
+        function debounced_save() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(function() {
+                try {
+                    saveState();
+                    showSaveIndicator();
+                } catch (e) {
+                    console.error('Debounced save error:', e);
+                }
+            }, 300);
+        }
+
+        function saveState() {
+            try {
+                var state = {
+                    q1c: document.getElementById('q1c').value,
+                    q2b: document.getElementById('q2b').value,
+                    acceptedValue: document.getElementById('acceptedValue').value,
+                    q3aInput: document.getElementById('q3aInput').value,
+                    q3c: document.getElementById('q3c').value,
+                    q4: document.getElementById('q4').value,
+                    q5b: document.getElementById('q5b').value,
+                    q5c: document.getElementById('q5c').value,
+                    checkboxes: {}
+                };
+
+                document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(function(box, index) {
+                    state.checkboxes[index] = box.checked;
+                });
+
+                localStorage.setItem('lesson5_state', JSON.stringify(state));
+            } catch (e) {
+                console.error('Save state error:', e);
+            }
+        }
+
+        function restoreState() {
+            try {
+                var stored = localStorage.getItem('lesson5_state');
+                if (!stored) return;
+
+                var state = JSON.parse(stored);
+
+                if (state.q1c) document.getElementById('q1c').value = state.q1c;
+                if (state.q2b) document.getElementById('q2b').value = state.q2b;
+                if (state.acceptedValue) document.getElementById('acceptedValue').value = state.acceptedValue;
+                if (state.q3aInput) document.getElementById('q3aInput').value = state.q3aInput;
+                if (state.q3c) document.getElementById('q3c').value = state.q3c;
+                if (state.q4) document.getElementById('q4').value = state.q4;
+                if (state.q5b) document.getElementById('q5b').value = state.q5b;
+                if (state.q5c) document.getElementById('q5c').value = state.q5c;
+
+                Object.keys(state.checkboxes || {}).forEach(function(index) {
+                    var boxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+                    if (boxes[index]) boxes[index].checked = state.checkboxes[index];
+                });
+
+                // Restore classifications
+                var classStored = localStorage.getItem('lesson5_classification');
+                if (classStored) {
+                    studentClassifications = JSON.parse(classStored);
+                    Object.keys(studentClassifications).forEach(function(key) {
+                        var statementDiv = document.getElementById('statement' + key);
+                        if (statementDiv) {
+                            var statement = statementDiv.querySelector('.statement');
+                            statement.classList.remove('classified-good', 'classified-bad');
+                            if (studentClassifications[key] === 'good') {
+                                statement.classList.add('classified-good');
+                            } else {
+                                statement.classList.add('classified-bad');
+                            }
+                        }
+                    });
+                }
+
+                // Restore MCQs
+                ['q1a', 'q1b', 'q2a', 'q3b'].forEach(function(qId) {
+                    var answer = localStorage.getItem('lesson5_' + qId);
+                    if (answer) {
+                        var options = document.querySelectorAll('.mcq-option');
+                        options.forEach(function(opt) {
+                            if (opt.textContent.trim() === answer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                    }
+                });
+
+                // Restore mini-lesson collapse state
+                var collapsed = JSON.parse(localStorage.getItem('lesson5_miniLessons') || '[]');
+                var lessons = document.querySelectorAll('.mini-lesson');
+                lessons.forEach(function(lesson, index) {
+                    if (collapsed.includes(index)) {
+                        lesson.classList.add('collapsed');
+                    }
+                });
+            } catch (e) {
+                console.error('Restore state error:', e);
+            }
+        }
+
+        function showSaveIndicator() {
+            try {
+                var indicator = document.getElementById('saveIndicator');
+                indicator.classList.add('show');
+                setTimeout(function() {
+                    indicator.classList.remove('show');
+                }, 2000);
+            } catch (e) {
+                console.error('Show save indicator error:', e);
+            }
+        }
+
+        // ===== PDF EXPORT =====
+        function exportPDF() {
+            try {
+                var element = document.getElementById('pdfContent');
+                var opt = {
+                    margin: 10,
+                    filename: 'Lesson5_Critical_Evaluation.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                };
+
+                html2pdf().set(opt).from(element).save();
+            } catch (e) {
+                console.error('PDF export error:', e);
+                alert('Error exporting PDF: ' + e.message);
+            }
+        }
+
+        // ===== PAGE LOAD =====
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                initLesson5();
+            } catch (e) {
+                console.error('Page load error:', e);
+            }
+        });
+
+        // Autosave on input changes
+        document.addEventListener('input', function() {
+            try {
+                debounced_save();
+            } catch (e) {
+                console.error('Autosave error:', e);
+            }
+        });
+
+        document.addEventListener('change', function() {
+            try {
+                debounced_save();
+            } catch (e) {
+                console.error('Change event save error:', e);
+            }
+        });
+    </script>
+</body>
+</html>

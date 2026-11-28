@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Factors — Rate of Reaction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-factors">
+
+<nav class="topnav">
+    <div class="topnav-inner">
+        <a class='home-link' href='index.html'>⚗️ Rate of Reaction</a>
+        <div class="progress-bar">
+            <div class="progress-step done" style="--section-color: var(--c-intro);"></div>
+            <div class="progress-step done" style="--section-color: var(--c-measure);"></div>
+            <div class="progress-step done" style="--section-color: var(--c-graphs);"></div>
+            <div class="progress-step active"></div>
+            <div class="progress-step"></div>
+        </div>
+    </div>
+</nav>
+
+<main class="page">
+
+    <header class="page-header">
+        <span class="section-tag">Lesson 4 of 5</span>
+        <h1>What changes the rate?</h1>
+        <p class="lead">Four levers: <strong>temperature, concentration, surface area, catalyst</strong>. They all work the same way — by changing how often particles collide successfully.</p>
+    </header>
+
+    <!-- ============== Collision theory in one card ============== -->
+    <div class="card card-accent">
+        <h2>💡 The big idea: Collision Theory</h2>
+        <p>For a reaction to happen, particles need to:</p>
+        <ol style="padding-left: 22px; line-height: 1.9;">
+            <li><strong>Collide</strong> with each other.</li>
+            <li>Hit with <strong>enough energy</strong> (the activation energy).</li>
+        </ol>
+        <p>So <strong>more collisions</strong> + <strong>harder collisions</strong> = faster reaction. Every factor below boosts one or both of those.</p>
+    </div>
+
+    <!-- ============== The big interactive lab ============== -->
+    <div class="card">
+        <h2>🧪 The Reaction Lab</h2>
+        <p>Adjust the sliders. Watch the particles. Watch the rate change.</p>
+
+        <div class="stage">
+            <div class="lab-grid">
+
+                <!-- Beaker -->
+                <div class="lab-beaker">
+                    <svg id="labSvg" viewBox="0 0 320 360" width="100%" style="max-width:320px;"></svg>
+                    <div class="rate-display">
+                        <span class="readout-label">Collisions / sec</span>
+                        <span class="rate-num" id="labRate">0</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="lab-controls">
+                    <div class="control-group">
+                        <label>🌡 Temperature: <span id="tempVal" class="value-pill">25 °C</span></label>
+                        <input type="range" id="tempSlider" min="10" max="80" value="25" step="5">
+                        <p class="micro">Higher temp → particles move faster → more energetic collisions</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label>💧 Concentration: <span id="concVal" class="value-pill">1.0 mol/dm³</span></label>
+                        <input type="range" id="concSlider" min="0.5" max="3" value="1" step="0.1">
+                        <p class="micro">More particles in the same space → more collisions</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label>🪨 Surface area: <span id="saVal" class="value-pill">Lump</span></label>
+                        <input type="range" id="saSlider" min="1" max="3" value="1" step="1">
+                        <p class="micro">Powder has more exposed surface than a lump</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label>✨ Catalyst:
+                            <button id="catToggle" class="toggle-btn">OFF</button>
+                        </label>
+                        <p class="micro">A catalyst lowers activation energy — more collisions succeed</p>
+                    </div>
+
+                    <button class="btn btn-ghost" id="resetLab" style="margin-top:6px;">↻ Reset all</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============== Exam-style explanations ============== -->
+    <div class="card">
+        <h2>📝 How to answer exam questions</h2>
+        <p>Examiners want you to use the right <strong>keywords</strong>. For each factor, follow the chain below — don't skip steps. Words in <span class="kw">orange boxes</span> are the marking-scheme keywords.</p>
+
+        <!-- Temperature -->
+        <div class="exam-card">
+            <h3>🌡 If temperature INCREASES…</h3>
+            <ol class="exam-chain">
+                <li>Particles gain more <span class="kw">kinetic energy</span> and <span class="kw">move faster</span>.</li>
+                <li>So there are <span class="kw">more frequent collisions</span> per second.</li>
+                <li><strong>AND</strong> more particles have energy <strong>≥</strong> the <span class="kw">activation energy (Eₐ)</span>.</li>
+                <li>So a <span class="kw">greater proportion of collisions are successful</span>.</li>
+                <li>→ <strong>Rate of reaction increases.</strong></li>
+            </ol>
+            <p class="exam-tip">⚠️ Don't just say "particles move faster" — that's only worth 1 mark. You need the activation energy point too for full marks.</p>
+        </div>
+
+        <!-- Concentration -->
+        <div class="exam-card">
+            <h3>💧 If concentration of solution INCREASES (or pressure of a gas INCREASES)…</h3>
+            <ol class="exam-chain">
+                <li>There are <span class="kw">more particles per unit volume</span>.</li>
+                <li>Particles are <span class="kw">closer together</span>.</li>
+                <li>So there are <span class="kw">more frequent collisions</span> per second.</li>
+                <li>So there are <span class="kw">more successful collisions</span> per second.</li>
+                <li>→ <strong>Rate of reaction increases.</strong></li>
+            </ol>
+            <p class="exam-tip">📌 Concentration does <em>not</em> change the activation energy. The collisions themselves are the same energy — there are just more of them.</p>
+        </div>
+
+        <!-- Surface area -->
+        <div class="exam-card">
+            <h3>🪨 If surface area of a solid INCREASES (e.g. powder vs lump)…</h3>
+            <ol class="exam-chain">
+                <li><span class="kw">More particles of the solid are exposed</span> at the surface.</li>
+                <li>So <span class="kw">more solid particles</span> can be hit by the other reactant.</li>
+                <li>So there are <span class="kw">more frequent collisions</span> per second.</li>
+                <li>So there are <span class="kw">more successful collisions</span> per second.</li>
+                <li>→ <strong>Rate of reaction increases.</strong></li>
+            </ol>
+            <p class="exam-tip">📌 Surface area only matters when one reactant is a <strong>solid</strong>. For two solutions, it's not relevant.</p>
+        </div>
+
+        <!-- Catalyst -->
+        <div class="exam-card">
+            <h3>✨ If a CATALYST is added…</h3>
+            <ol class="exam-chain">
+                <li>The catalyst provides an <span class="kw">alternative reaction pathway</span> with a <span class="kw">lower activation energy</span>.</li>
+                <li>So <span class="kw">more particles have energy ≥ activation energy</span>.</li>
+                <li>So a <span class="kw">greater proportion of collisions are successful</span>.</li>
+                <li>→ <strong>Rate of reaction increases.</strong></li>
+            </ol>
+            <p class="exam-tip">⚠️ Critical mark-scheme points:
+                <br>• A catalyst is <strong>not used up</strong> — same mass at the start and end.
+                <br>• A catalyst does <strong>not change ΔH</strong> (the overall energy released or absorbed).
+                <br>• A catalyst does <strong>not change the products</strong>.
+            </p>
+        </div>
+
+        <div class="concept-box">
+            <span class="label">🎯 EXAM TEMPLATE</span>
+            <p style="margin: 6px 0;">For "explain why X increases the rate of reaction" questions, your answer should always have these 3 parts:</p>
+            <ol style="padding-left: 22px; line-height: 1.9;">
+                <li><strong>What happens to the particles</strong> (e.g. more kinetic energy / closer together / more exposed)</li>
+                <li><strong>Effect on collisions</strong> (more frequent / more successful — say WHICH and WHY)</li>
+                <li><strong>Conclusion</strong>: rate of reaction increases</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ============== Activation energy diagram ============== -->
+    <div class="card">
+        <h2>⛰ Energy profile diagrams</h2>
+        <p>Activation energy (<strong>Eₐ</strong>) is the <strong>minimum energy</strong> reactants need to start reacting. It's the height of the "hill" between reactants and products. Some reactions release energy (exothermic), some absorb it (endothermic).</p>
+
+        <div class="stage center">
+
+            <div class="mode-toggle" role="tablist" aria-label="Reaction type">
+                <button class="active" data-rxn="exo">🔥 Exothermic (releases energy)</button>
+                <button data-rxn="endo">❄️ Endothermic (absorbs energy)</button>
+            </div>
+
+            <svg id="actEnergy" viewBox="0 0 500 300" width="100%" style="max-width:520px; background:white; border-radius:12px;"></svg>
+
+            <div style="margin-top: 12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn" id="toggleCat">Show with catalyst</button>
+            </div>
+        </div>
+
+        <div class="concept-box" style="margin-top: 16px;">
+            <span class="label">🎯 EXAM KEYWORDS</span>
+            <ul style="padding-left: 22px; line-height: 1.8; margin: 6px 0;">
+                <li><strong>Activation energy (Eₐ)</strong> = minimum energy needed for reactants to react. Always measured from <strong>reactants level UP</strong> to the peak.</li>
+                <li><strong>Exothermic</strong> = energy released to surroundings → products are <strong>lower</strong> in energy than reactants → ΔH is <strong>negative</strong>.</li>
+                <li><strong>Endothermic</strong> = energy absorbed from surroundings → products are <strong>higher</strong> in energy than reactants → ΔH is <strong>positive</strong>.</li>
+                <li><strong>Catalyst</strong> = lowers activation energy by providing an <strong>alternative pathway</strong>. It does <strong>NOT</strong> change ΔH or the products.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============== Video ============== -->
+    <div class="card">
+        <h2>🎬 Watch (5 min)</h2>
+        <div class="video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/-4HXaUBbv04"
+                    title="GCSE Chemistry - Factors Affecting Rate of Reaction"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- ============== Quiz ============== -->
+    <div class="quiz" data-quiz>
+        <h3>✅ Quick check</h3>
+
+        <div class="quiz-item" data-correct="2">
+            <p class="quiz-q">Why does crushing a marble chip into powder speed up its reaction with acid?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">It heats the marble up</button>
+                <button class="quiz-option">It increases the concentration of acid</button>
+                <button class="quiz-option">It exposes more particles for the acid to collide with</button>
+                <button class="quiz-option">It acts as a catalyst</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-correct="1">
+            <p class="quiz-q">A catalyst speeds up a reaction by…</p>
+            <div class="quiz-options">
+                <button class="quiz-option">Increasing the concentration of reactants</button>
+                <button class="quiz-option">Lowering the activation energy</button>
+                <button class="quiz-option">Heating the mixture</button>
+                <button class="quiz-option">Being used up faster</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-correct="3">
+            <p class="quiz-q">Doubling the concentration of acid usually does what to the rate?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">Halves it</button>
+                <button class="quiz-option">No change</button>
+                <button class="quiz-option">Multiplies by 4</button>
+                <button class="quiz-option">Roughly doubles it</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <a class='btn btn-ghost' href='3-graphs.html'>← Back</a>
+        <a class='btn' href='5-practical.html'>Next: Practical →</a>
+    </div>
+
+</main>
+
+<style>
+.lab-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.lab-beaker {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+}
+.rate-display {
+    margin-top: 10px;
+    background: var(--c-factors);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 12px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+.rate-num { font-size: 32px; font-weight: 700; line-height: 1; font-family: 'Lexend', monospace; }
+.lab-controls { display: flex; flex-direction: column; gap: 12px; }
+.lab-controls .control-group { min-width: 0; }
+.micro { font-size: 13px; color: var(--text-soft); margin: 4px 0 0; line-height: 1.4; }
+
+.toggle-btn {
+    background: #ECEFF1;
+    border: 2px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+    margin-left: 8px;
+}
+.toggle-btn.on { background: var(--c-factors); color: white; border-color: var(--c-factors); }
+
+/* ===== Exam-style explanation cards ===== */
+.exam-card {
+    background: #FFF8E1;
+    border: 2px solid #FFE082;
+    border-left: 6px solid var(--c-factors);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 16px 0;
+}
+.exam-card h3 {
+    color: var(--c-factors);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.exam-chain {
+    padding-left: 22px;
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+.exam-chain li { margin-bottom: 4px; }
+.exam-tip {
+    font-size: 14px;
+    color: #5D4037;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px dashed #BCAAA4;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+.kw {
+    background: var(--c-factors);
+    color: white;
+    padding: 1px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95em;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* Mode toggle for endo/exo */
+.mode-toggle {
+    display: inline-flex;
+    background: #ECEFF1;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 2px;
+    margin-bottom: 16px;
+}
+.mode-toggle button {
+    background: transparent;
+    border: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+}
+.mode-toggle button.active {
+    background: var(--c-factors);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+@media (max-width: 720px) {
+    .lab-grid { grid-template-columns: 1fr; }
+    .lab-beaker { margin: 0 auto; }
+    .kw { white-space: normal; }
+}
+</style>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const svgEl = (n, a={}) => { const e = document.createElementNS(SVG_NS, n);
+    for (const [k,v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+
+/* ====== State ====== */
+const state = {
+    temp: 25,         // 10..80
+    conc: 1.0,        // 0.5..3.0
+    sa: 1,            // 1=lump, 2=chips, 3=powder
+    catalyst: false,
+};
+
+const SA_LABELS = { 1: 'Lump', 2: 'Chips', 3: 'Powder' };
+
+/* ====== Beaker geometry (interior bounds for particles) ====== */
+const BEAKER = {
+    interiorXMin: 60, interiorXMax: 260,   // particles bounded to here
+    interiorYMin: 100, interiorYMax: 312,  // top of liquid → just above bottom
+    liquidTop: 100,
+    floor: 312,
+};
+
+/* ====== Build static beaker (Griffin style, proper lab shape) ====== */
+const labSvg = document.getElementById('labSvg');
+function buildBeaker() {
+    labSvg.innerHTML = '';
+
+    // Outer glass: cylindrical body with subtle outward flare at top (lip)
+    const beakerPath = svgEl('path', {
+        d: 'M 40 60 L 56 78 L 56 305 Q 56 322 73 322 L 247 322 Q 264 322 264 305 L 264 78 L 280 60',
+        fill: 'none', stroke: '#37474F', 'stroke-width': 4, 'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+    });
+    labSvg.appendChild(beakerPath);
+
+    // Pour spout (small triangular notch on left of lip)
+    const spout = svgEl('path', {
+        d: 'M 40 60 L 30 56 L 32 70 L 56 78',
+        fill: 'none', stroke: '#37474F', 'stroke-width': 3, 'stroke-linejoin': 'round'
+    });
+    labSvg.appendChild(spout);
+
+    // Volume markings on the right side
+    const markGroup = svgEl('g', { stroke: '#90A4AE', 'stroke-width': 1.5 });
+    [110, 160, 210, 260].forEach((y, i) => {
+        markGroup.appendChild(svgEl('line', { x1: 250, x2: 264, y1: y, y2: y }));
+        const lbl = svgEl('text', { x: 248, y: y + 4, 'text-anchor': 'end',
+            'font-size': 10, fill: '#78909C', 'font-weight': 700 });
+        lbl.textContent = (4 - i) * 100;
+        markGroup.appendChild(lbl);
+    });
+    labSvg.appendChild(markGroup);
+    // mL label
+    const mlLabel = svgEl('text', { x: 268, y: 100, 'font-size': 11,
+        fill: '#78909C', 'font-weight': 700 });
+    mlLabel.textContent = 'mL';
+    labSvg.appendChild(mlLabel);
+
+    // Liquid (acid solution — pale orange tint)
+    const liquid = svgEl('path', {
+        d: 'M 58 100 Q 160 92 262 100 L 262 305 Q 262 320 247 320 L 73 320 Q 58 320 58 305 Z',
+        fill: '#FFE0B2', opacity: 0.55
+    });
+    labSvg.appendChild(liquid);
+
+    // Liquid surface highlight
+    const surface = svgEl('path', {
+        d: 'M 58 100 Q 160 92 262 100',
+        fill: 'none', stroke: '#FFB74D', 'stroke-width': 1.5, opacity: 0.6
+    });
+    labSvg.appendChild(surface);
+
+    // Solid chunk(s) at the bottom — surface area visualisation
+    const solidGroup = svgEl('g', { id: 'solidGroup' });
+    labSvg.appendChild(solidGroup);
+
+    // Particle group
+    const particleGroup = svgEl('g', { id: 'particleGroup' });
+    labSvg.appendChild(particleGroup);
+
+    // Flash group
+    const flashGroup = svgEl('g', { id: 'flashGroup' });
+    labSvg.appendChild(flashGroup);
+
+    // Catalyst sparkle overlay
+    const catGroup = svgEl('g', { id: 'catGroup' });
+    labSvg.appendChild(catGroup);
+
+    // Label outside beaker bottom-left
+    const label = svgEl('text', { x: 40, y: 350, 'font-size': 11,
+        fill: '#37474F', 'font-weight': 700 });
+    label.textContent = '250 mL beaker';
+    labSvg.appendChild(label);
+
+    return { solidGroup, particleGroup, flashGroup, catGroup };
+}
+const layers = buildBeaker();
+
+/* ====== Build particles based on concentration ======
+   On concentration change we ADD or REMOVE particles to match the new
+   target count, but never destroy existing ones — that way the rate
+   reading stays meaningful instead of dropping to 0 while new particles
+   diffuse into the beaker. */
+let particles = [];
+
+function makeParticle() {
+    const x = BEAKER.interiorXMin + 8 + Math.random() * (BEAKER.interiorXMax - BEAKER.interiorXMin - 16);
+    const y = BEAKER.liquidTop + 10 + Math.random() * 160;  // 110..270, throughout liquid
+    const c = svgEl('circle', {
+        cx: x, cy: y, r: 7,
+        fill: '#FB8C00', stroke: '#E65100', 'stroke-width': 1.5, opacity: 0.95,
+    });
+    layers.particleGroup.appendChild(c);
+    return {
+        el: c, x, y,
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: (Math.random() - 0.5) * 2.4,
+        cooldown: 0,
+    };
+}
+
+function rebuildParticles() {
+    // 10..30 particles based on concentration 0.5..3.0
+    const target = Math.round(10 + (state.conc - 0.5) * 8);
+    while (particles.length < target) particles.push(makeParticle());
+    while (particles.length > target) {
+        const p = particles.pop();
+        if (p && p.el) p.el.remove();
+    }
+}
+
+/* ====== Build solid (surface area)
+   All solids sit just inside the beaker floor so particles can collide.
+   Particle range goes down to y=308; solid surface lives at y≈275-305. ====== */
+let solidTargets = [];
+function rebuildSolid() {
+    layers.solidGroup.innerHTML = '';
+    solidTargets = [];
+
+    const floor = BEAKER.floor;
+
+    if (state.sa === 1) {
+        // ONE BIG LUMP — wide rectangle on the floor
+        const lumpY = 270, lumpH = 38;
+        const r = svgEl('rect', { x: 95, y: lumpY, width: 130, height: lumpH, rx: 4,
+            fill: '#5D4037', stroke: '#3E2723', 'stroke-width': 2 });
+        layers.solidGroup.appendChild(r);
+        // Surface points: only along the TOP face (acid hits the top)
+        for (let x = 100; x <= 220; x += 14) {
+            solidTargets.push({ x, y: lumpY });
+        }
+        // Slight texture on top
+        layers.solidGroup.appendChild(svgEl('line', { x1: 105, y1: lumpY + 6, x2: 215, y2: lumpY + 6,
+            stroke: '#3E2723', 'stroke-width': 1, opacity: 0.4 }));
+    }
+    else if (state.sa === 2) {
+        // CHIPS — 5 medium chunks scattered on floor.
+        // Targets only on the TOP face (acid attacks from above).
+        const chips = [
+            { x: 70, y: 282, w: 36, h: 26 },
+            { x: 115, y: 290, w: 30, h: 18 },
+            { x: 152, y: 282, w: 38, h: 26 },
+            { x: 198, y: 292, w: 26, h: 16 },
+            { x: 230, y: 285, w: 26, h: 23 },
+        ];
+        chips.forEach(c => {
+            layers.solidGroup.appendChild(svgEl('rect', {
+                x: c.x, y: c.y, width: c.w, height: c.h, rx: 3,
+                fill: '#5D4037', stroke: '#3E2723', 'stroke-width': 2
+            }));
+            for (let dx = 4; dx < c.w; dx += 6) solidTargets.push({ x: c.x + dx, y: c.y });
+        });
+    }
+    else {
+        // POWDER — many tiny grains spread across a wide y-range so
+        // particles encounter them sooner when descending. Way more
+        // exposed surface than any rectangular shape.
+        const grainCount = 110;
+        for (let i = 0; i < grainCount; i++) {
+            const cx = BEAKER.interiorXMin + 8 + Math.random() * (BEAKER.interiorXMax - BEAKER.interiorXMin - 16);
+            const cy = 270 + Math.random() * 38;  // y range 270-308 (wider exposure)
+            layers.solidGroup.appendChild(svgEl('circle', {
+                cx, cy, r: 3, fill: '#5D4037', stroke: '#3E2723', 'stroke-width': 0.8
+            }));
+            solidTargets.push({ x: cx, y: cy - 2 });
+        }
+    }
+}
+
+/* ====== Catalyst overlay ====== */
+function rebuildCatalyst() {
+    layers.catGroup.innerHTML = '';
+    if (!state.catalyst) return;
+    // Yellow sparkles around the beaker
+    for (let i = 0; i < 6; i++) {
+        const cx = 70 + Math.random() * 180;
+        const cy = 130 + Math.random() * 130;
+        const star = svgEl('circle', { cx, cy, r: 5, fill: '#FFD54F',
+            stroke: '#F9A825', 'stroke-width': 1.5, opacity: 0.85 });
+        layers.catGroup.appendChild(star);
+    }
+}
+
+function rebuildAll() {
+    rebuildParticles();
+    rebuildSolid();
+    rebuildCatalyst();
+}
+
+/* ====== Animation loop with smoothed rate measurement ======
+   The display shows collisions in the last second using a 100 ms × 10
+   sliding window. Buckets roll over naturally — never reset on slider
+   change, so the reading transitions smoothly instead of dropping to 0. */
+const BUCKET_MS = 100;
+const NUM_BUCKETS = 10;            // 10 × 100 ms = 1 s window
+let buckets = new Array(NUM_BUCKETS).fill(0);
+let bucketIdx = 0;
+let bucketCollisions = 0;
+let lastBucketTick = performance.now();
+let running = true;
+
+function loop(now) {
+    if (!running) return;
+    requestAnimationFrame(loop);
+
+    /* ---- Tunable knobs (each factor scaled here) ---- */
+    // Temperature 10–80 °C maps to speed 0.6× → 3.0×
+    const tempMul = 0.6 + ((state.temp - 10) / 70) * 2.4;
+    // Catalyst nearly doubles the effective collision radius
+    // (lower activation energy → many more "almost-misses" become successful hits)
+    const collisionRadius = state.catalyst ? 28 : 14;
+    // Cooldown frames after a collision: hotter → shorter; catalyst → shorter still
+    const baseCool = Math.max(6, Math.round(24 - state.temp / 4));
+    const cooldown = state.catalyst ? Math.max(4, baseCool - 6) : baseCool;
+
+    /* ---- Particle motion (velocities clamped to prevent drift) ---- */
+    const VMAX = 2.2;  // px/frame at 1× temperature scaling
+    particles.forEach(p => {
+        // Clamp intrinsic speed so collision-jitter doesn't accumulate over time
+        if (p.vx >  VMAX) p.vx =  VMAX;
+        if (p.vx < -VMAX) p.vx = -VMAX;
+        if (p.vy >  VMAX) p.vy =  VMAX;
+        if (p.vy < -VMAX) p.vy = -VMAX;
+
+        p.x += p.vx * tempMul;
+        p.y += p.vy * tempMul;
+        if (p.x < BEAKER.interiorXMin) { p.x = BEAKER.interiorXMin; p.vx *= -1; }
+        if (p.x > BEAKER.interiorXMax) { p.x = BEAKER.interiorXMax; p.vx *= -1; }
+        if (p.y < BEAKER.interiorYMin) { p.y = BEAKER.interiorYMin; p.vy *= -1; }
+        if (p.y > BEAKER.interiorYMax) { p.y = BEAKER.interiorYMax; p.vy *= -1; }
+        p.el.setAttribute('cx', p.x);
+        p.el.setAttribute('cy', p.y);
+        if (p.cooldown) p.cooldown--;
+    });
+
+    /* ---- Particle ↔ solid-surface collisions ---- */
+    const r2 = collisionRadius * collisionRadius;
+    particles.forEach(p => {
+        if (p.cooldown) return;
+        for (const s of solidTargets) {
+            const dx = p.x - s.x, dy = p.y - s.y;
+            if (dx*dx + dy*dy < r2) {
+                bucketCollisions++;
+                spawnFlash(s.x, s.y);
+                p.cooldown = cooldown;
+                // Bounce away from the surface
+                p.vy = -Math.abs(p.vy) - 0.4;
+                p.vx += (Math.random() - 0.5) * 0.5;
+                break;
+            }
+        }
+    });
+
+    /* ---- Rolling-window rate display ---- */
+    if (now - lastBucketTick >= BUCKET_MS) {
+        // Push the just-finished bucket into the ring buffer
+        buckets[bucketIdx] = bucketCollisions;
+        bucketIdx = (bucketIdx + 1) % NUM_BUCKETS;
+        bucketCollisions = 0;
+        lastBucketTick = now;
+
+        // Sum over the last 1 s = collisions per second
+        let total = 0;
+        for (let i = 0; i < NUM_BUCKETS; i++) total += buckets[i];
+        document.getElementById('labRate').textContent = total;
+    }
+}
+
+function spawnFlash(x, y) {
+    const flash = svgEl('circle', { cx: x, cy: y, r: 5, fill: '#FFD54F', opacity: 0.9 });
+    layers.flashGroup.appendChild(flash);
+    let r = 5;
+    const grow = setInterval(() => {
+        r += 2;
+        flash.setAttribute('r', r);
+        flash.setAttribute('opacity', Math.max(0, 0.9 - r/24));
+        if (r > 24) { clearInterval(grow); flash.remove(); }
+    }, 25);
+}
+
+/* ====== Wire up sliders ====== */
+const tempSlider = document.getElementById('tempSlider');
+const concSlider = document.getElementById('concSlider');
+const saSlider = document.getElementById('saSlider');
+const catToggle = document.getElementById('catToggle');
+const resetLab = document.getElementById('resetLab');
+
+const tempVal = document.getElementById('tempVal');
+const concVal = document.getElementById('concVal');
+const saVal = document.getElementById('saVal');
+
+function refreshLabels() {
+    tempVal.textContent = state.temp + ' °C';
+    concVal.textContent = state.conc.toFixed(1) + ' mol/dm³';
+    saVal.textContent = SA_LABELS[state.sa];
+    catToggle.textContent = state.catalyst ? 'ON' : 'OFF';
+    catToggle.classList.toggle('on', state.catalyst);
+}
+
+tempSlider.addEventListener('input', e => {
+    state.temp = parseInt(e.target.value, 10);
+    refreshLabels();
+});
+concSlider.addEventListener('input', e => {
+    state.conc = parseFloat(e.target.value);
+    refreshLabels();
+    rebuildParticles();
+});
+saSlider.addEventListener('input', e => {
+    state.sa = parseInt(e.target.value, 10);
+    refreshLabels();
+    rebuildSolid();
+});
+catToggle.addEventListener('click', () => {
+    state.catalyst = !state.catalyst;
+    refreshLabels();
+    rebuildCatalyst();
+});
+resetLab.addEventListener('click', () => {
+    state.temp = 25; state.conc = 1.0; state.sa = 1; state.catalyst = false;
+    tempSlider.value = 25; concSlider.value = 1; saSlider.value = 1;
+    refreshLabels();
+    rebuildAll();
+});
+
+refreshLabels();
+rebuildAll();
+requestAnimationFrame((t) => { lastTick = t; loop(t); });
+
+/* ====================================================
+   Activation energy diagram
+   ==================================================== */
+const actSvg = document.getElementById('actEnergy');
+const toggleCat = document.getElementById('toggleCat');
+let showCatalyst = false;
+
+/* ====================================================
+   Reaction energy profile — supports EXO and ENDO modes.
+   ViewBox 500 × 300.
+   Eₐ is ALWAYS measured from REACTANTS level up to the peak.
+   ==================================================== */
+let rxnMode = 'exo';   // 'exo' | 'endo'
+
+// Geometry per mode
+const PROFILE = {
+    exo: {
+        reactantsY: 170, productsY: 220,
+        peakY: 60, peakYCat: 110,
+        dhColor: '#E53935', dhLabel: 'ΔH (energy released)', dhDir: 'down'
+    },
+    endo: {
+        reactantsY: 220, productsY: 170,
+        peakY: 60, peakYCat: 110,
+        dhColor: '#1E88E5', dhLabel: 'ΔH (energy absorbed)', dhDir: 'up'
+    },
+};
+
+const E = {
+    leftStart: 50,  leftEnd: 150,        // reactants flat segment
+    rightStart: 340, rightEnd: 460,      // products flat segment
+    peakX: 245,
+    baseY: 270,                          // x-axis baseline
+};
+
+function buildActEnergy() {
+    actSvg.innerHTML = '';
+    const P = PROFILE[rxnMode];
+
+    // ---- DEFS (arrowheads) ----
+    const defs = svgEl('defs', {});
+    defs.innerHTML = `
+        <marker id="arrR_up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 6 L 5 0 L 10 6 Z" fill="#E53935"/></marker>
+        <marker id="arrR_down" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 4 L 5 10 L 10 4 Z" fill="#E53935"/></marker>
+        <marker id="arrG_up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 6 L 5 0 L 10 6 Z" fill="#43A047"/></marker>
+        <marker id="arrG_down" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 4 L 5 10 L 10 4 Z" fill="#43A047"/></marker>
+        <marker id="arrDH_up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 6 L 5 0 L 10 6 Z" fill="${P.dhColor}"/></marker>
+        <marker id="arrDH_down" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 4 L 5 10 L 10 4 Z" fill="${P.dhColor}"/></marker>
+    `;
+    actSvg.appendChild(defs);
+
+    // ---- AXES ----
+    actSvg.appendChild(svgEl('line', { x1: 30, y1: E.baseY, x2: 485, y2: E.baseY,
+        stroke: '#37474F', 'stroke-width': 2 }));
+    actSvg.appendChild(svgEl('line', { x1: 30, y1: 30, x2: 30, y2: E.baseY,
+        stroke: '#37474F', 'stroke-width': 2 }));
+
+    const yl = svgEl('text', { x: 14, y: 150, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': 700, fill: '#2A2A2A',
+        transform: 'rotate(-90, 14, 150)' });
+    yl.textContent = 'Energy';
+    actSvg.appendChild(yl);
+    const xl = svgEl('text', { x: 255, y: 295, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': 700, fill: '#2A2A2A' });
+    xl.textContent = 'Reaction progress →';
+    actSvg.appendChild(xl);
+
+    // ---- WITHOUT catalyst (solid red curve) ----
+    const noCatPath =
+        `M ${E.leftStart} ${P.reactantsY}
+         L ${E.leftEnd} ${P.reactantsY}
+         C ${E.leftEnd + 50} ${P.reactantsY}, ${E.peakX - 40} ${P.peakY}, ${E.peakX} ${P.peakY}
+         C ${E.peakX + 40} ${P.peakY}, ${E.rightStart - 50} ${P.productsY}, ${E.rightStart} ${P.productsY}
+         L ${E.rightEnd} ${P.productsY}`;
+    actSvg.appendChild(svgEl('path', { d: noCatPath, fill: 'none',
+        stroke: '#E53935', 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+
+    // ---- LABELS: Reactants / Products ----
+    // For exo: reactants high (label ABOVE the line), products low (label BELOW)
+    // For endo: reactants low (label BELOW), products high (label ABOVE)
+    const reactantsLblY = (rxnMode === 'exo') ? P.reactantsY - 10 : P.reactantsY + 22;
+    const productsLblY  = (rxnMode === 'exo') ? P.productsY + 22  : P.productsY - 10;
+
+    const rL = svgEl('text', { x: (E.leftStart + E.leftEnd) / 2, y: reactantsLblY,
+        'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#37474F' });
+    rL.textContent = 'Reactants';
+    actSvg.appendChild(rL);
+    const pL = svgEl('text', { x: (E.rightStart + E.rightEnd) / 2, y: productsLblY,
+        'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#37474F' });
+    pL.textContent = 'Products';
+    actSvg.appendChild(pL);
+
+    // ---- Transition-state label ----
+    const tsL = svgEl('text', { x: E.peakX, y: P.peakY - 10, 'text-anchor': 'middle',
+        'font-size': 12, 'font-style': 'italic', fill: '#E53935', 'font-weight': 700 });
+    tsL.textContent = 'transition state';
+    actSvg.appendChild(tsL);
+
+    // ---- Eₐ arrow (no catalyst), red, on the LEFT of peak ----
+    // Label positioned near the TOP of the arrow (just under the peak) so it
+    // sits in clear space regardless of where reactants/products lines are.
+    const eaX = E.peakX - 95;
+    actSvg.appendChild(svgEl('line', {
+        x1: eaX, y1: P.reactantsY, x2: eaX, y2: P.peakY,
+        stroke: '#E53935', 'stroke-width': 2,
+        'marker-start': 'url(#arrR_up)', 'marker-end': 'url(#arrR_down)'
+    }));
+    const eaLbl = svgEl('text', { x: eaX - 6, y: P.peakY + 30,
+        'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: '#E53935' });
+    eaLbl.textContent = 'Eₐ (no catalyst)';
+    actSvg.appendChild(eaLbl);
+
+    // ---- ΔH arrow (between reactants and products levels), on the right ----
+    const dhX = E.rightEnd - 30;
+    // Dotted reference line extending the reactant level over to the dh arrow
+    actSvg.appendChild(svgEl('line', {
+        x1: E.rightStart, y1: P.reactantsY, x2: dhX + 15, y2: P.reactantsY,
+        stroke: '#9E9E9E', 'stroke-width': 1, 'stroke-dasharray': '3 3'
+    }));
+    actSvg.appendChild(svgEl('line', {
+        x1: dhX, y1: P.reactantsY, x2: dhX, y2: P.productsY,
+        stroke: P.dhColor, 'stroke-width': 2.5,
+        'marker-start': 'url(#arrDH_up)', 'marker-end': 'url(#arrDH_down)'
+    }));
+    // ΔH label sits to the LEFT of the arrow, vertically at midpoint
+    const dhLbl = svgEl('text', {
+        x: dhX - 6,
+        y: (P.reactantsY + P.productsY) / 2 + 4,
+        'text-anchor': 'end',
+        'font-size': 12, 'font-weight': 700, fill: P.dhColor
+    });
+    dhLbl.textContent = P.dhLabel;
+    actSvg.appendChild(dhLbl);
+
+    // ---- WITH catalyst (overlay, green dashed) ----
+    if (showCatalyst) {
+        const catPath =
+            `M ${E.leftStart} ${P.reactantsY}
+             L ${E.leftEnd} ${P.reactantsY}
+             C ${E.leftEnd + 50} ${P.reactantsY}, ${E.peakX - 40} ${P.peakYCat}, ${E.peakX} ${P.peakYCat}
+             C ${E.peakX + 40} ${P.peakYCat}, ${E.rightStart - 50} ${P.productsY}, ${E.rightStart} ${P.productsY}
+             L ${E.rightEnd} ${P.productsY}`;
+        actSvg.appendChild(svgEl('path', { d: catPath, fill: 'none',
+            stroke: '#43A047', 'stroke-width': 4, 'stroke-linejoin': 'round',
+            'stroke-dasharray': '8 5' }));
+
+        // Eₐ with catalyst — green, on RIGHT of peak.
+        // Label sits just below the catalyst peak (top of arrow) so it's in
+        // clear space and doesn't crash with the products line in endo mode.
+        const eaCatX = E.peakX + 70;
+        actSvg.appendChild(svgEl('line', {
+            x1: eaCatX, y1: P.reactantsY, x2: eaCatX, y2: P.peakYCat,
+            stroke: '#43A047', 'stroke-width': 2,
+            'marker-start': 'url(#arrG_up)', 'marker-end': 'url(#arrG_down)'
+        }));
+        const eaCatLbl = svgEl('text', { x: eaCatX + 6, y: P.peakYCat + 22,
+            'text-anchor': 'start', 'font-size': 13, 'font-weight': 700, fill: '#43A047' });
+        eaCatLbl.textContent = 'Eₐ (with catalyst)';
+        actSvg.appendChild(eaCatLbl);
+    }
+}
+
+/* Mode toggle (exo / endo) */
+document.querySelectorAll('[data-rxn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-rxn]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        rxnMode = btn.dataset.rxn;
+        buildActEnergy();
+    });
+});
+
+toggleCat.addEventListener('click', () => {
+    showCatalyst = !showCatalyst;
+    toggleCat.textContent = showCatalyst ? 'Hide catalyst path' : 'Show with catalyst';
+    buildActEnergy();
+});
+buildActEnergy();
+
+/* ====================================================
+   Quiz
+   ==================================================== */
+document.querySelectorAll('[data-quiz] .quiz-item').forEach(item => {
+    const correctIndex = parseInt(item.dataset.correct, 10);
+    const opts = item.querySelectorAll('.quiz-option');
+    const fb = item.querySelector('.quiz-feedback');
+    opts.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.add('disabled'));
+            if (idx === correctIndex) {
+                btn.classList.add('correct');
+                fb.textContent = '✅ Nice — that\'s right!';
+                fb.className = 'quiz-feedback show right';
+            } else {
+                btn.classList.add('wrong');
+                opts[correctIndex].classList.add('correct');
+                fb.textContent = '❌ Not quite. The right answer is highlighted in green.';
+                fb.className = 'quiz-feedback show wrong-msg';
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

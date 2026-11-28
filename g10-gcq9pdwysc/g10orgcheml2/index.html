@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 — IUPAC Nomenclature (Prefix–Root–Suffix) · Grade 10 IGCSE</title>
+<style>
+  :root { --navy: #1F3864; --blue: #2E75B6; --light-blue: #DEEBF7;
+    --bg: #F4F6FA; --card: #FFFFFF; --text: #1B2745; --muted: #5B6B85;
+    --success: #2E7D32; --error: #C62828; --warn: #E65100; --rule: #D6DEE9;
+    --prefix: #E65100; --root: #2E75B6; --suffix: #2E7D32;
+    --shadow: 0 1px 3px rgba(20, 40, 80, 0.06), 0 4px 12px rgba(20, 40, 80, 0.06); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--navy); margin: 0 0 0.6em; }
+  h1 { font-size: 1.8rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; color: var(--blue); }
+  p { margin: 0 0 0.9em; }
+  sub { font-size: 0.78em; vertical-align: -0.2em; }
+  strong { color: var(--navy); }
+  .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--navy); color: #fff; padding: 22px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .sidebar .brand { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .sidebar .lesson-title { font-size: 1.05rem; font-weight: 700; margin: 8px 0 24px; line-height: 1.35; }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li { padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #d3dbeb;
+    margin-bottom: 2px; font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+  .nav-list li:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .nav-list li.active { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
+  .nav-list li.done .nav-dot { background: #79D281; border-color: #79D281; }
+  .nav-dot { width: 14px; height: 14px; border: 2px solid #6b7e9c; border-radius: 50%; flex-shrink: 0; }
+  .nav-list li.active .nav-dot { background: #fff; border-color: #fff; }
+  .progress-pill { margin-top: 18px; background: rgba(255,255,255,0.08); border-radius: 999px;
+    padding: 6px 12px; font-size: 0.78rem; display: inline-block; }
+  main { padding: 36px 48px 80px; max-width: 980px; }
+  .crumb { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
+    box-shadow: var(--shadow); margin-bottom: 18px; }
+  .info-card { background: var(--light-blue); border-left: 4px solid var(--blue); border-radius: 6px;
+    padding: 14px 18px; margin: 12px 0; }
+  .info-card .label { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+  button.primary, button.ghost { border: none; padding: 10px 18px; border-radius: 6px;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+  button.primary { background: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--navy); }
+  button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  button.ghost:hover { background: var(--light-blue); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; font-size: 0.92rem; }
+  th { background: var(--light-blue); color: var(--navy); }
+
+  /* PREFIX / ROOT / SUFFIX colour-coded names */
+  .name-block { font-family: "SF Mono", Monaco, "Courier New", monospace;
+    font-size: 1.3rem; text-align: center; margin: 14px 0; padding: 14px;
+    background: #FAFCFF; border-radius: 8px; border: 1px solid var(--rule); }
+  .pf, .rt, .sf { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+  .pf { background: #FFE0B2; color: var(--prefix); }
+  .rt { background: #DEEBF7; color: var(--root); }
+  .sf { background: #C8E6C9; color: var(--suffix); }
+  .slot-key { display: inline-flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .slot-key span { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .slot-key .skP { background: #FFE0B2; color: var(--prefix); }
+  .slot-key .skR { background: #DEEBF7; color: var(--root); }
+  .slot-key .skS { background: #C8E6C9; color: var(--suffix); }
+
+  /* Three-slot anatomy diagram */
+  .anatomy {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    margin: 14px 0;
+  }
+  .anatomy .slot {
+    background: #fff; border: 2px solid var(--rule); border-radius: 10px;
+    padding: 14px 16px; text-align: center;
+  }
+  .anatomy .slot.prefix { border-color: var(--prefix); }
+  .anatomy .slot.root { border-color: var(--root); }
+  .anatomy .slot.suffix { border-color: var(--suffix); }
+  .anatomy .slot .slot-head { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+  .anatomy .slot .slot-content { font-family: "SF Mono", monospace; font-size: 1.4rem; margin: 6px 0; }
+  .anatomy .slot.prefix .slot-head { color: var(--prefix); }
+  .anatomy .slot.root .slot-head { color: var(--root); }
+  .anatomy .slot.suffix .slot-head { color: var(--suffix); }
+  .anatomy .slot .slot-desc { font-size: 0.82rem; color: var(--muted); }
+
+  /* Stem chart */
+  .stem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
+  .stem-tile {
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 12px 8px; text-align: center; cursor: pointer; transition: all 0.15s;
+  }
+  .stem-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--blue); }
+  .stem-tile.active { background: var(--light-blue); border-color: var(--blue); }
+  .stem-tile .num { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+  .stem-tile .stem { font-size: 0.95rem; color: var(--blue); font-weight: 600; }
+
+  /* Suffix picker */
+  .suffix-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0; }
+  .suffix-tabs button {
+    background: #fff; border: 1px solid var(--rule); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 0.92rem;
+  }
+  .suffix-tabs button.active { background: var(--suffix); color: #fff; border-color: var(--suffix); }
+  .suffix-tabs button:hover { border-color: var(--suffix); }
+  .suffix-info {
+    background: #FAFCFF; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 14px 16px; margin: 10px 0;
+  }
+
+  /* Decomposer drill */
+  .decompose-row {
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 12px 14px; margin: 8px 0;
+  }
+  .decompose-row .name { font-family: "SF Mono", monospace; font-size: 1.1rem; font-weight: 600; }
+  .decompose-row .slots { display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px; margin-top: 8px; }
+  .decompose-row .slots input {
+    padding: 6px 10px; border: 1px solid var(--rule); border-radius: 4px;
+    font-family: "SF Mono", monospace; font-size: 0.92rem;
+  }
+  .decompose-row .check-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .decompose-row .check-btn {
+    background: var(--blue); color: #fff; border: none; padding: 6px 12px;
+    border-radius: 4px; font-size: 0.85rem; cursor: pointer;
+  }
+  .decompose-row .verdict { font-size: 0.85rem; font-weight: 700; }
+  .decompose-row .verdict.right { color: var(--success); }
+  .decompose-row .verdict.wrong { color: var(--error); }
+
+  /* notation toggle */
+  .notation-toggle { display: inline-flex; background: var(--bg); border-radius: 999px;
+    padding: 3px; border: 1px solid var(--rule); margin: 8px 0; }
+  .notation-toggle button {
+    background: transparent; border: none; padding: 6px 14px; border-radius: 999px;
+    font-weight: 600; color: var(--muted); cursor: pointer;
+  }
+  .notation-toggle button.on { background: var(--blue); color: #fff; }
+
+  /* Isomer activity */
+  .isomer-pair {
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 12px 16px; margin: 8px 0;
+  }
+  .isomer-pair .iso-strucs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center;
+    font-family: "SF Mono", monospace; font-size: 0.98rem; }
+  .isomer-pair .iso-q { margin-top: 8px; }
+  .isomer-pair select { padding: 5px 10px; border-radius: 4px; border: 1px solid var(--rule); }
+
+  /* Mistakes reveal */
+  .mistake-row {
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 12px 16px; margin: 10px 0;
+  }
+  .mistake-row .wrong-name { font-size: 1.05rem; color: var(--error); font-weight: 600; text-decoration: line-through; }
+  .mistake-row .right-name { font-size: 1.05rem; color: var(--success); font-weight: 700; }
+  .mistake-row .slot-tag { display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+  .mistake-row .explanation { color: var(--muted); font-size: 0.9rem; margin-top: 6px; display: none; }
+  .mistake-row.revealed .explanation { display: block; }
+  .reveal-btn {
+    background: var(--blue); color: #fff; border: none; padding: 7px 14px;
+    border-radius: 6px; font-size: 0.88rem; cursor: pointer;
+  }
+  .reveal-btn:hover { background: var(--navy); }
+
+  /* Quiz */
+  .quiz-q { margin: 16px 0; padding: 18px 20px; background: #fff;
+    border: 1px solid var(--rule); border-radius: 10px; }
+  .quiz-q .q-num { font-weight: 700; color: var(--blue); margin-bottom: 4px; font-size: 0.85rem; }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option { padding: 10px 14px; border: 1px solid var(--rule); border-radius: 6px;
+    cursor: pointer; background: #fff; transition: background 0.15s, border-color 0.15s; }
+  .option:hover:not(.locked) { background: #F5F8FD; border-color: var(--blue); }
+  .option.selected { border-color: var(--blue); background: #EAF2FA; }
+  .option.correct { border-color: var(--success); background: #E8F5E9; color: #1B5E20; font-weight: 600; }
+  .option.wrong { border-color: var(--error); background: #FFEBEE; color: var(--error); }
+  .option.locked { cursor: default; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.right { background: #E8F5E9; color: #1B5E20; }
+  .feedback.wrong { background: #FFEBEE; color: var(--error); }
+  .score-box { background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 22px; text-align: center; margin: 16px 0; }
+  .score-box .big { font-size: 2.6rem; font-weight: 700; }
+
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: relative; padding: 12px 14px; }
+    .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-list li { padding: 6px 10px; font-size: 0.82rem; }
+    .nav-list li .nav-dot { display: none; }
+    main { padding: 18px; }
+    .stem-grid { grid-template-columns: repeat(2, 1fr); }
+    .anatomy { grid-template-columns: 1fr; }
+    .decompose-row .slots { grid-template-columns: 1fr; }
+    .isomer-pair .iso-strucs { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Grade 10 IGCSE Chemistry</div>
+  <div class="lesson-title">Lesson 2<br><span style="font-weight:400;opacity:0.85">IUPAC Nomenclature</span></div>
+  <ul class="nav-list" id="navList">
+    <li data-target="s-welcome" class="active"><span class="nav-dot"></span>Welcome</li>
+    <li data-target="s-framework"><span class="nav-dot"></span>The framework</li>
+    <li data-target="s-root"><span class="nav-dot"></span>The ROOT</li>
+    <li data-target="s-suffix"><span class="nav-dot"></span>The SUFFIX</li>
+    <li data-target="s-prefix"><span class="nav-dot"></span>The PREFIX</li>
+    <li data-target="s-combine"><span class="nav-dot"></span>Putting it together</li>
+    <li data-target="s-notation"><span class="nav-dot"></span>Modern vs older form</li>
+    <li data-target="s-isomers"><span class="nav-dot"></span>Structural isomers</li>
+    <li data-target="s-mistakes"><span class="nav-dot"></span>Spot the mistake</li>
+    <li data-target="s-quiz"><span class="nav-dot"></span>Quiz</li>
+  </ul>
+  <div class="progress-pill" id="progressPill">Section 1 of 10</div>
+</aside>
+
+<main>
+
+<!-- WELCOME -->
+<section class="section active" id="s-welcome">
+  <div class="crumb">Lesson 2 · Section 1</div>
+  <h1>IUPAC Nomenclature</h1>
+  <p>By the end of this lesson you'll be able to look at any simple alkane or alkene and write its full IUPAC name — and read any IUPAC name and know what the molecule looks like.</p>
+  <p>The whole lesson is built around <strong>one big idea</strong>: every IUPAC name is built from three parts in a fixed order — <strong>prefix · root · suffix</strong>. Get that, and you can name anything.</p>
+  <div class="slot-key">
+    <span class="skP">PREFIX</span><span class="skR">ROOT</span><span class="skS">SUFFIX</span>
+  </div>
+  <p style="color:var(--muted)">You'll meet:</p>
+  <ul>
+    <li>what each slot means and how to fill it</li>
+    <li>the chain-length stems from meth- to dec-</li>
+    <li>both modern (<em>but-1-ene</em>) and older (<em>1-butene</em>) forms</li>
+    <li>structural isomers — chain and position</li>
+    <li>a peek at alcohols (-ol) and carboxylic acids (-oic acid) so you see the framework generalising</li>
+  </ul>
+  <div class="nav-buttons"><div></div><button class="primary" data-nav-next>Start lesson →</button></div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="section" id="s-framework">
+  <div class="crumb">Section 2</div>
+  <h1>The IUPAC framework — prefix · root · suffix</h1>
+  <p>Every IUPAC name decomposes into three parts:</p>
+
+  <div class="anatomy">
+    <div class="slot prefix">
+      <div class="slot-head">Prefix</div>
+      <div class="slot-content">2-methyl-</div>
+      <div class="slot-desc">substituents on the parent chain, with locants</div>
+    </div>
+    <div class="slot root">
+      <div class="slot-head">Root</div>
+      <div class="slot-content">but-</div>
+      <div class="slot-desc">number of carbons in the parent chain</div>
+    </div>
+    <div class="slot suffix">
+      <div class="slot-head">Suffix</div>
+      <div class="slot-content">-1-ene</div>
+      <div class="slot-desc">the family (and its locant where needed)</div>
+    </div>
+  </div>
+
+  <div class="name-block">
+    <span class="pf">2-methyl-</span><span class="rt">but-</span><span class="sf">1-ene</span>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:0.92rem">Put the three slots together → <strong>2-methylbut-1-ene</strong></p>
+
+  <div class="info-card">
+    <div class="label">Read the name like a sentence</div>
+    Prefix tells you <strong>what's attached</strong>. Root tells you <strong>how long the chain is</strong>. Suffix tells you <strong>which family</strong>. Once you can split a name into these three parts, you can decode any organic molecule.
+  </div>
+
+  <p>Try this — these names are all colour-coded:</p>
+  <div class="name-block"><span class="rt">prop-</span><span class="sf">ane</span></div>
+  <div class="name-block"><span class="pf">2-methyl-</span><span class="rt">but-</span><span class="sf">ane</span></div>
+  <div class="name-block"><span class="rt">but-</span><span class="sf">2-ene</span></div>
+  <div class="name-block"><span class="pf">2,3-dimethyl-</span><span class="rt">but-</span><span class="sf">ane</span></div>
+  <div class="name-block"><span class="pf">1-bromo-2-chloro-</span><span class="rt">prop-</span><span class="sf">ane</span></div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- ROOT -->
+<section class="section" id="s-root">
+  <div class="crumb">Section 3 · interactive</div>
+  <h1>The ROOT — parent chain length</h1>
+  <p>The root tells you how many carbons are in the longest chain (that chain must include the functional group). Click any tile to see the root, alkane and alkene names.</p>
+
+  <div class="stem-grid" id="stemGrid"></div>
+  <div class="suffix-info" id="stemDetail">Click any tile above.</div>
+
+  <div class="info-card">
+    <div class="label">Memorisation tip</div>
+    The first four (<strong>meth, eth, prop, but</strong>) are irregular and must be learned. From 5 onwards it's Greek/Latin number words you might recognise from geometry — pent(agon), hex(agon), hept(agon), oct(agon), non, dec(ade).
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- SUFFIX -->
+<section class="section" id="s-suffix">
+  <div class="crumb">Section 4 · interactive</div>
+  <h1>The SUFFIX — which family?</h1>
+  <p>The suffix tells you the <strong>family</strong> the compound belongs to. Click a family to see its suffix and an example.</p>
+
+  <div class="suffix-tabs" id="suffixTabs">
+    <button data-fam="alkane" class="active">Alkane</button>
+    <button data-fam="alkene">Alkene</button>
+    <button data-fam="alcohol">Alcohol (peek ahead)</button>
+    <button data-fam="acid">Carboxylic acid (peek ahead)</button>
+  </div>
+  <div class="suffix-info" id="suffixDetail"></div>
+
+  <div class="info-card">
+    <div class="label">Why alkenes need a locant inside the suffix</div>
+    The C=C can sit between different pairs of carbons in the same chain, so the name must tell you <strong>which</strong> pair. Compare:
+    <ul style="margin:6px 0">
+      <li><strong>but-1-ene</strong> — C=C between C1 and C2 (CH<sub>2</sub>=CH–CH<sub>2</sub>–CH<sub>3</sub>)</li>
+      <li><strong>but-2-ene</strong> — C=C between C2 and C3 (CH<sub>3</sub>–CH=CH–CH<sub>3</sub>)</li>
+    </ul>
+    Always number from the end <strong>nearest</strong> the C=C, so the locant is the lowest possible.
+  </div>
+
+  <div class="info-card">
+    <div class="label">The framework generalises</div>
+    The same prefix-root-suffix structure works for every organic family. Alcohols use <strong>-ol</strong>; carboxylic acids use <strong>-oic acid</strong>. You'll meet these soon — the framework will already be familiar.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- PREFIX -->
+<section class="section" id="s-prefix">
+  <div class="crumb">Section 5</div>
+  <h1>The PREFIX — substituents</h1>
+  <p>A <strong>substituent</strong> is anything attached to the parent chain that isn't a plain –H or the main functional group. Each substituent has its own name and gets a locant.</p>
+
+  <table>
+    <thead><tr><th>Substituent</th><th>Group</th><th>Example name</th></tr></thead>
+    <tbody>
+      <tr><td><strong>methyl–</strong></td><td>–CH<sub>3</sub></td><td>2-methylbutane</td></tr>
+      <tr><td><strong>ethyl–</strong></td><td>–C<sub>2</sub>H<sub>5</sub></td><td>3-ethylpentane</td></tr>
+      <tr><td><strong>fluoro–</strong></td><td>–F</td><td>1-fluoropropane</td></tr>
+      <tr><td><strong>chloro–</strong></td><td>–Cl</td><td>2-chlorobutane</td></tr>
+      <tr><td><strong>bromo–</strong></td><td>–Br</td><td>1-bromopropane</td></tr>
+      <tr><td><strong>iodo–</strong></td><td>–I</td><td>2-iodopentane</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Three rules for the prefix slot</h3>
+  <ol>
+    <li><strong>Multiple identical substituents</strong> → use <em>di- (2), tri- (3), tetra- (4)</em> with comma-separated locants. Example: <strong>2,2-dimethylpropane</strong>.</li>
+    <li><strong>Multiple different substituents</strong> → list <strong>alphabetically</strong>. Example: <strong>1-bromo-2-chlorobutane</strong> (b before c). The multipliers <em>di-, tri-</em> don't affect alphabetical order between different substituents.</li>
+    <li><strong>Locant immediately before the substituent name</strong>, separated by a hyphen. <strong>2-methylbutane</strong>, never <em>methyl-2-butane</em>.</li>
+  </ol>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- COMBINE -->
+<section class="section" id="s-combine">
+  <div class="crumb">Section 6 · interactive</div>
+  <h1>Putting it together — the three-step workflow</h1>
+  <p>To name a structure, fill the three slots in this order: <strong>SUFFIX → ROOT → PREFIX</strong>. Identifying the functional group first decides the parent chain, which decides what counts as a substituent.</p>
+
+  <div class="card">
+    <h3>Worked example walkthrough</h3>
+    <p>Let's name <span style="font-family:'SF Mono',monospace">CH<sub>2</sub>=CH–CH(CH<sub>3</sub>)–CH<sub>2</sub>–CH<sub>3</sub></span></p>
+    <ol>
+      <li><strong>Step 1 — SUFFIX:</strong> There's a C=C → alkene. Numbering from the left gives the C=C between C1 and C2 (locant 1) → suffix <span class="sf">-1-ene</span></li>
+      <li><strong>Step 2 — ROOT:</strong> Longest chain that includes the C=C = 5 carbons → root <span class="rt">pent-</span></li>
+      <li><strong>Step 3 — PREFIX:</strong> There's a methyl branch on C3 → prefix <span class="pf">3-methyl-</span></li>
+    </ol>
+    <div class="name-block"><span class="pf">3-methyl-</span><span class="rt">pent-</span><span class="sf">1-ene</span></div>
+    <p style="text-align:center;color:var(--muted);font-size:0.92rem">Final answer: <strong>3-methylpent-1-ene</strong></p>
+  </div>
+
+  <h3>Now you try — fill in the three slots</h3>
+  <p>Type the prefix, root and suffix for each name below. Click <strong>Check</strong> to verify.</p>
+  <div id="decomposeBlock"></div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- NOTATION -->
+<section class="section" id="s-notation">
+  <div class="crumb">Section 7 · interactive</div>
+  <h1>Modern vs older notation</h1>
+  <p>You'll see two ways of writing the alkene locant in different textbooks. Both are accepted; the <strong>modern</strong> form (with the locant inside the suffix) is preferred by current IGCSE syllabuses and is what IUPAC officially recommends since 2013.</p>
+
+  <div class="notation-toggle">
+    <button class="on" data-notation="modern">Modern (preferred)</button>
+    <button data-notation="old">Older form</button>
+  </div>
+
+  <table id="notationTable">
+    <thead><tr><th>Structure</th><th id="thNotation">Modern name</th></tr></thead>
+    <tbody id="notationBody"></tbody>
+  </table>
+
+  <div class="info-card">
+    <div class="label">Rule of thumb</div>
+    <strong>Always write the modern form in exams</strong> unless your teacher tells you otherwise. If a question or textbook uses the older form, you'll still understand it — they refer to the same molecule.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- ISOMERS -->
+<section class="section" id="s-isomers">
+  <div class="crumb">Section 8 · interactive</div>
+  <h1>Structural isomers</h1>
+  <p><strong>Structural isomers</strong> have the same molecular formula but a different arrangement of atoms — and so a different IUPAC name. There are two types you need to know at IGCSE:</p>
+
+  <div class="card">
+    <h3>Type 1 — Chain isomers</h3>
+    <p>The <strong>parent chain</strong> is different (changes the <span class="rt">root</span> slot of the name).</p>
+    <p>Example: <strong>C<sub>4</sub>H<sub>10</sub></strong> has two chain isomers:</p>
+    <ul>
+      <li><strong>butane</strong> — CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> (straight chain, root <em>but-</em>)</li>
+      <li><strong>2-methylpropane</strong> — CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub> (3-carbon chain, root <em>prop-</em>, with a methyl branch)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Type 2 — Position isomers</h3>
+    <p>Same parent chain, but the <strong>functional group or substituent</strong> sits on a different carbon (changes the <span class="sf">suffix</span> locant or a <span class="pf">prefix</span> locant).</p>
+    <ul>
+      <li><strong>but-1-ene</strong> vs <strong>but-2-ene</strong> — same root, different C=C locant</li>
+      <li><strong>1-bromopropane</strong> vs <strong>2-bromopropane</strong> — same root, different Br locant</li>
+    </ul>
+  </div>
+
+  <h3>Try it — chain or position isomerism?</h3>
+  <p>For each pair, decide whether the structures are chain isomers, position isomers, or not isomers at all.</p>
+  <div id="isomerBlock"></div>
+
+  <div class="info-card">
+    <div class="label">Worked example — all isomers of C<sub>5</sub>H<sub>12</sub></div>
+    There are exactly three: <strong>pentane</strong>, <strong>2-methylbutane</strong>, and <strong>2,2-dimethylpropane</strong>. All are chain isomers of one another. Work systematically — start with the longest possible chain, then shorten and add branches.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<!-- MISTAKES -->
+<section class="section" id="s-mistakes">
+  <div class="crumb">Section 9 · interactive</div>
+  <h1>Spot the mistake — and tell me which slot</h1>
+  <p>Each name below is wrong. For each, decide <strong>which slot</strong> is broken (prefix, root or suffix) — then click <strong>Reveal</strong> to check.</p>
+  <div id="mistakesBlock"></div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Take the quiz →</button></div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="s-quiz">
+  <div class="crumb">Section 10 · quiz</div>
+  <h1>Check your understanding</h1>
+  <p>Ten questions covering the framework, the three slots, the workflow, isomers and notation.</p>
+  <div id="quizContainer"></div>
+  <div class="score-box" id="scoreBox" style="display:none">
+    <div class="big"><span id="scoreNum">0</span> / 10</div>
+    <div id="scoreMsg" style="margin-top:8px;opacity:0.85"></div>
+    <button class="ghost" style="margin-top:12px;background:#fff" onclick="resetQuiz()">Try again</button>
+  </div>
+  <div style="text-align:center;margin-top:12px"><button class="primary" id="submitQuiz">Submit quiz</button></div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><div></div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ============== DATA ==============
+const STEMS = [
+  { n: 1, stem: 'meth-', alkane: 'methane', alkene: '—', formula: 'CH₄' },
+  { n: 2, stem: 'eth-',  alkane: 'ethane',  alkene: 'ethene',  formula: 'C₂H₆ / C₂H₄' },
+  { n: 3, stem: 'prop-', alkane: 'propane', alkene: 'propene', formula: 'C₃H₈ / C₃H₆' },
+  { n: 4, stem: 'but-',  alkane: 'butane',  alkene: 'butene',  formula: 'C₄H₁₀ / C₄H₈' },
+  { n: 5, stem: 'pent-', alkane: 'pentane', alkene: 'pentene', formula: 'C₅H₁₂ / C₅H₁₀' },
+  { n: 6, stem: 'hex-',  alkane: 'hexane',  alkene: 'hexene',  formula: 'C₆H₁₄ / C₆H₁₂' },
+  { n: 7, stem: 'hept-', alkane: 'heptane', alkene: 'heptene', formula: 'C₇H₁₆ / C₇H₁₄' },
+  { n: 8, stem: 'oct-',  alkane: 'octane',  alkene: 'octene',  formula: 'C₈H₁₈ / C₈H₁₆' },
+  { n: 9, stem: 'non-',  alkane: 'nonane',  alkene: 'nonene',  formula: 'C₉H₂₀ / C₉H₁₈' },
+  { n: 10,stem: 'dec-',  alkane: 'decane',  alkene: 'decene',  formula: 'C₁₀H₂₂ / C₁₀H₂₀' },
+];
+const SUFFIX_DATA = {
+  alkane: { fam: 'Alkane', fg: 'none (only single C–C and C–H bonds)', suffix: '-ane', loc: 'no locant needed (single bonds only)',
+    examples: 'methane (CH₄), propane (C₃H₈), 2-methylbutane' },
+  alkene: { fam: 'Alkene', fg: 'C=C double bond', suffix: '-ene (with locant: -1-ene, -2-ene)', loc: 'locant tells you which two carbons the C=C sits between',
+    examples: 'but-1-ene (CH₂=CHCH₂CH₃), but-2-ene (CH₃CH=CHCH₃), 2-methylbut-1-ene' },
+  alcohol: { fam: 'Alcohol  ✦ peek ahead', fg: '–OH (hydroxyl group)', suffix: '-ol (with locant)', loc: 'locant tells you which carbon the –OH sits on',
+    examples: 'ethanol (C₂H₅OH), propan-1-ol, propan-2-ol — same framework, new suffix' },
+  acid: { fam: 'Carboxylic acid  ✦ peek ahead', fg: '–COOH (carboxyl group)', suffix: '-oic acid', loc: 'always on C1 (no locant needed)',
+    examples: 'ethanoic acid (CH₃COOH, vinegar), propanoic acid (CH₃CH₂COOH)' },
+};
+const DECOMPOSE = [
+  { name: '2-methylbutane',          prefix: '2-methyl-', root: 'but-', suffix: '-ane' },
+  { name: 'but-1-ene',               prefix: '',          root: 'but-', suffix: '-1-ene' },
+  { name: '2,3-dimethylbutane',      prefix: '2,3-dimethyl-', root: 'but-', suffix: '-ane' },
+  { name: '1-bromo-2-chloropropane', prefix: '1-bromo-2-chloro-', root: 'prop-', suffix: '-ane' },
+  { name: '4-methylpent-2-ene',      prefix: '4-methyl-', root: 'pent-', suffix: '-2-ene' },
+];
+const NOTATION = [
+  { struc: 'CH₂=CH–CH₂–CH₃', modern: 'but-1-ene', old: '1-butene' },
+  { struc: 'CH₃–CH=CH–CH₃', modern: 'but-2-ene', old: '2-butene' },
+  { struc: 'CH₂=CH–CH₂–CH₂–CH₃', modern: 'pent-1-ene', old: '1-pentene' },
+  { struc: 'CH₃CH(OH)CH₃', modern: 'propan-2-ol', old: '2-propanol (or isopropanol)' },
+  { struc: 'CH₃CH₂CH₂CH₂OH', modern: 'butan-1-ol', old: '1-butanol' },
+];
+const ISOMERS = [
+  { a: 'butane: CH₃CH₂CH₂CH₃', b: '2-methylpropane: CH₃CH(CH₃)CH₃', kind: 'chain',
+    explain: 'Different parent chains (4-C vs 3-C with a methyl). Same molecular formula C₄H₁₀.' },
+  { a: 'but-1-ene: CH₂=CHCH₂CH₃', b: 'but-2-ene: CH₃CH=CHCH₃', kind: 'position',
+    explain: 'Same parent chain (4-C). The C=C sits in a different position — locant 1 vs locant 2.' },
+  { a: '1-bromopropane: BrCH₂CH₂CH₃', b: '2-bromopropane: CH₃CHBrCH₃', kind: 'position',
+    explain: 'Same parent chain (3-C). The Br is on a different carbon.' },
+  { a: 'pent-1-ene: CH₂=CHCH₂CH₂CH₃', b: '2-methylbut-1-ene: CH₂=C(CH₃)CH₂CH₃', kind: 'chain',
+    explain: 'Different parent chain lengths (5 vs 4 with a methyl branch). Both are alkenes with C=C at C1.' },
+  { a: 'propane: CH₃CH₂CH₃', b: 'propan-1-ol: CH₃CH₂CH₂OH', kind: 'none',
+    explain: 'Different molecular formulae (C₃H₈ vs C₃H₈O). Not isomers — the second has an extra oxygen.' },
+];
+const MISTAKES = [
+  { wrong: '3-methylbutane', slot: 'prefix', why: 'Numbered from the wrong end — number to get the lowest locant.', right: '2-methylbutane' },
+  { wrong: '2-ethylpropane', slot: 'root',   why: 'The longest chain is actually 4 carbons (but-), not 3.',          right: '2-methylbutane' },
+  { wrong: 'but-3-ene',      slot: 'suffix', why: 'The C=C locant must be the lowest — number from the end nearest the C=C.', right: 'but-1-ene' },
+  { wrong: '2,2-methylpropane', slot: 'prefix', why: 'Two identical groups need the multiplier di-.',                right: '2,2-dimethylpropane' },
+  { wrong: '1,1-dimethylethane', slot: 'root', why: 'The longest chain is 3 C (propane), not 2.',                    right: '2-methylpropane' },
+  { wrong: 'methyl-2-butane', slot: 'prefix', why: 'Locant goes before the substituent name, not after.',           right: '2-methylbutane' },
+  { wrong: '2-chloro-1-bromopropane', slot: 'prefix', why: 'Different substituents must be listed alphabetically — bromo before chloro.', right: '1-bromo-2-chloropropane' },
+  { wrong: 'propene-1', slot: 'suffix', why: 'The locant belongs inside the suffix (and propene has only one possible C=C position anyway).', right: 'prop-1-ene (or just propene)' },
+];
+const QUIZ = [
+  { q: 'Which three slots make up every IUPAC name?',
+    options: ['prefix · root · suffix','root · branch · suffix','start · middle · end','functional group · chain · branch'], correct: 0,
+    why: 'prefix-root-suffix — substituents, parent chain length, family.' },
+  { q: 'In the name <strong>2,3-dimethylbut-1-ene</strong>, what is the SUFFIX?',
+    options: ['2,3-dimethyl-','but-','-1-ene','-ane'], correct: 2,
+    why: 'The suffix is everything that names the family and includes any C=C locant — here, "-1-ene".' },
+  { q: 'In the name <strong>1-bromo-2-chlorobutane</strong>, what is the ROOT?',
+    options: ['1-bromo-2-chloro-','but-','-ane','propane'], correct: 1,
+    why: 'The root tells you the parent chain length — but- = 4 carbons.' },
+  { q: 'In which ORDER should you fill the three slots when naming a new structure?',
+    options: ['Prefix → Root → Suffix','Suffix → Root → Prefix','Root → Prefix → Suffix','Whichever you prefer'], correct: 1,
+    why: 'Identify the family (suffix) first so you know the parent chain (root), then identify substituents (prefix).' },
+  { q: 'Which name is correctly written?',
+    options: ['methyl-2-butane','2-methylbutane','butane-2-methyl','2-methyl-butane'], correct: 1,
+    why: 'Locant immediately before the substituent name, then the parent name with no extra hyphens.' },
+  { q: 'The molecule CH<sub>3</sub>CH(OH)CH<sub>3</sub> is named:',
+    options: ['propanol','propan-1-ol','propan-2-ol','2-propanol'], correct: 2,
+    why: 'Suffix -2-ol (–OH on C2). Root prop-. Prefix none. Modern preferred form: propan-2-ol.' },
+  { q: 'Why is "butene" considered an incomplete IUPAC name?',
+    options: ['"Butene" isn\'t a real word','It needs a locant in the suffix slot to say where the C=C is','It needs a number for the carbons','Nothing — butene is fine'], correct: 1,
+    why: '"Butene" is ambiguous (could be but-1-ene or but-2-ene). Always include the C=C locant.' },
+  { q: 'Which pair are STRUCTURAL ISOMERS of each other?',
+    options: ['propane and propene','butane and 2-methylpropane','ethane and ethanol','methane and CO<sub>2</sub>'], correct: 1,
+    why: 'Both have the molecular formula C₄H₁₀ but different parent chains — chain isomers.' },
+  { q: 'but-1-ene and but-2-ene are best classified as:',
+    options: ['Chain isomers','Position isomers','Different compounds, not isomers','The same compound'], correct: 1,
+    why: 'Same molecular formula and same root (but-), but the C=C is in a different position — position isomers.' },
+  { q: 'The modern IUPAC form of "1-butene" is:',
+    options: ['1-butene','but-1-ene','butene-1','1-butane'], correct: 1,
+    why: 'Modern form puts the locant inside the suffix: but-1-ene.' },
+];
+
+// ============== NAV ==============
+const navList = document.getElementById('navList');
+const sections = Array.from(document.querySelectorAll('.section'));
+const progressPill = document.getElementById('progressPill');
+function gotoSection(id) {
+  sections.forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const items = Array.from(navList.children);
+  items.forEach(li => li.classList.remove('active'));
+  const idx = items.findIndex(li => li.dataset.target === id);
+  if (idx >= 0) {
+    items[idx].classList.add('active');
+    for (let i = 0; i < idx; i++) items[i].classList.add('done');
+    progressPill.textContent = `Section ${idx + 1} of ${sections.length}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+navList.addEventListener('click', e => { const li = e.target.closest('li'); if (li) gotoSection(li.dataset.target); });
+document.querySelectorAll('[data-nav-next]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx < sections.length - 1) gotoSection(sections[idx + 1].id);
+}));
+document.querySelectorAll('[data-nav-prev]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx > 0) gotoSection(sections[idx - 1].id);
+}));
+
+// ============== STEMS ==============
+const stemGrid = document.getElementById('stemGrid');
+const stemDetail = document.getElementById('stemDetail');
+STEMS.forEach((s) => {
+  const tile = document.createElement('div');
+  tile.className = 'stem-tile';
+  tile.innerHTML = `<div class="num">${s.n}</div><div class="stem">${s.stem}</div>`;
+  tile.addEventListener('click', () => {
+    document.querySelectorAll('.stem-tile').forEach(t => t.classList.remove('active'));
+    tile.classList.add('active');
+    stemDetail.innerHTML = `
+      <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue)">${s.n} carbon(s)</div>
+      <div style="font-size:1.3rem;font-weight:700;color:var(--navy);margin:4px 0">${s.stem}</div>
+      <div><strong>Alkane:</strong> ${s.alkane}  &nbsp;·&nbsp;  <strong>Alkene:</strong> ${s.alkene}</div>
+      <div style="margin-top:6px;color:var(--muted);font-size:0.92rem">Molecular formulae: ${s.formula}</div>`;
+  });
+  stemGrid.appendChild(tile);
+});
+
+// ============== SUFFIX TABS ==============
+const suffixTabs = document.getElementById('suffixTabs');
+const suffixDetail = document.getElementById('suffixDetail');
+function showSuffix(fam) {
+  document.querySelectorAll('#suffixTabs button').forEach(b => b.classList.toggle('active', b.dataset.fam === fam));
+  const d = SUFFIX_DATA[fam];
+  suffixDetail.innerHTML = `
+    <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--suffix)">Family</div>
+    <div style="font-size:1.2rem;font-weight:700;color:var(--navy);margin:2px 0 8px">${d.fam}</div>
+    <div><strong>Functional group:</strong> ${d.fg}</div>
+    <div><strong>Suffix:</strong> <span class="sf" style="font-family:'SF Mono',monospace">${d.suffix}</span></div>
+    <div style="margin-top:4px"><strong>Locant rule:</strong> ${d.loc}</div>
+    <div style="margin-top:6px;color:var(--muted)"><strong>Examples:</strong> ${d.examples}</div>`;
+}
+suffixTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSuffix(b.dataset.fam); });
+showSuffix('alkane');
+
+// ============== DECOMPOSE DRILL ==============
+const decomposeBlock = document.getElementById('decomposeBlock');
+DECOMPOSE.forEach((d, i) => {
+  const row = document.createElement('div');
+  row.className = 'decompose-row';
+  row.innerHTML = `
+    <div class="name">${d.name}</div>
+    <div class="slots">
+      <input data-slot="prefix" placeholder="prefix (or — if none)">
+      <input data-slot="root" placeholder="root">
+      <input data-slot="suffix" placeholder="suffix">
+    </div>
+    <div class="check-row">
+      <button class="check-btn">Check</button>
+      <span class="verdict"></span>
+    </div>`;
+  const inputs = row.querySelectorAll('input');
+  const verdict = row.querySelector('.verdict');
+  function normalise(s) {
+    return (s||'').toLowerCase().trim().replace(/[—-]+$/,'-').replace(/^-/,'').replace(/-+$/,'-').replace(/^—$/,'');
+  }
+  row.querySelector('.check-btn').addEventListener('click', () => {
+    const got = { prefix: '', root: '', suffix: '' };
+    inputs.forEach(inp => got[inp.dataset.slot] = inp.value.trim());
+    // Normalisation: lower-case, strip stray hyphens at ends, allow "none" / "" / "—"
+    function eq(student, expected) {
+      const s = student.toLowerCase().replace(/[-—–]/g, '').replace(/\s/g, '');
+      const e = expected.toLowerCase().replace(/[-—–]/g, '').replace(/\s/g, '');
+      // Allow blank/none/dash for expected ""
+      if (e === '') return s === '' || s === 'none' || s === 'na';
+      return s === e;
+    }
+    const okP = eq(got.prefix, d.prefix);
+    const okR = eq(got.root, d.root);
+    const okS = eq(got.suffix, d.suffix);
+    if (okP && okR && okS) {
+      verdict.textContent = '✓ All three slots correct';
+      verdict.className = 'verdict right';
+      inputs.forEach(inp => inp.style.borderColor = 'var(--success)');
+    } else {
+      const wrong = [];
+      if (!okP) wrong.push('prefix');
+      if (!okR) wrong.push('root');
+      if (!okS) wrong.push('suffix');
+      verdict.textContent = '✗ Check the ' + wrong.join(', ');
+      verdict.className = 'verdict wrong';
+      inputs.forEach((inp, idx) => {
+        const slot = inp.dataset.slot;
+        const ok = (slot === 'prefix' && okP) || (slot === 'root' && okR) || (slot === 'suffix' && okS);
+        inp.style.borderColor = ok ? 'var(--success)' : 'var(--error)';
+      });
+    }
+  });
+  decomposeBlock.appendChild(row);
+});
+
+// ============== NOTATION TOGGLE ==============
+const notationBody = document.getElementById('notationBody');
+const thNotation = document.getElementById('thNotation');
+function renderNotation(mode) {
+  thNotation.textContent = mode === 'modern' ? 'Modern (preferred)' : 'Older form';
+  notationBody.innerHTML = '';
+  NOTATION.forEach(n => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-family:'SF Mono',monospace">${n.struc}</td><td><strong>${mode === 'modern' ? n.modern : n.old}</strong></td>`;
+    notationBody.appendChild(tr);
+  });
+}
+document.querySelectorAll('[data-notation]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-notation]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  renderNotation(b.dataset.notation);
+}));
+renderNotation('modern');
+
+// ============== ISOMER ACTIVITY ==============
+const isomerBlock = document.getElementById('isomerBlock');
+ISOMERS.forEach((iso, i) => {
+  const card = document.createElement('div');
+  card.className = 'isomer-pair';
+  card.innerHTML = `
+    <div class="iso-strucs">
+      <div><strong>A:</strong> ${iso.a}</div>
+      <div><strong>B:</strong> ${iso.b}</div>
+    </div>
+    <div class="iso-q">
+      <select>
+        <option value="">— choose —</option>
+        <option value="chain">Chain isomers</option>
+        <option value="position">Position isomers</option>
+        <option value="none">Not isomers</option>
+      </select>
+      <span class="verdict" style="margin-left:8px;font-weight:700"></span>
+      <div class="explanation" style="display:none;color:var(--muted);margin-top:6px;font-size:0.9rem"></div>
+    </div>`;
+  const sel = card.querySelector('select');
+  const v = card.querySelector('.verdict');
+  const ex = card.querySelector('.explanation');
+  sel.addEventListener('change', () => {
+    if (sel.value === '') { v.textContent = ''; ex.style.display = 'none'; return; }
+    if (sel.value === iso.kind) {
+      v.textContent = '✓ Correct'; v.style.color = 'var(--success)';
+    } else {
+      v.textContent = '✗ Try again — correct is ' + iso.kind.replace('none', 'not isomers'); v.style.color = 'var(--error)';
+    }
+    ex.style.display = 'block'; ex.textContent = iso.explain;
+  });
+  isomerBlock.appendChild(card);
+});
+
+// ============== MISTAKES ==============
+const mistakesBlock = document.getElementById('mistakesBlock');
+MISTAKES.forEach((m, i) => {
+  const row = document.createElement('div');
+  row.className = 'mistake-row';
+  const slotColour = { prefix: 'var(--prefix)', root: 'var(--root)', suffix: 'var(--suffix)' }[m.slot];
+  const slotBg = { prefix: '#FFE0B2', root: '#DEEBF7', suffix: '#C8E6C9' }[m.slot];
+  row.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <span class="wrong-name">${m.wrong}</span>
+        <span style="color:var(--muted);margin:0 8px">→</span>
+        <span class="right-name" style="display:none">${m.right}</span>
+      </div>
+      <button class="reveal-btn" data-reveal="${i}">Reveal</button>
+    </div>
+    <div class="explanation">
+      <span class="slot-tag" style="background:${slotBg};color:${slotColour}">${m.slot.toUpperCase()} slot</span>
+      ${m.why}
+    </div>`;
+  mistakesBlock.appendChild(row);
+});
+mistakesBlock.addEventListener('click', e => {
+  const btn = e.target.closest('[data-reveal]');
+  if (!btn) return;
+  const row = btn.closest('.mistake-row');
+  row.classList.add('revealed');
+  row.querySelector('.right-name').style.display = '';
+  btn.style.display = 'none';
+});
+
+// ============== QUIZ ==============
+const quizContainer = document.getElementById('quizContainer');
+const userAnswers = QUIZ.map(() => null);
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  QUIZ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${QUIZ.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options"></div>
+      <div class="feedback"></div>`;
+    const opts = card.querySelector('.options');
+    q.options.forEach((o, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'option'; btn.innerHTML = o;
+      btn.addEventListener('click', () => selectOption(i, j, card));
+      opts.appendChild(btn);
+    });
+    quizContainer.appendChild(card);
+  });
+}
+function selectOption(qi, oi, card) {
+  if (card.dataset.locked === 'true') return;
+  userAnswers[qi] = oi;
+  card.querySelectorAll('.option').forEach((b, idx) => b.classList.toggle('selected', idx === oi));
+}
+function submitQuiz() {
+  let score = 0;
+  document.querySelectorAll('.quiz-q').forEach((card, i) => {
+    card.dataset.locked = 'true';
+    const opts = card.querySelectorAll('.option');
+    const correct = QUIZ[i].correct, chosen = userAnswers[i];
+    opts.forEach((b, j) => {
+      b.classList.add('locked'); b.classList.remove('selected');
+      if (j === correct) b.classList.add('correct');
+      else if (j === chosen) b.classList.add('wrong');
+    });
+    const fb = card.querySelector('.feedback');
+    if (chosen === correct) { score++; fb.classList.add('show','right'); fb.innerHTML = '<strong>Correct.</strong> ' + QUIZ[i].why; }
+    else if (chosen === null) { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not attempted.</strong> ' + QUIZ[i].why; }
+    else { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not quite.</strong> ' + QUIZ[i].why; }
+  });
+  document.getElementById('scoreBox').style.display = 'block';
+  document.getElementById('scoreNum').textContent = score;
+  let msg = '';
+  if (score === 10) msg = 'Perfect — you can decode and build any IUPAC name in this topic.';
+  else if (score >= 8) msg = 'Strong understanding. Review any you missed.';
+  else if (score >= 6) msg = 'Solid. Revisit the slot you struggled with most.';
+  else msg = 'Re-read the framework section and try the decompose drill again before retaking.';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('submitQuiz').disabled = true;
+}
+function resetQuiz() {
+  for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+  document.getElementById('scoreBox').style.display = 'none';
+  document.getElementById('submitQuiz').disabled = false;
+  renderQuiz();
+}
+document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+renderQuiz();
+
+// preselect 4th stem (but-)
+document.querySelectorAll('.stem-tile')[3].click();
+</script>
+</body>
+</html>

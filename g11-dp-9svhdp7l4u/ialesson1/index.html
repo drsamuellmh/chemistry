@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Background Research — Acids, Bases & Titration</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1F4E79 0%, #2e6ba6 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(31, 78, 121, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        /* Student Name Input */
+        .student-info {
+            background: #D6E4F0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .student-info label {
+            font-weight: 600;
+            color: #1F4E79;
+        }
+
+        .student-info input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 15px;
+            border: 2px solid #1F4E79;
+            border-radius: 6px;
+            font-size: 1em;
+            background: white;
+        }
+
+        .student-info input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.1);
+        }
+
+        /* Instruction Box */
+        .instruction-box {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .instruction-box::before {
+            content: "⚠️ ";
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: #1F4E79;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1F4E79, #2e6ba6);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .time-estimate {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-header {
+            background: #1F4E79;
+            color: white;
+            padding: 15px 20px;
+            margin: -30px -30px 20px -30px;
+            border-radius: 10px 10px 0 0;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .section-time {
+            display: inline-block;
+            background: #D6E4F0;
+            color: #1F4E79;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Questions */
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-number {
+            color: #1F4E79;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #D6E4F0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #1F4E79;
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        /* MCQ Styles */
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #D6E4F0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .mcq-option:hover {
+            background: #f5f9ff;
+            border-color: #1F4E79;
+        }
+
+        .mcq-option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .mcq-option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .mcq-feedback {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .mcq-feedback.show {
+            display: block;
+        }
+
+        .mcq-feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .mcq-feedback.correct::before {
+            content: "✓ ";
+            font-weight: 700;
+        }
+
+        .mcq-feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .mcq-feedback.incorrect::before {
+            content: "✗ ";
+            font-weight: 700;
+        }
+
+        /* Drag and Drop (click-to-select) */
+        .drag-drop-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .drag-drop-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .drag-drop-instruction {
+            font-size: 0.88em;
+            color: #555;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+
+        .drag-items, .drop-zones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .drag-item {
+            padding: 15px;
+            background: #1F4E79;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            border: 3px solid transparent;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .drag-item:hover {
+            background: #2e6ba6;
+        }
+
+        .drag-item.selected {
+            border-color: #ffc107;
+            background: #2e6ba6;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.4);
+        }
+
+        .drag-item.placed {
+            opacity: 0.35;
+            background: #8ca6bf;
+            cursor: default;
+        }
+
+        .drop-zone {
+            min-height: 80px;
+            padding: 15px;
+            background: #f0f4f8;
+            border: 2px dashed #D6E4F0;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .drop-zone:hover {
+            background: #e4ecf4;
+            border-color: #a0bdd4;
+        }
+
+        .drop-zone.highlight {
+            background: #D6E4F0;
+            border-color: #1F4E79;
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.15);
+        }
+
+        .drop-zone-label {
+            font-weight: 600;
+            color: #1F4E79;
+            text-align: center;
+        }
+
+        .drop-zone-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            color: #333;
+            font-weight: 500;
+            border: 1px solid #1F4E79;
+            font-size: 0.95em;
+        }
+
+        .drop-zone-item .remove-btn {
+            margin-left: 8px;
+            cursor: pointer;
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .drag-drop-button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .drag-drop-button {
+            padding: 10px 20px;
+            background: #1F4E79;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-button:hover {
+            background: #2e6ba6;
+        }
+
+        .drag-drop-button.secondary {
+            background: #6c757d;
+        }
+
+        .drag-drop-button.secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Mini-lesson Panel */
+        .mini-lesson {
+            background: #f0f7ff;
+            border: 1px solid #b8d4f0;
+            border-left: 4px solid #1F4E79;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .mini-lesson-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #1F4E79;
+            text-align: left;
+        }
+
+        .mini-lesson-toggle:hover {
+            background: #e4f0fc;
+        }
+
+        .mini-lesson-arrow {
+            transition: transform 0.3s ease;
+            font-size: 0.85em;
+        }
+
+        .mini-lesson.open .mini-lesson-arrow {
+            transform: rotate(180deg);
+        }
+
+        .mini-lesson-body {
+            display: none;
+            padding: 0 18px 18px;
+            line-height: 1.7;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .mini-lesson.open .mini-lesson-body {
+            display: block;
+        }
+
+        .mini-lesson-body h4 {
+            color: #1F4E79;
+            margin: 14px 0 6px;
+            font-size: 1em;
+        }
+
+        .mini-lesson-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+
+        .vocab-item {
+            background: white;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #d0e0f0;
+        }
+
+        .vocab-item strong {
+            color: #1F4E79;
+        }
+
+        /* Scaffolding Steps */
+        .scaffold-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .scaffold-step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .scaffold-number {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: #1F4E79;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85em;
+        }
+
+        .scaffold-text {
+            flex: 1;
+            font-size: 0.93em;
+            line-height: 1.5;
+        }
+
+        /* Canvas Section */
+        .canvas-container {
+            background: white;
+            border: 2px solid #D6E4F0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            cursor: crosshair;
+        }
+
+        .canvas-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .canvas-button {
+            padding: 10px 16px;
+            background: #1F4E79;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .canvas-button:hover {
+            background: #2e6ba6;
+        }
+
+        .canvas-button.secondary {
+            background: #D6E4F0;
+            color: #1F4E79;
+        }
+
+        .canvas-button.secondary:hover {
+            background: #c0d5e5;
+        }
+
+        .canvas-help {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 6px;
+        }
+
+        /* Auto-save Indicator */
+        .save-indicator {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+
+        /* Export Button */
+        .export-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .export-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #1F4E79, #2e6ba6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1em;
+            box-shadow: 0 4px 15px rgba(31, 78, 121, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(31, 78, 121, 0.4);
+        }
+
+        .export-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .section-card {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .export-container, .save-indicator, .canvas-controls, .canvas-help {
+                display: none !important;
+            }
+
+            canvas {
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+
+            textarea, input[type="text"] {
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .mcq-feedback {
+                display: block !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header .subtitle {
+                font-size: 1em;
+            }
+
+            .student-info {
+                flex-direction: column;
+            }
+
+            .student-info input {
+                min-width: 100%;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+
+            .section-header {
+                margin: -20px -20px 15px -20px;
+            }
+
+            .progress-label {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+
+        /* Accessibility */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Answer Display (for PDF) */
+        .answer-display {
+            display: none;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            border-left: 3px solid #1F4E79;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        @media print {
+            .answer-display {
+                display: block !important;
+            }
+        }
+
+        .explanation-box {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 12px;
+            border-left: 4px solid #1F4E79;
+            font-size: 0.95em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Lesson 1: Background Research</h1>
+            <p class="subtitle">Acids, Bases & Titration</p>
+            <p style="font-size: 1em; opacity: 0.9;">Grade 11 Chemistry — Acid–Base Titration Investigation</p>
+        </div>
+
+        <!-- Student Info -->
+        <div class="student-info">
+            <label for="studentName">Student Name (Required):</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required>
+        </div>
+
+        <!-- Instruction Box -->
+        <div class="instruction-box">
+            You are working independently today. Complete all tasks in order. Your work will be checked and forms the foundation for your experiment next week.
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progress: <strong id="progressCount">0</strong> / <strong id="progressTotal">14</strong> tasks completed</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="time-estimate">⏱️ Estimated time: 55 minutes</div>
+        </div>
+
+        <!-- Part A: Understanding the Chemistry -->
+        <div class="section-card">
+            <div class="section-header">
+                Part A: Understanding the Chemistry
+                <span class="section-time">15 min</span>
+            </div>
+
+            <!-- Q1 -->
+            <div class="question">
+                <div class="question-number">Question 1</div>
+                <div class="question-text">Write the balanced chemical equation for the reaction between ethanoic acid and sodium hydroxide. Include state symbols.</div>
+                <textarea id="q1" placeholder="e.g., CH₃COOH(aq) + NaOH(aq) → ..."></textarea>
+                <div class="answer-display" id="q1-display"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question">
+                <div class="question-number">Question 2</div>
+                <div class="question-text">What type of reaction is this? Be specific (think beyond just 'neutralisation').</div>
+                <textarea id="q2" placeholder="Consider the types of species involved..."></textarea>
+                <div class="answer-display" id="q2-display"></div>
+            </div>
+
+            <!-- Q3: MCQ -->
+            <div class="question">
+                <div class="question-number">Question 3</div>
+                <div class="question-text">Ethanoic acid is classified as a:</div>
+                <div class="mcq-options">
+                    <div class="mcq-option">
+                        <input type="radio" id="q3-a" name="q3" value="Strong acid">
+                        <label for="q3-a">Strong acid</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q3-b" name="q3" value="Weak acid">
+                        <label for="q3-b">Weak acid</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q3-c" name="q3" value="Strong base">
+                        <label for="q3-c">Strong base</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q3-d" name="q3" value="Weak base">
+                        <label for="q3-d">Weak base</label>
+                    </div>
+                </div>
+                <div class="mcq-feedback" id="q3-feedback"></div>
+                <div class="answer-display" id="q3-display"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question">
+                <div class="question-number">Question 4</div>
+                <div class="question-text">Explain what it means for ethanoic acid to be a weak acid in terms of its dissociation in water. Write the equilibrium expression.</div>
+                <textarea id="q4" placeholder="Consider partial dissociation and the equilibrium constant..."></textarea>
+                <div class="answer-display" id="q4-display"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question">
+                <div class="question-number">Question 5</div>
+                <div class="question-text">Sodium hydroxide is a strong base. Explain what this means in terms of its dissociation in water.</div>
+                <textarea id="q5" placeholder="Think about complete dissociation..."></textarea>
+                <div class="answer-display" id="q5-display"></div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question">
+                <div class="question-number">Question 6</div>
+                <div class="question-text">The salt produced is sodium ethanoate (CH₃COONa). Predict whether a solution of sodium ethanoate would be acidic, neutral, or basic. Explain your reasoning using salt hydrolysis.</div>
+                <textarea id="q6" placeholder="Consider the conjugate base and hydrolysis reactions..."></textarea>
+                <div class="answer-display" id="q6-display"></div>
+            </div>
+        </div>
+
+        <!-- Part B: The Indicator — Phenolphthalein -->
+        <div class="section-card">
+            <div class="section-header">
+                Part B: The Indicator — Phenolphthalein
+                <span class="section-time">15 min</span>
+            </div>
+
+            <!-- Q7: Drag and Drop -->
+            <div class="question">
+                <div class="question-number">Question 7</div>
+                <div class="question-text">Match each indicator to the titration type it is <strong>best suited</strong> for. Drag each indicator to the most appropriate zone.</div>
+                <div style="background: #e8f4fd; padding: 10px 14px; border-radius: 6px; font-size: 0.9em; margin-bottom: 8px; border-left: 3px solid #2e6ba6;">
+                    <strong>Note:</strong> For a strong acid + strong base titration, the pH jump at equivalence is very large (~3 to ~11), so <em>any</em> indicator would work. The question here is which indicator is the <em>best match</em> based on where the equivalence point falls relative to the indicator's transition range.
+                </div>
+                <div class="drag-drop-instruction">Drag each indicator to a zone, or click an indicator then click a zone.</div>
+                <div class="drag-drop-container">
+                    <div class="drag-items">
+                        <div class="drag-item" draggable="true" data-indicator="Phenolphthalein">Phenolphthalein</div>
+                        <div class="drag-item" draggable="true" data-indicator="Methyl orange">Methyl orange</div>
+                        <div class="drag-item" draggable="true" data-indicator="Bromothymol blue">Bromothymol blue</div>
+                    </div>
+                    <div class="drop-zones">
+                        <div class="drop-zone" data-titration="Weak acid + Strong base">
+                            <div class="drop-zone-label">Weak acid + Strong base</div>
+                            <div id="zone-wa-sb" style="width: 100%;"></div>
+                        </div>
+                        <div class="drop-zone" data-titration="Strong acid + Weak base">
+                            <div class="drop-zone-label">Strong acid + Weak base</div>
+                            <div id="zone-sa-wb" style="width: 100%;"></div>
+                        </div>
+                        <div class="drop-zone" data-titration="Strong acid + Strong base">
+                            <div class="drop-zone-label">Strong acid + Strong base</div>
+                            <div id="zone-sa-sb" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drag-drop-button-group">
+                    <button class="drag-drop-button" id="dragDropCheck">Check Answer</button>
+                    <button class="drag-drop-button secondary" id="dragDropReset">Reset</button>
+                </div>
+                <div class="answer-display" id="q7-display"></div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question">
+                <div class="question-number">Question 8</div>
+                <div class="question-text">What is the pH range over which phenolphthalein changes colour? What colour change will you observe at the endpoint?</div>
+                <textarea id="q8" placeholder="pH range (e.g., 8.2–10.0) and colour change..."></textarea>
+                <div class="answer-display" id="q8-display"></div>
+            </div>
+
+            <!-- Q9: MCQ -->
+            <div class="question">
+                <div class="question-number">Question 9</div>
+                <div class="question-text">The equivalence point of a weak acid–strong base titration is at:</div>
+                <div class="mcq-options">
+                    <div class="mcq-option">
+                        <input type="radio" id="q9-a" name="q9" value="pH 7">
+                        <label for="q9-a">pH 7</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q9-b" name="q9" value="pH < 7">
+                        <label for="q9-b">pH &lt; 7</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q9-c" name="q9" value="pH > 7">
+                        <label for="q9-c">pH &gt; 7</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q9-d" name="q9" value="Depends on temperature">
+                        <label for="q9-d">Depends on temperature</label>
+                    </div>
+                </div>
+                <div class="mcq-feedback" id="q9-feedback"></div>
+                <div class="answer-display" id="q9-display"></div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question">
+                <div class="question-number">Question 10</div>
+                <div class="question-text">Explain why phenolphthalein (rather than methyl orange) is suitable for this titration. Use the concept of pH ranges.</div>
+                <textarea id="q10" placeholder="Consider the pH range at the equivalence point..."></textarea>
+                <div class="answer-display" id="q10-display"></div>
+            </div>
+        </div>
+
+        <!-- Part C: Interactive Titration Curve Sketcher -->
+        <div class="section-card">
+            <div class="section-header">
+                Part C: Interactive Titration Curve Sketcher
+                <span class="section-time">15 min</span>
+            </div>
+
+            <!-- Mini-lesson panel -->
+            <div class="mini-lesson open" id="miniLesson">
+                <button class="mini-lesson-toggle" onclick="document.getElementById('miniLesson').classList.toggle('open')">
+                    What is a titration curve? (Read this first)
+                    <span class="mini-lesson-arrow">&#9660;</span>
+                </button>
+                <div class="mini-lesson-body">
+                    <p>In this experiment, you are slowly adding a <strong>base</strong> (NaOH) from a burette into a flask containing a <strong>weak acid</strong> (ethanoic acid). A titration curve is simply a graph that tracks <strong>how the pH changes</strong> as you add more and more base.</p>
+
+                    <h4>Key vocabulary</h4>
+                    <div class="vocab-grid">
+                        <div class="vocab-item"><strong>pH</strong> — a scale from 0 to 14 measuring how acidic or basic a solution is. Below 7 = acidic, above 7 = basic, 7 = neutral.</div>
+                        <div class="vocab-item"><strong>Equivalence point</strong> — the exact moment when all the acid has been neutralised by the base. The pH jumps sharply here.</div>
+                        <div class="vocab-item"><strong>Buffer region</strong> — the flat, gradual part of the curve where pH changes very slowly, even as you add base. The solution is "resisting" pH change.</div>
+                        <div class="vocab-item"><strong>Indicator</strong> — a chemical (like phenolphthalein) that changes colour at a specific pH range, telling you when the endpoint has been reached.</div>
+                    </div>
+
+                    <h4>What does the curve look like?</h4>
+                    <p>For a <strong>weak acid + strong base</strong> titration, the curve has a distinctive shape:</p>
+                    <div class="scaffold-steps">
+                        <div class="scaffold-step">
+                            <div class="scaffold-number">1</div>
+                            <div class="scaffold-text"><strong>Start</strong> — the pH begins somewhere around <strong>pH 2-3</strong> (acidic), because ethanoic acid is a weak acid that only partially dissociates.</div>
+                        </div>
+                        <div class="scaffold-step">
+                            <div class="scaffold-number">2</div>
+                            <div class="scaffold-text"><strong>Gradual rise (buffer region)</strong> — as you add NaOH, the pH rises slowly and steadily. This flat section is the buffer region. The acid and its conjugate base are both present, resisting sharp pH changes.</div>
+                        </div>
+                        <div class="scaffold-step">
+                            <div class="scaffold-number">3</div>
+                            <div class="scaffold-text"><strong>Sharp jump (equivalence point)</strong> — suddenly, the pH shoots up steeply. All the acid has been neutralised. For this titration, the equivalence point is around <strong>pH 8.7</strong> (slightly basic, not pH 7).</div>
+                        </div>
+                        <div class="scaffold-step">
+                            <div class="scaffold-number">4</div>
+                            <div class="scaffold-text"><strong>Levelling off</strong> — after the equivalence point, the pH levels out at around pH 12-13 as you are just adding excess NaOH.</div>
+                        </div>
+                    </div>
+                    <p style="font-size:0.9em; color:#555;">Don't worry if this feels new — the point of this activity is to get you familiar with the shape. Click <strong>"Show ideal curve"</strong> at any time to see what it should look like.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">Question 11</div>
+                <div class="question-text">Now try sketching a titration curve for weak acid + strong base. Click on the graph to place points, and use the label buttons to mark the key features you just read about.</div>
+                <div class="canvas-container">
+                    <canvas id="titrationCanvas" width="700" height="450"></canvas>
+                    <div class="canvas-controls">
+                        <button class="canvas-button" id="labelInitial">Label: Initial pH</button>
+                        <button class="canvas-button" id="labelBuffer">Label: Buffer region</button>
+                        <button class="canvas-button" id="labelEquiv">Label: Equivalence point</button>
+                        <button class="canvas-button" id="labelPhen">Label: Phenolphthalein range</button>
+                        <button class="canvas-button secondary" id="canvasClear">Clear</button>
+                        <button class="canvas-button secondary" id="showIdeal">Show ideal curve</button>
+                    </div>
+                    <div class="canvas-help">Click on the graph to plot points. Add at least 8 points to sketch the curve shape. Tip: start low on the left, rise gradually, then make a steep jump near the middle, and flatten out high on the right.</div>
+                </div>
+                <div class="answer-display" id="q11-display"></div>
+            </div>
+        </div>
+
+        <!-- Part D: Titration Technique -->
+        <div class="section-card">
+            <div class="section-header">
+                Part D: Titration Technique
+                <span class="section-time">10 min</span>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question">
+                <div class="question-number">Question 12</div>
+                <div class="question-text">What is the purpose of a 'rough' or 'trial' titration? Why is it not included in your final calculations?</div>
+                <textarea id="q12" placeholder="Consider accuracy and the need for preliminary data..."></textarea>
+                <div class="answer-display" id="q12-display"></div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question">
+                <div class="question-number">Question 13</div>
+                <div class="question-text">Define 'concordant results'. How close should concordant titre values be?</div>
+                <textarea id="q13" placeholder="Consider statistical agreement and acceptable tolerance..."></textarea>
+                <div class="answer-display" id="q13-display"></div>
+            </div>
+
+            <!-- Q14: MCQ -->
+            <div class="question">
+                <div class="question-number">Question 14</div>
+                <div class="question-text">Before filling a burette with NaOH solution, you should rinse it with:</div>
+                <div class="mcq-options">
+                    <div class="mcq-option">
+                        <input type="radio" id="q14-a" name="q14" value="Distilled water only">
+                        <label for="q14-a">Distilled water only</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q14-b" name="q14" value="The NaOH solution">
+                        <label for="q14-b">The NaOH solution</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q14-c" name="q14" value="Ethanoic acid">
+                        <label for="q14-c">Ethanoic acid</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="q14-d" name="q14" value="No rinsing needed">
+                        <label for="q14-d">No rinsing needed</label>
+                    </div>
+                </div>
+                <div class="mcq-feedback" id="q14-feedback"></div>
+                <div class="answer-display" id="q14-display"></div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question">
+                <div class="question-number">Question 15</div>
+                <div class="question-text">List three common sources of systematic error in a titration and suggest how each could be minimised.</div>
+                <textarea id="q15" placeholder="Consider equipment, procedure, and environmental factors..."></textarea>
+                <div class="answer-display" id="q15-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Indicator -->
+    <div class="save-indicator" id="saveIndicator">Saved ✓</div>
+
+    <!-- Export Button -->
+    <div class="export-container">
+        <button class="export-btn" id="exportBtn">📥 Export as PDF</button>
+    </div>
+
+    <script>
+        // ============================================
+        // Storage and Auto-save Management
+        // ============================================
+        const STORAGE_PREFIX = 'lesson1_';
+        let saveTimeout;
+
+        function autoSave() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                showSaveIndicator();
+            }, 500);
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 1500);
+        }
+
+        function saveToLocalStorage(key, value) {
+            localStorage.setItem(STORAGE_PREFIX + key, value);
+            autoSave();
+        }
+
+        function loadFromLocalStorage(key, defaultValue = '') {
+            return localStorage.getItem(STORAGE_PREFIX + key) || defaultValue;
+        }
+
+        // ============================================
+        // Initialize on Page Load
+        // ============================================
+        function initAll() {
+            try { initializeStudent(); } catch(e) { console.error('initStudent failed:', e); }
+            try { initializeTextInputs(); } catch(e) { console.error('initTextInputs failed:', e); }
+            try { initializeMCQ(); } catch(e) { console.error('initMCQ failed:', e); }
+            try { initializeDragDrop(); } catch(e) { console.error('initDragDrop failed:', e); }
+            try { initializeCanvas(); } catch(e) { console.error('initCanvas failed:', e); }
+            try { updateProgress(); } catch(e) { console.error('updateProgress failed:', e); }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAll);
+        } else {
+            initAll();
+        }
+
+        // ============================================
+        // Student Name
+        // ============================================
+        function initializeStudent() {
+            const studentInput = document.getElementById('studentName');
+            const saved = loadFromLocalStorage('studentName');
+            if (saved) studentInput.value = saved;
+
+            studentInput.addEventListener('input', (e) => {
+                saveToLocalStorage('studentName', e.target.value);
+                updateProgress();
+            });
+        }
+
+        // ============================================
+        // Text Inputs and Textareas
+        // ============================================
+        function initializeTextInputs() {
+            const textFields = ['q1', 'q2', 'q4', 'q5', 'q6', 'q8', 'q10', 'q12', 'q13', 'q15'];
+            textFields.forEach(id => {
+                const element = document.getElementById(id);
+                const saved = loadFromLocalStorage(id);
+                if (saved) element.value = saved;
+
+                element.addEventListener('input', (e) => {
+                    saveToLocalStorage(id, e.target.value);
+                    updateProgress();
+                });
+            });
+        }
+
+        // ============================================
+        // MCQ Handling
+        // ============================================
+        const mcqData = {
+            q3: {
+                correct: 'Weak acid',
+                feedback: 'Correct! Ethanoic acid only partially dissociates in water.',
+                hint: 'Think about whether ethanoic acid fully dissociates in water.'
+            },
+            q9: {
+                correct: 'pH > 7',
+                feedback: 'Correct! The conjugate base (ethanoate ion) hydrolyses, making the equivalence point basic (typically pH 8.7–9).',
+                hint: 'Consider what happens when the weak acid is completely neutralised.'
+            },
+            q14: {
+                correct: 'The NaOH solution',
+                feedback: 'Correct! Rinsing with distilled water would dilute the NaOH. Rinsing with the NaOH solution ensures the concentration remains accurate.',
+                hint: 'Why would water be problematic here?'
+            }
+        };
+
+        function initializeMCQ() {
+            Object.keys(mcqData).forEach(mcqId => {
+                const options = document.querySelectorAll(`input[name="${mcqId}"]`);
+                const saved = loadFromLocalStorage(mcqId);
+
+                if (saved) {
+                    const savedOption = document.querySelector(
+                        `input[name="${mcqId}"][value="${CSS.escape(saved)}"]`
+                    );
+                    if (savedOption) {
+                        savedOption.checked = true;
+                        showMCQFeedback(mcqId, saved);
+                    }
+                }
+
+                options.forEach(option => {
+                    option.addEventListener('change', (e) => {
+                        const selectedValue = e.target.value;
+                        saveToLocalStorage(mcqId, selectedValue);
+                        showMCQFeedback(mcqId, selectedValue);
+                        updateProgress();
+                    });
+                });
+            });
+        }
+
+        function showMCQFeedback(mcqId, selectedValue) {
+            const data = mcqData[mcqId];
+            const feedback = document.getElementById(mcqId + '-feedback');
+
+            feedback.classList.add('show');
+            if (selectedValue === data.correct) {
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+                feedback.textContent = data.feedback;
+            } else {
+                feedback.classList.remove('correct');
+                feedback.classList.add('incorrect');
+                feedback.textContent = data.hint;
+            }
+        }
+
+        // ============================================
+        // Indicator Matching (Click-to-Select)
+        // ============================================
+        const dragDropMapping = {
+            'Phenolphthalein': 'Weak acid + Strong base',
+            'Methyl orange': 'Strong acid + Weak base',
+            'Bromothymol blue': 'Strong acid + Strong base'
+        };
+
+        let dragDropState = {};
+        let selectedIndicator = null;
+
+        function initializeDragDrop() {
+            const saved = loadFromLocalStorage('dragDropState');
+            if (saved) {
+                try {
+                    dragDropState = JSON.parse(saved);
+                } catch(e) {
+                    dragDropState = {};
+                }
+            }
+            renderDragDropZones();
+
+            // === TRUE HTML5 DRAG-AND-DROP ===
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    if (item.classList.contains('placed')) {
+                        e.preventDefault();
+                        return;
+                    }
+                    e.dataTransfer.setData('text/plain', item.dataset.indicator);
+                });
+
+                // === CLICK-TO-SELECT FALLBACK ===
+                item.addEventListener('click', function() {
+                    if (this.classList.contains('placed')) return;
+                    if (selectedIndicator === this.dataset.indicator) {
+                        selectedIndicator = null;
+                        this.classList.remove('selected');
+                        document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('highlight'));
+                        return;
+                    }
+                    document.querySelectorAll('.drag-item').forEach(i => i.classList.remove('selected'));
+                    selectedIndicator = this.dataset.indicator;
+                    this.classList.add('selected');
+                    document.querySelectorAll('.drop-zone').forEach(z => z.classList.add('highlight'));
+                });
+            });
+
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                // === DRAG HANDLERS ===
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('highlight');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('highlight');
+                });
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('highlight');
+                    const indicator = e.dataTransfer.getData('text/plain');
+                    if (!indicator) return;
+                    dragDropState[indicator] = zone.dataset.titration;
+                    saveToLocalStorage('dragDropState', JSON.stringify(dragDropState));
+                    renderDragDropZones();
+                    updateProgress();
+                });
+
+                // === CLICK-TO-PLACE FALLBACK ===
+                zone.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('remove-btn')) return;
+                    if (!selectedIndicator) return;
+                    dragDropState[selectedIndicator] = this.dataset.titration;
+                    saveToLocalStorage('dragDropState', JSON.stringify(dragDropState));
+                    document.querySelectorAll('.drag-item').forEach(i => i.classList.remove('selected'));
+                    document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('highlight'));
+                    selectedIndicator = null;
+                    renderDragDropZones();
+                    updateProgress();
+                });
+            });
+
+            document.getElementById('dragDropCheck').addEventListener('click', checkDragDrop);
+            document.getElementById('dragDropReset').addEventListener('click', resetDragDrop);
+        }
+
+        function renderDragDropZones() {
+            const zones = {
+                'Weak acid + Strong base': 'zone-wa-sb',
+                'Strong acid + Weak base': 'zone-sa-wb',
+                'Strong acid + Strong base': 'zone-sa-sb'
+            };
+
+            Object.values(zones).forEach(zoneId => {
+                document.getElementById(zoneId).innerHTML = '';
+            });
+
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.classList.remove('placed', 'selected');
+            });
+            selectedIndicator = null;
+
+            Object.entries(dragDropState).forEach(([indicator, titration]) => {
+                const zoneId = zones[titration];
+                if (!zoneId) return;
+
+                const item = document.createElement('div');
+                item.className = 'drop-zone-item';
+
+                const text = document.createElement('span');
+                text.textContent = indicator;
+
+                const removeBtn = document.createElement('span');
+                removeBtn.className = 'remove-btn';
+                removeBtn.textContent = '\u2715';
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeDragDropItem(indicator);
+                });
+
+                item.appendChild(text);
+                item.appendChild(removeBtn);
+                document.getElementById(zoneId).appendChild(item);
+
+                const sourceItem = document.querySelector('.drag-item[data-indicator="' + indicator + '"]');
+                if (sourceItem) sourceItem.classList.add('placed');
+            });
+
+            document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('highlight'));
+        }
+
+        function removeDragDropItem(indicator) {
+            delete dragDropState[indicator];
+            saveToLocalStorage('dragDropState', JSON.stringify(dragDropState));
+            renderDragDropZones();
+            updateProgress();
+        }
+
+        function checkDragDrop() {
+            const placed = Object.keys(dragDropState).length;
+
+            if (placed < 3) {
+                alert('Please place all 3 indicators before checking. You have placed ' + placed + ' of 3.');
+                return;
+            }
+
+            let correctCount = 0;
+            let feedback = [];
+            Object.entries(dragDropMapping).forEach(([indicator, correct]) => {
+                if (dragDropState[indicator] === correct) {
+                    correctCount++;
+                    feedback.push('✓ ' + indicator + ' → ' + correct);
+                } else if (dragDropState[indicator]) {
+                    feedback.push('✗ ' + indicator + ' → ' + dragDropState[indicator] + ' (try again)');
+                }
+            });
+
+            // Visual feedback — colour-code items in the drop zones
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                const titration = zone.dataset.titration;
+                zone.querySelectorAll('.drop-zone-item').forEach(item => {
+                    const indicatorName = item.textContent.replace('✕', '').trim();
+                    if (dragDropMapping[indicatorName] === titration) {
+                        item.style.borderColor = '#28a745';
+                        item.style.background = '#e8f5e9';
+                    } else {
+                        item.style.borderColor = '#dc3545';
+                        item.style.background = '#ffeaea';
+                    }
+                });
+            });
+
+            if (correctCount === 3) {
+                alert('✓ All correct!\n\n' + feedback.join('\n') + '\n\nPhenolphthalein (pH 8.2–10.0) matches weak acid + strong base (equivalence ~pH 8.7).\nMethyl orange (pH 3.1–4.4) matches strong acid + weak base (equivalence ~pH 4–5).\nBromothymol blue (pH 6.0–7.6) matches strong acid + strong base (equivalence pH 7.0).\n\nFor SA + SB, any indicator works due to the large pH jump — but bromothymol blue is the best fit.');
+            } else {
+                alert(correctCount + ' of 3 correct.\n\n' + feedback.join('\n') + '\n\nHint — think about each equivalence point:\n• Weak acid + Strong base: equivalence ~pH 8.7 (basic)\n• Strong acid + Weak base: equivalence ~pH 4–5 (acidic)\n• Strong acid + Strong base: equivalence pH 7.0\n\nMatch each indicator\'s pH range to the closest equivalence point.');
+            }
+        }
+
+        function resetDragDrop() {
+            dragDropState = {};
+            saveToLocalStorage('dragDropState', JSON.stringify(dragDropState));
+            renderDragDropZones();
+            updateProgress();
+        }
+
+        // ============================================
+        // Titration Curve Canvas
+        // ============================================
+        let canvasPoints = [];
+        let canvasLabels = [];
+        let nextLabelMode = null;
+
+        function initializeCanvas() {
+            const canvas = document.getElementById('titrationCanvas');
+            const saved = loadFromLocalStorage('canvasPoints');
+            if (saved) {
+                canvasPoints = JSON.parse(saved);
+            }
+            const labelsData = loadFromLocalStorage('canvasLabels');
+            if (labelsData) {
+                canvasLabels = JSON.parse(labelsData);
+            }
+
+            canvas.addEventListener('click', handleCanvasClick);
+            document.getElementById('canvasClear').addEventListener('click', clearCanvas);
+            document.getElementById('labelInitial').addEventListener('click', (e) => setLabelMode('Initial pH', e));
+            document.getElementById('labelBuffer').addEventListener('click', (e) => setLabelMode('Buffer region', e));
+            document.getElementById('labelEquiv').addEventListener('click', (e) => setLabelMode('Equivalence point', e));
+            document.getElementById('labelPhen').addEventListener('click', (e) => setLabelMode('Phenolphthalein range', e));
+            document.getElementById('showIdeal').addEventListener('click', toggleIdealCurve);
+
+            drawCanvas();
+        }
+
+        function handleCanvasClick(e) {
+            if (nextLabelMode) {
+                const rect = e.target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                canvasLabels.push({ text: nextLabelMode, x, y });
+                saveToLocalStorage('canvasLabels', JSON.stringify(canvasLabels));
+                nextLabelMode = null;
+                drawCanvas();
+                updateProgress();
+                return;
+            }
+
+            const rect = e.target.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            canvasPoints.push({ x, y });
+            saveToLocalStorage('canvasPoints', JSON.stringify(canvasPoints));
+            drawCanvas();
+            updateProgress();
+        }
+
+        function setLabelMode(label, e) {
+            nextLabelMode = nextLabelMode === label ? null : label;
+            const btn = e.currentTarget;
+
+            document.querySelectorAll('.canvas-button').forEach(button => {
+                button.style.background = '';
+                button.style.color = '';
+            });
+
+            if (nextLabelMode) {
+                btn.style.background = '#ffc107';
+                btn.style.color = '#333';
+            }
+        }
+
+        function clearCanvas() {
+            canvasPoints = [];
+            canvasLabels = [];
+            saveToLocalStorage('canvasPoints', JSON.stringify(canvasPoints));
+            saveToLocalStorage('canvasLabels', JSON.stringify(canvasLabels));
+            drawCanvas();
+            updateProgress();
+        }
+
+        let showingIdeal = false;
+
+        function toggleIdealCurve() {
+            if (canvasPoints.length < 8) {
+                alert('Please place at least 8 points before viewing the ideal curve.');
+                return;
+            }
+            showingIdeal = !showingIdeal;
+            drawCanvas();
+        }
+
+        function drawCanvas() {
+            const canvas = document.getElementById('titrationCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Clear
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw phenolphthalein range (shaded band)
+            const topPx = 50;
+            const bottomPx = 400;
+            const pH8_2px = topPx + (14 - 8.2) * (bottomPx - topPx) / 14;
+            const pH10px = topPx + (14 - 10) * (bottomPx - topPx) / 14;
+
+            ctx.fillStyle = 'rgba(255, 193, 7, 0.15)';
+            ctx.fillRect(50, pH10px, canvas.width - 100, pH8_2px - pH10px);
+
+            ctx.strokeStyle = '#1F4E79';
+            ctx.lineWidth = 2;
+
+            // Draw axes
+            ctx.beginPath();
+            ctx.moveTo(50, 50);
+            ctx.lineTo(50, 400);
+            ctx.lineTo(650, 400);
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('pH', 20, 225);
+            ctx.textAlign = 'center';
+            ctx.fillText('Volume of NaOH added (cm³)', 350, 430);
+
+            // Axis values
+            ctx.font = '10px sans-serif';
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 14; i += 2) {
+                const y = 50 + (14 - i) * 350 / 14;
+                ctx.fillText(i, 45, y + 3);
+                ctx.beginPath();
+                ctx.moveTo(48, y);
+                ctx.lineTo(50, y);
+                ctx.stroke();
+            }
+
+            ctx.textAlign = 'center';
+            for (let i = 0; i <= 50; i += 10) {
+                const x = 50 + i * 600 / 50;
+                ctx.fillText(i, x, 415);
+                ctx.beginPath();
+                ctx.moveTo(x, 398);
+                ctx.lineTo(x, 400);
+                ctx.stroke();
+            }
+
+            // Draw ideal curve if enabled
+            if (showingIdeal) {
+                drawIdealCurve(ctx);
+            }
+
+            // Draw user points and curve
+            if (canvasPoints.length > 0) {
+                ctx.fillStyle = '#1F4E79';
+                canvasPoints.forEach(point => {
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+
+                if (canvasPoints.length > 1) {
+                    ctx.strokeStyle = '#1F4E79';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(canvasPoints[0].x, canvasPoints[0].y);
+                    for (let i = 1; i < canvasPoints.length; i++) {
+                        ctx.lineTo(canvasPoints[i].x, canvasPoints[i].y);
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            // Draw labels
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillStyle = '#d9534f';
+            canvasLabels.forEach(label => {
+                ctx.fillText(label.text, label.x, label.y - 10);
+                ctx.beginPath();
+                ctx.arc(label.x, label.y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+
+        function drawIdealCurve(ctx) {
+            // Weak acid (CH3COOH, 0.10 mol/dm3) titrated with strong base (NaOH, 0.10 mol/dm3)
+            // pKa of ethanoic acid = 4.74, Ka = 1.8e-5
+            // Equivalence point at 25 cm3 (equal concentrations, equal volumes)
+            const xScale = 600 / 50;
+            const yScale = 350 / 14;
+            const baseX = 50;
+            const baseY = 400;
+            const pKa = 4.74;
+            const Ca = 0.10; // initial acid concentration
+            const Cb = 0.10; // base concentration
+            const Va = 25;   // volume of acid in flask (cm3)
+
+            ctx.strokeStyle = 'rgba(76, 175, 80, 0.5)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([6, 4]);
+
+            function pHtoY(pH) { return baseY - pH * yScale; }
+            function volToX(vol) { return baseX + vol * xScale; }
+
+            // Calculate pH at each volume point
+            ctx.beginPath();
+            let first = true;
+            for (let vol = 0; vol <= 50; vol += 0.25) {
+                let pH;
+                const molesAcid = Ca * Va / 1000;
+                const molesBase = Cb * vol / 1000;
+                const totalVol = (Va + vol) / 1000; // dm3
+
+                if (vol === 0) {
+                    // Initial: weak acid only. pH = 0.5*(pKa - log(Ca))
+                    pH = 0.5 * (pKa + Math.log10(1 / Ca));
+                    // = 0.5*(4.74 + 1) = 2.87
+                } else if (molesBase < molesAcid * 0.999) {
+                    // Buffer region: Henderson-Hasselbalch
+                    // pH = pKa + log([A-]/[HA])
+                    const molesConjBase = molesBase;
+                    const molesAcidRemaining = molesAcid - molesBase;
+                    pH = pKa + Math.log10(molesConjBase / molesAcidRemaining);
+                } else if (molesBase < molesAcid * 1.001) {
+                    // At equivalence point: hydrolysis of conjugate base
+                    // pH = 7 + 0.5*pKa + 0.5*log(C_salt)
+                    const Csalt = molesAcid / totalVol;
+                    pH = 7 + 0.5 * pKa + 0.5 * Math.log10(Csalt);
+                    // = 7 + 2.37 + 0.5*log(0.05) = 7 + 2.37 - 0.65 = 8.72
+                } else {
+                    // Excess NaOH: pH determined by excess OH-
+                    const excessOH = molesBase - molesAcid;
+                    const concOH = excessOH / totalVol;
+                    const pOH = -Math.log10(concOH);
+                    pH = 14 - pOH;
+                }
+
+                // Clamp pH to reasonable range
+                pH = Math.max(0, Math.min(14, pH));
+
+                if (first) {
+                    ctx.moveTo(volToX(vol), pHtoY(pH));
+                    first = false;
+                } else {
+                    ctx.lineTo(volToX(vol), pHtoY(pH));
+                }
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Equivalence point marker
+            const eqpH = 7 + 0.5 * pKa + 0.5 * Math.log10(Ca * Va / (1000 * (Va + Va) / 1000));
+            ctx.fillStyle = 'rgba(76, 175, 80, 0.7)';
+            ctx.beginPath();
+            ctx.arc(volToX(25), pHtoY(eqpH), 5, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.font = '10px sans-serif';
+            ctx.fillText('Equivalence (~pH ' + eqpH.toFixed(1) + ')', volToX(25) + 10, pHtoY(eqpH) - 8);
+
+            // Half-equivalence marker
+            ctx.fillStyle = 'rgba(76, 175, 80, 0.5)';
+            ctx.font = '10px sans-serif';
+            ctx.fillText('pH = pKa = 4.74', volToX(12.5) + 10, pHtoY(4.74) - 8);
+
+            // Legend
+            ctx.fillStyle = 'rgba(76, 175, 80, 0.7)';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillText('Ideal curve', 600, 55);
+        }
+
+        // ============================================
+        // Progress Tracking
+        // ============================================
+        function updateProgress() {
+            const tasks = [
+                () => document.getElementById('studentName').value.trim() !== '',
+                () => document.getElementById('q1').value.trim() !== '',
+                () => document.getElementById('q2').value.trim() !== '',
+                () => document.querySelector('input[name="q3"]:checked') !== null,
+                () => document.getElementById('q4').value.trim() !== '',
+                () => document.getElementById('q5').value.trim() !== '',
+                () => document.getElementById('q6').value.trim() !== '',
+                () => Object.keys(dragDropState).length === 3,
+                () => document.getElementById('q8').value.trim() !== '',
+                () => document.querySelector('input[name="q9"]:checked') !== null,
+                () => document.getElementById('q10').value.trim() !== '',
+                () => canvasPoints.length >= 8,
+                () => document.getElementById('q12').value.trim() !== '',
+                () => document.getElementById('q13').value.trim() !== ''
+            ];
+
+            const completed = tasks.filter(task => {
+                try { return task(); } catch { return false; }
+            }).length;
+
+            const total = tasks.length;
+            const percent = Math.round((completed / total) * 100);
+
+            document.getElementById('progressCount').textContent = completed;
+            document.getElementById('progressTotal').textContent = total;
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        // ============================================
+        // PDF Export
+        // ============================================
+        document.getElementById('exportBtn').addEventListener('click', exportPDF);
+
+        function exportPDF() {
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('Please enter your name before exporting.');
+                return;
+            }
+
+            // Prepare answers for display
+            prepareAnswersForPrint();
+
+            const element = document.querySelector('.container');
+            const filename = `Lesson1_${studentName.replace(/\s+/g, '_')}.pdf`;
+
+            const options = {
+                margin: 10,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+
+            html2pdf().set(options).from(element).save();
+        }
+
+        function prepareAnswersForPrint() {
+            // Show answers in display areas
+            const answerFields = ['q1', 'q2', 'q4', 'q5', 'q6', 'q8', 'q10', 'q12', 'q13', 'q15'];
+            answerFields.forEach(id => {
+                const textarea = document.getElementById(id);
+                const display = document.getElementById(id + '-display');
+                if (textarea.value.trim()) {
+                    display.textContent = textarea.value;
+                }
+            });
+
+            // Show MCQ answers
+            ['q3', 'q9', 'q14'].forEach(id => {
+                const selected = document.querySelector(`input[name="${id}"]:checked`);
+                if (selected) {
+                    const display = document.getElementById(id + '-display');
+                    display.textContent = selected.value;
+                }
+            });
+
+            // Show drag-drop results
+            if (Object.keys(dragDropState).length > 0) {
+                const display = document.getElementById('q7-display');
+                const results = Object.entries(dragDropState)
+                    .map(([ind, tit]) => `${ind} → ${tit}`)
+                    .join('\n');
+                display.textContent = results;
+            }
+
+            // Capture canvas
+            const canvas = document.getElementById('titrationCanvas');
+            const display = document.getElementById('q11-display');
+            const img = canvas.toDataURL('image/png');
+            const imgElement = document.createElement('img');
+            imgElement.src = img;
+            imgElement.style.maxWidth = '100%';
+            imgElement.style.borderRadius = '4px';
+            imgElement.style.marginTop = '10px';
+            display.innerHTML = '';
+            display.appendChild(imgElement);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redox Reactions — Grade 10 Chemistry</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ox-color: #E65100;
+    --ox-bg: #FFF3E0;
+    --ox-border: #FB8C00;
+    --red-color: #1565C0;
+    --red-bg: #E3F2FD;
+    --red-border: #1E88E5;
+    --primary: #00695C;
+    --primary-dark: #004D40;
+    --primary-light: #B2DFDB;
+    --accent: #FFC107;
+    --text: #212121;
+    --text-light: #616161;
+    --bg: #FAFAFA;
+    --card-bg: #FFFFFF;
+    --border: #E0E0E0;
+    --success: #2E7D32;
+    --error: #C62828;
+  }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 24px 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  header p {
+    opacity: 0.9;
+    font-size: 14px;
+  }
+  nav.section-nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  nav.section-nav button {
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  nav.section-nav button:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  nav.section-nav button.active {
+    color: var(--primary-dark);
+    border-bottom-color: var(--primary);
+    background: rgba(178, 223, 219, 0.2);
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 100px;
+  }
+  .lesson-section {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+  }
+  .lesson-section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 24px 0 12px;
+  }
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 16px 0 8px;
+  }
+  p { margin-bottom: 12px; }
+  .lead {
+    font-size: 17px;
+    color: var(--text-light);
+    margin-bottom: 24px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card-header {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge.ox { background: var(--ox-bg); color: var(--ox-color); }
+  .badge.red { background: var(--red-bg); color: var(--red-color); }
+  .badge.tip { background: #FFF9C4; color: #F57F17; }
+  .badge.warn { background: #FFEBEE; color: var(--error); }
+
+  /* Four lenses table */
+  table.lenses {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  table.lenses th, table.lenses td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  table.lenses thead th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  table.lenses tbody tr:hover { background: #F5F5F5; }
+  table.lenses td.ox-cell { color: var(--ox-color); font-weight: 500; }
+  table.lenses td.red-cell { color: var(--red-color); font-weight: 500; }
+  table.lenses td.label { font-weight: 600; }
+
+  /* Reaction display */
+  .equation {
+    font-family: "Georgia", serif;
+    font-size: 22px;
+    text-align: center;
+    padding: 20px;
+    background: #F5F5F5;
+    border-radius: 8px;
+    margin: 16px 0;
+    color: var(--text);
+  }
+  .equation sup, .equation sub { font-size: 0.7em; }
+  .ox-text { color: var(--ox-color); font-weight: 600; }
+  .red-text { color: var(--red-color); font-weight: 600; }
+
+  /* Rules box */
+  .rules-list {
+    list-style: none;
+    counter-reset: rules;
+  }
+  .rules-list li {
+    counter-increment: rules;
+    padding: 14px 16px 14px 56px;
+    margin: 8px 0;
+    background: white;
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .rules-list li::before {
+    content: counter(rules);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .rules-list li .exception {
+    display: block;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: #FFF9C4;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #5D4037;
+  }
+  .rules-list li .exception strong { color: #BF360C; }
+
+  /* Worked examples */
+  .worked-example {
+    background: #F1F8E9;
+    border: 1px solid #C5E1A5;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .worked-example .we-title {
+    font-weight: 600;
+    color: #33691E;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .worked-example .we-steps {
+    background: white;
+    border-radius: 6px;
+    padding: 14px;
+    font-family: "Georgia", serif;
+    font-size: 15px;
+  }
+  .worked-example .we-steps p { margin-bottom: 8px; }
+  .worked-example .we-answer {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--primary-light);
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+
+  /* Interactive ON practice */
+  .on-practice {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+  }
+  .on-practice .compound {
+    font-family: "Georgia", serif;
+    font-size: 36px;
+    margin: 12px 0;
+    color: var(--text);
+  }
+  .on-practice .highlight {
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+  .on-practice .question-text {
+    font-size: 16px;
+    color: var(--text-light);
+    margin: 12px 0;
+  }
+  .on-input-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin: 16px 0;
+  }
+  .on-input-row input {
+    width: 100px;
+    padding: 10px 14px;
+    font-size: 18px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    font-family: inherit;
+  }
+  .on-input-row input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.secondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn.secondary:hover { background: var(--primary-light); }
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    display: none;
+  }
+  .feedback.correct {
+    background: #E8F5E9;
+    color: var(--success);
+    border: 1px solid #A5D6A7;
+    display: block;
+  }
+  .feedback.incorrect {
+    background: #FFEBEE;
+    color: var(--error);
+    border: 1px solid #EF9A9A;
+    display: block;
+  }
+  .progress-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* Agents tables */
+  .agents-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .agent-card {
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .agent-card.ox-agents {
+    background: var(--ox-bg);
+    border: 1px solid var(--ox-border);
+  }
+  .agent-card.red-agents {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .agent-card h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  .agent-card.ox-agents h4 { color: var(--ox-color); }
+  .agent-card.red-agents h4 { color: var(--red-color); }
+  .agent-card ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .agent-card li {
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.7);
+    margin: 6px 0;
+    border-radius: 4px;
+    font-family: "Georgia", serif;
+    font-size: 15px;
+  }
+  .agent-card li .note {
+    display: block;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+  @media (max-width: 700px) {
+    .agents-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Identify agents interactive */
+  .identify-interactive {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .identify-eq {
+    font-family: "Georgia", serif;
+    font-size: 22px;
+    text-align: center;
+    padding: 16px;
+    margin: 12px 0;
+  }
+  .species-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 0 2px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .species-pill:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .species-pill.selected-ox {
+    background: var(--ox-bg);
+    border-color: var(--ox-border);
+    color: var(--ox-color);
+  }
+  .species-pill.selected-red {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-color);
+  }
+  .role-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .role-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 500;
+  }
+  .role-btn.ox-role {
+    border-color: var(--ox-border);
+    color: var(--ox-color);
+  }
+  .role-btn.red-role {
+    border-color: var(--red-border);
+    color: var(--red-color);
+  }
+  .role-btn.active.ox-role {
+    background: var(--ox-bg);
+  }
+  .role-btn.active.red-role {
+    background: var(--red-bg);
+  }
+
+  /* Quiz */
+  .quiz-question {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .quiz-question .q-num {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .quiz-question .q-text {
+    font-size: 16px;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-option {
+    padding: 12px 16px;
+    background: #F5F5F5;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+  }
+  .quiz-option:hover {
+    background: var(--primary-light);
+  }
+  .quiz-option.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .quiz-option.correct {
+    background: #C8E6C9;
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .quiz-option.incorrect {
+    background: #FFCDD2;
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-explanation {
+    margin-top: 12px;
+    padding: 12px;
+    background: #FFFDE7;
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    font-size: 14px;
+    display: none;
+  }
+  .quiz-explanation.show { display: block; }
+  .quiz-score {
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    margin: 24px 0;
+  }
+  .quiz-score .score-num {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 12px 0;
+  }
+  .quiz-score .score-message {
+    color: var(--text-light);
+    font-size: 16px;
+  }
+
+  /* Footer nav */
+  footer.nav-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+    z-index: 50;
+  }
+  footer.nav-footer .progress-text {
+    color: var(--text-light);
+    font-size: 14px;
+  }
+
+  /* Misc */
+  .tip-box {
+    background: #FFF9C4;
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 16px 0;
+  }
+  .tip-box .tip-label {
+    color: #F57F17;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .warn-box {
+    background: #FFEBEE;
+    border-left: 4px solid var(--error);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 16px 0;
+  }
+  .warn-box .warn-label {
+    color: var(--error);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 16px 0;
+  }
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    nav.section-nav button { padding: 12px 12px; font-size: 13px; }
+    main { padding: 20px 14px 100px; }
+    h2 { font-size: 22px; }
+    .equation { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Redox Reactions</h1>
+  <p>Grade 10 Chemistry · 2 lessons</p>
+</header>
+
+<nav class="section-nav" id="nav">
+  <button class="active" data-section="0">1. Four Lenses</button>
+  <button data-section="1">2. Oxidation States</button>
+  <button data-section="2">3. Agents</button>
+  <button data-section="3">4. Practice</button>
+  <button data-section="4">5. Quiz</button>
+</nav>
+
+<main>
+
+<!-- =============== SECTION 0: FOUR LENSES =============== -->
+<section class="lesson-section active" id="sec-0">
+  <span class="progress-pill">Section 1 of 5</span>
+  <h2>The Four Lenses on Redox</h2>
+  <p class="lead">Redox is short for <strong>reduction–oxidation</strong>. Chemists have <strong>four equivalent ways</strong> of spotting whether a reaction is oxidation or reduction. They all describe the same thing — but each one is useful in different situations.</p>
+
+  <table class="lenses">
+    <thead>
+      <tr>
+        <th>Lens</th>
+        <th>Oxidation</th>
+        <th>Reduction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="label">1. Oxygen</td>
+        <td class="ox-cell"><strong>GAIN</strong> of oxygen</td>
+        <td class="red-cell"><strong>LOSS</strong> of oxygen</td>
+      </tr>
+      <tr>
+        <td class="label">2. Hydrogen</td>
+        <td class="ox-cell"><strong>LOSS</strong> of hydrogen</td>
+        <td class="red-cell"><strong>GAIN</strong> of hydrogen</td>
+      </tr>
+      <tr>
+        <td class="label">3. Electrons</td>
+        <td class="ox-cell"><strong>LOSS</strong> of electrons</td>
+        <td class="red-cell"><strong>GAIN</strong> of electrons</td>
+      </tr>
+      <tr>
+        <td class="label">4. Oxidation state</td>
+        <td class="ox-cell"><strong>INCREASE</strong> in oxidation state</td>
+        <td class="red-cell"><strong>DECREASE</strong> in oxidation state</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box">
+    <div class="tip-label">Memory aid</div>
+    <strong>OIL RIG</strong> — <strong>O</strong>xidation <strong>I</strong>s <strong>L</strong>oss (of electrons), <strong>R</strong>eduction <strong>I</strong>s <strong>G</strong>ain (of electrons). The electron lens is the most general — but the oxidation-state lens is the one that handles every situation, including reactions with no oxygen, no hydrogen, and no obvious electron movement.</div>
+
+  <h3>One reaction, four lenses</h3>
+  <p>Watch how all four lenses give us the same answer for the burning of magnesium in oxygen:</p>
+
+  <div class="equation">
+    2Mg + O<sub>2</sub> → 2MgO
+  </div>
+
+  <div class="card">
+    <div class="card-header">What happens to magnesium (Mg)?</div>
+    <table class="lenses">
+      <tbody>
+        <tr><td class="label">Oxygen lens</td><td class="ox-cell">Mg gains oxygen → <strong>oxidised</strong></td></tr>
+        <tr><td class="label">Hydrogen lens</td><td>(no hydrogen involved here)</td></tr>
+        <tr><td class="label">Electron lens</td><td class="ox-cell">Mg → Mg<sup>2+</sup> + 2e<sup>−</sup> · loses 2 electrons → <strong>oxidised</strong></td></tr>
+        <tr><td class="label">Oxidation state lens</td><td class="ox-cell">Mg goes from 0 to +2 → state INCREASES → <strong>oxidised</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">What happens to oxygen (O)?</div>
+    <table class="lenses">
+      <tbody>
+        <tr><td class="label">Oxygen lens</td><td>(can't use this lens on oxygen itself)</td></tr>
+        <tr><td class="label">Hydrogen lens</td><td>(no hydrogen involved here)</td></tr>
+        <tr><td class="label">Electron lens</td><td class="red-cell">O + 2e<sup>−</sup> → O<sup>2−</sup> · gains 2 electrons → <strong>reduced</strong></td></tr>
+        <tr><td class="label">Oxidation state lens</td><td class="red-cell">O goes from 0 to −2 → state DECREASES → <strong>reduced</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-label">Important</div>
+    Oxidation and reduction <strong>always happen together</strong>. You cannot have one without the other. If something loses electrons, something else must gain them. That's why the whole thing is called <strong>redox</strong>.
+  </div>
+
+  <h3>Quick check — match the lens</h3>
+  <p>For each scenario below, pick whether it describes <strong>oxidation</strong> or <strong>reduction</strong>.</p>
+  <div id="lens-quiz"></div>
+</section>
+
+<!-- =============== SECTION 1: OXIDATION STATES =============== -->
+<section class="lesson-section" id="sec-1">
+  <span class="progress-pill">Section 2 of 5</span>
+  <h2>Calculating Oxidation States</h2>
+  <p class="lead">The oxidation state (or <em>oxidation number</em>) is the most powerful lens because it works for <strong>every</strong> redox reaction — even when there's no oxygen, no hydrogen, and no obvious electron transfer. To use this lens, you need to know the rules for assigning oxidation states.</p>
+
+  <h3>The Rules (in priority order)</h3>
+  <p>When two rules conflict, the <strong>higher rule wins</strong>. Always work through them in order.</p>
+
+  <ol class="rules-list">
+    <li><strong>An element in its uncombined form has an oxidation state of 0.</strong>
+      <span class="exception">Examples: Na (0), O<sub>2</sub> (0), Cl<sub>2</sub> (0), P<sub>4</sub> (0), S<sub>8</sub> (0).</span>
+    </li>
+    <li><strong>A monoatomic ion has an oxidation state equal to its charge.</strong>
+      <span class="exception">Examples: Na<sup>+</sup> = +1, Cl<sup>−</sup> = −1, Mg<sup>2+</sup> = +2, O<sup>2−</sup> = −2, Al<sup>3+</sup> = +3.</span>
+    </li>
+    <li><strong>Group 1 metals are always +1; Group 2 metals are always +2 in compounds.</strong>
+      <span class="exception">Na, K, Li = +1 · Mg, Ca, Ba = +2.</span>
+    </li>
+    <li><strong>Fluorine is always −1 in compounds</strong> (it's the most electronegative element).</li>
+    <li><strong>Hydrogen is +1 in compounds.</strong>
+      <span class="exception"><strong>Exception:</strong> in metal hydrides (e.g., NaH, CaH<sub>2</sub>), hydrogen is −1.</span>
+    </li>
+    <li><strong>Oxygen is −2 in compounds.</strong>
+      <span class="exception"><strong>Exceptions:</strong> in peroxides (H<sub>2</sub>O<sub>2</sub>, Na<sub>2</sub>O<sub>2</sub>), oxygen is −1. In OF<sub>2</sub>, oxygen is +2 (because F always wins).</span>
+    </li>
+    <li><strong>Halogens (Cl, Br, I) are usually −1.</strong>
+      <span class="exception"><strong>Exception:</strong> when bonded to oxygen or to a more electronegative halogen (e.g., in HClO, KBrO<sub>3</sub>), they can be positive.</span>
+    </li>
+    <li><strong>The sum of all oxidation states in a neutral compound = 0.</strong></li>
+    <li><strong>The sum of all oxidation states in a polyatomic ion = the charge of the ion.</strong></li>
+  </ol>
+
+  <h3>Worked Examples</h3>
+  <p>Use the rules above and the "sum" rule (rules 8 and 9) to solve for unknown oxidation states.</p>
+
+  <div class="worked-example">
+    <div class="we-title">Example 1 — Find the oxidation state of S in H<sub>2</sub>SO<sub>4</sub></div>
+    <div class="we-steps">
+      <p>Hydrogen: 2 × (+1) = <span class="ox-text">+2</span></p>
+      <p>Oxygen: 4 × (−2) = <span class="red-text">−8</span></p>
+      <p>Compound is neutral, so sum = 0:</p>
+      <p>(+2) + S + (−8) = 0</p>
+      <p>S = +6</p>
+      <div class="we-answer">∴ S in H<sub>2</sub>SO<sub>4</sub> is +6</div>
+    </div>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-title">Example 2 — Find the oxidation state of Mn in KMnO<sub>4</sub></div>
+    <div class="we-steps">
+      <p>Potassium (Group 1): +1</p>
+      <p>Oxygen: 4 × (−2) = −8</p>
+      <p>Sum = 0 (neutral compound):</p>
+      <p>(+1) + Mn + (−8) = 0</p>
+      <p>Mn = +7</p>
+      <div class="we-answer">∴ Mn in KMnO<sub>4</sub> is +7</div>
+    </div>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-title">Example 3 — Find the oxidation state of Cr in Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup></div>
+    <div class="we-steps">
+      <p>Oxygen: 7 × (−2) = −14</p>
+      <p>This is a polyatomic ion with charge <strong>−2</strong>, so sum = −2:</p>
+      <p>2(Cr) + (−14) = −2</p>
+      <p>2(Cr) = +12</p>
+      <p>Cr = +6</p>
+      <div class="we-answer">∴ Each Cr in Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> is +6</div>
+    </div>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-title">Example 4 — Find the oxidation state of N in NH<sub>4</sub><sup>+</sup></div>
+    <div class="we-steps">
+      <p>Hydrogen: 4 × (+1) = +4</p>
+      <p>Polyatomic ion with charge <strong>+1</strong>, so sum = +1:</p>
+      <p>N + (+4) = +1</p>
+      <p>N = −3</p>
+      <div class="we-answer">∴ N in NH<sub>4</sub><sup>+</sup> is −3</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-label">Watch out</div>
+    The oxidation state is <strong>per atom</strong>, not for the whole element. In Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, each Cr is +6 (not +12). Always divide by the number of atoms.
+  </div>
+
+  <h3>Practice — Your Turn</h3>
+  <p>Find the oxidation state of the <span style="background: var(--accent); padding: 1px 6px; border-radius: 3px;">highlighted</span> atom. Type your answer (include the sign, e.g. <code>+5</code> or <code>-3</code>).</p>
+  <div id="on-practice-container"></div>
+</section>
+
+<!-- =============== SECTION 2: AGENTS =============== -->
+<section class="lesson-section" id="sec-2">
+  <span class="progress-pill">Section 3 of 5</span>
+  <h2>Oxidising and Reducing Agents</h2>
+  <p class="lead">An <strong>oxidising agent</strong> causes another substance to be oxidised. A <strong>reducing agent</strong> causes another substance to be reduced. But here's the twist that catches students out every year:</p>
+
+  <div class="warn-box">
+    <div class="warn-label">The flip — this confuses everyone at first</div>
+    <p>The <strong>oxidising agent</strong> is the substance that <em>gets reduced</em>.</p>
+    <p>The <strong>reducing agent</strong> is the substance that <em>gets oxidised</em>.</p>
+    <p style="margin-top: 10px;"><strong>Why?</strong> Think of it like a courier delivering a parcel. The oxidising agent <em>takes</em> electrons from the other species — by taking electrons, it causes that species to be oxidised. The agent itself ends up with more electrons, so the agent itself is reduced.</p>
+  </div>
+
+  <h3>One reaction, both agents</h3>
+  <div class="equation">
+    Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu
+  </div>
+  <div class="card">
+    <p><span class="ox-text">Zn → Zn<sup>2+</sup></span>: oxidation state goes 0 → +2 (loses 2e<sup>−</sup>) ⇒ Zn is <strong>oxidised</strong></p>
+    <p><span class="red-text">Cu<sup>2+</sup> → Cu</span>: oxidation state goes +2 → 0 (gains 2e<sup>−</sup>) ⇒ Cu<sup>2+</sup> is <strong>reduced</strong></p>
+    <hr style="margin: 12px 0; border: none; border-top: 1px solid var(--border);">
+    <p>So Cu<sup>2+</sup> (the one that got reduced) is the <span class="ox-text"><strong>oxidising agent</strong></span>.</p>
+    <p>And Zn (the one that got oxidised) is the <span class="red-text"><strong>reducing agent</strong></span>.</p>
+  </div>
+
+  <h3>The Usual Suspects</h3>
+  <p>Some substances are reliably good at being oxidising or reducing agents. You should recognise these:</p>
+
+  <div class="agents-grid">
+    <div class="agent-card ox-agents">
+      <h4>Common Oxidising Agents</h4>
+      <ul>
+        <li>O<sub>2</sub> (oxygen gas)<span class="note">In combustion and respiration</span></li>
+        <li>Halogens: F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub><span class="note">F<sub>2</sub> strongest; I<sub>2</sub> weakest</span></li>
+        <li>KMnO<sub>4</sub> (potassium permanganate)<span class="note">Purple → colourless as Mn goes from +7 to +2</span></li>
+        <li>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (potassium dichromate)<span class="note">Orange → green as Cr goes from +6 to +3</span></li>
+        <li>Concentrated HNO<sub>3</sub> (nitric acid)<span class="note">Powerful oxidiser even on unreactive metals like Cu</span></li>
+        <li>H<sub>2</sub>O<sub>2</sub> (hydrogen peroxide)<span class="note">Bleaches hair, disinfects wounds</span></li>
+      </ul>
+    </div>
+    <div class="agent-card red-agents">
+      <h4>Common Reducing Agents</h4>
+      <ul>
+        <li>Reactive metals: Na, K, Mg, Zn, Fe<span class="note">Easily give up electrons</span></li>
+        <li>H<sub>2</sub> (hydrogen gas)<span class="note">Used industrially to reduce metal oxides</span></li>
+        <li>C (carbon / coke)<span class="note">Used in blast furnace to extract iron</span></li>
+        <li>CO (carbon monoxide)<span class="note">Reduces Fe<sub>2</sub>O<sub>3</sub> to Fe in the blast furnace</span></li>
+        <li>KI (potassium iodide)<span class="note">I<sup>−</sup> → I<sub>2</sub> + e<sup>−</sup></span></li>
+        <li>SO<sub>2</sub> / H<sub>2</sub>S<span class="note">S can be oxidised easily</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">Pattern to remember</div>
+    Reactive metals are good <strong>reducing agents</strong> (they give up electrons easily). Non-metals with high electronegativity (like F<sub>2</sub>, Cl<sub>2</sub>, O<sub>2</sub>) are good <strong>oxidising agents</strong> (they pull electrons in).
+  </div>
+
+  <h3>Identify the Agents</h3>
+  <p>For each reaction, click on the species that is the <strong>oxidising agent</strong> and the <strong>reducing agent</strong>.</p>
+  <div id="identify-container"></div>
+</section>
+
+<!-- =============== SECTION 3: PRACTICE =============== -->
+<section class="lesson-section" id="sec-3">
+  <span class="progress-pill">Section 4 of 5</span>
+  <h2>Practice — Spot the Redox</h2>
+  <p class="lead">Time to put it all together. For each reaction, work out:</p>
+  <ol style="margin-left: 20px; margin-bottom: 16px;">
+    <li>What is oxidised and what is reduced (use the oxidation-state lens if oxygen/hydrogen don't help)</li>
+    <li>Which is the oxidising agent and which is the reducing agent</li>
+  </ol>
+
+  <div id="practice-container"></div>
+</section>
+
+<!-- =============== SECTION 4: QUIZ =============== -->
+<section class="lesson-section" id="sec-4">
+  <span class="progress-pill">Section 5 of 5</span>
+  <h2>Final Quiz</h2>
+  <p class="lead">10 questions covering all four lenses, oxidation states, and agents. Take your time. You'll see your score at the end.</p>
+  <div id="quiz-container"></div>
+  <div id="quiz-score-container"></div>
+</section>
+
+</main>
+
+<footer class="nav-footer">
+  <button class="btn secondary" id="prev-btn">← Previous</button>
+  <span class="progress-text" id="progress-text">Section 1 of 5</span>
+  <button class="btn" id="next-btn">Next →</button>
+</footer>
+
+<script>
+// ============== NAVIGATION ==============
+const sections = document.querySelectorAll('.lesson-section');
+const navBtns = document.querySelectorAll('nav.section-nav button');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const progressText = document.getElementById('progress-text');
+let currentSection = 0;
+
+function showSection(i) {
+  if (i < 0 || i >= sections.length) return;
+  sections.forEach(s => s.classList.remove('active'));
+  navBtns.forEach(b => b.classList.remove('active'));
+  sections[i].classList.add('active');
+  navBtns[i].classList.add('active');
+  currentSection = i;
+  progressText.textContent = `Section ${i+1} of ${sections.length}`;
+  prevBtn.disabled = (i === 0);
+  nextBtn.disabled = (i === sections.length - 1);
+  prevBtn.style.opacity = (i === 0) ? 0.4 : 1;
+  nextBtn.style.opacity = (i === sections.length - 1) ? 0.4 : 1;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+navBtns.forEach((b, i) => b.addEventListener('click', () => showSection(i)));
+prevBtn.addEventListener('click', () => showSection(currentSection - 1));
+nextBtn.addEventListener('click', () => showSection(currentSection + 1));
+showSection(0);
+
+// ============== SECTION 0: LENS QUICK QUIZ ==============
+const lensQuestions = [
+  { text: "An iron atom turns into Fe<sup>3+</sup>, losing 3 electrons.", answer: "ox", lens: "Electron lens — loss of electrons" },
+  { text: "Carbon dioxide is converted to methane (CH<sub>4</sub>), gaining 4 hydrogens per carbon.", answer: "red", lens: "Hydrogen lens — gain of hydrogen" },
+  { text: "Chlorine gas becomes Cl<sup>−</sup> ions (state 0 → −1).", answer: "red", lens: "Oxidation state lens — state decreases" },
+  { text: "Methanol (CH<sub>3</sub>OH) is converted to methanal (HCHO), losing 2 hydrogens.", answer: "ox", lens: "Hydrogen lens — loss of hydrogen" },
+  { text: "Magnesium turns into magnesium oxide (gains oxygen).", answer: "ox", lens: "Oxygen lens — gain of oxygen" },
+];
+
+const lensContainer = document.getElementById('lens-quiz');
+lensQuestions.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-question';
+  card.innerHTML = `
+    <div class="q-num">Quick check ${idx+1}</div>
+    <div class="q-text">${q.text}</div>
+    <div class="quiz-options">
+      <button class="quiz-option" data-ans="ox">Oxidation</button>
+      <button class="quiz-option" data-ans="red">Reduction</button>
+    </div>
+    <div class="quiz-explanation"></div>
+  `;
+  lensContainer.appendChild(card);
+  const opts = card.querySelectorAll('.quiz-option');
+  const exp = card.querySelector('.quiz-explanation');
+  opts.forEach(o => {
+    o.addEventListener('click', () => {
+      opts.forEach(x => { x.disabled = true; });
+      const ans = o.dataset.ans;
+      if (ans === q.answer) {
+        o.classList.add('correct');
+        exp.innerHTML = `✓ Correct. ${q.lens}.`;
+      } else {
+        o.classList.add('incorrect');
+        opts.forEach(x => { if (x.dataset.ans === q.answer) x.classList.add('correct'); });
+        exp.innerHTML = `✗ Not quite. The correct answer is <strong>${q.answer === 'ox' ? 'Oxidation' : 'Reduction'}</strong>. ${q.lens}.`;
+      }
+      exp.classList.add('show');
+    });
+  });
+});
+
+// ============== SECTION 1: ON PRACTICE ==============
+const onPractice = [
+  { display: '<span class="highlight">N</span>H<sub>3</sub>', element: 'N', answer: -3, hint: 'H is +1. Sum = 0. N + 3(+1) = 0.' },
+  { display: 'CO<span class="highlight">₂</span>', element: 'O', answer: -2, hint: 'Standard rule — O is −2 in most compounds.' },
+  { display: 'H<sub>2</sub><span class="highlight">S</span>O<sub>4</sub>', element: 'S', answer: 6, hint: '2(+1) + S + 4(−2) = 0' },
+  { display: 'K<span class="highlight">Mn</span>O<sub>4</sub>', element: 'Mn', answer: 7, hint: '(+1) + Mn + 4(−2) = 0' },
+  { display: 'N<span class="highlight">a</span>Cl', element: 'Na', answer: 1, hint: 'Group 1 metal — always +1 in compounds.' },
+  { display: '<span class="highlight">P</span><sub>2</sub>O<sub>5</sub>', element: 'P', answer: 5, hint: '2(P) + 5(−2) = 0, so each P is +5.' },
+  { display: '<span class="highlight">Cr</span><sub>2</sub>O<sub>7</sub><sup>2−</sup>', element: 'Cr', answer: 6, hint: 'Polyatomic ion, charge −2. 2(Cr) + 7(−2) = −2' },
+  { display: 'Na<span class="highlight">H</span>', element: 'H', answer: -1, hint: 'Metal hydride exception — H is −1 here, not +1.' },
+  { display: 'H<sub>2</sub>O<sub>2</sub> — find <span class="highlight">O</span>', element: 'O', answer: -1, hint: 'Peroxide exception — O is −1, not −2.' },
+  { display: '<span class="highlight">Cl</span>O<sub>3</sub><sup>−</sup>', element: 'Cl', answer: 5, hint: 'Cl + 3(−2) = −1, so Cl = +5. Halogen + oxygen exception.' },
+];
+
+const onContainer = document.getElementById('on-practice-container');
+let onIndex = 0;
+
+function renderOnPractice() {
+  const q = onPractice[onIndex];
+  onContainer.innerHTML = `
+    <div class="on-practice">
+      <div class="question-text">Question ${onIndex+1} of ${onPractice.length}</div>
+      <div class="compound">${q.display}</div>
+      <div class="question-text">Oxidation state of <strong>${q.element}</strong> = ?</div>
+      <div class="on-input-row">
+        <input type="text" id="on-input" placeholder="e.g. +5" autocomplete="off">
+        <button class="btn" id="on-check">Check</button>
+      </div>
+      <div class="feedback" id="on-feedback"></div>
+      <div style="margin-top: 16px;">
+        <button class="btn secondary" id="on-prev" ${onIndex === 0 ? 'disabled style="opacity:0.4"' : ''}>← Previous</button>
+        <button class="btn secondary" id="on-next" ${onIndex === onPractice.length - 1 ? 'disabled style="opacity:0.4"' : ''}>Next →</button>
+      </div>
+    </div>
+  `;
+  const input = document.getElementById('on-input');
+  const checkBtn = document.getElementById('on-check');
+  const feedback = document.getElementById('on-feedback');
+  function check() {
+    const raw = input.value.trim().replace(/\s/g, '');
+    const cleaned = raw.replace(/^\+/, '');
+    const userAns = parseInt(cleaned, 10);
+    if (isNaN(userAns)) {
+      feedback.className = 'feedback incorrect';
+      feedback.innerHTML = 'Please enter a number (with sign), e.g. <code>+5</code> or <code>-3</code>.';
+      return;
+    }
+    if (userAns === q.answer) {
+      feedback.className = 'feedback correct';
+      feedback.innerHTML = `✓ Correct! ${q.element} = ${q.answer >= 0 ? '+' : ''}${q.answer}. <em>${q.hint}</em>`;
+    } else {
+      feedback.className = 'feedback incorrect';
+      feedback.innerHTML = `✗ Not quite. The correct answer is <strong>${q.answer >= 0 ? '+' : ''}${q.answer}</strong>. <em>${q.hint}</em>`;
+    }
+  }
+  checkBtn.addEventListener('click', check);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  document.getElementById('on-prev').addEventListener('click', () => { if (onIndex > 0) { onIndex--; renderOnPractice(); } });
+  document.getElementById('on-next').addEventListener('click', () => { if (onIndex < onPractice.length - 1) { onIndex++; renderOnPractice(); } });
+  setTimeout(() => input.focus(), 100);
+}
+renderOnPractice();
+
+// ============== SECTION 2: IDENTIFY AGENTS ==============
+const identifyReactions = [
+  {
+    equation: ['Mg', '+', 'Cl<sub>2</sub>', '→', 'MgCl<sub>2</sub>'],
+    species: ['Mg', 'Cl<sub>2</sub>', 'MgCl<sub>2</sub>'],
+    oxAgent: 'Cl<sub>2</sub>',
+    redAgent: 'Mg',
+    explain: 'Mg goes 0 → +2 (oxidised) so Mg is the reducing agent. Cl goes 0 → −1 (reduced) so Cl<sub>2</sub> is the oxidising agent.'
+  },
+  {
+    equation: ['2CuO', '+', 'C', '→', '2Cu', '+', 'CO<sub>2</sub>'],
+    species: ['2CuO', 'C', '2Cu', 'CO<sub>2</sub>'],
+    oxAgent: '2CuO',
+    redAgent: 'C',
+    explain: 'Cu goes +2 → 0 (reduced) so CuO is the oxidising agent. C goes 0 → +4 (oxidised) so C is the reducing agent. This is exactly how copper is extracted from its ore.'
+  },
+  {
+    equation: ['Zn', '+', '2HCl', '→', 'ZnCl<sub>2</sub>', '+', 'H<sub>2</sub>'],
+    species: ['Zn', '2HCl', 'ZnCl<sub>2</sub>', 'H<sub>2</sub>'],
+    oxAgent: '2HCl',
+    redAgent: 'Zn',
+    explain: 'Zn goes 0 → +2 (oxidised, so Zn is the reducing agent). H goes +1 → 0 (reduced, so HCl is the oxidising agent). The Cl<sup>−</sup> is a spectator ion (−1 throughout).'
+  },
+];
+
+const identifyContainer = document.getElementById('identify-container');
+identifyReactions.forEach((rxn, idx) => {
+  const card = document.createElement('div');
+  card.className = 'identify-interactive';
+  card.style.marginBottom = '20px';
+  const eqHtml = rxn.equation.map(part => {
+    if (rxn.species.includes(part)) {
+      return `<span class="species-pill" data-species="${part}">${part}</span>`;
+    }
+    return part;
+  }).join(' ');
+  card.innerHTML = `
+    <div class="q-num" style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">Reaction ${idx+1}</div>
+    <div class="identify-eq">${eqHtml}</div>
+    <div class="role-controls">
+      <button class="role-btn ox-role active" data-role="ox">Pick the oxidising agent</button>
+      <button class="role-btn red-role" data-role="red">Pick the reducing agent</button>
+    </div>
+    <div style="text-align: center; margin: 12px 0;">
+      <button class="btn" data-action="check">Check answers</button>
+      <button class="btn secondary" data-action="reset" style="margin-left: 8px;">Reset</button>
+    </div>
+    <div class="feedback"></div>
+  `;
+  identifyContainer.appendChild(card);
+
+  let currentRole = 'ox';
+  const selection = { ox: null, red: null };
+  const pills = card.querySelectorAll('.species-pill');
+  const roleBtns = card.querySelectorAll('.role-btn');
+  const feedback = card.querySelector('.feedback');
+
+  roleBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      roleBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentRole = b.dataset.role;
+    });
+  });
+
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      // Clear previous selection of this role
+      pills.forEach(x => {
+        if (currentRole === 'ox') x.classList.remove('selected-ox');
+        else x.classList.remove('selected-red');
+      });
+      const sp = p.dataset.species;
+      if (currentRole === 'ox') {
+        if (selection.red === sp) selection.red = null;
+        selection.ox = sp;
+        p.classList.add('selected-ox');
+        p.classList.remove('selected-red');
+      } else {
+        if (selection.ox === sp) selection.ox = null;
+        selection.red = sp;
+        p.classList.add('selected-red');
+        p.classList.remove('selected-ox');
+      }
+      // re-paint based on selection (in case overlap was cleared)
+      pills.forEach(x => {
+        const xsp = x.dataset.species;
+        x.classList.remove('selected-ox', 'selected-red');
+        if (selection.ox === xsp) x.classList.add('selected-ox');
+        if (selection.red === xsp) x.classList.add('selected-red');
+      });
+    });
+  });
+
+  card.querySelector('[data-action="check"]').addEventListener('click', () => {
+    if (!selection.ox || !selection.red) {
+      feedback.className = 'feedback incorrect';
+      feedback.innerHTML = 'Pick both an oxidising agent and a reducing agent before checking.';
+      return;
+    }
+    const oxOk = selection.ox === rxn.oxAgent;
+    const redOk = selection.red === rxn.redAgent;
+    if (oxOk && redOk) {
+      feedback.className = 'feedback correct';
+      feedback.innerHTML = `✓ Correct on both! <em>${rxn.explain}</em>`;
+    } else {
+      feedback.className = 'feedback incorrect';
+      let msg = '';
+      if (!oxOk) msg += `Oxidising agent should be <strong>${rxn.oxAgent}</strong>. `;
+      if (!redOk) msg += `Reducing agent should be <strong>${rxn.redAgent}</strong>. `;
+      feedback.innerHTML = `✗ ${msg}<em>${rxn.explain}</em>`;
+    }
+  });
+
+  card.querySelector('[data-action="reset"]').addEventListener('click', () => {
+    selection.ox = null; selection.red = null;
+    pills.forEach(x => x.classList.remove('selected-ox', 'selected-red'));
+    feedback.className = 'feedback';
+    feedback.innerHTML = '';
+  });
+});
+
+// ============== SECTION 3: PRACTICE — SPOT THE REDOX ==============
+const practiceItems = [
+  {
+    equation: '2Mg + O<sub>2</sub> → 2MgO',
+    questions: [
+      { q: 'What is oxidised?', options: ['Mg', 'O<sub>2</sub>', 'MgO', 'Nothing'], answer: 0, explain: 'Mg goes from 0 to +2 — state INCREASES, so Mg is oxidised.' },
+      { q: 'What is the oxidising agent?', options: ['Mg', 'O<sub>2</sub>', 'MgO', 'No oxidising agent'], answer: 1, explain: 'O<sub>2</sub> gets reduced (0 to −2), so O<sub>2</sub> is the oxidising agent — it caused Mg to be oxidised.' },
+    ]
+  },
+  {
+    equation: 'Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub>',
+    questions: [
+      { q: 'What is the change in oxidation state of Fe?', options: ['+3 → 0 (reduced)', '0 → +3 (oxidised)', 'Stays the same', '+2 → 0 (reduced)'], answer: 0, explain: 'In Fe<sub>2</sub>O<sub>3</sub>, Fe is +3. In Fe metal, it\'s 0. State decreases → reduced.' },
+      { q: 'What is the change in oxidation state of C?', options: ['+2 → +4 (oxidised)', '+4 → +2 (reduced)', '0 → +4 (oxidised)', 'Stays the same'], answer: 0, explain: 'In CO, C is +2. In CO<sub>2</sub>, C is +4. State increases → oxidised.' },
+      { q: 'What is the reducing agent?', options: ['Fe<sub>2</sub>O<sub>3</sub>', 'CO', 'Fe', 'CO<sub>2</sub>'], answer: 1, explain: 'CO is the species that gets oxidised, so CO is the reducing agent. This is exactly the reaction in the blast furnace.' },
+    ]
+  },
+  {
+    equation: '2KI + Cl<sub>2</sub> → 2KCl + I<sub>2</sub>',
+    questions: [
+      { q: 'No oxygen is transferred. Is this a redox reaction?', options: ['Yes, definitely', 'No, no oxygen involved', 'Only if we count K', 'Cannot be determined'], answer: 0, explain: 'Yes! Use the oxidation-state lens. I goes from −1 (in KI) to 0 (in I<sub>2</sub>) — oxidised. Cl goes from 0 to −1 — reduced. Redox does NOT require oxygen.' },
+      { q: 'Which species is the oxidising agent?', options: ['KI', 'Cl<sub>2</sub>', 'KCl', 'I<sub>2</sub>'], answer: 1, explain: 'Cl<sub>2</sub> gets reduced (0 → −1) so Cl<sub>2</sub> is the oxidising agent. This is consistent with the "usual suspects" list — halogens are common oxidising agents.' },
+    ]
+  },
+  {
+    equation: 'CuSO<sub>4</sub> + Zn → ZnSO<sub>4</sub> + Cu',
+    questions: [
+      { q: 'What happens to Zn?', options: ['Reduced (0 → +2)', 'Oxidised (0 → +2)', 'Reduced (+2 → 0)', 'Stays the same'], answer: 1, explain: 'Zn goes from 0 (metal) to +2 (in ZnSO<sub>4</sub>). State increases → oxidised. Zn is the reducing agent.' },
+      { q: 'Why is SO<sub>4</sub><sup>2−</sup> not relevant to identifying redox here?', options: ['It is irrelevant — never matters', 'S and O oxidation states don\'t change', 'It dissolves away', 'It is a catalyst'], answer: 1, explain: 'The sulfate ion is a spectator. S stays at +6 and O stays at −2 throughout. Only Cu and Zn change oxidation state.' },
+    ]
+  },
+];
+
+const practiceContainer = document.getElementById('practice-container');
+practiceItems.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-header">Practice ${i+1}</div>
+    <div class="equation">${item.equation}</div>
+  `;
+  item.questions.forEach((qObj, qi) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-question';
+    qDiv.style.marginTop = '12px';
+    qDiv.innerHTML = `
+      <div class="q-text">${qObj.q}</div>
+      <div class="quiz-options"></div>
+      <div class="quiz-explanation"></div>
+    `;
+    const optsDiv = qDiv.querySelector('.quiz-options');
+    const exp = qDiv.querySelector('.quiz-explanation');
+    qObj.options.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-option';
+      b.innerHTML = opt;
+      b.addEventListener('click', () => {
+        const allOpts = qDiv.querySelectorAll('.quiz-option');
+        allOpts.forEach(x => { x.disabled = true; });
+        if (oi === qObj.answer) {
+          b.classList.add('correct');
+          exp.innerHTML = `✓ Correct. ${qObj.explain}`;
+        } else {
+          b.classList.add('incorrect');
+          allOpts[qObj.answer].classList.add('correct');
+          exp.innerHTML = `✗ The correct answer is <strong>${qObj.options[qObj.answer]}</strong>. ${qObj.explain}`;
+        }
+        exp.classList.add('show');
+      });
+      optsDiv.appendChild(b);
+    });
+    card.appendChild(qDiv);
+  });
+  practiceContainer.appendChild(card);
+});
+
+// ============== SECTION 4: FINAL QUIZ ==============
+const quizQuestions = [
+  {
+    q: 'Which of these best defines oxidation in terms of electrons?',
+    options: ['Gain of electrons', 'Loss of electrons', 'Gain of oxygen', 'Loss of hydrogen'],
+    answer: 1,
+    explain: 'OIL RIG — Oxidation Is Loss of electrons.'
+  },
+  {
+    q: 'What is the oxidation state of S in SO<sub>3</sub>?',
+    options: ['+2', '+4', '+6', '−2'],
+    answer: 2,
+    explain: 'O is −2 × 3 = −6. Sum = 0. So S = +6.'
+  },
+  {
+    q: 'In the reaction 2Na + Cl<sub>2</sub> → 2NaCl, which species is the oxidising agent?',
+    options: ['Na', 'Cl<sub>2</sub>', 'NaCl', 'There is no oxidising agent'],
+    answer: 1,
+    explain: 'Cl<sub>2</sub> is reduced (0 → −1), so Cl<sub>2</sub> is the oxidising agent. Na is the reducing agent (it is oxidised).'
+  },
+  {
+    q: 'What is the oxidation state of H in NaH?',
+    options: ['+1', '0', '−1', '+2'],
+    answer: 2,
+    explain: 'Metal hydride exception. Na is +1 (Group 1), so H must be −1 for the compound to be neutral.'
+  },
+  {
+    q: 'In Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, what is the oxidation state of each Cr atom?',
+    options: ['+3', '+6', '+7', '+12'],
+    answer: 1,
+    explain: '7 O × −2 = −14. Polyatomic ion has charge −2. So 2(Cr) + (−14) = −2, giving 2(Cr) = +12, so each Cr = +6.'
+  },
+  {
+    q: 'Which of the following is NOT typically a reducing agent?',
+    options: ['Carbon (C)', 'Hydrogen (H<sub>2</sub>)', 'Chlorine (Cl<sub>2</sub>)', 'Zinc (Zn)'],
+    answer: 2,
+    explain: 'Cl<sub>2</sub> is an oxidising agent (it readily gains electrons). The other three are common reducing agents.'
+  },
+  {
+    q: 'In 2CuO + C → 2Cu + CO<sub>2</sub>, what happens to copper?',
+    options: ['Oxidised from 0 to +2', 'Reduced from +2 to 0', 'Stays at +2', 'Reduced from +4 to 0'],
+    answer: 1,
+    explain: 'In CuO, Cu is +2. As Cu metal, Cu is 0. State decreases → reduced.'
+  },
+  {
+    q: 'Why is the oxidation-state lens more powerful than the oxygen lens?',
+    options: ['It is always easier to calculate', 'It works even when no oxygen is present', 'It only applies to organic chemistry', 'It works only for ionic compounds'],
+    answer: 1,
+    explain: 'Many redox reactions involve no oxygen at all (e.g., Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu). The oxidation-state lens still works because it tracks the change in state of each atom.'
+  },
+  {
+    q: 'Which statement correctly describes an oxidising agent?',
+    options: [
+      'It is oxidised in the reaction',
+      'It is reduced in the reaction',
+      'It does not change oxidation state',
+      'It is always a metal'
+    ],
+    answer: 1,
+    explain: 'The oxidising agent <em>takes</em> electrons from another species — so the agent itself gains electrons and is reduced.'
+  },
+  {
+    q: 'In the reaction MnO<sub>4</sub><sup>−</sup> + 5Fe<sup>2+</sup> + 8H<sup>+</sup> → Mn<sup>2+</sup> + 5Fe<sup>3+</sup> + 4H<sub>2</sub>O, what is the change in oxidation state of Mn?',
+    options: ['+7 → +2 (reduced)', '+2 → +7 (oxidised)', '+4 → +2 (reduced)', 'No change'],
+    answer: 0,
+    explain: 'In MnO<sub>4</sub><sup>−</sup>: Mn + 4(−2) = −1, so Mn = +7. In Mn<sup>2+</sup>, Mn = +2. State decreases → reduced. This is the classic permanganate redox titration.'
+  },
+];
+
+const quizContainer = document.getElementById('quiz-container');
+const scoreContainer = document.getElementById('quiz-score-container');
+let quizAnswered = 0;
+let quizCorrect = 0;
+
+quizQuestions.forEach((q, i) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-question';
+  card.innerHTML = `
+    <div class="q-num">Question ${i+1} of ${quizQuestions.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="quiz-options"></div>
+    <div class="quiz-explanation"></div>
+  `;
+  const optsDiv = card.querySelector('.quiz-options');
+  const exp = card.querySelector('.quiz-explanation');
+  q.options.forEach((opt, oi) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-option';
+    b.innerHTML = opt;
+    b.addEventListener('click', () => {
+      const allOpts = card.querySelectorAll('.quiz-option');
+      if (allOpts[0].disabled) return;
+      allOpts.forEach(x => { x.disabled = true; });
+      quizAnswered++;
+      if (oi === q.answer) {
+        b.classList.add('correct');
+        quizCorrect++;
+        exp.innerHTML = `✓ Correct. ${q.explain}`;
+      } else {
+        b.classList.add('incorrect');
+        allOpts[q.answer].classList.add('correct');
+        exp.innerHTML = `✗ The correct answer is <strong>${q.options[q.answer]}</strong>. ${q.explain}`;
+      }
+      exp.classList.add('show');
+      if (quizAnswered === quizQuestions.length) renderScore();
+    });
+    optsDiv.appendChild(b);
+  });
+  quizContainer.appendChild(card);
+});
+
+function renderScore() {
+  const pct = Math.round(100 * quizCorrect / quizQuestions.length);
+  let msg = '';
+  if (pct >= 90) msg = "Excellent! You have mastered oxidation states and redox.";
+  else if (pct >= 70) msg = "Strong work. Review any questions you missed.";
+  else if (pct >= 50) msg = "You're getting there. Revisit the rules in Section 2 and the agents table in Section 3.";
+  else msg = "Worth going back through the lesson before moving on. Focus especially on the oxidation-state rules.";
+  scoreContainer.innerHTML = `
+    <div class="quiz-score">
+      <div>Your score</div>
+      <div class="score-num">${quizCorrect} / ${quizQuestions.length}</div>
+      <div class="score-message">${msg}</div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

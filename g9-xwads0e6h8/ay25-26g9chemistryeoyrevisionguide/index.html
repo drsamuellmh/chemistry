@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AY 2025–2026 Grade 9 Chemistry — End of Year Revision Guide | ISNS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --col-overview:  #1e40af;
+  --col-atomic:    #6d28d9;
+  --col-periodic:  #0f766e;
+  --col-bonding:   #b91c1c;
+  --col-reactions: #b45309;
+  --col-exam:      #166534;
+  --nav-bg:        #0d1b2a;
+  --body-bg:       #f0f4f8;
+  --card-bg:       #ffffff;
+  --text:          #1a2840;
+  --muted:         #64748b;
+  --radius:        12px;
+  --shadow:        0 2px 14px rgba(0,0,0,0.09);
+  --active-tab:    var(--col-overview);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Outfit', sans-serif; background: var(--body-bg); color: var(--text); min-height: 100vh; }
+
+.site-header {
+  background: var(--nav-bg); padding: 18px 32px;
+  display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.header-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #6d28d9, #0f766e);
+  border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; font-size: 22px; flex-shrink: 0;
+}
+.header-text h1 { font-size: 1.05rem; font-weight: 700; color: #fff; letter-spacing: 0.01em; }
+.header-text p  { font-size: 0.78rem; color: #94a3b8; margin-top: 1px; }
+
+.tab-nav {
+  background: #0f2338; display: flex;
+  overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; padding: 14px 22px; border: none;
+  background: transparent; color: #94a3b8; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap;
+}
+.tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,0.04); }
+.tab-btn.active { color: #fff; border-bottom-color: var(--tab-color, #1e40af); }
+.tab-btn .tab-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tab-color); opacity: 0.5; }
+.tab-btn.active .tab-dot { opacity: 1; }
+
+.content-area { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.hero {
+  border-radius: var(--radius); padding: 36px 40px; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '⬡'; position: absolute; right: -20px; top: -30px;
+  font-size: 180px; opacity: 0.07; color: white; line-height: 1;
+}
+.hero h2 { font-size: 1.7rem; font-weight: 800; color: white; margin-bottom: 8px; }
+.hero p  { color: rgba(255,255,255,0.85); font-size: 0.96rem; line-height: 1.6; max-width: 650px; }
+
+.card {
+  background: var(--card-bg); border-radius: var(--radius);
+  padding: 24px 28px; margin-bottom: 20px;
+  box-shadow: var(--shadow); border-left: 4px solid var(--active-tab);
+}
+.card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card h3 .icon { font-size: 1.2em; }
+.card p, .card li { font-size: 0.92rem; line-height: 1.7; }
+.card ul, .card ol { padding-left: 20px; margin-top: 8px; }
+.card li { margin-bottom: 5px; }
+
+.card-flat {
+  background: var(--card-bg); border-radius: var(--radius);
+  padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-flat h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card-flat p, .card-flat li { font-size: 0.92rem; line-height: 1.7; }
+.card-flat ul, .card-flat ol { padding-left: 20px; margin-top: 8px; }
+.card-flat li { margin-bottom: 5px; }
+
+.formula-box {
+  background: #0d1b2a; color: #e2e8f0;
+  border-radius: 10px; padding: 18px 22px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem; line-height: 2; margin: 14px 0;
+}
+.formula-box .formula-title {
+  font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: #64748b; margin-bottom: 10px;
+}
+.formula-box .f-line { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.formula-box .f-eq { color: #7dd3fc; font-weight: 500; }
+.formula-box .f-note { font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: #94a3b8; }
+
+.alert {
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 16px;
+  font-size: 0.88rem; line-height: 1.6; display: flex; gap: 12px;
+}
+.alert-icon { font-size: 1.3em; flex-shrink: 0; margin-top: 1px; }
+.alert-info    { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.alert-warn    { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+.alert strong  { font-weight: 700; }
+
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+.resource-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card-bg); border-radius: 10px; padding: 14px 18px;
+  text-decoration: none; color: var(--text); box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s; border: 1px solid rgba(0,0,0,0.06);
+}
+.resource-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.resource-btn .r-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2em; flex-shrink: 0; }
+.resource-btn .r-text { font-size: 0.85rem; }
+.resource-btn .r-text strong { display: block; font-weight: 700; font-size: 0.9rem; }
+.resource-btn .r-text span { color: var(--muted); font-size: 0.78rem; }
+
+.accordion { margin-bottom: 12px; }
+.acc-btn {
+  width: 100%; text-align: left; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px;
+  font-family: 'Outfit', sans-serif; font-size: 0.93rem; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.15s;
+}
+.acc-btn:hover { background: #f1f5f9; }
+.acc-btn.open { border-radius: 8px 8px 0 0; border-bottom-color: transparent; }
+.acc-btn .acc-arrow { transition: transform 0.2s; font-size: 0.8em; color: var(--muted); }
+.acc-btn.open .acc-arrow { transform: rotate(180deg); }
+.acc-content {
+  display: none; border: 1px solid #e2e8f0; border-top: none;
+  border-radius: 0 0 8px 8px; padding: 18px 20px; background: #fff;
+  font-size: 0.91rem; line-height: 1.75;
+}
+.acc-content.open { display: block; }
+.acc-content ul { padding-left: 20px; }
+.acc-content li { margin-bottom: 6px; }
+
+.data-table {
+  width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 14px 0;
+  border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.data-table th { background: #1a2840; color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+.data-table td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+.topic-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+.topic-card {
+  border-radius: var(--radius); padding: 20px 22px; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s; box-shadow: var(--shadow); color: white;
+}
+.topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.topic-card .t-icon { font-size: 1.8em; margin-bottom: 10px; }
+.topic-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.topic-card p { font-size: 0.8rem; opacity: 0.85; line-height: 1.5; }
+.topic-card .tested-badge {
+  display: inline-block; font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 3px 8px; border-radius: 20px;
+  background: rgba(255,255,255,0.2); margin-top: 10px;
+}
+
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li input[type=checkbox] {
+  margin-top: 2px; width: 16px; height: 16px; accent-color: var(--active-tab);
+  flex-shrink: 0; cursor: pointer;
+}
+
+.eq-box {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+  padding: 12px 18px; margin: 8px 0; font-size: 0.92rem; line-height: 1.8;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li { counter-increment: step; display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+.steps li::before {
+  content: counter(step); min-width: 28px; height: 28px; border-radius: 50%;
+  background: var(--active-tab); color: white; font-weight: 700; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.steps li p { font-size: 0.91rem; line-height: 1.65; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.status-item { border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+.status-item.tested   { background: #f0fdf4; }
+.status-item .si-icon { font-size: 1.4em; }
+.status-item.tested .si-text { color: #15803d; font-size: 0.88rem; font-weight: 600; }
+
+.exam-part { border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; border-left: 5px solid; }
+.exam-part.mcq   { background: #eff6ff; border-color: #3b82f6; }
+.exam-part.short { background: #f0fdf4; border-color: #22c55e; }
+.exam-part.data  { background: #fef3c7; border-color: #f59e0b; }
+.exam-part h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.exam-part p  { font-size: 0.9rem; line-height: 1.65; }
+.exam-part ul { font-size: 0.9rem; line-height: 1.8; padding-left: 20px; margin-top: 8px; }
+.exam-part .marks-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700; background: rgba(0,0,0,0.08); margin-top: 8px;
+}
+
+/* bonding diagram boxes */
+.bonding-demo {
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  border-radius: 10px; padding: 16px 20px; margin: 10px 0;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.88rem; line-height: 2;
+}
+.bonding-demo .bd-title {
+  font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .status-grid { grid-template-columns: 1fr; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .topic-cards { grid-template-columns: 1fr 1fr; }
+  .content-area { padding: 20px 16px 50px; }
+  .hero { padding: 24px 22px; }
+  .hero h2 { font-size: 1.35rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-icon">⚛️</div>
+  <div class="header-text">
+    <h1>AY 2025–2026 Grade 9 Chemistry — End of Year Revision Guide</h1>
+    <p>MYP Year 4 · International School of Nanshan Shenzhen · Academic Year 2025–2026</p>
+  </div>
+</header>
+
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" style="--tab-color:var(--col-overview)" onclick="switchTab('overview',this)">
+    <span class="tab-dot"></span> Overview
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-atomic)" onclick="switchTab('atomic',this)">
+    <span class="tab-dot"></span> Atomic Structure
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-periodic)" onclick="switchTab('periodic',this)">
+    <span class="tab-dot"></span> Periodic Table
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-bonding)" onclick="switchTab('bonding',this)">
+    <span class="tab-dot"></span> Chemical Bonding
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-reactions)" onclick="switchTab('reactions',this)">
+    <span class="tab-dot"></span> Types of Reactions
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-exam)" onclick="switchTab('exam',this)">
+    <span class="tab-dot"></span> Exam Guide
+  </button>
+</nav>
+
+<main class="content-area">
+
+<!-- ════════ OVERVIEW ════════ -->
+<div class="tab-panel active" id="panel-overview" style="--active-tab:var(--col-overview)">
+  <div class="hero" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8)">
+    <h2>Welcome to your G9 Revision Guide 📚</h2>
+    <p>This guide covers all four units of MYP Grade 9 Chemistry. Every topic in the course appears in the End of Year exam, so revise all sections thoroughly. Use the tabs above to navigate.</p>
+  </div>
+
+  <div class="alert alert-success">
+    <span class="alert-icon">✅</span>
+    <div><strong>All four units are tested:</strong> Atomic Structure, the Periodic Table, Chemical Bonding, and Types of Reactions all appear in this year's EOY exam. There are no exclusions.</div>
+  </div>
+
+  <div class="card-flat">
+    <h3>🗺️ Topics at a Glance</h3>
+    <div class="topic-cards">
+      <div class="topic-card" data-tab="atomic" style="background:linear-gradient(135deg,#6d28d9,#4f46e5)">
+        <div class="t-icon">⚛️</div>
+        <h4>Atomic Structure</h4>
+        <p>Particles, nuclear symbols, isotopes, RAM, electron configuration, separation techniques</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="periodic" style="background:linear-gradient(135deg,#0f766e,#0891b2)">
+        <div class="t-icon">📊</div>
+        <h4>Periodic Table</h4>
+        <p>Groups, periods, Group 1, Group 17, Group 18, reactivity trends, electronegativity</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="bonding" style="background:linear-gradient(135deg,#b91c1c,#be185d)">
+        <div class="t-icon">🔗</div>
+        <h4>Chemical Bonding</h4>
+        <p>Ionic, covalent, metallic bonding; dot-and-cross diagrams; lattice structures; properties</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="reactions" style="background:linear-gradient(135deg,#b45309,#d97706)">
+        <div class="t-icon">⚗️</div>
+        <h4>Types of Reactions</h4>
+        <p>5 reaction types, naming compounds, state symbols, balancing equations</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-flat">
+    <h3>🔗 Resource Hub</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px">All resources by Mr Lee — open in a new tab.</p>
+    <div class="resource-grid">
+      <a href="https://cikgukimia.notion.site/grade9chemistry?v=1965c0dab82681a2b98a000c36a3ed96&source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#ede9fe">📚</div>
+        <div class="r-text"><strong>G9 Chemistry Notion</strong><span>Main course page</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/Grade-9-Tutorials-1965c0dab82681a8857de585116459d0?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#d1fae5">🎬</div>
+        <div class="r-text"><strong>G9 Tutorials</strong><span>Video solutions &amp; practice</span></div>
+      </a>
+      <a href="https://isnsz-my.sharepoint.com/:f:/p/samuel_lee/IgAX_OXqx6FEQJRARkzfwy9sAQCzTIDTlE_aZBRsZjw6TYU?e=lhP9Gc" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#dbeafe">📁</div>
+        <div class="r-text"><strong>Answer Key</strong><span>OneDrive folder</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ATOMIC STRUCTURE ════════ -->
+<div class="tab-panel" id="panel-atomic" style="--active-tab:var(--col-atomic)">
+  <div class="hero" style="background:linear-gradient(135deg,#4c1d95,#6d28d9)">
+    <h2>⚛️ Atomic Structure</h2>
+    <p>The foundation of everything in chemistry. Know your particles, master nuclear symbol notation, understand isotopes, and be fluent with electron configurations. This unit underpins all others.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">🔬</span> Sub-Atomic Particles</h3>
+    <table class="data-table">
+      <tr><th>Particle</th><th>Relative Charge</th><th>Relative Mass</th><th>Location</th></tr>
+      <tr><td><strong>Proton</strong></td><td style="color:#dc2626">+1</td><td>1</td><td>Nucleus</td></tr>
+      <tr><td><strong>Neutron</strong></td><td>0</td><td>1</td><td>Nucleus</td></tr>
+      <tr><td><strong>Electron</strong></td><td style="color:#2563eb">−1</td><td>~0 (negligible)</td><td>Shells outside nucleus</td></tr>
+    </table>
+    <div class="alert alert-info" style="margin-top:12px">
+      <span class="alert-icon">💡</span>
+      <div>In a <strong>neutral atom</strong>: number of protons = number of electrons. The atom has no overall charge because the positive protons and negative electrons cancel out exactly.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">🔢</span> Nuclear Symbol Notation</h3>
+    <div class="formula-box">
+      <div class="formula-title">Reading a nuclear symbol</div>
+      <div class="f-line"><span class="f-eq">ᴬZ X</span><span class="f-note">A = mass number (top), Z = atomic number (bottom), X = element symbol</span></div>
+      <div class="f-line"><span class="f-eq">Protons  = Z (atomic number)</span></div>
+      <div class="f-line"><span class="f-eq">Neutrons = A − Z</span></div>
+      <div class="f-line"><span class="f-eq">Electrons = Z (in neutral atom)</span></div>
+    </div>
+    <div class="eq-box">
+Example: ¹⁴₆C (Carbon-14)<br>
+Protons  = 6<br>
+Neutrons = 14 − 6 = 8<br>
+Electrons = 6 (neutral atom)<br><br>
+Example: ²⁸₁₄Si (Silicon-28)<br>
+Protons  = 14<br>
+Neutrons = 28 − 14 = 14<br>
+Electrons = 14
+    </div>
+    <div class="alert alert-warn">
+      <span class="alert-icon">⚠️</span>
+      <div><strong>Ions are different!</strong> A cation (e.g. Na⁺) has lost electrons; an anion (e.g. Cl⁻) has gained electrons. For an ion, electrons ≠ protons.<br>
+      Na⁺: protons = 11, electrons = 10 (lost 1)<br>
+      Cl⁻: protons = 17, electrons = 18 (gained 1)</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn open" onclick="toggleAcc(this)">
+      🔄 &nbsp;Isotopes and Relative Atomic Mass (RAM)
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content open">
+      <p style="margin-bottom:10px"><strong>Isotopes</strong> are atoms of the <em>same element</em> that have the <em>same number of protons</em> but a <em>different number of neutrons</em>. Hence, they have the same atomic number but different mass numbers.</p>
+      <ul>
+        <li><strong>Same chemical properties</strong> — same number of electrons, same electron configuration, same reactions.</li>
+        <li><strong>Different physical properties</strong> — different mass, slightly different density and melting point.</li>
+      </ul>
+      <div class="eq-box">
+Example: Carbon-12 and Carbon-14<br>
+Both have 6 protons (Z = 6) — same element, same group<br>
+¹²₆C has 6 neutrons; ¹⁴₆C has 8 neutrons<br>
+Same chemical behaviour; different mass
+      </div>
+      <div class="formula-box" style="margin-top:14px">
+        <div class="formula-title">Calculating Relative Atomic Mass (RAM)</div>
+        <div class="f-line"><span class="f-eq">RAM = Σ (isotope mass × % abundance) ÷ 100</span></div>
+      </div>
+      <div class="eq-box">
+Example: Chlorine has two isotopes: ³⁵Cl (75%) and ³⁷Cl (25%)<br>
+RAM = (35 × 75 + 37 × 25) ÷ 100<br>
+    = (2625 + 925) ÷ 100 = 3550 ÷ 100 = <strong>35.5</strong>
+      </div>
+      <div class="alert alert-info" style="margin-top:10px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Exam skill:</strong> Given a table of isotopes and abundances, you should be able to explain why two nuclei with the same number of protons but different neutrons represent isotopes of the same element, and calculate RAM from abundance data.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔵 &nbsp;Electron Configuration (2, 8, 8 Rule)
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px">Electrons occupy shells (energy levels) around the nucleus. Fill from the innermost shell outward:</p>
+      <ul>
+        <li>Shell 1: maximum <strong>2</strong> electrons</li>
+        <li>Shell 2: maximum <strong>8</strong> electrons</li>
+        <li>Shell 3: maximum <strong>8</strong> electrons (for Z = 1–20)</li>
+      </ul>
+      <table class="data-table" style="margin-top:14px">
+        <tr><th>Element</th><th>Z</th><th>Configuration</th><th>Group</th><th>Period</th></tr>
+        <tr><td>Hydrogen (H)</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Carbon (C)</td><td>6</td><td>2, 4</td><td>14/IV</td><td>2</td></tr>
+        <tr><td>Sodium (Na)</td><td>11</td><td>2, 8, 1</td><td>1</td><td>3</td></tr>
+        <tr><td>Chlorine (Cl)</td><td>17</td><td>2, 8, 7</td><td>17/VII</td><td>3</td></tr>
+        <tr><td>Calcium (Ca)</td><td>20</td><td>2, 8, 8, 2</td><td>2</td><td>4</td></tr>
+        <tr><td>Argon (Ar)</td><td>18</td><td>2, 8, 8</td><td>18/VIII</td><td>3</td></tr>
+      </table>
+      <div class="alert alert-warn" style="margin-top:12px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Key links:</strong> The <em>period number</em> = number of occupied shells. The <em>group number</em> = number of outer shell electrons (for main group elements). A <strong>full outer shell</strong> (2 or 8 electrons) = stable, unreactive — this is the noble gas configuration.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🧪 &nbsp;Elements, Compounds, and Mixtures
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th>Type</th><th>Definition</th><th>Example</th><th>Particle description</th></tr>
+        <tr><td><strong>Element</strong></td><td>One type of atom only</td><td>O₂, Fe, Cu</td><td>All atoms identical (same Z)</td></tr>
+        <tr><td><strong>Compound</strong></td><td>Two or more elements chemically joined in fixed ratio</td><td>H₂O, NaCl, CO₂</td><td>Molecules/formula units with fixed atom ratio</td></tr>
+        <tr><td><strong>Mixture</strong></td><td>Two or more substances physically combined, not chemically bonded</td><td>Air, seawater, alloys</td><td>Different particles randomly mixed</td></tr>
+      </table>
+      <div class="alert alert-info" style="margin-top:12px">
+        <span class="alert-icon">💡</span>
+        <div><strong>At the particle level:</strong> In a pure compound, every "unit" has the same atoms in the same ratio (e.g. every H₂O is always 2H + 1O). In a mixture, the ratio of different particles varies.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔍 &nbsp;Separation Techniques
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th>Technique</th><th>Separates</th><th>How it works</th></tr>
+        <tr><td><strong>Filtration</strong></td><td>Insoluble solid from liquid</td><td>Mixture poured through filter paper; solid stays, liquid (filtrate) passes through</td></tr>
+        <tr><td><strong>Evaporation</strong></td><td>Dissolved solid from solution</td><td>Heat the solution; water evaporates, leaving solid crystals behind</td></tr>
+        <tr><td><strong>Crystallisation</strong></td><td>Dissolved solid from solution (purer product)</td><td>Heat to concentrate, then cool slowly; large pure crystals form</td></tr>
+        <tr><td><strong>Simple distillation</strong></td><td>Liquid from dissolved solid</td><td>Heat solution; liquid boils, vapour condenses back to pure liquid in condenser</td></tr>
+        <tr><td><strong>Fractional distillation</strong></td><td>Two liquids with different boiling points</td><td>Fractionating column maintains temperature gradient; liquid with lower b.p. distils first</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      📜 &nbsp;History of the Atomic Model
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th>Scientist</th><th>Date</th><th>Model / Contribution</th></tr>
+        <tr><td><strong>Dalton</strong></td><td>1803</td><td>Solid, indivisible spheres; different elements have different masses</td></tr>
+        <tr><td><strong>Thomson</strong></td><td>1897</td><td>Plum pudding model: electrons embedded in a positive sphere (discovered the electron)</td></tr>
+        <tr><td><strong>Rutherford</strong></td><td>1911</td><td>Nuclear model: most of atom is empty space; dense positive nucleus at centre (gold foil experiment)</td></tr>
+        <tr><td><strong>Bohr</strong></td><td>1913</td><td>Planetary model: electrons orbit nucleus in fixed energy shells</td></tr>
+        <tr><td><strong>Chadwick</strong></td><td>1932</td><td>Discovered the neutron; completed the nuclear model</td></tr>
+      </table>
+      <p style="font-size:0.85rem;color:#64748b;margin-top:10px">Each model replaced the previous one when new experimental evidence could not be explained by the existing model. This is the Nature of Science: models change as evidence develops.</p>
+    </div>
+  </div>
+
+  <div class="card-flat" style="margin-top:20px">
+    <h3>✅ Atomic Structure — Self-Check</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"> I can state the charge, mass, and location of protons, neutrons, and electrons.</li>
+      <li><input type="checkbox"> Given a nuclear symbol, I can calculate the number of protons, neutrons, and electrons.</li>
+      <li><input type="checkbox"> I can calculate the number of particles in an ion (where electrons ≠ protons).</li>
+      <li><input type="checkbox"> I can define isotopes and explain why they have the same chemical properties.</li>
+      <li><input type="checkbox"> I can calculate relative atomic mass from isotope abundance data.</li>
+      <li><input type="checkbox"> I can draw electron configurations for any element Z = 1–20.</li>
+      <li><input type="checkbox"> I can identify which elements have a stable (full outer shell) electron configuration.</li>
+      <li><input type="checkbox"> I can distinguish between elements, compounds, and mixtures at the particle level.</li>
+      <li><input type="checkbox"> I can match each separation technique to the type of mixture it separates.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════ PERIODIC TABLE ════════ -->
+<div class="tab-panel" id="panel-periodic" style="--active-tab:var(--col-periodic)">
+  <div class="hero" style="background:linear-gradient(135deg,#0f766e,#0891b2)">
+    <h2>📊 The Periodic Table</h2>
+    <p>Know your groups, understand your trends, and always be ready to explain properties in terms of electron configuration. The data booklet gives you numerical values; your job is to interpret them.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">🗂️</span> Organisation of the Periodic Table</h3>
+    <ul>
+      <li>Elements are arranged in order of increasing <strong>atomic number (Z)</strong>.</li>
+      <li>A <strong>period</strong> = horizontal row. The period number = number of occupied electron shells.</li>
+      <li>A <strong>group</strong> = vertical column. The group number = number of outer shell electrons (main groups).</li>
+      <li><strong>Metals</strong> are on the left and centre; <strong>non-metals</strong> on the right; <strong>metalloids</strong> (semi-metals) along the staircase boundary.</li>
+    </ul>
+    <div class="alert alert-info" style="margin-top:12px">
+      <span class="alert-icon">💡</span>
+      <div>Elements in the same <strong>group</strong> have the same number of outer shell electrons — hence they have <strong>similar chemical properties</strong>. This is the key idea behind group behaviour.</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn open" onclick="toggleAcc(this)">
+      🔥 &nbsp;Group 1 — Alkali Metals
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content open">
+      <p><strong>Physical properties:</strong> soft (can be cut with a knife), low density (Li, Na, K float on water), low melting points compared to most metals. All have a shiny surface when freshly cut, which tarnishes quickly in air.</p>
+      <p style="margin-top:8px"><strong>Reaction with water:</strong></p>
+      <div class="eq-box">
+General: metal + water → metal hydroxide + hydrogen<br><br>
+2Li + 2H₂O → 2LiOH + H₂<br>
+2Na + 2H₂O → 2NaOH + H₂<br>
+2K + 2H₂O → 2KOH + H₂
+      </div>
+      <p style="margin-top:10px"><strong>Reactivity trend:</strong> Reactivity <strong>increases going DOWN</strong> Group 1.</p>
+      <ul>
+        <li>Going down: the outer electron is in a higher shell, further from the nucleus.</li>
+        <li>It is shielded by more inner electrons.</li>
+        <li>Hence, less energy is needed to remove it — the metal loses its electron more easily.</li>
+        <li>Li reacts slowly; Na fizzes vigorously; K bursts into a lilac flame.</li>
+      </ul>
+      <div class="alert alert-warn" style="margin-top:10px">
+        <span class="alert-icon">⚠️</span>
+        <div>Group 1 metals are stored under oil to prevent reaction with moisture and oxygen in the air.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🟡 &nbsp;Group 17 — Halogens
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p><strong>Physical properties:</strong> diatomic molecules (F₂, Cl₂, Br₂, I₂). State at room temperature:</p>
+      <table class="data-table" style="margin:10px 0">
+        <tr><th>Halogen</th><th>State at RTP</th><th>Colour</th></tr>
+        <tr><td>Fluorine (F₂)</td><td>Gas</td><td>Pale yellow</td></tr>
+        <tr><td>Chlorine (Cl₂)</td><td>Gas</td><td>Pale green/yellow</td></tr>
+        <tr><td>Bromine (Br₂)</td><td>Liquid</td><td>Orange-brown</td></tr>
+        <tr><td>Iodine (I₂)</td><td>Solid</td><td>Grey-black (purple vapour)</td></tr>
+      </table>
+      <p><strong>Reactivity trend:</strong> Reactivity <strong>decreases going DOWN</strong> Group 17.</p>
+      <ul>
+        <li>Going down: the outer shell is further from the nucleus, more shielded.</li>
+        <li>The atom attracts electrons less strongly — harder to gain an electron.</li>
+        <li>F is the most reactive non-metal; I is the least reactive halogen.</li>
+      </ul>
+      <p style="margin-top:8px"><strong>Displacement reactions:</strong> A more reactive halogen displaces a less reactive halogen from its salt in solution.</p>
+      <div class="eq-box">
+Cl₂(aq) + 2NaBr(aq) → 2NaCl(aq) + Br₂(aq)<br>
+(Cl₂ is more reactive than Br₂, so it displaces Br⁻)<br><br>
+Br₂(aq) + 2NaI(aq) → 2NaBr(aq) + I₂(aq)<br>
+(Br₂ displaces I⁻; Br₂ cannot displace Cl⁻ — less reactive than Cl₂)
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ⚪ &nbsp;Group 18 — Noble Gases
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <ul>
+        <li>Full outer shells: He has 2 electrons (full shell 1); all others have 8 outer electrons.</li>
+        <li>Extremely unreactive — no tendency to gain, lose, or share electrons.</li>
+        <li>All exist as single atoms (monatomic).</li>
+      </ul>
+      <table class="data-table" style="margin-top:10px">
+        <tr><th>Noble Gas</th><th>Use</th><th>Reason</th></tr>
+        <tr><td>Helium (He)</td><td>Balloons, airships</td><td>Very low density, non-flammable (unlike H₂)</td></tr>
+        <tr><td>Neon (Ne)</td><td>Advertising signs</td><td>Glows red-orange when electric current passed through</td></tr>
+        <tr><td>Argon (Ar)</td><td>Light bulbs, welding</td><td>Inert atmosphere prevents filament/metal from oxidising</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      📈 &nbsp;Electronegativity and Ionisation Energy
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px">These values are in your <strong>data booklet</strong>. You must be able to read and use them.</p>
+      <table class="data-table">
+        <tr><th>Property</th><th>Definition</th><th>Trend across period (→)</th><th>Trend down group (↓)</th></tr>
+        <tr>
+          <td><strong>Electronegativity</strong></td>
+          <td>How strongly an atom attracts electrons in a bond</td>
+          <td>Increases → (more protons, smaller atom)</td>
+          <td>Decreases ↓ (outer electrons further from nucleus)</td>
+        </tr>
+        <tr>
+          <td><strong>Ionisation energy</strong></td>
+          <td>Energy needed to remove one electron from a gaseous atom</td>
+          <td>Increases → (more nuclear charge holds electrons tighter)</td>
+          <td>Decreases ↓ (outer electrons further away, easier to remove)</td>
+        </tr>
+      </table>
+      <div class="alert alert-info" style="margin-top:12px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Data analysis skill:</strong> If you are given a table of element data, you should be able to state the trend and explain it in terms of electrons and nuclear attraction. Practice saying: "As [atomic number/position] increases, [property] increases/decreases because [electrons are further from/closer to nucleus / more/fewer protons attract electrons more/less strongly]."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-flat">
+    <h3>✅ Periodic Table — Self-Check</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"> I can explain what a period and a group represent in terms of electron configuration.</li>
+      <li><input type="checkbox"> I can explain why elements in the same group have similar chemical properties.</li>
+      <li><input type="checkbox"> I can write balanced equations for Group 1 metals reacting with water.</li>
+      <li><input type="checkbox"> I can explain the reactivity trend in Group 1 in terms of electron loss.</li>
+      <li><input type="checkbox"> I can explain the reactivity trend in Group 17 in terms of electron gain.</li>
+      <li><input type="checkbox"> I can predict and explain halogen displacement reactions.</li>
+      <li><input type="checkbox"> I can explain why Group 18 elements are unreactive in terms of electron configuration.</li>
+      <li><input type="checkbox"> I can read electronegativity and ionisation energy values from the data booklet and describe trends.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════ CHEMICAL BONDING ════════ -->
+<div class="tab-panel" id="panel-bonding" style="--active-tab:var(--col-bonding)">
+  <div class="hero" style="background:linear-gradient(135deg,#991b1b,#b91c1c)">
+    <h2>🔗 Chemical Bonding</h2>
+    <p>Drawing dot-and-cross diagrams is one of the most directly examined skills in this unit. Know all three bonding types, their structures, and be able to link structure to properties.</p>
+  </div>
+
+  <div class="alert alert-warn">
+    <span class="alert-icon">🎯</span>
+    <div><strong>Key exam skill — Dot-and-Cross Diagrams:</strong> You must be able to draw these confidently for both ionic and covalent compounds. Practise from scratch — do not just read through them. Cover the examples and redraw them from memory until they are automatic.</div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn open" onclick="toggleAcc(this)">
+      ⚡ &nbsp;Ionic Bonding
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content open">
+      <p style="margin-bottom:10px">Ionic bonding occurs between a <strong>metal and a non-metal</strong>. The metal <em>transfers</em> electrons to the non-metal, forming oppositely charged ions held together by strong electrostatic attraction.</p>
+      <ul style="margin-bottom:12px">
+        <li>Metal <strong>loses</strong> electrons → becomes a <strong>cation</strong> (positive ion)</li>
+        <li>Non-metal <strong>gains</strong> electrons → becomes an <strong>anion</strong> (negative ion)</li>
+        <li>Both ions achieve a <strong>full outer shell</strong> (noble gas configuration)</li>
+      </ul>
+
+      <div class="bonding-demo">
+        <div class="bd-title">Dot-and-cross: NaCl</div>
+        Na (2,8,1) transfers 1 electron to Cl (2,8,7)<br>
+        Na loses 1e⁻ → Na⁺ (2,8) — full outer shell<br>
+        Cl gains 1e⁻ → Cl⁻ (2,8,8) — full outer shell<br>
+        Draw: [Na]⁺  [×Cl×]⁻ (Cl surrounded by 8 electrons in outer shell, 4 pairs)
+      </div>
+      <div class="bonding-demo">
+        <div class="bd-title">Dot-and-cross: MgO</div>
+        Mg (2,8,2) transfers 2 electrons to O (2,6)<br>
+        Mg loses 2e⁻ → Mg²⁺ (2,8)<br>
+        O gains 2e⁻ → O²⁻ (2,8)<br>
+        Draw: [Mg]²⁺  [×O×]²⁻ (O with 8 electrons, shown as 4 pairs)
+      </div>
+      <div class="bonding-demo">
+        <div class="bd-title">Dot-and-cross: CaO (calcium oxide)</div>
+        Ca (2,8,8,2) transfers 2 electrons to O (2,6)<br>
+        Ca loses 2e⁻ → Ca²⁺ (2,8,8)<br>
+        O gains 2e⁻ → O²⁻ (2,8)<br>
+        Draw: [Ca]²⁺  [×O×]²⁻ (same layout as MgO, just different cation)
+      </div>
+      <div class="bonding-demo">
+        <div class="bd-title">Dot-and-cross: CaCl₂</div>
+        Ca (2,8,8,2) transfers 1 electron to EACH of two Cl atoms<br>
+        Ca → Ca²⁺ (2,8,8);<br>
+        Each Cl (2,8,7) → Cl⁻ (2,8,8)<br>
+        Draw: [Ca]²⁺ with TWO [×Cl×]⁻ ions around it
+      </div>
+
+      <p style="margin-top:14px"><strong>Giant Ionic Lattice:</strong> Ionic compounds form a giant, regular 3D lattice of alternating positive and negative ions. In NaCl, every Na⁺ is surrounded by 6 Cl⁻ and vice versa.</p>
+
+      <p style="margin-top:10px"><strong>Properties of ionic compounds:</strong></p>
+      <table class="data-table" style="margin-top:8px">
+        <tr><th>Property</th><th>Explanation</th></tr>
+        <tr><td>High melting/boiling point</td><td>Strong electrostatic forces between ions require a lot of energy to overcome</td></tr>
+        <tr><td>Conducts electricity when molten or dissolved</td><td>Ions are free to move and carry charge; solid cannot conduct (ions fixed in lattice)</td></tr>
+        <tr><td>Brittle</td><td>Layers shift under force — like charges align and repel, shattering the structure</td></tr>
+        <tr><td>Often soluble in water</td><td>Water molecules pull ions away from the lattice</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🤝 &nbsp;Covalent Bonding
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px">Covalent bonding occurs between <strong>non-metals</strong>. Atoms <em>share</em> electron pairs so that each atom achieves a full outer shell. Each shared pair = one covalent bond.</p>
+
+      <div class="bonding-demo">
+        <div class="bd-title">Key dot-and-cross diagrams — practise ALL of these</div>
+        H₂: 1 shared pair (single bond). Each H shares 1 electron → both get 2 (full shell 1)<br><br>
+        HCl: 1 shared pair. H gets 2; Cl gets 8. Cl has 3 lone pairs in outer shell.<br><br>
+        H₂O: 2 shared pairs. O shares 2 electrons (one with each H). O has 2 lone pairs.<br><br>
+        NH₃: 3 shared pairs. N shares 3 electrons (one with each H). N has 1 lone pair.<br><br>
+        CH₄: 4 shared pairs. C shares 4 electrons (one with each H). No lone pairs on C.<br><br>
+        O₂: 2 shared pairs = DOUBLE bond. Each O shares 2 electrons. Each O has 2 lone pairs.<br><br>
+        N₂: 3 shared pairs = TRIPLE bond. Each N shares 3 electrons. Each N has 1 lone pair.<br><br>
+        CO₂: 2 double bonds. C shares 2 electrons with each O. Each O has 2 lone pairs. Linear molecule.
+      </div>
+
+      <div class="alert alert-warn" style="margin-top:12px">
+        <span class="alert-icon">✏️</span>
+        <div><strong>Drawing rules:</strong> Use dots (·) for electrons from one atom and crosses (×) for electrons from the other atom. Show ALL electrons in the outer shell — both shared pairs AND lone pairs. Do not show inner shells.</div>
+      </div>
+
+      <p style="margin-top:12px"><strong>Properties of simple molecular substances:</strong></p>
+      <table class="data-table" style="margin-top:8px">
+        <tr><th>Property</th><th>Explanation</th></tr>
+        <tr><td>Low melting/boiling point</td><td>Weak intermolecular forces between molecules; easy to overcome — NOT the covalent bonds</td></tr>
+        <tr><td>Does not conduct electricity</td><td>No free charged particles (no ions, no free electrons)</td></tr>
+        <tr><td>Often insoluble in water (or forms non-conducting solutions)</td><td>No ions present</td></tr>
+      </table>
+      <p style="font-size:0.85rem;color:#64748b;margin-top:8px">Note: larger molecules have stronger intermolecular forces and higher melting points (e.g. iodine vs hydrogen).</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      💎 &nbsp;Giant Covalent Structures
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th></th><th>Diamond</th><th>Graphite</th></tr>
+        <tr><td><strong>Structure</strong></td><td>Each C bonded to 4 others in 3D tetrahedral network</td><td>Layers of hexagonal rings; each C bonded to 3 others; 1 delocalised electron per C</td></tr>
+        <tr><td><strong>Hardness</strong></td><td>Extremely hard (hardest natural substance)</td><td>Soft and slippery (layers slide over each other)</td></tr>
+        <tr><td><strong>Melting point</strong></td><td>Very high (strong covalent bonds throughout)</td><td>Very high (strong bonds within layers)</td></tr>
+        <tr><td><strong>Electrical conductivity</strong></td><td>Does not conduct (no free electrons)</td><td>Conducts electricity (delocalised electrons can move)</td></tr>
+        <tr><td><strong>Uses</strong></td><td>Cutting tools, jewellery</td><td>Electrodes, lubricant, pencil cores</td></tr>
+      </table>
+      <div class="alert alert-info" style="margin-top:12px">
+        <span class="alert-icon">💡</span>
+        <div>Both diamond and graphite have very high melting points because you must break strong covalent bonds, not just overcome weak intermolecular forces. This distinguishes them from simple molecular covalent substances.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔩 &nbsp;Metallic Bonding and Alloys
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p><strong>Metallic bonding:</strong> positive metal ions (cations) arranged in a regular lattice, surrounded by a "sea" of delocalised (free-moving) electrons. The metallic bond is the electrostatic attraction between the positive ions and the negative electrons.</p>
+      <table class="data-table" style="margin-top:12px">
+        <tr><th>Property</th><th>Explanation in terms of metallic bonding</th></tr>
+        <tr><td>Good conductor of electricity</td><td>Delocalised electrons can move freely and carry charge</td></tr>
+        <tr><td>Good conductor of heat</td><td>Free electrons transfer kinetic energy quickly</td></tr>
+        <tr><td>Malleable and ductile</td><td>Layers of ions can slide over each other without breaking bonds (electrons adjust)</td></tr>
+        <tr><td>High melting/boiling point</td><td>Strong electrostatic attraction between ions and electrons requires a lot of energy to overcome</td></tr>
+        <tr><td>Shiny surface</td><td>Delocalised electrons reflect light</td></tr>
+      </table>
+      <p style="margin-top:12px"><strong>Alloys:</strong> mixtures of two or more metals (or metal + non-metal). The atoms of different sizes disrupt the regular layers of the metal lattice, making it harder for layers to slide — hence alloys are harder and stronger than pure metals.</p>
+    </div>
+  </div>
+
+  <div class="card-flat">
+    <h3>✅ Chemical Bonding — Self-Check</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"> I can draw dot-and-cross diagrams for ionic compounds: NaCl, MgO, CaO, CaCl₂.</li>
+      <li><input type="checkbox"> I can draw a simplified ionic lattice structure for NaCl using + and − symbols.</li>
+      <li><input type="checkbox"> I can explain properties of ionic compounds in terms of ions and electrostatic forces.</li>
+      <li><input type="checkbox"> I can draw dot-and-cross diagrams for: H₂, HCl, H₂O, NH₃, CH₄, O₂, N₂, CO₂.</li>
+      <li><input type="checkbox"> I can identify single, double, and triple bonds from dot-and-cross diagrams.</li>
+      <li><input type="checkbox"> I can explain why simple molecular substances have low melting points (intermolecular forces, not covalent bonds).</li>
+      <li><input type="checkbox"> I can compare diamond and graphite in terms of structure, hardness, conductivity, and uses.</li>
+      <li><input type="checkbox"> I can describe metallic bonding and explain metal properties in terms of delocalised electrons.</li>
+      <li><input type="checkbox"> I can explain why alloys are harder than pure metals.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════ TYPES OF REACTIONS ════════ -->
+<div class="tab-panel" id="panel-reactions" style="--active-tab:var(--col-reactions)">
+  <div class="hero" style="background:linear-gradient(135deg,#92400e,#b45309)">
+    <h2>⚗️ Types of Reactions</h2>
+    <p>Know all five reaction types, name compounds correctly (including transition metals and polyatomic ions), and practise balancing equations systematically. This unit ties everything together.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">📍</span> State Symbols</h3>
+    <table class="data-table">
+      <tr><th>Symbol</th><th>State</th><th>Example</th></tr>
+      <tr><td><strong>(s)</strong></td><td>Solid</td><td>NaCl(s), Fe(s)</td></tr>
+      <tr><td><strong>(l)</strong></td><td>Liquid</td><td>H₂O(l), Br₂(l)</td></tr>
+      <tr><td><strong>(g)</strong></td><td>Gas</td><td>CO₂(g), O₂(g)</td></tr>
+      <tr><td><strong>(aq)</strong></td><td>Aqueous (dissolved in water)</td><td>NaCl(aq), HCl(aq)</td></tr>
+    </table>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn open" onclick="toggleAcc(this)">
+      🔢 &nbsp;The Five Reaction Types
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content open">
+      <table class="data-table">
+        <tr><th>#</th><th>Type</th><th>Pattern</th><th>Example</th></tr>
+        <tr>
+          <td>1</td>
+          <td><strong>Synthesis (Combination)</strong></td>
+          <td>A + B → AB (two or more → one)</td>
+          <td>2Mg + O₂ → 2MgO<br>N₂ + 3H₂ → 2NH₃</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Decomposition</strong></td>
+          <td>AB → A + B (one → two or more)</td>
+          <td>CaCO₃ → CaO + CO₂<br>2H₂O₂ → 2H₂O + O₂</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Combustion</strong></td>
+          <td>Fuel + O₂ → CO₂ + H₂O</td>
+          <td>CH₄ + 2O₂ → CO₂ + 2H₂O<br>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Single Displacement</strong></td>
+          <td>A + BC → AC + B<br>(one element replaces another)</td>
+          <td>Zn + CuSO₄ → ZnSO₄ + Cu<br>Mg + 2HCl → MgCl₂ + H₂</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Double Displacement (Precipitation)</strong></td>
+          <td>AB + CD → AD + CB<br>(ions swap partners)</td>
+          <td>NaCl + AgNO₃ → AgCl↓ + NaNO₃<br>BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl</td>
+        </tr>
+      </table>
+      <div class="alert alert-info" style="margin-top:12px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>How to identify the type:</strong> Count the reactants and products, and look at what happens to the elements. Decomposition always has ONE reactant. Combustion always involves O₂ as a reactant producing CO₂ and H₂O. For single vs double displacement, check whether one or two elements are swapping positions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🏷️ &nbsp;Naming Chemical Compounds
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px"><strong>Ionic compounds:</strong> metal name + non-metal name (with -ide suffix for binary compounds).</p>
+      <table class="data-table">
+        <tr><th>Formula</th><th>Name</th><th>Note</th></tr>
+        <tr><td>NaCl</td><td>Sodium chloride</td><td>Na is always +1</td></tr>
+        <tr><td>MgO</td><td>Magnesium oxide</td><td>Mg is always +2</td></tr>
+        <tr><td>FeCl₂</td><td>Iron(II) chloride</td><td>Roman numeral needed — Fe has variable charge</td></tr>
+        <tr><td>FeCl₃</td><td>Iron(III) chloride</td><td>2 × Cl (−1) balanced by Fe(+3) charge</td></tr>
+        <tr><td>CuO</td><td>Copper(II) oxide</td><td>Cu has variable charge — must specify</td></tr>
+        <tr><td>Cu₂O</td><td>Copper(I) oxide</td><td>Two Cu share one O²⁻ → each Cu is +1</td></tr>
+        <tr><td>CuSO₄</td><td>Copper(II) sulfate</td><td>SO₄²⁻, so Cu must be +2</td></tr>
+      </table>
+
+      <p style="margin-top:14px"><strong>Polyatomic ions — must memorise these:</strong></p>
+      <table class="data-table">
+        <tr><th>Name</th><th>Formula</th><th>Charge</th></tr>
+        <tr><td>Sulfate</td><td>SO₄</td><td>2−</td></tr>
+        <tr><td>Carbonate</td><td>CO₃</td><td>2−</td></tr>
+        <tr><td>Nitrate</td><td>NO₃</td><td>1−</td></tr>
+        <tr><td>Hydroxide</td><td>OH</td><td>1−</td></tr>
+        <tr><td>Ammonium</td><td>NH₄</td><td>1+</td></tr>
+      </table>
+
+      <div class="alert alert-warn" style="margin-top:12px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Working backwards from a formula:</strong> Given X(NO₃)₂, the charge on NO₃⁻ is −1, and there are 2 of them, so the total negative charge is −2. Hence X must be +2. Elements with a 2+ charge include Mg, Ca, Cu(II), Fe(II), Zn. Not Al (+3), not Na (+1), not Ar (noble gas — does not form ions).</div>
+      </div>
+
+      <p style="margin-top:14px"><strong>Covalent compounds — use Greek prefixes:</strong></p>
+      <table class="data-table">
+        <tr><th>Number</th><th>Prefix</th><th>Example</th></tr>
+        <tr><td>1</td><td>mono-</td><td>CO = carbon monoxide</td></tr>
+        <tr><td>2</td><td>di-</td><td>CO₂ = carbon dioxide</td></tr>
+        <tr><td>3</td><td>tri-</td><td>PCl₃ = phosphorus trichloride</td></tr>
+        <tr><td>4</td><td>tetra-</td><td>CCl₄ = carbon tetrachloride</td></tr>
+        <tr><td>5</td><td>penta-</td><td>PCl₅ = phosphorus pentachloride</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ⚖️ &nbsp;Balancing Chemical Equations
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:8px">The law of conservation of mass states that atoms are neither created nor destroyed in a reaction. Hence, the number of each type of atom must be equal on both sides of the equation. You balance by changing <strong>coefficients only</strong> — never change subscripts.</p>
+      <ol class="steps">
+        <li><p>Write the unbalanced equation with correct formulas.</p></li>
+        <li><p>Count atoms of each element on both sides.</p></li>
+        <li><p>Adjust coefficients to balance one element at a time. Balance metals first, then non-metals, then hydrogen, then oxygen.</p></li>
+        <li><p>Verify: re-count all atoms. Check the equation is fully balanced.</p></li>
+      </ol>
+      <div class="eq-box">
+Example: Balancing CaCO₃ → CaO + CO₂<br>
+Left: Ca=1, C=1, O=3 | Right: Ca=1, C=1, O=3 ✓ Already balanced<br><br>
+Example: Balancing Al + O₂ → Al₂O₃<br>
+Step 1: 4Al + 3O₂ → 2Al₂O₃<br>
+Check: Left: Al=4, O=6 | Right: Al=4, O=6 ✓
+      </div>
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠️</span>
+        <div>When balancing equations with polyatomic ions (e.g. NO₃⁻, SO₄²⁻): if the polyatomic ion appears unchanged on both sides, treat it as a unit and balance the unit, not the individual atoms. This is much faster.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-flat">
+    <h3>✅ Types of Reactions — Self-Check</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"> I can correctly use all four state symbols (s), (l), (g), (aq).</li>
+      <li><input type="checkbox"> I can identify all five reaction types from a given equation.</li>
+      <li><input type="checkbox"> I can write and balance equations for combustion of simple hydrocarbons.</li>
+      <li><input type="checkbox"> I can name binary ionic compounds, including those with transition metals (Roman numerals).</li>
+      <li><input type="checkbox"> I can name compounds containing polyatomic ions (sulfate, carbonate, nitrate, hydroxide, ammonium).</li>
+      <li><input type="checkbox"> I can name simple covalent compounds using Greek prefixes.</li>
+      <li><input type="checkbox"> Given a formula like X(NO₃)₂, I can determine the charge and identity of X.</li>
+      <li><input type="checkbox"> I can balance chemical equations by adjusting coefficients only.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════ EXAM GUIDE ════════ -->
+<div class="tab-panel" id="panel-exam" style="--active-tab:var(--col-exam)">
+  <div class="hero" style="background:linear-gradient(135deg,#14532d,#166534)">
+    <h2>📝 End of Year Exam Guide</h2>
+    <p>MYP Science 4 — Criterion A Assessment. Here is everything you need to know about the format, structure, and what to expect on exam day.</p>
+  </div>
+
+  <div class="card-flat">
+    <h3>📋 Exam at a Glance</h3>
+    <table class="data-table">
+      <tr><th>Item</th><th>Detail</th></tr>
+      <tr><td>Assessment</td><td>MYP Sciences Criterion A: Knowing &amp; Understanding</td></tr>
+      <tr><td>Duration</td><td>Approximately 1 period (~60 minutes)</td></tr>
+      <tr><td><strong>Total marks</strong></td><td><strong>15 marks</strong></td></tr>
+      <tr><td>Materials provided</td><td>✅ Data booklet</td></tr>
+      <tr><td>Calculator</td><td>✅ Scientific calculator permitted</td></tr>
+      <tr><td>Answer format</td><td>Write answers directly in the exam booklet</td></tr>
+      <tr><td>Number of parts</td><td>3 parts (Part I, Part II, Part III)</td></tr>
+      <tr><td>Topics tested</td><td>All four units — Atomic Structure, Periodic Table, Chemical Bonding, Types of Reactions</td></tr>
+    </table>
+  </div>
+
+  <div class="card-flat">
+    <h3>📊 Marks Breakdown by Part</h3>
+    <div style="margin:16px 0 8px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <div style="flex:0 0 150px;font-size:0.85rem;font-weight:600">Part I — MCQ</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:20px;height:22px;overflow:hidden">
+          <div style="width:40%;background:#3b82f6;height:100%;border-radius:20px;display:flex;align-items:center;padding-left:10px">
+            <span style="color:white;font-size:0.75rem;font-weight:700">6 marks</span>
+          </div>
+        </div>
+        <div style="flex:0 0 60px;font-size:0.85rem;color:#64748b;text-align:right">40%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <div style="flex:0 0 150px;font-size:0.85rem;font-weight:600">Part II — Short Answer</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:20px;height:22px;overflow:hidden">
+          <div style="width:47%;background:#22c55e;height:100%;border-radius:20px;display:flex;align-items:center;padding-left:10px">
+            <span style="color:white;font-size:0.75rem;font-weight:700">7 marks</span>
+          </div>
+        </div>
+        <div style="flex:0 0 60px;font-size:0.85rem;color:#64748b;text-align:right">47%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="flex:0 0 150px;font-size:0.85rem;font-weight:600">Part III — Data Analysis</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:20px;height:22px;overflow:hidden">
+          <div style="width:13%;background:#f59e0b;height:100%;border-radius:20px;display:flex;align-items:center;padding-left:10px">
+            <span style="color:white;font-size:0.75rem;font-weight:700">2</span>
+          </div>
+        </div>
+        <div style="flex:0 0 60px;font-size:0.85rem;color:#64748b;text-align:right">13%</div>
+      </div>
+    </div>
+    <p style="font-size:0.83rem;color:#64748b;margin-top:10px">Part II carries the most marks, so make sure your short answer and diagram responses are precise and complete. Dot-and-cross diagrams must be drawn accurately to score.</p>
+  </div>
+
+  <div class="card-flat">
+    <h3>📌 All Topics Are Tested</h3>
+    <div class="status-grid">
+      <div class="status-item tested"><span class="si-icon">✅</span><span class="si-text">Atomic Structure</span></div>
+      <div class="status-item tested"><span class="si-icon">✅</span><span class="si-text">The Periodic Table</span></div>
+      <div class="status-item tested"><span class="si-icon">✅</span><span class="si-text">Chemical Bonding</span></div>
+      <div class="status-item tested"><span class="si-icon">✅</span><span class="si-text">Types of Reactions</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.05rem;font-weight:700;margin:28px 0 6px">📂 Paper Structure — Explained</h3>
+  <p style="font-size:0.88rem;color:#64748b;margin-bottom:18px">Three parts, three different question types. Know what each one asks of you before you sit down.</p>
+
+  <div class="exam-part mcq">
+    <h4>Part I — Multiple Choice Questions (MCQ) &nbsp; Q1–Q6 &nbsp;|&nbsp; 6 marks</h4>
+    <div style="background:rgba(59,130,246,0.08);border-radius:8px;padding:14px 16px;margin:12px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What is a Multiple Choice Question?</p>
+      <p>A Multiple Choice Question gives you a question or incomplete statement followed by <strong>four options numbered (1), (2), (3), (4)</strong>. Only one is correct. You select the number of the correct answer and write it clearly in the answer box.</p>
+    </div>
+    <p style="margin-top:10px"><strong>What it looks like:</strong></p>
+    <div class="eq-box" style="font-family:'Outfit',sans-serif;font-size:0.88rem;line-height:1.9">
+      <em>Which of the following describes an isotope?</em><br>
+      (1) Same atomic number, same mass number<br>
+      (2) Same atomic number, different mass number &nbsp; ← write <strong>(2)</strong><br>
+      (3) Different atomic number, same mass number<br>
+      (4) Different atomic number, different mass number
+    </div>
+    <p style="margin-top:10px"><strong>Strategy:</strong></p>
+    <ul>
+      <li>Read all four options before committing — eliminate what you know is wrong.</li>
+      <li>Each MCQ is worth <strong>1 mark</strong>. There is <strong>no penalty</strong> for a wrong answer. Always attempt every question.</li>
+      <li>Do not spend more than 1–2 minutes on any single MCQ.</li>
+    </ul>
+    <span class="marks-badge" style="background:#dbeafe;color:#1e40af">6 questions × 1 mark = 6 marks</span>
+  </div>
+
+  <div class="exam-part short">
+    <h4>Part II — Structured Short Answer &nbsp; Q7–Q9 &nbsp;|&nbsp; 7 marks</h4>
+    <div style="background:rgba(34,197,94,0.08);border-radius:8px;padding:14px 16px;margin:12px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What are Structured Short Answer Questions?</p>
+      <p>These questions give you a <strong>diagram, data, or scenario</strong> and ask you to apply your knowledge in specific ways — identifying elements, determining values, explaining concepts, or drawing diagrams. Each sub-part is worth a fixed number of marks shown as <strong>[1]</strong>.</p>
+    </div>
+    <p style="margin-top:10px"><strong>What it looks like:</strong></p>
+    <div class="eq-box" style="font-family:'Outfit',sans-serif;font-size:0.88rem;line-height:1.9">
+      <em>[A diagram of atomic nuclei is shown]</em><br>
+      <em>Q7 (a) &nbsp; Identify the element represented by nucleus 1. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1]</em><br>
+      _______________________________________________<br>
+      <em>Q7 (b) &nbsp; Determine the mass number of nucleus 2. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1]</em><br>
+      _______________________________________________
+    </div>
+    <p style="margin-top:10px"><strong>Drawing questions (diagram sub-parts):</strong></p>
+    <ul>
+      <li>Use dots and crosses clearly. Show ALL electrons in the outer shell — shared pairs AND lone pairs.</li>
+      <li>For ionic diagrams: show the charge on each ion (e.g. Na⁺, Cl⁻). Use square brackets around the ion.</li>
+      <li>For lattice structures: draw at least a 3×3 arrangement of + and − symbols in the correct alternating pattern.</li>
+      <li>Marks are awarded for accuracy — a sloppy, unclear diagram may lose marks even if the idea is right.</li>
+    </ul>
+    <span class="marks-badge" style="background:#dcfce7;color:#14532d">Structured sub-parts — [1] per correct response</span>
+  </div>
+
+  <div class="exam-part data">
+    <h4>Part III — Data Analysis &nbsp; Q10 &nbsp;|&nbsp; 2 marks</h4>
+    <div style="background:rgba(245,158,11,0.08);border-radius:8px;padding:14px 16px;margin:12px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What is a Data Analysis Question?</p>
+      <p>You are given a <strong>table, graph, or data set about elements</strong> that you have not seen before. You must read the data, identify patterns and trends, and explain them using your chemistry knowledge — particularly in terms of <strong>electron configuration and periodic trends</strong>. You are not expected to have memorised the specific data; the skill is in interpreting it.</p>
+    </div>
+    <p style="margin-top:10px"><strong>How to answer:</strong></p>
+    <ul>
+      <li>Read the data carefully before answering — identify what the table/graph is showing.</li>
+      <li>When asked to <strong>explain</strong> a trend in terms of electrons, always mention: number of outer shell electrons, electron configuration, or ease of gaining/losing electrons.</li>
+      <li>When asked to <strong>state</strong> a trend: say the direction clearly — "increases," "decreases," or "remains constant" — and specify which variable is changing.</li>
+      <li>One mark per distinct correct point. Be concise and specific.</li>
+    </ul>
+    <span class="marks-badge" style="background:#fef3c7;color:#92400e">2 sub-parts × 1 mark = 2 marks</span>
+  </div>
+
+  <div class="card-flat" style="margin-top:20px">
+    <h3>✅ Exam Day Tips</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"> Use your data booklet for Aᵣ values, electronegativity, and ionisation energies — you do not need to memorise these numbers.</li>
+      <li><input type="checkbox"> For MCQ: read all four options. Eliminate what is clearly wrong before choosing.</li>
+      <li><input type="checkbox"> For dot-and-cross diagrams: count electrons before you draw. Each outer shell must total 8 (or 2 for shell 1).</li>
+      <li><input type="checkbox"> For ionic diagrams: write the charge on every ion. Do not forget the square brackets.</li>
+      <li><input type="checkbox"> For "explain in terms of electrons" questions: use the words "electrons," "outer shell," "nuclear attraction," or "electron configuration."</li>
+      <li><input type="checkbox"> For "state a trend" questions: say the direction clearly and link it to a specific variable.</li>
+      <li><input type="checkbox"> Check your balanced equations: count every atom on both sides.</li>
+      <li><input type="checkbox"> For ion charge questions: use the charge on the polyatomic ion and the subscript to work backwards to the metal charge.</li>
+      <li><input type="checkbox"> Manage your time: Part II has the most marks — budget at least 30 minutes for it.</li>
+    </ul>
+  </div>
+
+  <div class="card-flat">
+    <h3>🔗 Last-Minute Resources</h3>
+    <div class="resource-grid">
+      <a href="https://cikgukimia.notion.site/grade9chemistry?v=1965c0dab82681a2b98a000c36a3ed96&source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#ede9fe">📚</div>
+        <div class="r-text"><strong>G9 Chemistry Notion</strong><span>Main course page</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/Grade-9-Tutorials-1965c0dab82681a8857de585116459d0?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#d1fae5">🎬</div>
+        <div class="r-text"><strong>G9 Tutorials</strong><span>Video solutions</span></div>
+      </a>
+      <a href="https://isnsz-my.sharepoint.com/:f:/p/samuel_lee/IgAX_OXqx6FEQJRARkzfwy9sAQCzTIDTlE_aZBRsZjw6TYU?e=lhP9Gc" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#dbeafe">📁</div>
+        <div class="r-text"><strong>Answer Key</strong><span>OneDrive</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop - 60, behavior: 'smooth' });
+}
+
+function toggleAcc(btn) {
+  const content = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  const parent = btn.closest('.card-flat, .tab-panel');
+  if (parent) {
+    parent.querySelectorAll('.acc-btn.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+  }
+  if (!isOpen) {
+    btn.classList.add('open');
+    content.classList.add('open');
+  }
+}
+
+document.querySelectorAll('.topic-card[data-tab]').forEach(card => {
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function() {
+    const tabId = this.dataset.tab;
+    if (!tabId) return;
+    const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+    switchTab(tabId, btn);
+  });
+});
+</script>
+
+</body>
+</html>

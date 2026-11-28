@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry IA: Statistics Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--surface:#fff;--surface2:#f7f5f0;--border:#e0dbd2;--border-lt:#eeebe4;--txt:#2b2924;--body:#3d3a33;--muted:#7a756b;--accent:#1b6b42;--accent-s:#e4f0e9;--accent-d:#134e30;--blue:#2c5f8a;--blue-bg:#edf3f8;--orange:#b8700a;--orange-bg:#fdf5e8;--red:#9e3a3a;--red-bg:#fdf0f0;--purple:#5c4b8a;--purple-bg:#f0edf6;--yellow-bg:#fff8e1;--yellow-bdr:#e6d490;--radius:10px;--shadow:0 1px 3px rgba(0,0,0,.05)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+@media print{body{background:#fff;font-size:9pt;line-height:1.4}.top-bar,.calc-box,.flow-box button{display:none!important}.content{max-width:100%;padding:0}.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}.card.collapsed .card-body{display:block!important}.flow-box{break-inside:avoid}}
+.top-bar{background:#2c3e50;color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top-bar-inner{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+.top-bar-left{display:flex;align-items:center;gap:10px}
+.top-bar-icon{width:30px;height:30px;background:rgba(255,255,255,.12);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.top-bar-icon svg{width:16px;height:16px}
+.top-bar h1{font-size:.9rem;font-weight:700}.top-bar .sub{font-size:.72rem;opacity:.7}
+.tb-btn{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;transition:.15s}
+.tb-btn:hover{background:rgba(255,255,255,.2)}.tb-btn svg{width:14px;height:14px}
+.content{max-width:920px;margin:0 auto;padding:24px 24px 60px}
+.hero{padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.hero h1{font-family:'Newsreader',serif;font-size:1.85rem;font-weight:700;color:var(--txt);letter-spacing:-.03em;line-height:1.2;margin-bottom:8px}
+.hero p{font-size:.92rem;color:var(--muted);max-width:700px}
+.hero-tags{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hero-tag{font-size:.73rem;font-weight:600;padding:4px 12px;border-radius:20px}
+.hero-tag.green{background:var(--accent-s);color:var(--accent-d)}.hero-tag.blue{background:var(--blue-bg);color:var(--blue)}.hero-tag.orange{background:var(--orange-bg);color:var(--orange)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.card-hdr{padding:16px 22px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border-lt);transition:.12s}
+.card-hdr:hover{background:#fdfcf9}
+.card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.05rem;font-weight:700;font-family:'Newsreader',serif}
+.card-title-g{flex:1}.card-title{font-family:'Newsreader',serif;font-size:1.1rem;font-weight:700;color:var(--txt)}.card-sub{font-size:.76rem;color:var(--muted);margin-top:1px}
+.card-chev{width:18px;height:18px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.card.collapsed .card-chev{transform:rotate(-90deg)}.card.collapsed .card-body{display:none}
+.card-body{padding:22px}
+h3.sec{font-family:'Newsreader',serif;font-size:1.02rem;font-weight:700;color:var(--txt);margin:22px 0 8px}h3.sec:first-child{margin-top:0}
+p.b,li.b{font-size:.86rem;line-height:1.7;color:var(--body)}ul.bl,ol.bl{padding-left:20px;margin-top:4px}li.b{margin-bottom:4px}
+.box{border-radius:8px;padding:14px 18px;margin:12px 0;font-size:.84rem;line-height:1.6}
+.box.formula{background:var(--blue-bg);border:1px solid #b3c9dc}.box.formula .lbl{color:var(--blue)}
+.box.warn{background:var(--yellow-bg);border:1px solid var(--yellow-bdr)}.box.warn .lbl{color:#8a7330}
+.box.good{background:var(--accent-s);border:1px solid #b3d6c2}.box.good .lbl{color:var(--accent)}
+.box.bad{background:var(--red-bg);border:1px solid #e0bfbf}.box.bad .lbl{color:var(--red)}
+.box.hl{background:var(--purple-bg);border:1px solid #c4b8dc}.box.hl .lbl{color:var(--purple)}
+.box.orange{background:var(--orange-bg);border:1px solid #e0c89e}.box.orange .lbl{color:var(--orange)}
+.lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+code,.code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:rgba(0,0,0,.06);padding:2px 6px;border-radius:3px}
+.eq-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:12px 0}
+.eq-table th{background:var(--surface2);font-weight:600;text-align:left;padding:8px 12px;border:1px solid var(--border)}
+.eq-table td{padding:8px 12px;border:1px solid var(--border);vertical-align:top}
+.eq-table tr:hover{background:#fdfcf9}
+.step{background:var(--surface2);border:1px solid var(--border-lt);border-radius:8px;padding:14px 18px;margin:10px 0}
+.step-num{font-family:'Newsreader',serif;font-size:.9rem;font-weight:700;color:var(--accent);margin-bottom:4px}
+.step p{font-size:.84rem}
+.calc-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0}
+.calc-box h4{font-family:'Newsreader',serif;font-size:.95rem;font-weight:700;margin-bottom:10px;color:var(--txt)}
+.calc-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.calc-row label{font-size:.8rem;font-weight:600;width:200px;flex-shrink:0;color:var(--body)}
+.calc-row input,.calc-row textarea{font-family:'JetBrains Mono',monospace;font-size:.84rem;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--txt);outline:none;transition:.15s}
+.calc-row input:focus,.calc-row textarea:focus{border-color:var(--accent)}
+.calc-row input{width:300px}.calc-row textarea{width:300px;height:60px;resize:vertical}
+.calc-btn{font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer;margin-top:6px}
+.calc-btn:hover{background:var(--accent-d)}
+.calc-result{margin-top:12px;padding:12px 16px;background:var(--accent-s);border-radius:8px;font-size:.84rem;color:var(--accent-d);min-height:40px;line-height:1.6}
+hr.sep{border:none;border-top:1px solid var(--border);margin:22px 0}
+/* FLOWCHART */
+.flow-box{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:24px;margin:16px 0;text-align:center}
+.flow-q{font-family:'Newsreader',serif;font-size:1.05rem;font-weight:700;color:var(--txt);margin-bottom:14px}
+.flow-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.flow-btn{font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:600;padding:10px 22px;border-radius:8px;border:2px solid var(--border);background:var(--surface);color:var(--body);cursor:pointer;transition:.15s;min-width:140px}
+.flow-btn:hover{border-color:var(--accent);color:var(--accent)}
+.flow-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.flow-answer{margin-top:12px;padding:14px 18px;border-radius:8px;font-size:.86rem;text-align:left;display:none;line-height:1.65}
+.flow-answer.show{display:block}
+.footer{text-align:center;padding:28px 24px;font-size:.74rem;color:var(--muted);border-top:1px solid var(--border)}
+@media(max-width:700px){.content{padding:14px 14px 40px}.calc-row{flex-direction:column;align-items:flex-start;gap:4px}.calc-row label{width:auto}.calc-row input,.calc-row textarea{width:100%}.flow-opts{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="top-bar-inner">
+  <div class="top-bar-left">
+    <div class="top-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 4-6"/></svg></div>
+    <div><h1>Statistics for Your Chemistry IA</h1><div class="sub">When to use them, which tests, and how to do them right</div></div>
+  </div>
+  <button class="tb-btn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / PDF</button>
+</div></div>
+
+<div class="content">
+
+<div class="hero">
+  <h1>Do You Need Statistics in Your Chemistry IA?</h1>
+  <p>Short answer: it depends on your investigation. The IB does not require formal statistical tests for every IA, but the rubric does expect "appropriate" data processing. This guide helps you figure out when statistics add value, which test to use, and how to do it without overcomplicating your report.</p>
+  <div class="hero-tags">
+    <span class="hero-tag green">Required: mean, R-squared, uncertainty propagation</span>
+    <span class="hero-tag blue">Sometimes useful: correlation, t-test, outlier tests</span>
+    <span class="hero-tag orange">Usually overkill: ANOVA, chi-squared, regression analysis</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: DO I NEED STATS? -->
+<!-- ============================================================ -->
+<div class="card" id="c1">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--accent-s);color:var(--accent)">1</div>
+    <div class="card-title-g"><div class="card-title">Decision Guide: Do I Need Statistics?</div><div class="card-sub">Answer these questions to find out what your IA actually needs</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <h3 class="sec">What every Chemistry IA must have (non-negotiable)</h3>
+    <div class="box good"><div class="lbl">Always required by the IB</div>
+      <p><strong>Mean values</strong> from repeated trials.<br>
+      <strong>Uncertainty propagation</strong> through calculations (see the Uncertainties Guide).<br>
+      <strong>R-squared</strong> on any trendline you draw on a graph.<br>
+      <strong>Error bars</strong> on processed data graphs.<br>
+      <strong>Percentage error</strong> when comparing to literature values.</p>
+      <p>These are not "statistics" in the formal sense. They are data processing conventions. Every IA needs them regardless of topic.</p>
+    </div>
+
+    <h3 class="sec">Find your situation</h3>
+    <p class="b">Click the description that best matches your investigation:</p>
+
+    <div class="flow-box">
+      <div class="flow-q">What does your research question ask?</div>
+      <div class="flow-opts">
+        <button class="flow-btn" onclick="showFlow('f-trend',this)">How does IV affect DV?<br><span style="font-size:.72rem;font-weight:400">(Effect/relationship)</span></button>
+        <button class="flow-btn" onclick="showFlow('f-corr',this)">Is there a correlation between X and Y?<br><span style="font-size:.72rem;font-weight:400">(Correlation/database)</span></button>
+        <button class="flow-btn" onclick="showFlow('f-comp',this)">Is A different from B?<br><span style="font-size:.72rem;font-weight:400">(Comparison of groups)</span></button>
+      </div>
+
+      <div class="flow-answer" id="f-trend">
+        <div class="box good"><div class="lbl">Your stats toolkit: Standard</div>
+        <p>This is the most common IA type. You change the IV (e.g., concentration, temperature) and measure the DV (e.g., rate, yield, absorbance).</p>
+        <p><strong>You need:</strong> Mean + uncertainty propagation + graph with trendline + R-squared + error bars + percentage error (vs literature).</p>
+        <p><strong>You probably don't need:</strong> Formal hypothesis tests. Your graph with R-squared and error bars tells the story. If R-squared is high and error bars are small, the relationship is clear. If they are not, that is what you discuss.</p>
+        <p><strong>Optional upgrade:</strong> If you want to compare two different trendlines (e.g., linear vs exponential), report both R-squared values and explain which fits better. This shows sophistication without overcomplicating.</p>
+        </div>
+      </div>
+
+      <div class="flow-answer" id="f-corr">
+        <div class="box formula"><div class="lbl">Your stats toolkit: Correlation analysis</div>
+        <p>You are investigating whether two variables are related, often using secondary data (databases, published values).</p>
+        <p><strong>You need:</strong> R-squared on your scatter plot. This alone tells you how much of the variation in one variable is explained by the other.</p>
+        <p><strong>Consider adding:</strong> Pearson's r (if your data is linear and normally distributed) or Spearman's rho (if the relationship is not linear, or you have ranked/ordinal data). These give you a correlation coefficient with a sign (+/-) that tells you the direction of the relationship.</p>
+        <p><strong>Strong addition:</strong> Compare your calculated r or rho to a critical value table to discuss whether the correlation is statistically significant for your sample size.</p>
+        </div>
+      </div>
+
+      <div class="flow-answer" id="f-comp">
+        <div class="box hl"><div class="lbl">Your stats toolkit: Comparison test</div>
+        <p>You are comparing two sets of data, e.g., "Is the enthalpy of combustion of ethanol different from propanol?" or "Does catalyst A produce a different rate than catalyst B?"</p>
+        <p><strong>Consider:</strong> A Student's t-test, which tells you whether the difference between two means is statistically significant or could have happened by chance.</p>
+        <p><strong>You need at least 5 trials per group</strong> for the t-test to be meaningful. With only 3 trials, the test has very low statistical power and the result is not very informative.</p>
+        <p><strong>Alternative if you have few trials:</strong> Simply compare means + uncertainty ranges. If the error bars / uncertainty ranges do not overlap, the difference is likely real. If they overlap significantly, you cannot conclude there is a real difference. This is simpler and honestly just as valid for most school-level IAs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box warn"><div class="lbl">The golden rule</div>
+      <p>Only use a statistical test if it helps you answer your research question. If you throw in a t-test or Spearman's rho just because you think it looks impressive but it does not connect to your RQ, the examiner will see it as padding. Worse, if you apply it incorrectly, it counts against you. "Appropriate" processing means choosing the right tool for the job, not the most complex one.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: R-SQUARED -->
+<!-- ============================================================ -->
+<div class="card" id="c2">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--blue-bg);color:var(--blue)">2</div>
+    <div class="card-title-g"><div class="card-title">R-squared (Coefficient of Determination)</div><div class="card-sub">Required for every IA with a trendline. You already need this.</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <div class="box good"><div class="lbl">Status: Required by the IB skills framework</div>
+      <p>The IB Chemistry guide explicitly lists: "Apply the coefficient of determination (R<sup>2</sup>) to evaluate the fit of a trend line or curve." This is not optional.</p>
+    </div>
+
+    <h3 class="sec">What it tells you</h3>
+    <p class="b">R<sup>2</sup> tells you what proportion of the variation in your DV is explained by your IV. An R<sup>2</sup> of 0.95 means 95% of the variation is explained; 5% is due to other factors (experimental error, uncontrolled variables, etc.).</p>
+
+    <h3 class="sec">How to get it</h3>
+    <p class="b">In Excel or Google Sheets: add a trendline to your scatter plot, then check "Display R-squared value on chart." In your calculator or Logger Pro: the R<sup>2</sup> is typically displayed alongside the trendline equation.</p>
+
+    <h3 class="sec">How to interpret and report it</h3>
+    <table class="eq-table">
+      <tr><th>R<sup>2</sup></th><th>Fit quality</th><th>What to write</th></tr>
+      <tr><td>0.99 to 1.00</td><td>Excellent</td><td>"The R<sup>2</sup> value of [value] indicates an excellent fit, with [X]% of the variance in [DV] explained by [IV]."</td></tr>
+      <tr><td>0.95 to 0.99</td><td>Good</td><td>State the R<sup>2</sup>, note the small amount of unexplained variance, and attribute it to likely sources (random error, control variable imprecision).</td></tr>
+      <tr><td>0.80 to 0.95</td><td>Moderate</td><td>State the R<sup>2</sup> honestly. Consider whether a different model (non-linear) fits better. Try polynomial, logarithmic, or exponential and compare R<sup>2</sup> values.</td></tr>
+      <tr><td>Below 0.80</td><td>Weak</td><td>Do not call this "strong." Acknowledge that substantial variance is unexplained. This is important data about your experiment, not a failure.</td></tr>
+    </table>
+
+    <div class="box bad"><div class="lbl">Never write this</div>
+      <p>"The R<sup>2</sup> of 0.72 confirms a strong correlation." This is factually wrong and examiners flag it immediately. 0.72 means nearly 30% of the variance is unexplained. Be honest.</p>
+    </div>
+
+    <h3 class="sec">Comparing models</h3>
+    <p class="b">If your data looks curved, try fitting multiple models and compare:</p>
+    <div class="step"><div class="step-num">Example</div>
+      <p>Linear trendline: R<sup>2</sup> = 0.847<br>
+      Exponential trendline: R<sup>2</sup> = 0.963<br>
+      "The exponential model (R<sup>2</sup> = 0.963) provides a substantially better fit than the linear model (R<sup>2</sup> = 0.847), suggesting that the relationship between [IV] and [DV] is exponential rather than linear. This is consistent with the Arrhenius equation, which predicts an exponential dependence of rate constant on temperature."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: PEARSON'S r -->
+<!-- ============================================================ -->
+<div class="card" id="c3">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--purple-bg);color:var(--purple)">3</div>
+    <div class="card-title-g"><div class="card-title">Pearson's r (Correlation Coefficient)</div><div class="card-sub">For linear correlations with continuous numerical data</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <div class="box formula"><div class="lbl">When to use Pearson's r</div>
+      <p>Use when: (1) you have two continuous variables, (2) you expect a linear relationship, and (3) your data is roughly normally distributed. Typical in correlation IAs and database investigations where you plot one variable against another.</p>
+    </div>
+
+    <h3 class="sec">What it tells you that R-squared does not</h3>
+    <p class="b">R<sup>2</sup> only tells you the strength of fit. Pearson's r tells you both the <strong>strength</strong> and <strong>direction</strong> of the linear relationship. r ranges from -1 (perfect negative correlation) through 0 (no correlation) to +1 (perfect positive correlation). Note: R<sup>2</sup> = r<sup>2</sup>.</p>
+
+    <h3 class="sec">How to interpret</h3>
+    <table class="eq-table">
+      <tr><th>|r|</th><th>Strength</th><th>Description</th></tr>
+      <tr><td>0.90 to 1.00</td><td>Very strong</td><td>Clear linear relationship with minimal scatter</td></tr>
+      <tr><td>0.70 to 0.90</td><td>Strong</td><td>Clear trend but noticeable scatter</td></tr>
+      <tr><td>0.50 to 0.70</td><td>Moderate</td><td>Trend visible but substantial scatter; other factors clearly involved</td></tr>
+      <tr><td>0.30 to 0.50</td><td>Weak</td><td>Slight trend but very noisy</td></tr>
+      <tr><td>0.00 to 0.30</td><td>Negligible</td><td>No meaningful linear relationship</td></tr>
+    </table>
+
+    <h3 class="sec">How to calculate (using a spreadsheet)</h3>
+    <p class="b">In Excel or Google Sheets: <code>=PEARSON(range_x, range_y)</code> or <code>=CORREL(range_x, range_y)</code>. Both give the same result.</p>
+
+    <h3 class="sec">Is it statistically significant?</h3>
+    <p class="b">A correlation can look strong (e.g., r = 0.85) but if you only have 4 data points, it might have occurred by chance. Compare your r to the critical value for your sample size. If |r| exceeds the critical value at p = 0.05, the correlation is statistically significant.</p>
+
+    <table class="eq-table">
+      <tr><th>n (data points)</th><th>Critical r (p = 0.05)</th><th>Critical r (p = 0.01)</th></tr>
+      <tr><td>5</td><td>0.878</td><td>0.959</td></tr>
+      <tr><td>6</td><td>0.811</td><td>0.917</td></tr>
+      <tr><td>7</td><td>0.754</td><td>0.875</td></tr>
+      <tr><td>8</td><td>0.707</td><td>0.834</td></tr>
+      <tr><td>10</td><td>0.632</td><td>0.765</td></tr>
+      <tr><td>12</td><td>0.576</td><td>0.708</td></tr>
+      <tr><td>15</td><td>0.514</td><td>0.641</td></tr>
+      <tr><td>20</td><td>0.444</td><td>0.561</td></tr>
+      <tr><td>30</td><td>0.361</td><td>0.463</td></tr>
+    </table>
+
+    <div class="step"><div class="step-num">How to write this in your IA</div>
+      <p>"Pearson's correlation coefficient was calculated as r = 0.923 (n = 10). The critical value at p = 0.05 for n = 10 is 0.632. Since |r| = 0.923 > 0.632, the positive correlation between [IV] and [DV] is statistically significant at the 5% level. This means there is less than a 5% probability that this correlation occurred by chance."</p>
+    </div>
+
+    <div class="calc-box">
+      <h4>Calculator: Pearson's r</h4>
+      <div class="calc-row"><label>X values (comma-separated):</label><input id="pr-x" type="text" style="width:100%" placeholder="e.g. 1, 2, 3, 4, 5, 6"></div>
+      <div class="calc-row"><label>Y values (comma-separated):</label><input id="pr-y" type="text" style="width:100%" placeholder="e.g. 2.1, 4.3, 5.8, 8.2, 9.9, 12.1"></div>
+      <button class="calc-btn" onclick="calcPearson()">Calculate Pearson's r</button>
+      <div class="calc-result" id="pr-result">Result will appear here</div>
+    </div>
+
+    <div class="box warn"><div class="lbl">When NOT to use Pearson's r</div>
+      <p>If your scatter plot shows a curve (not a straight line), Pearson's r will underestimate the strength of the relationship. It only measures linear correlation. For curved relationships, either linearize your data first (e.g., plot ln(rate) vs 1/T for Arrhenius) and then apply Pearson's, or use Spearman's rho instead.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: SPEARMAN'S -->
+<!-- ============================================================ -->
+<div class="card" id="c4">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--orange-bg);color:var(--orange)">4</div>
+    <div class="card-title-g"><div class="card-title">Spearman's Rank Correlation (rho)</div><div class="card-sub">For monotonic (but not necessarily linear) relationships</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <div class="box formula"><div class="lbl">When to use Spearman's rho</div>
+      <p>Use when: (1) your data shows a consistent trend (always increasing or always decreasing) but the relationship is not linear, (2) your data includes ordinal/ranked variables, or (3) your data is not normally distributed. Common in database IAs comparing properties across a series of compounds.</p>
+    </div>
+
+    <h3 class="sec">How it works</h3>
+    <p class="b">Instead of working with raw values, Spearman's converts both variables to ranks (1st, 2nd, 3rd...) and then calculates the correlation between the ranks. This makes it robust against non-linear relationships, as long as the trend goes consistently in one direction (monotonic).</p>
+
+    <h3 class="sec">Formula</h3>
+    <div class="box formula"><div class="lbl">Spearman's rho formula</div>
+      <p><code>rho = 1 - (6 x sum of d<sup>2</sup>) / (n x (n<sup>2</sup> - 1))</code></p>
+      <p>Where d = difference in ranks for each data pair, and n = number of data pairs.</p>
+    </div>
+
+    <div class="step"><div class="step-num">Worked Example</div>
+      <p>Investigating: does electronegativity difference correlate with the percentage difference between theoretical and experimental lattice enthalpy?</p>
+      <table class="eq-table">
+        <tr><th>Compound</th><th>Electronegativity diff</th><th>Rank (X)</th><th>% diff in lattice enthalpy</th><th>Rank (Y)</th><th>d</th><th>d<sup>2</sup></th></tr>
+        <tr><td>LiF</td><td>3.0</td><td>6</td><td>5.50</td><td>3</td><td>3</td><td>9</td></tr>
+        <tr><td>NaF</td><td>3.1</td><td>7</td><td>3.20</td><td>1</td><td>6</td><td>36</td></tr>
+        <tr><td>NaCl</td><td>2.1</td><td>4</td><td>4.80</td><td>2</td><td>2</td><td>4</td></tr>
+        <tr><td>KCl</td><td>2.3</td><td>5</td><td>6.10</td><td>4</td><td>1</td><td>1</td></tr>
+        <tr><td>LiCl</td><td>2.0</td><td>3</td><td>8.50</td><td>5</td><td>-2</td><td>4</td></tr>
+        <tr><td>NaBr</td><td>1.9</td><td>2</td><td>10.20</td><td>6</td><td>-4</td><td>16</td></tr>
+        <tr><td>KBr</td><td>1.1</td><td>1</td><td>12.40</td><td>7</td><td>-6</td><td>36</td></tr>
+      </table>
+      <p>Sum of d<sup>2</sup> = 9 + 36 + 4 + 1 + 4 + 16 + 36 = 106<br>
+      rho = 1 - (6 x 106) / (7 x (49 - 1)) = 1 - 636/336 = 1 - 1.893 = <strong>-0.893</strong><br>
+      This is a strong negative correlation: as electronegativity difference increases, the percentage difference tends to decrease.</p>
+    </div>
+
+    <h3 class="sec">Critical values for Spearman's rho</h3>
+    <table class="eq-table">
+      <tr><th>n</th><th>Critical rho (p = 0.05)</th><th>Critical rho (p = 0.01)</th></tr>
+      <tr><td>5</td><td>0.900</td><td>1.000</td></tr>
+      <tr><td>6</td><td>0.829</td><td>0.943</td></tr>
+      <tr><td>7</td><td>0.714</td><td>0.893</td></tr>
+      <tr><td>8</td><td>0.643</td><td>0.833</td></tr>
+      <tr><td>10</td><td>0.564</td><td>0.746</td></tr>
+      <tr><td>12</td><td>0.506</td><td>0.712</td></tr>
+      <tr><td>15</td><td>0.441</td><td>0.623</td></tr>
+      <tr><td>20</td><td>0.380</td><td>0.534</td></tr>
+      <tr><td>30</td><td>0.305</td><td>0.432</td></tr>
+    </table>
+
+    <div class="calc-box">
+      <h4>Calculator: Spearman's Rho</h4>
+      <div class="calc-row"><label>X values (comma-separated):</label><input id="sp-x" type="text" style="width:100%" placeholder="e.g. 3.0, 3.1, 2.1, 2.3, 2.0, 1.9, 1.1"></div>
+      <div class="calc-row"><label>Y values (comma-separated):</label><input id="sp-y" type="text" style="width:100%" placeholder="e.g. 5.5, 3.2, 4.8, 6.1, 8.5, 10.2, 12.4"></div>
+      <button class="calc-btn" onclick="calcSpearman()">Calculate Spearman's rho</button>
+      <div class="calc-result" id="sp-result">Result will appear here</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: T-TEST -->
+<!-- ============================================================ -->
+<div class="card" id="c5">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--red-bg);color:var(--red)">5</div>
+    <div class="card-title-g"><div class="card-title">Student's t-test</div><div class="card-sub">For comparing two means: is the difference real or just chance?</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <div class="box formula"><div class="lbl">When to use a t-test</div>
+      <p>Use when you are comparing the means of <strong>exactly two groups</strong> to determine if the difference is statistically significant. Example: "Is the rate of reaction with MgCO<sub>3</sub> significantly different from CaCO<sub>3</sub> under the same conditions?"</p>
+    </div>
+
+    <div class="box warn"><div class="lbl">Before you use a t-test, check these conditions</div>
+      <ul>
+        <li class="b"><strong>At least 5 trials per group.</strong> With 3 trials, the test has almost no statistical power. It will work mathematically, but the result is not very meaningful.</li>
+        <li class="b"><strong>Data should be roughly normally distributed.</strong> For small samples, you cannot really verify this, which is another reason 5+ trials is important.</li>
+        <li class="b"><strong>Only comparing two groups.</strong> If you have more than two (e.g., 5 different catalysts), you technically need ANOVA, not multiple t-tests. But for a school-level IA, comparing the two most interesting groups with a t-test and discussing the rest descriptively is perfectly acceptable.</li>
+      </ul>
+    </div>
+
+    <h3 class="sec">How to do it</h3>
+    <div class="box formula"><div class="lbl">Unpaired t-test formula</div>
+      <p><code>t = (mean1 - mean2) / sqrt((s1<sup>2</sup>/n1) + (s2<sup>2</sup>/n2))</code></p>
+      <p>Where s1, s2 = standard deviations of each group, and n1, n2 = number of trials in each group.</p>
+      <p>Degrees of freedom (df) = n1 + n2 - 2</p>
+    </div>
+
+    <div class="step"><div class="step-num">Worked Example</div>
+      <p><strong>Group A (MgCO<sub>3</sub>):</strong> Rates (cm<sup>3</sup>/s): 2.4, 2.6, 2.3, 2.5, 2.7. Mean = 2.50, SD = 0.158, n = 5<br>
+      <strong>Group B (CaCO<sub>3</sub>):</strong> Rates (cm<sup>3</sup>/s): 1.8, 2.0, 1.9, 1.7, 2.1. Mean = 1.90, SD = 0.158, n = 5<br>
+      t = (2.50 - 1.90) / sqrt((0.158<sup>2</sup>/5) + (0.158<sup>2</sup>/5)) = 0.60 / sqrt(0.005 + 0.005) = 0.60 / 0.100 = <strong>6.00</strong><br>
+      df = 5 + 5 - 2 = 8<br>
+      Critical t at p = 0.05, df = 8: <strong>2.306</strong><br>
+      Since 6.00 > 2.306, the difference is statistically significant at p = 0.05.</p>
+    </div>
+
+    <h3 class="sec">Critical t-values (two-tailed, p = 0.05)</h3>
+    <table class="eq-table">
+      <tr><th>df</th><th>Critical t (p = 0.05)</th><th>df</th><th>Critical t (p = 0.05)</th></tr>
+      <tr><td>4</td><td>2.776</td><td>12</td><td>2.179</td></tr>
+      <tr><td>6</td><td>2.447</td><td>14</td><td>2.145</td></tr>
+      <tr><td>8</td><td>2.306</td><td>18</td><td>2.101</td></tr>
+      <tr><td>10</td><td>2.228</td><td>20</td><td>2.086</td></tr>
+    </table>
+
+    <div class="step"><div class="step-num">How to write this in your IA</div>
+      <p>"An unpaired t-test was performed to determine whether the mean rate of reaction with MgCO<sub>3</sub> (2.50 +/- 0.16 cm<sup>3</sup>/s) was significantly different from CaCO<sub>3</sub> (1.90 +/- 0.16 cm<sup>3</sup>/s). The calculated t-value was 6.00 with 8 degrees of freedom. Since this exceeds the critical value of 2.306 at p = 0.05, the difference between the two carbonates is statistically significant."</p>
+    </div>
+
+    <div class="calc-box">
+      <h4>Calculator: Unpaired t-test</h4>
+      <div class="calc-row"><label>Group A values (comma-sep):</label><input id="tt-a" type="text" style="width:100%" placeholder="e.g. 2.4, 2.6, 2.3, 2.5, 2.7"></div>
+      <div class="calc-row"><label>Group B values (comma-sep):</label><input id="tt-b" type="text" style="width:100%" placeholder="e.g. 1.8, 2.0, 1.9, 1.7, 2.1"></div>
+      <button class="calc-btn" onclick="calcTtest()">Calculate t-value</button>
+      <div class="calc-result" id="tt-result">Result will appear here</div>
+    </div>
+
+    <h3 class="sec">The simpler alternative: error bar overlap</h3>
+    <div class="box good"><div class="lbl">If you do not have enough data for a t-test</div>
+      <p>With only 3 trials per group, just compare the means with their uncertainty ranges (mean +/- uncertainty). If the ranges do not overlap, the difference is likely real. If they do overlap substantially, you cannot be confident. This is an honest and valid approach. Write: "The mean rate with MgCO<sub>3</sub> was 2.50 +/- 0.15 cm<sup>3</sup>/s while with CaCO<sub>3</sub> it was 1.90 +/- 0.20 cm<sup>3</sup>/s. Since these uncertainty ranges do not overlap (2.35-2.65 vs 1.70-2.10), the difference appears to be real and not attributable solely to measurement uncertainty."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: OUTLIERS -->
+<!-- ============================================================ -->
+<div class="card" id="c6">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--yellow-bg);color:#8a7330">6</div>
+    <div class="card-title-g"><div class="card-title">Identifying and Handling Outliers</div><div class="card-sub">When to keep, when to exclude, and how to justify your decision</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">An outlier is a data point that is far from the rest of your data. The question is: do you include it or exclude it? You must never just silently delete data. You must acknowledge it, explain why you think it is anomalous, and justify your decision.</p>
+
+    <h3 class="sec">Method 1: The 2-standard-deviation rule (simplest)</h3>
+    <p class="b">Calculate the mean and standard deviation of your data set. Any point more than 2 standard deviations from the mean is a potential outlier. This is quick, easy to calculate, and appropriate for school-level work.</p>
+
+    <h3 class="sec">Method 2: The Q-test (more rigorous, for small samples)</h3>
+    <div class="box formula"><div class="lbl">Dixon's Q-test</div>
+      <p><code>Q = |suspected outlier - nearest value| / (largest value - smallest value)</code></p>
+      <p>Compare Q to the critical value for your sample size. If Q exceeds the critical value, the point can be rejected at the given confidence level.</p>
+    </div>
+
+    <table class="eq-table">
+      <tr><th>n (trials)</th><th>Q critical (95%)</th></tr>
+      <tr><td>3</td><td>0.970</td></tr>
+      <tr><td>4</td><td>0.829</td></tr>
+      <tr><td>5</td><td>0.710</td></tr>
+      <tr><td>6</td><td>0.625</td></tr>
+      <tr><td>7</td><td>0.568</td></tr>
+      <tr><td>8</td><td>0.526</td></tr>
+      <tr><td>10</td><td>0.466</td></tr>
+    </table>
+
+    <div class="step"><div class="step-num">Worked Example</div>
+      <p>Titre values: 23.40, 23.45, 23.50, 23.45, 25.10 cm<sup>3</sup><br>
+      Suspected outlier: 25.10. Nearest value: 23.50.<br>
+      Q = |25.10 - 23.50| / (25.10 - 23.40) = 1.60 / 1.70 = 0.941<br>
+      For n = 5, Q critical = 0.710. Since 0.941 > 0.710, the value 25.10 can be rejected at 95% confidence.<br><br>
+      <strong>What to write:</strong> "The titre value of 25.10 cm<sup>3</sup> was identified as a potential outlier using Dixon's Q-test (Q = 0.941, critical Q at 95% confidence for n=5 is 0.710). Since Q exceeds the critical value, this data point was excluded from the mean calculation. The anomalous result may have been caused by an air bubble in the burette tip or overshooting the endpoint."</p>
+    </div>
+
+    <div class="box warn"><div class="lbl">Rules for handling outliers</div>
+      <ul>
+        <li class="b"><strong>Never delete data silently.</strong> Always show the outlier in your raw data table. Exclusion happens only when calculating processed data.</li>
+        <li class="b"><strong>Always give a reason.</strong> Either use a statistical test (Q-test, 2-SD rule) or provide a physical/chemical explanation (contamination, equipment malfunction, procedural error).</li>
+        <li class="b"><strong>Show the effect.</strong> Calculate your result both with and without the outlier if possible. This shows transparency.</li>
+        <li class="b"><strong>With only 3 trials, excluding one is risky.</strong> You are left with only 2 data points, which is not enough for any meaningful analysis. Better to note the outlier and discuss its impact than to remove it.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: WHAT NOT TO DO -->
+<!-- ============================================================ -->
+<div class="card" id="c7">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--red-bg);color:var(--red)">7</div>
+    <div class="card-title-g"><div class="card-title">Common Mistakes and What Not to Do</div><div class="card-sub">Statistics that hurt rather than help your IA</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <table class="eq-table">
+      <tr><th>Mistake</th><th>Why it hurts</th><th>What to do instead</th></tr>
+      <tr><td>Using a t-test with only 3 trials per group</td><td>The test has no statistical power. The result is essentially meaningless.</td><td>Either collect more trials (5+) or just compare means with uncertainty ranges.</td></tr>
+      <tr><td>Running every statistical test you know</td><td>Looks like padding. The examiner knows you do not understand when each test is appropriate.</td><td>Use only the test(s) that directly help answer your RQ. Justify your choice.</td></tr>
+      <tr><td>Using Pearson's r on clearly non-linear data</td><td>Pearson's measures linear correlation only. It will give a low r for a perfect exponential curve.</td><td>Use Spearman's rho for non-linear monotonic relationships, or linearize your data first (e.g., ln transform).</td></tr>
+      <tr><td>Calling R<sup>2</sup> = 0.7 "strong"</td><td>30% of variance unexplained is not strong. The examiner will question your understanding.</td><td>Be honest about what R<sup>2</sup> actually means. See the interpretation table in Section 2.</td></tr>
+      <tr><td>Using chi-squared for continuous data</td><td>Chi-squared is for categorical/counted data, not measurements. Using it on continuous chemistry data is a fundamental error.</td><td>Use R<sup>2</sup>, Pearson's, or Spearman's for continuous data. Chi-squared is very rarely appropriate in a chemistry IA.</td></tr>
+      <tr><td>Reporting a p-value without explaining what it means</td><td>Stating "p = 0.03" means nothing to the examiner if you do not explain the conclusion.</td><td>Always translate: "Since p = 0.03 is less than 0.05, the difference is statistically significant at the 5% level, meaning there is less than a 5% chance this occurred by random variation alone."</td></tr>
+      <tr><td>Using ANOVA in a school IA</td><td>ANOVA is for comparing 3+ group means simultaneously. It requires assumptions that are hard to verify with small samples, and interpreting the output correctly is beyond most IB students.</td><td>Compare the most relevant pairs with descriptive statistics (mean +/- uncertainty) or, if you have enough data, use t-tests on the two most important comparisons.</td></tr>
+      <tr><td>Deleting outliers without justification</td><td>Selective data removal without explanation is a form of data manipulation.</td><td>Use the Q-test or 2-SD rule, and always provide a physical explanation.</td></tr>
+    </table>
+
+    <div class="box good"><div class="lbl">The bottom line</div>
+      <p>The rubric says "appropriate statistical analysis chosen and justified." The word "appropriate" is doing the heavy lifting. The best IA is one that uses the right amount of statistics: enough to support the conclusion, but not so much that it becomes a statistics paper instead of a chemistry paper. Your chemistry is what gets marked, not your statistics.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: QUICK REFERENCE -->
+<!-- ============================================================ -->
+<div class="card" id="c8">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="card-icon" style="background:var(--accent-s);color:var(--accent)">8</div>
+    <div class="card-title-g"><div class="card-title">Quick Reference: Which Test Do I Use?</div><div class="card-sub">A summary table to keep next to you while writing</div></div>
+    <svg class="card-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <table class="eq-table">
+      <tr><th>I want to...</th><th>Use this</th><th>Minimum data needed</th><th>Status</th></tr>
+      <tr><td>Show how well my trendline fits</td><td><strong>R-squared</strong></td><td>Any graph with a trendline</td><td style="color:var(--accent);font-weight:700">Required</td></tr>
+      <tr><td>Describe the spread of my repeated trials</td><td><strong>Mean +/- half-range or SD</strong></td><td>3+ trials (half-range) or 5+ (SD)</td><td style="color:var(--accent);font-weight:700">Required</td></tr>
+      <tr><td>Show error on my graphs</td><td><strong>Error bars</strong></td><td>Processed data with uncertainties</td><td style="color:var(--accent);font-weight:700">Required</td></tr>
+      <tr><td>Compare my result to a literature value</td><td><strong>% error, then compare to % uncertainty</strong></td><td>Your result + a literature value</td><td style="color:var(--accent);font-weight:700">Required</td></tr>
+      <tr><td>Test if two variables are linearly correlated</td><td><strong>Pearson's r</strong></td><td>5+ data pairs, linear trend, continuous data</td><td style="color:var(--blue);font-weight:700">Useful</td></tr>
+      <tr><td>Test if two variables have a monotonic correlation</td><td><strong>Spearman's rho</strong></td><td>5+ data pairs, any monotonic trend</td><td style="color:var(--blue);font-weight:700">Useful</td></tr>
+      <tr><td>Test if two group means are significantly different</td><td><strong>t-test</strong></td><td>5+ trials per group</td><td style="color:var(--blue);font-weight:700">Useful</td></tr>
+      <tr><td>Decide which trendline model fits best</td><td><strong>Compare R<sup>2</sup> values</strong> of different models</td><td>Graph with 2+ trendline options</td><td style="color:var(--blue);font-weight:700">Useful</td></tr>
+      <tr><td>Determine if a data point should be excluded</td><td><strong>Q-test</strong> or <strong>2-SD rule</strong></td><td>3+ trials with a suspected outlier</td><td style="color:var(--orange);font-weight:700">Optional</td></tr>
+      <tr><td>Compare 3+ group means simultaneously</td><td>ANOVA (usually overkill for IA)</td><td>5+ trials per group, 3+ groups</td><td style="color:var(--red);font-weight:700">Avoid</td></tr>
+      <tr><td>Test categorical/counted data</td><td>Chi-squared (rarely needed)</td><td>Expected frequencies of 5+</td><td style="color:var(--red);font-weight:700">Avoid</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="footer">IB Chemistry IA Statistics Guide, aligned with the IB Chemistry Guide (First Assessment 2025). For formative use only.</div>
+</div>
+
+<script>
+function tog(h){h.closest('.card').classList.toggle('collapsed')}
+
+function showFlow(id,btn){
+  document.querySelectorAll('.flow-answer').forEach(a=>a.classList.remove('show'));
+  document.querySelectorAll('.flow-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('show');
+  btn.classList.add('active');
+}
+
+function parseVals(s){return s.split(',').map(v=>parseFloat(v.trim())).filter(v=>!isNaN(v))}
+
+function calcPearson(){
+  const xs=parseVals(document.getElementById('pr-x').value),ys=parseVals(document.getElementById('pr-y').value);
+  if(xs.length<3||ys.length<3||xs.length!==ys.length){document.getElementById('pr-result').textContent='Need at least 3 matched pairs. Check that X and Y have the same count.';return}
+  const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+  let num=0,dx2=0,dy2=0;
+  for(let i=0;i<n;i++){const dx=xs[i]-mx,dy=ys[i]-my;num+=dx*dy;dx2+=dx*dx;dy2+=dy*dy}
+  const r=num/Math.sqrt(dx2*dy2);
+  const r2=r*r;
+  const crits={3:.997,4:.950,5:.878,6:.811,7:.754,8:.707,9:.666,10:.632,12:.576,15:.514,20:.444,30:.361};
+  let crit='N/A';for(const[cn,cv]of Object.entries(crits)){if(n<=parseInt(cn)){crit=cv;break}}
+  const sig=Math.abs(r)>=crit?'YES, statistically significant at p=0.05':'NO, not statistically significant at p=0.05';
+  document.getElementById('pr-result').innerHTML=
+    `n = ${n}<br>Pearson's r = ${r.toFixed(4)}<br>R-squared = ${r2.toFixed(4)}<br>Critical r (p=0.05, n=${n}): approximately ${crit}<br>Significant? ${sig}<br><br>Interpretation: ${Math.abs(r)>=0.9?'Very strong':Math.abs(r)>=0.7?'Strong':Math.abs(r)>=0.5?'Moderate':Math.abs(r)>=0.3?'Weak':'Negligible'} ${r>0?'positive':'negative'} linear correlation.`;
+}
+
+function calcSpearman(){
+  const xs=parseVals(document.getElementById('sp-x').value),ys=parseVals(document.getElementById('sp-y').value);
+  if(xs.length<3||ys.length<3||xs.length!==ys.length){document.getElementById('sp-result').textContent='Need at least 3 matched pairs with equal counts.';return}
+  const n=xs.length;
+  function rank(arr){const sorted=[...arr].sort((a,b)=>a-b);return arr.map(v=>{const idxs=[];sorted.forEach((s,i)=>{if(s===v)idxs.push(i+1)});return idxs.reduce((a,b)=>a+b,0)/idxs.length})}
+  const rx=rank(xs),ry=rank(ys);
+  let sumD2=0;for(let i=0;i<n;i++){const d=rx[i]-ry[i];sumD2+=d*d}
+  const rho=1-(6*sumD2)/(n*(n*n-1));
+  const crits={5:.900,6:.829,7:.714,8:.643,9:.600,10:.564,12:.506,15:.441,20:.380,30:.305};
+  let crit='N/A';for(const[cn,cv]of Object.entries(crits)){if(n<=parseInt(cn)){crit=cv;break}}
+  const sig=Math.abs(rho)>=crit?'YES, statistically significant at p=0.05':'NO, not statistically significant at p=0.05';
+  document.getElementById('sp-result').innerHTML=
+    `n = ${n}<br>Sum of d-squared = ${sumD2.toFixed(2)}<br>Spearman's rho = ${rho.toFixed(4)}<br>Critical rho (p=0.05, n=${n}): approximately ${crit}<br>Significant? ${sig}<br><br>Interpretation: ${Math.abs(rho)>=0.9?'Very strong':Math.abs(rho)>=0.7?'Strong':Math.abs(rho)>=0.5?'Moderate':Math.abs(rho)>=0.3?'Weak':'Negligible'} ${rho>0?'positive':'negative'} monotonic correlation.`;
+}
+
+function calcTtest(){
+  const a=parseVals(document.getElementById('tt-a').value),b=parseVals(document.getElementById('tt-b').value);
+  if(a.length<2||b.length<2){document.getElementById('tt-result').textContent='Need at least 2 values per group.';return}
+  const n1=a.length,n2=b.length;
+  const m1=a.reduce((s,v)=>s+v,0)/n1,m2=b.reduce((s,v)=>s+v,0)/n2;
+  const s1=Math.sqrt(a.reduce((s,v)=>s+(v-m1)**2,0)/(n1-1)),s2=Math.sqrt(b.reduce((s,v)=>s+(v-m2)**2,0)/(n2-1));
+  const se=Math.sqrt((s1*s1/n1)+(s2*s2/n2));
+  const t=Math.abs(m1-m2)/se;
+  const df=n1+n2-2;
+  const critT={2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,9:2.262,10:2.228,11:2.201,12:2.179,13:2.160,14:2.145,15:2.131,16:2.120,18:2.101,20:2.086,25:2.060,30:2.042};
+  let crit='~2.0';for(const[cd,cv]of Object.entries(critT)){if(df<=parseInt(cd)){crit=cv;break}}
+  const sig=t>=parseFloat(crit)?'YES, statistically significant at p=0.05':'NO, not statistically significant at p=0.05';
+  let warn='';if(n1<5||n2<5)warn='<br><br>Warning: You have fewer than 5 trials in at least one group. The t-test has low statistical power with this few data points. Consider collecting more trials or using simple mean+uncertainty comparison instead.';
+  document.getElementById('tt-result').innerHTML=
+    `Group A: mean = ${m1.toFixed(4)}, SD = ${s1.toFixed(4)}, n = ${n1}<br>Group B: mean = ${m2.toFixed(4)}, SD = ${s2.toFixed(4)}, n = ${n2}<br>t-value = ${t.toFixed(4)}<br>Degrees of freedom = ${df}<br>Critical t (p=0.05, df=${df}): approximately ${crit}<br>Significant? ${sig}${warn}`;
+}
+</script>
+</body>
+</html>

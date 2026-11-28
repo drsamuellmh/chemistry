@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1 — Introduction to Organic Chemistry · Grade 10 IGCSE</title>
+<style>
+  :root {
+    --navy: #1F3864;
+    --blue: #2E75B6;
+    --light-blue: #DEEBF7;
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --text: #1B2745;
+    --muted: #5B6B85;
+    --success: #2E7D32;
+    --error: #C62828;
+    --warn: #E65100;
+    --rule: #D6DEE9;
+    --shadow: 0 1px 3px rgba(20, 40, 80, 0.06), 0 4px 12px rgba(20, 40, 80, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { color: var(--navy); margin: 0 0 0.6em; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.45rem; }
+  h3 { font-size: 1.15rem; color: var(--blue); }
+  p { margin: 0 0 0.9em; }
+  sub { font-size: 0.78em; vertical-align: -0.2em; }
+  sup { font-size: 0.78em; vertical-align: 0.4em; }
+  strong { color: var(--navy); }
+
+  /* ===== LAYOUT ===== */
+  .app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+  .sidebar {
+    background: var(--navy);
+    color: #fff;
+    padding: 22px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar .brand {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .sidebar .lesson-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 8px 0 24px;
+    line-height: 1.35;
+  }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #d3dbeb;
+    margin-bottom: 2px;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+  .nav-list li:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .nav-list li.active {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-list li.done .nav-dot { background: #79D281; border-color: #79D281; }
+  .nav-dot {
+    width: 14px; height: 14px;
+    border: 2px solid #6b7e9c;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: transparent;
+  }
+  .nav-list li.active .nav-dot { background: #fff; border-color: #fff; }
+  .progress-pill {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    display: inline-block;
+  }
+
+  main {
+    padding: 36px 48px 80px;
+    max-width: 980px;
+  }
+  .crumb {
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .info-card {
+    background: var(--light-blue);
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .info-card .label { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
+  .warn-card {
+    background: #FFF4E5;
+    border-left: 4px solid var(--warn);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .key-term {
+    background: var(--light-blue);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .key-term .label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+  .key-term .term { font-size: 1.18rem; font-weight: 700; color: var(--navy); }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    gap: 12px;
+  }
+  button.primary, button.ghost {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.06s, background 0.15s;
+  }
+  button.primary { background: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--navy); }
+  button.primary:active { transform: scale(0.98); }
+  button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  button.ghost:hover { background: var(--light-blue); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Table styles */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { padding: 10px 12px; border: 1px solid var(--rule); text-align: left; font-size: 0.95rem; }
+  th { background: var(--light-blue); color: var(--navy); }
+  tr:hover td { background: #FAFCFF; }
+
+  /* ===== FRACTIONATING COLUMN ===== */
+  .column-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    margin-top: 12px;
+  }
+  .column-svg { background: #FBFCFE; border-radius: 8px; padding: 4px; }
+  .fraction-detail {
+    background: #FAFCFF;
+    border: 1px dashed var(--rule);
+    border-radius: 8px;
+    padding: 14px 18px;
+    min-height: 200px;
+  }
+  .fraction-row { cursor: pointer; transition: filter 0.15s; }
+  .fraction-row:hover { filter: brightness(1.05); }
+  .fraction-row.selected { stroke: var(--navy); stroke-width: 2; }
+
+  /* ===== GENERAL FORMULA SLIDER ===== */
+  .slider-block { margin: 14px 0; }
+  .slider-block input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+  }
+  .slider-readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 10px 0;
+    font-size: 1.05rem;
+  }
+  .slider-readout .pill {
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .formula-display {
+    text-align: center;
+    font-size: 1.9rem;
+    color: var(--navy);
+    margin: 12px 0;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .formula-name { text-align: center; color: var(--muted); font-style: italic; margin-bottom: 8px; }
+
+  /* ===== MOLECULE COMPARE ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .mol-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .mol-card.alkane { border-top: 3px solid var(--blue); }
+  .mol-card.alkene { border-top: 3px solid var(--warn); }
+  .mol-name { font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .mol-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .mol-tag.sat { background: #E3F2FD; color: var(--blue); }
+  .mol-tag.unsat { background: #FFE0B2; color: var(--warn); }
+
+  /* ===== QUIZ ===== */
+  .quiz-q {
+    margin: 16px 0;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+  .quiz-q .q-num { font-weight: 700; color: var(--blue); margin-bottom: 4px; font-size: 0.85rem; }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option {
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .option:hover:not(.locked) { background: #F5F8FD; border-color: var(--blue); }
+  .option.selected { border-color: var(--blue); background: #EAF2FA; }
+  .option.correct { border-color: var(--success); background: #E8F5E9; color: #1B5E20; font-weight: 600; }
+  .option.wrong { border-color: var(--error); background: #FFEBEE; color: var(--error); }
+  .option.locked { cursor: default; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.right { background: #E8F5E9; color: #1B5E20; }
+  .feedback.wrong { background: #FFEBEE; color: var(--error); }
+  .score-box {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    margin: 16px 0;
+  }
+  .score-box .big { font-size: 2.6rem; font-weight: 700; }
+  .score-box .label { opacity: 0.85; }
+
+  /* ===== INLINE MOLECULE SVG ===== */
+  .mol-svg { display: block; margin: 0 auto; }
+  .saturated-toggle {
+    display: inline-flex;
+    background: var(--bg);
+    border-radius: 999px;
+    padding: 4px;
+    border: 1px solid var(--rule);
+    margin: 10px 0;
+  }
+  .saturated-toggle button {
+    background: transparent;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .saturated-toggle button.on {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  /* ===== EMPIRICAL CALCULATOR ===== */
+  .empcalc {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px; margin: 12px 0;
+  }
+  .emp-inputs { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin: 12px 0; }
+  .emp-inputs label { font-size: 0.88rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .emp-inputs input[type="number"] {
+    width: 90px; padding: 8px 10px; border: 1px solid var(--rule);
+    border-radius: 6px; font-size: 1rem; font-weight: 600;
+  }
+  .emp-formula {
+    text-align: center; font-size: 1.5rem; color: var(--navy); margin: 14px 0;
+    font-family: "SF Mono", Monaco, monospace; font-weight: 700;
+  }
+  .emp-arrow { color: var(--blue); margin: 0 12px; }
+  .emp-explain { color: var(--muted); font-size: 0.92rem; }
+
+  /* ===== SKELETAL DIAGRAM ===== */
+  .sk-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px; margin: 14px 0;
+  }
+  .sk-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px; text-align: center;
+  }
+  .sk-card .sk-name { font-weight: 700; color: var(--navy); margin-bottom: 6px; font-size: 0.95rem; }
+  .sk-card .sk-formula { color: var(--muted); font-size: 0.82rem; }
+  .sk-card svg { display: block; margin: 8px auto; max-width: 100%; }
+  .sk-rules {
+    background: var(--light-blue); border-left: 4px solid var(--blue);
+    border-radius: 6px; padding: 14px 18px; margin: 12px 0;
+  }
+  .sk-rules ol { margin: 6px 0; padding-left: 22px; }
+  .sk-rules li { margin: 6px 0; }
+  .sk-explorer {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 16px; margin: 12px 0;
+  }
+  .sk-explorer .sk-display {
+    background: #FAFCFF; border-radius: 8px; padding: 16px; margin: 10px 0;
+    display: flex; justify-content: center; align-items: center; min-height: 100px;
+  }
+  .sk-explorer-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .sk-explorer input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--blue); }
+  .sk-warn-box {
+    background: #FFF4E5; border-left: 4px solid var(--warn);
+    border-radius: 6px; padding: 12px 16px; margin: 12px 0; font-size: 0.95rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: relative; }
+    .sidebar { padding: 12px 14px; }
+    .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-list li { padding: 6px 10px; font-size: 0.82rem; }
+    .nav-list li .nav-dot { display: none; }
+    main { padding: 18px; }
+    .column-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">Grade 10 IGCSE Chemistry</div>
+  <div class="lesson-title">Lesson 1<br><span style="font-weight:400;opacity:0.85">Introduction to Organic Chemistry</span></div>
+  <ul class="nav-list" id="navList">
+    <li data-target="s-welcome" class="active"><span class="nav-dot"></span>Welcome</li>
+    <li data-target="s-what"><span class="nav-dot"></span>What is organic chemistry?</li>
+    <li data-target="s-crude"><span class="nav-dot"></span>Crude oil</li>
+    <li data-target="s-distill"><span class="nav-dot"></span>Fractional distillation</li>
+    <li data-target="s-hydrocarbon"><span class="nav-dot"></span>Hydrocarbons</li>
+    <li data-target="s-series"><span class="nav-dot"></span>Homologous series</li>
+    <li data-target="s-formula"><span class="nav-dot"></span>General formula</li>
+    <li data-target="s-saturated"><span class="nav-dot"></span>Saturated &amp; unsaturated</li>
+    <li data-target="s-shows"><span class="nav-dot"></span>Five formulae</li>
+    <li data-target="s-empirical"><span class="nav-dot"></span>Empirical formula</li>
+    <li data-target="s-skeletal"><span class="nav-dot"></span>Skeletal formula</li>
+    <li data-target="s-quiz"><span class="nav-dot"></span>Quiz</li>
+  </ul>
+  <div class="progress-pill" id="progressPill">Section 1 of 12</div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+<!-- ========== WELCOME ========== -->
+<section class="section active" id="s-welcome">
+  <div class="crumb">Lesson 1 · Section 1</div>
+  <h1>Welcome to Organic Chemistry</h1>
+  <p>Organic chemistry is the chemistry of <strong>carbon compounds</strong>. Almost every fuel you have used today — the petrol in a car, the LPG in your kitchen, the plastic in your bottle — started life as crude oil deep underground.</p>
+  <p>In this lesson you will learn:</p>
+  <ul>
+    <li>how crude oil is formed and separated</li>
+    <li>what a <em>hydrocarbon</em> is</li>
+    <li>what a <em>homologous series</em> is, with alkanes and alkenes as your two examples</li>
+    <li>how to write a general formula, and what saturated and unsaturated mean</li>
+    <li>the five ways to write or draw a molecule — molecular, empirical, structural, displayed and skeletal</li>
+    <li>how to find an empirical formula and how to draw a skeletal formula</li>
+  </ul>
+  <p style="color:var(--muted)">Use the navigation on the left to move between sections. There's a short quiz at the end — you can take it as many times as you like.</p>
+  <div class="nav-buttons">
+    <div></div>
+    <button class="primary" data-nav-next>Start lesson →</button>
+  </div>
+</section>
+
+<!-- ========== WHAT ========== -->
+<section class="section" id="s-what">
+  <div class="crumb">Section 2</div>
+  <h1>What is organic chemistry?</h1>
+  <div class="key-term">
+    <div class="label">Definition</div>
+    <div class="term">Organic chemistry</div>
+    <p style="margin:6px 0 0">The chemistry of <strong>carbon compounds</strong>. (A few simple carbon compounds — CO, CO<sub>2</sub>, carbonates — are classed as inorganic.)</p>
+  </div>
+  <p>Carbon is unusual because it can form <strong>four covalent bonds</strong>, including stable bonds to itself. This lets carbon build long chains, branches and rings — a huge variety of structures. That's why life is built around carbon, and it's also why organic chemistry is its own entire branch of chemistry.</p>
+  <p>In Grade 10 IGCSE, you'll meet only two families to begin with: the <strong>alkanes</strong> and the <strong>alkenes</strong>. They both contain only carbon and hydrogen — they are <em>hydrocarbons</em>.</p>
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== CRUDE OIL ========== -->
+<section class="section" id="s-crude">
+  <div class="crumb">Section 3</div>
+  <h1>Where do organic compounds come from?</h1>
+  <p>Most of the organic compounds we use today come ultimately from <strong>crude oil</strong> (also called petroleum). Crude oil is a <strong>fossil fuel</strong> formed slowly from the remains of dead sea creatures.</p>
+
+  <div class="card">
+    <h3>How crude oil formed</h3>
+    <ol>
+      <li>Dead sea creatures (plankton, algae, fish) fall to the sea floor.</li>
+      <li>They are buried under more and more layers of sediment.</li>
+      <li>Over <strong>millions of years</strong>, high pressure, high temperature and <strong>no oxygen</strong> slowly transform the remains into a mixture of hydrocarbons.</li>
+      <li>The mixture migrates and is trapped underground — this is crude oil and natural gas.</li>
+    </ol>
+  </div>
+
+  <div class="info-card">
+    <div class="label">Key idea</div>
+    Crude oil is <strong>not one compound</strong> — it is a <strong>mixture</strong> of many different hydrocarbons of many different chain lengths. To be useful, it must be separated first.
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== FRACTIONAL DISTILLATION ========== -->
+<section class="section" id="s-distill">
+  <div class="crumb">Section 4</div>
+  <h1>Fractional distillation</h1>
+  <p>Crude oil is heated until almost all of it vaporises. The vapour enters a tall <strong>fractionating column</strong> that is <strong>hot at the bottom</strong> and <strong>cool at the top</strong>. As the vapour rises, each fraction condenses at the height where the column temperature matches its boiling range.</p>
+  <p><strong>Click any fraction</strong> below to see its boiling range, chain length and uses.</p>
+
+  <div class="column-grid">
+    <div class="column-svg">
+      <svg id="fracColumn" viewBox="0 0 280 460" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- column body -->
+        <rect x="60" y="20" width="160" height="420" rx="14" fill="#FAFCFF" stroke="#1F3864" stroke-width="2"/>
+        <!-- temperature gradient indicator -->
+        <text x="240" y="32" font-size="10" fill="#2E75B6">cool</text>
+        <text x="240" y="438" font-size="10" fill="#C62828">hot</text>
+        <line x1="248" y1="36" x2="248" y2="426" stroke="#cfd6e3" stroke-width="2"/>
+        <!-- arrowheads -->
+        <polygon points="244,36 252,36 248,30" fill="#2E75B6"/>
+        <polygon points="244,426 252,426 248,432" fill="#C62828"/>
+
+        <!-- fraction rows: 8 rows -->
+        <!-- (filled by JS) -->
+        <g id="fracRows"></g>
+
+        <!-- crude oil in -->
+        <rect x="-2" y="396" width="62" height="36" rx="4" fill="#1F3864"/>
+        <text x="29" y="418" font-size="9" fill="#fff" text-anchor="middle">crude oil</text>
+        <text x="29" y="429" font-size="9" fill="#fff" text-anchor="middle">vapour →</text>
+      </svg>
+    </div>
+    <div class="fraction-detail" id="fracDetail">
+      <h3 id="fracTitle">Click a fraction</h3>
+      <div id="fracBody" style="color:var(--muted)">Each fraction has a different range of boiling points, chain lengths and uses. Choose one from the column on the left to see the details.</div>
+    </div>
+  </div>
+
+  <div class="info-card" style="margin-top:18px">
+    <div class="label">Trend down the column (top → bottom)</div>
+    Chain length <strong>increases</strong>, boiling point <strong>increases</strong>, viscosity <strong>increases</strong>, volatility <strong>decreases</strong>, flammability <strong>decreases</strong>, colour <strong>darkens</strong>.
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== HYDROCARBONS ========== -->
+<section class="section" id="s-hydrocarbon">
+  <div class="crumb">Section 5</div>
+  <h1>Hydrocarbons</h1>
+  <div class="key-term">
+    <div class="label">Definition</div>
+    <div class="term">Hydrocarbon</div>
+    <p style="margin:6px 0 0">A compound that contains <strong>only the elements hydrogen and carbon</strong>.</p>
+  </div>
+  <p>Examples include methane (CH<sub>4</sub>), ethane (C<sub>2</sub>H<sub>6</sub>), ethene (C<sub>2</sub>H<sub>4</sub>) and butane (C<sub>4</sub>H<sub>10</sub>).</p>
+  <p><strong>Carbon dioxide, CO<sub>2</sub>, is NOT a hydrocarbon</strong> because it contains oxygen. Ethanol (C<sub>2</sub>H<sub>5</sub>OH) isn't a hydrocarbon either — same reason.</p>
+
+  <div class="card">
+    <h3>Quick check</h3>
+    <p>Which of the following are hydrocarbons? <em>Click each one.</em></p>
+    <div id="hcQuick" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+    <div id="hcFeedback" style="margin-top:10px;color:var(--muted)">Tap the ones you think are hydrocarbons.</div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== HOMOLOGOUS SERIES ========== -->
+<section class="section" id="s-series">
+  <div class="crumb">Section 6</div>
+  <h1>The homologous series</h1>
+  <div class="key-term">
+    <div class="label">Definition</div>
+    <div class="term">Homologous series</div>
+    <p style="margin:6px 0 0">A family of organic compounds that share:</p>
+    <ul style="margin:4px 0 0">
+      <li>the same <strong>general formula</strong></li>
+      <li>the same <strong>functional group</strong></li>
+      <li><strong>similar chemical properties</strong></li>
+      <li>a <strong>gradual change in physical properties</strong> down the series</li>
+      <li>consecutive members differ by <strong>–CH<sub>2</sub>–</strong> (mass +14)</li>
+    </ul>
+  </div>
+
+  <p>The two homologous series you'll meet in this topic:</p>
+  <table>
+    <thead><tr><th>Series</th><th>General formula</th><th>Functional group</th><th>First member</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alkanes</strong></td><td>C<sub>n</sub>H<sub>2n+2</sub></td><td>none (only single bonds)</td><td>methane, CH<sub>4</sub></td></tr>
+      <tr><td><strong>Alkenes</strong></td><td>C<sub>n</sub>H<sub>2n</sub></td><td>C=C double bond</td><td>ethene, C<sub>2</sub>H<sub>4</sub></td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-card">
+    <div class="label">Why do members of a homologous series behave alike?</div>
+    Because they share the same functional group. Functional group = the atom or group of atoms that gives the family its characteristic reactions.
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== GENERAL FORMULA (INTERACTIVE) ========== -->
+<section class="section" id="s-formula">
+  <div class="crumb">Section 7 · interactive</div>
+  <h1>The general formula</h1>
+  <p>A <strong>general formula</strong> uses <em>n</em> (the number of carbon atoms) to describe every member of a series in a single expression.</p>
+
+  <div class="card">
+    <h3>Try it: move the slider</h3>
+    <div class="slider-block">
+      <label style="font-weight:600">Number of carbons, <em>n</em> = <span id="nVal">3</span></label>
+      <input type="range" id="nSlider" min="1" max="10" value="3" step="1">
+    </div>
+    <div class="slider-readout">
+      <span class="pill">n = <span id="nReadout">3</span></span>
+      <span class="pill" id="alkaneFormulaPill"></span>
+      <span class="pill" id="alkeneFormulaPill" style="background:#FFE0B2;color:var(--warn)"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+      <div style="text-align:center">
+        <div style="font-size:0.78rem;color:var(--blue);font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Alkane (C<sub>n</sub>H<sub>2n+2</sub>)</div>
+        <div class="formula-display" id="alkaneFormula"></div>
+        <div class="formula-name" id="alkaneName"></div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:0.78rem;color:var(--warn);font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Alkene (C<sub>n</sub>H<sub>2n</sub>)</div>
+        <div class="formula-display" id="alkeneFormula"></div>
+        <div class="formula-name" id="alkeneName"></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="color:var(--muted);font-size:0.92rem">Notice: each time you increase <em>n</em> by 1, both formulae gain an extra –CH<sub>2</sub>– group (mass +14). That's the consecutive-member rule of a homologous series.</p>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== SATURATED VS UNSATURATED ========== -->
+<section class="section" id="s-saturated">
+  <div class="crumb">Section 8</div>
+  <h1>Saturated &amp; unsaturated</h1>
+  <p>The most important difference between alkanes and alkenes is the type of carbon–carbon bond they contain.</p>
+
+  <div class="compare-grid">
+    <div class="mol-card alkane">
+      <div class="mol-name">Ethane, C<sub>2</sub>H<sub>6</sub></div>
+      <svg width="180" height="100" viewBox="0 0 180 100" class="mol-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- single bond -->
+        <line x1="60" y1="50" x2="120" y2="50" stroke="#1F3864" stroke-width="3"/>
+        <!-- C atoms -->
+        <circle cx="60" cy="50" r="18" fill="#1F3864"/>
+        <text x="60" y="56" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">C</text>
+        <circle cx="120" cy="50" r="18" fill="#1F3864"/>
+        <text x="120" y="56" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">C</text>
+        <!-- H atoms -->
+        <g fill="#2E75B6">
+          <circle cx="40" cy="20" r="10"/><text x="40" y="25" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="40" cy="80" r="10"/><text x="40" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="20" cy="50" r="10"/><text x="20" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="140" cy="20" r="10"/><text x="140" y="25" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="140" cy="80" r="10"/><text x="140" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="160" cy="50" r="10"/><text x="160" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+        </g>
+        <!-- bonds to H -->
+        <g stroke="#5B6B85" stroke-width="2">
+          <line x1="48" y1="32" x2="55" y2="40"/>
+          <line x1="48" y1="68" x2="55" y2="60"/>
+          <line x1="30" y1="50" x2="42" y2="50"/>
+          <line x1="132" y1="32" x2="125" y2="40"/>
+          <line x1="132" y1="68" x2="125" y2="60"/>
+          <line x1="150" y1="50" x2="138" y2="50"/>
+        </g>
+      </svg>
+      <span class="mol-tag sat">Saturated · single C–C bond</span>
+    </div>
+
+    <div class="mol-card alkene">
+      <div class="mol-name">Ethene, C<sub>2</sub>H<sub>4</sub></div>
+      <svg width="180" height="100" viewBox="0 0 180 100" class="mol-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- double bond -->
+        <line x1="60" y1="45" x2="120" y2="45" stroke="#E65100" stroke-width="3"/>
+        <line x1="60" y1="55" x2="120" y2="55" stroke="#E65100" stroke-width="3"/>
+        <!-- C atoms -->
+        <circle cx="60" cy="50" r="18" fill="#1F3864"/>
+        <text x="60" y="56" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">C</text>
+        <circle cx="120" cy="50" r="18" fill="#1F3864"/>
+        <text x="120" y="56" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">C</text>
+        <!-- H atoms -->
+        <g fill="#2E75B6">
+          <circle cx="40" cy="20" r="10"/><text x="40" y="25" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="40" cy="80" r="10"/><text x="40" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="140" cy="20" r="10"/><text x="140" y="25" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+          <circle cx="140" cy="80" r="10"/><text x="140" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">H</text>
+        </g>
+        <g stroke="#5B6B85" stroke-width="2">
+          <line x1="48" y1="32" x2="55" y2="40"/>
+          <line x1="48" y1="68" x2="55" y2="60"/>
+          <line x1="132" y1="32" x2="125" y2="40"/>
+          <line x1="132" y1="68" x2="125" y2="60"/>
+        </g>
+      </svg>
+      <span class="mol-tag unsat">Unsaturated · C=C double bond</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">In one sentence</div>
+    <strong>Saturated</strong> = only single bonds, maximum hydrogens. <strong>Unsaturated</strong> = at least one C=C double bond (or C≡C triple bond).
+  </div>
+
+  <div class="card">
+    <h3>Spot the pattern — click any formula</h3>
+    <p>Decide whether each is saturated (alkane), unsaturated (alkene) or neither. The answer will reveal as you click.</p>
+    <div id="spotPattern" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== SHOWING MOLECULES ========== -->
+<section class="section" id="s-shows">
+  <div class="crumb">Section 9</div>
+  <h1>Five ways to show a molecule</h1>
+  <p>The same molecule can be drawn in five different ways. They are not five different molecules — they just show different amounts of detail. Here is pentane (C<sub>5</sub>H<sub>12</sub>) in each form:</p>
+
+  <table>
+    <thead><tr><th>Type</th><th>What it shows</th><th>Pentane example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Molecular formula</strong></td><td>The number of each kind of atom.</td><td>C<sub>5</sub>H<sub>12</sub></td></tr>
+      <tr><td><strong>Empirical formula</strong></td><td>The simplest whole-number ratio of atoms. (Section 10)</td><td>C<sub>5</sub>H<sub>12</sub> (already simplest — 5 and 12 share no common factor)</td></tr>
+      <tr><td><strong>Structural formula</strong></td><td>The order of atoms in a condensed way.</td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></td></tr>
+      <tr><td><strong>Displayed formula</strong><br><span style="font-weight:400;color:var(--muted);font-size:0.85rem">(full structural)</span></td><td>Every atom and every bond drawn out.</td><td>H–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub> with every C–H bond shown.</td></tr>
+      <tr><td><strong>Skeletal formula</strong></td><td>The fastest, most-used form. Zig-zag for the carbon skeleton; H on carbon not shown. (Section 11)</td><td>
+        <svg width="120" height="40" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="10,40 30,15 50,40 70,15 90,40 110,15" fill="none" stroke="#1B2745" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-card">
+    <div class="label">Tip for exams</div>
+    Read the question carefully. "Write the molecular formula" wants C<sub>3</sub>H<sub>8</sub>. "Draw the displayed formula" wants every C and every H, every bond drawn — no shortcuts. "Draw the skeletal formula" wants the zig-zag with no carbons or hydrogens labelled.
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== EMPIRICAL FORMULA ========== -->
+<section class="section" id="s-empirical">
+  <div class="crumb">Section 10 · interactive</div>
+  <h1>Empirical formula</h1>
+  <p>The <strong>empirical formula</strong> is the <strong>simplest whole-number ratio</strong> of atoms of each element in a compound.</p>
+
+  <div class="info-card">
+    <div class="label">Two compounds can share an empirical formula</div>
+    Ethene (C<sub>2</sub>H<sub>4</sub>) and propene (C<sub>3</sub>H<sub>6</sub>) both have the empirical formula <strong>CH<sub>2</sub></strong> — the C:H ratio is 1:2 in both. The molecular formula tells you the actual molecule; the empirical formula just tells you the ratio.
+  </div>
+
+  <h3>How to find the empirical formula from the molecular formula</h3>
+  <p>Divide each subscript by their <strong>highest common factor</strong>.</p>
+
+  <div class="empcalc">
+    <h3 style="margin-top:0">Try it — type a molecular formula</h3>
+    <div class="emp-inputs">
+      <label>Carbons (C)
+        <input type="number" id="empC" min="0" max="30" value="4">
+      </label>
+      <label>Hydrogens (H)
+        <input type="number" id="empH" min="0" max="40" value="10">
+      </label>
+      <label>Oxygens (O) <span style="color:var(--muted);font-weight:400">(optional)</span>
+        <input type="number" id="empO" min="0" max="20" value="0">
+      </label>
+    </div>
+    <div class="emp-formula" id="empResult"></div>
+    <div class="emp-explain" id="empExplain"></div>
+  </div>
+
+  <h3>How to find the molecular formula from empirical + M<sub>r</sub></h3>
+  <p>Work out the mass of one empirical-formula unit, then divide M<sub>r</sub> by it to get how many units fit in one molecule.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Worked example</h3>
+    <p><strong>Q:</strong> A hydrocarbon has empirical formula CH<sub>2</sub> and M<sub>r</sub> = 56. Find its molecular formula.</p>
+    <ol>
+      <li>Mass of one CH<sub>2</sub> unit = 12 + 2(1) = <strong>14</strong></li>
+      <li>Number of units in the molecule = 56 ÷ 14 = <strong>4</strong></li>
+      <li>Molecular formula = (CH<sub>2</sub>)<sub>4</sub> = <strong>C<sub>4</sub>H<sub>8</sub></strong> — this is a butene.</li>
+    </ol>
+  </div>
+
+  <h3>From mass / % composition (combustion analysis)</h3>
+  <p>You may be given the % by mass of each element. Convert to <strong>moles</strong>, then divide by the smallest.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Worked example</h3>
+    <p><strong>Q:</strong> A hydrocarbon contains 85.7 % C and 14.3 % H by mass. M<sub>r</sub> = 42. Find the empirical and molecular formulae.</p>
+    <ol>
+      <li>Work with 100 g: C = 85.7 g, H = 14.3 g.</li>
+      <li>Moles of C = 85.7 ÷ 12 = <strong>7.14</strong>. Moles of H = 14.3 ÷ 1 = <strong>14.3</strong>.</li>
+      <li>Divide by the smallest (7.14): C : H = 1 : 2.00 → empirical formula <strong>CH<sub>2</sub></strong>.</li>
+      <li>Mass of CH<sub>2</sub> unit = 14. 42 ÷ 14 = 3 → molecular formula <strong>C<sub>3</sub>H<sub>6</sub></strong> (propene).</li>
+    </ol>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Next →</button>
+  </div>
+</section>
+
+<!-- ========== SKELETAL FORMULA ========== -->
+<section class="section" id="s-skeletal">
+  <div class="crumb">Section 11 · interactive</div>
+  <h1>How to draw a skeletal formula</h1>
+  <p>The <strong>skeletal formula</strong> is the fastest way to draw an organic molecule and is what you'll see in nearly every textbook and exam from now on. Once you've learned the six rules, it becomes second nature.</p>
+
+  <div class="sk-rules">
+    <div style="font-weight:700;color:var(--navy);margin-bottom:6px">The six rules</div>
+    <ol>
+      <li>The carbon skeleton is drawn as a <strong>zig-zag line</strong>. Carbons are not labelled.</li>
+      <li>Each <strong>end of a line</strong> and each <strong>corner (turn)</strong> is a carbon atom.</li>
+      <li>Hydrogens attached to <strong>carbon</strong> are <strong>not shown</strong> — assume each carbon has enough H atoms to give it 4 bonds total.</li>
+      <li>Heteroatoms (O, N, Cl, Br, I, F) <strong>are shown</strong> explicitly.</li>
+      <li>Hydrogens on heteroatoms (e.g. the H in –OH) <strong>are shown</strong>.</li>
+      <li>A <strong>double bond</strong> is shown as <strong>two parallel lines</strong>.</li>
+    </ol>
+  </div>
+
+  <h3>Try it — chain-length explorer</h3>
+  <p>Move the slider to see how the zig-zag grows for an alkane of length n.</p>
+
+  <div class="sk-explorer">
+    <div class="sk-explorer-controls">
+      <label>n = <strong id="skN">5</strong> carbons</label>
+      <input type="range" id="skSlider" min="2" max="10" value="5" step="1">
+    </div>
+    <div class="sk-display" id="skDisplay"></div>
+    <div id="skInfo" style="color:var(--muted);font-size:0.92rem;text-align:center"></div>
+  </div>
+
+  <h3>Simple alkanes</h3>
+  <div class="sk-grid" id="skAlkaneGrid"></div>
+
+  <h3>Alkenes (double bond as two parallel lines)</h3>
+  <div class="sk-grid" id="skAlkeneGrid"></div>
+
+  <h3>Molecules with heteroatoms (–OH, –Br)</h3>
+  <div class="sk-grid" id="skHeteroGrid"></div>
+
+  <div class="sk-warn-box">
+    <strong style="color:var(--warn)">Common mistakes — don't fall into these traps</strong>
+    <ul style="margin:6px 0">
+      <li>Forgetting that <strong>the ends of the zig-zag are carbons</strong>. Pentane = 2 ends + 3 corners = 5 carbons.</li>
+      <li>Drawing hydrogens on carbon — never do this.</li>
+      <li>Missing a heteroatom. The –OH, –Br, –Cl <strong>must</strong> be shown.</li>
+      <li>Forgetting the H on –OH or –NH. Hydrogens on heteroatoms <strong>are</strong> shown.</li>
+      <li>Drawing a C=C as a single line. Always two parallel lines.</li>
+    </ul>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <button class="primary" data-nav-next>Take the quiz →</button>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="section" id="s-quiz">
+  <div class="crumb">Section 10 · quiz</div>
+  <h1>Check your understanding</h1>
+  <p>Fourteen short questions covering everything in this lesson, including empirical and skeletal formulae. Choose one option per question — feedback appears straight away.</p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score-box" id="scoreBox" style="display:none">
+    <div class="label">Your score</div>
+    <div class="big"><span id="scoreNum">0</span> / <span id="scoreTotal">14</span></div>
+    <div id="scoreMsg" style="margin-top:8px"></div>
+    <button class="ghost" style="margin-top:12px;background:#fff" onclick="resetQuiz()">Try again</button>
+  </div>
+
+  <div style="text-align:center;margin-top:12px">
+    <button class="primary" id="submitQuiz">Submit quiz</button>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="ghost" data-nav-prev>← Back</button>
+    <div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ============= DATA =============
+const FRACTIONS = [
+  { y: 30,  fill: '#FFE0B2', name: 'Refinery gases',        bp: '< 25 °C',      c: '1 – 4',  uses: 'Bottled gas (LPG), cooking, heating.' },
+  { y: 80,  fill: '#FFD180', name: 'Petrol (gasoline)',     bp: '25 – 60 °C',   c: '5 – 10', uses: 'Fuel for cars.' },
+  { y: 130, fill: '#FFCC80', name: 'Naphtha',               bp: '60 – 180 °C',  c: '8 – 12', uses: 'Feedstock for plastics and chemicals.' },
+  { y: 180, fill: '#FFB74D', name: 'Kerosene (paraffin)',   bp: '180 – 220 °C', c: '10 – 16',uses: 'Fuel for jet aircraft, heating.' },
+  { y: 230, fill: '#FFA726', name: 'Diesel oil',            bp: '220 – 250 °C', c: '14 – 20',uses: 'Fuel for diesel engines (lorries, trains).' },
+  { y: 280, fill: '#FB8C00', name: 'Fuel oil',              bp: '250 – 350 °C', c: '20 – 30',uses: 'Fuel for ships and power stations.' },
+  { y: 330, fill: '#EF6C00', name: 'Lubricating oil / wax', bp: '350 – 500 °C', c: '30 – 40',uses: 'Engine oils, candle wax, polish.' },
+  { y: 380, fill: '#5D4037', name: 'Bitumen',               bp: '> 500 °C',     c: '> 40',   uses: 'Road surfacing, roofing.' },
+];
+
+const HC_QUICK = [
+  { f: 'CH<sub>4</sub>',         is: true },
+  { f: 'C<sub>2</sub>H<sub>6</sub>O',is: false }, // ethanol
+  { f: 'C<sub>3</sub>H<sub>8</sub>', is: true },
+  { f: 'CO<sub>2</sub>',         is: false },
+  { f: 'C<sub>2</sub>H<sub>4</sub>', is: true },
+  { f: 'NH<sub>3</sub>',         is: false },
+  { f: 'C<sub>6</sub>H<sub>12</sub>',is: true },
+  { f: 'HCl',                    is: false },
+];
+
+const SPOT_FORMULAS = [
+  { f: 'C<sub>2</sub>H<sub>6</sub>',  cls: 'alkane',  reason: 'Fits CₙH₂ₙ₊₂ (n=2) — alkane.' },
+  { f: 'C<sub>3</sub>H<sub>6</sub>',  cls: 'alkene',  reason: 'Fits CₙH₂ₙ (n=3) — alkene.' },
+  { f: 'C<sub>4</sub>H<sub>10</sub>', cls: 'alkane',  reason: '2n+2 = 10 when n=4 — alkane.' },
+  { f: 'CH<sub>2</sub>O',             cls: 'neither', reason: 'Contains oxygen — not a hydrocarbon.' },
+  { f: 'C<sub>5</sub>H<sub>12</sub>', cls: 'alkane',  reason: '2n+2 = 12 when n=5 — alkane.' },
+  { f: 'C<sub>6</sub>H<sub>12</sub>', cls: 'alkene',  reason: '2n = 12 when n=6 — alkene.' },
+];
+
+const ALKANE_NAMES = ['methane','ethane','propane','butane','pentane','hexane','heptane','octane','nonane','decane'];
+const ALKENE_NAMES = ['—','ethene','propene','butene','pentene','hexene','heptene','octene','nonene','decene'];
+
+const QUIZ = [
+  { q: 'Which of the following is a hydrocarbon?',
+    options: ['CO<sub>2</sub>', 'CH<sub>4</sub>', 'C<sub>2</sub>H<sub>5</sub>OH', 'NH<sub>3</sub>'],
+    correct: 1,
+    why: 'CH₄ (methane) contains only carbon and hydrogen — the definition of a hydrocarbon.' },
+  { q: 'Crude oil is best described as:',
+    options: ['A pure compound','A mixture of hydrocarbons','A homologous series','A type of plastic'],
+    correct: 1,
+    why: 'Crude oil is a mixture of many different hydrocarbons of many chain lengths — it must be separated to be useful.' },
+  { q: 'Which fraction has the highest boiling point?',
+    options: ['Refinery gases','Petrol','Kerosene','Bitumen'],
+    correct: 3,
+    why: 'Bitumen has the longest chains — strongest intermolecular forces — so the highest boiling point.' },
+  { q: 'What is the general formula of an alkane?',
+    options: ['C<sub>n</sub>H<sub>2n</sub>','C<sub>n</sub>H<sub>2n+2</sub>','C<sub>n</sub>H<sub>n+2</sub>','C<sub>n</sub>H<sub>2n−2</sub>'],
+    correct: 1,
+    why: 'Alkanes are saturated — they hold the maximum number of hydrogens, given by 2n+2.' },
+  { q: 'Which feature defines a homologous series?',
+    options: ['Same colour','Same chain length','Same general formula and functional group','Same boiling point'],
+    correct: 2,
+    why: 'A homologous series shares the same general formula and functional group, so similar chemical properties.' },
+  { q: 'C<sub>4</sub>H<sub>8</sub> is most likely an example of:',
+    options: ['An alkane','An alkene','An alcohol','Neither — too much oxygen'],
+    correct: 1,
+    why: 'It fits CₙH₂ₙ when n=4, the alkene general formula — so it is unsaturated.' },
+  { q: 'How do consecutive members of a homologous series differ in formula?',
+    options: ['By –CH<sub>2</sub>– (mass +14)','By –CH<sub>3</sub> (mass +15)','By –OH (mass +17)','They don\'t differ — same formula'],
+    correct: 0,
+    why: 'Adding one more –CH₂– gives the next member. Mass goes up by 14.' },
+  { q: '"Saturated" means the molecule:',
+    options: ['Contains a C=C double bond','Has the maximum number of hydrogens (only single bonds)','Has dissolved in water','Contains a ring of carbons'],
+    correct: 1,
+    why: 'No double bonds → fully bonded to H → "saturated".' },
+  { q: 'Which is a displayed formula?',
+    options: ['C<sub>3</sub>H<sub>8</sub>','CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub>','A drawing showing every atom and every bond','A 3D ball-and-stick model'],
+    correct: 2,
+    why: 'Displayed (full structural) formula shows every atom and every bond explicitly.' },
+  { q: 'Why does CO<sub>2</sub> NOT belong to the alkanes?',
+    options: ['It has too many H atoms','It contains oxygen, so it isn\'t a hydrocarbon','It is a gas','It dissolves in water'],
+    correct: 1,
+    why: 'A hydrocarbon contains only C and H. CO₂ contains oxygen, so it isn\'t a hydrocarbon at all.' },
+  { q: 'What is the empirical formula of butane, C<sub>4</sub>H<sub>10</sub>?',
+    options: ['CH<sub>2</sub>','C<sub>2</sub>H<sub>5</sub>','CH<sub>4</sub>','C<sub>4</sub>H<sub>10</sub>'],
+    correct: 1,
+    why: 'C:H = 4:10 has common factor 2 → divide both by 2 → C₂H₅.' },
+  { q: 'In a skeletal formula, how many carbons are in a 4-line zig-zag?',
+    options: ['3','4','5','6'],
+    correct: 2,
+    why: 'Each line is a bond between two carbons. A zig-zag with 4 lines has 5 carbons — the two ends plus three corners.' },
+  { q: 'A hydrocarbon has empirical formula CH<sub>2</sub> and M<sub>r</sub> = 70. Its molecular formula is:',
+    options: ['C<sub>5</sub>H<sub>10</sub>','C<sub>5</sub>H<sub>12</sub>','C<sub>4</sub>H<sub>8</sub>','C<sub>6</sub>H<sub>12</sub>'],
+    correct: 0,
+    why: 'Mass of CH₂ unit = 14. 70 ÷ 14 = 5 → (CH₂)₅ = C₅H₁₀ (pentene).' },
+  { q: 'A skeletal formula shows a zig-zag with "OH" at one end. Which molecule is this?',
+    options: ['An alkane','An alkene','An alcohol','A carboxylic acid'],
+    correct: 2,
+    why: 'The –OH group is the functional group of an alcohol. The skeletal shows the H on the O (Rule 5).' },
+];
+
+// ============= NAV =============
+const navList = document.getElementById('navList');
+const sections = Array.from(document.querySelectorAll('.section'));
+const progressPill = document.getElementById('progressPill');
+
+function gotoSection(id) {
+  sections.forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const items = Array.from(navList.children);
+  items.forEach(li => li.classList.remove('active'));
+  const idx = items.findIndex(li => li.dataset.target === id);
+  if (idx >= 0) {
+    items[idx].classList.add('active');
+    for (let i = 0; i < idx; i++) items[i].classList.add('done');
+    progressPill.textContent = `Section ${idx + 1} of ${sections.length}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+navList.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li) gotoSection(li.dataset.target);
+});
+document.querySelectorAll('[data-nav-next]').forEach(btn => btn.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx < sections.length - 1) gotoSection(sections[idx + 1].id);
+}));
+document.querySelectorAll('[data-nav-prev]').forEach(btn => btn.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx > 0) gotoSection(sections[idx - 1].id);
+}));
+
+// ============= FRACTIONATING COLUMN =============
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const fracRows = document.getElementById('fracRows');
+const fracTitle = document.getElementById('fracTitle');
+const fracBody = document.getElementById('fracBody');
+
+FRACTIONS.forEach((f, i) => {
+  const g = document.createElementNS(SVG_NS, 'g');
+  g.setAttribute('class', 'fraction-row');
+  g.dataset.idx = i;
+  const r = document.createElementNS(SVG_NS, 'rect');
+  r.setAttribute('x', 62);
+  r.setAttribute('y', f.y);
+  r.setAttribute('width', 156);
+  r.setAttribute('height', 44);
+  r.setAttribute('fill', f.fill);
+  r.setAttribute('stroke', '#fff');
+  g.appendChild(r);
+  const t = document.createElementNS(SVG_NS, 'text');
+  t.setAttribute('x', 140);
+  t.setAttribute('y', f.y + 26);
+  t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('font-size', '12');
+  t.setAttribute('fill', i >= 6 ? '#fff' : '#1F3864');
+  t.setAttribute('font-weight', '600');
+  t.textContent = f.name;
+  g.appendChild(t);
+  g.addEventListener('click', () => selectFraction(i));
+  fracRows.appendChild(g);
+});
+
+function selectFraction(i) {
+  Array.from(fracRows.children).forEach(g => g.classList.remove('selected'));
+  fracRows.children[i].classList.add('selected');
+  const f = FRACTIONS[i];
+  fracTitle.textContent = f.name;
+  fracBody.innerHTML = `
+    <p style="margin:6px 0"><strong>Boiling range:</strong> ${f.bp}</p>
+    <p style="margin:6px 0"><strong>Approx. carbons:</strong> ${f.c}</p>
+    <p style="margin:6px 0"><strong>Used for:</strong> ${f.uses}</p>
+  `;
+  fracBody.style.color = 'var(--text)';
+}
+
+// ============= HC QUICK CHECK =============
+const hcQuick = document.getElementById('hcQuick');
+const hcFeedback = document.getElementById('hcFeedback');
+const hcState = HC_QUICK.map(() => null);
+
+HC_QUICK.forEach((h, i) => {
+  const b = document.createElement('button');
+  b.className = 'option';
+  b.style.cssText = 'padding:8px 14px;border-radius:6px;border:1px solid #D6DEE9;background:#fff;font-size:0.98rem;cursor:pointer';
+  b.innerHTML = h.f;
+  b.addEventListener('click', () => {
+    const correct = h.is;
+    // toggling: treat clicking as "I think this IS a hydrocarbon"
+    if (correct) {
+      b.style.background = '#E8F5E9';
+      b.style.borderColor = '#2E7D32';
+      b.style.color = '#1B5E20';
+      hcState[i] = true;
+    } else {
+      b.style.background = '#FFEBEE';
+      b.style.borderColor = '#C62828';
+      b.style.color = '#C62828';
+      hcState[i] = false;
+    }
+    b.disabled = true;
+    const right = hcState.filter((v, j) => v === true && HC_QUICK[j].is).length;
+    const wrong = hcState.filter((v, j) => v === false).length;
+    const total = HC_QUICK.filter(x => x.is).length;
+    hcFeedback.innerHTML = `You\'ve identified <strong>${right}</strong> hydrocarbons. ${wrong > 0 ? '<span style="color:var(--error)">' + wrong + ' wrong picks.</span>' : ''}`;
+  });
+  hcQuick.appendChild(b);
+});
+
+// ============= GENERAL FORMULA SLIDER =============
+const nSlider = document.getElementById('nSlider');
+const nVal = document.getElementById('nVal');
+const nReadout = document.getElementById('nReadout');
+const alkaneFormula = document.getElementById('alkaneFormula');
+const alkeneFormula = document.getElementById('alkeneFormula');
+const alkaneName = document.getElementById('alkaneName');
+const alkeneName = document.getElementById('alkeneName');
+const alkaneFormulaPill = document.getElementById('alkaneFormulaPill');
+const alkeneFormulaPill = document.getElementById('alkeneFormulaPill');
+
+function fmtFormula(c, h) {
+  const csub = c > 1 ? `<sub>${c}</sub>` : '';
+  const hsub = h > 1 ? `<sub>${h}</sub>` : '';
+  return `C${csub}H${hsub}`;
+}
+function updateFormula() {
+  const n = parseInt(nSlider.value);
+  nVal.textContent = n;
+  nReadout.textContent = n;
+  const aH = 2*n + 2;
+  const eH = 2*n;
+  alkaneFormula.innerHTML = fmtFormula(n, aH);
+  alkeneFormula.innerHTML = n >= 2 ? fmtFormula(n, eH) : '<span style="opacity:0.5">— no alkene with n=1</span>';
+  alkaneName.textContent = ALKANE_NAMES[n-1] || '';
+  alkeneName.textContent = (n >= 2 ? ALKENE_NAMES[n-1] : '');
+  alkaneFormulaPill.innerHTML = 'Alkane: ' + fmtFormula(n, aH);
+  alkeneFormulaPill.innerHTML = n >= 2 ? ('Alkene: ' + fmtFormula(n, eH)) : 'Alkene: —';
+}
+nSlider.addEventListener('input', updateFormula);
+updateFormula();
+
+// ============= SPOT PATTERN =============
+const spotPattern = document.getElementById('spotPattern');
+SPOT_FORMULAS.forEach((s) => {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;flex-direction:column;gap:4px;min-width:130px;flex:1';
+  const btn = document.createElement('button');
+  btn.className = 'option';
+  btn.style.cssText = 'padding:10px 16px;font-size:1.05rem;border-radius:6px;border:1px solid #D6DEE9;background:#fff;cursor:pointer;text-align:center';
+  btn.innerHTML = s.f;
+  const info = document.createElement('div');
+  info.style.cssText = 'font-size:0.82rem;color:var(--muted);min-height:20px;text-align:center';
+  btn.addEventListener('click', () => {
+    if (s.cls === 'alkane') { btn.style.background = '#E3F2FD'; btn.style.borderColor = '#2E75B6'; }
+    else if (s.cls === 'alkene') { btn.style.background = '#FFE0B2'; btn.style.borderColor = '#E65100'; }
+    else { btn.style.background = '#FFEBEE'; btn.style.borderColor = '#C62828'; }
+    info.textContent = s.reason;
+    btn.disabled = true;
+  });
+  wrap.appendChild(btn);
+  wrap.appendChild(info);
+  spotPattern.appendChild(wrap);
+});
+
+// ============= EMPIRICAL CALCULATOR =============
+const empC = document.getElementById('empC');
+const empH = document.getElementById('empH');
+const empO = document.getElementById('empO');
+const empResult = document.getElementById('empResult');
+const empExplain = document.getElementById('empExplain');
+
+function gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b) { [a, b] = [b, a % b]; }
+  return a || 1;
+}
+function gcdMany(arr) {
+  const nonzero = arr.filter(x => x > 0);
+  if (nonzero.length === 0) return 1;
+  return nonzero.reduce((g, x) => gcd(g, x));
+}
+function fmtFormulaParts(c, h, o) {
+  const parts = [];
+  if (c > 0) parts.push({ el: 'C', n: c });
+  if (h > 0) parts.push({ el: 'H', n: h });
+  if (o > 0) parts.push({ el: 'O', n: o });
+  return parts.map(p => p.el + (p.n > 1 ? '<sub>' + p.n + '</sub>' : '')).join('');
+}
+function updateEmp() {
+  const c = parseInt(empC.value) || 0;
+  const h = parseInt(empH.value) || 0;
+  const o = parseInt(empO.value) || 0;
+  if (c === 0 && h === 0 && o === 0) {
+    empResult.innerHTML = '<span style="opacity:0.5">enter values above</span>';
+    empExplain.textContent = '';
+    return;
+  }
+  const g = gcdMany([c, h, o]);
+  const c2 = c / g, h2 = h / g, o2 = o / g;
+  const mol = fmtFormulaParts(c, h, o);
+  const emp = fmtFormulaParts(c2, h2, o2);
+  empResult.innerHTML = mol + ' <span class="emp-arrow">÷ ' + g + ' →</span> ' + emp;
+  if (g === 1) {
+    empExplain.innerHTML = `The subscripts have no common factor &gt; 1, so the empirical formula is the same as the molecular formula: <strong>${emp}</strong>.`;
+  } else {
+    empExplain.innerHTML = `Highest common factor of the subscripts is <strong>${g}</strong>. Dividing each subscript by ${g} gives the empirical formula <strong>${emp}</strong>.`;
+  }
+}
+empC.addEventListener('input', updateEmp);
+empH.addEventListener('input', updateEmp);
+empO.addEventListener('input', updateEmp);
+updateEmp();
+
+// ============= SKELETAL BUILDERS =============
+function buildSkeletalSvg({ w = 130, h = 70, vertices, doubleBondIdx = -1, subs = [], branches = [] }) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('xmlns', ns);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', h);
+  const STROKE = '#1B2745', STROKE_W = 2.5;
+  const SHORTEN = 6;
+  const subIdxs = new Set(subs.map(s => s.idx));
+  for (let i = 0; i < vertices.length - 1; i++) {
+    const a = vertices[i], b = vertices[i+1];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len = Math.sqrt(dx*dx + dy*dy);
+    const ux = dx / len, uy = dy / len;
+    const x1 = subIdxs.has(i)   ? a.x + ux * SHORTEN : a.x;
+    const y1 = subIdxs.has(i)   ? a.y + uy * SHORTEN : a.y;
+    const x2 = subIdxs.has(i+1) ? b.x - ux * SHORTEN : b.x;
+    const y2 = subIdxs.has(i+1) ? b.y - uy * SHORTEN : b.y;
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', x1.toFixed(1)); line.setAttribute('y1', y1.toFixed(1));
+    line.setAttribute('x2', x2.toFixed(1)); line.setAttribute('y2', y2.toFixed(1));
+    line.setAttribute('stroke', STROKE);
+    line.setAttribute('stroke-width', STROKE_W);
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+    if (i === doubleBondIdx) {
+      const off = 5;
+      const px = -uy, py = ux;
+      const sx1 = x1 + ux * 4 + px * off;
+      const sy1 = y1 + uy * 4 + py * off;
+      const sx2 = x2 - ux * 4 + px * off;
+      const sy2 = y2 - uy * 4 + py * off;
+      const dl = document.createElementNS(ns, 'line');
+      dl.setAttribute('x1', sx1.toFixed(1)); dl.setAttribute('y1', sy1.toFixed(1));
+      dl.setAttribute('x2', sx2.toFixed(1)); dl.setAttribute('y2', sy2.toFixed(1));
+      dl.setAttribute('stroke', STROKE);
+      dl.setAttribute('stroke-width', STROKE_W);
+      dl.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(dl);
+    }
+  }
+  for (const br of branches) {
+    const a = vertices[br.from];
+    const b = br.to;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len = Math.sqrt(dx*dx + dy*dy);
+    const ux = dx / len, uy = dy / len;
+    const x2 = br.label ? b.x - ux * SHORTEN : b.x;
+    const y2 = br.label ? b.y - uy * SHORTEN : b.y;
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', x2.toFixed(1)); line.setAttribute('y2', y2.toFixed(1));
+    line.setAttribute('stroke', STROKE);
+    line.setAttribute('stroke-width', STROKE_W);
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+    if (br.label) {
+      const t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', b.x); t.setAttribute('y', b.y + 5);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-family', 'Arial,sans-serif');
+      t.setAttribute('font-size', '14');
+      t.setAttribute('font-weight', '700');
+      t.setAttribute('fill', STROKE);
+      t.textContent = br.label;
+      svg.appendChild(t);
+    }
+  }
+  for (const s of subs) {
+    const v = vertices[s.idx];
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', v.x); t.setAttribute('y', v.y + 5);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-family', 'Arial,sans-serif');
+    t.setAttribute('font-size', '14');
+    t.setAttribute('font-weight', '700');
+    t.setAttribute('fill', STROKE);
+    t.textContent = s.label;
+    svg.appendChild(t);
+  }
+  return svg;
+}
+function zigzag(n, startX = 10, stepX = 25, peakY = 20, valleyY = 50) {
+  const v = [];
+  for (let i = 0; i < n; i++) {
+    v.push({ x: startX + i * stepX, y: i % 2 === 0 ? valleyY : peakY });
+  }
+  return v;
+}
+
+// Chain length explorer
+const skSlider = document.getElementById('skSlider');
+const skN = document.getElementById('skN');
+const skDisplay = document.getElementById('skDisplay');
+const skInfo = document.getElementById('skInfo');
+function updateSkeletalExplorer() {
+  const n = parseInt(skSlider.value);
+  skN.textContent = n;
+  const w = 10 + (n - 1) * 25 + 10;
+  const v = zigzag(n);
+  const svg = buildSkeletalSvg({ w, h: 70, vertices: v });
+  skDisplay.innerHTML = '';
+  skDisplay.appendChild(svg);
+  const names = ['—','ethane','propane','butane','pentane','hexane','heptane','octane','nonane','decane'];
+  const ends = 2, corners = n - 2;
+  skInfo.innerHTML = `<strong>${names[n-1] || ('C' + n + 'alkane')}</strong> · molecular formula C<sub>${n}</sub>H<sub>${2*n+2}</sub> · ${ends} ends + ${corners} corner${corners===1?'':'s'} = ${n} carbons`;
+}
+skSlider.addEventListener('input', updateSkeletalExplorer);
+updateSkeletalExplorer();
+
+// Pre-defined skeletal grids
+function makeSkCard(name, formula, svgConfig) {
+  const card = document.createElement('div');
+  card.className = 'sk-card';
+  card.innerHTML = `<div class="sk-name">${name}</div>`;
+  const svg = buildSkeletalSvg(svgConfig);
+  card.appendChild(svg);
+  const f = document.createElement('div');
+  f.className = 'sk-formula';
+  f.innerHTML = formula;
+  card.appendChild(f);
+  return card;
+}
+const alkaneGrid = document.getElementById('skAlkaneGrid');
+alkaneGrid.appendChild(makeSkCard('Ethane',  'C<sub>2</sub>H<sub>6</sub>', { w: 60, h: 70, vertices: zigzag(2) }));
+alkaneGrid.appendChild(makeSkCard('Propane', 'C<sub>3</sub>H<sub>8</sub>', { w: 80, h: 70, vertices: zigzag(3) }));
+alkaneGrid.appendChild(makeSkCard('Butane',  'C<sub>4</sub>H<sub>10</sub>',{ w: 110, h: 70, vertices: zigzag(4) }));
+alkaneGrid.appendChild(makeSkCard('Pentane', 'C<sub>5</sub>H<sub>12</sub>',{ w: 130, h: 70, vertices: zigzag(5) }));
+alkaneGrid.appendChild(makeSkCard('Hexane',  'C<sub>6</sub>H<sub>14</sub>',{ w: 160, h: 70, vertices: zigzag(6) }));
+
+const alkeneGrid = document.getElementById('skAlkeneGrid');
+alkeneGrid.appendChild(makeSkCard('Ethene', 'C<sub>2</sub>H<sub>4</sub>', { w: 60, h: 70, vertices: zigzag(2), doubleBondIdx: 0 }));
+alkeneGrid.appendChild(makeSkCard('Propene','C<sub>3</sub>H<sub>6</sub>', { w: 80, h: 70, vertices: zigzag(3), doubleBondIdx: 0 }));
+alkeneGrid.appendChild(makeSkCard('But-1-ene','C<sub>4</sub>H<sub>8</sub>', { w: 110, h: 70, vertices: zigzag(4), doubleBondIdx: 0 }));
+alkeneGrid.appendChild(makeSkCard('But-2-ene','C<sub>4</sub>H<sub>8</sub>', { w: 110, h: 70, vertices: zigzag(4), doubleBondIdx: 1 }));
+
+const heteroGrid = document.getElementById('skHeteroGrid');
+heteroGrid.appendChild(makeSkCard('Methanol', 'CH<sub>3</sub>OH',
+  { w: 70, h: 70, vertices: zigzag(2), subs: [{ idx: 1, label: 'OH' }] }));
+heteroGrid.appendChild(makeSkCard('Ethanol', 'C<sub>2</sub>H<sub>5</sub>OH',
+  { w: 90, h: 70, vertices: zigzag(3), subs: [{ idx: 2, label: 'OH' }] }));
+heteroGrid.appendChild(makeSkCard('Bromoethane', 'C<sub>2</sub>H<sub>5</sub>Br',
+  { w: 80, h: 70, vertices: zigzag(3), subs: [{ idx: 2, label: 'Br' }] }));
+heteroGrid.appendChild(makeSkCard('2-methylbutane', 'C<sub>5</sub>H<sub>12</sub>',
+  { w: 110, h: 90, vertices: zigzag(4).map(p => ({ x: p.x, y: p.y + 20 })),
+    branches: [{ from: 1, to: { x: 35, y: 5 } }] }));
+
+// ============= QUIZ =============
+const quizContainer = document.getElementById('quizContainer');
+const userAnswers = QUIZ.map(() => null);
+
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  QUIZ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.innerHTML = `
+      <div class="q-num">Question ${i + 1} of ${QUIZ.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options"></div>
+      <div class="feedback"></div>
+    `;
+    const opts = card.querySelector('.options');
+    q.options.forEach((o, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.innerHTML = o;
+      btn.addEventListener('click', () => selectOption(i, j, card));
+      opts.appendChild(btn);
+    });
+    quizContainer.appendChild(card);
+  });
+}
+function selectOption(qi, oi, card) {
+  if (card.dataset.locked === 'true') return;
+  userAnswers[qi] = oi;
+  card.querySelectorAll('.option').forEach((b, idx) => {
+    b.classList.toggle('selected', idx === oi);
+  });
+}
+function submitQuiz() {
+  let score = 0;
+  document.querySelectorAll('.quiz-q').forEach((card, i) => {
+    card.dataset.locked = 'true';
+    const opts = card.querySelectorAll('.option');
+    const correct = QUIZ[i].correct;
+    const chosen = userAnswers[i];
+    opts.forEach((b, j) => {
+      b.classList.add('locked');
+      b.classList.remove('selected');
+      if (j === correct) b.classList.add('correct');
+      else if (j === chosen) b.classList.add('wrong');
+    });
+    const fb = card.querySelector('.feedback');
+    if (chosen === correct) {
+      score++;
+      fb.classList.add('show', 'right');
+      fb.innerHTML = '<strong>Correct.</strong> ' + QUIZ[i].why;
+    } else if (chosen === null) {
+      fb.classList.add('show', 'wrong');
+      fb.innerHTML = '<strong>Not attempted.</strong> ' + QUIZ[i].why;
+    } else {
+      fb.classList.add('show', 'wrong');
+      fb.innerHTML = '<strong>Not quite.</strong> ' + QUIZ[i].why;
+    }
+  });
+  const scoreBox = document.getElementById('scoreBox');
+  scoreBox.style.display = 'block';
+  document.getElementById('scoreNum').textContent = score;
+  let msg = '';
+  if (score === 10) msg = 'Perfect — you\'re ready for the next lesson.';
+  else if (score >= 8) msg = 'Strong understanding. Revisit any you got wrong, then move on.';
+  else if (score >= 6) msg = 'Solid start. Re-read the sections that match the questions you missed.';
+  else msg = 'Take another look at the lesson sections before trying the quiz again.';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('submitQuiz').disabled = true;
+  scoreBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function resetQuiz() {
+  for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+  document.getElementById('scoreBox').style.display = 'none';
+  document.getElementById('submitQuiz').disabled = false;
+  renderQuiz();
+}
+document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+renderQuiz();
+
+// pick first fraction by default after a moment
+setTimeout(() => selectFraction(0), 200);
+</script>
+</body>
+</html>

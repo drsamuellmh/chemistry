@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four DP Mathematics Courses — A Guide for New Teachers</title>
+<style>
+  :root{
+    --aa:#1565C0; --aa-soft:#E3F0FC;
+    --ai:#00796B; --ai-soft:#DCF1EE;
+    --sl:#6A4C93; --hl:#B5179E;
+    --ink:#1c2733; --muted:#5b6b7b; --line:#dde4ea; --bg:#f4f6f9;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header.top{background:linear-gradient(135deg,#0d2538,#16435c);color:#fff;padding:42px 0 34px}
+  header.top h1{font-size:30px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
+  header.top p{color:#c8d8e4;font-size:16px;max-width:760px}
+  nav.tabs{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:2px}
+  .tab-btn{appearance:none;border:none;background:none;font:inherit;cursor:pointer;
+    padding:14px 16px;color:var(--muted);font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+  .tab-btn:hover{color:var(--ink)}
+  .tab-btn.active{color:var(--aa);border-bottom-color:var(--aa)}
+  main{padding:34px 0 70px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2.sec{font-size:23px;margin-bottom:6px;letter-spacing:-.2px}
+  .lead{color:var(--muted);margin-bottom:22px;max-width:820px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:860px){.grid2,.grid4{grid-template-columns:1fr}}
+  .course-card{border-radius:12px;padding:18px;color:#fff;position:relative;overflow:hidden}
+  .course-card h3{font-size:18px;margin-bottom:4px}
+  .course-card .tagline{font-size:13px;opacity:.92;min-height:38px}
+  .course-card .meta{margin-top:10px;font-size:12.5px;background:rgba(255,255,255,.16);
+    border-radius:8px;padding:8px 10px}
+  .c-aasl{background:linear-gradient(135deg,#2f7fd4,#1565C0)}
+  .c-aahl{background:linear-gradient(135deg,#0f4a8a,#0a3360)}
+  .c-aisl{background:linear-gradient(135deg,#1f9e8e,#00796B)}
+  .c-aihl{background:linear-gradient(135deg,#0a5a4f,#063e36)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef2f6;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  tbody tr:last-child td{border-bottom:none}
+  .row-head{font-weight:700;color:var(--ink)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .pill-aa{background:var(--aa-soft);color:var(--aa)}
+  .pill-ai{background:var(--ai-soft);color:var(--ai)}
+  .pill-warn{background:#FDECEA;color:#C0392B}
+  .pill-ok{background:#E7F6EC;color:#1E7E34}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff;margin-bottom:18px}
+  .toggle button{appearance:none;border:none;background:none;font:inherit;cursor:pointer;
+    padding:9px 22px;font-weight:700;font-size:13.5px;color:var(--muted)}
+  .toggle button.on{background:var(--sl);color:#fff}
+  .toggle button.on.hl{background:var(--hl)}
+  .bar-row{display:grid;grid-template-columns:160px 1fr 52px;align-items:center;gap:12px;margin:9px 0;font-size:13.5px}
+  .bar-track{background:#eceff3;border-radius:6px;height:22px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;transition:width .5s ease}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 16px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .callout{border-left:4px solid var(--aa);background:var(--aa-soft);padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+  .callout.warn{border-color:#C0392B;background:#FDECEA}
+  .callout.ai{border-color:var(--ai);background:var(--ai-soft)}
+  .callout strong{display:block;margin-bottom:3px}
+  ul.tick{list-style:none;margin:8px 0}
+  ul.tick li{padding-left:24px;position:relative;margin:7px 0;font-size:14px}
+  ul.tick li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;
+    border-radius:50%;background:var(--aa)}
+  ul.tick.ai li::before{background:var(--ai)}
+  .from-card{border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;margin-bottom:16px;background:#fff}
+  .from-card .fh{padding:14px 18px;font-weight:700;font-size:15px;background:#eef2f6;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center}
+  .from-card .fh .chev{transition:transform .2s ease;color:var(--muted)}
+  .from-card.open .fh .chev{transform:rotate(90deg)}
+  .from-card .fb{display:none;padding:16px 18px;font-size:14px}
+  .from-card.open .fb{display:block}
+  .faq{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq q-q{display:block}
+  .faq .q{font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+  .faq .q .chev{color:var(--muted);transition:transform .2s}
+  .faq.open .q .chev{transform:rotate(90deg)}
+  .faq .a{display:none;color:var(--muted);margin-top:8px;font-size:14px}
+  .faq.open .a{display:block}
+  .small{font-size:12.5px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12.5px;text-align:center}
+  .kbd{font:600 12px ui-monospace,Menlo,monospace;background:#eef2f6;border:1px solid var(--line);
+    border-radius:5px;padding:2px 7px}
+  h3.blk{font-size:16px;margin:16px 0 6px}
+  .topic-card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+  .topic-head{padding:13px 18px;font-weight:700;font-size:15px;color:#fff;display:flex;
+    justify-content:space-between;align-items:center}
+  .topic-head .cnt{font-size:12px;font-weight:600;background:rgba(255,255,255,.2);padding:3px 9px;border-radius:999px}
+  .topic-body{padding:14px 18px}
+  ul.skills{list-style:none}
+  ul.skills li{font-size:13.5px;padding:5px 0 5px 30px;position:relative;border-bottom:1px dashed #eef1f4}
+  ul.skills li:last-child{border-bottom:none}
+  ul.skills li .ref{position:absolute;left:0;top:5px;font:600 11px ui-monospace,Menlo,monospace;
+    color:var(--muted);background:#eef2f6;border-radius:5px;padding:1px 5px}
+  .hl-block{margin-top:14px;border:1px solid var(--hl);border-radius:10px;overflow:hidden}
+  .hl-block .hl-bar{background:var(--hl);color:#fff;font-weight:700;font-size:12.5px;padding:7px 14px;
+    letter-spacing:.02em}
+  .hl-block ul.skills{padding:6px 14px}
+  .hl-block ul.skills li .ref{background:#fbe6f5;color:var(--hl)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>The Four DP Mathematics Courses</h1>
+    <p>A plain-language orientation for teachers new to IB Diploma Programme mathematics. There are four
+       courses and it confuses almost everyone at first. This walks through what they are, how they differ,
+       and what changes if you are coming from another system. Built from the 2019 subject guides and
+       specimen papers, first assessment 2021.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" id="tabBar">
+    <button class="tab-btn active" data-target="start">Start here</button>
+    <button class="tab-btn" data-target="aavsai">AA vs AI</button>
+    <button class="tab-btn" data-target="slvshl">SL vs HL</button>
+    <button class="tab-btn" data-target="assessment">Assessment</button>
+    <button class="tab-btn" data-target="content">Content &amp; hours</button>
+    <button class="tab-btn" data-target="skills">Skills &amp; syllabus</button>
+    <button class="tab-btn" data-target="ia">The Exploration</button>
+    <button class="tab-btn" data-target="transition">Coming from another system</button>
+    <button class="tab-btn" data-target="faq">FAQ</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start" class="panel active">
+    <h2 class="sec">The big picture</h2>
+    <p class="lead">There are two routes and two levels. Two routes times two levels gives you the four
+      courses. Every student takes exactly one of them.</p>
+
+    <div class="card">
+      <h3 class="blk">Two routes (the philosophy)</h3>
+      <div class="grid2">
+        <div>
+          <span class="pill pill-aa">Analysis &amp; Approaches (AA)</span>
+          <p style="margin-top:8px">The route built around algebraic technique, structure, and proof.
+            Students construct and justify mathematical arguments. Calculus and algebra carry the most weight.
+            This is the closest match to a traditional pre-university pure mathematics course.</p>
+        </div>
+        <div>
+          <span class="pill pill-ai">Applications &amp; Interpretation (AI)</span>
+          <p style="margin-top:8px">The route built around modelling, data, and using mathematics in
+            real-world context. Technology is used heavily throughout to explore and build models.
+            Statistics and functions carry the most weight.</p>
+        </div>
+      </div>
+      <h3 class="blk">Two levels (the depth)</h3>
+      <p><strong>SL</strong> is 150 teaching hours. <strong>HL</strong> is 240 teaching hours: the same five
+        topics taken further, plus an extra examination (Paper 3) at HL only. HL is not "SL plus a bit", it
+        is meaningfully more content and more depth.</p>
+    </div>
+
+    <h2 class="sec" style="margin-top:8px">The four courses at a glance</h2>
+    <div class="grid4">
+      <div class="course-card c-aasl">
+        <h3>AA SL</h3>
+        <div class="tagline">Pure-style maths, standard depth. Argument and technique over modelling.</div>
+        <div class="meta">150 hrs · 2 papers · Paper 1 is non-calculator · IA 20%</div>
+      </div>
+      <div class="course-card c-aahl">
+        <h3>AA HL</h3>
+        <div class="tagline">The most abstract and demanding. Proof, including proof by induction.</div>
+        <div class="meta">240 hrs · 3 papers · Paper 1 is non-calculator · IA 20%</div>
+      </div>
+      <div class="course-card c-aisl">
+        <h3>AI SL</h3>
+        <div class="tagline">Applied maths, standard depth. Modelling and data with technology.</div>
+        <div class="meta">150 hrs · 2 papers · calculator on every paper · IA 20%</div>
+      </div>
+      <div class="course-card c-aihl">
+        <h3>AI HL</h3>
+        <div class="tagline">Demanding applied maths. Heavy modelling, statistics and technology.</div>
+        <div class="meta">240 hrs · 3 papers · calculator on every paper · IA 20%</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>The one thing to internalise first</strong>
+      The single biggest practical difference is the calculator. <strong>AA Paper 1 is the only
+      non-calculator examination in any of the four courses.</strong> AI uses a graphic display calculator
+      (GDC) on every paper. This shapes how you teach, what you drill, and what students panic about.
+    </div>
+  </section>
+
+  <!-- AA vs AI -->
+  <section id="aavsai" class="panel">
+    <h2 class="sec">AA vs AI — the route difference</h2>
+    <p class="lead">Same five topics, same internal assessment, same aims. What changes is emphasis: how
+      much proof and algebra versus how much modelling and data, and how central the calculator is.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <span class="pill pill-aa">Analysis &amp; Approaches</span>
+        <p style="margin:10px 0" class="small">From the subject guide: a "strong emphasis on the ability to
+          construct, communicate and justify correct mathematical arguments", with topics "amenable to
+          investigation, conjecture and proof".</p>
+        <ul class="tick">
+          <li>Algebraic fluency is assumed and continually used</li>
+          <li>Proof is examined; proof by induction at HL</li>
+          <li>Calculus is the heaviest single topic</li>
+          <li>A full non-calculator paper (Paper 1)</li>
+          <li>Best fit for students heading to maths, physics, engineering, quantitative economics</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill pill-ai">Applications &amp; Interpretation</span>
+        <p style="margin:10px 0" class="small">From the subject guide: "emphasizes the meaning of
+          mathematics in context" and "makes extensive use of technology to allow students to explore and
+          construct mathematical models".</p>
+        <ul class="tick ai">
+          <li>Mathematics is introduced through real context and modelling</li>
+          <li>No formal proof requirement; conjecture justified using technology</li>
+          <li>Statistics is the heaviest single topic</li>
+          <li>The GDC is required on every paper</li>
+          <li>Best fit for social sciences, design, natural sciences, business, psychology</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout ai">
+      <strong>What this means for your teaching</strong>
+      In AA you spend time on by-hand technique, manipulation and rigorous argument. In AI you spend time
+      teaching the calculator deeply, setting up models, and interpreting results in context. An AI lesson
+      that never touches the GDC is probably mis-pitched, and an AA lesson that leans on it for Paper 1
+      content is too.
+    </div>
+
+    <div class="card">
+      <h3 class="blk">Neither is "the easy one"</h3>
+      <p>AI is not a soft option. AI HL in particular is a serious course with demanding statistics,
+        modelling and a problem-solving Paper 3. The honest framing for students and parents is
+        <em>different</em>, not <em>easier</em>: AA rewards students who enjoy abstraction and proof,
+        AI rewards students who enjoy applying mathematics to messy real situations.</p>
+    </div>
+  </section>
+
+  <!-- SL vs HL -->
+  <section id="slvshl" class="panel">
+    <h2 class="sec">SL vs HL — the depth difference</h2>
+    <p class="lead">The level decision sits inside whichever route the student picks. The jump is real:
+      90 extra teaching hours, harder and longer papers, and an extra examination at HL.</p>
+
+    <table>
+      <thead><tr><th>Feature</th><th>SL</th><th>HL</th></tr></thead>
+      <tbody>
+        <tr><td class="row-head">Teaching hours</td><td>150</td><td>240</td></tr>
+        <tr><td class="row-head">Number of exam papers</td><td>2</td><td>3 (adds Paper 3)</td></tr>
+        <tr><td class="row-head">Total exam time</td><td>3 hours</td><td>5 hours</td></tr>
+        <tr><td class="row-head">Paper 1 / 2 length</td><td>90 min each</td><td>120 min each</td></tr>
+        <tr><td class="row-head">Paper 3</td><td>—</td><td>60 min, 55 marks, two extended-response
+          problem-solving questions on a single theme</td></tr>
+        <tr><td class="row-head">Depth of content</td><td>Core of each of the five topics</td>
+          <td>Core plus additional HL content, taken further and more abstract</td></tr>
+        <tr><td class="row-head">Internal assessment</td><td colspan="2">Identical task and weighting
+          (the exploration, 20%). Only IA Criterion E "Use of mathematics" has a tougher HL version.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Paper 3 is the HL signature</strong>
+      Paper 3 (HL only, both routes) is two long, unfamiliar problem-solving questions that build from a
+      single theme towards a generalisation or interpretation. It rewards stamina and genuine
+      problem-solving, not recall. New HL teachers consistently underestimate how much explicit
+      problem-solving practice this paper needs.
+    </div>
+
+    <div class="card">
+      <h3 class="blk">Common questions are common across SL and HL papers</h3>
+      <p>Within a route, some questions or parts of questions on Papers 1 and 2 are shared between SL and
+        HL. The HL paper then extends further. Useful to know when you teach mixed-pathway groups or build
+        common resources.</p>
+    </div>
+  </section>
+
+  <!-- ASSESSMENT -->
+  <section id="assessment" class="panel">
+    <h2 class="sec">Assessment, side by side</h2>
+    <p class="lead">All four courses are 80% external examination and 20% internal assessment. Toggle the
+      level to see the exam structure. Watch the calculator column.</p>
+
+    <div class="toggle" id="asmToggle">
+      <button class="on" data-lv="SL">SL</button>
+      <button data-lv="HL">HL</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th><span class="pill pill-aa">AA</span> <span id="aaLvl">SL</span></th>
+          <th><span class="pill pill-ai">AI</span> <span id="aiLvl">SL</span></th>
+        </tr>
+      </thead>
+      <tbody id="asmBody"><!-- filled by JS --></tbody>
+    </table>
+
+    <div class="callout warn" id="calcNote"></div>
+
+    <div class="card">
+      <h3 class="blk">Structural quirk worth knowing</h3>
+      <p>AA papers are split into <strong>Section A</strong> (short response) and <strong>Section B</strong>
+        (extended response) within the same paper. AI separates them by paper instead: <strong>Paper 1 is
+        all short response, Paper 2 is all extended response</strong>. Same idea, different packaging, and
+        it matters when you build mock papers.</p>
+      <p style="margin-top:10px">In every paper across all four courses, a correct answer with no working
+        may not earn full marks. "Show your working" is an assessment rule, not just advice.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="blk">The six assessment objectives (all four courses)</h3>
+      <p class="small">Knowledge and understanding · Problem solving · Communication and interpretation ·
+        Technology · Reasoning · Inquiry approaches. Note that <strong>Technology is a weighted objective in
+        its own right</strong> (roughly a quarter to a third of the calculator papers), which is why the
+        GDC is not optional in AI or in AA Paper 2.</p>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="content" class="panel">
+    <h2 class="sec">Content and teaching hours</h2>
+    <p class="lead">All four courses share the same five topics plus the toolkit and exploration. Where the
+      hours go tells you the personality of each course. Toggle the level.</p>
+
+    <div class="toggle" id="conToggle">
+      <button class="on" data-lv="SL">SL</button>
+      <button data-lv="HL">HL</button>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--aa)"></span> Analysis &amp; Approaches</span>
+      <span><span class="dot" style="background:var(--ai)"></span> Applications &amp; Interpretation</span>
+      <span class="small">Bars show suggested teaching hours per topic.</span>
+    </div>
+
+    <div class="card" id="hoursCard"><!-- filled by JS --></div>
+
+    <div class="callout">
+      <strong>Read the bars like this</strong>
+      AA puts its weight on Calculus and Geometry &amp; trigonometry. AI puts its weight on Statistics
+      &amp; probability and Functions. If you only remember one thing: <strong>AA is calculus-heavy,
+      AI is statistics-heavy.</strong> Same topic headings, very different centre of gravity.
+    </div>
+
+    <div class="card">
+      <h3 class="blk">The five topics (shared headings)</h3>
+      <ol style="margin-left:18px;font-size:14px">
+        <li>Number and algebra</li>
+        <li>Functions</li>
+        <li>Geometry and trigonometry</li>
+        <li>Statistics and probability</li>
+        <li>Calculus</li>
+      </ol>
+      <p class="small" style="margin-top:10px">Same five names in both routes, but the sub-topics differ
+        substantially. AA Calculus goes into formal differentiation and integration techniques; AI Calculus
+        leans on numerical and applied methods. AA Statistics is lighter; AI Statistics includes more
+        inference and tests. Always teach from the actual sub-topic list, not the topic title.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="panel">
+    <h2 class="sec">What skills are actually taught</h2>
+    <p class="lead">The five topic headings are shared, but the sub-topics inside them differ a lot.
+      Pick a route and a level. HL shows the SL skills plus the additional HL skills, marked separately.
+      Numbers in front of each item are the official syllabus references so you can find them in the guide.</p>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px">
+      <div class="toggle" id="skRoute">
+        <button class="on" data-rt="AA">Analysis &amp; Approaches</button>
+        <button data-rt="AI">Applications &amp; Interpretation</button>
+      </div>
+      <div class="toggle" id="skLevel">
+        <button class="on" data-lv="SL">SL</button>
+        <button data-lv="HL">HL</button>
+      </div>
+    </div>
+
+    <div id="skillsArea"><!-- filled by JS --></div>
+
+    <p class="small" style="margin-top:14px">Source: IB subject guides, syllabus content sections.
+      Item wording is condensed for teachers; teach from the full sub-topic list and its "guidance"
+      column in the official guide, not from titles alone.</p>
+  </section>
+
+  <!-- IA -->
+  <section id="ia" class="panel">
+    <h2 class="sec">The Exploration (Internal Assessment)</h2>
+    <p class="lead">This is identical in shape across all four courses and is often the most unfamiliar
+      part for teachers arriving from exam-only systems. It is 20% of the final grade.</p>
+
+    <div class="card">
+      <ul class="tick">
+        <li>An <strong>individual written exploration</strong>: the student investigates an area of
+          mathematics of personal interest</li>
+        <li>Roughly <strong>12 to 20 pages</strong>, double-spaced; quality of mathematical writing matters
+          more than length</li>
+        <li>Worth <strong>20 marks, 20% weighting</strong>, the same in SL and HL and in AA and AI</li>
+        <li>Internally marked by the teacher, externally moderated by the IB</li>
+        <li>Woven into normal teaching, not bolted on at the end; the teacher gives feedback on
+          <strong>one draft only</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="blk">The five assessment criteria</h3>
+      <table>
+        <thead><tr><th>Criterion</th><th>Marks</th><th>SL / HL</th></tr></thead>
+        <tbody>
+          <tr><td class="row-head">A — Presentation</td><td>4</td><td>Same</td></tr>
+          <tr><td class="row-head">B — Mathematical communication</td><td>4</td><td>Same</td></tr>
+          <tr><td class="row-head">C — Personal engagement</td><td>3</td><td>Same</td></tr>
+          <tr><td class="row-head">D — Reflection</td><td>3</td><td>Same</td></tr>
+          <tr><td class="row-head">E — Use of mathematics</td><td>6</td>
+            <td><span class="pill pill-warn">Differs</span> HL demands sophistication and rigour</td></tr>
+          <tr><td class="row-head">Total</td><td>20</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:10px">Criteria A to D are word-for-word the same at SL and HL.
+        Only Criterion E is harder at HL: the mathematics must be commensurate with the HL syllabus, or
+        SL-level mathematics used in a genuinely complex way, with rigour and justification.</p>
+    </div>
+
+    <div class="callout">
+      <strong>For teachers from exam-only systems</strong>
+      The exploration is closer to a short research project than a problem set. Your job shifts from
+      "teach and test" to also "supervise an investigation": helping with topic choice, reading one draft,
+      flagging errors without correcting them, and policing academic honesty and authenticity. Plan
+      deadlines from early in the course.
+    </div>
+  </section>
+
+  <!-- TRANSITION -->
+  <section id="transition" class="panel">
+    <h2 class="sec">If you are coming from another system</h2>
+    <p class="lead">Quick mental mappings so you can anchor the DP courses to what you already teach.
+      Click a heading to expand.</p>
+
+    <div class="from-card">
+      <div class="fh">UK A-Level Mathematics / Further Mathematics <span class="chev">›</span></div>
+      <div class="fb">
+        <p>The natural home is <strong>AA</strong>. A-Level Mathematics maps reasonably onto AA SL and the
+          core of AA HL (functions, calculus, trigonometry, some mechanics-style applications). AA HL
+          stretches towards content you would associate with parts of Further Mathematics, including proof
+          by induction. The non-calculator AA Paper 1 will feel familiar to you.</p>
+        <p style="margin-top:8px"><strong>AI</strong> will feel closer to Use of Mathematics, Core Maths or
+          an applied statistics module: heavier on modelling and data, no formal proof, calculator
+          throughout. The biggest genuinely new thing is the coursework Exploration.</p>
+      </div>
+    </div>
+
+    <div class="from-card">
+      <div class="fh">US Advanced Placement (AP Calculus AB/BC, AP Statistics) <span class="chev">›</span></div>
+      <div class="fb">
+        <p>AP Calculus AB/BC maps onto the calculus strand of <strong>AA</strong>; AA HL calculus goes
+          further than AB and overlaps with much of BC, with more emphasis on by-hand technique and proof.
+          AP Statistics maps far better onto <strong>AI</strong>, whose statistics strand is the heaviest
+          part of that course.</p>
+        <p style="margin-top:8px">Two mindset shifts from AP: there is no multiple-choice section, and
+          20% of the grade is an individual written exploration rather than an exam. Working must be shown
+          for method marks.</p>
+      </div>
+    </div>
+
+    <div class="from-card">
+      <div class="fh">National / state curricula (general) <span class="chev">›</span></div>
+      <div class="fb">
+        <p>Most national curricula cover the five DP topics in some form, so content gaps are usually
+          smaller than expected. The recurring surprises for incoming teachers are structural rather than
+          mathematical:</p>
+        <ul class="tick" style="margin-top:6px">
+          <li>The 20% Exploration coursework, supervised over the course</li>
+          <li>The GDC as a mandatory, explicitly assessed tool (especially AI and AA Paper 2)</li>
+          <li>Command terms that drive the mark scheme: <span class="kbd">find</span>,
+            <span class="kbd">hence</span>, <span class="kbd">show that</span>,
+            <span class="kbd">determine</span> each mean something precise</li>
+          <li>Method marks: a bare correct answer can score zero without working</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="from-card">
+      <div class="fh">IB MYP mathematics <span class="chev">›</span></div>
+      <div class="fb">
+        <p>You already have the right instincts: inquiry, concept-driven teaching and the investigation
+          objective all carry forward. MYP extended mathematics students typically progress to an HL
+          course; MYP standard students usually take SL and should be guided on route by ability and
+          destination. The MYP investigation objective is direct preparation for the DP Exploration.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Universal advice regardless of background</strong>
+      Spend your first planning hours on three things: the actual sub-topic lists (not topic titles),
+      the calculator rules per paper, and the Exploration timeline. Those are where new DP maths teachers
+      most often get caught out.
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="panel">
+    <h2 class="sec">Questions you will get asked</h2>
+    <p class="lead">From students, parents and colleagues. Click to expand.</p>
+
+    <div id="faqList">
+      <div class="faq">
+        <div class="q">Which course is the hardest? <span class="chev">›</span></div>
+        <div class="a">Wrong frame. Depth runs SL then HL within a route. Across routes it is about fit:
+          AA suits students who enjoy abstraction, manipulation and proof; AI suits students who enjoy
+          modelling, data and applying mathematics. AI HL is genuinely demanding and is not a fallback for
+          weak students.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Which one do universities want? <span class="chev">›</span></div>
+        <div class="a">As a general pattern, mathematics, physics, engineering and quantitative economics
+          degrees tend to prefer or require AA (often HL). Social sciences, life sciences, design, business
+          and psychology commonly accept AI. This varies by country and institution, so always check the
+          specific university's stated requirement rather than relying on the pattern.</div>
+      </div>
+      <div class="faq">
+        <div class="q">A student has weak algebra but wants AA HL. <span class="chev">›</span></div>
+        <div class="a">The guide is explicit that AA HL students need strong algebraic skills and the
+          ability to follow simple proof. Weak algebra in AA HL usually ends badly. AI, or AA SL, is often
+          the more honest recommendation. Have that conversation early.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Is AI the easy maths? <span class="chev">›</span></div>
+        <div class="a">No. It is the applied maths. AI SL is accessible, but AI HL is a heavy course with
+          serious statistics, modelling and a problem-solving Paper 3. Selling it as "easy maths" sets
+          students up to be blindsided.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Why can't my AA students use a calculator in Paper 1? <span class="chev">›</span></div>
+        <div class="a">By design. AA Paper 1 assesses analytic technique without a calculator, at both SL
+          and HL. It is the only non-calculator paper in any of the four courses. Build non-calculator
+          fluency deliberately from the start; it does not appear on its own.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Can a student switch route or level mid-course? <span class="chev">›</span></div>
+        <div class="a">Switching level within a route (HL to SL) is common and manageable because the SL
+          content sits inside HL. Switching route (AA to AI or back) is harder because the sub-topics and
+          the calculator model differ; the earlier it happens, the better. Decide carefully up front.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Do AA and AI students sit the same exam? <span class="chev">›</span></div>
+        <div class="a">No. AA and AI are separate subjects with separate papers, formula booklets and mark
+          schemes. Within a route, some questions are shared between SL and HL papers, but AA and AI never
+          share a paper.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Built for new DP mathematics teachers. Source: IB <em>Mathematics: analysis and approaches</em> and
+    <em>Mathematics: applications and interpretation</em> subject guides and specimen papers (published
+    February 2019, first assessment 2021). Always confirm current requirements against the live IB guides.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- Tab navigation (ID-based, robust to reordering) ----
+  var tabBar = document.getElementById('tabBar');
+  var btns = tabBar.querySelectorAll('.tab-btn');
+  function showPanel(id){
+    var panels = document.querySelectorAll('.panel');
+    for (var i=0;i<panels.length;i++) panels[i].classList.remove('active');
+    var target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle('active', btns[j].getAttribute('data-target')===id);
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  for (var b=0;b<btns.length;b++){
+    btns[b].addEventListener('click', function(){ showPanel(this.getAttribute('data-target')); });
+  }
+
+  // ---- Assessment data ----
+  var ASM = {
+    SL: {
+      aaLabel:'SL', aiLabel:'SL',
+      rows:[
+        ['External weighting','80% (3 hours)','80% (3 hours)'],
+        ['Paper 1','90 min · 80 marks · <b>no calculator</b><br><span class="small">Section A short response + Section B extended response</span> · 40%',
+                   '90 min · 80 marks · <b>GDC required</b><br><span class="small">Compulsory short-response questions</span> · 40%'],
+        ['Paper 2','90 min · 80 marks · <b>GDC required</b><br><span class="small">Section A short response + Section B extended response</span> · 40%',
+                   '90 min · 80 marks · <b>GDC required</b><br><span class="small">Compulsory extended-response questions</span> · 40%'],
+        ['Paper 3','—','—'],
+        ['Internal assessment','Exploration · 20 marks · 20%','Exploration · 20 marks · 20%']
+      ],
+      calc:'<strong>SL calculator rule</strong>In AA SL, Paper 1 is sat with no calculator at all and Paper 2 requires a GDC. In AI SL, a GDC is required on both papers. This is the practical line between the two routes.'
+    },
+    HL: {
+      aaLabel:'HL', aiLabel:'HL',
+      rows:[
+        ['External weighting','80% (5 hours)','80% (5 hours)'],
+        ['Paper 1','120 min · 110 marks · <b>no calculator</b><br><span class="small">Section A short + Section B extended</span> · 30%',
+                   '120 min · 110 marks · <b>GDC required</b><br><span class="small">Compulsory short-response questions</span> · 30%'],
+        ['Paper 2','120 min · 110 marks · <b>GDC required</b><br><span class="small">Section A short + Section B extended</span> · 30%',
+                   '120 min · 110 marks · <b>GDC required</b><br><span class="small">Compulsory extended-response questions</span> · 30%'],
+        ['Paper 3','60 min · 55 marks · <b>GDC required</b><br><span class="small">Two extended-response problem-solving questions</span> · 20%',
+                   '60 min · 55 marks · <b>GDC required</b><br><span class="small">Two extended-response problem-solving questions</span> · 20%'],
+        ['Internal assessment','Exploration · 20 marks · 20%','Exploration · 20 marks · 20%']
+      ],
+      calc:'<strong>HL calculator rule</strong>AA HL still has a fully non-calculator Paper 1; Papers 2 and 3 require a GDC. AI HL requires a GDC on all three papers. The extra HL Paper 3 is a problem-solving paper in both routes.'
+    }
+  };
+  var asmBody = document.getElementById('asmBody');
+  var calcNote = document.getElementById('calcNote');
+  function renderAsm(lv){
+    var d = ASM[lv];
+    document.getElementById('aaLvl').textContent = d.aaLabel;
+    document.getElementById('aiLvl').textContent = d.aiLabel;
+    var html='';
+    for (var i=0;i<d.rows.length;i++){
+      html += '<tr><td class="row-head">'+d.rows[i][0]+'</td><td>'+d.rows[i][1]+'</td><td>'+d.rows[i][2]+'</td></tr>';
+    }
+    asmBody.innerHTML = html;
+    calcNote.innerHTML = d.calc;
+  }
+  var asmToggle = document.getElementById('asmToggle');
+  asmToggle.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    var lv = t.getAttribute('data-lv');
+    var tb = asmToggle.querySelectorAll('button');
+    for (var i=0;i<tb.length;i++){
+      tb[i].classList.toggle('on', tb[i]===t);
+      tb[i].classList.toggle('hl', lv==='HL');
+    }
+    renderAsm(lv);
+  });
+  renderAsm('SL');
+
+  // ---- Content / teaching hours ----
+  var HOURS = {
+    SL: {
+      max:36,
+      topics:[
+        ['Number and algebra',19,16],
+        ['Functions',21,31],
+        ['Geometry & trigonometry',25,18],
+        ['Statistics & probability',27,36],
+        ['Calculus',28,19],
+        ['Toolkit & exploration',30,30]
+      ],
+      total:[150,150]
+    },
+    HL: {
+      max:55,
+      topics:[
+        ['Number and algebra',39,29],
+        ['Functions',32,42],
+        ['Geometry & trigonometry',51,46],
+        ['Statistics & probability',33,52],
+        ['Calculus',55,41],
+        ['Toolkit & exploration',30,30]
+      ],
+      total:[240,240]
+    }
+  };
+  var hoursCard = document.getElementById('hoursCard');
+  function renderHours(lv){
+    var d = HOURS[lv];
+    var html='';
+    for (var i=0;i<d.topics.length;i++){
+      var name=d.topics[i][0], aa=d.topics[i][1], ai=d.topics[i][2];
+      var aw=Math.round(aa/d.max*100), iw=Math.round(ai/d.max*100);
+      html += '<div class="bar-row"><div>'+name+'</div>'
+        + '<div class="bar-track"><div class="bar-fill" style="width:'+aw+'%;background:var(--aa)"></div></div>'
+        + '<div style="text-align:right">'+aa+'h</div></div>';
+      html += '<div class="bar-row"><div></div>'
+        + '<div class="bar-track"><div class="bar-fill" style="width:'+iw+'%;background:var(--ai)"></div></div>'
+        + '<div style="text-align:right">'+ai+'h</div></div>';
+    }
+    html += '<div style="margin-top:12px;font-weight:700;font-size:14px">'
+      + 'Total teaching hours — AA '+d.total[0]+'h · AI '+d.total[1]+'h</div>';
+    hoursCard.innerHTML = html;
+  }
+  var conToggle = document.getElementById('conToggle');
+  conToggle.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    var lv = t.getAttribute('data-lv');
+    var tb = conToggle.querySelectorAll('button');
+    for (var i=0;i<tb.length;i++){
+      tb[i].classList.toggle('on', tb[i]===t);
+      tb[i].classList.toggle('hl', lv==='HL');
+    }
+    renderHours(lv);
+  });
+  renderHours('SL');
+
+  // ---- Accordions: transition cards ----
+  var fcs = document.querySelectorAll('.from-card');
+  for (var f=0;f<fcs.length;f++){
+    (function(card){
+      card.querySelector('.fh').addEventListener('click', function(){
+        card.classList.toggle('open');
+      });
+    })(fcs[f]);
+  }
+
+  // ---- Accordions: FAQ ----
+  var faqs = document.querySelectorAll('.faq');
+  for (var q=0;q<faqs.length;q++){
+    (function(item){
+      item.querySelector('.q').addEventListener('click', function(){
+        item.classList.toggle('open');
+      });
+    })(faqs[q]);
+  }
+
+  // ---- Skills & syllabus ----
+  var SKILLS = {
+    AA: {
+      colour:'linear-gradient(135deg,#2f7fd4,#1565C0)',
+      topics:[
+        {name:'Topic 1 — Number and algebra',
+         sl:[['1.1','Standard form (scientific notation) operations'],
+             ['1.2','Arithmetic sequences and series; sigma notation'],
+             ['1.3','Geometric sequences and series'],
+             ['1.4','Financial maths: compound interest and depreciation'],
+             ['1.5','Laws of exponents (integer exponents)'],
+             ['1.6','Simple deductive proof, numerical and algebraic; identities'],
+             ['1.7','Rational exponents and laws of logarithms'],
+             ['1.8','Sum of an infinite convergent geometric series'],
+             ['1.9','Binomial theorem (n natural), Pascal’s triangle, combinations']],
+         hl:[['1.10','Counting principles; permutations and combinations; extended binomial'],
+             ['1.11','Partial fractions'],
+             ['1.12','Complex numbers: Cartesian form and the Argand diagram'],
+             ['1.13','Modulus–argument (polar) and Euler form; operations'],
+             ['1.14','Conjugate roots; De Moivre’s theorem'],
+             ['1.15','Proof by induction, proof by contradiction, counterexamples'],
+             ['1.16','Systems of linear equations (up to 3 by 3)']]},
+        {name:'Topic 2 — Functions',
+         sl:[['2.1','Equations of straight lines; parallel and perpendicular'],
+             ['2.2','Concept of a function; domain, range; function as a model'],
+             ['2.3','Graph of a function; “draw” versus “sketch”'],
+             ['2.4','Key features of graphs using technology'],
+             ['2.5','Composite and inverse functions'],
+             ['2.6','The quadratic function and its graph'],
+             ['2.7','Solving quadratics and inequalities; discriminant'],
+             ['2.8','Reciprocal and simple rational functions; asymptotes'],
+             ['2.9','Exponential and logarithmic functions'],
+             ['2.10','Solving equations graphically and analytically'],
+             ['2.11','Transformations of graphs']],
+         hl:[['2.12','Polynomial functions; factor and remainder theorems'],
+             ['2.13','Rational functions of higher-degree forms'],
+             ['2.14','Odd and even functions; inverse with domain restriction'],
+             ['2.15','Solving g(x) ≥ f(x) graphically and analytically'],
+             ['2.16','Modulus functions and graphs; |f(x)|, f(|x|), 1/f(x), [f(x)]²']]},
+        {name:'Topic 3 — Geometry and trigonometry',
+         sl:[['3.1','Distance and midpoint in three dimensions'],
+             ['3.2','Right-angled trigonometric ratios'],
+             ['3.3','Sine and cosine rules; Pythagoras; bearings; elevation/depression'],
+             ['3.4','Radian measure; arc length; sector area'],
+             ['3.5','Unit-circle definitions of sin, cos, tan'],
+             ['3.6','Pythagorean identity; double angle identities'],
+             ['3.7','Circular functions: amplitude, period, graphs'],
+             ['3.8','Solving trigonometric equations']],
+         hl:[['3.9','Reciprocal ratios (sec, cosec, cot); inverse trig functions'],
+             ['3.10','Compound angle identities; double angle for tan'],
+             ['3.11','Symmetry properties of trigonometric graphs'],
+             ['3.12','Vectors: position and displacement; base vectors; magnitude'],
+             ['3.13','Scalar (dot) product; angle between vectors'],
+             ['3.14','Vector equation of a line in 2D and 3D'],
+             ['3.15','Coincident, parallel, intersecting and skew lines'],
+             ['3.16','Vector (cross) product'],
+             ['3.17','Vector and Cartesian equations of a plane'],
+             ['3.18','Intersections of lines and planes']]},
+        {name:'Topic 4 — Statistics and probability',
+         sl:[['4.1','Sampling concepts; reliability and bias'],
+             ['4.2','Presenting data: tables, histograms, cumulative frequency, box plots'],
+             ['4.3','Central tendency and dispersion; grouped data; outliers'],
+             ['4.4','Linear correlation; Pearson’s r; line of best fit'],
+             ['4.5','Probability concepts; sample space; complement'],
+             ['4.6','Venn, tree and sample-space diagrams; combined and conditional events'],
+             ['4.7','Discrete random variables; expected value'],
+             ['4.8','Binomial distribution'],
+             ['4.9','Normal distribution'],
+             ['4.10','Regression line of x on y; prediction'],
+             ['4.11','Conditional probability formula; testing independence'],
+             ['4.12','Standardisation (z-values); inverse normal']],
+         hl:[['4.13','Bayes’ theorem (up to three events)'],
+             ['4.14','Variance of discrete RVs; continuous RVs and probability density functions']]},
+        {name:'Topic 5 — Calculus',
+         sl:[['5.1','Concept of a limit'],
+             ['5.2','Increasing and decreasing functions; sign of the derivative'],
+             ['5.3','Differentiation of polynomials (power rule)'],
+             ['5.4','Tangents and normals'],
+             ['5.5','Integration as anti-differentiation; link to area'],
+             ['5.6','Derivatives of xⁿ, sin, cos, eˣ, ln; the chain rule'],
+             ['5.7','Second derivative; relationship between f, f′ and f″'],
+             ['5.8','Maxima and minima; optimisation'],
+             ['5.9','Kinematics: displacement, velocity, acceleration'],
+             ['5.10','Indefinite integrals of standard functions; reverse chain rule'],
+             ['5.11','Definite integrals; the fundamental theorem']],
+         hl:[['5.12','Continuity and differentiability; limits; first-principles derivative'],
+             ['5.13','L’Hôpital’s rule / Maclaurin for limits'],
+             ['5.14','Implicit differentiation; related rates; optimisation'],
+             ['5.15','Derivatives and integrals of further functions (tan, sec, aˣ, arc-)'],
+             ['5.16','Integration by substitution and by parts'],
+             ['5.17','Area with the y-axis; volumes of revolution'],
+             ['5.18','First-order differential equations; Euler’s method; separation of variables'],
+             ['5.19','Maclaurin series']]}
+      ]
+    },
+    AI: {
+      colour:'linear-gradient(135deg,#1f9e8e,#00796B)',
+      topics:[
+        {name:'Topic 1 — Number and algebra',
+         sl:[['1.1','Standard form (scientific notation) operations'],
+             ['1.2','Arithmetic sequences and series'],
+             ['1.3','Geometric sequences and series'],
+             ['1.4','Financial maths: compound interest and depreciation'],
+             ['1.5','Laws of exponents (integer exponents)'],
+             ['1.6','Approximation; rounding; bounds; percentage error'],
+             ['1.7','Amortization and annuities using technology'],
+             ['1.8','Using technology to solve linear systems and polynomial equations']],
+         hl:[['1.9','Laws of logarithms'],
+             ['1.10','Rational exponents, numerically and algebraically'],
+             ['1.11','Sum of an infinite geometric sequence'],
+             ['1.12','Complex numbers: Cartesian form'],
+             ['1.13','Polar and exponential (Euler) form'],
+             ['1.14','Matrices: algebra, multiplication, inverses, determinants'],
+             ['1.15','Eigenvalues and eigenvectors; diagonalization of 2 by 2 matrices']]},
+        {name:'Topic 2 — Functions',
+         sl:[['2.1','Equations of straight lines; parallel and perpendicular'],
+             ['2.2','Concept of a function; domain, range; function as a model'],
+             ['2.3','Graph of a function; “draw” versus “sketch”'],
+             ['2.4','Key features of graphs using technology'],
+             ['2.5','Modelling with linear, quadratic, cubic, exponential, sinusoidal and variation models'],
+             ['2.6','The modelling process: create, fit, use and interpret models']],
+         hl:[['2.7','Composite and inverse functions in context'],
+             ['2.8','Transformations of graphs in modelling'],
+             ['2.9','Further models: natural log, logistic, piecewise'],
+             ['2.10','Scaling with logarithms; linearizing data (semi-log and log-log)']]},
+        {name:'Topic 3 — Geometry and trigonometry',
+         sl:[['3.1','3D distance and midpoint; surface area and volume of solids'],
+             ['3.2','Right-angled trigonometric ratios'],
+             ['3.3','Sine and cosine rules; Pythagoras; bearings'],
+             ['3.4','Arc length and sector area (degrees)'],
+             ['3.5','Equations of perpendicular bisectors'],
+             ['3.6','Voronoi diagrams; nearest-neighbour; “toxic waste dump” problem']],
+         hl:[['3.7','Radians; arc and sector in radians'],
+             ['3.8','Unit circle; Pythagorean identity; ambiguous case of the sine rule'],
+             ['3.9','Geometric transformations using matrices'],
+             ['3.10','Vectors; magnitude; unit and base vectors'],
+             ['3.11','Vector equation of a line in 2D and 3D'],
+             ['3.12','Vector applications to kinematics'],
+             ['3.13','Scalar (dot) product; angle between vectors and lines'],
+             ['3.14','Graph theory: vertices, edges, degree'],
+             ['3.15','Adjacency matrices; counting walks'],
+             ['3.16','Tree and cycle algorithms (Kruskal, Prim, Dijkstra, Eulerian, Hamiltonian)']]},
+        {name:'Topic 4 — Statistics and probability',
+         sl:[['4.1','Sampling concepts; reliability and bias'],
+             ['4.2','Presenting data: tables, histograms, cumulative frequency, box plots'],
+             ['4.3','Central tendency and dispersion; outliers'],
+             ['4.4','Linear correlation; Pearson’s r; regression and prediction'],
+             ['4.5','Probability concepts; sample space; complement'],
+             ['4.6','Venn, tree and sample-space diagrams; combined and conditional events'],
+             ['4.7','Discrete random variables; expected value'],
+             ['4.8','Binomial distribution'],
+             ['4.9','Normal distribution'],
+             ['4.10','Spearman’s rank correlation coefficient'],
+             ['4.11','Hypothesis testing: χ² tests and the t-test']],
+         hl:[['4.12','Designing valid data collection: surveys and questionnaires'],
+             ['4.13','Non-linear regression; coefficient of determination R²'],
+             ['4.14','Linear transformation of a single random variable'],
+             ['4.15','Linear combinations of normal RVs; central limit theorem'],
+             ['4.16','Confidence intervals for the mean'],
+             ['4.17','Poisson distribution'],
+             ['4.18','Hypothesis testing: critical regions; t-tests for means'],
+             ['4.19','Transition matrices; Markov chains']]},
+        {name:'Topic 5 — Calculus',
+         sl:[['5.1','Concept of a limit; derivative as rate of change'],
+             ['5.2','Increasing and decreasing functions'],
+             ['5.3','Differentiation of polynomials (power rule)'],
+             ['5.4','Tangents and normals'],
+             ['5.5','Integration as anti-differentiation; link to area'],
+             ['5.6','Stationary points; local maxima and minima'],
+             ['5.7','Optimisation in context'],
+             ['5.8','Approximating areas with the trapezoidal rule']],
+         hl:[['5.9','Derivatives of further functions; chain, product and quotient rules; related rates'],
+             ['5.10','Second derivative; concavity; points of inflexion'],
+             ['5.11','Integration of further functions; by inspection and substitution'],
+             ['5.12','Area with the x- or y-axis; volumes of revolution'],
+             ['5.13','Kinematics: displacement, velocity, acceleration'],
+             ['5.14','Differential equations from context; separation of variables'],
+             ['5.15','Slope fields'],
+             ['5.16','Euler’s method for first-order differential equations'],
+             ['5.17','Phase portraits; coupled differential equations; eigenvalue analysis'],
+             ['5.18','Second-order differential equations via Euler’s method']]}
+      ]
+    }
+  };
+  var skState = { rt:'AA', lv:'SL' };
+  var skillsArea = document.getElementById('skillsArea');
+  function liList(arr){
+    var s='<ul class="skills">';
+    for (var i=0;i<arr.length;i++){
+      s += '<li><span class="ref">'+arr[i][0]+'</span>'+arr[i][1]+'</li>';
+    }
+    return s+'</ul>';
+  }
+  function renderSkills(){
+    var data = SKILLS[skState.rt];
+    var html='';
+    for (var i=0;i<data.topics.length;i++){
+      var t=data.topics[i];
+      var count = skState.lv==='HL' ? (t.sl.length+t.hl.length) : t.sl.length;
+      html += '<div class="topic-card">'
+        + '<div class="topic-head" style="background:'+data.colour+'">'
+        + '<span>'+t.name+'</span><span class="cnt">'+count+' skills</span></div>'
+        + '<div class="topic-body">'
+        + '<div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:4px">Core (SL and HL)</div>'
+        + liList(t.sl);
+      if (skState.lv==='HL'){
+        html += '<div class="hl-block"><div class="hl-bar">HL ADDS &mdash; additional higher level content</div>'
+          + liList(t.hl) + '</div>';
+      }
+      html += '</div></div>';
+    }
+    skillsArea.innerHTML = html;
+  }
+  function wireSkToggle(id, key, vals){
+    var box = document.getElementById(id);
+    box.addEventListener('click', function(e){
+      var t=e.target.closest('button'); if(!t) return;
+      var v=t.getAttribute(key);
+      var bs=box.querySelectorAll('button');
+      for (var i=0;i<bs.length;i++){
+        bs[i].classList.toggle('on', bs[i]===t);
+        if (key==='data-lv') bs[i].classList.toggle('hl', v==='HL');
+      }
+      skState[vals]=v;
+      renderSkills();
+    });
+  }
+  wireSkToggle('skRoute','data-rt','rt');
+  wireSkToggle('skLevel','data-lv','lv');
+  renderSkills();
+})();
+</script>
+</body>
+</html>

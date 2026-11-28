@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Intro — Rate of Reaction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-intro">
+
+<nav class="topnav">
+    <div class="topnav-inner">
+        <a class='home-link' href='index.html'>⚗️ Rate of Reaction</a>
+        <div class="progress-bar">
+            <div class="progress-step active"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+        </div>
+    </div>
+</nav>
+
+<main class="page">
+
+    <header class="page-header">
+        <span class="section-tag">Lesson 1 of 5</span>
+        <h1>What is Rate of Reaction?</h1>
+        <p class="lead">Some reactions happen <strong>fast</strong> (a firework). Some go <strong>slow</strong> (rust). Rate just means <em>how fast</em>.</p>
+    </header>
+
+    <!-- ============== Slow vs fast particle demo ============== -->
+    <div class="card card-accent">
+        <h2>👀 See it: slow vs fast</h2>
+        <p>Two beakers. Same chemicals. The one on the right reacts faster — more particles colliding per second. Hit play and watch.</p>
+
+        <div class="stage">
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <div class="beaker-box">
+                    <div class="beaker-label">SLOW</div>
+                    <svg id="beakerSlow" viewBox="0 0 220 240" width="220" height="240" aria-label="Slow reaction beaker"></svg>
+                </div>
+                <div class="beaker-box">
+                    <div class="beaker-label">FAST</div>
+                    <svg id="beakerFast" viewBox="0 0 220 240" width="220" height="240" aria-label="Fast reaction beaker"></svg>
+                </div>
+            </div>
+            <div class="stage-controls" style="justify-content: center; margin-top: 16px;">
+                <button class="btn" id="playBtn">▶ Play</button>
+                <button class="btn btn-ghost" id="resetBtn">↻ Reset</button>
+            </div>
+            <p class="muted center" style="margin-top: 8px;"><strong>Count the collisions</strong> — every flash is a successful reaction.</p>
+            <div style="display: flex; justify-content: center; gap: 30px; font-weight: 700; margin-top: 6px;">
+                <span>Slow: <span id="slowCount" class="value-pill">0</span></span>
+                <span>Fast: <span id="fastCount" class="value-pill">0</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============== Definition + formula ============== -->
+    <div class="card">
+        <h2>📖 What does "rate" actually mean?</h2>
+        <p><strong>Rate of reaction</strong> = how much reactant is used up (or product made) <strong>per second</strong>.</p>
+
+        <div class="concept-box">
+            <span class="label">THE FORMULA</span>
+            <div class="formula">Rate = Change in quantity ÷ Time taken</div>
+            <p class="muted" style="margin: 0;">"Quantity" can be <strong>mass</strong> (g), <strong>volume of gas</strong> (cm³), or <strong>concentration</strong> (mol/dm³). The units of rate just match.</p>
+        </div>
+
+        <h3 style="margin-top: 20px;">Example</h3>
+        <p>A reaction makes <strong>60 cm³</strong> of gas in <strong>30 seconds</strong>.</p>
+        <div class="formula">Rate = 60 ÷ 30 = 2 cm³/s</div>
+    </div>
+
+    <!-- ============== Units cheatsheet ============== -->
+    <div class="card">
+        <h2>🧰 Units cheat sheet</h2>
+        <table class="tbl">
+            <tr><th>What you measured</th><th>Units of rate</th></tr>
+            <tr><td>Gas volume (cm³)</td><td>cm³/s</td></tr>
+            <tr><td>Mass (g)</td><td>g/s</td></tr>
+            <tr><td>Concentration (mol/dm³)</td><td>mol/dm³/s</td></tr>
+            <tr><td>Time for cross to disappear (s)</td><td>1/s  (it's "1 ÷ time")</td></tr>
+        </table>
+    </div>
+
+    <!-- ============== Video ============== -->
+    <div class="card">
+        <h2>🎬 Watch (4 min)</h2>
+        <div class="video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/SPXanyy3-hU"
+                    title="GCSE Chemistry - Rates of Reaction"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- ============== Quick check quiz ============== -->
+    <div class="quiz" data-quiz>
+        <h3>✅ Quick check</h3>
+
+        <div class="quiz-item" data-correct="1">
+            <p class="quiz-q">A reaction produces 80 cm³ of gas in 40 seconds. What's the average rate?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">3200 cm³/s</button>
+                <button class="quiz-option">2 cm³/s</button>
+                <button class="quiz-option">0.5 cm³/s</button>
+                <button class="quiz-option">40 cm³/s</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-correct="2">
+            <p class="quiz-q">If we measure mass loss instead of gas, what units does rate have?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">cm³/s</button>
+                <button class="quiz-option">g</button>
+                <button class="quiz-option">g/s</button>
+                <button class="quiz-option">s/g</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </div>
+
+    <!-- ============== Footer nav ============== -->
+    <div class="page-footer">
+        <a class='btn btn-ghost' href='index.html'>← Home</a>
+        <a class='btn' href='2-measuring.html'>Next: How to measure it →</a>
+    </div>
+
+</main>
+
+<style>
+.beaker-box { text-align: center; }
+.beaker-label {
+    font-weight: 700;
+    color: var(--text-soft);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+</style>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/* ---------------- Beaker setup ---------------- */
+function buildBeaker(svg, particleCount, speedMul, color) {
+    svg.innerHTML = '';
+    // Beaker outline
+    const beakerPath = document.createElementNS(SVG_NS, 'path');
+    beakerPath.setAttribute('d', 'M 30 30 L 30 200 Q 30 215 45 215 L 175 215 Q 190 215 190 200 L 190 30');
+    beakerPath.setAttribute('fill', 'none');
+    beakerPath.setAttribute('stroke', '#5A5A5A');
+    beakerPath.setAttribute('stroke-width', '4');
+    beakerPath.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(beakerPath);
+
+    // Liquid
+    const liquid = document.createElementNS(SVG_NS, 'path');
+    liquid.setAttribute('d', 'M 32 70 L 32 200 Q 32 213 45 213 L 175 213 Q 188 213 188 200 L 188 70 Q 110 80 32 70 Z');
+    liquid.setAttribute('fill', '#E3F2FD');
+    liquid.setAttribute('opacity', '0.7');
+    svg.appendChild(liquid);
+
+    // Particle group
+    const group = document.createElementNS(SVG_NS, 'g');
+    group.setAttribute('class', 'particle-group');
+    svg.appendChild(group);
+
+    const particles = [];
+    for (let i = 0; i < particleCount; i++) {
+        const c = document.createElementNS(SVG_NS, 'circle');
+        const x = 45 + Math.random() * 130;
+        const y = 80 + Math.random() * 120;
+        c.setAttribute('cx', x);
+        c.setAttribute('cy', y);
+        c.setAttribute('r', 8);
+        c.setAttribute('fill', i % 2 === 0 ? color : '#FF7043');
+        c.setAttribute('opacity', '0.9');
+        group.appendChild(c);
+        particles.push({
+            el: c,
+            x, y,
+            vx: (Math.random() - 0.5) * 2 * speedMul,
+            vy: (Math.random() - 0.5) * 2 * speedMul,
+            type: i % 2,
+        });
+    }
+
+    // Flash overlay group
+    const flashes = document.createElementNS(SVG_NS, 'g');
+    flashes.setAttribute('class', 'flash-group');
+    svg.appendChild(flashes);
+
+    return { svg, particles, flashes, collisions: 0 };
+}
+
+function stepBeaker(state) {
+    const minX = 38, maxX = 182, minY = 75, maxY = 208;
+    state.particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < minX) { p.x = minX; p.vx *= -1; }
+        if (p.x > maxX) { p.x = maxX; p.vx *= -1; }
+        if (p.y < minY) { p.y = minY; p.vy *= -1; }
+        if (p.y > maxY) { p.y = maxY; p.vy *= -1; }
+        p.el.setAttribute('cx', p.x);
+        p.el.setAttribute('cy', p.y);
+    });
+
+    // Collision check (only between different types)
+    for (let i = 0; i < state.particles.length; i++) {
+        for (let j = i + 1; j < state.particles.length; j++) {
+            const a = state.particles[i], b = state.particles[j];
+            if (a.type === b.type) continue;
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx*dx + dy*dy;
+            if (d2 < 18*18 && !a.cooldown && !b.cooldown) {
+                state.collisions++;
+                spawnFlash(state, (a.x+b.x)/2, (a.y+b.y)/2);
+                a.cooldown = 30;
+                b.cooldown = 30;
+            }
+        }
+    }
+    state.particles.forEach(p => { if (p.cooldown) p.cooldown--; });
+}
+
+function spawnFlash(state, x, y) {
+    const flash = document.createElementNS(SVG_NS, 'circle');
+    flash.setAttribute('cx', x);
+    flash.setAttribute('cy', y);
+    flash.setAttribute('r', 6);
+    flash.setAttribute('fill', '#FFD54F');
+    flash.setAttribute('opacity', '0.9');
+    state.flashes.appendChild(flash);
+    let r = 6;
+    const grow = setInterval(() => {
+        r += 2;
+        flash.setAttribute('r', r);
+        flash.setAttribute('opacity', Math.max(0, 0.9 - r/30));
+        if (r > 30) {
+            clearInterval(grow);
+            flash.remove();
+        }
+    }, 30);
+}
+
+/* ---------------- Wire it up ---------------- */
+const slowSvg = document.getElementById('beakerSlow');
+const fastSvg = document.getElementById('beakerFast');
+const slowCount = document.getElementById('slowCount');
+const fastCount = document.getElementById('fastCount');
+const playBtn = document.getElementById('playBtn');
+const resetBtn = document.getElementById('resetBtn');
+
+let slowState, fastState, animId, running = false;
+
+function init() {
+    slowState = buildBeaker(slowSvg, 10, 0.6, '#42A5F5');
+    fastState = buildBeaker(fastSvg, 10, 2.2, '#42A5F5');
+    slowCount.textContent = '0';
+    fastCount.textContent = '0';
+}
+
+function loop() {
+    stepBeaker(slowState);
+    stepBeaker(fastState);
+    slowCount.textContent = slowState.collisions;
+    fastCount.textContent = fastState.collisions;
+    animId = requestAnimationFrame(loop);
+}
+
+playBtn.addEventListener('click', () => {
+    if (running) {
+        cancelAnimationFrame(animId);
+        running = false;
+        playBtn.textContent = '▶ Play';
+    } else {
+        running = true;
+        playBtn.textContent = '⏸ Pause';
+        loop();
+    }
+});
+
+resetBtn.addEventListener('click', () => {
+    cancelAnimationFrame(animId);
+    running = false;
+    playBtn.textContent = '▶ Play';
+    init();
+});
+
+init();
+
+/* ---------------- Quiz ---------------- */
+document.querySelectorAll('[data-quiz] .quiz-item').forEach(item => {
+    const correctIndex = parseInt(item.dataset.correct, 10);
+    const opts = item.querySelectorAll('.quiz-option');
+    const fb = item.querySelector('.quiz-feedback');
+    opts.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.add('disabled'));
+            if (idx === correctIndex) {
+                btn.classList.add('correct');
+                fb.textContent = '✅ Nice — that\'s right!';
+                fb.className = 'quiz-feedback show right';
+            } else {
+                btn.classList.add('wrong');
+                opts[correctIndex].classList.add('correct');
+                fb.textContent = '❌ Not quite. The right answer is highlighted in green.';
+                fb.className = 'quiz-feedback show wrong-msg';
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

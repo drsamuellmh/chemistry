@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Now — Thursday, April 16th, 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #212121;
+            line-height: 1.5;
+        }
+
+        .slide {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            padding: 40px 50px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .date-header {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1F4E79;
+            margin-bottom: 6px;
+        }
+
+        .meta-line {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #D6E4F0;
+        }
+
+        .meta-line strong { color: #1F4E79; }
+
+        .do-now-box {
+            background: linear-gradient(135deg, #1F4E79 0%, #1a3a5c 100%);
+            color: #fff;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .do-now-label {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .do-now-text {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .do-now-text a {
+            color: #90CAF9;
+            text-decoration: underline;
+        }
+
+        .do-now-text a:hover { color: #BBDEFB; }
+
+        .do-now-steps {
+            margin-top: 15px;
+            padding-left: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .do-now-steps li {
+            counter-increment: step;
+            padding: 6px 0;
+            font-size: 19px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .do-now-steps li::before {
+            content: counter(step);
+            background: rgba(255,255,255,0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: #f8fafb;
+            border: 2px solid #D6E4F0;
+            border-radius: 8px;
+            padding: 18px 22px;
+        }
+
+        .info-card h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1F4E79;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .info-card p, .info-card ul {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+        }
+
+        .info-card ul li {
+            padding: 3px 0;
+        }
+
+        .needs-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .needs-list li {
+            background: #E3F2FD;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1F4E79;
+        }
+
+        .exit-quiz-box {
+            background: #FFEBEE;
+            border: 3px solid #C62828;
+            border-radius: 12px;
+            padding: 24px 30px;
+            margin-bottom: 30px;
+        }
+
+        .exit-quiz-box h3 {
+            color: #C62828;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .exit-quiz-box p {
+            font-size: 17px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .exit-quiz-path {
+            background: #fff;
+            border: 2px solid #EF9A9A;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-top: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #B71C1C;
+            font-weight: 700;
+        }
+
+        .submission-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+        }
+
+        .submission-box h3 {
+            color: #E65100;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .submission-box ol {
+            padding-left: 22px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .submission-box ol li { padding: 3px 0; }
+
+        .teacher-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 4px solid #C62828;
+        }
+
+        .teacher-banner {
+            background: #C62828;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-note {
+            background: #FFEBEE;
+            border-left: 4px solid #C62828;
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .teacher-note strong { color: #C62828; }
+
+        .teacher-checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .teacher-checklist li {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .teacher-checklist li::before {
+            content: '☐';
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        @media print {
+            .slide { box-shadow: none; padding: 20px; }
+            .teacher-section { page-break-before: always; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 20px; }
+            .date-header { font-size: 24px; }
+            .do-now-text { font-size: 18px; }
+            .do-now-steps li { font-size: 16px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+
+        <!-- DATE & PERIOD -->
+        <div class="date-header">Thursday, April 16th, 2026</div>
+        <div class="meta-line">
+            <strong>Period 6</strong> &nbsp;·&nbsp; Room T307 &nbsp;·&nbsp; Grade 11 Chemistry &nbsp;·&nbsp; Covered by <strong>Mr Jesse Desousa</strong>
+        </div>
+
+        <!-- DO NOW -->
+        <div class="do-now-box">
+            <div class="do-now-label">Do Now</div>
+            <div class="do-now-text">
+                Open your laptop and go to the lesson link below. Start working through the interactive booklet immediately.
+            </div>
+            <ol class="do-now-steps">
+                <li>Open this link: <a href="../ialesson2/" target="_blank">https://ialesson2.netlify.app/</a></li>
+                <li>Enter your name at the top of the page</li>
+                <li>Begin working through <strong>Lesson 2: Experimental Design</strong></li>
+                <li>Work at your own pace — read every mini-lesson carefully before answering</li>
+            </ol>
+        </div>
+
+        <!-- MOODLE EXIT QUIZ — IMPORTANT -->
+        <div class="exit-quiz-box">
+            <h3>🚨 IMPORTANT — Moodle Exit Quiz</h3>
+            <p>Complete this quiz on Moodle <strong>at the beginning of the lesson</strong> before you start the interactive booklet. It only takes a few minutes.</p>
+            <div class="exit-quiz-path">Moodle → Week 34 → Day 4/Thursday Exit Quiz</div>
+        </div>
+
+        <!-- INFO GRID -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Essential Question</h3>
+                <p>How do we design a controlled titration experiment to accurately determine the concentration of an unknown acid?</p>
+            </div>
+            <div class="info-card">
+                <h3>Key Vocabulary</h3>
+                <p>Independent variable, dependent variable, controlled variable, apparatus, burette, pipette, volumetric flask, method</p>
+            </div>
+            <div class="info-card">
+                <h3>Agenda</h3>
+                <ul>
+                    <li>Do Now — open the lesson link (2 min)</li>
+                    <li>Work through Lesson 2: Experimental Design (40 min)</li>
+                    <li>Export as PDF and submit via Teams (5 min)</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Homework</h3>
+                <p>If you did not finish Lesson 2, complete it at home and submit the PDF before tomorrow's lesson.</p>
+            </div>
+        </div>
+
+        <!-- THINGS YOU'LL NEED -->
+        <ul class="needs-list">
+            <li>💻 Your laptop</li>
+            <li>📶 Internet connection</li>
+            <li>✏️ Something to write with (for rough notes)</li>
+        </ul>
+
+        <!-- SUBMISSION INSTRUCTIONS -->
+        <div class="submission-box">
+            <h3>📤 Before You Leave — Submission Instructions</h3>
+            <ol>
+                <li>Make sure you have <strong>filled in every section</strong> of the interactive lesson</li>
+                <li>Click the <strong>"Export as PDF"</strong> button at the bottom-right of the page</li>
+                <li>Go to <strong>MS Teams → Assignments</strong> and find today's assignment</li>
+                <li>Upload your PDF and <strong>submit</strong></li>
+            </ol>
+        </div>
+
+        <!-- ===== TEACHER COVER NOTES ===== -->
+        <div class="teacher-section">
+            <div class="teacher-banner">🔒 Cover Teacher Notes — Mr Jesse Desousa</div>
+
+            <div class="teacher-note">
+                <strong>Overview:</strong> This is Day 2 of a multi-lesson titration investigation. Yesterday (Lesson 1), students completed background research. Today is Lesson 2: Experimental Design. Students will identify variables, select apparatus, and write a step-by-step method. The entire lesson is self-contained in the interactive web page — students work through it independently.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Lesson link:</strong> <a href="../ialesson2/" target="_blank">https://ialesson2.netlify.app/</a><br>
+                The page saves progress automatically to their browser. If a student's work disappears, they may have switched browsers or cleared their cache — ask them to use the same browser as yesterday.
+            </div>
+
+            <div class="teacher-note">
+                <strong>What students are doing:</strong> Designing their titration experiment — they identify independent, dependent, and controlled variables, select apparatus by clicking equipment cards, write a detailed numbered method, and complete a self-assessment checklist. Everything is guided with mini-lessons explaining each section.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Common question you might get:</strong> "How many method steps do I need?" — Tell them they should aim for 8–12 detailed steps that another student could follow to repeat the experiment exactly.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Moodle exit quiz:</strong> Students should complete the Moodle exit quiz <strong>at the start of the lesson</strong> — it only takes a few minutes: <strong>Week 34 → Day 4/Thursday Exit Quiz</strong>. Make sure all students have done it before they move on to the interactive booklet.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Teams assignment:</strong> A Teams assignment has been created for today. Students must export their work as PDF (button at bottom-right of the page) and submit it through Teams before leaving. Please check that submissions are coming in during the last 5 minutes of the period.
+            </div>
+
+            <ul class="teacher-checklist">
+                <li>Project this page on the board when students arrive</li>
+                <li>Ensure all students have opened the lesson link and entered their name</li>
+                <li>Circulate to check students are working through the lesson (not on other tabs)</li>
+                <li>At the start: ensure all students complete the <strong>Moodle exit quiz</strong> (Week 34 → Day 4/Thursday Exit Quiz) before starting the booklet</li>
+                <li>With 5–7 minutes remaining, remind students to export as PDF and submit via Teams</li>
+                <li>Check Teams to verify submissions are coming in before dismissal</li>
+                <li>No additional materials or preparation needed — the lesson is entirely self-contained</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry IA: Developing Your Research Question</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--s:#fff;--s2:#f7f5f0;--bdr:#e0dbd2;--bdr-lt:#eeebe4;--tx:#2b2924;--bd:#3d3a33;--mu:#7a756b;--ac:#1b6b42;--ac-s:#e4f0e9;--ac-d:#134e30;--bl:#2c5f8a;--bl-bg:#edf3f8;--or:#b8700a;--or-bg:#fdf5e8;--rd:#9e3a3a;--rd-bg:#fdf0f0;--pu:#5c4b8a;--pu-bg:#f0edf6;--yw-bg:#fff8e1;--yw-bd:#e6d490;--r:10px;--sh:0 1px 3px rgba(0,0,0,.05)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--bd);line-height:1.7;-webkit-font-smoothing:antialiased}
+@media print{body{background:#fff;font-size:9pt;line-height:1.4}.top-bar,.rq-builder,.feas-box,.diag-box{display:none!important}.content{max-width:100%;padding:0}.card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}.card.collapsed .card-body{display:block!important}}
+.top-bar{background:#1a3a4a;color:#fff;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.tb-in{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+.tb-l{display:flex;align-items:center;gap:10px}
+.tb-ico{width:30px;height:30px;background:rgba(255,255,255,.12);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.tb-ico svg{width:16px;height:16px}
+.top-bar h1{font-size:.9rem;font-weight:700}.top-bar .sub{font-size:.72rem;opacity:.7}
+.tb-btn{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;transition:.15s}
+.tb-btn:hover{background:rgba(255,255,255,.2)}.tb-btn svg{width:14px;height:14px}
+.content{max-width:940px;margin:0 auto;padding:24px 24px 60px}
+.hero{padding:36px 0 28px;border-bottom:1px solid var(--bdr);margin-bottom:28px}
+.hero h1{font-family:'Newsreader',serif;font-size:1.85rem;font-weight:700;color:var(--tx);letter-spacing:-.03em;line-height:1.2;margin-bottom:8px}
+.hero p{font-size:.92rem;color:var(--mu);max-width:720px}
+.card{background:var(--s);border:1px solid var(--bdr);border-radius:var(--r);margin-bottom:22px;box-shadow:var(--sh);overflow:hidden}
+.card-hdr{padding:16px 22px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--bdr-lt);transition:.12s}
+.card-hdr:hover{background:#fdfcf9}
+.ci{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.05rem;font-weight:700;font-family:'Newsreader',serif}
+.ct-g{flex:1}.ct{font-family:'Newsreader',serif;font-size:1.1rem;font-weight:700;color:var(--tx)}.cs{font-size:.76rem;color:var(--mu);margin-top:1px}
+.chv{width:18px;height:18px;color:var(--mu);transition:transform .25s;flex-shrink:0}
+.card.collapsed .chv{transform:rotate(-90deg)}.card.collapsed .card-body{display:none}
+.card-body{padding:22px}
+h3.sec{font-family:'Newsreader',serif;font-size:1.02rem;font-weight:700;color:var(--tx);margin:22px 0 8px}h3.sec:first-child{margin-top:0}
+p.b{font-size:.86rem;line-height:1.7;color:var(--bd);margin-bottom:6px}
+.box{border-radius:8px;padding:14px 18px;margin:12px 0;font-size:.84rem;line-height:1.6}
+.box.f{background:var(--bl-bg);border:1px solid #b3c9dc}.box.f .lbl{color:var(--bl)}
+.box.w{background:var(--yw-bg);border:1px solid var(--yw-bd)}.box.w .lbl{color:#8a7330}
+.box.g{background:var(--ac-s);border:1px solid #b3d6c2}.box.g .lbl{color:var(--ac)}
+.box.r{background:var(--rd-bg);border:1px solid #e0bfbf}.box.r .lbl{color:var(--rd)}
+.box.p{background:var(--pu-bg);border:1px solid #c4b8dc}.box.p .lbl{color:var(--pu)}
+.box.o{background:var(--or-bg);border:1px solid #e0c89e}.box.o .lbl{color:var(--or)}
+.lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:rgba(0,0,0,.06);padding:2px 6px;border-radius:3px}
+.eq-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:12px 0}
+.eq-table th{background:var(--s2);font-weight:600;text-align:left;padding:8px 12px;border:1px solid var(--bdr)}
+.eq-table td{padding:8px 12px;border:1px solid var(--bdr);vertical-align:top}
+.eq-table tr:hover{background:#fdfcf9}
+hr.sep{border:none;border-top:1px solid var(--bdr);margin:22px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:650px){.compare{grid-template-columns:1fr}}
+.compare .weak,.compare .strong{border-radius:8px;padding:14px 18px;font-size:.84rem;line-height:1.6}
+.compare .weak{background:var(--rd-bg);border:1px solid #e0bfbf}.compare .strong{background:var(--ac-s);border:1px solid #b3d6c2}
+.compare .tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.compare .weak .tag{color:var(--rd)}.compare .strong .tag{color:var(--ac)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;padding:8px 16px;border-radius:8px;border:2px solid var(--bdr);background:var(--s);color:var(--bd);cursor:pointer;transition:.15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--ac)}.tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.rq-builder{background:var(--s);border:2px solid var(--ac);border-radius:12px;padding:24px;margin:16px 0}
+.rq-builder h4{font-family:'Newsreader',serif;font-size:1.05rem;font-weight:700;color:var(--ac-d);margin-bottom:14px}
+.rq-row{display:flex;align-items:start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.rq-row label{font-size:.8rem;font-weight:600;width:160px;flex-shrink:0;color:var(--bd);padding-top:8px}
+.rq-row input,.rq-row select{font-family:'DM Sans',sans-serif;font-size:.84rem;padding:8px 12px;border:1px solid var(--bdr);border-radius:6px;background:#fff;color:var(--tx);outline:none;flex:1;min-width:200px;transition:.15s}
+.rq-row input:focus,.rq-row select:focus{border-color:var(--ac)}
+.rq-row .hint{font-size:.73rem;color:var(--mu);margin-top:3px;flex-basis:100%;padding-left:170px}
+.rq-preview{margin-top:16px;padding:16px 20px;background:var(--ac-s);border-radius:8px;font-size:.9rem;line-height:1.6;color:var(--ac-d);min-height:50px;font-family:'Newsreader',serif;font-style:italic}
+.rq-gen-btn{font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:600;padding:10px 22px;border-radius:8px;border:none;background:var(--ac);color:#fff;cursor:pointer;margin-top:10px;transition:.15s}
+.rq-gen-btn:hover{background:var(--ac-d)}
+.feas-box{background:var(--s2);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin:14px 0}
+.feas-box h4{font-family:'Newsreader',serif;font-size:.95rem;font-weight:700;margin-bottom:12px;color:var(--tx)}
+.feas-item{display:flex;align-items:start;gap:10px;margin-bottom:10px;font-size:.84rem}
+.feas-item input[type=checkbox]{margin-top:4px;accent-color:var(--ac);width:16px;height:16px;flex-shrink:0}
+.feas-result{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:.84rem;font-weight:600;min-height:36px}
+.diag-box{background:var(--s);border:2px solid var(--pu);border-radius:12px;padding:24px;margin:16px 0}
+.diag-box h4{font-family:'Newsreader',serif;font-size:1.05rem;font-weight:700;color:var(--pu);margin-bottom:14px}
+.diag-item{display:flex;align-items:start;gap:10px;padding:8px 0;border-bottom:1px solid var(--bdr-lt);font-size:.84rem}
+.diag-item:last-child{border-bottom:none}
+.diag-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.7rem;font-weight:700;margin-top:1px}
+.diag-icon.pass{background:var(--ac-s);color:var(--ac)}.diag-icon.fail{background:var(--rd-bg);color:var(--rd)}.diag-icon.wait{background:var(--s2);color:var(--mu)}
+.diag-summary{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:.84rem;font-weight:600}
+.idea-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:650px){.idea-grid{grid-template-columns:1fr}}
+.idea{background:var(--s);border:1px solid var(--bdr);border-radius:8px;padding:14px 16px;transition:.15s}
+.idea:hover{border-color:var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.idea-topic{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ac);margin-bottom:4px}
+.idea-rq{font-size:.84rem;font-family:'Newsreader',serif;font-style:italic;color:var(--tx);line-height:1.5;margin-bottom:6px}
+.idea-meta{font-size:.72rem;color:var(--mu);line-height:1.5}
+.diff-tag{display:inline-block;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:4px;letter-spacing:.03em}
+.diff-tag.easy{background:#e4f0e9;color:#134e30}.diff-tag.mod{background:#edf3f8;color:#2c5f8a}.diff-tag.hard{background:#f0edf6;color:#5c4b8a}
+.diff-tag.sl{background:#fdf5e8;color:#b8700a}.diff-tag.hl{background:#f0edf6;color:#5c4b8a}.diff-tag.both{background:var(--s2);color:var(--mu)}
+.snapshot{background:var(--s2);border-left:3px solid var(--bl);border-radius:0 8px 8px 0;padding:14px 18px;margin:10px 0;font-size:.84rem;line-height:1.65}
+.snapshot-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;color:var(--bl)}
+.footer{text-align:center;padding:28px 24px;font-size:.74rem;color:var(--mu);border-top:1px solid var(--bdr)}
+@media(max-width:700px){.content{padding:14px 14px 40px}.rq-row{flex-direction:column}.rq-row label{width:auto;padding-top:0}.rq-row .hint{padding-left:0}}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="tb-in">
+  <div class="tb-l">
+    <div class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+    <div><h1>Developing Your Research Question</h1><div class="sub">IB Chemistry IA: From topic idea to workable RQ</div></div>
+  </div>
+  <button class="tb-btn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / PDF</button>
+</div></div>
+
+<div class="content">
+
+<div class="hero">
+  <h1>How to Build a Research Question That Actually Works</h1>
+  <p>Your research question is the foundation of everything. If it is vague, too broad, or impossible to do in your school lab, no amount of brilliant data processing will save your IA. This guide walks you through every step: from choosing an approach, to defining your variables, to checking that your RQ is realistic and specific enough to score well.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1: INVESTIGATION APPROACHES -->
+<!-- ============================================================ -->
+<div class="card" id="c1">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--bl-bg);color:var(--bl)">1</div>
+    <div class="ct-g"><div class="ct">The Five Investigation Approaches</div><div class="cs">What the IB allows, what each looks like in practice, and which to choose</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">The IB Chemistry guide specifies five approaches for your scientific investigation. You can use one approach or combine them. Most students choose hands-on lab work, but the other approaches are equally valid if done well.</p>
+
+    <table class="eq-table">
+      <tr><th>Approach</th><th>What it is</th><th>Your IV/DV comes from</th><th>Best for</th></tr>
+      <tr><td><strong>1. Hands-on lab work</strong></td><td>You design and run a physical experiment in the school lab</td><td>You manipulate the IV directly and measure the DV with lab equipment</td><td>Titrations, rate experiments, calorimetry, electrochemistry, colorimetry</td></tr>
+      <tr><td><strong>2. Fieldwork</strong></td><td>You collect data in a natural environment outside the lab</td><td>You select or observe variables in the field</td><td>Water quality, soil pH, environmental chemistry</td></tr>
+      <tr><td><strong>3. Database</strong></td><td>You extract and analyse published data from external sources</td><td>You select data from databases, textbooks, or papers</td><td>Periodic trends, lattice enthalpies, comparing properties across a series</td></tr>
+      <tr><td><strong>4. Simulation</strong></td><td>You use a computer simulation to model a chemical system</td><td>You change parameters in the simulation and record outputs</td><td>Molecular dynamics, equilibrium modelling, reaction kinetics</td></tr>
+      <tr><td><strong>5. Spreadsheet modelling</strong></td><td>You build a mathematical model and test predictions</td><td>You input parameters and compare model outputs to real data</td><td>Predicting bond lengths, modelling titration curves, testing equations</td></tr>
+    </table>
+
+    <h3 class="sec">What each approach actually looks like in practice</h3>
+    <p class="b">Students often choose "hands-on" because they can picture it, but have no mental model for the other approaches. Here is what each one looks like day-to-day:</p>
+
+    <div class="snapshot">
+      <div class="snapshot-label">Hands-on lab work in practice</div>
+      You spend 2-3 lab sessions running your experiment. For a rate investigation, you set up a gas syringe connected to a conical flask, add Mg ribbon to HCl at 5 different concentrations, record the gas volume every 10 seconds for 3 minutes, and repeat each concentration 3 times. You clean equipment between trials, record temperatures, note qualitative observations (fizzing intensity, colour changes), and photograph your setup. You leave the lab with a notebook full of raw data tables.
+    </div>
+    <div class="snapshot">
+      <div class="snapshot-label">Database investigation in practice</div>
+      You sit at a computer with the IB data booklet, the CRC Handbook of Chemistry and Physics, and two or three other published sources open. You extract lattice enthalpy values for 20 ionic compounds, entering each value into a spreadsheet. You calculate averages where multiple sources give different values, note the range as your uncertainty, and create graphs plotting lattice enthalpy against ionic radius or electronegativity difference. Your "methodology" section explains how you selected your compounds, which databases you used, why you chose those sources, and how you handled discrepancies between them. You never set foot in a lab, but the analytical thinking is just as rigorous.
+    </div>
+    <div class="snapshot">
+      <div class="snapshot-label">Simulation in practice</div>
+      You use a validated simulation tool (e.g., PhET, Avogadro, or a published kinetics model) to investigate how changing one parameter affects an output. For example, you model how temperature affects the Maxwell-Boltzmann distribution and record the fraction of particles exceeding a chosen activation energy at 10 different temperatures. Your methodology explains the simulation's assumptions and limitations. You must validate the simulation by comparing its output to at least one known experimental result.
+    </div>
+    <div class="snapshot">
+      <div class="snapshot-label">Fieldwork in practice</div>
+      You visit 5 different sites along a river, collecting water samples in clean, labelled containers. Back in the lab, you run Winkler titrations or pH measurements on each sample. Your "field" is the sampling; your "lab" is the analysis. Your methodology must explain site selection criteria, sampling protocol, storage conditions, and timing between collection and analysis. Control is harder here, which becomes an honest evaluation point.
+    </div>
+    <div class="snapshot">
+      <div class="snapshot-label">Spreadsheet modelling in practice</div>
+      You build a mathematical model in Excel or Google Sheets. For example, you programme the Henderson-Hasselbalch equation to predict the pH of a buffer at different acid-to-conjugate-base ratios, then compare your model's predictions to actual pH meter readings from the lab. Your methodology explains the equations used, assumptions made, and how you validated the model against real data. A model alone is not sufficient; you need the validation step.
+    </div>
+
+    <div class="box g"><div class="lbl">Which approach should I choose?</div>
+      <p>If you have access to a functioning school lab and your teacher supports it, <strong>hands-on lab work is the safest choice</strong>. It is the most straightforward to write up, the easiest to demonstrate variables and controls, and examiners are most familiar with it. Database investigations are a strong second option, especially if lab access is limited or if your interest is in periodic/structural trends. The other approaches are valid but less common; discuss with your teacher before committing.</p>
+    </div>
+
+    <div class="box w"><div class="lbl">Combining approaches</div>
+      <p>You can combine approaches. For example: run a hands-on titration experiment, then use a spreadsheet model to predict theoretical values and compare them to your experimental results. Combining approaches can strengthen your investigation, but only if both are done well. One thorough approach is better than two superficial ones.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2: ANATOMY OF AN RQ -->
+<!-- ============================================================ -->
+<div class="card" id="c2">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--ac-s);color:var(--ac)">2</div>
+    <div class="ct-g"><div class="ct">Anatomy of a Good Research Question</div><div class="cs">The five components every RQ must have, explained with examples</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">The IB clarification says your RQ must: "contain reference to the dependent and independent variables or two correlated variables, include a concise description of the system in which the research question is embedded, and include background theory of direct relevance." Here are the five components.</p>
+
+    <div class="box f"><div class="lbl">The RQ formula</div>
+      <p><strong>How does [IV with range and units] affect [DV with units] in/of [system], measured by [method]?</strong></p>
+      <p>Not every RQ will follow this formula word for word, but every good RQ will contain all five elements either in the question itself or in the surrounding context paragraph.</p>
+    </div>
+
+    <h3 class="sec">Component 1: Independent Variable (IV)</h3>
+    <p class="b">This is what you change. It must be specific, with a defined range, intervals, and units.</p>
+    <div class="compare">
+      <div class="weak"><div class="tag">Weak</div>"concentration of acid"<br>Which acid? What concentrations? How many levels?</div>
+      <div class="strong"><div class="tag">Strong</div>"concentration of hydrochloric acid (0.10, 0.20, 0.30, 0.40, 0.50 mol/dm<sup>3</sup>)"<br>Specific acid, 5 levels, equal intervals, correct units.</div>
+    </div>
+    <div class="box w"><div class="lbl">IV checklist</div>
+      <p>Is the chemical named specifically? Are there at least 5 values? Are the intervals logical (equal spacing, or doubling)? Are units included? Can you actually prepare or set these values in your lab?</p>
+    </div>
+
+    <h3 class="sec">Component 2: Dependent Variable (DV)</h3>
+    <p class="b">This is what you measure. It must be quantitative (a number, not a description) and measurable with available equipment.</p>
+    <div class="compare">
+      <div class="weak"><div class="tag">Weak</div>"the reaction rate"<br>How do you measure it? Volume of gas? Time to colour change? Mass loss?</div>
+      <div class="strong"><div class="tag">Strong</div>"the initial rate of reaction, measured as the volume of CO<sub>2</sub> gas (cm<sup>3</sup>) collected in the first 30 seconds using a gas syringe"<br>Specific quantity, method, units, timeframe.</div>
+    </div>
+    <div class="box w"><div class="lbl">DV checklist</div>
+      <p>Can this be measured with a number? What equipment will you use? What are the units? Is the measurement method precise enough to show differences between your IV levels?</p>
+    </div>
+
+    <h3 class="sec">Component 3: The System</h3>
+    <p class="b">The chemical context: what reaction, what substances, what conditions.</p>
+    <div class="compare">
+      <div class="weak"><div class="tag">Weak</div>"How does temperature affect reaction rate?"<br>Which reaction? What system?</div>
+      <div class="strong"><div class="tag">Strong</div>"How does temperature affect the rate of reaction between magnesium ribbon and hydrochloric acid?"<br>Specific reactants named.</div>
+    </div>
+
+    <h3 class="sec">Component 4: Control Variables</h3>
+    <p class="b">Variables you keep constant. You identify them in your methodology, not in the RQ itself.</p>
+    <div class="box f"><div class="lbl">Typical control variables by experiment type</div>
+      <p><strong>Titrations:</strong> indicator, volume of analyte, concentration of titrant, temperature, equipment used.<br>
+      <strong>Rate experiments:</strong> temperature, total volume, concentration of other reagents, mass/surface area of solid.<br>
+      <strong>Calorimetry:</strong> volume of solution, mass of solid, insulation method, stirring, initial temperature range.<br>
+      <strong>Electrochemistry:</strong> electrolyte concentration, electrode material, electrode surface area, time, temperature.</p>
+    </div>
+
+    <h3 class="sec">Component 5: Context and Gap</h3>
+    <p class="b">Why your investigation matters. The rubric requires the RQ to be "described within a specific and appropriate context" for 5-6 marks.</p>
+    <div class="compare">
+      <div class="weak"><div class="tag">Weak context</div>"I am interested in how concentration affects rate."<br>Personal interest alone is not a scientific context.</div>
+      <div class="strong"><div class="tag">Strong context</div>"Collision theory predicts that increasing concentration increases the frequency of effective collisions per unit time. This investigation tests this prediction quantitatively by measuring the initial rate at five concentrations and comparing the relationship to a first-order model."<br>Theory named, prediction made, approach stated.</div>
+    </div>
+
+    <div class="box g"><div class="lbl">The stated / described / explained distinction</div>
+      <p><strong>Stated (1-2):</strong> "I am investigating concentration and rate." Just naming the topic.<br>
+      <strong>Described (3-4):</strong> "I am investigating how concentration of HCl affects the rate with Mg, because collision theory suggests a positive relationship." Names the system, links to theory.<br>
+      <strong>Explained (5-6):</strong> "Collision theory predicts that doubling the concentration of HCl will double the collision frequency, and if the reaction is first-order, the rate should be directly proportional. I will test this by plotting rate against concentration and evaluating the R-squared of a linear model." Provides reasoning and connects to methodology.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3: RQ BUILDER -->
+<!-- ============================================================ -->
+<div class="card" id="c3">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--pu-bg);color:var(--pu)">3</div>
+    <div class="ct-g"><div class="ct">Interactive RQ Builder</div><div class="cs">Fill in the blanks, generate a draft, then refine it into something natural</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">This tool generates a structural draft. Your job is to take that draft and rewrite it so it sounds like a natural question a scientist would ask, not a fill-in-the-blanks exercise.</p>
+
+    <div class="rq-builder">
+      <h4>Build Your Research Question</h4>
+      <div class="rq-row"><label>Investigation type:</label>
+        <select id="rq-type" onchange="buildRQ()"><option value="">Select...</option><option value="effect">Effect (How does IV affect DV?)</option><option value="correlation">Correlation (Is X related to Y?)</option><option value="comparison">Comparison (How does A compare to B?)</option><option value="determination">Determination (What is the value of X?)</option></select>
+      </div>
+      <div class="rq-row"><label>Independent variable:</label><input id="rq-iv" type="text" placeholder="e.g. concentration of HCl" oninput="buildRQ()"><div class="hint">The variable you change or select. Name the specific chemical.</div></div>
+      <div class="rq-row"><label>IV range and units:</label><input id="rq-ivrange" type="text" placeholder="e.g. 0.10 to 0.50 mol/dm3, in 0.10 increments" oninput="buildRQ()"><div class="hint">Minimum 5 values. State the range, intervals, and units.</div></div>
+      <div class="rq-row"><label>Dependent variable:</label><input id="rq-dv" type="text" placeholder="e.g. initial rate of gas production" oninput="buildRQ()"><div class="hint">What you measure. Must be quantitative.</div></div>
+      <div class="rq-row"><label>DV measurement method:</label><input id="rq-dvmethod" type="text" placeholder="e.g. volume of CO2 collected by gas syringe in first 30 s" oninput="buildRQ()"><div class="hint">How you measure the DV. Include equipment and units.</div></div>
+      <div class="rq-row"><label>System / reaction:</label><input id="rq-system" type="text" placeholder="e.g. reaction between Mg ribbon and HCl solution" oninput="buildRQ()"><div class="hint">The specific chemical system or reaction.</div></div>
+      <div class="rq-row"><label>Relevant theory:</label><input id="rq-theory" type="text" placeholder="e.g. Collision theory (Reactivity 2.2)" oninput="buildRQ()"><div class="hint">The IB syllabus concept that underpins your prediction.</div></div>
+      <button class="rq-gen-btn" onclick="buildRQ()">Generate Draft RQ</button>
+      <div class="rq-preview" id="rq-output">Your draft research question will appear here as you fill in the fields above.</div>
+    </div>
+
+    <div class="box w"><div class="lbl">Your draft is a starting point, not your final RQ</div>
+      <p>The generated sentence will be grammatically correct but mechanical. Below are three examples showing how to take a builder output and turn it into a polished, natural research question.</p>
+    </div>
+
+    <h3 class="sec">From draft to polished: three examples</h3>
+    <div class="compare">
+      <div class="weak"><div class="tag">Builder output (raw draft)</div>"How does concentration of hydrochloric acid (0.10 to 0.50 mol/dm<sup>3</sup>, in 0.10 increments) affect initial rate of gas production in the reaction between Mg ribbon and HCl solution, measured by volume of CO<sub>2</sub> collected by gas syringe in first 30 s?"</div>
+      <div class="strong"><div class="tag">Polished version</div>"How does the concentration of hydrochloric acid (0.10 to 0.50 mol dm<sup>-3</sup>) affect the initial rate of hydrogen gas production from the reaction with magnesium ribbon, measured by gas volume collected in the first 30 seconds?"</div>
+    </div>
+    <p class="b" style="font-size:.8rem;color:var(--mu);margin:4px 0 14px">What changed: removed redundant "in 0.10 increments" (this belongs in methodology), fixed gas identity (H<sub>2</sub>, not CO<sub>2</sub>), added articles ("the concentration"), tightened phrasing.</p>
+
+    <div class="compare">
+      <div class="weak"><div class="tag">Builder output (raw draft)</div>"How does temperature (20 to 60 degrees C, in 10-degree intervals) affect enthalpy of dissolution in the dissolution of ammonium nitrate in water, measured by temperature change using calorimetry?"</div>
+      <div class="strong"><div class="tag">Polished version</div>"How does the initial water temperature (20 to 60 degrees C) affect the experimentally determined enthalpy of dissolution of ammonium nitrate, measured by calorimetry?"</div>
+    </div>
+    <p class="b" style="font-size:.8rem;color:var(--mu);margin:4px 0 14px">What changed: removed repetition ("dissolution... dissolution"), removed interval detail, clarified "experimentally determined" (important distinction for enthalpy).</p>
+
+    <div class="compare">
+      <div class="weak"><div class="tag">Builder output (raw draft)</div>"Is there a correlation between sum of ionic radii and lattice enthalpy for alkali metal halides, measured by percentage difference between theoretical and experimental lattice enthalpy values?"</div>
+      <div class="strong"><div class="tag">Polished version</div>"To what extent does the sum of ionic radii predict the discrepancy between theoretical (Kapustinskii) and experimental (Born-Haber) lattice enthalpies across the alkali metal halide series?"</div>
+    </div>
+    <p class="b" style="font-size:.8rem;color:var(--mu);margin:4px 0 14px">What changed: replaced generic "correlation" with more precise "predict the discrepancy," named the specific models, used "to what extent" for a more sophisticated framing.</p>
+
+    <div class="box g"><div class="lbl">What makes the polished version better?</div>
+      <p>It reads like a question a chemist would ask. It keeps the specificity (variables, system, method are all clear) but removes the robotic structure. It names relevant equations or models where appropriate. Aim for one to two sentences maximum.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4: RQ HEALTH CHECK (NEW) -->
+<!-- ============================================================ -->
+<div class="card" id="c4">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--pu-bg);color:var(--pu)">4</div>
+    <div class="ct-g"><div class="ct">RQ Health Check</div><div class="cs">Eight red-flag tests to catch structural problems before you start</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">Type or paste your research question below and run the diagnostic. It checks for the most common structural problems. This is pattern-based, not a replacement for your teacher's feedback, but it catches the obvious issues before you waste time.</p>
+
+    <div class="diag-box">
+      <h4>Diagnose Your Research Question</h4>
+      <div class="rq-row" style="margin-bottom:8px"><label style="width:auto;padding-top:0">Your RQ:</label></div>
+      <input id="diag-rq" type="text" style="width:100%;font-family:'DM Sans',sans-serif;font-size:.88rem;padding:10px 14px;border:1px solid var(--bdr);border-radius:6px;outline:none" placeholder="Type or paste your full research question here...">
+      <button class="rq-gen-btn" style="background:var(--pu);margin-top:12px" onclick="runDiag()">Run Health Check</button>
+      <div id="diag-results" style="margin-top:16px"></div>
+      <div class="diag-summary" id="diag-summary" style="display:none"></div>
+    </div>
+
+    <div class="box f"><div class="lbl">What the 8 checks test</div>
+      <p><strong>1. Question format:</strong> Is it phrased as a question?<br>
+      <strong>2. Length:</strong> Over 45 words is a warning (usually means unnecessary clauses).<br>
+      <strong>3. Single focus:</strong> Multiple question marks suggest multiple questions crammed together.<br>
+      <strong>4. Units present:</strong> A good RQ includes units for at least one variable (mol/dm<sup>3</sup>, degrees C, cm<sup>3</sup>, g/L, etc.).<br>
+      <strong>5. Numerical range:</strong> Numbers indicate a defined IV range, which is required for specificity.<br>
+      <strong>6. Specific chemicals named:</strong> Not just "acid" or "reaction," but the actual substances (e.g., "hydrochloric acid," "CuSO<sub>4</sub>," "magnesium ribbon").<br>
+      <strong>7. No "prove":</strong> Science does not prove; it supports, determines, or evaluates.<br>
+      <strong>8. Measurement method named:</strong> Not just "rate" or "volume," but the actual equipment or technique (e.g., "gas syringe," "titration," "colorimetry," "pH meter").</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5: FEASIBILITY CHECKER -->
+<!-- ============================================================ -->
+<div class="card" id="c5">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--or-bg);color:var(--or)">5</div>
+    <div class="ct-g"><div class="ct">Feasibility Checker</div><div class="cs">Can you actually do this investigation in your school lab?</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">Before you commit to an RQ, run it through this checklist. A brilliant question you cannot actually investigate is worse than a simple question done well.</p>
+    <div class="feas-box">
+      <h4>Feasibility Checklist</h4>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>I have access to all the chemicals and reagents I need.</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>I have access to the equipment needed to measure my DV (balance, burette, gas syringe, colorimeter, pH meter, etc.).</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>My experiment can be completed within the time available (typically 2-3 lab sessions of about 1 hour each).</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>I can collect at least 5 different values of my IV (5 data points minimum for a meaningful graph).</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>I can repeat each measurement at least 3 times (for reliability).</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>The expected changes in my DV are large enough to be detected by my equipment (not within the uncertainty range).</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>I can realistically control the key variables (temperature, volume, concentration, etc.).</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>The investigation is safe to perform in my school lab, or the risks can be managed with standard precautions.</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>I can find literature values or published data to compare my results to in the conclusion.</span></div>
+      <div class="feas-item"><input type="checkbox" onchange="checkFeas()"><span>My teacher has confirmed that this investigation is appropriate and I have permission to proceed.</span></div>
+      <div class="feas-result" id="feas-out" style="background:var(--s);border:1px solid var(--bdr)">Check the boxes above to see your feasibility assessment.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 6: TOPIC IDEAS BANK -->
+<!-- ============================================================ -->
+<div class="card" id="c6">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--ac-s);color:var(--ac)">6</div>
+    <div class="ct-g"><div class="ct">Topic Ideas Bank</div><div class="cs">40+ workable RQ ideas with difficulty and SL/HL tags</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">These are starting points, not ready-made RQs. Each idea shows a difficulty level and whether it suits SL, HL, or both. Use them as inspiration, then refine with specific chemicals, ranges, and methods for your own context.</p>
+
+    <div class="box f"><div class="lbl">Difficulty key</div>
+      <p><span class="diff-tag easy">Straightforward</span> Reliable methods, predictable results, standard equipment. Good for students who want a solid, safe investigation.<br>
+      <span class="diff-tag mod">Moderate</span> Requires careful planning, may involve less common techniques. Room for strong data processing.<br>
+      <span class="diff-tag hard">Advanced</span> Complex methods, HL theory, or demanding analysis. High ceiling but higher risk if execution is poor.</p>
+    </div>
+
+    <div class="tabs" id="topic-tabs">
+      <button class="tab-btn active" onclick="showTab('t-rate',this)">Rates</button>
+      <button class="tab-btn" onclick="showTab('t-enth',this)">Enthalpy</button>
+      <button class="tab-btn" onclick="showTab('t-titr',this)">Titrations</button>
+      <button class="tab-btn" onclick="showTab('t-eq',this)">Equilibrium</button>
+      <button class="tab-btn" onclick="showTab('t-elec',this)">Electrochemistry</button>
+      <button class="tab-btn" onclick="showTab('t-org',this)">Organic / Food</button>
+      <button class="tab-btn" onclick="showTab('t-db',this)">Database</button>
+      <button class="tab-btn" onclick="showTab('t-env',this)">Environmental</button>
+    </div>
+
+    <div class="tab-panel active" id="t-rate">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Collision theory</div><div class="idea-rq">"How does the concentration of HCl (0.5 to 2.5 mol/dm<sup>3</sup>) affect the initial rate of reaction with Mg ribbon, measured by H<sub>2</sub> gas volume collected in 30 seconds?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Gas syringe, 5 concentrations, 3+ trials. Classic and very reliable.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Temperature</div><div class="idea-rq">"How does temperature (20 to 60 degrees C) affect the rate of reaction between Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> and HCl, measured by disappearing cross time?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Water bath, stopwatch. Subjective endpoint is a useful evaluation point.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Surface area</div><div class="idea-rq">"How does the particle size of CaCO<sub>3</sub> (defined by sieve mesh: 2mm, 1mm, 0.5mm, 0.25mm, powder) affect the rate of CO<sub>2</sub> production with 1.0 mol/dm<sup>3</sup> HCl?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Gas syringe or mass loss. Challenge: quantifying surface area precisely.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Catalysis</div><div class="idea-rq">"How does the mass of MnO<sub>2</sub> catalyst (0.10 to 0.50 g) affect the initial rate of decomposition of 3% H<sub>2</sub>O<sub>2</sub>, measured by O<sub>2</sub> volume?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Gas syringe, analytical balance. Demonstrates catalysis principles clearly.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Enzyme kinetics</div><div class="idea-rq">"How does the concentration of H<sub>2</sub>O<sub>2</sub> (0.5 to 5.0% w/v) affect the initial rate of its catalase-catalysed decomposition?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Fresh potato extract, gas syringe. Michaelis-Menten analysis.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Order of reaction</div><div class="idea-rq">"What is the order of reaction with respect to [I<sup>-</sup>] in the iodine clock reaction between KIO<sub>3</sub> and NaHSO<sub>3</sub>?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Iodine clock. Rate law, ln-ln graphical analysis. Strong maths required.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.2 / Activation energy</div><div class="idea-rq">"What is the activation energy of the Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>/HCl reaction, determined by Arrhenius analysis at five temperatures?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Requires ln(k) vs 1/T plot. Strong literature values available for comparison.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-enth">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Reactivity 1.1 / Combustion</div><div class="idea-rq">"How does the number of carbon atoms in straight-chain alcohols (methanol to pentanol) affect the enthalpy of combustion?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Spirit burner, calorimeter. Compare to data booklet values.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 1.1 / Neutralisation</div><div class="idea-rq">"How does the type of acid (HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, CH<sub>3</sub>COOH, H<sub>3</sub>PO<sub>4</sub>) affect the enthalpy of neutralisation with NaOH?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Calorimeter. Strong vs weak acid distinction provides analytical depth.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 1.1 / Dissolution</div><div class="idea-rq">"How does the identity of Group 2 metal chlorides (MgCl<sub>2</sub>, CaCl<sub>2</sub>, SrCl<sub>2</sub>, BaCl<sub>2</sub>) affect the enthalpy of dissolution?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Lattice vs hydration enthalpy trends. BaCl<sub>2</sub> needs risk assessment.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 1.2 / Hess's law</div><div class="idea-rq">"Can the enthalpy of formation of MgO be determined experimentally using Hess's law, and how does it compare to the literature value?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Two-step calorimetry. Classic with strong literature comparison.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 1.3 / Food energy</div><div class="idea-rq">"How does the fat content of different snack foods affect the energy released per gram, measured by food calorimetry?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Simple calorimeter. Compare to nutritional packaging values. Personal context.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-titr">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Reactivity 2.1 / Acid-base</div><div class="idea-rq">"How does the brand of commercial vinegar affect the concentration of ethanoic acid, determined by titration with standardised NaOH?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Burette, pipette, indicator. Real-world consumer chemistry.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 3.1 / Buffer capacity</div><div class="idea-rq">"How does the ratio of CH<sub>3</sub>COOH to CH<sub>3</sub>COONa (1:4 to 4:1) affect the buffer capacity of an ethanoate buffer?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> pH meter, burette. Henderson-Hasselbalch. Demanding but impressive.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 3.2 / Vitamin C</div><div class="idea-rq">"How does storage time (0 to 28 days) affect the vitamin C content of fresh orange juice, determined by iodometric titration?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Starch indicator. Nutrition context. Data collected over 4 weeks.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.1 / Back titration</div><div class="idea-rq">"What is the percentage of CaCO<sub>3</sub> in different antacid tablet brands, determined by back titration?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Burette, pipette. Consumer chemistry. Good stoichiometry practice.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-eq">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Reactivity 2.3 / Kc determination</div><div class="idea-rq">"How does temperature (20 to 60 degrees C) affect the equilibrium constant for the esterification of ethanoic acid with ethanol?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Reflux, titration. Time-intensive. Strong conceptual demands.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.3 / Le Chatelier</div><div class="idea-rq">"How does the concentration of FeCl<sub>3</sub> (0.01 to 0.10 mol/dm<sup>3</sup>) affect the equilibrium position of the FeSCN<sup>2+</sup> system, measured by colorimetry?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Colorimeter. Quantitative Le Chatelier. Elegant and visual.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.3 / Partition coefficient</div><div class="idea-rq">"How does temperature affect the partition coefficient of iodine between water and an organic solvent (hexane)?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Separating funnel, titration. Tests equilibrium and thermodynamics link.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-elec">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Reactivity 3.2 / Electrolysis</div><div class="idea-rq">"How does the current (0.1 to 0.5 A) affect the mass of copper deposited during electrolysis of CuSO<sub>4</sub>, and does it agree with Faraday's first law?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Power supply, balance. IB exemplar topic (scored 24/24).</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 3.2 / Voltaic cells</div><div class="idea-rq">"How does the concentration of CuSO<sub>4</sub> (0.01 to 1.00 mol/dm<sup>3</sup>) affect the cell potential of a Cu-Zn voltaic cell?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Voltmeter, electrodes. Nernst equation. High analytical ceiling.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 3.2 / Electroplating</div><div class="idea-rq">"How does the time of electrolysis (2 to 10 min) affect the mass of copper deposited on an iron nail?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Power supply, balance. Simple and reliable entry to electrochemistry.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-org">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Structure 3.2 / Anthocyanins</div><div class="idea-rq">"How does pH (2 to 12) affect the peak absorbance wavelength of anthocyanin extract from red cabbage?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Colorimeter, buffers. Acid-base indicator chemistry. Visually engaging.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 3.3 / Biodiesel</div><div class="idea-rq">"How does the type of vegetable oil (olive, sunflower, coconut, palm, rapeseed) affect the yield of biodiesel by transesterification?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Separating funnel. Green chemistry context. Fatty acid chain length theory.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 2.1 / Aspirin synthesis</div><div class="idea-rq">"How does the synthesis temperature (40 to 80 degrees C) affect the percentage yield and purity of aspirin?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Recrystallisation, melting point, titration. Multi-technique. High demand.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-db">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Structure 2.1 / Lattice enthalpy</div><div class="idea-rq">"How does the sum of ionic radii affect the discrepancy between theoretical and experimental lattice enthalpies for alkali metal halides?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> IB data booklet, CRC Handbook. Born-Lande vs Born-Haber. IB exemplar.</div></div>
+        <div class="idea"><div class="idea-topic">Structure 3.1 / Periodic trends</div><div class="idea-rq">"Is there a monotonic correlation between electronegativity difference and dipole moment across a series of diatomic molecules?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Published dipole moments. Good for Spearman's rho analysis.</div></div>
+        <div class="idea"><div class="idea-topic">Structure 2.2 / Bond energy accuracy</div><div class="idea-rq">"How accurately does the average bond enthalpy method predict the enthalpy of combustion for C1-C8 alkanes?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Data booklet only. Tests why average bond enthalpies are approximate.</div></div>
+        <div class="idea"><div class="idea-topic">Structure 1.5 / Ideal gas deviations</div><div class="idea-rq">"How does molecular mass affect deviation from ideal gas behaviour for noble gases at high pressure?"</div><div class="idea-meta"><span class="diff-tag hard">Advanced</span> <span class="diff-tag hl">HL preferred</span> Compressibility factor data. Van der Waals. Careful source evaluation needed.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-env">
+      <div class="idea-grid">
+        <div class="idea"><div class="idea-topic">Reactivity 2.3 / Dissolved oxygen</div><div class="idea-rq">"How does NaCl concentration (0 to 35 g/L) affect the dissolved oxygen content of water, determined by the Winkler method?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Winkler titration. Salting-out effect. Oceanographic context.</div></div>
+        <div class="idea"><div class="idea-topic">Reactivity 3.1 / Acid rain</div><div class="idea-rq">"How does the pH of simulated acid rain (pH 2 to 6) affect the rate of dissolution of CaCO<sub>3</sub>, measured by mass loss?"</div><div class="idea-meta"><span class="diff-tag easy">Straightforward</span> <span class="diff-tag both">SL + HL</span> Balance, buffer solutions. Environmental application of acid-base chemistry.</div></div>
+        <div class="idea"><div class="idea-topic">Structure 1.4 / Water hardness</div><div class="idea-rq">"How does the source of local tap water (5 locations) affect total hardness, determined by EDTA titration?"</div><div class="idea-meta"><span class="diff-tag mod">Moderate</span> <span class="diff-tag both">SL + HL</span> Fieldwork + lab combination. Complex ion formation theory.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 7: WEAK vs STRONG -->
+<!-- ============================================================ -->
+<div class="card" id="c7">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--rd-bg);color:var(--rd)">7</div>
+    <div class="ct-g"><div class="ct">Weak vs Strong Research Questions</div><div class="cs">Before-and-after examples of the most common mistakes</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <table class="eq-table">
+      <tr><th>Problem</th><th>Weak RQ</th><th>Why it fails</th><th>Improved RQ</th></tr>
+      <tr><td>Too broad</td><td>"How does temperature affect chemical reactions?"</td><td>Which reaction? What temperatures?</td><td>"How does temperature (20 to 60 degrees C) affect the rate of reaction between 1.0 mol/dm<sup>3</sup> HCl and 0.5 g Mg ribbon, measured by H<sub>2</sub> volume in 30 s?"</td></tr>
+      <tr><td>Unmeasurable DV</td><td>"How does concentration affect the 'strength' of an acid?"</td><td>"Strength" is K<sub>a</sub>, a fixed property. Confuses concentration with strength.</td><td>"How does the concentration of ethanoic acid (0.05 to 0.25 mol/dm<sup>3</sup>) affect the pH of the solution, measured by a calibrated pH meter?"</td></tr>
+      <tr><td>Too many variables</td><td>"How do concentration, temperature, and catalyst affect the rate?"</td><td>Three IVs. Cannot isolate effects.</td><td>"How does the concentration of KI (0.01 to 0.05 mol/dm<sup>3</sup>) affect the iodine clock reaction time at constant temperature?"</td></tr>
+      <tr><td>Not chemistry</td><td>"How does the colour of a candle affect how fast it burns?"</td><td>Colour is a dye, not a chemical variable.</td><td>"How does the chain length of alkane wax (C20 to C40) affect the enthalpy of combustion?"</td></tr>
+      <tr><td>Too ambitious</td><td>"What is the activation energy of N<sub>2</sub>O<sub>5</sub> decomposition?"</td><td>N<sub>2</sub>O<sub>5</sub> is hazardous; produces toxic NO<sub>2</sub>.</td><td>"What is the activation energy of the Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>/HCl reaction, determined by Arrhenius analysis at five temperatures?"</td></tr>
+      <tr><td>RQ too long</td><td>"How does NaCl concentration affect dissolved oxygen, and what does this reveal about marine ecosystem survival?"</td><td>Second clause is not measurable in a chemistry IA.</td><td>"How does the concentration of NaCl (0 to 35 g/L) affect the dissolved oxygen content of water at 25 degrees C, determined by Winkler titration?"</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 8: COMMON PITFALLS -->
+<!-- ============================================================ -->
+<div class="card" id="c8">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--or-bg);color:var(--or)">8</div>
+    <div class="ct-g"><div class="ct">Common Pitfalls and How to Avoid Them</div><div class="cs">Ranked by impact on your final IA</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <table class="eq-table">
+      <tr><th>Pitfall</th><th>Impact</th><th>How to avoid it</th></tr>
+      <tr><td><strong>Only 3 values of the IV</strong></td><td>3 points give you a line by default. Cannot determine whether the relationship is linear, exponential, or something else. Graph is meaningless.</td><td>Always use at least 5 values. 7 is even better if time allows.</td></tr>
+      <tr><td><strong>DV is not quantitative</strong></td><td>Cannot plot graphs, calculate uncertainties, or do meaningful processing.</td><td>Use a colorimeter (not your eyes), gas syringe (not "lots of gas"), pH meter (not "more acidic").</td></tr>
+      <tr><td><strong>Beyond school lab capability</strong></td><td>Cannot complete the experiment. End up with no data.</td><td>Check with your teacher. Use the Feasibility Checker. If your school lacks the equipment, choose a different topic.</td></tr>
+      <tr><td><strong>No theoretical basis</strong></td><td>Cannot predict results, explain them, or connect to the syllabus. Costs marks on Criterion A.</td><td>For every RQ, ask: "What does chemistry predict should happen?" Use collision theory, Le Chatelier, Hess's law, or another IB concept.</td></tr>
+      <tr><td><strong>Confusing IV with control variable</strong></td><td>If your "IV" is something you keep constant, you have no investigation.</td><td>The IV is what you deliberately change. Everything else held constant is a control.</td></tr>
+      <tr><td><strong>No literature value for comparison</strong></td><td>Cannot calculate percentage error. Conclusion lacks scientific context (Criterion C, second strand).</td><td>Search for published data before committing. If none exists, consider a different topic.</td></tr>
+      <tr><td><strong>SL using HL content unknowingly</strong></td><td>Not penalised, but you must understand the content you use.</td><td>Check the syllabus guide. If content is listed under "Additional higher level," be aware of it and acknowledge it.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 9: PERSONAL ENGAGEMENT (NEW) -->
+<!-- ============================================================ -->
+<div class="card" id="c9">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--bl-bg);color:var(--bl)">9</div>
+    <div class="ct-g"><div class="ct">Finding Your Personal Context</div><div class="cs">How to connect your RQ to something genuine, without faking it</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">The IB rubric rewards research questions embedded in a "specific and appropriate context." The best context is one that is genuinely yours, not a sentence copied from a textbook. Here is how to find it.</p>
+
+    <h3 class="sec">Three types of context that work</h3>
+    <table class="eq-table">
+      <tr><th>Context type</th><th>What it looks like</th><th>Example</th></tr>
+      <tr><td><strong>Local / personal</strong></td><td>Something from your life, community, or environment that connects to the chemistry</td><td>"I live near the coast and noticed metal structures corrode faster here. This led me to investigate how chloride ion concentration affects the rate of iron oxidation."</td></tr>
+      <tr><td><strong>Applied / industrial</strong></td><td>A real-world application where the chemistry matters practically</td><td>"Antacid manufacturers claim different effectiveness. I wanted to test whether the CaCO<sub>3</sub> percentage varies between brands and whether price reflects actual acid-neutralising capacity."</td></tr>
+      <tr><td><strong>Theoretical / academic</strong></td><td>A gap between theory and experiment, or a prediction from a model you want to test</td><td>"The Born-Lande model predicts lattice enthalpies assuming purely ionic bonding. I investigated how much theoretical values deviate from experimental values and whether the deviation correlates with covalent character."</td></tr>
+    </table>
+
+    <h3 class="sec">Five questions to help you find your context</h3>
+    <div class="box f"><div class="lbl">Context-finding questions</div>
+      <p><strong>1. What annoyed me or made me curious recently?</strong> Did you notice something at home (food going off, rust forming, batteries dying, water tasting different)? That curiosity is a legitimate starting point.<br><br>
+      <strong>2. What topic in class did I actually find interesting?</strong> If the lesson on enthalpy bored you but electrochemistry fascinated you, lean into electrochemistry. Your interest shows in your writing, and examiners notice.<br><br>
+      <strong>3. Is there something in my local area that connects to chemistry?</strong> Water quality near your school, local industries, agricultural practices, air quality, food products specific to your region. These create authentic context that no other student will have.<br><br>
+      <strong>4. Did I read, watch, or hear something that sparked a question?</strong> A news article about battery technology, a documentary about ocean acidification, a conversation about food preservatives. Cite it as your starting point.<br><br>
+      <strong>5. Can I connect this to something I do outside school?</strong> Cooking (Maillard reaction, fermentation), sports nutrition (electrolytes, energy content), photography (silver chemistry), swimming (pool chlorination), gardening (soil pH). These connections are genuine and specific.</p>
+    </div>
+
+    <div class="box r"><div class="lbl">What NOT to write</div>
+      <p>"Chemistry is important because it helps us understand the world around us and I have always been fascinated by the subject." This is generic filler. Every student could write this sentence. It tells the examiner nothing about you or your investigation.</p>
+    </div>
+
+    <div class="box g"><div class="lbl">What TO write</div>
+      <p>"My family runs a small olive oil business, and I noticed that the oil's acidity varies depending on how long the olives are stored before pressing. This led me to investigate how storage time affects the free fatty acid content of olive oil, determined by acid-base titration, to understand whether quicker pressing genuinely produces a better product."</p>
+      <p>This is specific, personal, and directly connected to the chemistry. The examiner can tell this student actually cares about the question.</p>
+    </div>
+
+    <div class="box w"><div class="lbl">A note on honesty</div>
+      <p>Do not invent a personal connection that does not exist. If you chose to investigate the effect of temperature on rate because it seemed like a safe topic, that is fine. Your context can be purely theoretical: "Collision theory and the Maxwell-Boltzmann distribution predict specific quantitative relationships between temperature and rate. This investigation tests whether the Arrhenius model accurately describes the temperature dependence for this specific reaction." That is a legitimate scientific context, even without a personal story. A genuine theoretical context is always better than a fake personal one.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 10: FROM RQ TO FULL IA -->
+<!-- ============================================================ -->
+<div class="card" id="c10">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci" style="background:var(--ac-s);color:var(--ac)">10</div>
+    <div class="ct-g"><div class="ct">From Research Question to Full IA</div><div class="cs">How your RQ connects to every criterion</div></div>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">Your RQ shapes everything that follows. Here is how a well-designed RQ makes every criterion easier.</p>
+
+    <table class="eq-table">
+      <tr><th>Criterion</th><th>What the RQ determines</th><th>Example</th></tr>
+      <tr><td><strong>A: Research Design</strong></td><td>Context, variables, methodology, reproducibility all flow from the RQ.</td><td>A specific RQ ("5 concentrations of HCl, gas syringe, 3 trials each") naturally generates a detailed, reproducible method. A vague RQ forces you to fill in gaps later, and the gaps show.</td></tr>
+      <tr><td><strong>B: Data Analysis</strong></td><td>What data you collect, how you process it, what graphs you draw.</td><td>If the RQ specifies "initial rate measured by gas volume in 30 s," your processing naturally includes: calculate mean volume, convert to rate, propagate uncertainties, plot rate vs concentration with error bars and R-squared.</td></tr>
+      <tr><td><strong>C: Conclusion</strong></td><td>Your conclusion directly answers the RQ. If the RQ is clear, the conclusion writes itself.</td><td>"Increasing concentration from 0.10 to 0.50 mol/dm<sup>3</sup> increased the initial rate from X to Y. The linear relationship (R<sup>2</sup> = 0.98) supports first-order dependence, consistent with collision theory."</td></tr>
+      <tr><td><strong>D: Evaluation</strong></td><td>Only limitations that affected your ability to answer the RQ matter.</td><td>"The gas syringe was imprecise for small volumes at low concentrations" is relevant. "I did not have time to investigate temperature" is a different investigation, not a limitation of this one.</td></tr>
+    </table>
+
+    <hr class="sep">
+
+    <h3 class="sec">Final checklist before you start experimenting</h3>
+    <div class="box g"><div class="lbl">Ready to go? Answer YES to all eight.</div>
+      <p>1. Can I state my RQ in one or two clear sentences?<br>
+      2. Can I name the IV, DV, and at least 3 control variables?<br>
+      3. Do I know exactly what equipment I need and does my school have it?<br>
+      4. Do I have at least 5 values of my IV planned?<br>
+      5. Do I know how many trials I will run (minimum 3)?<br>
+      6. Can I predict what result I expect, based on a named IB chemistry theory?<br>
+      7. Do I know what published value I will compare my results to in the conclusion?<br>
+      8. Has my teacher approved the investigation and confirmed it is safe?</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">IB Chemistry IA Research Question Guide, aligned with the IB Chemistry Guide (First Assessment 2025). For formative use only.</div>
+</div>
+
+<script>
+function tog(h){h.closest('.card').classList.toggle('collapsed')}
+function showTab(id,btn){
+  const p=btn.closest('.card-body');
+  p.querySelectorAll('.tab-panel').forEach(t=>t.classList.remove('active'));
+  p.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function buildRQ(){
+  const type=document.getElementById('rq-type').value;
+  const iv=document.getElementById('rq-iv').value.trim();
+  const ivr=document.getElementById('rq-ivrange').value.trim();
+  const dv=document.getElementById('rq-dv').value.trim();
+  const dvm=document.getElementById('rq-dvmethod').value.trim();
+  const sys=document.getElementById('rq-system').value.trim();
+  const th=document.getElementById('rq-theory').value.trim();
+  const out=document.getElementById('rq-output');
+  if(!iv&&!dv){out.textContent='Your draft research question will appear here as you fill in the fields above.';return}
+  let rq='';
+  if(type==='effect') rq=`How does ${iv||'[IV]'}${ivr?' ('+ivr+')':''} affect ${dv||'[DV]'} ${sys?'in the '+sys:''}${dvm?', measured by '+dvm:''}?`;
+  else if(type==='correlation') rq=`Is there a correlation between ${iv||'[Variable X]'} and ${dv||'[Variable Y]'} ${sys?'for '+sys:''}${dvm?', measured by '+dvm:''}?`;
+  else if(type==='comparison') rq=`How does ${dv||'[DV]'} compare across ${iv||'[different conditions]'}${ivr?' ('+ivr+')':''} ${sys?'in the '+sys:''}${dvm?', measured by '+dvm:''}?`;
+  else if(type==='determination') rq=`What is the ${dv||'[quantity]'} of ${sys||'[system]'}${iv?', and how does it vary with '+iv:''}${ivr?' ('+ivr+')':''}${dvm?', determined by '+dvm:''}?`;
+  else rq=`How does ${iv||'[IV]'}${ivr?' ('+ivr+')':''} affect ${dv||'[DV]'} ${sys?'in the '+sys:''}${dvm?', measured by '+dvm:''}?`;
+  rq=rq.replace(/\s+/g,' ').replace(/ ,/g,',').replace(/\s+\?/,'?');
+  let extra='';if(th)extra=`<br><span style="font-size:.8rem;font-style:normal;color:var(--mu)">Theoretical basis: ${th}</span>`;
+  out.innerHTML=`"${rq}"${extra}`;
+}
+function runDiag(){
+  const rq=document.getElementById('diag-rq').value.trim();
+  const box=document.getElementById('diag-results');
+  const sum=document.getElementById('diag-summary');
+  if(!rq){box.innerHTML='<p style="font-size:.84rem;color:var(--mu)">Please enter your research question above.</p>';sum.style.display='none';return}
+  const wc=rq.split(/\s+/).length;
+  const checks=[
+    {test:rq.includes('?'),pass:'Contains a question mark.',fail:'No question mark found. Your RQ should be phrased as a question.'},
+    {test:wc<=45,pass:`Length is fine (${wc} words).`,fail:`Your RQ is ${wc} words long. Consider shortening to under 40 words. Long RQs often contain unnecessary clauses.`},
+    {test:(rq.match(/\?/g)||[]).length<=1,pass:'Single question. Good focus.',fail:'Multiple question marks detected. Your RQ should ask one clear question, not two or three.'},
+    {test:/mol\/dm|mol dm|cm3|cm\^3|cm<sup>|dm3|dm\^3|\bmL\b|\bmg\b|\bkJ\b|\bkPa\b|degrees?\s*C|°C|\d+\s*g\b|\d+\s*s\b|\d+\s*min\b|mol\/L|g\/L|g\/dm/i.test(rq),pass:'Units detected in the RQ.',fail:'No units found. Include units for your IV and/or DV (e.g., mol/dm<sup>3</sup>, cm<sup>3</sup>, degrees C, g/L). This helps define what you are actually measuring.'},
+    {test:/\d/.test(rq),pass:'Numerical values present (suggests a defined range).',fail:'No numbers found. Include specific values for your IV range (e.g., 0.10 to 0.50, or 20 to 60).'},
+    {test:(function(q){var chems=/\b(hydrochloric|sulfuric|nitric|ethanoic|citric|phosphoric|ascorbic|acetic|carbonic)\s+(acid)\b|\b(sodium|potassium|magnesium|copper|calcium|zinc|iron|lithium|barium|manganese|silver|lead|aluminium|aluminum|strontium)\s+(hydroxide|chloride|sulfate|sulphate|nitrate|carbonate|oxide|bromide|iodide|thiosulfate|thiosulphate|ethanoate|acetate|permanganate|dichromate|chromate|fluoride|phosphate)\b|\bNaOH\b|\bHCl\b|\bH2SO4\b|\bHNO3\b|\bCuSO4\b|\bCaCO3\b|\bMgO\b|\bMgCl2\b|\bKI\b|\bKIO3\b|\bFeCl3\b|\bFeSCN\b|\bNaCl\b|\bNa2S2O3\b|\bH2O2\b|\bCH3COOH\b|\bCH3COONa\b|\bNH4\b|\bMnO2\b|\bKMnO4\b|\bZnSO4\b|\bFeSO4\b|\bBaCl2\b|\bSrCl2\b/i;var names=/\b(aspirin|ethanol|methanol|propanol|butanol|pentanol|hexane|anthocyanin|biodiesel|catalase|thiosulfate|thiosulphate|permanganate)\b/i;return chems.test(q)||names.test(q)})(rq),pass:'Specific chemical substance detected.',fail:'No specific chemical detected. Name the actual chemicals (e.g., "hydrochloric acid," "magnesium ribbon," "CuSO4 solution"). Generic words like "acid," "reaction," or "solution" are not specific enough.'},
+    {test:!/\bprove\b/i.test(rq),pass:'Does not use the word "prove."',fail:'Uses the word "prove." In science, we do not prove; we support, determine, or evaluate. Replace "prove."'},
+    {test:/\b(measured|determined|using|via)\b.*\b(titrat|colori|syringe|balance|pH meter|spectro|calorim|burette|pipette|Winkler|gravimetric|iodometric|EDTA|conductivity|voltmeter|thermometer|data\s*logger)\b|\b(titrat|colori|gas syringe|analytical balance|pH meter|spectrophoto|calorim|burette|pipette|Winkler|iodometric|colorimetry|voltmeter|conductivity probe|mass loss|mass change|disappearing cross)\b/i.test(rq),pass:'Measurement method or instrument detected.',fail:'No measurement method detected. Indicate how you measure your DV (e.g., "measured by gas syringe," "determined by titration," "using colorimetry"). Saying "rate" or "volume" alone is not enough; name the equipment or technique.'}
+  ];
+  let passCount=0;let html='';
+  checks.forEach(c=>{
+    if(c.test){passCount++;html+=`<div class="diag-item"><div class="diag-icon pass">&#10003;</div><span>${c.pass}</span></div>`}
+    else{html+=`<div class="diag-item"><div class="diag-icon fail">&#10007;</div><span>${c.fail}</span></div>`}
+  });
+  box.innerHTML=html;sum.style.display='block';
+  if(passCount===8){sum.style.background='var(--ac-s)';sum.style.color='var(--ac-d)';sum.textContent=`${passCount}/8 checks passed. Your RQ looks structurally sound. Refine the wording and check with your teacher.`}
+  else if(passCount>=6){sum.style.background='var(--yw-bg)';sum.style.color='#8a7330';sum.textContent=`${passCount}/8 checks passed. Good foundation, but address the flagged issues before finalising.`}
+  else{sum.style.background='var(--rd-bg)';sum.style.color='var(--rd)';sum.textContent=`${passCount}/8 checks passed. Significant revision needed. Work through the issues above.`}
+}
+function checkFeas(){
+  const checks=document.querySelectorAll('.feas-box input[type=checkbox]');
+  let count=0;checks.forEach(c=>{if(c.checked)count++});
+  const out=document.getElementById('feas-out');
+  if(count===10){out.style.background='var(--ac-s)';out.style.borderColor='#b3d6c2';out.style.color='var(--ac-d)';out.textContent='All clear. Your investigation looks feasible. Proceed with your teacher\'s approval.';}
+  else if(count>=7){out.style.background='var(--yw-bg)';out.style.borderColor='var(--yw-bd)';out.style.color='#8a7330';out.textContent=`${count}/10 passed. Review the unchecked items before proceeding.`;}
+  else if(count>=4){out.style.background='var(--or-bg)';out.style.borderColor='#e0c89e';out.style.color='var(--or)';out.textContent=`${count}/10 passed. Significant concerns. Talk to your teacher before proceeding.`;}
+  else{out.style.background='var(--rd-bg)';out.style.borderColor='#e0bfbf';out.style.color='var(--rd)';out.textContent=`${count}/10 passed. Not feasible in current form. Reconsider your topic or approach.`;}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AY 2025–2026 Grade 10 Chemistry — End of Year Revision Guide | ISNS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --col-overview:  #2563eb;
+  --col-g9:        #7c3aed;
+  --col-mole:      #0d9488;
+  --col-acid:      #dc2626;
+  --col-organic:   #d97706;
+  --col-redox:     #ea580c;
+  --col-rate:      #9ca3af;
+  --col-exam:      #16a34a;
+  --nav-bg:        #0d1b2a;
+  --body-bg:       #f0f4f8;
+  --card-bg:       #ffffff;
+  --text:          #1a2840;
+  --muted:         #64748b;
+  --active-tab:    var(--col-overview);
+  --radius:        12px;
+  --shadow:        0 2px 14px rgba(0,0,0,0.09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--body-bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  background: var(--nav-bg);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.header-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.header-text h1 {
+  font-size: 1.05rem; font-weight: 700; color: #ffffff; letter-spacing: 0.01em;
+}
+.header-text p {
+  font-size: 0.78rem; color: #94a3b8; font-weight: 400; margin-top: 1px;
+}
+
+/* ─── TAB NAV ─── */
+.tab-nav {
+  background: #0f2338;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  position: relative;
+}
+.tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,0.04); }
+.tab-btn.active {
+  color: #ffffff;
+  border-bottom-color: var(--tab-color, #2563eb);
+}
+.tab-btn .tab-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--tab-color);
+  opacity: 0.5;
+}
+.tab-btn.active .tab-dot { opacity: 1; }
+.badge-notested {
+  font-size: 0.6rem; background: #4b5563; color: #e5e7eb;
+  padding: 2px 6px; border-radius: 20px; font-weight: 600; letter-spacing: 0.03em;
+}
+
+/* ─── CONTENT ─── */
+.content-area { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── HERO BANNER ─── */
+.hero {
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '⬡';
+  position: absolute; right: -20px; top: -30px;
+  font-size: 180px; opacity: 0.07; color: white;
+  line-height: 1;
+}
+.hero h2 { font-size: 1.7rem; font-weight: 800; color: white; margin-bottom: 8px; }
+.hero p  { color: rgba(255,255,255,0.85); font-size: 0.96rem; line-height: 1.6; max-width: 650px; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--active-tab);
+}
+.card h3 {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.card h3 .icon { font-size: 1.2em; }
+.card p, .card li { font-size: 0.92rem; line-height: 1.7; color: var(--text); }
+.card ul, .card ol { padding-left: 20px; margin-top: 8px; }
+.card li { margin-bottom: 5px; }
+.card-flat {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.card-flat h3 {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.card-flat p, .card-flat li { font-size: 0.92rem; line-height: 1.7; }
+.card-flat ul, .card-flat ol { padding-left: 20px; margin-top: 8px; }
+.card-flat li { margin-bottom: 5px; }
+
+/* ─── FORMULA BOX ─── */
+.formula-box {
+  background: #0d1b2a; color: #e2e8f0;
+  border-radius: 10px; padding: 18px 22px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem; line-height: 2;
+  margin: 14px 0;
+}
+.formula-box .formula-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: #64748b; margin-bottom: 10px;
+}
+.formula-box .f-line { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.formula-box .f-eq { color: #7dd3fc; font-weight: 500; }
+.formula-box .f-note { font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: #94a3b8; }
+
+/* ─── ALERT BOXES ─── */
+.alert {
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 16px;
+  font-size: 0.88rem; line-height: 1.6; display: flex; gap: 12px;
+}
+.alert-icon { font-size: 1.3em; flex-shrink: 0; margin-top: 1px; }
+.alert-info    { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.alert-warn    { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.alert-danger  { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+.alert strong  { font-weight: 700; }
+
+/* ─── RESOURCE LINKS ─── */
+.resource-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;
+  margin: 18px 0;
+}
+.resource-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card-bg); border-radius: 10px;
+  padding: 14px 18px;
+  text-decoration: none; color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.resource-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.resource-btn .r-icon {
+  width: 38px; height: 38px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2em; flex-shrink: 0;
+}
+.resource-btn .r-text { font-size: 0.85rem; }
+.resource-btn .r-text strong { display: block; font-weight: 700; font-size: 0.9rem; }
+.resource-btn .r-text span { color: var(--muted); font-size: 0.78rem; }
+
+/* ─── ACCORDION ─── */
+.accordion { margin-bottom: 12px; }
+.acc-btn {
+  width: 100%; text-align: left; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px;
+  font-family: 'Outfit', sans-serif; font-size: 0.93rem; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.15s;
+}
+.acc-btn:hover { background: #f1f5f9; }
+.acc-btn.open { border-radius: 8px 8px 0 0; border-bottom-color: transparent; }
+.acc-btn .acc-arrow { transition: transform 0.2s; font-size: 0.8em; color: var(--muted); }
+.acc-btn.open .acc-arrow { transform: rotate(180deg); }
+.acc-content {
+  display: none; border: 1px solid #e2e8f0;
+  border-top: none; border-radius: 0 0 8px 8px;
+  padding: 18px 20px; background: #fff;
+  font-size: 0.91rem; line-height: 1.75;
+}
+.acc-content.open { display: block; }
+.acc-content ul { padding-left: 20px; }
+.acc-content li { margin-bottom: 6px; }
+
+/* ─── TABLES ─── */
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.88rem; margin: 14px 0;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.data-table th {
+  background: #1a2840; color: white;
+  padding: 10px 14px; text-align: left; font-weight: 600;
+}
+.data-table td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+/* ─── TOPIC OVERVIEW CARDS (home page) ─── */
+.topic-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+  margin: 20px 0;
+}
+.topic-card {
+  border-radius: var(--radius); padding: 20px 22px;
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow); color: white;
+}
+.topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.topic-card .t-icon { font-size: 1.8em; margin-bottom: 10px; }
+.topic-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.topic-card p { font-size: 0.8rem; opacity: 0.85; line-height: 1.5; }
+.topic-card .tested-badge {
+  display: inline-block; font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 3px 8px; border-radius: 20px;
+  background: rgba(255,255,255,0.2); margin-top: 10px;
+}
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li input[type=checkbox] {
+  margin-top: 2px; width: 16px; height: 16px; accent-color: var(--active-tab); flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ─── REACTION EQUATION ─── */
+.eq-box {
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  border-radius: 8px; padding: 12px 18px; margin: 8px 0;
+  font-size: 0.92rem; line-height: 1.8;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ─── EXAM PARTS ─── */
+.exam-part {
+  border-radius: 10px; padding: 20px 24px; margin-bottom: 16px;
+  border-left: 5px solid;
+}
+.exam-part.mcq    { background: #eff6ff; border-color: #3b82f6; }
+.exam-part.short  { background: #f0fdf4; border-color: #22c55e; }
+.exam-part.data   { background: #fef3c7; border-color: #f59e0b; }
+.exam-part h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.exam-part p  { font-size: 0.9rem; line-height: 1.65; }
+.exam-part .marks-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700; background: rgba(0,0,0,0.08); margin-top: 8px;
+}
+
+/* ─── TOPIC STATUS ─── */
+.status-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0;
+}
+.status-item {
+  border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+}
+.status-item.tested   { background: #f0fdf4; }
+.status-item.notested { background: #f9fafb; }
+.status-item .si-icon { font-size: 1.4em; }
+.status-item .si-text { font-size: 0.88rem; font-weight: 600; }
+.status-item.tested .si-text   { color: #15803d; }
+.status-item.notested .si-text { color: #9ca3af; }
+
+/* ─── COLOUR INDICATOR TABLE ─── */
+.ind-cell { width: 30px; height: 30px; border-radius: 4px; display: inline-block; vertical-align: middle; }
+
+/* ─── STEP-BY-STEP ─── */
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li {
+  counter-increment: step;
+  display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start;
+}
+.steps li::before {
+  content: counter(step);
+  min-width: 28px; height: 28px; border-radius: 50%;
+  background: var(--active-tab); color: white;
+  font-weight: 700; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.steps li p { font-size: 0.91rem; line-height: 1.65; }
+
+/* ─── GRID 2COL ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .status-grid { grid-template-columns: 1fr; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .topic-cards { grid-template-columns: 1fr 1fr; }
+  .content-area { padding: 20px 16px 50px; }
+  .hero { padding: 24px 22px; }
+  .hero h2 { font-size: 1.35rem; }
+}
+
+/* ─── NOT-TESTED BANNER ─── */
+.not-tested-banner {
+  background: linear-gradient(135deg, #4b5563, #374151);
+  border-radius: var(--radius); padding: 24px 28px; margin-bottom: 24px;
+  display: flex; gap: 18px; align-items: center; color: white;
+}
+.not-tested-banner .ntb-icon { font-size: 2.5em; flex-shrink: 0; }
+.not-tested-banner h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+.not-tested-banner p  { font-size: 0.88rem; opacity: 0.85; line-height: 1.6; }
+
+/* ─── OIL RIG VISUAL ─── */
+.oilrig {
+  display: flex; gap: 0; border-radius: 10px; overflow: hidden;
+  font-size: 0.9rem; margin: 16px 0; box-shadow: var(--shadow);
+}
+.oilrig-half {
+  flex: 1; padding: 20px; text-align: center;
+}
+.oilrig-half h4 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; color: white; }
+.oilrig-half p  { font-size: 0.82rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
+.oilrig .oil { background: #dc2626; }
+.oilrig .rig { background: #16a34a; }
+.oilrig-divider {
+  width: 4px; background: white; opacity: 0.3;
+}
+
+/* ─── PH SCALE BAR ─── */
+.ph-scale {
+  height: 36px; border-radius: 18px; margin: 14px 0;
+  background: linear-gradient(to right,
+    #e53935 0%,    /* pH 0 */
+    #e53935 10%,   /* pH 1 */
+    #f44336 14%,   /* pH 2 */
+    #ff5722 21%,   /* pH 3 */
+    #ff9800 28%,   /* pH 4 */
+    #ffc107 35%,   /* pH 5 */
+    #ffeb3b 42%,   /* pH 6 */
+    #66bb6a 50%,   /* pH 7 (neutral) */
+    #42a5f5 57%,   /* pH 8 */
+    #1e88e5 64%,   /* pH 9 */
+    #1976d2 71%,   /* pH 10 */
+    #6a1b9a 79%,   /* pH 11 */
+    #7b1fa2 85%,   /* pH 12 */
+    #880e4f 92%,   /* pH 13 */
+    #880e4f 100%   /* pH 14 */
+  );
+  position: relative; display: flex; align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.ph-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: 6px;
+}
+.ph-regions {
+  display: flex; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;
+}
+.ph-acid    { flex: 0 0 47%; color: #b91c1c; }
+.ph-neutral { flex: 0 0 6%;  color: #15803d; text-align: center; }
+.ph-base    { flex: 0 0 47%; color: #1d4ed8; text-align: right; }
+
+/* ─── ALKANE TABLE ─── */
+.alkane-name { font-weight: 700; }
+
+/* Scroll-to-top for long panels */
+.back-top {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.8rem; color: var(--muted); text-decoration: none;
+  margin-top: 32px; padding: 8px 14px; border-radius: 20px;
+  border: 1px solid #e2e8f0; transition: background 0.15s;
+}
+.back-top:hover { background: #f1f5f9; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header class="site-header">
+  <div class="header-icon">⚗️</div>
+  <div class="header-text">
+    <h1>AY 2025–2026 Grade 10 Chemistry — End of Year Revision Guide</h1>
+    <p>MYP Year 5 · International School of Nanshan Shenzhen · Academic Year 2025–2026</p>
+  </div>
+</header>
+
+<!-- ══════════════════ TAB NAV ══════════════════ -->
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" style="--tab-color:var(--col-overview)" onclick="switchTab('overview',this)">
+    <span class="tab-dot"></span> Overview
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-g9)" onclick="switchTab('g9',this)">
+    <span class="tab-dot"></span> G9 Prerequisites
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-mole)" onclick="switchTab('mole',this)">
+    <span class="tab-dot"></span> Mole Concept
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-acid)" onclick="switchTab('acid',this)">
+    <span class="tab-dot"></span> Acids &amp; Bases
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-organic)" onclick="switchTab('organic',this)">
+    <span class="tab-dot"></span> Organic Chemistry
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-redox)" onclick="switchTab('redox',this)">
+    <span class="tab-dot"></span> Redox
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-rate)" onclick="switchTab('rate',this)">
+    <span class="tab-dot"></span> Rate of Reaction <span class="badge-notested">VIDEOS ONLY</span>
+  </button>
+  <button class="tab-btn" style="--tab-color:var(--col-exam)" onclick="switchTab('exam',this)">
+    <span class="tab-dot"></span> Exam Guide
+  </button>
+</nav>
+
+<!-- ══════════════════ CONTENT ══════════════════ -->
+<main class="content-area">
+
+<!-- ════════ TAB: OVERVIEW ════════ -->
+<div class="tab-panel active" id="panel-overview" style="--active-tab:var(--col-overview)">
+  <div class="hero" style="background:linear-gradient(135deg,#1d4ed8,#4f46e5)">
+    <h2>Welcome to your Revision Guide 📚</h2>
+    <p>This guide covers everything you need for the G10 End of Year Exam. Use the tabs above to navigate each topic. <strong>Rate of Reaction is not in the exam</strong>, but resources are still available for you.</p>
+  </div>
+
+  <div class="alert alert-warn">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Important — Rate of Reaction:</strong> One class did not finish the Rate of Reaction unit this trimester. Therefore, <strong>kinetics will not appear in this year's EOY exam</strong>. You will still find the Notion videos in that tab for your own learning, but you do not need it for exam preparation.</div>
+  </div>
+
+  <div class="card-flat">
+    <h3>🗂️ What's in the Exam</h3>
+    <div class="status-grid">
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Stoichiometry / Mole Concept</span></div>
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Acids &amp; Bases</span></div>
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Organic Chemistry</span></div>
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Redox</span></div>
+      <div class="status-item notested"><span class="si-icon">🎬</span> <span class="si-text">Rate of Reaction — NOT tested (videos only)</span></div>
+      <div class="status-item notested"><span class="si-icon">🔙</span> <span class="si-text">G9 Topics — indirect prerequisite only</span></div>
+    </div>
+    <p style="font-size:0.88rem;color:#64748b;margin-top:4px;">G9 chemistry will not be directly tested, but you need it to understand the G10 content that <em>is</em> tested. If you are shaky on G9 material, use the G9 Prerequisites tab to identify gaps.</p>
+  </div>
+
+  <div class="card-flat">
+    <h3>🗺️ Topics at a Glance</h3>
+    <div class="topic-cards">
+      <div class="topic-card" data-tab="mole" style="background:linear-gradient(135deg,#0d9488,#0891b2)">
+        <div class="t-icon">🧮</div>
+        <h4>Mole Concept</h4>
+        <p>Mr, moles, limiting reagent, gas volumes, concentration, % yield</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="acid" style="background:linear-gradient(135deg,#dc2626,#be123c)">
+        <div class="t-icon">🧪</div>
+        <h4>Acids &amp; Bases</h4>
+        <p>pH scale, neutralisation, oxides, indicators, salt preparation</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="organic" style="background:linear-gradient(135deg,#d97706,#b45309)">
+        <div class="t-icon">🛢️</div>
+        <h4>Organic Chemistry</h4>
+        <p>Alkanes, alkenes, IUPAC naming, combustion, cracking, polymers</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="redox" style="background:linear-gradient(135deg,#ea580c,#c2410c)">
+        <div class="t-icon">⚡</div>
+        <h4>Redox</h4>
+        <p>OIL RIG, oxidising/reducing agents, half equations, extraction</p>
+        <span class="tested-badge">✅ In Exam</span>
+      </div>
+      <div class="topic-card" data-tab="rate" style="background:linear-gradient(135deg,#6b7280,#4b5563)">
+        <div class="t-icon">🎬</div>
+        <h4>Rate of Reaction</h4>
+        <p>Collision theory, factors affecting rate — videos provided</p>
+        <span class="tested-badge">❌ Not in Exam</span>
+      </div>
+      <div class="topic-card" data-tab="g9" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">
+        <div class="t-icon">🔙</div>
+        <h4>G9 Prerequisites</h4>
+        <p>Review if you feel weak on bonding, equations, or the periodic table</p>
+        <span class="tested-badge">⚠️ Indirect Only</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-flat">
+    <h3>🔗 Resource Hub</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">All revision materials by Mr Lee — open in a new tab.</p>
+    <div class="resource-grid">
+      <a href="https://cikgukimia.notion.site/moleconcept?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#d1fae5">🧮</div>
+        <div class="r-text"><strong>Mole Concept</strong><span>Notion tutorials</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/acidandbasetutorials?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#fee2e2">🧪</div>
+        <div class="r-text"><strong>Acids &amp; Bases</strong><span>Notion tutorials</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/organicchem?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#fef3c7">🛢️</div>
+        <div class="r-text"><strong>Organic Chemistry</strong><span>Notion tutorials</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/redox?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#ffedd5">⚡</div>
+        <div class="r-text"><strong>Redox</strong><span>Notion tutorials</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/rateofreaction?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#f3f4f6">🎬</div>
+        <div class="r-text"><strong>Rate of Reaction</strong><span>Videos — not in exam</span></div>
+      </a>
+      <a href="https://isnsz-my.sharepoint.com/:f:/p/samuel_lee/IgAllb8pbuQYR6a2PFnNUPNSAfFzZ06Lv7sHhlhK9Ll4nd8?e=tchjwu" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#dbeafe">📁</div>
+        <div class="r-text"><strong>Answer Key</strong><span>OneDrive folder</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: G9 PREREQUISITES ════════ -->
+<div class="tab-panel" id="panel-g9" style="--active-tab:var(--col-g9)">
+  <div class="hero" style="background:linear-gradient(135deg,#6d28d9,#4f46e5)">
+    <h2>🔙 G9 Prerequisite Knowledge</h2>
+    <p>These topics will NOT be directly tested in the EOY exam — but chemistry is cumulative. If you cannot do these, you will struggle with the G10 content that IS tested. Check the boxes below as you feel confident about each area.</p>
+  </div>
+
+  <div class="alert alert-info">
+    <span class="alert-icon">ℹ️</span>
+    <div><strong>How to use this tab:</strong> Work through each checklist. If you tick fewer than 3 items in any section, make sure you revise that area before focusing on G10 content — it will make everything clearer.</div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn open" onclick="toggleAcc(this)">
+      ⚛️ &nbsp;Atomic Structure &amp; Electron Configuration
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content open">
+      <p style="margin-bottom:12px;font-size:0.9rem;color:#64748b;">Why you need this: writing ionic half-equations in Redox requires you to know how many electrons atoms lose/gain, which depends on their electron configuration.</p>
+      <ul class="checklist">
+        <li><input type="checkbox"> I know the charge, relative mass, and location of protons, neutrons, and electrons.</li>
+        <li><input type="checkbox"> I can calculate the number of sub-atomic particles using atomic number and mass number.</li>
+        <li><input type="checkbox"> I can draw electron configurations for elements Z = 1–20 (using the 2, 8, 8 rule).</li>
+        <li><input type="checkbox"> I understand what isotopes are and can calculate relative atomic mass (RAM) from abundance data.</li>
+        <li><input type="checkbox"> I can link an element's group number to the number of outer-shell electrons and the charge of its ion.</li>
+      </ul>
+      <div class="alert alert-warn" style="margin-top:14px">
+        <span class="alert-icon">💡</span>
+        <div>The charge of an ion comes directly from how many electrons are lost/gained. Group 1 → 1+ ion. Group 2 → 2+ ion. Group 17 → 1− ion. This logic underpins ALL of Redox.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔗 &nbsp;Chemical Bonding
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:12px;font-size:0.9rem;color:#64748b;">Why you need this: understanding whether a compound is ionic or covalent affects how it reacts with acids, and how it conducts electricity.</p>
+      <ul class="checklist">
+        <li><input type="checkbox"> I can describe ionic bonding as electron transfer between metals and non-metals.</li>
+        <li><input type="checkbox"> I can draw dot-and-cross diagrams for NaCl, MgO, and CaCl₂.</li>
+        <li><input type="checkbox"> I know why ionic compounds conduct electricity when molten or dissolved.</li>
+        <li><input type="checkbox"> I can describe covalent bonding as the sharing of electron pairs between non-metals.</li>
+        <li><input type="checkbox"> I understand that simple molecular substances have low melting points due to weak intermolecular forces.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ⚖️ &nbsp;Balancing Equations &amp; Types of Reactions
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:12px;font-size:0.9rem;color:#64748b;">Why you need this: every single stoichiometry calculation requires a balanced equation. If the equation is wrong, the calculation is wrong.</p>
+      <ul class="checklist">
+        <li><input type="checkbox"> I can balance chemical equations by adjusting coefficients (not subscripts).</li>
+        <li><input type="checkbox"> I know the law of conservation of mass.</li>
+        <li><input type="checkbox"> I can use state symbols: (s), (l), (g), (aq).</li>
+        <li><input type="checkbox"> I can identify and write equations for: synthesis, decomposition, combustion, single displacement, double displacement.</li>
+        <li><input type="checkbox"> I can name ionic compounds including those with polyatomic ions (sulfate, carbonate, nitrate, hydroxide).</li>
+      </ul>
+      <div class="alert alert-warn" style="margin-top:14px">
+        <span class="alert-icon">💡</span>
+        <div>A quick check: Can you balance this? Fe + O₂ → Fe₂O₃ <br><strong>Answer:</strong> 4Fe + 3O₂ → 2Fe₂O₃. If that took more than 30 seconds, practise balancing equations first.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      📊 &nbsp;The Periodic Table &amp; Reactivity
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:12px;font-size:0.9rem;color:#64748b;">Why you need this: the reactivity series and group properties are essential for understanding which metals can reduce metal oxides, and for identifying oxidising/reducing agents — skills that are tested across several G10 topics.</p>
+      <ul class="checklist">
+        <li><input type="checkbox"> I know the general properties of metals vs non-metals.</li>
+        <li><input type="checkbox"> I know Group 1 (alkali metals) are very reactive — reactivity increases down the group.</li>
+        <li><input type="checkbox"> I know Group 17 (halogens) — reactivity decreases down the group.</li>
+        <li><input type="checkbox"> I understand that metals high in the reactivity series can displace metals below them from salts.</li>
+        <li><input type="checkbox"> I know an acidic oxide comes from a non-metal; a basic oxide from a metal.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: MOLE CONCEPT ════════ -->
+<div class="tab-panel" id="panel-mole" style="--active-tab:var(--col-mole)">
+  <div class="hero" style="background:linear-gradient(135deg,#0d9488,#0284c7)">
+    <h2>🧮 Stoichiometry &amp; Mole Concept</h2>
+    <p>The most calculation-heavy unit. Expect at least one multi-step calculation question in the exam. Master the formulas, learn the method, and always show your working.</p>
+  </div>
+
+  <a href="https://cikgukimia.notion.site/moleconcept?source=copy_link" target="_blank" class="resource-btn" style="display:inline-flex;margin-bottom:20px;background:#f0fdfa;border:2px solid #0d9488;color:#0d9488">
+    <div class="r-icon" style="background:#ccfbf1">🧮</div>
+    <div class="r-text"><strong>Open Mole Concept on Notion</strong><span>Video tutorials &amp; practice</span></div>
+  </a>
+
+  <div class="card">
+    <h3><span class="icon">📐</span> Key Formulas</h3>
+    <div class="formula-box">
+      <div class="formula-title">Core equations — learn these first</div>
+      <div class="f-line"><span class="f-eq">n = m / Mᵣ</span><span class="f-note">n = moles, m = mass (g), Mᵣ = relative formula mass</span></div>
+      <div class="f-line"><span class="f-eq">N = n × 6.02 × 10²³</span><span class="f-note">N = number of particles, 6.02×10²³ = Avogadro's constant</span></div>
+      <div class="f-line"><span class="f-eq">V = n × 24</span><span class="f-note">V = volume in dm³ at RTP (one mole of any gas = 24 dm³)</span></div>
+      <div class="f-line"><span class="f-eq">c = n / V</span><span class="f-note">c = concentration (mol/dm³), V = volume in dm³</span></div>
+      <div class="f-line"><span class="f-eq">c = m / V</span><span class="f-note">c in g/dm³ — same V must be in dm³!</span></div>
+      <div class="f-line"><span class="f-eq">% yield = (actual / theoretical) × 100</span></div>
+      <div class="f-line"><span class="f-eq">% mass = (Aᵣ × n) / Mᵣ × 100</span><span class="f-note">% composition by mass</span></div>
+    </div>
+    <div class="alert alert-warn" style="margin-top:4px">
+      <span class="alert-icon">⚠️</span>
+      <div><strong>Unit trap!</strong> Volume must always be in <strong>dm³</strong> when using c = n/V or V = n × 24. If given in cm³, divide by 1000 first. 1 dm³ = 1000 cm³.</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      📖 &nbsp;Calculating Relative Formula Mass (Mᵣ)
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p>Add up the relative atomic masses (Aᵣ) of all atoms in the formula. Use the data booklet for Aᵣ values.</p>
+      <div class="eq-box">Example: Mᵣ of H₂O = (2 × 1) + 16 = <strong>18</strong><br>
+Example: Mᵣ of CaCl₂ = 40 + (2 × 35.5) = <strong>111</strong><br>
+Example: Mᵣ of (FeMn)WO₄* ≈ 56 + 184 + (4 × 16) = <strong>304</strong></div>
+      <p style="font-size:0.84rem;color:#64748b">*For (FeMn)WO₄ in the exam: the bracket means Fe and Mn share the site. Use Aᵣ(Fe) = 56 as the approximation unless told otherwise. Always use the Aᵣ values given in the question.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔬 &nbsp;Mole Ratios and Limiting Reagent
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:12px">The limiting reagent is the reactant that runs out first — it determines how much product you get.</p>
+      <ol class="steps">
+        <li><p>Write the balanced equation and find the mole ratio.</p></li>
+        <li><p>Calculate moles of each reactant: n = m / Mᵣ</p></li>
+        <li><p>Divide each by its coefficient in the equation. The smaller answer is the limiting reagent.</p></li>
+        <li><p>Use moles of limiting reagent and the mole ratio to find moles of product.</p></li>
+        <li><p>Convert back: m = n × Mᵣ</p></li>
+      </ol>
+      <div class="eq-box">Practice example: 2H₂ + O₂ → 2H₂O<br>
+4 g H₂ → n = 4/2 = 2.00 mol<br>
+32 g O₂ → n = 32/32 = 1.00 mol<br>
+Mole ratio H₂ : O₂ = 2 : 1, so need 2 mol H₂ per 1 mol O₂<br>
+Available H₂ = 2.00 mol → needs 1.00 mol O₂ → exactly used up → O₂ is limiting<br>
+→ 2 × 1.00 = 2.00 mol H₂O formed; m = 2.00 × 18 = <strong>36 g H₂O</strong></div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔩 &nbsp;Multi-step Calculation: Ore and Mineral Problems
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:12px">A common exam question type gives you an ore with a certain percentage of a mineral, and asks you to find the mass of a specific element within it. Always work in three stages:</p>
+      <ol class="steps">
+        <li><p><strong>Find mass of mineral in the ore:</strong> mass of mineral = (% ÷ 100) × mass of ore</p></li>
+        <li><p><strong>Find % by mass of the target element in the mineral:</strong> % = (Aᵣ × number of those atoms) / Mᵣ(mineral) × 100</p></li>
+        <li><p><strong>Find mass of the element:</strong> mass = (% ÷ 100) × mass of mineral</p></li>
+      </ol>
+      <div class="eq-box">Generic example: An ore is 20% by mass of mineral XO₂ (Mᵣ = 60, Aᵣ X = 28).<br>
+Find mass of X in 50 g of ore:<br>
+① Mass of XO₂ = 0.20 × 50 = 10 g<br>
+② % X in XO₂ = 28/60 × 100 = 46.7%<br>
+③ Mass of X = 0.467 × 10 = <strong>4.67 g</strong></div>
+      <div class="alert alert-info"><span class="alert-icon">💡</span><div>The same method works if the reaction then converts the mineral to pure metal — just continue: n(mineral) → mole ratio → n(metal) → m(metal).</div></div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      💡 &nbsp;Common Mistakes to Avoid
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <ul>
+        <li>❌ Forgetting to convert cm³ → dm³ (divide by 1000) before using c = n/V</li>
+        <li>❌ Using the wrong Mᵣ — always sum all atoms including subscripts</li>
+        <li>❌ Not applying the mole ratio from the balanced equation — always go through moles!</li>
+        <li>❌ Reporting % yield greater than 100% — if this happens, check your working</li>
+        <li>❌ Mixing up "actual yield" (what you got) and "theoretical yield" (max possible)</li>
+        <li>✅ Always show: Mᵣ → n → ratio → n(product) → m(product)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: ACIDS & BASES ════════ -->
+<div class="tab-panel" id="panel-acid" style="--active-tab:var(--col-acid)">
+  <div class="hero" style="background:linear-gradient(135deg,#dc2626,#9f1239)">
+    <h2>🧪 Acids &amp; Bases</h2>
+    <p>Expect questions on pH, indicator colours, neutralisation equations, oxide classification, and salt preparation. Make sure you can read data from graphs and predict colours for different indicators at given pH values.</p>
+  </div>
+
+  <a href="https://cikgukimia.notion.site/acidandbasetutorials?source=copy_link" target="_blank" class="resource-btn" style="display:inline-flex;margin-bottom:20px;background:#fff5f5;border:2px solid #dc2626;color:#dc2626">
+    <div class="r-icon" style="background:#fee2e2">🧪</div>
+    <div class="r-text"><strong>Open Acids &amp; Bases on Notion</strong><span>Video tutorials &amp; practice</span></div>
+  </a>
+
+  <div class="card">
+    <h3><span class="icon">📊</span> The pH Scale</h3>
+    <div class="ph-regions">
+      <div class="ph-acid">◀ ACIDIC (pH 0–6)</div>
+      <div class="ph-neutral">7</div>
+      <div class="ph-base">ALKALINE (pH 8–14) ▶</div>
+    </div>
+    <div class="ph-scale"></div>
+    <div class="ph-label">
+      <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+      <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+    </div>
+    <table class="data-table" style="margin-top:16px">
+      <tr><th>Indicator</th><th>Acidic</th><th>Neutral</th><th>Alkaline</th></tr>
+      <tr><td>Universal Indicator</td><td style="color:#c00">Red / Orange</td><td style="color:#166534">Green</td><td style="color:#1d4ed8">Blue / Violet</td></tr>
+      <tr><td>Litmus</td><td style="color:#c00">Red</td><td style="color:#6b7280">Purple</td><td style="color:#1d4ed8">Blue</td></tr>
+      <tr><td>Methyl Orange</td><td style="color:#c00">Red (pH &lt; 3.1)</td><td style="color:#92400e">Orange (3.1–4.4)</td><td style="color:#d97706">Yellow (pH &gt; 4.4)</td></tr>
+      <tr><td>Phenolphthalein</td><td style="color:#6b7280">Colourless</td><td style="color:#6b7280">Colourless</td><td style="color:#be185d">Pink/Red (pH &gt; 8.2)</td></tr>
+    </table>
+    <div class="alert alert-info" style="margin-top:12px">
+      <span class="alert-icon">🎯</span>
+      <div><strong>Self-test:</strong> Using the table above, predict the colour of each indicator at pH 2, pH 7, and pH 13. Cover the table and see if you can recall the colours from memory — indicator reading is a core exam skill for data-based questions.</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ⚗️ &nbsp;Acids and Bases — Definitions
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <ul>
+        <li><strong>Acid:</strong> a substance that produces H⁺ ions in aqueous solution.</li>
+        <li><strong>Base:</strong> a substance that neutralises an acid, producing salt and water only.</li>
+        <li><strong>Alkali:</strong> a soluble base; produces OH⁻ ions in solution.</li>
+        <li><strong>Strong acid:</strong> fully dissociates in water (HCl, H₂SO₄, HNO₃). Lower pH for same concentration.</li>
+        <li><strong>Weak acid:</strong> partially dissociates (e.g. ethanoic acid, carbonic acid). Higher pH for same concentration.</li>
+      </ul>
+      <table class="data-table" style="margin-top:14px">
+        <tr><th>Common Acid</th><th>Formula</th><th>Salt Formed</th></tr>
+        <tr><td>Hydrochloric acid</td><td>HCl</td><td>chloride (−Cl)</td></tr>
+        <tr><td>Sulfuric acid</td><td>H₂SO₄</td><td>sulfate (−SO₄)</td></tr>
+        <tr><td>Nitric acid</td><td>HNO₃</td><td>nitrate (−NO₃)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ⚖️ &nbsp;Neutralisation Reactions
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <div class="eq-box">
+Acid + Metal Oxide → Salt + Water<br>
+<em>e.g.</em>  2HCl + CuO → CuCl₂ + H₂O<br><br>
+Acid + Metal Hydroxide → Salt + Water<br>
+<em>e.g.</em>  2HCl + Ca(OH)₂ → CaCl₂ + 2H₂O<br><br>
+Acid + Metal Carbonate → Salt + Water + CO₂<br>
+<em>e.g.</em>  2HCl + MgCO₃ → MgCl₂ + H₂O + CO₂<br><br>
+Acid + Metal → Salt + Hydrogen<br>
+<em>e.g.</em>  2HCl + Mg → MgCl₂ + H₂
+      </div>
+      <div class="alert alert-warn" style="margin-top:12px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Common exam skill:</strong> You must know which products form from each combination. Metal carbonate + acid always gives CO₂. Metal hydroxide + acid never gives CO₂. When a question shows a table of products, look for incorrect combinations — those are the distractors.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🗂️ &nbsp;Types of Oxides
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th>Type</th><th>From</th><th>Reacts with</th><th>Examples</th></tr>
+        <tr><td><strong>Acidic oxide</strong></td><td>Non-metals</td><td>Alkalis/bases</td><td>CO₂, SO₂, NO₂, SO₃</td></tr>
+        <tr><td><strong>Basic oxide</strong></td><td>Metals</td><td>Acids</td><td>CaO, MgO, CuO, Fe₂O₃</td></tr>
+        <tr><td><strong>Amphoteric oxide</strong></td><td>Some metals</td><td>Both acids AND alkalis</td><td>Al₂O₃, ZnO</td></tr>
+        <tr><td><strong>Neutral oxide</strong></td><td>Non-metals</td><td>Neither</td><td>CO, H₂O, NO</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🧂 &nbsp;Preparing Salts
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th>Method</th><th>When to use</th><th>Steps</th></tr>
+        <tr>
+          <td><strong>Method 1:</strong> Excess solid</td>
+          <td>Insoluble base or carbonate + acid → soluble salt</td>
+          <td>Add excess solid to acid → filter → crystallise</td>
+        </tr>
+        <tr>
+          <td><strong>Method 2:</strong> Titration</td>
+          <td>Soluble alkali + acid</td>
+          <td>Titrate to find exact volume → repeat without indicator → evaporate</td>
+        </tr>
+        <tr>
+          <td><strong>Method 3:</strong> Precipitation</td>
+          <td>When the salt is insoluble</td>
+          <td>Mix two soluble solutions → filter the precipitate → wash → dry</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      📈 &nbsp;Reading pH Titration Graphs
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px">Titration curves (pH vs volume of alkali added to acid) are a common graph type in data-based questions. Be able to read and interpret them:</p>
+      <ul>
+        <li>The <strong>initial pH</strong> is low (the acid side, pH 1–3).</li>
+        <li>pH rises slowly at first, then <strong>rapidly near the equivalence point</strong> (neutralisation point).</li>
+        <li>After equivalence, pH levels off at a high alkaline value (pH 12–14).</li>
+        <li>The <strong>equivalence point</strong> = where the curve is steepest = neutral pH ≈ 7 for strong acid + strong alkali.</li>
+        <li>The <strong>volume needed to neutralise</strong> = x-axis reading at the midpoint of the steep jump.</li>
+      </ul>
+      <div class="alert alert-info"><span class="alert-icon">💡</span><div>Practise marking points at different stages of the curve — early (acidic), at the equivalence point (neutral), and after (alkaline) — then use the indicator colour table to predict what each indicator would show at each stage.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: ORGANIC CHEMISTRY ════════ -->
+<div class="tab-panel" id="panel-organic" style="--active-tab:var(--col-organic)">
+  <div class="hero" style="background:linear-gradient(135deg,#b45309,#d97706)">
+    <h2>🛢️ Organic Chemistry</h2>
+    <p>Expect IUPAC naming, structural formula drawing, and reaction type questions. Be confident naming both straight-chain and branched compounds, and identifying functional groups from a formula.</p>
+  </div>
+
+  <a href="https://cikgukimia.notion.site/organicchem?source=copy_link" target="_blank" class="resource-btn" style="display:inline-flex;margin-bottom:20px;background:#fffbeb;border:2px solid #d97706;color:#b45309">
+    <div class="r-icon" style="background:#fef3c7">🛢️</div>
+    <div class="r-text"><strong>Open Organic Chemistry on Notion</strong><span>Video tutorials &amp; practice</span></div>
+  </a>
+
+  <div class="card">
+    <h3><span class="icon">🔢</span> The Alkane Homologous Series (CₙH₂ₙ₊₂)</h3>
+    <table class="data-table">
+      <tr><th>#C</th><th>Name</th><th>Formula</th><th>Notes</th></tr>
+      <tr><td>1</td><td class="alkane-name">Methane</td><td>CH₄</td><td>Gas; main component of natural gas</td></tr>
+      <tr><td>2</td><td class="alkane-name">Ethane</td><td>C₂H₆</td><td>Gas</td></tr>
+      <tr><td>3</td><td class="alkane-name">Propane</td><td>C₃H₈</td><td>Gas; used in LPG</td></tr>
+      <tr><td>4</td><td class="alkane-name">Butane</td><td>C₄H₁₀</td><td>Gas; cigarette lighters</td></tr>
+      <tr><td>5</td><td class="alkane-name">Pentane</td><td>C₅H₁₂</td><td>Liquid</td></tr>
+      <tr><td>6</td><td class="alkane-name">Hexane</td><td>C₆H₁₄</td><td>Liquid; solvent</td></tr>
+      <tr><td>7</td><td class="alkane-name">Heptane</td><td>C₇H₁₆</td><td>Liquid</td></tr>
+      <tr><td>8</td><td class="alkane-name">Octane</td><td>C₈H₁₈</td><td>Liquid; in petrol</td></tr>
+      <tr><td>9</td><td class="alkane-name">Nonane</td><td>C₉H₂₀</td><td>Liquid</td></tr>
+      <tr><td>10</td><td class="alkane-name">Decane</td><td>C₁₀H₂₂</td><td>Liquid</td></tr>
+    </table>
+    <p style="font-size:0.83rem;color:#64748b;margin-top:8px">Trends going down: ↑ boiling point, ↑ viscosity, ↓ volatility, ↓ flammability. Longer chains have stronger intermolecular forces.</p>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🏷️ &nbsp;IUPAC Naming Rules — Step by Step
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <ol class="steps">
+        <li><p><strong>Find the longest continuous carbon chain.</strong> This gives the parent name (meth, eth, prop, but, pent, hex, hept…)</p></li>
+        <li><p><strong>Identify functional groups.</strong> Alkane (-ane), alkene (-ene, look for C=C), alcohol (-ol), halide (-chloro, -bromo…)</p></li>
+        <li><p><strong>Number the chain</strong> from the end that gives branches/functional groups the <strong>lowest possible numbers</strong>.</p></li>
+        <li><p><strong>Name the branches:</strong> methyl (−CH₃), ethyl (−C₂H₅), propyl (−C₃H₇). Use di-, tri- prefixes for repeats.</p></li>
+        <li><p><strong>Assemble the name:</strong> branch positions + branch name + parent chain name.<br><em>e.g.</em> 2,3-dimethylpentane = pentane chain, one methyl branch on C-2 and one on C-3.</p></li>
+      </ol>
+      <div class="alert alert-info"><span class="alert-icon">🎯</span>
+      <div><strong>Practice this:</strong> Branched alkane drawing and naming is a key exam skill. Try naming 2-methylbutane, 2,2-dimethylpropane, and 2,3-dimethylbutane — then try drawing them from the name. Make sure you can go in both directions: name → structure and structure → name.</div></div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔥 &nbsp;Combustion of Alkanes
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <div class="eq-box">
+<strong>Complete combustion</strong> (excess O₂):<br>
+Alkane + O₂ → CO₂ + H₂O<br>
+e.g. CH₄ + 2O₂ → CO₂ + 2H₂O<br>
+e.g. C₃H₈ + 5O₂ → 3CO₂ + 4H₂O<br><br>
+<strong>Incomplete combustion</strong> (limited O₂):<br>
+Alkane + O₂ → CO (+ H₂O)  [carbon monoxide — toxic!]<br>
+Alkane + O₂ → C  (+ H₂O)  [soot / carbon particles]
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔨 &nbsp;Cracking &amp; Alkenes
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p><strong>Cracking</strong> = breaking long-chain alkanes into shorter alkanes + alkenes (and H₂). Done because short-chain products are more useful and in greater demand.</p>
+      <ul>
+        <li><strong>Thermal cracking:</strong> very high temperature (~800°C), no catalyst. Produces more alkenes.</li>
+        <li><strong>Catalytic cracking:</strong> lower temperature (~500°C), aluminium oxide / zeolite catalyst. Produces more branched alkanes.</li>
+      </ul>
+      <div class="eq-box">e.g. C₁₀H₂₂ → C₇H₁₆ + C₃H₆ (propene, an alkene — note the CₙH₂ₙ formula confirms it is unsaturated)</div>
+      <br>
+      <p><strong>Alkenes (CₙH₂ₙ):</strong> unsaturated hydrocarbons with a C=C double bond.</p>
+      <ul>
+        <li>Bromine water test: orange solution → <strong>colourless</strong> (bromine adds across the double bond) ✔</li>
+        <li>Alkanes do NOT decolourise bromine water (no C=C).</li>
+      </ul>
+      <div class="alert alert-info"><span class="alert-icon">🎯</span>
+      <div><strong>Key skill:</strong> Given a molecular formula, determine whether it is an alkane (CₙH₂ₙ₊₂) or alkene (CₙH₂ₙ), then give its IUPAC name. Also remember: an <em>inorganic</em> reactant means a substance without C–H bonds (e.g. water, HCl, H₂SO₄ are all inorganic).</div></div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ➕ &nbsp;Addition Reactions of Alkenes
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <table class="data-table">
+        <tr><th>Reaction</th><th>Reagent added</th><th>Product</th><th>Condition</th></tr>
+        <tr><td>Hydrogenation</td><td>H₂</td><td>Alkane (saturated)</td><td>Ni catalyst, 150°C</td></tr>
+        <tr><td>Hydration</td><td>H₂O (steam)</td><td>Alcohol (–OH)</td><td>H₃PO₄ catalyst, ~300°C</td></tr>
+        <tr><td>Halogenation</td><td>Cl₂ or Br₂</td><td>Dihalogenoalkane</td><td>Room temp, no light</td></tr>
+      </table>
+      <p style="font-size:0.85rem;color:#64748b;margin-top:8px">All addition reactions break the C=C double bond and add across it. The product is always <strong>saturated</strong>.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔗 &nbsp;Addition Polymerisation
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <ul>
+        <li>Many small alkene <strong>monomers</strong> join together to form a long-chain <strong>polymer</strong>.</li>
+        <li>The C=C double bond opens up to allow each monomer to link to the next.</li>
+        <li>The product is always saturated (all single bonds).</li>
+        <li>The <strong>repeat unit</strong> is drawn with square brackets and n subscript.</li>
+      </ul>
+      <div class="eq-box">
+n(CH₂=CH₂) → [–CH₂–CH₂–]ₙ<br>
+Monomer: ethene → Polymer: poly(ethene) / polyethylene<br><br>
+n(CH₂=CHCl) → [–CH₂–CHCl–]ₙ<br>
+Monomer: chloroethene → Polymer: poly(chloroethene) / PVC
+      </div>
+      <div class="alert alert-info"><span class="alert-icon">💡</span><div>To draw the repeat unit: take the monomer, remove the double bond, and add single bonds on each end to show it links into the chain.</div></div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🛢️ &nbsp;Crude Oil &amp; Fractional Distillation
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p><strong>Crude oil</strong> = a mixture of hydrocarbons formed from ancient marine organisms over millions of years. It is a <em>finite</em> resource.</p>
+      <p style="margin-top:8px"><strong>Fractional distillation</strong> separates crude oil into fractions based on boiling point range (not a single bp, because crude oil is a mixture).</p>
+      <table class="data-table" style="margin-top:12px">
+        <tr><th>Fraction</th><th>Carbon chain length</th><th>Boiling point</th><th>Main use</th></tr>
+        <tr><td>Refinery gases</td><td>C₁–C₄</td><td>&lt;25°C</td><td>Fuel (LPG)</td></tr>
+        <tr><td>Petrol / Gasoline</td><td>C₅–C₁₀</td><td>25–75°C</td><td>Car fuel</td></tr>
+        <tr><td>Kerosene / Jet fuel</td><td>C₁₀–C₁₆</td><td>150–250°C</td><td>Aircraft fuel</td></tr>
+        <tr><td>Diesel</td><td>C₁₄–C₂₀</td><td>220–350°C</td><td>Lorries, trains</td></tr>
+        <tr><td>Fuel oil</td><td>C₂₀–C₅₀</td><td>300–400°C</td><td>Ships, heating</td></tr>
+        <tr><td>Bitumen / Tar</td><td>&gt;C₅₀</td><td>&gt;400°C</td><td>Road surfacing</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: REDOX ════════ -->
+<div class="tab-panel" id="panel-redox" style="--active-tab:var(--col-redox)">
+  <div class="hero" style="background:linear-gradient(135deg,#c2410c,#ea580c)">
+    <h2>⚡ Redox Chemistry</h2>
+    <p>Redox appears in multiple MCQ questions in the EOY exam. Master OIL RIG, learn to identify what's oxidised/reduced, and practise writing half-equations.</p>
+  </div>
+
+  <a href="https://cikgukimia.notion.site/redox?source=copy_link" target="_blank" class="resource-btn" style="display:inline-flex;margin-bottom:20px;background:#fff7ed;border:2px solid #ea580c;color:#c2410c">
+    <div class="r-icon" style="background:#ffedd5">⚡</div>
+    <div class="r-text"><strong>Open Redox on Notion</strong><span>Video tutorials &amp; practice</span></div>
+  </a>
+
+  <div class="card">
+    <h3><span class="icon">🛢️</span> OIL RIG — The Core Mnemonic</h3>
+    <div class="oilrig">
+      <div class="oilrig-half oil">
+        <h4>OIL</h4>
+        <p><strong>Oxidation Is Loss</strong><br>of electrons</p>
+        <p style="margin-top:8px;font-size:0.8rem">Also: gain of oxygen<br>Also: loss of hydrogen</p>
+      </div>
+      <div class="oilrig-divider"></div>
+      <div class="oilrig-half rig">
+        <h4>RIG</h4>
+        <p><strong>Reduction Is Gain</strong><br>of electrons</p>
+        <p style="margin-top:8px;font-size:0.8rem">Also: loss of oxygen<br>Also: gain of hydrogen</p>
+      </div>
+    </div>
+    <div class="alert alert-warn">
+      <span class="alert-icon">🎯</span>
+      <div><strong>Oxidising agent vs Reducing agent:</strong><br>
+      The <strong>oxidising agent</strong> causes oxidation in something else — and is <em>itself reduced</em>.<br>
+      The <strong>reducing agent</strong> causes reduction in something else — and is <em>itself oxidised</em>.</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      ✍️ &nbsp;Writing Half-Equations
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px">Half-equations show only one species being oxidised or reduced, with electrons explicitly shown.</p>
+      <div class="eq-box">
+<strong>Oxidation half-equation</strong> (electrons on right — being lost):<br>
+Zn → Zn²⁺ + 2e⁻<br>
+Mg → Mg²⁺ + 2e⁻<br>
+Fe²⁺ → Fe³⁺ + e⁻<br><br>
+<strong>Reduction half-equation</strong> (electrons on left — being gained):<br>
+Cu²⁺ + 2e⁻ → Cu<br>
+Fe³⁺ + e⁻ → Fe²⁺<br>
+K⁺ + e⁻ → K
+      </div>
+      <ol class="steps" style="margin-top:14px">
+        <li><p>Identify what is oxidised and what is reduced.</p></li>
+        <li><p>Write the species on each side and balance the atoms.</p></li>
+        <li><p>Balance the charge by adding electrons (e⁻) to the appropriate side.</p></li>
+        <li><p>The oxidation half and reduction half must balance electrons when combined.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔩 &nbsp;Metal Extraction as Redox
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p>Carbon (coke) is used as a reducing agent to extract metals from their oxides in the blast furnace. Carbon is oxidised; the metal oxide is reduced.</p>
+      <div class="eq-box">
+CuO + C → Cu + CO₂<br>
+CuO is <strong>reduced</strong> (loses O) → CuO is the oxidising agent<br>
+C is <strong>oxidised</strong> (gains O) → C is the reducing agent<br><br>
+Fe₂O₃ + 3CO → 2Fe + 3CO₂  (iron blast furnace)<br>
+CO is the reducing agent; Fe₂O₃ is the oxidising agent.
+      </div>
+      <div class="alert alert-info"><span class="alert-icon">🎯</span>
+      <div><strong>Key skill:</strong> When a metal oxide reacts with a reducing agent (C, CO, or H₂), the metal oxide is always <em>reduced</em> (loses oxygen). Identify which substance gains oxygen and which loses it — that tells you the reducing agent and oxidising agent.</div></div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🔄 &nbsp;Displacement Reactions as Redox
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p>A more reactive metal displaces a less reactive metal from its salt solution. Electrons transfer from the more reactive metal to the metal ion.</p>
+      <div class="eq-box">
+Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)<br><br>
+Zn → Zn²⁺ + 2e⁻  (oxidised — losing electrons)<br>
+Cu²⁺ + 2e⁻ → Cu  (reduced — gaining electrons)<br><br>
+∴ Zn is the reducing agent; Cu²⁺ is the oxidising agent.
+      </div>
+      <div class="alert alert-warn" style="margin-top:10px">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Common exam trap:</strong> When a metal reacts with a metal ion in solution, students often confuse which species is oxidised and which is reduced. Remember: the neutral <em>metal atom</em> always loses electrons (oxidised); the <em>metal ion</em> in solution gains electrons (reduced). Apply this logic to any displacement pair.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      🎯 &nbsp;Identifying Oxidation and Reduction — Practice MCQ Style
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-content">
+      <p style="margin-bottom:10px">A common MCQ type gives you four reactions and asks which substance in a specific reaction is oxidised or reduced. Work through each option by asking: does this species <em>lose oxygen</em>, <em>gain electrons</em>, or <em>gain hydrogen</em> (reduction); or <em>gain oxygen</em>, <em>lose electrons</em>, or <em>lose hydrogen</em> (oxidation)?</p>
+      <div class="eq-box">
+Practice — which underlined substance is <strong>reduced</strong>?<br><br>
+A: <u>H₂</u> + Cl₂ → 2HCl  — H₂ loses electrons → <strong>H₂ is oxidised</strong> ✗<br>
+B: <u>PbO</u> + C → Pb + CO  — PbO loses oxygen → <strong>PbO is reduced</strong> ✓<br>
+C: <u>Mg</u> + 2HCl → MgCl₂ + H₂  — Mg loses electrons → <strong>Mg is oxidised</strong> ✗<br>
+D: <u>S</u> + O₂ → SO₂  — S gains oxygen → <strong>S is oxidised</strong> ✗
+      </div>
+      <p style="margin-top:8px;font-size:0.88rem">The key skill is scanning each option quickly for the species that loses oxygen or gains electrons. Practice this with different reaction sets until the pattern becomes automatic.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: RATE OF REACTION ════════ -->
+<div class="tab-panel" id="panel-rate" style="--active-tab:var(--col-rate)">
+
+  <div class="not-tested-banner">
+    <div class="ntb-icon">🎬</div>
+    <div>
+      <h3>Rate of Reaction — NOT in the EOY Exam</h3>
+      <p>This topic is provided for your learning, but it will <strong>not</strong> appear in this year's End of Year examination. One class was unable to complete this unit this trimester. The Notion videos are available below for anyone who wants to explore it, or who may need it in future courses.</p>
+    </div>
+  </div>
+
+  <a href="https://cikgukimia.notion.site/rateofreaction?source=copy_link" target="_blank" class="resource-btn" style="display:inline-flex;margin-bottom:24px;background:#f9fafb;border:2px solid #9ca3af;color:#4b5563">
+    <div class="r-icon" style="background:#f3f4f6">🎬</div>
+    <div class="r-text"><strong>Rate of Reaction — Notion Videos</strong><span>Watch for enrichment, not exam preparation</span></div>
+  </a>
+
+  <div class="card-flat">
+    <h3>📖 Brief Summary (for enrichment)</h3>
+
+    <div class="accordion" style="margin-top:12px">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        💥 &nbsp;Collision Theory
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-content">
+        <ul>
+          <li>A chemical reaction happens when particles <strong>collide with sufficient energy</strong> — the minimum energy required is called the <strong>activation energy</strong>.</li>
+          <li>Not every collision results in a reaction — only those meeting the energy threshold and with correct orientation.</li>
+          <li>Rate of reaction = rate of successful collisions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        🌡️ &nbsp;Factors Affecting Rate
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-content">
+        <table class="data-table">
+          <tr><th>Factor</th><th>↑ or ↓ rate?</th><th>Explanation</th></tr>
+          <tr><td><strong>Temperature ↑</strong></td><td style="color:green">Rate ↑</td><td>Particles move faster; more frequent and more energetic collisions; more exceed activation energy</td></tr>
+          <tr><td><strong>Concentration ↑</strong></td><td style="color:green">Rate ↑</td><td>More particles per unit volume; more frequent collisions</td></tr>
+          <tr><td><strong>Surface area ↑</strong></td><td style="color:green">Rate ↑</td><td>More particles exposed at the surface; more possible collision sites</td></tr>
+          <tr><td><strong>Catalyst added</strong></td><td style="color:green">Rate ↑</td><td>Provides alternative pathway with lower activation energy; not consumed</td></tr>
+          <tr><td><strong>Pressure ↑ (gases)</strong></td><td style="color:green">Rate ↑</td><td>Particles closer together; more frequent collisions</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        📏 &nbsp;Measuring Rate
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-content">
+        <div class="formula-box" style="margin:0">
+          <div class="f-line"><span class="f-eq">Rate = change in quantity / time taken</span></div>
+        </div>
+        <ul style="margin-top:12px">
+          <li><strong>Mass loss:</strong> place the flask on a balance; measure mass decrease as gas escapes</li>
+          <li><strong>Gas volume collected:</strong> use a gas syringe; measure volume over time</li>
+          <li><strong>Colour change:</strong> e.g. thiosulfate + acid — measure time for a cross to disappear</li>
+          <li><strong>Conductivity / pH change</strong></li>
+        </ul>
+        <p style="margin-top:10px;font-size:0.88rem">Average rate from a graph = Δy / Δx over an interval.<br>Instantaneous rate at a point = gradient of the tangent at that point.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB: EXAM GUIDE ════════ -->
+<div class="tab-panel" id="panel-exam" style="--active-tab:var(--col-exam)">
+  <div class="hero" style="background:linear-gradient(135deg,#15803d,#16a34a)">
+    <h2>📝 End of Year Exam Guide</h2>
+    <p>MYP Science 5 — Criterion A Assessment. Here is everything you need to know about the format, structure, and what to expect on exam day.</p>
+  </div>
+
+  <div class="card-flat">
+    <h3>📋 Exam at a Glance</h3>
+    <table class="data-table">
+      <tr><th>Item</th><th>Detail</th></tr>
+      <tr><td>Assessment</td><td>MYP Sciences Criterion A: Knowing &amp; Understanding</td></tr>
+      <tr><td>Duration</td><td>Approximately 1 period (~60 minutes)</td></tr>
+      <tr><td><strong>Total marks</strong></td><td><strong>20 marks</strong></td></tr>
+      <tr><td>Materials provided</td><td>✅ Data booklet &amp; formulae sheet</td></tr>
+      <tr><td>Calculator</td><td>✅ Scientific calculator permitted</td></tr>
+      <tr><td>Answer format</td><td>Write answers directly in the exam booklet</td></tr>
+      <tr><td>Number of parts</td><td>3 parts (Part I, Part II, Part III)</td></tr>
+      <tr><td>Number of questions</td><td>11 questions (Q1–Q11)</td></tr>
+    </table>
+  </div>
+
+  <!-- Marks breakdown bar -->
+  <div class="card-flat">
+    <h3>📊 Marks Breakdown by Part</h3>
+    <div style="margin:16px 0 8px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <div style="flex:0 0 130px;font-size:0.85rem;font-weight:600">Part I — MCQ</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:20px;height:22px;overflow:hidden">
+          <div style="width:30%;background:#3b82f6;height:100%;border-radius:20px;display:flex;align-items:center;padding-left:10px">
+            <span style="color:white;font-size:0.75rem;font-weight:700">6 marks</span>
+          </div>
+        </div>
+        <div style="flex:0 0 60px;font-size:0.85rem;color:#64748b;text-align:right">30%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <div style="flex:0 0 130px;font-size:0.85rem;font-weight:600">Part II — Short Answer</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:20px;height:22px;overflow:hidden">
+          <div style="width:20%;background:#22c55e;height:100%;border-radius:20px;display:flex;align-items:center;padding-left:10px">
+            <span style="color:white;font-size:0.75rem;font-weight:700">4 marks</span>
+          </div>
+        </div>
+        <div style="flex:0 0 60px;font-size:0.85rem;color:#64748b;text-align:right">20%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="flex:0 0 130px;font-size:0.85rem;font-weight:600">Part III — Data &amp; Calc</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:20px;height:22px;overflow:hidden">
+          <div style="width:50%;background:#f59e0b;height:100%;border-radius:20px;display:flex;align-items:center;padding-left:10px">
+            <span style="color:white;font-size:0.75rem;font-weight:700">10 marks</span>
+          </div>
+        </div>
+        <div style="flex:0 0 60px;font-size:0.85rem;color:#64748b;text-align:right">50%</div>
+      </div>
+    </div>
+    <p style="font-size:0.83rem;color:#64748b;margin-top:10px">Half the marks are in Part III — plan your time accordingly. Don't spend too long on any single MCQ.</p>
+  </div>
+
+  <div class="card-flat">
+    <h3>📌 Topics Tested</h3>
+    <div class="status-grid">
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Stoichiometry / Mole Concept</span></div>
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Acids &amp; Bases</span></div>
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Organic Chemistry</span></div>
+      <div class="status-item tested">  <span class="si-icon">✅</span> <span class="si-text">Redox</span></div>
+      <div class="status-item notested"><span class="si-icon">❌</span> <span class="si-text">Rate of Reaction — NOT tested</span></div>
+      <div class="status-item notested"><span class="si-icon">⚠️</span> <span class="si-text">G9 knowledge tested <em>indirectly</em> only</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.05rem;font-weight:700;margin:28px 0 6px">📂 Paper Structure — Explained</h3>
+  <p style="font-size:0.88rem;color:#64748b;margin-bottom:18px">Each part of the exam uses a different question type. Read carefully so you know what is expected of you — and what to write.</p>
+
+  <!-- PART I -->
+  <div class="exam-part mcq">
+    <h4>Part I — Multiple Choice Questions (MCQ) &nbsp; Q1–Q6 &nbsp;|&nbsp; 6 marks</h4>
+
+    <div style="background:rgba(59,130,246,0.08);border-radius:8px;padding:14px 16px;margin:12px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What is a Multiple Choice Question?</p>
+      <p>A Multiple Choice Question (MCQ) gives you a question or an incomplete statement, followed by <strong>four options labelled A, B, C, and D</strong>. Only <strong>one</strong> of the four options is correct. You choose the letter of the correct answer and write it clearly in the answer box provided.</p>
+    </div>
+
+    <p style="margin-top:12px"><strong>What it looks like:</strong></p>
+    <div class="eq-box" style="font-family:'Outfit',sans-serif;font-size:0.88rem;line-height:1.8">
+      <em>Which of the following correctly describes oxidation?</em><br>
+      A &nbsp; Gain of electrons<br>
+      B &nbsp; Loss of oxygen<br>
+      C &nbsp; Loss of electrons &nbsp; ← you would write <strong>C</strong> in the answer box<br>
+      D &nbsp; Gain of hydrogen
+    </div>
+
+    <p style="margin-top:12px"><strong>How to answer:</strong></p>
+    <ul style="font-size:0.91rem;line-height:1.85;padding-left:20px;margin-top:6px">
+      <li>Read all four options before choosing — the first option that seems right is not always correct.</li>
+      <li>Use <strong>elimination</strong>: cross out options you know are wrong, then decide between what remains.</li>
+      <li>Each MCQ is worth <strong>1 mark</strong>. There is <strong>no penalty</strong> for a wrong answer — always attempt every question.</li>
+      <li>Write only the letter (A, B, C, or D). Do not write the answer text.</li>
+    </ul>
+    <span class="marks-badge" style="background:#dbeafe;color:#1e40af">6 questions × 1 mark = 6 marks</span>
+  </div>
+
+  <!-- PART II -->
+  <div class="exam-part short">
+    <h4>Part II — Structured Short Answer Questions &nbsp; Q7–Q9 &nbsp;|&nbsp; 4 marks</h4>
+
+    <div style="background:rgba(34,197,94,0.08);border-radius:8px;padding:14px 16px;margin:12px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What is a Structured Short Answer Question?</p>
+      <p>These questions give you a <strong>specific, focused task</strong> — usually naming a compound, writing a chemical formula, drawing a structure, or identifying a term. The answer space (lines or a box) is provided and tells you how much to write. Each sub-part carries a fixed number of marks, shown in brackets like <strong>[1]</strong> at the end of the line.</p>
+    </div>
+
+    <p style="margin-top:12px"><strong>What it looks like:</strong></p>
+    <div class="eq-box" style="font-family:'Outfit',sans-serif;font-size:0.88rem;line-height:1.9">
+      <em>Q7 (a) &nbsp; Name the compound with the formula MgSO₄. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1]</em><br>
+      _______________________________________________<br><br>
+      <em>Q7 (b) &nbsp; Give the IUPAC name of the organic compound CH₃CH₂CH₃. &nbsp;&nbsp;&nbsp;&nbsp; [1]</em><br>
+      _______________________________________________<br><br>
+      <em>Q7 (c) &nbsp; Draw the structural formula of the compound in (b). &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1]</em>
+    </div>
+
+    <p style="margin-top:12px"><strong>How to answer:</strong></p>
+    <ul style="font-size:0.91rem;line-height:1.85;padding-left:20px;margin-top:6px">
+      <li>Be precise and concise — the answer line shows you how long the answer should be.</li>
+      <li>The mark allocation <strong>[1]</strong> tells you one correct piece of information is needed. For <strong>[2]</strong>, two distinct correct points are required.</li>
+      <li>Do not write lengthy explanations for a <strong>[1]</strong> mark question — a single accurate term or name is enough.</li>
+      <li>Spelling matters for chemical names (e.g. "propane" not "propain").</li>
+      <li>For drawing tasks, make sure all atoms, bonds, and labels are clear.</li>
+    </ul>
+    <span class="marks-badge" style="background:#dcfce7;color:#14532d">Structured sub-parts — marks shown as [1] or [2] per part</span>
+  </div>
+
+  <!-- PART III -->
+  <div class="exam-part data">
+    <h4>Part III — Data-Based &amp; Extended Calculation Questions &nbsp; Q10–Q11 &nbsp;|&nbsp; 10 marks</h4>
+
+    <div style="background:rgba(245,158,11,0.08);border-radius:8px;padding:14px 16px;margin:12px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What is a Data-Based Question?</p>
+      <p>A data-based question provides you with information — a <strong>graph, chart, diagram, or data table</strong> — that you did not prepare in advance. You must <strong>read the data accurately</strong>, interpret what it shows, and apply your chemistry knowledge to answer. You are not expected to have memorised the data; the skill is in reading and reasoning from it.</p>
+    </div>
+
+    <p style="margin-top:12px"><strong>What it looks like (data-based):</strong></p>
+    <div class="eq-box" style="font-family:'Outfit',sans-serif;font-size:0.88rem;line-height:1.9">
+      <em>A graph is provided showing pH on the y-axis and volume of solution added on the x-axis.</em><br>
+      <em>Q10 (a) &nbsp; Read the pH value at point X on the graph. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1]</em><br>
+      <em>Q10 (b) &nbsp; Using the indicator table provided, state the colour of litmus at this pH. &nbsp; [1]</em>
+    </div>
+
+    <div style="background:rgba(245,158,11,0.08);border-radius:8px;padding:14px 16px;margin:14px 0">
+      <p style="font-weight:700;font-size:0.9rem;margin-bottom:6px">💬 What is an Extended Calculation Question?</p>
+      <p>This is a <strong>multi-step numerical problem</strong> broken into sub-parts that build on each other. You are given the necessary data (e.g. Aᵣ values, masses, equations) and must work through the problem step by step. Showing your working is essential — you can earn partial marks even if your final answer is wrong, but only if your method is visible.</p>
+    </div>
+
+    <p style="margin-top:4px"><strong>What it looks like (calculation):</strong></p>
+    <div class="eq-box" style="font-family:'Outfit',sans-serif;font-size:0.88rem;line-height:1.9">
+      <em>Q11 (a)(i) &nbsp; Calculate the number of moles in 5.6 g of iron. (Aᵣ Fe = 56) &nbsp;&nbsp; [1]</em><br>
+      _______________________________________________<br><br>
+      <em>Q11 (a)(ii) &nbsp; Hence calculate the mass of product formed. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [2]</em><br>
+      _______________________________________________
+    </div>
+
+    <p style="margin-top:12px"><strong>How to answer Part III:</strong></p>
+    <ul style="font-size:0.91rem;line-height:1.85;padding-left:20px;margin-top:6px">
+      <li>For data-based questions: always refer back to the graph or table — do not answer from memory alone.</li>
+      <li>For calculations: <strong>always show your working</strong>. Write the formula, substitute values, and state the answer with correct units.</li>
+      <li>The word <strong>"Hence"</strong> means use your answer from the previous part — do not start from scratch.</li>
+      <li>[2] mark calculation questions require two correct steps (e.g. correct method + correct answer). One mark is awarded even if only the method is right.</li>
+      <li>Manage your time: Part III is worth 50% of the paper. Budget at least 25–30 minutes for it.</li>
+    </ul>
+    <span class="marks-badge" style="background:#fef3c7;color:#92400e">Two questions — approximately 5 marks each = 10 marks total</span>
+  </div>
+
+  <div class="card-flat" style="margin-top:20px">
+    <h3>✅ Exam Day Tips</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"> Use your data booklet for Aᵣ values — do not try to memorise them.</li>
+      <li><input type="checkbox"> Show <strong>all calculation working</strong> step by step. Partial marks can be awarded even if the final answer is wrong.</li>
+      <li><input type="checkbox"> For mole calculations, always follow: Mᵣ → n → ratio → n(product) → m(product).</li>
+      <li><input type="checkbox"> For graph questions, read the x-axis value at the mid-point of the steepest jump (= equivalence point).</li>
+      <li><input type="checkbox"> For redox: decide whether you're using the oxygen definition or the electron definition. Be consistent in your answer.</li>
+      <li><input type="checkbox"> For MCQ: eliminate clearly wrong options first, then choose between remaining ones.</li>
+      <li><input type="checkbox"> Check units throughout calculations — cm³ must be ÷1000 before using as dm³.</li>
+      <li><input type="checkbox"> Write IUPAC names in lowercase (except the first letter if starting a sentence). e.g. propene, not Propene.</li>
+      <li><input type="checkbox"> For structural formulae: make sure all bonds, carbon atoms, and hydrogen atoms are shown clearly.</li>
+      <li><input type="checkbox"> Read each question carefully. Look for key words: "name", "state", "explain", "calculate", "draw".</li>
+    </ul>
+  </div>
+
+  <div class="card-flat">
+    <h3>🎯 High-Yield Revision Priorities</h3>
+    <p style="font-size:0.9rem;color:#64748b;margin-bottom:14px">Based on the exam structure, spend your revision time in this order:</p>
+    <ol style="font-size:0.92rem;line-height:2;padding-left:20px">
+      <li><strong>Stoichiometry calculations</strong> — Mᵣ, moles (n=m/Mᵣ), % composition, multi-step mass calculations. Most marks here.</li>
+      <li><strong>Redox</strong> — OIL RIG, identifying oxidised/reduced species, half-equations. Multiple MCQ questions.</li>
+      <li><strong>IUPAC Organic Naming</strong> — especially branched alkanes (drawing + naming). Short answer marks.</li>
+      <li><strong>Acids &amp; Bases</strong> — neutralisation equations, indicator colours, pH graph reading.</li>
+      <li><strong>G9 Prerequisite knowledge</strong> — balancing equations (needed for all calculations) and periodic table properties.</li>
+    </ol>
+  </div>
+
+  <div class="card-flat">
+    <h3>🔗 Last-Minute Resources</h3>
+    <div class="resource-grid">
+      <a href="https://cikgukimia.notion.site/moleconcept?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#d1fae5">🧮</div>
+        <div class="r-text"><strong>Mole Concept</strong><span>Notion</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/acidandbasetutorials?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#fee2e2">🧪</div>
+        <div class="r-text"><strong>Acids &amp; Bases</strong><span>Notion</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/organicchem?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#fef3c7">🛢️</div>
+        <div class="r-text"><strong>Organic Chemistry</strong><span>Notion</span></div>
+      </a>
+      <a href="https://cikgukimia.notion.site/redox?source=copy_link" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#ffedd5">⚡</div>
+        <div class="r-text"><strong>Redox</strong><span>Notion</span></div>
+      </a>
+      <a href="https://isnsz-my.sharepoint.com/:f:/p/samuel_lee/IgAllb8pbuQYR6a2PFnNUPNSAfFzZ06Lv7sHhlhK9Ll4nd8?e=tchjwu" target="_blank" class="resource-btn">
+        <div class="r-icon" style="background:#dbeafe">📁</div>
+        <div class="r-text"><strong>Answer Key</strong><span>OneDrive</span></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function switchTab(id, btn) {
+  // Deactivate all panels and buttons
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  // Activate selected
+  document.getElementById('panel-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  // Scroll to top of content
+  window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop - 60, behavior: 'smooth' });
+}
+
+function toggleAcc(btn) {
+  const content = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  // Close all in same parent
+  const parent = btn.closest('.card-flat, .tab-panel');
+  if (parent) {
+    parent.querySelectorAll('.acc-btn.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+  }
+  if (!isOpen) {
+    btn.classList.add('open');
+    content.classList.add('open');
+  }
+}
+
+// Topic cards — use data-tab attribute for reliable click handling
+document.querySelectorAll('.topic-card[data-tab]').forEach(card => {
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function() {
+    const tabId = this.dataset.tab;
+    if (!tabId) return;
+    const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+    switchTab(tabId, btn);
+  });
+});
+</script>
+
+</body>
+</html>

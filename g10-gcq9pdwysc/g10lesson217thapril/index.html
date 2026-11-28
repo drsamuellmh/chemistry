@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Now — G10 Chemistry — Friday, April 17th, 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #212121;
+            line-height: 1.5;
+        }
+
+        .slide {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            padding: 40px 50px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .date-header {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1F4E79;
+            margin-bottom: 6px;
+        }
+
+        .meta-line {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #D6E4F0;
+        }
+
+        .meta-line strong { color: #1F4E79; }
+
+        .room-change {
+            background: #FFF9C4;
+            border: 2px solid #F9A825;
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #F57F17;
+        }
+
+        .do-now-box {
+            background: linear-gradient(135deg, #1F4E79 0%, #1a3a5c 100%);
+            color: #fff;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .do-now-label {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .do-now-text {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .do-now-steps {
+            margin-top: 15px;
+            padding-left: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .do-now-steps li {
+            counter-increment: step;
+            padding: 6px 0;
+            font-size: 19px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .do-now-steps li::before {
+            content: counter(step);
+            background: rgba(255,255,255,0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: #f8fafb;
+            border: 2px solid #D6E4F0;
+            border-radius: 8px;
+            padding: 18px 22px;
+        }
+
+        .info-card h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1F4E79;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .info-card p, .info-card ul {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .info-card ul { padding-left: 20px; }
+        .info-card ul li { padding: 3px 0; }
+
+        .needs-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .needs-list li {
+            background: #E3F2FD;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1F4E79;
+        }
+
+        .task-box {
+            border: 2px solid #D6E4F0;
+            border-radius: 8px;
+            padding: 22px 25px;
+            margin-bottom: 20px;
+        }
+
+        .task-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-box p, .task-box ul {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .task-box ul { padding-left: 22px; margin-top: 6px; }
+        .task-box ul li { padding: 3px 0; }
+
+        .task-crit-c { border-color: #2E7D32; }
+        .task-crit-c h3 { color: #2E7D32; }
+
+        .task-moodle-b { border-color: #E65100; }
+        .task-moodle-b h3 { color: #E65100; }
+
+        .task-moodle-c { border-color: #6A1B9A; }
+        .task-moodle-c h3 { color: #6A1B9A; }
+
+        .task-num {
+            display: inline-flex;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .task-crit-c .task-num { background: #2E7D32; }
+        .task-moodle-b .task-num { background: #E65100; }
+        .task-moodle-c .task-num { background: #6A1B9A; }
+
+        .important-note {
+            background: #E8F5E9;
+            border: 2px solid #2E7D32;
+            border-radius: 8px;
+            padding: 16px 22px;
+            margin-bottom: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1B5E20;
+        }
+
+        .deadline-reminder {
+            background: #FFEBEE;
+            border: 2px solid #C62828;
+            border-radius: 8px;
+            padding: 16px 22px;
+            margin-bottom: 25px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .deadline-reminder strong { color: #C62828; }
+
+        /* Teacher section */
+        .teacher-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 4px solid #C62828;
+        }
+
+        .teacher-banner {
+            background: #C62828;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .teacher-note {
+            background: #FFEBEE;
+            border-left: 4px solid #C62828;
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .teacher-note strong { color: #C62828; }
+
+        .teacher-checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .teacher-checklist li {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .teacher-checklist li::before {
+            content: '☐';
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        @media print {
+            .slide { box-shadow: none; padding: 20px; }
+            .teacher-section { page-break-before: always; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 20px; }
+            .date-header { font-size: 24px; }
+            .do-now-text { font-size: 18px; }
+            .do-now-steps li { font-size: 16px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+
+        <!-- DATE & PERIOD -->
+        <div class="date-header">Friday, April 17th, 2026</div>
+        <div class="meta-line">
+            <strong>Period 1</strong> &nbsp;·&nbsp; Room <strong>T501</strong> &nbsp;·&nbsp; Grade 10 Chemistry &nbsp;·&nbsp; Covered by <strong>Ms Yvonne Wu</strong>
+        </div>
+
+        <!-- ROOM CHANGE ALERT -->
+        <div class="room-change">
+            ⚠️ NOTE: Today's lesson is in <strong>T501</strong> (not the usual room). This is in lieu of Science Fair.
+        </div>
+
+        <!-- DO NOW -->
+        <div class="do-now-box">
+            <div class="do-now-label">Do Now</div>
+            <div class="do-now-text">
+                Open your laptop. You have <strong>three tasks</strong> to complete today — read through them carefully below.
+            </div>
+            <ol class="do-now-steps">
+                <li>Start with <strong>Task 1</strong> — Read the Criterion C task document carefully</li>
+                <li>Then complete <strong>Task 2</strong> — Moodle: Criterion B post-assignment</li>
+                <li>Then complete <strong>Task 3</strong> — Moodle: Criterion C pre-assignment</li>
+            </ol>
+        </div>
+
+        <!-- THREE TASK BOXES -->
+        <div class="task-box task-crit-c">
+            <h3><span class="task-num">1</span> Read the Criterion C Task</h3>
+            <p>Go to <strong>MS Teams → Files</strong> and open the <strong>Precipitation Lab Criterion C</strong> document. Read through the entire task carefully so you understand what you will need to do when you carry out the experiment.</p>
+            <ul>
+                <li>Read the background information, research question, materials, and method</li>
+                <li>Study the data collection table — you will need to record data in this format</li>
+                <li>Read the evaluation questions (validity of hypothesis, validity of method, suggested improvements)</li>
+                <li><strong>Do NOT start writing answers yet</strong> — there are no lab facilities today. Just read and understand.</li>
+            </ul>
+        </div>
+
+        <div class="task-box task-moodle-b">
+            <h3><span class="task-num">2</span> Moodle: Criterion B Post-Assignment</h3>
+            <p>Go to <strong>Moodle</strong> and complete the <strong>Criterion B post-assignment</strong> task. This is a reflection/review task related to the Criterion B work you submitted yesterday.</p>
+        </div>
+
+        <div class="task-box task-moodle-c">
+            <h3><span class="task-num">3</span> Moodle: Criterion C Pre-Assignment</h3>
+            <p>Go to <strong>Moodle</strong> and complete the <strong>Criterion C pre-assignment</strong> task. This prepares you for the upcoming Criterion C lab experiment.</p>
+        </div>
+
+        <!-- IMPORTANT NOTE -->
+        <div class="important-note">
+            ✅ <strong>No lab work today.</strong> Today is for reading, understanding the Criterion C task, and completing the Moodle assignments. The actual experiment will take place when Mr Lee returns.
+        </div>
+
+        <!-- EXTENSION DEADLINE REMINDER -->
+        <div class="deadline-reminder">
+            <strong>Reminder for Minghin, Hayden, and Aileen Wang:</strong> If you have not yet submitted your Criterion B assignment from yesterday, today is your extended deadline. Submit on <strong>Managebac</strong> before the end of today.
+        </div>
+
+        <!-- INFO GRID -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Essential Question</h3>
+                <p>How do we evaluate the validity of a hypothesis and method after carrying out a precipitation reaction investigation?</p>
+            </div>
+            <div class="info-card">
+                <h3>Key Vocabulary</h3>
+                <p>Precipitation, precipitate, limiting reagent, validity of hypothesis, validity of method, systematic error, random error, suggested improvements</p>
+            </div>
+            <div class="info-card">
+                <h3>Agenda</h3>
+                <ul>
+                    <li>Do Now — read the three tasks (2 min)</li>
+                    <li>Task 1: Read Criterion C document thoroughly (15 min)</li>
+                    <li>Task 2: Moodle Criterion B post-assignment (10 min)</li>
+                    <li>Task 3: Moodle Criterion C pre-assignment (10 min)</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Homework</h3>
+                <p>N/A — Make sure all Moodle tasks are completed before you leave today.</p>
+            </div>
+        </div>
+
+        <!-- THINGS YOU'LL NEED -->
+        <ul class="needs-list">
+            <li>💻 Your laptop</li>
+            <li>📶 Internet connection</li>
+        </ul>
+
+        <!-- ===== TEACHER COVER NOTES ===== -->
+        <div class="teacher-section">
+            <div class="teacher-banner">🔒 Cover Teacher Notes — Ms Yvonne Wu</div>
+
+            <div class="teacher-note">
+                <strong>Overview:</strong> Today is a theory/preparation lesson — no lab work. Students have three tasks: (1) read the Criterion C task document thoroughly so they understand the upcoming lab experiment, (2) complete a Moodle post-assignment for Criterion B, and (3) complete a Moodle pre-assignment for Criterion C. All tasks are on their laptops.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Room note:</strong> Today's lesson is in <strong>T501</strong> (not the usual room). This is in lieu of Science Fair.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Task 1 — Reading the Criterion C document:</strong> Students should find this on Teams → Files. It's the Precipitation Lab Criterion C document. They need to read the background, method (15 steps), data collection table, and evaluation questions. They should NOT start answering questions — just read and understand. This should take about 15 minutes.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Tasks 2 &amp; 3 — Moodle assignments:</strong> Students go to Moodle and complete the Criterion B post-assignment and Criterion C pre-assignment. These are online tasks that students complete directly in Moodle. If a student cannot find the tasks, ask them to check they are in the correct Moodle course.
+            </div>
+
+            <div class="teacher-note">
+                <strong>Extension students:</strong> <strong>Minghin</strong>, <strong>Hayden</strong> (ACAMIS), and <strong>Aileen Wang</strong> (sick) were given until today to submit their Criterion B from yesterday. Remind them to submit on <strong>Managebac</strong> if they haven't already. You have access to Managebac to verify.
+            </div>
+
+            <div class="teacher-note">
+                <strong>If students finish all three tasks early:</strong> They can re-read the Criterion C method more carefully and start thinking about how they would set up the equipment. They can also review their Criterion B work if they received feedback.
+            </div>
+
+            <ul class="teacher-checklist">
+                <li>Ensure students go to T501 (not the usual room)</li>
+                <li>Project this page on the board when students arrive</li>
+                <li>Ensure all students are reading the Criterion C task (not skimming)</li>
+                <li>After ~15 minutes, prompt students to move on to the Moodle tasks</li>
+                <li>Remind Minghin, Hayden, and Aileen to submit Criterion B on Managebac if not done</li>
+                <li>Circulate to check students are completing Moodle tasks (not on other tabs)</li>
+                <li>No lab equipment or materials needed today</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. Graphs — Rate of Reaction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-graphs">
+
+<nav class="topnav">
+    <div class="topnav-inner">
+        <a class='home-link' href='index.html'>⚗️ Rate of Reaction</a>
+        <div class="progress-bar">
+            <div class="progress-step done" style="--section-color: var(--c-intro);"></div>
+            <div class="progress-step done" style="--section-color: var(--c-measure);"></div>
+            <div class="progress-step active"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+        </div>
+    </div>
+</nav>
+
+<main class="page">
+
+    <header class="page-header">
+        <span class="section-tag">Lesson 3 of 5</span>
+        <h1>Reading rate-of-reaction graphs</h1>
+        <p class="lead">A graph of <strong>gas volume vs time</strong>. Steep at the start, then it flattens. Here's how to pull a rate out of it.</p>
+    </header>
+
+    <!-- ============== Animated curve build ============== -->
+    <div class="card card-accent">
+        <h2>📈 Watch the graph being drawn</h2>
+        <p>Imagine you're collecting gas in a syringe and writing the volume every 5 seconds. Here's what happens.</p>
+
+        <div class="stage center">
+            <svg id="animGraph" viewBox="0 0 600 400" width="100%" style="max-width:600px; background:white; border-radius:12px;"></svg>
+            <div style="margin-top: 12px;">
+                <button class="btn" id="animPlay">▶ Start collecting gas</button>
+                <button class="btn btn-ghost" id="animReset">↻ Reset</button>
+            </div>
+            <p class="muted" style="margin-top: 10px; max-width: 50ch; margin-inline: auto;">
+                Notice: the curve is <strong>steep at the start</strong> (lots of reactant, fast reaction) and <strong>flattens out</strong> (reactant runs out).
+            </p>
+        </div>
+    </div>
+
+    <!-- ============== Three rates explained ============== -->
+    <div class="card">
+        <h2>🧭 Three rates from one graph</h2>
+        <p>Pick a mode below. The graph will show you what each one means.</p>
+
+        <div class="chip-row" id="modeRow">
+            <button class="chip active" data-mode="tangent">📍 Rate at a moment</button>
+            <button class="chip" data-mode="initial">🚀 Initial rate</button>
+            <button class="chip" data-mode="average">📊 Average rate</button>
+        </div>
+
+        <div id="modeExplain" class="concept-box">
+            <span class="label">RATE AT A MOMENT</span>
+            <p style="margin:6px 0;"><strong>Drag the purple dot</strong> along the curve. The dashed line is the <strong>tangent</strong> at that point. Its gradient = rate <em>at that instant</em>.</p>
+        </div>
+
+        <div class="stage center">
+            <svg id="rateGraph" viewBox="0 0 600 400" width="100%" style="max-width:600px; background:white; border-radius:12px; cursor:grab;"></svg>
+
+            <div class="rate-readout">
+                <div class="readout-pill"><span class="readout-label">Time</span><span id="rTime" class="readout-val">0 s</span></div>
+                <div class="readout-pill"><span class="readout-label">Volume</span><span id="rVol" class="readout-val">0 cm³</span></div>
+                <div class="readout-pill big-pill"><span class="readout-label">Rate</span><span id="rRate" class="readout-val">0.00 cm³/s</span></div>
+            </div>
+            <p class="muted" style="margin-top: 8px; font-size:14px;">💡 Tip: drag the dot, or use the <kbd>←</kbd> <kbd>→</kbd> arrow keys.</p>
+        </div>
+    </div>
+
+    <!-- ============== How to find the gradient (manual method) ============== -->
+    <div class="card">
+        <h2>✏️ How you do it on paper</h2>
+
+        <ol style="padding-left: 22px; line-height: 2;">
+            <li><strong>Draw a tangent line</strong> that just touches the curve at the time you care about.</li>
+            <li><strong>Pick two points</strong> on the tangent (far apart for accuracy).</li>
+            <li><strong>Calculate gradient</strong> = (change in y) ÷ (change in x).</li>
+            <li><strong>Add units</strong> — match what the y-axis was (cm³/s, g/s, etc.).</li>
+        </ol>
+
+        <div class="concept-box">
+            <span class="label">FORMULA</span>
+            <div class="formula">Rate at time t  =  Δy ÷ Δx  (gradient of tangent)</div>
+        </div>
+    </div>
+
+    <!-- ============== Video ============== -->
+    <div class="card">
+        <h2>🎬 Watch (5 min)</h2>
+        <div class="video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/GCR5xeduq2o"
+                    title="GCSE Chemistry - Calculate the Rate of Reaction"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- ============== Quiz ============== -->
+    <div class="quiz" data-quiz>
+        <h3>✅ Quick check</h3>
+
+        <div class="quiz-item" data-correct="0">
+            <p class="quiz-q">Where on the curve is the rate the <strong>fastest</strong>?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">At the very start (t = 0)</button>
+                <button class="quiz-option">Halfway through</button>
+                <button class="quiz-option">When the curve flattens</button>
+                <button class="quiz-option">It's the same everywhere</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-correct="1">
+            <p class="quiz-q">A tangent at t = 20 s rises by 30 cm³ over 10 s. What's the rate?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">300 cm³/s</button>
+                <button class="quiz-option">3 cm³/s</button>
+                <button class="quiz-option">0.33 cm³/s</button>
+                <button class="quiz-option">10 cm³/s</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-correct="2">
+            <p class="quiz-q">When the line goes flat (horizontal), what does that mean about the reaction?</p>
+            <div class="quiz-options">
+                <button class="quiz-option">It's going its fastest</button>
+                <button class="quiz-option">Something's wrong with the experiment</button>
+                <button class="quiz-option">It's stopped — no more product is being made</button>
+                <button class="quiz-option">The gas is being absorbed back</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <a class='btn btn-ghost' href='2-measuring.html'>← Back</a>
+        <a class='btn' href='4-factors.html'>Next: What changes the rate? →</a>
+    </div>
+
+</main>
+
+<style>
+.rate-readout {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+.readout-pill {
+    background: white;
+    border: 2px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 110px;
+}
+.readout-pill.big-pill {
+    background: var(--c-graphs);
+    border-color: var(--c-graphs);
+    color: white;
+}
+.readout-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    font-weight: 700;
+}
+.readout-val { font-size: 19px; font-weight: 700; font-family: 'Lexend', monospace; }
+
+kbd {
+    background: #ECEFF1;
+    padding: 1px 8px;
+    border: 1px solid #B0BEC5;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 13px;
+}
+</style>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/* ============================================================
+   The model: V(t) = Vmax * (1 - exp(-k*t))
+   dV/dt   = Vmax * k * exp(-k*t)
+   Vmax = 100, k = 0.08, t in [0, 60s]
+   ============================================================ */
+const Vmax = 100, k = 0.08, tMin = 0, tMax = 60;
+const V  = t => Vmax * (1 - Math.exp(-k * t));
+const dV = t => Vmax * k * Math.exp(-k * t);
+
+/* Plot area in viewBox coords */
+const plot = { x0: 70, y0: 350, w: 500, h: 300 };  // origin bottom-left
+const tToX = t => plot.x0 + (t - tMin) * plot.w / (tMax - tMin);
+const vToY = v => plot.y0 - v * plot.h / Vmax;
+
+function svgEl(name, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, name);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+}
+
+/* ---------- Build axes (shared) ---------- */
+function drawAxes(svg) {
+    // Title
+    svg.appendChild(svgEl('text', { x: 300, y: 30, 'text-anchor': 'middle',
+        'font-size': 18, 'font-weight': 700, fill: '#2A2A2A',
+        'font-family': 'Atkinson Hyperlegible, sans-serif' })).textContent = 'Volume of gas vs Time';
+
+    // Y axis
+    svg.appendChild(svgEl('line', { x1: plot.x0, y1: plot.y0 - plot.h, x2: plot.x0, y2: plot.y0,
+        stroke: '#5A5A5A', 'stroke-width': 2 }));
+    // X axis
+    svg.appendChild(svgEl('line', { x1: plot.x0, y1: plot.y0, x2: plot.x0 + plot.w, y2: plot.y0,
+        stroke: '#5A5A5A', 'stroke-width': 2 }));
+
+    // Y ticks (every 20 cm³)
+    for (let v = 0; v <= Vmax; v += 20) {
+        const y = vToY(v);
+        svg.appendChild(svgEl('line', { x1: plot.x0 - 5, x2: plot.x0, y1: y, y2: y,
+            stroke: '#5A5A5A', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('line', { x1: plot.x0, x2: plot.x0 + plot.w, y1: y, y2: y,
+            stroke: '#E8E2D6', 'stroke-width': 1 }));
+        const t = svgEl('text', { x: plot.x0 - 10, y: y + 4, 'text-anchor': 'end',
+            'font-size': 12, fill: '#5A5A5A' });
+        t.textContent = v;
+        svg.appendChild(t);
+    }
+
+    // X ticks (every 10 s)
+    for (let tt = 0; tt <= tMax; tt += 10) {
+        const x = tToX(tt);
+        svg.appendChild(svgEl('line', { x1: x, x2: x, y1: plot.y0, y2: plot.y0 + 5,
+            stroke: '#5A5A5A', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('line', { x1: x, x2: x, y1: plot.y0, y2: plot.y0 - plot.h,
+            stroke: '#E8E2D6', 'stroke-width': 1 }));
+        const t = svgEl('text', { x, y: plot.y0 + 20, 'text-anchor': 'middle',
+            'font-size': 12, fill: '#5A5A5A' });
+        t.textContent = tt;
+        svg.appendChild(t);
+    }
+
+    // Axis labels
+    const xl = svgEl('text', { x: plot.x0 + plot.w / 2, y: plot.y0 + 45, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': 700, fill: '#2A2A2A' });
+    xl.textContent = 'Time (s)';
+    svg.appendChild(xl);
+
+    const yl = svgEl('text', { x: 20, y: plot.y0 - plot.h / 2, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': 700, fill: '#2A2A2A',
+        transform: `rotate(-90, 20, ${plot.y0 - plot.h/2})` });
+    yl.textContent = 'Volume of gas (cm³)';
+    svg.appendChild(yl);
+}
+
+/* ---------- Animated graph (Card 1) ---------- */
+const animSvg = document.getElementById('animGraph');
+const animPlay = document.getElementById('animPlay');
+const animReset = document.getElementById('animReset');
+let animPath, animDot, animFill, animTimer = null, animProgress = 0;
+
+function buildAnimGraph() {
+    animSvg.innerHTML = '';
+    drawAxes(animSvg);
+
+    // Light fill underneath (drawn first so it's behind)
+    animFill = svgEl('path', { fill: 'rgba(142, 36, 170, 0.12)', stroke: 'none' });
+    animSvg.appendChild(animFill);
+
+    animPath = svgEl('path', { fill: 'none', stroke: '#8E24AA', 'stroke-width': 4,
+        'stroke-linecap': 'round' });
+    animSvg.appendChild(animPath);
+
+    // Moving dot
+    animDot = svgEl('circle', { r: 9, fill: '#8E24AA', stroke: 'white', 'stroke-width': 3 });
+    animSvg.appendChild(animDot);
+    setDotPosition(animDot, 0);
+    setPathTo(0);
+}
+
+function setDotPosition(dot, t) {
+    dot.setAttribute('cx', tToX(t));
+    dot.setAttribute('cy', vToY(V(t)));
+}
+
+function setPathTo(tEnd) {
+    let d = '';
+    let dFill = `M ${tToX(0)} ${plot.y0} `;
+    for (let t = 0; t <= tEnd; t += 0.5) {
+        const x = tToX(t), y = vToY(V(t));
+        d += (t === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        dFill += `L ${x} ${y} `;
+    }
+    dFill += `L ${tToX(tEnd)} ${plot.y0} Z`;
+    animPath.setAttribute('d', d);
+    animFill.setAttribute('d', dFill);
+}
+
+animPlay.addEventListener('click', () => {
+    if (animTimer) {
+        clearInterval(animTimer);
+        animTimer = null;
+        animPlay.textContent = '▶ Start collecting gas';
+        return;
+    }
+    if (animProgress >= tMax) animProgress = 0;
+    animPlay.textContent = '⏸ Pause';
+    animTimer = setInterval(() => {
+        animProgress += 0.5;
+        if (animProgress >= tMax) {
+            animProgress = tMax;
+            clearInterval(animTimer);
+            animTimer = null;
+            animPlay.textContent = '↻ Replay';
+        }
+        setPathTo(animProgress);
+        setDotPosition(animDot, animProgress);
+    }, 60);
+});
+
+animReset.addEventListener('click', () => {
+    if (animTimer) { clearInterval(animTimer); animTimer = null; }
+    animProgress = 0;
+    setPathTo(0);
+    setDotPosition(animDot, 0);
+    animPlay.textContent = '▶ Start collecting gas';
+});
+
+buildAnimGraph();
+
+/* ---------- Interactive rate graph (Card 2) ---------- */
+const rateSvg = document.getElementById('rateGraph');
+const rTime = document.getElementById('rTime');
+const rVol  = document.getElementById('rVol');
+const rRate = document.getElementById('rRate');
+const modeRow = document.getElementById('modeRow');
+const modeExplain = document.getElementById('modeExplain');
+
+let mode = 'tangent';
+let currentT = 15;  // initial position
+
+let curvePath, secantLine, tangentLine, dragDot, secantDotA, secantDotB;
+let triangleGroup;
+
+function buildRateGraph() {
+    rateSvg.innerHTML = '';
+    drawAxes(rateSvg);
+
+    // Curve
+    let d = '';
+    for (let t = 0; t <= tMax; t += 0.5) {
+        const x = tToX(t), y = vToY(V(t));
+        d += (t === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+    }
+    curvePath = svgEl('path', { fill: 'none', stroke: '#8E24AA', 'stroke-width': 4 });
+    curvePath.setAttribute('d', d);
+    rateSvg.appendChild(curvePath);
+
+    // Tangent line (purple dashed) - starts hidden
+    tangentLine = svgEl('line', { stroke: '#FF6F00', 'stroke-width': 3, 'stroke-dasharray': '8 6',
+        'stroke-linecap': 'round' });
+    rateSvg.appendChild(tangentLine);
+
+    // Secant line (for average mode)
+    secantLine = svgEl('line', { stroke: '#FF6F00', 'stroke-width': 3, 'stroke-dasharray': '8 6',
+        'stroke-linecap': 'round', display: 'none' });
+    rateSvg.appendChild(secantLine);
+
+    // Triangle (rise/run helper) for average
+    triangleGroup = svgEl('g', { display: 'none' });
+    rateSvg.appendChild(triangleGroup);
+
+    // Secant endpoints (for average)
+    secantDotA = svgEl('circle', { r: 7, fill: '#FF6F00', stroke: 'white', 'stroke-width': 2,
+        display: 'none' });
+    rateSvg.appendChild(secantDotA);
+    secantDotB = svgEl('circle', { r: 7, fill: '#FF6F00', stroke: 'white', 'stroke-width': 2,
+        display: 'none' });
+    rateSvg.appendChild(secantDotB);
+
+    // Drag dot — drawn LAST so it's on top
+    dragDot = svgEl('circle', { r: 12, fill: '#8E24AA', stroke: 'white', 'stroke-width': 3,
+        cursor: 'grab', tabindex: 0 });
+    dragDot.setAttribute('aria-label', 'Drag to change time');
+    rateSvg.appendChild(dragDot);
+
+    updateRateView();
+}
+
+function drawTangentAt(t) {
+    const cx = tToX(t), cy = vToY(V(t));
+    // Slope in screen coordinates
+    const slopeData = dV(t);                          // cm³/s in data
+    const slopeScreen = -slopeData * (plot.h / Vmax) / (plot.w / (tMax - tMin));
+
+    // Extend the tangent across part of the plot
+    const len = 130;  // half-length in px
+    const dx = len / Math.sqrt(1 + slopeScreen * slopeScreen);
+    const dy = slopeScreen * dx;
+    let x1 = cx - dx, y1 = cy - dy;
+    let x2 = cx + dx, y2 = cy + dy;
+
+    // Clip to plot box (don't run off the chart)
+    const clip = (x1, y1, x2, y2) => {
+        const xMin = plot.x0, xMax = plot.x0 + plot.w;
+        const yMin = plot.y0 - plot.h, yMax = plot.y0;
+        const points = [[x1, y1], [x2, y2]];
+        return points.map(([x, y]) => [
+            Math.max(xMin, Math.min(xMax, x)),
+            Math.max(yMin, Math.min(yMax, y)),
+        ]);
+    };
+    const [[a, b], [c, d]] = clip(x1, y1, x2, y2);
+    tangentLine.setAttribute('x1', a);
+    tangentLine.setAttribute('y1', b);
+    tangentLine.setAttribute('x2', c);
+    tangentLine.setAttribute('y2', d);
+}
+
+function drawSecant() {
+    const t1 = 0, t2 = tMax;
+    const v1 = V(t1), v2 = V(t2);
+    secantLine.setAttribute('x1', tToX(t1));
+    secantLine.setAttribute('y1', vToY(v1));
+    secantLine.setAttribute('x2', tToX(t2));
+    secantLine.setAttribute('y2', vToY(v2));
+    secantDotA.setAttribute('cx', tToX(t1));
+    secantDotA.setAttribute('cy', vToY(v1));
+    secantDotB.setAttribute('cx', tToX(t2));
+    secantDotB.setAttribute('cy', vToY(v2));
+
+    // Draw rise/run triangle
+    triangleGroup.innerHTML = '';
+    const x1 = tToX(t1), y1 = vToY(v1);
+    const x2 = tToX(t2), y2 = vToY(v2);
+    triangleGroup.appendChild(svgEl('line', { x1, y1, x2, y2: y1,
+        stroke: '#FF6F00', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0.6 }));
+    triangleGroup.appendChild(svgEl('line', { x1: x2, y1, x2, y2,
+        stroke: '#FF6F00', 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0.6 }));
+    const lblRun = svgEl('text', { x: (x1+x2)/2, y: y1 - 6, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': 700, fill: '#E65100' });
+    lblRun.textContent = `Δt = ${tMax} s`;
+    triangleGroup.appendChild(lblRun);
+    const lblRise = svgEl('text', { x: x2 + 8, y: (y1+y2)/2, 'text-anchor': 'start',
+        'font-size': 13, 'font-weight': 700, fill: '#E65100' });
+    lblRise.textContent = `ΔV = ${(v2-v1).toFixed(1)} cm³`;
+    triangleGroup.appendChild(lblRise);
+}
+
+function updateRateView() {
+    if (mode === 'tangent') {
+        dragDot.setAttribute('display', '');
+        tangentLine.setAttribute('display', '');
+        secantLine.setAttribute('display', 'none');
+        secantDotA.setAttribute('display', 'none');
+        secantDotB.setAttribute('display', 'none');
+        triangleGroup.setAttribute('display', 'none');
+
+        dragDot.setAttribute('cx', tToX(currentT));
+        dragDot.setAttribute('cy', vToY(V(currentT)));
+        drawTangentAt(currentT);
+
+        rTime.textContent = `${currentT.toFixed(1)} s`;
+        rVol.textContent  = `${V(currentT).toFixed(1)} cm³`;
+        rRate.textContent = `${dV(currentT).toFixed(2)} cm³/s`;
+    }
+    else if (mode === 'initial') {
+        currentT = 0;
+        dragDot.setAttribute('display', '');
+        tangentLine.setAttribute('display', '');
+        secantLine.setAttribute('display', 'none');
+        secantDotA.setAttribute('display', 'none');
+        secantDotB.setAttribute('display', 'none');
+        triangleGroup.setAttribute('display', 'none');
+
+        dragDot.setAttribute('cx', tToX(0));
+        dragDot.setAttribute('cy', vToY(V(0)));
+        drawTangentAt(0);
+
+        rTime.textContent = `0.0 s`;
+        rVol.textContent  = `0.0 cm³`;
+        rRate.textContent = `${dV(0).toFixed(2)} cm³/s`;
+    }
+    else if (mode === 'average') {
+        dragDot.setAttribute('display', 'none');
+        tangentLine.setAttribute('display', 'none');
+        secantLine.setAttribute('display', '');
+        secantDotA.setAttribute('display', '');
+        secantDotB.setAttribute('display', '');
+        triangleGroup.setAttribute('display', '');
+        drawSecant();
+
+        const avg = (V(tMax) - V(0)) / (tMax - 0);
+        rTime.textContent = `0 → ${tMax} s`;
+        rVol.textContent  = `${V(tMax).toFixed(1)} cm³ total`;
+        rRate.textContent = `${avg.toFixed(2)} cm³/s`;
+    }
+}
+
+/* Mode chips */
+const modeMessages = {
+    tangent:  ['RATE AT A MOMENT', '<strong>Drag the purple dot</strong> along the curve. The orange dashed line is the <strong>tangent</strong> at that point. Its gradient = rate <em>right at that instant</em>.'],
+    initial:  ['INITIAL RATE', 'The rate at <strong>t = 0</strong>. This is the <strong>steepest</strong> the curve ever gets — the reaction is at its fastest at the start.'],
+    average:  ['AVERAGE RATE', 'Total volume of gas ÷ total time. The orange line is a <strong>secant</strong> from start to end. Less detail than a tangent, but easy to calculate.'],
+};
+
+modeRow.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        modeRow.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        mode = chip.dataset.mode;
+        const [title, body] = modeMessages[mode];
+        modeExplain.innerHTML = `<span class="label">${title}</span><p style="margin:6px 0;">${body}</p>`;
+        updateRateView();
+    });
+});
+
+/* Drag handling */
+function clientToViewBox(svg, clientX, clientY) {
+    const pt = svg.createSVGPoint();
+    pt.x = clientX; pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return { x: 0, y: 0 };
+    const inv = ctm.inverse();
+    const local = pt.matrixTransform(inv);
+    return { x: local.x, y: local.y };
+}
+
+/* Build the graph BEFORE attaching listeners — dragDot is created inside */
+buildRateGraph();
+
+let dragging = false;
+
+function startDrag(ev) {
+    if (mode === 'average') return;
+    dragging = true;
+    dragDot.style.cursor = 'grabbing';
+    ev.preventDefault();
+}
+
+function moveDrag(ev) {
+    if (!dragging || mode === 'average') return;
+    const point = ev.touches ? ev.touches[0] : ev;
+    const { x } = clientToViewBox(rateSvg, point.clientX, point.clientY);
+    let t = ((x - plot.x0) / plot.w) * (tMax - tMin) + tMin;
+    t = Math.max(tMin, Math.min(tMax, t));
+    if (mode === 'initial') {
+        // Switch to tangent mode if user drags
+        mode = 'tangent';
+        modeRow.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.mode === 'tangent'));
+        const [title, body] = modeMessages.tangent;
+        modeExplain.innerHTML = `<span class="label">${title}</span><p style="margin:6px 0;">${body}</p>`;
+    }
+    currentT = t;
+    updateRateView();
+}
+
+function endDrag() {
+    dragging = false;
+    dragDot.style.cursor = 'grab';
+}
+
+dragDot.addEventListener('mousedown', startDrag);
+dragDot.addEventListener('touchstart', startDrag, { passive: false });
+window.addEventListener('mousemove', moveDrag);
+window.addEventListener('touchmove', moveDrag, { passive: false });
+window.addEventListener('mouseup', endDrag);
+window.addEventListener('touchend', endDrag);
+
+/* Click anywhere on graph to jump dot (tangent mode) */
+rateSvg.addEventListener('click', (ev) => {
+    if (mode === 'average') return;
+    if (ev.target === dragDot) return;
+    const { x } = clientToViewBox(rateSvg, ev.clientX, ev.clientY);
+    if (x < plot.x0 || x > plot.x0 + plot.w) return;
+    let t = ((x - plot.x0) / plot.w) * (tMax - tMin) + tMin;
+    if (mode === 'initial') {
+        mode = 'tangent';
+        modeRow.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.mode === 'tangent'));
+        const [title, body] = modeMessages.tangent;
+        modeExplain.innerHTML = `<span class="label">${title}</span><p style="margin:6px 0;">${body}</p>`;
+    }
+    currentT = Math.max(tMin, Math.min(tMax, t));
+    updateRateView();
+});
+
+/* Keyboard support */
+dragDot.addEventListener('keydown', (ev) => {
+    if (mode === 'average') return;
+    if (ev.key === 'ArrowLeft')  { currentT = Math.max(tMin, currentT - 1); ev.preventDefault(); }
+    if (ev.key === 'ArrowRight') { currentT = Math.min(tMax, currentT + 1); ev.preventDefault(); }
+    if (mode === 'initial' && currentT !== 0) {
+        mode = 'tangent';
+        modeRow.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.mode === 'tangent'));
+    }
+    updateRateView();
+});
+
+/* ---------- Quiz ---------- */
+document.querySelectorAll('[data-quiz] .quiz-item').forEach(item => {
+    const correctIndex = parseInt(item.dataset.correct, 10);
+    const opts = item.querySelectorAll('.quiz-option');
+    const fb = item.querySelector('.quiz-feedback');
+    opts.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.add('disabled'));
+            if (idx === correctIndex) {
+                btn.classList.add('correct');
+                fb.textContent = '✅ Nice — that\'s right!';
+                fb.className = 'quiz-feedback show right';
+            } else {
+                btn.classList.add('wrong');
+                opts[correctIndex].classList.add('correct');
+                fb.textContent = '❌ Not quite. The right answer is highlighted in green.';
+                fb.className = 'quiz-feedback show wrong-msg';
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

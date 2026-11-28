@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 — Physical Properties of Alkanes &amp; Alkenes</title>
+<style>
+  :root { --navy: #1F3864; --blue: #2E75B6; --light-blue: #DEEBF7;
+    --bg: #F4F6FA; --card: #FFFFFF; --text: #1B2745; --muted: #5B6B85;
+    --success: #2E7D32; --error: #C62828; --warn: #E65100; --rule: #D6DEE9;
+    --shadow: 0 1px 3px rgba(20, 40, 80, 0.06), 0 4px 12px rgba(20, 40, 80, 0.06); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--navy); margin: 0 0 0.6em; }
+  h1 { font-size: 1.8rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; color: var(--blue); }
+  p { margin: 0 0 0.9em; }
+  sub { font-size: 0.78em; vertical-align: -0.2em; }
+  strong { color: var(--navy); }
+  .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--navy); color: #fff; padding: 22px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .sidebar .brand { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .sidebar .lesson-title { font-size: 1.05rem; font-weight: 700; margin: 8px 0 24px; line-height: 1.35; }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li { padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #d3dbeb;
+    margin-bottom: 2px; font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+  .nav-list li:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .nav-list li.active { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
+  .nav-list li.done .nav-dot { background: #79D281; border-color: #79D281; }
+  .nav-dot { width: 14px; height: 14px; border: 2px solid #6b7e9c; border-radius: 50%; flex-shrink: 0; }
+  .nav-list li.active .nav-dot { background: #fff; border-color: #fff; }
+  .progress-pill { margin-top: 18px; background: rgba(255,255,255,0.08); border-radius: 999px;
+    padding: 6px 12px; font-size: 0.78rem; display: inline-block; }
+  main { padding: 36px 48px 80px; max-width: 980px; }
+  .crumb { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
+    box-shadow: var(--shadow); margin-bottom: 18px; }
+  .info-card { background: var(--light-blue); border-left: 4px solid var(--blue); border-radius: 6px;
+    padding: 14px 18px; margin: 12px 0; }
+  .info-card .label { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+  button.primary, button.ghost { border: none; padding: 10px 18px; border-radius: 6px;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: transform 0.06s, background 0.15s; }
+  button.primary { background: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--navy); }
+  button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  button.ghost:hover { background: var(--light-blue); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; font-size: 0.92rem; }
+  th { background: var(--light-blue); color: var(--navy); }
+
+  /* Trends grid */
+  .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin: 14px 0; }
+  .trend-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .trend-card .title { font-weight: 700; color: var(--navy); }
+  .trend-card .arrow { font-size: 1.6rem; margin: 8px 0; }
+  .arrow.up { color: var(--success); }
+  .arrow.down { color: var(--error); }
+  .trend-card .reason { font-size: 0.88rem; color: var(--muted); }
+
+  /* Interactive chain length explorer */
+  .explorer {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    align-items: stretch; margin: 14px 0;
+  }
+  .explorer .molecule-box {
+    background: #FAFCFF; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 12px; text-align: center; min-height: 200px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .explorer .properties-box {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .explorer .properties-box table { margin: 0; }
+  .slider-block { margin: 10px 0; }
+  .slider-block input[type="range"] { width: 100%; accent-color: var(--blue); }
+  .bigN {
+    display: inline-block; min-width: 30px; text-align: center;
+    background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem;
+  }
+
+  /* Boiling point chart */
+  .bp-chart-wrap { background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 16px; margin: 14px 0; }
+
+  /* state indicators */
+  .state-tag {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700;
+  }
+  .state-tag.gas { background: #E3F2FD; color: var(--blue); }
+  .state-tag.liq { background: #E8F5E9; color: var(--success); }
+  .state-tag.sol { background: #FFF3E0; color: var(--warn); }
+
+  /* Quiz */
+  .quiz-q { margin: 16px 0; padding: 18px 20px; background: #fff;
+    border: 1px solid var(--rule); border-radius: 10px; }
+  .quiz-q .q-num { font-weight: 700; color: var(--blue); margin-bottom: 4px; font-size: 0.85rem; }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option { padding: 10px 14px; border: 1px solid var(--rule); border-radius: 6px;
+    cursor: pointer; background: #fff; transition: background 0.15s, border-color 0.15s; }
+  .option:hover:not(.locked) { background: #F5F8FD; border-color: var(--blue); }
+  .option.selected { border-color: var(--blue); background: #EAF2FA; }
+  .option.correct { border-color: var(--success); background: #E8F5E9; color: #1B5E20; font-weight: 600; }
+  .option.wrong { border-color: var(--error); background: #FFEBEE; color: var(--error); }
+  .option.locked { cursor: default; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.right { background: #E8F5E9; color: #1B5E20; }
+  .feedback.wrong { background: #FFEBEE; color: var(--error); }
+  .score-box { background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 22px; text-align: center; margin: 16px 0; }
+  .score-box .big { font-size: 2.6rem; font-weight: 700; }
+
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: relative; padding: 12px 14px; }
+    .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-list li { padding: 6px 10px; font-size: 0.82rem; }
+    .nav-list li .nav-dot { display: none; }
+    main { padding: 18px; }
+    .explorer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Grade 10 IGCSE Chemistry</div>
+  <div class="lesson-title">Lesson 3<br><span style="font-weight:400;opacity:0.85">Physical Properties</span></div>
+  <ul class="nav-list" id="navList">
+    <li data-target="s-welcome" class="active"><span class="nav-dot"></span>Welcome</li>
+    <li data-target="s-trends"><span class="nav-dot"></span>The 5 trends</li>
+    <li data-target="s-why"><span class="nav-dot"></span>Why? Intermolecular forces</li>
+    <li data-target="s-explore"><span class="nav-dot"></span>Chain-length explorer</li>
+    <li data-target="s-bp"><span class="nav-dot"></span>Boiling points</li>
+    <li data-target="s-distill"><span class="nav-dot"></span>Link to distillation</li>
+    <li data-target="s-quiz"><span class="nav-dot"></span>Quiz</li>
+  </ul>
+  <div class="progress-pill" id="progressPill">Section 1 of 7</div>
+</aside>
+
+<main>
+
+<section class="section active" id="s-welcome">
+  <div class="crumb">Lesson 3 · Section 1</div>
+  <h1>Physical Properties of Alkanes &amp; Alkenes</h1>
+  <p>One of the defining features of a homologous series is that its physical properties change <em>gradually</em> as you go down the series. This is why fractional distillation works — and it's why a candle is solid wax but a gas barbecue burns propane vapour.</p>
+  <p>In this lesson you'll learn:</p>
+  <ul>
+    <li>the 5 properties that change down a homologous series</li>
+    <li>why the trends happen (intermolecular forces!)</li>
+    <li>how to read and interpret boiling-point data</li>
+    <li>how this links back to fractional distillation</li>
+  </ul>
+  <div class="nav-buttons"><div></div><button class="primary" data-nav-next>Start lesson →</button></div>
+</section>
+
+<section class="section" id="s-trends">
+  <div class="crumb">Section 2</div>
+  <h1>The 5 trends down the series</h1>
+  <p>As the carbon chain gets longer (n increases), five properties change in predictable ways. Each card below shows the property, the direction of the trend, and a one-line reason.</p>
+
+  <div class="trend-grid">
+    <div class="trend-card">
+      <div class="title">Boiling point</div>
+      <div class="arrow up">↑</div>
+      <div class="reason">Longer chains, more electrons → stronger intermolecular forces → more energy needed to separate molecules.</div>
+    </div>
+    <div class="trend-card">
+      <div class="title">Viscosity</div>
+      <div class="arrow up">↑</div>
+      <div class="reason">Long molecules tangle and find it harder to flow past one another.</div>
+    </div>
+    <div class="trend-card">
+      <div class="title">Volatility</div>
+      <div class="arrow down">↓</div>
+      <div class="reason">Higher boiling point → less able to escape into the gas phase.</div>
+    </div>
+    <div class="trend-card">
+      <div class="title">Flammability</div>
+      <div class="arrow down">↓</div>
+      <div class="reason">Heavier, less volatile fuels are harder to vaporise and ignite.</div>
+    </div>
+    <div class="trend-card">
+      <div class="title">Colour</div>
+      <div class="arrow">→</div>
+      <div class="reason">Darkens (colourless → yellow → brown → black) as the molecules absorb more light.</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">Memory aid</div>
+    The first four trends all come from one underlying idea: <strong>chain length → intermolecular forces → energy to separate molecules</strong>. If you understand that, you can derive the rest.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-why">
+  <div class="crumb">Section 3</div>
+  <h1>Why? Intermolecular forces</h1>
+  <p>Alkanes and alkenes are held together by weak forces called <strong>intermolecular forces</strong> (sometimes called van der Waals or London dispersion forces). These forces act <strong>between</strong> molecules, not inside them.</p>
+
+  <div class="card">
+    <h3>The key idea in three steps</h3>
+    <ol>
+      <li><strong>Longer chain → more electrons.</strong> Each extra –CH<sub>2</sub>– adds 8 more electrons.</li>
+      <li><strong>More electrons → stronger intermolecular forces</strong> between molecules.</li>
+      <li><strong>Stronger forces → more energy needed</strong> to pull molecules apart → higher boiling point.</li>
+    </ol>
+  </div>
+
+  <div class="info-card">
+    <div class="label">Important</div>
+    When an alkane boils, you are <strong>not breaking the C–C or C–H covalent bonds inside the molecule</strong> — you are only overcoming the weak forces <em>between</em> molecules. That's why you only need ~100 °C to boil hexane, not the ~600 °C it would take to break covalent bonds.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-explore">
+  <div class="crumb">Section 4 · interactive</div>
+  <h1>Chain-length explorer</h1>
+  <p>Move the slider to change the number of carbons. Watch how the alkane molecule grows, and the properties update.</p>
+
+  <div class="card">
+    <div class="slider-block">
+      <label style="font-weight:600">Number of carbons: <span class="bigN" id="nDisplay">5</span></label>
+      <input type="range" id="nSlider" min="1" max="10" value="5" step="1">
+    </div>
+
+    <div class="explorer">
+      <div class="molecule-box">
+        <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:700">Alkane structure</div>
+        <div style="margin: 18px 0; min-height:80px; display:flex;justify-content:center;align-items:center" id="moleculeSvgWrap"></div>
+        <div id="moleculeName" style="font-size:1.2rem;font-weight:700;color:var(--navy)">pentane</div>
+        <div id="moleculeFormula" style="color:var(--muted)"></div>
+      </div>
+      <div class="properties-box">
+        <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:8px">Physical properties</div>
+        <table>
+          <tbody>
+            <tr><td>Boiling point</td><td><strong id="bpVal">36 °C</strong></td></tr>
+            <tr><td>State at 25 °C</td><td id="stateVal"><span class="state-tag liq">liquid</span></td></tr>
+            <tr><td>Viscosity</td><td id="visVal">low</td></tr>
+            <tr><td>Volatility</td><td id="volVal">moderate</td></tr>
+            <tr><td>Flammability</td><td id="flamVal">high</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="explorerNote" style="color:var(--muted);font-size:0.92rem;margin-top:6px"></div>
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-bp">
+  <div class="crumb">Section 5 · data</div>
+  <h1>Boiling-point data</h1>
+  <p>The chart below shows the boiling points of the first 10 unbranched alkanes. The trend isn't perfectly linear, but it is unmistakably upward.</p>
+
+  <div class="bp-chart-wrap">
+    <svg viewBox="0 0 640 320" width="100%" id="bpChart" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:4px">Boiling point (°C) vs number of carbons</div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">What to notice</div>
+    <ul style="margin:6px 0">
+      <li>C1–C4 are <strong>gases</strong> at room temperature.</li>
+      <li>C5 onwards are <strong>liquids</strong> at 25 °C.</li>
+      <li>The increase between successive members gets smaller as the chain gets longer.</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead><tr><th>Alkane</th><th>Carbons</th><th>Boiling point / °C</th><th>State at 25 °C</th></tr></thead>
+    <tbody id="bpTable"></tbody>
+  </table>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-distill">
+  <div class="crumb">Section 6</div>
+  <h1>Linking back to fractional distillation</h1>
+  <p>Fractional distillation works <strong>because</strong> different-length hydrocarbons have different boiling points. The five trends you just learned are exactly the trends down the fractionating column.</p>
+
+  <div class="card">
+    <h3>Trend down the column</h3>
+    <p style="margin-bottom:4px"><strong>Top (cool) — short chains</strong></p>
+    <ul style="margin-top:0">
+      <li>Low boiling point, very volatile, very flammable, low viscosity</li>
+      <li>Example: refinery gases, petrol</li>
+    </ul>
+    <p style="margin-bottom:4px"><strong>Bottom (hot) — long chains</strong></p>
+    <ul style="margin-top:0">
+      <li>High boiling point, not volatile, hard to ignite, very viscous</li>
+      <li>Example: fuel oil, bitumen</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <div class="label">A worked thought experiment</div>
+    Why is petrol kept in sealed containers but bitumen isn't? <strong>Petrol is volatile</strong> — it would evaporate from open containers and its vapour is flammable, so storage must be sealed. Bitumen has very long chains, very strong IMFs, very low volatility — it stays put.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Take the quiz →</button></div>
+</section>
+
+<section class="section" id="s-quiz">
+  <div class="crumb">Section 7 · quiz</div>
+  <h1>Check your understanding</h1>
+  <p>Ten questions on the trends, IMFs and boiling-point data.</p>
+  <div id="quizContainer"></div>
+  <div class="score-box" id="scoreBox" style="display:none">
+    <div class="big"><span id="scoreNum">0</span> / 10</div>
+    <div id="scoreMsg" style="margin-top:8px;opacity:0.85"></div>
+    <button class="ghost" style="margin-top:12px;background:#fff" onclick="resetQuiz()">Try again</button>
+  </div>
+  <div style="text-align:center;margin-top:12px"><button class="primary" id="submitQuiz">Submit quiz</button></div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><div></div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// Data: boiling points of first 10 unbranched alkanes
+const ALKANE_DATA = [
+  { n: 1,  name: 'methane',  bp: -162, state: 'gas' },
+  { n: 2,  name: 'ethane',   bp: -89,  state: 'gas' },
+  { n: 3,  name: 'propane',  bp: -42,  state: 'gas' },
+  { n: 4,  name: 'butane',   bp: -0.5, state: 'gas' },
+  { n: 5,  name: 'pentane',  bp: 36,   state: 'liquid' },
+  { n: 6,  name: 'hexane',   bp: 69,   state: 'liquid' },
+  { n: 7,  name: 'heptane',  bp: 98,   state: 'liquid' },
+  { n: 8,  name: 'octane',   bp: 126,  state: 'liquid' },
+  { n: 9,  name: 'nonane',   bp: 151,  state: 'liquid' },
+  { n: 10, name: 'decane',   bp: 174,  state: 'liquid' },
+];
+
+// ============== NAV ==============
+const navList = document.getElementById('navList');
+const sections = Array.from(document.querySelectorAll('.section'));
+const progressPill = document.getElementById('progressPill');
+function gotoSection(id) {
+  sections.forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const items = Array.from(navList.children);
+  items.forEach(li => li.classList.remove('active'));
+  const idx = items.findIndex(li => li.dataset.target === id);
+  if (idx >= 0) {
+    items[idx].classList.add('active');
+    for (let i = 0; i < idx; i++) items[i].classList.add('done');
+    progressPill.textContent = `Section ${idx + 1} of ${sections.length}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+navList.addEventListener('click', e => { const li = e.target.closest('li'); if (li) gotoSection(li.dataset.target); });
+document.querySelectorAll('[data-nav-next]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx < sections.length - 1) gotoSection(sections[idx + 1].id);
+}));
+document.querySelectorAll('[data-nav-prev]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx > 0) gotoSection(sections[idx - 1].id);
+}));
+
+// ============== CHAIN-LENGTH EXPLORER ==============
+const nSlider = document.getElementById('nSlider');
+const nDisplay = document.getElementById('nDisplay');
+const moleculeName = document.getElementById('moleculeName');
+const moleculeFormula = document.getElementById('moleculeFormula');
+const moleculeSvgWrap = document.getElementById('moleculeSvgWrap');
+const bpVal = document.getElementById('bpVal');
+const stateVal = document.getElementById('stateVal');
+const visVal = document.getElementById('visVal');
+const volVal = document.getElementById('volVal');
+const flamVal = document.getElementById('flamVal');
+const explorerNote = document.getElementById('explorerNote');
+
+function drawMoleculeSvg(n) {
+  // Build an SVG showing a stick chain of n carbons
+  moleculeSvgWrap.innerHTML = '';
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  const w = 60 + n * 38;
+  svg.setAttribute('viewBox', `0 0 ${w} 80`);
+  svg.setAttribute('width', '100%');
+  svg.setAttribute('height', '80');
+  svg.style.maxWidth = '420px';
+  // bonds between Cs (single bonds)
+  for (let i = 0; i < n - 1; i++) {
+    const x1 = 30 + i * 38, x2 = 30 + (i+1) * 38;
+    const line = document.createElementNS(SVG_NS, 'line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', 40);
+    line.setAttribute('x2', x2); line.setAttribute('y2', 40);
+    line.setAttribute('stroke', '#1F3864'); line.setAttribute('stroke-width', '3');
+    svg.appendChild(line);
+  }
+  // C atoms
+  for (let i = 0; i < n; i++) {
+    const cx = 30 + i * 38;
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', 40); c.setAttribute('r', 14);
+    c.setAttribute('fill', '#1F3864');
+    svg.appendChild(c);
+    const t = document.createElementNS(SVG_NS, 'text');
+    t.setAttribute('x', cx); t.setAttribute('y', 45); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '13'); t.setAttribute('font-weight', '700');
+    t.textContent = 'C';
+    svg.appendChild(t);
+  }
+  moleculeSvgWrap.appendChild(svg);
+}
+
+function describeViscosity(n) {
+  if (n <= 4) return 'gas — not relevant';
+  if (n <= 6) return 'low';
+  if (n <= 12) return 'moderate';
+  if (n <= 25) return 'high (thick)';
+  return 'very high (waxy/solid)';
+}
+function describeVolatility(n) {
+  if (n <= 4) return 'very high (gas)';
+  if (n <= 8) return 'high';
+  if (n <= 16) return 'moderate';
+  return 'low';
+}
+function describeFlammability(n) {
+  if (n <= 6) return 'very high';
+  if (n <= 12) return 'high';
+  if (n <= 20) return 'moderate';
+  return 'low';
+}
+
+function updateExplorer() {
+  const n = parseInt(nSlider.value);
+  nDisplay.textContent = n;
+  const data = ALKANE_DATA[n - 1];
+  drawMoleculeSvg(Math.min(n, 10));
+  moleculeName.textContent = data.name;
+  const hCount = 2*n + 2;
+  moleculeFormula.innerHTML = `C${n>1?'<sub>'+n+'</sub>':''}H<sub>${hCount}</sub>`;
+  bpVal.textContent = data.bp + ' °C';
+  let stateTag;
+  if (data.state === 'gas') stateTag = '<span class="state-tag gas">gas</span>';
+  else if (data.state === 'liquid') stateTag = '<span class="state-tag liq">liquid</span>';
+  else stateTag = '<span class="state-tag sol">solid</span>';
+  stateVal.innerHTML = stateTag;
+  visVal.textContent = describeViscosity(n);
+  volVal.textContent = describeVolatility(n);
+  flamVal.textContent = describeFlammability(n);
+  // contextual note
+  if (n === 1) explorerNote.textContent = 'Methane — lightest alkane. A gas at room temperature; used as natural gas for heating.';
+  else if (n <= 4) explorerNote.textContent = 'Short chain → low boiling point → gas at 25 °C. Used as fuel gases (LPG, refinery gas).';
+  else if (n <= 10) explorerNote.textContent = 'Liquid at room temperature. This range covers petrol and naphtha fractions.';
+  else explorerNote.textContent = 'Liquid at room temperature. Longer chains are found in diesel and beyond.';
+}
+nSlider.addEventListener('input', updateExplorer);
+updateExplorer();
+
+// ============== BP CHART ==============
+const bpChart = document.getElementById('bpChart');
+const W = 640, H = 320, PAD_L = 60, PAD_R = 24, PAD_T = 24, PAD_B = 50;
+const innerW = W - PAD_L - PAD_R, innerH = H - PAD_T - PAD_B;
+
+function buildChart() {
+  const bps = ALKANE_DATA.map(d => d.bp);
+  const minBP = -180, maxBP = 200;
+  const xScale = (n) => PAD_L + ((n - 1) / 9) * innerW;
+  const yScale = (bp) => PAD_T + innerH - ((bp - minBP) / (maxBP - minBP)) * innerH;
+
+  // axes
+  function addLine(x1, y1, x2, y2, stroke, sw) {
+    const l = document.createElementNS(SVG_NS, 'line');
+    l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+    l.setAttribute('stroke', stroke); l.setAttribute('stroke-width', sw); bpChart.appendChild(l);
+  }
+  function addText(x, y, text, opts={}) {
+    const t = document.createElementNS(SVG_NS, 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y);
+    if (opts.anchor) t.setAttribute('text-anchor', opts.anchor);
+    t.setAttribute('font-size', opts.size || 11);
+    t.setAttribute('fill', opts.fill || '#5B6B85');
+    if (opts.weight) t.setAttribute('font-weight', opts.weight);
+    t.textContent = text;
+    bpChart.appendChild(t);
+  }
+  // Y gridlines and labels (every 50°C)
+  for (let v = -150; v <= 200; v += 50) {
+    const y = yScale(v);
+    addLine(PAD_L, y, W - PAD_R, y, '#EEF2F8', 1);
+    addText(PAD_L - 8, y + 4, String(v), { anchor: 'end', size: 10 });
+  }
+  // X axis labels
+  for (let i = 1; i <= 10; i++) {
+    const x = xScale(i);
+    addLine(x, PAD_T + innerH, x, PAD_T + innerH + 4, '#5B6B85', 1);
+    addText(x, PAD_T + innerH + 18, String(i), { anchor: 'middle', size: 10 });
+  }
+  addText(W/2, H - 8, 'Number of carbon atoms', { anchor: 'middle', size: 11, weight: '600', fill: '#1B2745' });
+  addText(PAD_L - 40, PAD_T - 8, 'Boiling point / °C', { size: 11, weight: '600', fill: '#1B2745' });
+  // y=0 line
+  addLine(PAD_L, yScale(0), W - PAD_R, yScale(0), '#cfd6e3', 1.5);
+  addText(W - PAD_R - 4, yScale(0) - 4, '0 °C', { anchor: 'end', size: 10, fill: '#5B6B85' });
+
+  // axes box
+  addLine(PAD_L, PAD_T, PAD_L, PAD_T + innerH, '#1F3864', 1.5);
+  addLine(PAD_L, PAD_T + innerH, W - PAD_R, PAD_T + innerH, '#1F3864', 1.5);
+
+  // path
+  const pts = ALKANE_DATA.map(d => `${xScale(d.n)},${yScale(d.bp)}`).join(' ');
+  const poly = document.createElementNS(SVG_NS, 'polyline');
+  poly.setAttribute('points', pts);
+  poly.setAttribute('fill', 'none');
+  poly.setAttribute('stroke', '#2E75B6');
+  poly.setAttribute('stroke-width', '2.5');
+  bpChart.appendChild(poly);
+  // points
+  ALKANE_DATA.forEach(d => {
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('cx', xScale(d.n)); c.setAttribute('cy', yScale(d.bp));
+    c.setAttribute('r', 5);
+    c.setAttribute('fill', d.state === 'gas' ? '#2E75B6' : (d.state === 'liquid' ? '#2E7D32' : '#E65100'));
+    c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '2');
+    bpChart.appendChild(c);
+    // bp label above point
+    addText(xScale(d.n), yScale(d.bp) - 9, String(d.bp), { anchor: 'middle', size: 9, fill: '#1B2745', weight: '600' });
+  });
+  // legend
+  const lg = document.createElementNS(SVG_NS, 'g');
+  bpChart.appendChild(lg);
+  function legendDot(x, y, fill, text) {
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4); c.setAttribute('fill', fill);
+    lg.appendChild(c);
+    addText(x + 8, y + 4, text, { size: 10 });
+  }
+  legendDot(W - 200, 32, '#2E75B6', 'Gas at 25 °C');
+  legendDot(W - 110, 32, '#2E7D32', 'Liquid at 25 °C');
+}
+buildChart();
+
+// Table
+const bpTable = document.getElementById('bpTable');
+ALKANE_DATA.forEach(d => {
+  const tr = document.createElement('tr');
+  let tag = d.state === 'gas' ? '<span class="state-tag gas">gas</span>' :
+            d.state === 'liquid' ? '<span class="state-tag liq">liquid</span>' :
+            '<span class="state-tag sol">solid</span>';
+  tr.innerHTML = `<td>${d.name}</td><td>${d.n}</td><td>${d.bp}</td><td>${tag}</td>`;
+  bpTable.appendChild(tr);
+});
+
+// ============== QUIZ ==============
+const QUIZ = [
+  { q: 'As the chain length increases down the alkanes, the boiling point:',
+    options: ['Increases','Decreases','Stays the same','Changes randomly'], correct: 0,
+    why: 'Longer chains have stronger intermolecular forces, so more energy is needed to separate the molecules.' },
+  { q: 'Which property DECREASES down the homologous series?',
+    options: ['Boiling point','Viscosity','Volatility','Melting point'], correct: 2,
+    why: 'Volatility decreases as boiling point increases — long-chain molecules are harder to vaporise.' },
+  { q: 'Which intermolecular forces hold alkane molecules together?',
+    options: ['Ionic','Hydrogen bonding','Weak van der Waals forces','Strong covalent bonds'], correct: 2,
+    why: 'Alkanes are non-polar — only weak London dispersion / van der Waals forces act between molecules.' },
+  { q: 'Why does butane (C<sub>4</sub>H<sub>10</sub>) have a higher boiling point than methane (CH<sub>4</sub>)?',
+    options: ['Butane is more polar','Butane has stronger intermolecular forces because it has more electrons','Butane has stronger C–H bonds','Butane is more reactive'], correct: 1,
+    why: 'More electrons → stronger London dispersion forces → higher boiling point.' },
+  { q: 'How many alkanes from C<sub>1</sub> to C<sub>4</sub> are gases at 25 °C?',
+    options: ['1','2','3','4'], correct: 3,
+    why: 'All of C₁ (methane), C₂ (ethane), C₃ (propane) and C₄ (butane) are gases at 25 °C.' },
+  { q: 'Which best explains why petrol must be stored in sealed containers but bitumen does not?',
+    options: ['Petrol is heavier','Petrol is more volatile and the vapour is flammable','Bitumen is dangerous','Both — neither needs sealing'], correct: 1,
+    why: 'Petrol\'s short chains evaporate easily and the vapour is flammable — sealing prevents evaporation and fire risk.' },
+  { q: 'A candle is solid wax (chain length ≈ C<sub>25</sub>). Why is it solid at room temperature?',
+    options: ['Its molecules have ionic bonds','Long chains → very strong intermolecular forces → high melting point','It has been compressed','It contains oxygen'], correct: 1,
+    why: 'Very long chains → very strong intermolecular forces → the substance is solid at 25 °C and melts on heating.' },
+  { q: 'When an alkane boils, what is being overcome?',
+    options: ['The covalent C–H bonds','The covalent C–C bonds','The intermolecular forces between molecules','Nothing — boiling is a chemical change'], correct: 2,
+    why: 'Boiling is a physical change — only the weak forces between molecules are broken, not the strong covalent bonds within them.' },
+  { q: 'Which fraction from the fractionating column would have the LOWEST viscosity?',
+    options: ['Bitumen','Fuel oil','Diesel','Refinery gases'], correct: 3,
+    why: 'Refinery gases have the shortest chains and the weakest intermolecular forces → lowest viscosity.' },
+  { q: 'Hexane (C<sub>6</sub>H<sub>14</sub>) boils at 69 °C. What is the most reasonable prediction for the boiling point of heptane (C<sub>7</sub>H<sub>16</sub>)?',
+    options: ['About −10 °C','About 35 °C','About 95 °C','About 200 °C'], correct: 2,
+    why: 'Each extra –CH₂– adds roughly 25–30 °C. 69 + ~30 ≈ 98 — actual is 98 °C.' },
+];
+
+const quizContainer = document.getElementById('quizContainer');
+const userAnswers = QUIZ.map(() => null);
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  QUIZ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${QUIZ.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options"></div>
+      <div class="feedback"></div>`;
+    const opts = card.querySelector('.options');
+    q.options.forEach((o, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'option'; btn.innerHTML = o;
+      btn.addEventListener('click', () => selectOption(i, j, card));
+      opts.appendChild(btn);
+    });
+    quizContainer.appendChild(card);
+  });
+}
+function selectOption(qi, oi, card) {
+  if (card.dataset.locked === 'true') return;
+  userAnswers[qi] = oi;
+  card.querySelectorAll('.option').forEach((b, idx) => b.classList.toggle('selected', idx === oi));
+}
+function submitQuiz() {
+  let score = 0;
+  document.querySelectorAll('.quiz-q').forEach((card, i) => {
+    card.dataset.locked = 'true';
+    const opts = card.querySelectorAll('.option');
+    const correct = QUIZ[i].correct, chosen = userAnswers[i];
+    opts.forEach((b, j) => {
+      b.classList.add('locked'); b.classList.remove('selected');
+      if (j === correct) b.classList.add('correct');
+      else if (j === chosen) b.classList.add('wrong');
+    });
+    const fb = card.querySelector('.feedback');
+    if (chosen === correct) { score++; fb.classList.add('show','right'); fb.innerHTML = '<strong>Correct.</strong> ' + QUIZ[i].why; }
+    else if (chosen === null) { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not attempted.</strong> ' + QUIZ[i].why; }
+    else { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not quite.</strong> ' + QUIZ[i].why; }
+  });
+  document.getElementById('scoreBox').style.display = 'block';
+  document.getElementById('scoreNum').textContent = score;
+  let msg = '';
+  if (score === 10) msg = 'Perfect — you understand the trends and the underlying physics.';
+  else if (score >= 8) msg = 'Strong understanding — read the feedback on any you missed.';
+  else if (score >= 6) msg = 'Solid. Revisit the chain-length explorer for a feel of the trends.';
+  else msg = 'Re-read the trends and intermolecular forces sections before retrying.';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('submitQuiz').disabled = true;
+}
+function resetQuiz() {
+  for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+  document.getElementById('scoreBox').style.display = 'none';
+  document.getElementById('submitQuiz').disabled = false;
+  renderQuiz();
+}
+document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+renderQuiz();
+</script>
+</body>
+</html>

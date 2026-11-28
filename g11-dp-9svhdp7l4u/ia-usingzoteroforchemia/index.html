@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referencing with Zotero - IB Chemistry IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    background: #F7F8FA;
+    color: #1E293B;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 740px; margin: 0 auto; padding-bottom: 48px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(145deg, #0F172A 0%, #1E293B 60%, #334155 100%);
+    padding: 36px 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -24px; left: 60px;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.025);
+  }
+  .header-label {
+    font-size: 11px; font-weight: 700; color: #64748B;
+    letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: #F1F5F9; font-size: 28px; font-weight: 800;
+    line-height: 1.15; letter-spacing: -0.5px;
+  }
+  .header p {
+    margin-top: 10px; color: #94A3B8; font-size: 13px; line-height: 1.6;
+  }
+
+  /* Nav pills */
+  .nav { padding: 18px 18px 0; display: flex; gap: 7px; flex-wrap: wrap; }
+  .nav-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 20px; border: none;
+    background: #fff; color: #64748B; font-weight: 600; font-size: 11px;
+    cursor: pointer; transition: all 0.18s; font-family: inherit;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .nav-pill:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .nav-pill.active { color: #fff; }
+  .nav-pill .pill-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; flex-shrink: 0;
+  }
+
+  /* Content area */
+  .content-wrap { padding: 20px 18px; }
+  .content-card {
+    background: #fff; border-radius: 14px; padding: 26px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #E8ECF0;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 20px; font-weight: 700; color: #0F172A;
+  }
+
+  /* Section content */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  p.body { font-size: 14.5px; line-height: 1.75; color: #334155; margin-bottom: 16px; }
+
+  /* Expandable box */
+  .expand-box {
+    border-radius: 10px; padding: 14px 18px; cursor: pointer;
+    margin-bottom: 16px; transition: all 0.2s; user-select: none;
+  }
+  .expand-header {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .expand-header span:first-child { font-weight: 700; font-size: 14px; }
+  .expand-arrow { font-size: 16px; transition: transform 0.25s; }
+  .expand-arrow.open { transform: rotate(180deg); }
+  .expand-body {
+    display: none; margin-top: 12px; font-size: 13px; line-height: 1.75;
+  }
+  .expand-body.open { display: block; }
+
+  /* Info cards grid */
+  .info-grid { display: grid; gap: 10px; }
+  .info-card {
+    background: #F1F5F9; border-radius: 8px; padding: 12px 16px;
+  }
+  .info-card .label { font-weight: 700; font-size: 13px; }
+  .info-card .desc { color: #475569; font-size: 13px; }
+
+  /* Steps */
+  .steps { display: grid; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step-num {
+    min-width: 36px; height: 36px; border-radius: 50%;
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; flex-shrink: 0;
+  }
+  .step-text { font-weight: 600; color: #1E293B; font-size: 14px; }
+  .step-note { color: #64748B; font-size: 13px; margin-top: 4px; }
+
+  /* Tip box */
+  .tip-box {
+    border-radius: 10px; padding: 14px 16px; margin-top: 16px; font-size: 13px;
+  }
+
+  /* Tab buttons */
+  .tab-row { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 14px; border-radius: 20px; border: none;
+    font-weight: 600; font-size: 12px; cursor: pointer;
+    transition: all 0.18s; font-family: inherit;
+  }
+
+  /* Method content */
+  .method-box { border-radius: 12px; padding: 18px; }
+  .method-box h4 { margin: 0 0 12px; font-size: 15px; }
+
+  /* Action cards */
+  .action-card { border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .action-card .action-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .action-card .action-how,
+  .action-card .action-why {
+    font-size: 13px; line-height: 1.6;
+  }
+
+  /* Checklist */
+  .checklist-progress {
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .progress-text .main { font-weight: 700; font-size: 15px; }
+  .progress-text .sub { font-size: 12px; }
+  .check-item {
+    display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+    border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px;
+    margin-bottom: 6px; transition: all 0.2s; user-select: none;
+  }
+  .check-item.checked { background: #F0FDF4; border-color: #86EFAC; }
+  .check-item input { margin-top: 2px; accent-color: #7C3AED; width: 16px; height: 16px; flex-shrink: 0; }
+  .check-item span { font-size: 13px; line-height: 1.5; transition: all 0.2s; }
+  .check-item.checked span { color: #166534; text-decoration: line-through; }
+
+  /* Mistake items */
+  .mistake-item {
+    border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden;
+    margin-bottom: 6px; transition: all 0.2s;
+  }
+  .mistake-item.open { border-color: #FCA5A5; }
+  .mistake-header {
+    padding: 12px 14px; cursor: pointer; display: flex;
+    justify-content: space-between; align-items: center;
+    transition: background 0.2s;
+  }
+  .mistake-item.open .mistake-header { background: #FEF2F2; }
+  .mistake-header-left { display: flex; gap: 10px; align-items: center; }
+  .mistake-x { color: #DC2626; font-weight: 800; font-size: 16px; }
+  .mistake-title { font-size: 13px; font-weight: 600; color: #1E293B; }
+  .mistake-body {
+    display: none; padding: 0 14px 14px; font-size: 13px;
+    color: #64748B; line-height: 1.7;
+  }
+  .mistake-item.open .mistake-body { display: block; }
+
+  /* Style comparison */
+  .style-example-label {
+    font-size: 12px; font-weight: 700; margin-bottom: 4px;
+  }
+  .style-example-box {
+    background: #fff; border-radius: 6px; padding: 8px 12px;
+    font-family: Georgia, serif; margin-bottom: 12px;
+  }
+
+  /* Footer nav */
+  .footer-nav {
+    display: flex; justify-content: space-between; padding: 0 18px; margin-top: 4px;
+  }
+  .footer-nav button {
+    padding: 10px 20px; border-radius: 10px; font-weight: 600;
+    font-size: 13px; cursor: pointer; transition: all 0.18s; font-family: inherit;
+  }
+  .btn-prev {
+    border: 1px solid #E2E8F0; background: #fff; color: #475569;
+  }
+  .btn-prev:disabled { background: #F8FAFC; color: #CBD5E1; cursor: default; }
+  .btn-next {
+    border: none; color: #fff;
+  }
+  .btn-next:disabled { background: #E2E8F0 !important; cursor: default; box-shadow: none !important; }
+
+  .footer-text {
+    text-align: center; padding: 28px 18px 0;
+    font-size: 11px; color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-label">IB Chemistry IA</div>
+    <h1>Referencing with Zotero</h1>
+    <p>A step-by-step guide to citing sources properly in your Internal Assessment.<br>No more formatting headaches. No more missing references.</p>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav" id="nav"></div>
+
+  <!-- Content -->
+  <div class="content-wrap">
+    <div class="content-card">
+      <div class="section-header">
+        <div class="section-icon" id="sectionIcon"></div>
+        <div class="section-title" id="sectionTitle"></div>
+      </div>
+      <div id="sectionsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Footer nav -->
+  <div class="footer-nav">
+    <button class="btn-prev" id="btnPrev" onclick="navigate(-1)">&larr; Previous</button>
+    <button class="btn-next" id="btnNext" onclick="navigate(1)">Next &rarr;</button>
+  </div>
+
+  <div class="footer-text">Created for IB Chemistry IA students. Zotero is free at zotero.org</div>
+</div>
+
+<script>
+const sections = [
+  { id:"why", icon:"?", title:"Why Reference?", color:"#E8443A" },
+  { id:"install", icon:"1", title:"Install Zotero", color:"#2D7DD2" },
+  { id:"connector", icon:"2", title:"Browser Connector", color:"#3BCEAC" },
+  { id:"collect", icon:"3", title:"Collect Sources", color:"#F97316" },
+  { id:"organize", icon:"4", title:"Organize Your Library", color:"#8B5CF6" },
+  { id:"cite", icon:"5", title:"Insert Citations", color:"#059669" },
+  { id:"bibliography", icon:"6", title:"Generate Bibliography", color:"#DC2626" },
+  { id:"style", icon:"7", title:"Citation Styles for IB", color:"#0891B2" },
+  { id:"checklist", icon:"\u2713", title:"IA Referencing Checklist", color:"#7C3AED" },
+  { id:"mistakes", icon:"!", title:"Common Mistakes", color:"#B91C1C" },
+];
+
+let activeIdx = 0;
+
+// Build nav
+const navEl = document.getElementById('nav');
+sections.forEach((s,i) => {
+  const btn = document.createElement('button');
+  btn.className = 'nav-pill';
+  btn.dataset.idx = i;
+  btn.innerHTML = `<span class="pill-num" style="background:${s.color}18;color:${s.color}">${s.icon}</span>${s.title}`;
+  btn.onclick = () => goTo(i);
+  navEl.appendChild(btn);
+});
+
+// Build section HTML
+const container = document.getElementById('sectionsContainer');
+
+function buildSections() {
+  let html = '';
+
+  // WHY
+  html += `<div class="section" data-section="why">
+    <p class="body">Referencing is not optional in your Chemistry IA. The IB treats missing or improper references as a potential case of <strong>academic malpractice</strong>, which can result in penalties from the IB Final Award Committee.</p>
+    <div class="expand-box" style="background:#FEF3C7;border:2px solid #F59E0B;" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <span style="color:#92400E">What the IB Says (click to expand)</span>
+        <span class="expand-arrow" style="color:#92400E">\u25BC</span>
+      </div>
+      <div class="expand-body" style="color:#78350F;font-style:italic">
+        "A candidate's failure to acknowledge a source will be investigated by the IB as a potential breach of regulations that may result in a penalty imposed by the IB Final Award Committee."
+        <br><br>
+        The IB requires, at minimum: <strong>author name, date of publication, title of source, and page numbers</strong> where applicable. Electronic sources must include the date of access.
+        <br><br>
+        The IB does not prescribe a specific citation style, but you must use one consistently.
+      </div>
+    </div>
+    <h4 style="font-size:15px;color:#1E293B;margin-bottom:10px">Why use a reference manager instead of doing it manually?</h4>
+    <div class="info-grid">
+      <div class="info-card"><span class="label" style="color:#E8443A">Speed</span> <span class="desc">One click saves a source with all its details (author, year, title, DOI). No more typing out references by hand.</span></div>
+      <div class="info-card"><span class="label" style="color:#E8443A">Consistency</span> <span class="desc">Zotero formats every reference in the same style automatically. No more mixing APA with MLA by accident.</span></div>
+      <div class="info-card"><span class="label" style="color:#E8443A">In-text citations</span> <span class="desc">Zotero inserts formatted in-text citations directly into your Word document as you write.</span></div>
+      <div class="info-card"><span class="label" style="color:#E8443A">Auto-bibliography</span> <span class="desc">One click generates your entire bibliography at the end of your IA. Add or remove sources and it updates itself.</span></div>
+      <div class="info-card"><span class="label" style="color:#E8443A">Free</span> <span class="desc">Zotero is completely free, open-source, and works on Windows, Mac, and Linux. No subscription, no trial period.</span></div>
+    </div>
+    <h4 style="font-size:15px;color:#1E293B;margin:18px 0 10px">What counts as a source you need to cite?</h4>
+    <div class="info-grid">
+      <div class="info-card"><span class="label" style="color:#0F172A">Must cite</span> <span class="desc">Journal articles, textbooks (including Brown & Ford, Pearson, Oxford), websites you took information from, published data tables or values, procedures you adapted from another source, images or diagrams you did not create.</span></div>
+      <div class="info-card"><span class="label" style="color:#0F172A">Do NOT need to cite</span> <span class="desc">The IB Chemistry Data Booklet (it is provided by the IB as part of the exam, not an external source), your own raw data, your own calculations, general knowledge that any chemist would know (e.g., water boils at 100 degrees C at 1 atm).</span></div>
+      <div class="info-card"><span class="label" style="color:#0F172A">How many sources?</span> <span class="desc">There is no fixed number, but a typical strong IA uses 5 to 15 sources. You need enough to support your background theory, justify your methodology, and compare your results to published values. Quality matters more than quantity.</span></div>
+    </div>
+  </div>`;
+
+  // INSTALL
+  html += `<div class="section" data-section="install">
+    <div class="steps">
+      ${[
+        ["Go to zotero.org and click the download button.","Zotero automatically detects your operating system (Windows, Mac, or Linux)."],
+        ["Run the installer and follow the prompts.","Accept default settings. The installation takes about 2 minutes."],
+        ["Open Zotero after installation.","You will see three panels: library folders (left), items list (centre), item details (right)."],
+        ["Create a free Zotero account (optional but recommended).","Go to zotero.org/user/register. This lets you sync your library across devices and back up your references online."],
+        ["The Word plugin installs automatically.","When you open Microsoft Word after installing Zotero, you should see a 'Zotero' tab in the ribbon at the top. If it does not appear, restart Word and Zotero. For Google Docs, the Zotero Connector extension handles this instead."],
+      ].map((s,i) => `<div class="step"><div class="step-num" style="background:#2D7DD2">${i+1}</div><div><div class="step-text">${s[0]}</div><div class="step-note">${s[1]}</div></div></div>`).join('')}
+    </div>
+    <div class="tip-box" style="background:#EFF6FF;color:#1E40AF">
+      <strong>Tip:</strong> If the Word plugin does not show up, open Zotero, go to <strong>Edit &gt; Settings &gt; Cite &gt; Word Processors</strong> and click "Reinstall Microsoft Word Add-in".
+    </div>
+  </div>`;
+
+  // CONNECTOR
+  html += `<div class="section" data-section="connector">
+    <p class="body">The Zotero Connector is a browser extension that lets you save sources directly from websites with one click. This is how you will collect most of your IA references.</p>
+    <div class="steps">
+      ${[
+        ["Go to zotero.org/download","Scroll down to find the Connector section."],
+        ["Click 'Install Connector' for your browser.","Works with Chrome, Firefox, Edge, and Safari. Chrome is recommended."],
+        ["Confirm the installation when your browser asks.","You will see a small Zotero icon appear in your browser toolbar (top right area)."],
+        ["Test it: go to any journal article page and click the icon.","The icon changes shape depending on the source type: a page icon for articles, a book icon for books, a folder icon when multiple items are detected."],
+      ].map((s,i) => `<div class="step"><div class="step-num" style="background:#3BCEAC">${i+1}</div><div><div class="step-text">${s[0]}</div><div class="step-note">${s[1]}</div></div></div>`).join('')}
+    </div>
+    <div class="tip-box" style="background:#ECFDF5;color:#065F46">
+      <strong>Important:</strong> Zotero (the desktop app) must be open for the Connector to save items to your library. If Zotero is closed, the Connector will not work.
+    </div>
+  </div>`;
+
+  // COLLECT
+  const methods = [
+    { title:"From a Website (Connector)", steps:[
+      "Open Zotero on your computer.",
+      "Navigate to the journal article, textbook page, or website in your browser.",
+      "Click the Zotero Connector icon in the browser toolbar.",
+      "Zotero saves the reference automatically (author, title, year, journal, DOI, and often the PDF).",
+      "Check the saved item in Zotero: click on it and review the metadata in the right panel."
+    ], tip:"For best metadata quality, save from the publisher's website (e.g., ScienceDirect, PubMed, ACS Publications) rather than Google Scholar." },
+    { title:"From Google Scholar", steps:[
+      "Search for your source on Google Scholar (scholar.google.com).",
+      "<strong>Method A (Connector):</strong> If the Zotero Connector is installed, you will see a folder icon in the browser toolbar. Click it, tick the items you want, and click OK. Zotero saves them directly.",
+      "<strong>Method B (Cite button):</strong> Under each Google Scholar result, click the quotation mark icon (\u201cCite\u201d). At the bottom of the pop-up, you will see links for BibTeX, EndNote, RefMan, and RefWorks.",
+      "Click <strong>BibTeX</strong>. A page of text appears. Press Ctrl+A (select all), then Ctrl+C (copy).",
+      "Open Zotero. Go to <strong>File &gt; Import from Clipboard</strong>. Zotero creates the reference automatically.",
+      "Alternatively, click <strong>EndNote</strong> instead of BibTeX. A small .enw file downloads. Double-click it and Zotero imports it. (If it does not open in Zotero, go to Zotero &gt; Edit &gt; Settings &gt; General and make sure 'Use Zotero for downloaded RIS/Refer files' is ticked. In the Connector preferences, check that 'Automatically import BibTeX/RIS/Refer files' is also enabled.)",
+      "Always verify the saved metadata (author names, year, journal title) as Google Scholar data can be incomplete."
+    ], tip:"Method A (Connector) is fastest, but Method B (BibTeX/EndNote) is more reliable when the Connector does not detect the source correctly, or when you are saving many items and Google blocks the Connector." },
+    { title:"Using a DOI or ISBN", steps:[
+      "In Zotero, click the magic wand icon in the toolbar (Add Item by Identifier).",
+      "Type or paste the DOI (for articles) or ISBN (for books).",
+      "Press Enter. Zotero fetches all the metadata automatically.",
+      "This is the most reliable method for getting accurate citation data."
+    ], tip:"You can find the DOI on the first page of most journal articles, usually near the copyright information." },
+    { title:"Manual Entry", steps:[
+      "In Zotero, click the green '+' button at the top.",
+      "Select the item type (Journal Article, Book, Web Page, etc.).",
+      "Fill in the fields manually: author, title, year, journal/publisher, pages, URL.",
+      "Use this only as a last resort when no digital source is available."
+    ], tip:"For your IB IA, common manual entries include: your textbook (Brown & Ford), lab equipment manuals, and teacher-provided handouts." },
+    { title:"Drag-and-Drop PDF", steps:[
+      "If you already have a PDF saved on your computer, simply drag it into the Zotero window.",
+      "Zotero will attempt to retrieve the metadata (author, title, year, journal) automatically using the PDF's embedded DOI.",
+      "If metadata is found, the PDF becomes an attachment under a properly formatted reference. Check the details in the right panel.",
+      "If metadata is NOT found, the PDF appears as a standalone attachment. Right-click it, choose <strong>Create Parent Item</strong>, and enter a DOI or ISBN. If you do not have one, click <strong>Manual Entry</strong> and type the details yourself."
+    ], tip:"This works best with published journal articles. PDFs of textbook chapters or scanned handouts usually will not have retrievable metadata, so you will need to enter the details manually." },
+  ];
+  html += `<div class="section" data-section="collect">
+    <div class="tab-row" id="collectTabs">
+      ${methods.map((m,i) => `<button class="tab-btn" data-method="${i}" onclick="switchMethod(${i})" style="background:${i===0?'#F97316':'#FFF7ED'};color:${i===0?'#fff':'#9A3412'}">${m.title}</button>`).join('')}
+    </div>
+    ${methods.map((m,i) => `<div class="method-box method-content" data-method="${i}" style="background:#FFF7ED;display:${i===0?'block':'none'}">
+      <h4 style="color:#9A3412">${m.title}</h4>
+      <div class="steps">
+        ${m.steps.map((s,j) => `<div class="step"><span class="step-num" style="background:#F97316;min-width:24px;height:24px;font-size:12px">${j+1}</span><span style="font-size:13px;color:#431407;line-height:1.6">${s}</span></div>`).join('')}
+      </div>
+      <div style="background:#FFEDD5;border-radius:8px;padding:10px 14px;margin-top:14px;font-size:12px;color:#7C2D12"><strong>Tip:</strong> ${m.tip}</div>
+    </div>`).join('')}
+  </div>`;
+
+  // ORGANIZE
+  html += `<div class="section" data-section="organize">
+    <p class="body">Before you start writing your IA, organize your Zotero library so you can find your sources quickly.</p>
+    ${[
+      { action:"Create a Collection", how:"Right-click 'My Library' in the left panel and select 'New Collection'. Name it something like 'Chemistry IA' or your specific topic.", why:"Keeps your IA sources separate from anything else you save." },
+      { action:"Check every saved item", how:"Click each item and review the right panel. Make sure author names, year, title, and journal are correct.", why:"Zotero is only as good as the data it captures. Google Scholar and some websites provide incomplete or incorrect metadata." },
+      { action:"Add missing info", how:"Click on any field in the right panel to edit it. Common missing fields: page numbers, volume, issue, DOI, access date for websites.", why:"Your bibliography will have gaps if the metadata is incomplete." },
+      { action:"Use Tags (optional)", how:"In the right panel, scroll to 'Tags' and add keywords like 'background theory', 'methodology', 'data comparison'.", why:"Helps you find the right source when writing different sections of your IA." },
+    ].map(a => `<div class="action-card" style="background:#F5F3FF">
+      <div class="action-title" style="color:#6D28D9">${a.action}</div>
+      <div class="action-how" style="color:#334155"><strong>How:</strong> ${a.how}</div>
+      <div class="action-why" style="color:#64748B;margin-top:4px"><strong>Why:</strong> ${a.why}</div>
+    </div>`).join('')}
+  </div>`;
+
+  // CITE
+  html += `<div class="section" data-section="cite">
+    <p class="body">This is where Zotero saves you the most time. Instead of typing "(Smith, 2020)" and hoping you format it right, Zotero does it for you.</p>
+    <div class="steps">
+      ${[
+        ["Open your IA in Microsoft Word and make sure Zotero is running.","Both must be open at the same time."],
+        ["Place your cursor where you want the in-text citation.","For example, after a sentence like: 'The rate of reaction increases with temperature.'"],
+        ["Click the Zotero tab in Word, then click 'Add/Edit Citation'.","The first time you do this, Zotero asks you to choose a citation style. Pick one (see Section 7 below)."],
+        ["A red search bar appears. Type the author name, title, or year.","Matching items from your library appear below the search bar."],
+        ["Click on the correct source. Press Enter.","Zotero inserts a formatted in-text citation at your cursor position, e.g., (Brown &amp; Ford, 2014)."],
+        ["To add a page number, click on the citation bubble before pressing Enter.","A small box appears where you can add the page number."],
+        ["To cite multiple sources in one place, keep searching and selecting before pressing Enter.","Zotero combines them, e.g., (Brown &amp; Ford, 2014; Smith et al., 2019)."],
+      ].map((s,i) => `<div class="step"><div class="step-num" style="background:#059669">${i+1}</div><div><div class="step-text">${s[0]}</div><div class="step-note">${s[1]}</div></div></div>`).join('')}
+    </div>
+    <div class="tip-box" style="background:#ECFDF5;color:#065F46">
+      <strong>Google Docs users:</strong> Zotero also works with Google Docs through the Connector extension. The workflow is the same: Zotero tab appears in Google Docs once the Connector is installed.
+    </div>
+    <div class="tip-box" style="background:#FEF2F2;color:#991B1B;margin-top:8px">
+      <strong>Warning: Do NOT click 'Unlink Citations'</strong> unless you are making a final copy for submission and you understand this is permanent. Unlinking converts all Zotero citations to plain text. You will no longer be able to update, change style, or add new citations through Zotero. Always save a backup copy of your document with linked citations before unlinking.
+    </div>
+  </div>`;
+
+  // BIBLIOGRAPHY
+  html += `<div class="section" data-section="bibliography">
+    <p class="body">After you have inserted all your in-text citations, generating the bibliography takes about 5 seconds.</p>
+    <div class="steps">
+      ${[
+        ["Scroll to the end of your IA document.","The bibliography goes at the very end, after your Evaluation section and before any Appendices."],
+        ["Add a heading: 'References' or 'Bibliography'.","Either term is acceptable for the IB."],
+        ["Place your cursor below the heading.","This is where the bibliography will be inserted."],
+        ["Click the Zotero tab, then 'Add/Edit Bibliography'.","Zotero automatically generates a formatted reference list of every source you cited in the document."],
+        ["If you add more citations later, the bibliography updates automatically.","You do not need to re-insert it. If it does not update, click 'Refresh' in the Zotero tab."],
+      ].map((s,i) => `<div class="step"><div class="step-num" style="background:#DC2626">${i+1}</div><div><div class="step-text">${s[0]}</div><div class="step-note">${s[1]}</div></div></div>`).join('')}
+    </div>
+    <div class="tip-box" style="background:#FEF2F2;color:#991B1B">
+      <strong>Final step before submission:</strong> Always proofread the generated bibliography. Zotero is very accurate, but it relies on the metadata you saved. If author names or dates were wrong in Zotero, they will be wrong in your bibliography too.
+    </div>
+  </div>`;
+
+  // STYLE
+  const styles = [
+    { name:"APA 7th Edition", intext:"(Brown & Ford, 2014)", bib:"Brown, C., & Ford, M. (2014). <em>Higher Level Chemistry: For the IB Diploma</em> (2nd ed.). Pearson.", verdict:"Most commonly used for IB Chemistry IAs. Familiar, clean, and widely accepted. Recommended as your default choice.", zotero:"American Psychological Association 7th edition" },
+    { name:"ACS (American Chemical Society)", intext:"(1) or superscript: \u00B9", bib:"Brown, C.; Ford, M. <em>Higher Level Chemistry: For the IB Diploma</em>, 2nd ed.; Pearson, 2014.", verdict:"The standard in professional chemistry. Uses numbered references. A strong choice if you want your IA to look like a real chemistry paper.", zotero:"American Chemical Society" },
+    { name:"MLA 9th Edition", intext:"(Brown and Ford 45)", bib:'Brown, Catrin, and Mike Ford. <em>Higher Level Chemistry: For the IB Diploma</em>. 2nd ed., Pearson, 2014.', verdict:"More common in humanities. Acceptable for IB but less conventional for a science paper.", zotero:"Modern Language Association 9th edition" },
+  ];
+  html += `<div class="section" data-section="style">
+    <p class="body">The IB does not prescribe a specific citation style. You can use any standard style, but you must use it <strong>consistently throughout your entire IA</strong>. Here are three styles that work for Chemistry:</p>
+    <div class="tab-row" id="styleTabs">
+      ${styles.map((s,i) => `<button class="tab-btn" data-style="${i}" onclick="switchStyle(${i})" style="background:${i===0?'#0891B2':'#ECFEFF'};color:${i===0?'#fff':'#155E75'}">${s.name}</button>`).join('')}
+    </div>
+    ${styles.map((s,i) => `<div class="method-box style-content" data-style="${i}" style="background:#ECFEFF;display:${i===0?'block':'none'}">
+      <div class="style-example-label" style="color:#0E7490">IN-TEXT CITATION LOOKS LIKE:</div>
+      <div class="style-example-box" style="font-size:14px;color:#164E63">${s.intext}</div>
+      <div class="style-example-label" style="color:#0E7490">BIBLIOGRAPHY ENTRY LOOKS LIKE:</div>
+      <div class="style-example-box" style="font-size:13px;color:#164E63;line-height:1.6">${s.bib}</div>
+      <div style="font-size:13px;color:#155E75;line-height:1.6;margin-bottom:12px">${s.verdict}</div>
+      <div style="background:#CFFAFE;border-radius:8px;padding:10px 14px;font-size:12px;color:#164E63">
+        <strong>In Zotero:</strong> To set this style, go to the Zotero tab in Word, click 'Document Preferences', and search for "<strong>${s.zotero}</strong>".
+      </div>
+      <div style="background:#E0F2FE;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:12px;color:#0C4A6E">
+        <strong>Style not listed?</strong> In Zotero, go to Edit &gt; Settings &gt; Cite. Click 'Get additional styles' and search the Zotero Style Repository (over 9,000 styles available). Click the style name to install it.
+      </div>
+    </div>`).join('')}
+  </div>`;
+
+  // CHECKLIST
+  const checkItems = [
+    "Every claim from an external source in my Background/Context section has an in-text citation.",
+    "Any methodology I adapted from another source is cited.",
+    "Chemical equations or formulas taken from a source are cited.",
+    "Published/literature values used for comparison in my Conclusion are cited with their source.",
+    "Any images, graphs, or diagrams I did not create myself are cited with the source.",
+    "I used the same citation style consistently throughout the entire IA (not mixing APA, MLA, etc.).",
+    "My bibliography at the end lists every source I cited in the text (and no sources I did not cite).",
+    "Each bibliography entry includes at minimum: author, date, title, and source/publisher.",
+    "Any web sources include the URL and the date I accessed them.",
+    "My IB textbook (if used) is cited and included in the bibliography.",
+    "I have NOT cited the IB Chemistry Data Booklet (it does not need citing as it is provided by the IB).",
+    "I have not copied any text without quotation marks and a citation.",
+    "I have proofread the bibliography for obvious errors (wrong years, misspelled names, broken URLs).",
+    "I have saved a backup copy of my IA with Zotero citations still linked before doing any final edits.",
+  ];
+  html += `<div class="section" data-section="checklist">
+    <p class="body">Use this checklist before submitting your IA. Tick each item when you have confirmed it.</p>
+    <div class="checklist-progress" style="background:#F5F3FF">
+      <svg width="54" height="54" viewBox="0 0 54 54" id="progressRing">
+        <circle cx="27" cy="27" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/>
+        <circle cx="27" cy="27" r="22" fill="none" stroke="#7C3AED" stroke-width="5"
+          stroke-dasharray="0 138.2" stroke-linecap="round" transform="rotate(-90 27 27)"
+          id="progressArc" style="transition:stroke-dasharray 0.4s"/>
+      </svg>
+      <div class="progress-text">
+        <div class="main" style="color:#5B21B6" id="progressMain">0/${checkItems.length} Complete</div>
+        <div class="sub" style="color:#7C3AED" id="progressSub">Keep going through the checklist.</div>
+      </div>
+    </div>
+    <div id="checklistItems">
+      ${checkItems.map((c,i) => `<label class="check-item" onclick="event.stopPropagation()">
+        <input type="checkbox" data-check="${i}" onchange="updateChecklist()">
+        <span>${c}</span>
+      </label>`).join('')}
+    </div>
+  </div>`;
+
+  // MISTAKES
+  const mistakes = [
+    ["Using sources in the background but not citing them","Every sentence that contains information from a textbook, article, or website needs an in-text citation. Even if you paraphrase in your own words, the idea still came from somewhere. If you write 'The rate of reaction is proportional to concentration' based on your textbook, cite it."],
+    ["Citing in the background but nowhere else","You should also cite in your Conclusion (when comparing to literature values or published data) and potentially in your Methodology (if you adapted a procedure from somewhere). Referencing is not just a background section activity."],
+    ["Inconsistent citation style","Mixing styles (e.g., some citations in APA, some in MLA, some with no format at all) tells the examiner you were not careful. Pick one style and stick to it. Zotero handles this for you automatically if you set the style once."],
+    ["Bibliography does not match in-text citations","Every in-text citation must have a corresponding bibliography entry, and vice versa. Zotero prevents this problem automatically, but if you manually add or remove references, check for mismatches."],
+    ["Missing access dates for websites","If you cite a website, the IB requires you to include the date you accessed it. Zotero saves this automatically when you use the Connector."],
+    ["Citing Wikipedia as a primary source","Wikipedia is not considered a reliable academic source. Use it to find the original sources listed at the bottom of Wikipedia articles, then cite those original sources instead."],
+    ["Copy-pasting text without quotation marks","If you use someone's exact words, you must put them in quotation marks and cite the source. Simply rearranging a few words is not paraphrasing. The IB takes this very seriously."],
+    ["Not citing your textbook","Many students forget that Brown & Ford or the Pearson/Oxford IB Chemistry textbook is a source too. If you used information from your textbook, cite it."],
+    ["Clicking 'Unlink Citations' too early","The Unlink Citations button in the Zotero Word tab permanently converts all your Zotero citations into plain text. After unlinking, you cannot change citation style, add new sources through Zotero, or fix errors automatically. Only unlink as the very last step, and always keep a backup with citations still linked."],
+    ["Using only websites, no journal articles or books","An IA that cites nothing but websites looks under-researched. Include at least your textbook and, where possible, one or two peer-reviewed journal articles or published chemistry resources. Google Scholar is an easy way to find relevant articles."],
+  ];
+  html += `<div class="section" data-section="mistakes">
+    <p class="body">These are the referencing mistakes seen most frequently in IB Chemistry IAs. Avoid all of them.</p>
+    ${mistakes.map((m,i) => `<div class="mistake-item" data-mistake="${i}" onclick="toggleMistake(${i})">
+      <div class="mistake-header">
+        <div class="mistake-header-left">
+          <span class="mistake-x">\u2717</span>
+          <span class="mistake-title">${m[0]}</span>
+        </div>
+        <span class="expand-arrow" style="color:#94A3B8">\u25BC</span>
+      </div>
+      <div class="mistake-body">${m[1]}</div>
+    </div>`).join('')}
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+buildSections();
+
+function goTo(idx) {
+  activeIdx = idx;
+  render();
+}
+function navigate(dir) {
+  const next = activeIdx + dir;
+  if (next >= 0 && next < sections.length) goTo(next);
+}
+
+function render() {
+  const s = sections[activeIdx];
+  // Nav
+  document.querySelectorAll('.nav-pill').forEach((btn,i) => {
+    if (i === activeIdx) {
+      btn.classList.add('active');
+      btn.style.background = s.color;
+      btn.style.color = '#fff';
+      btn.style.boxShadow = `0 2px 8px ${s.color}33`;
+      btn.querySelector('.pill-num').style.background = 'rgba(255,255,255,0.25)';
+      btn.querySelector('.pill-num').style.color = '#fff';
+    } else {
+      btn.classList.remove('active');
+      btn.style.background = '#fff';
+      btn.style.color = '#64748B';
+      btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+      const si = sections[i];
+      btn.querySelector('.pill-num').style.background = si.color + '18';
+      btn.querySelector('.pill-num').style.color = si.color;
+    }
+  });
+  // Section icon & title
+  document.getElementById('sectionIcon').style.background = s.color + '15';
+  document.getElementById('sectionIcon').style.color = s.color;
+  document.getElementById('sectionIcon').textContent = s.icon;
+  document.getElementById('sectionTitle').textContent = s.title;
+  // Show/hide sections
+  document.querySelectorAll('.section').forEach(el => {
+    el.classList.toggle('active', el.dataset.section === s.id);
+  });
+  // Footer buttons
+  const prev = document.getElementById('btnPrev');
+  const next = document.getElementById('btnNext');
+  prev.disabled = activeIdx === 0;
+  next.disabled = activeIdx === sections.length - 1;
+  next.style.background = activeIdx < sections.length - 1 ? s.color : '#E2E8F0';
+  next.style.boxShadow = activeIdx < sections.length - 1 ? `0 2px 8px ${s.color}44` : 'none';
+  // Scroll to top of content
+  document.querySelector('.content-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleExpand(el) {
+  const body = el.querySelector('.expand-body');
+  const arrow = el.querySelector('.expand-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+function switchMethod(idx) {
+  document.querySelectorAll('#collectTabs .tab-btn').forEach((btn,i) => {
+    btn.style.background = i === idx ? '#F97316' : '#FFF7ED';
+    btn.style.color = i === idx ? '#fff' : '#9A3412';
+  });
+  document.querySelectorAll('.method-content').forEach((el,i) => {
+    el.style.display = parseInt(el.dataset.method) === idx ? 'block' : 'none';
+  });
+}
+
+function switchStyle(idx) {
+  document.querySelectorAll('#styleTabs .tab-btn').forEach((btn,i) => {
+    btn.style.background = i === idx ? '#0891B2' : '#ECFEFF';
+    btn.style.color = i === idx ? '#fff' : '#155E75';
+  });
+  document.querySelectorAll('.style-content').forEach((el,i) => {
+    el.style.display = parseInt(el.dataset.style) === idx ? 'block' : 'none';
+  });
+}
+
+function updateChecklist() {
+  const total = 14;
+  const boxes = document.querySelectorAll('[data-check]');
+  let checked = 0;
+  boxes.forEach(cb => {
+    const item = cb.closest('.check-item');
+    if (cb.checked) { checked++; item.classList.add('checked'); }
+    else { item.classList.remove('checked'); }
+  });
+  const pct = Math.round((checked / total) * 100);
+  document.getElementById('progressArc').setAttribute('stroke-dasharray', `${(pct/100)*138.2} 138.2`);
+  document.getElementById('progressMain').textContent = `${checked}/${total} Complete`;
+  const sub = document.getElementById('progressSub');
+  if (pct === 100) sub.textContent = "Your referencing looks ready for submission.";
+  else if (pct >= 75) sub.textContent = "Almost there. Check the remaining items.";
+  else sub.textContent = "Keep going through the checklist.";
+}
+
+function toggleMistake(idx) {
+  document.querySelectorAll('.mistake-item').forEach((el,i) => {
+    if (i === idx) {
+      el.classList.toggle('open');
+      const arrow = el.querySelector('.expand-arrow');
+      arrow.classList.toggle('open');
+    } else {
+      el.classList.remove('open');
+      el.querySelector('.expand-arrow').classList.remove('open');
+    }
+  });
+}
+
+// Init
+render();
+</script>
+</body>
+</html>

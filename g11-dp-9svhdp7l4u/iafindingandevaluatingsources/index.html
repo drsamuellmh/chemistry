@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finding &amp; Evaluating Sources - IB Chemistry IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    background: #F7F8FA;
+    color: #1E293B;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 740px; margin: 0 auto; padding-bottom: 48px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(145deg, #0F172A 0%, #1E293B 60%, #334155 100%);
+    padding: 36px 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -24px; left: 60px;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.025);
+  }
+  .header-label {
+    font-size: 11px; font-weight: 700; color: #64748B;
+    letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: #F1F5F9; font-size: 28px; font-weight: 800;
+    line-height: 1.15; letter-spacing: -0.5px;
+  }
+  .header p {
+    margin-top: 10px; color: #94A3B8; font-size: 13px; line-height: 1.6;
+  }
+
+  /* Nav pills */
+  .nav { padding: 18px 18px 0; display: flex; gap: 7px; flex-wrap: wrap; }
+  .nav-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 20px; border: none;
+    background: #fff; color: #64748B; font-weight: 600; font-size: 11px;
+    cursor: pointer; transition: all 0.18s; font-family: inherit;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .nav-pill:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .nav-pill.active { color: #fff; }
+  .nav-pill .pill-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; flex-shrink: 0;
+  }
+
+  /* Content area */
+  .content-wrap { padding: 20px 18px; }
+  .content-card {
+    background: #fff; border-radius: 14px; padding: 26px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #E8ECF0;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 20px; font-weight: 700; color: #0F172A;
+  }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  p.body { font-size: 14.5px; line-height: 1.75; color: #334155; margin-bottom: 16px; }
+
+  /* Expandable boxes */
+  .expand-box {
+    border-radius: 10px; padding: 14px 18px; cursor: pointer;
+    margin-bottom: 10px; transition: all 0.2s; user-select: none;
+  }
+  .expand-header {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .expand-header span:first-child { font-weight: 700; font-size: 14px; }
+  .expand-arrow { font-size: 16px; transition: transform 0.25s; }
+  .expand-arrow.open { transform: rotate(180deg); }
+  .expand-body {
+    display: none; margin-top: 12px; font-size: 13px; line-height: 1.75; color: #475569;
+  }
+  .expand-body.open { display: block; }
+
+  /* Info cards */
+  .info-grid { display: grid; gap: 10px; }
+  .info-card {
+    background: #F1F5F9; border-radius: 8px; padding: 12px 16px;
+  }
+  .info-card .label { font-weight: 700; font-size: 13px; }
+  .info-card .desc { color: #475569; font-size: 13px; line-height: 1.6; margin-top: 2px; }
+
+  /* Steps */
+  .steps { display: grid; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step-num {
+    min-width: 36px; height: 36px; border-radius: 50%;
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; flex-shrink: 0;
+  }
+  .step-text { font-weight: 600; color: #1E293B; font-size: 14px; }
+  .step-note { color: #64748B; font-size: 13px; margin-top: 4px; line-height: 1.6; }
+
+  /* Tip box */
+  .tip-box {
+    border-radius: 10px; padding: 14px 16px; margin-top: 16px; font-size: 13px; line-height: 1.65;
+  }
+
+  /* Tab buttons */
+  .tab-row { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 14px; border-radius: 20px; border: none;
+    font-weight: 600; font-size: 12px; cursor: pointer;
+    transition: all 0.18s; font-family: inherit;
+  }
+
+  /* Method content */
+  .method-box { border-radius: 12px; padding: 18px; }
+  .method-box h4 { margin: 0 0 12px; font-size: 15px; }
+
+  /* Source type cards */
+  .source-card {
+    border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden;
+    margin-bottom: 10px; transition: all 0.2s;
+  }
+  .source-card.open { border-color: #6EE7B7; }
+  .source-header {
+    padding: 14px 16px; cursor: pointer; display: flex;
+    justify-content: space-between; align-items: center;
+    transition: background 0.2s;
+  }
+  .source-card.open .source-header { background: #ECFDF5; }
+  .source-header-left { display: flex; gap: 10px; align-items: center; }
+  .source-icon { font-size: 18px; }
+  .source-title { font-size: 13px; font-weight: 600; color: #1E293B; }
+  .source-badge {
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .source-body {
+    display: none; padding: 0 16px 16px; font-size: 13px;
+    color: #475569; line-height: 1.75;
+  }
+  .source-card.open .source-body { display: block; }
+
+  /* Tier labels */
+  .tier-1 { background: #D1FAE5; color: #065F46; }
+  .tier-2 { background: #FEF3C7; color: #92400E; }
+  .tier-3 { background: #FEE2E2; color: #991B1B; }
+
+  /* Engine cards */
+  .engine-card {
+    background: #fff; border: 1px solid #E2E8F0; border-radius: 12px;
+    padding: 18px; margin-bottom: 12px; transition: box-shadow 0.2s;
+  }
+  .engine-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .engine-name { font-weight: 700; font-size: 15px; color: #0F172A; margin-bottom: 2px; }
+  .engine-url { font-size: 12px; color: #059669; margin-bottom: 8px; font-weight: 500; }
+  .engine-desc { font-size: 13px; color: #475569; line-height: 1.65; margin-bottom: 10px; }
+  .engine-tip {
+    background: #F0FDF4; border-radius: 8px; padding: 10px 14px;
+    font-size: 12px; color: #166534; line-height: 1.6;
+  }
+
+  /* CRAAP grid */
+  .craap-item {
+    background: #F8FAFC; border-radius: 10px; padding: 16px;
+    margin-bottom: 10px; border-left: 4px solid;
+  }
+  .craap-letter {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px; font-weight: 800; margin-bottom: 4px;
+  }
+  .craap-word { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .craap-questions { font-size: 13px; color: #475569; line-height: 1.75; }
+
+  /* Checklist */
+  .checklist-progress {
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .progress-text .main { font-weight: 700; font-size: 15px; }
+  .progress-text .sub { font-size: 12px; }
+  .check-item {
+    display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+    border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px;
+    margin-bottom: 6px; transition: all 0.2s; user-select: none;
+  }
+  .check-item.checked { background: #F0FDF4; border-color: #86EFAC; }
+  .check-item input { margin-top: 2px; accent-color: #059669; width: 16px; height: 16px; flex-shrink: 0; }
+  .check-item span { font-size: 13px; line-height: 1.5; transition: all 0.2s; }
+  .check-item.checked span { color: #166534; text-decoration: line-through; }
+
+  /* Warning cards */
+  .warning-item {
+    border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden;
+    margin-bottom: 6px; transition: all 0.2s;
+  }
+  .warning-item.open { border-color: #FCA5A5; }
+  .warning-header {
+    padding: 12px 14px; cursor: pointer; display: flex;
+    justify-content: space-between; align-items: center;
+    transition: background 0.2s;
+  }
+  .warning-item.open .warning-header { background: #FEF2F2; }
+  .warning-header-left { display: flex; gap: 10px; align-items: center; }
+  .warning-x { color: #DC2626; font-weight: 800; font-size: 16px; }
+  .warning-title { font-size: 13px; font-weight: 600; color: #1E293B; }
+  .warning-body {
+    display: none; padding: 0 14px 14px; font-size: 13px;
+    color: #64748B; line-height: 1.7;
+  }
+  .warning-item.open .warning-body { display: block; }
+
+  /* Footer nav */
+  .footer-nav {
+    display: flex; justify-content: space-between; margin-top: 20px; gap: 10px;
+  }
+  .footer-btn {
+    padding: 10px 20px; border-radius: 10px; border: none;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    font-family: inherit; transition: all 0.18s;
+  }
+  .footer-btn:disabled { opacity: 0.4; cursor: default; }
+  .footer-btn.prev { background: #F1F5F9; color: #64748B; }
+  .footer-btn.next { color: #fff; }
+
+  /* Scenario quiz */
+  .scenario-box {
+    border: 1px solid #E2E8F0; border-radius: 10px; padding: 18px;
+    margin-bottom: 12px; background: #FAFBFC;
+  }
+  .scenario-q { font-weight: 700; font-size: 14px; color: #0F172A; margin-bottom: 10px; }
+  .scenario-opts { display: grid; gap: 6px; }
+  .scenario-opt {
+    padding: 10px 14px; border-radius: 8px; border: 1px solid #E2E8F0;
+    background: #fff; cursor: pointer; font-size: 13px; font-family: inherit;
+    transition: all 0.2s; text-align: left; line-height: 1.5;
+  }
+  .scenario-opt:hover { border-color: #A7F3D0; background: #F0FDF4; }
+  .scenario-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; }
+  .scenario-opt.wrong { border-color: #F87171; background: #FEF2F2; color: #991B1B; }
+  .scenario-opt:disabled { cursor: default; opacity: 0.85; }
+  .scenario-feedback {
+    margin-top: 8px; font-size: 12px; line-height: 1.6; padding: 10px 12px;
+    border-radius: 8px; display: none;
+  }
+  .scenario-feedback.show { display: block; }
+
+  /* Connector callout */
+  .connector-callout {
+    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+    border-radius: 12px; padding: 18px; margin-top: 18px;
+    border: 1px solid #A7F3D0;
+  }
+  .connector-callout .cc-title {
+    font-weight: 700; font-size: 14px; color: #065F46; margin-bottom: 6px;
+  }
+  .connector-callout .cc-body {
+    font-size: 13px; color: #166534; line-height: 1.65;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-label">IB Chemistry IA Guide</div>
+    <h1>Finding &amp; Evaluating Sources</h1>
+    <p>Where to search, what to look for, and how to tell good sources from bad ones before you save them to Zotero.</p>
+  </div>
+
+  <div class="nav" id="navBar"></div>
+
+  <div class="content-wrap">
+    <div class="content-card">
+      <div class="section-header">
+        <div class="section-icon" id="sectionIcon"></div>
+        <div class="section-title" id="sectionTitle"></div>
+      </div>
+      <div id="sectionsContainer"></div>
+    </div>
+
+    <div class="footer-nav">
+      <button class="footer-btn prev" id="btnPrev" onclick="navigate(-1)">&larr; Previous</button>
+      <button class="footer-btn next" id="btnNext" onclick="navigate(1)">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections = [
+  { id:"why",     icon:"\u2753", title:"Why Sources Matter",      color:"#059669" },
+  { id:"types",   icon:"\uD83D\uDCDA", title:"Types of Sources",       color:"#0891B2" },
+  { id:"engines", icon:"\uD83D\uDD0D", title:"Where to Search",        color:"#7C3AED" },
+  { id:"craap",   icon:"\u2705", title:"Evaluating Quality",      color:"#D97706" },
+  { id:"ia",      icon:"\uD83E\uDDEA", title:"Sources for Each IA Section", color:"#E11D48" },
+  { id:"practice",icon:"\uD83C\uDFAF", title:"Practice Scenarios",     color:"#2563EB" },
+  { id:"check",   icon:"\uD83D\uDCCB", title:"Source Checklist",       color:"#059669" },
+  { id:"traps",   icon:"\u26A0\uFE0F", title:"Common Traps",           color:"#DC2626" },
+];
+
+let activeIdx = 0;
+
+function buildSections() {
+  const nav = document.getElementById('navBar');
+  nav.innerHTML = sections.map((s,i) =>
+    `<button class="nav-pill" onclick="goTo(${i})">
+      <span class="pill-num" style="background:${s.color}18;color:${s.color}">${i+1}</span>
+      <span class="pill-label">${s.title}</span>
+    </button>`
+  ).join('');
+
+  const container = document.getElementById('sectionsContainer');
+  let html = '';
+
+  // WHY SOURCES MATTER
+  html += `<div class="section" data-section="why">
+    <p class="body">Your IB Chemistry IA is a scientific investigation. Scientific investigations build on existing knowledge. Sources are how you show the examiner that your work is grounded in real chemistry, not just guesswork.</p>
+    <div class="info-grid" style="margin-bottom:16px">
+      <div class="info-card">
+        <div class="label" style="color:#059669">Background &amp; Context (Criterion A)</div>
+        <div class="desc">You need published sources to explain the chemistry behind your investigation, justify your method, and show why your RQ matters.</div>
+      </div>
+      <div class="info-card">
+        <div class="label" style="color:#059669">Conclusion (Criterion C)</div>
+        <div class="desc">You must compare your results to published or literature values. Without sources, you cannot do this.</div>
+      </div>
+      <div class="info-card">
+        <div class="label" style="color:#059669">Evaluation (Criterion D)</div>
+        <div class="desc">Suggesting improvements often requires referencing better techniques or alternative methods from published work.</div>
+      </div>
+    </div>
+    <div class="tip-box" style="background:#ECFDF5;color:#065F46">
+      <strong>The bottom line:</strong> An IA with no sources, or only one or two weak sources, will struggle to reach the top marks in Criteria A and C regardless of how good the experiment itself is.
+    </div>
+    <div class="connector-callout" style="margin-top:16px">
+      <div class="cc-title">How this connects to Zotero</div>
+      <div class="cc-body">This guide teaches you <strong>where to find and how to evaluate sources</strong>. Once you find a good source, you save it to Zotero using the browser connector (one click). Then Zotero handles the formatting and citation insertion. If you have not set up Zotero yet, complete the <strong>Referencing with Zotero</strong> guide first.</div>
+    </div>
+  </div>`;
+
+  // TYPES OF SOURCES
+  const sourceTypes = [
+    { icon:"\uD83D\uDCD7", title:"Peer-reviewed journal articles", tier:"tier-1", tierLabel:"Best",
+      body:`These are papers published in scientific journals (e.g., <em>Journal of Chemical Education</em>, <em>Analytical Chemistry</em>, <em>Journal of Physical Chemistry</em>). They have been reviewed by other scientists before publication, which makes them the most reliable type of source.<br><br><strong>When to use:</strong> Background chemistry theory, literature values for comparison, methodology justification.<br><strong>How to find:</strong> Google Scholar, PubMed, ERIC (for education-based chemistry).<br><strong>Tip:</strong> You do not need to read the entire paper. The abstract and results/discussion sections are usually enough for IA purposes.` },
+    { icon:"\uD83D\uDCD8", title:"Your IB Chemistry textbook", tier:"tier-1", tierLabel:"Best",
+      body:`Brown &amp; Ford, the Pearson IB Chemistry textbook, or whichever book your school uses. This is a legitimate, citable source. Many students forget to cite it.<br><br><strong>When to use:</strong> Core chemistry theory, standard equations, definitions, explaining IB-specific content.<br><strong>How to cite:</strong> Treat it like any other book. Include author, title, edition, publisher, year.` },
+    { icon:"\uD83D\uDCD9", title:"University-level chemistry textbooks", tier:"tier-1", tierLabel:"Best",
+      body:`Books like Atkins' <em>Physical Chemistry</em>, Clayden's <em>Organic Chemistry</em>, or Zumdahl's <em>Chemistry</em>. These go deeper than your IB textbook and can help explain more complex theory.<br><br><strong>When to use:</strong> When your IA topic goes beyond what your IB textbook covers (e.g., electrochemistry details, spectroscopy theory, buffer capacity equations).<br><strong>How to find:</strong> Your school library, Google Books (for previews), or ask your teacher.` },
+    { icon:"\uD83C\uDFDB\uFE0F", title:"Government and institutional databases", tier:"tier-1", tierLabel:"Best",
+      body:`Sources like NIST (National Institute of Standards and Technology), PubChem, WHO reports, and FDA databases. These provide reliable data values, chemical properties, and safety information.<br><br><strong>When to use:</strong> Standard enthalpy values, solubility data, molar masses, toxicity/safety data, published constants.<br><strong>Example:</strong> If you need the published solubility of NaCl at different temperatures, NIST or the CRC Handbook are the right sources.` },
+    { icon:"\uD83C\uDF10", title:"Educational websites (.edu, professional orgs)", tier:"tier-2", tierLabel:"Acceptable",
+      body:`University department pages, the Royal Society of Chemistry (RSC), American Chemical Society (ACS), Khan Academy (for basic explanations). These are generally reliable but are not peer-reviewed.<br><br><strong>When to use:</strong> Supplementary explanations, diagrams, simplified theory. Not ideal as your only source for a key claim.<br><strong>Be careful:</strong> Check who wrote the content. A page by a university professor is more reliable than a student project page on the same domain.` },
+    { icon:"\uD83D\uDCF0", title:"News articles and science journalism", tier:"tier-2", tierLabel:"Acceptable",
+      body:`Articles from outlets like <em>New Scientist</em>, <em>Scientific American</em>, <em>Chemistry World</em>, or <em>Nature News</em>. These report on science but simplify it for general audiences.<br><br><strong>When to use:</strong> Establishing real-world relevance (e.g., "This investigation is relevant because water contamination in X region..."). Not suitable for core chemistry theory.<br><strong>Key rule:</strong> If a news article cites a study, try to find the original study and cite that instead.` },
+    { icon:"\u26A0\uFE0F", title:"Wikipedia", tier:"tier-3", tierLabel:"Use with caution",
+      body:`Wikipedia is <strong>not a citable source</strong> for your IA. However, it is useful as a starting point. Wikipedia articles list their references at the bottom of the page. Use Wikipedia to <em>find</em> better sources, then cite those original sources directly.<br><br><strong>Never cite Wikipedia itself.</strong> If an examiner sees a Wikipedia URL in your bibliography, it weakens the credibility of your entire IA.` },
+    { icon:"\u274C", title:"Random websites, blogs, Yahoo Answers, Quora", tier:"tier-3", tierLabel:"Avoid",
+      body:`These are not acceptable academic sources. Anyone can write anything on these platforms without review. Content may be incorrect, outdated, or misleading.<br><br><strong>What to do if you found something useful on a blog:</strong> Check if the blog cites a real source. If it does, go find that source and cite it instead. If it does not cite anything, do not use the information.` },
+  ];
+  html += `<div class="section" data-section="types">
+    <p class="body">Not all sources are equal. For your IA, you want sources that are reliable, verifiable, and appropriate for a scientific investigation. Click each type below to learn more.</p>
+    ${sourceTypes.map((s,i) => `<div class="source-card" data-src="${i}" onclick="toggleSource(${i})">
+      <div class="source-header">
+        <div class="source-header-left">
+          <span class="source-icon">${s.icon}</span>
+          <span class="source-title">${s.title}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="source-badge ${s.tier}">${s.tierLabel}</span>
+          <span class="expand-arrow" style="color:#94A3B8">\u25BC</span>
+        </div>
+      </div>
+      <div class="source-body">${s.body}</div>
+    </div>`).join('')}
+    <div class="tip-box" style="background:#FEF3C7;color:#92400E;margin-top:12px">
+      <strong>How many sources do you need?</strong> There is no official minimum, but a strong IA typically references 5 to 10 sources. Quality matters more than quantity. Three excellent journal articles are better than ten random websites.
+    </div>
+  </div>`;
+
+  // WHERE TO SEARCH
+  const engines = [
+    { name:"Google Scholar", url:"scholar.google.com", desc:"The most accessible search engine for academic papers. It indexes journal articles, theses, books, conference papers, and preprints. Many results include free PDF links on the right side.",
+      tip:`<strong>Search tip:</strong> Use specific chemistry terms, not natural language. Search "ascorbic acid degradation temperature" not "what happens to vitamin C when you heat it". Use quotation marks for exact phrases: "rate of reaction" concentration. Add "IB Chemistry" or "high school" to find papers at your level.` },
+    { name:"PubMed", url:"pubmed.ncbi.nlm.nih.gov", desc:"A free database run by the US National Library of Medicine. Focused on biomedical and life sciences, but excellent for biochemistry topics (e.g., vitamin content, antioxidants, drug chemistry, enzyme kinetics).",
+      tip:`<strong>When to use:</strong> Any IA topic that involves biological molecules, food chemistry, pharmaceutical chemistry, or environmental chemistry. Most abstracts are free even if the full paper is not.` },
+    { name:"PubChem", url:"pubchem.ncbi.nlm.nih.gov", desc:"A free chemical database from the National Institutes of Health. Provides detailed information on chemical compounds: structure, properties, safety data, solubility, and related literature.",
+      tip:`<strong>When to use:</strong> Looking up specific chemical properties (molar mass, density, solubility, melting/boiling points) or safety data for your risk assessment. More reliable than random websites for chemical data.` },
+    { name:"NIST Chemistry WebBook", url:"webbook.nist.gov", desc:"The gold standard for thermodynamic data (enthalpies, heat capacities, spectral data). Run by the US government. Data here is peer-reviewed and widely accepted in chemistry.",
+      tip:`<strong>When to use:</strong> Any IA that requires standard values (standard enthalpy of formation, specific heat capacity, IR/UV spectra for comparison). Cite NIST when you use a literature value in your conclusion.` },
+    { name:"ScienceDirect / Elsevier", url:"sciencedirect.com", desc:"A major publisher of scientific journals. Some articles are open access (free). Others require institutional access. Your school may have a subscription; ask your librarian.",
+      tip:`<strong>Access tip:</strong> If a paper is behind a paywall, check if a free version exists on the author's ResearchGate page or on a preprint server. You can also email the author directly; most researchers are happy to share their papers.` },
+    { name:"Google Books", url:"books.google.com", desc:"Useful for previewing textbook chapters. You cannot read entire books, but the preview often shows enough pages to find the specific information or equation you need.",
+      tip:`<strong>When to use:</strong> When you need a specific page or equation from a university-level textbook that your school library does not have. Copy the page number for your citation.` },
+    { name:"JSTOR", url:"jstor.org", desc:"A digital library of academic journals, books, and primary sources. JSTOR offers free access to a limited number of articles per month through their Register &amp; Read program.",
+      tip:`<strong>When to use:</strong> Older research papers, historical chemistry studies, or when Google Scholar does not have what you need. Particularly useful for finding seminal papers that established key chemistry concepts.` },
+    { name:"Semantic Scholar", url:"semanticscholar.org", desc:"An AI-powered academic search engine that highlights key findings and shows citation relationships. Free and very user-friendly. Good at finding related papers once you have one relevant article.",
+      tip:`<strong>When to use:</strong> When you have found one good paper and want to find related work. Semantic Scholar shows "Cited by" and "References" clearly, helping you build a chain of sources.` },
+  ];
+  html += `<div class="section" data-section="engines">
+    <p class="body">Do not just Google your topic. Use academic search engines that index reliable, peer-reviewed content. Here are the most useful ones for IB Chemistry, all free to access.</p>
+    ${engines.map(e => `<div class="engine-card">
+      <div class="engine-name">${e.name}</div>
+      <div class="engine-url">${e.url}</div>
+      <div class="engine-desc">${e.desc}</div>
+      <div class="engine-tip">${e.tip}</div>
+    </div>`).join('')}
+    <div class="connector-callout">
+      <div class="cc-title">Saving to Zotero from any of these</div>
+      <div class="cc-body">When you find a good source on any of these sites, the Zotero browser connector icon in your toolbar will detect it. Click the icon to save the source (with all metadata) directly to your Zotero library. Google Scholar and PubMed work especially well with the connector, pulling in author names, dates, journal titles, and DOIs automatically.</div>
+    </div>
+  </div>`;
+
+  // CRAAP TEST
+  const craap = [
+    { letter:"C", word:"Currency", color:"#059669",
+      questions:"When was this published or last updated? Is the information recent enough for your topic? Chemistry principles do not change, but data values and recommended methods do. A paper from 2020 is generally more useful than one from 1985, unless the older paper is a seminal work." },
+    { letter:"R", word:"Relevance", color:"#0891B2",
+      questions:"Does this source actually address your research question? Does it cover the specific chemistry you are investigating? A source about 'acids' is not automatically relevant to your IA about 'the effect of acid concentration on rate of reaction with magnesium'. Be specific." },
+    { letter:"A", word:"Authority", color:"#7C3AED",
+      questions:"Who wrote this? Are they a scientist, professor, or recognized expert? Is it published by a reputable institution (university, government agency, scientific journal)? A blog post by an anonymous user has no authority. A paper in the <em>Journal of Chemical Education</em> does." },
+    { letter:"A", word:"Accuracy", color:"#D97706",
+      questions:"Is the information supported by evidence? Are there citations and references? Can you verify the claims in another source? Does the chemistry make sense based on what you have learned? If a website claims something but cites no sources, treat it with suspicion." },
+    { letter:"P", word:"Purpose", color:"#E11D48",
+      questions:"Why does this source exist? Is it trying to inform, sell, persuade, or entertain? Academic journals exist to share research. Company websites exist to sell products. A chemical supplier's website might have accurate data, but its purpose is commercial, so double-check key claims." },
+  ];
+  html += `<div class="section" data-section="craap">
+    <p class="body">Before you save a source to Zotero, evaluate it. Use the CRAAP test (yes, that is actually what it is called). For each source you find, ask yourself these five questions.</p>
+    ${craap.map(c => `<div class="craap-item" style="border-left-color:${c.color}">
+      <div class="craap-letter" style="color:${c.color}">${c.letter}</div>
+      <div class="craap-word">${c.word}</div>
+      <div class="craap-questions">${c.questions}</div>
+    </div>`).join('')}
+    <div class="tip-box" style="background:#FEF3C7;color:#92400E;margin-top:12px">
+      <strong>Quick rule of thumb:</strong> If you cannot identify the author, the date, or any references in a source, it is probably not reliable enough for your IA. Move on and find something better.
+    </div>
+  </div>`;
+
+  // SOURCES FOR EACH IA SECTION
+  html += `<div class="section" data-section="ia">
+    <p class="body">Different sections of your IA require different types of sources. Here is what to look for in each section.</p>
+    <div class="expand-box" style="background:#ECFDF5" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <span style="color:#065F46">Background &amp; Context (Criterion A)</span>
+        <span class="expand-arrow" style="color:#059669">\u25BC</span>
+      </div>
+      <div class="expand-body" style="color:#166534">
+        This is where most of your sources will be used. You need:<br><br>
+        <strong>Theory sources:</strong> Explain the chemistry behind your investigation. What chemical principles govern the reaction/process you are studying? Use your IB textbook and, where needed, a university-level textbook or journal article.<br><br>
+        <strong>Context sources:</strong> Why does this investigation matter? If you are studying water hardness, cite a report about water quality in your region. If you are studying food chemistry, cite nutritional data or a health organization report.<br><br>
+        <strong>Method justification sources:</strong> Why did you choose this particular method? Cite a paper or textbook that uses or recommends the technique (e.g., iodometric titration for vitamin C, colorimetry for concentration measurement).
+      </div>
+    </div>
+    <div class="expand-box" style="background:#EFF6FF" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <span style="color:#1E40AF">Methodology (Criterion A)</span>
+        <span class="expand-arrow" style="color:#2563EB">\u25BC</span>
+      </div>
+      <div class="expand-body" style="color:#1E3A5F">
+        If you adapted your procedure from a published method, cite the original. If you based your range of IV values on something you read, cite it. If you are using a specific indicator because a source recommended it, say so and cite it.<br><br>
+        <strong>Example:</strong> "The concentration range of 0.1 to 1.0 mol/dm3 was selected based on Smith et al. (2018), who found that measurable rate differences occur within this range."
+      </div>
+    </div>
+    <div class="expand-box" style="background:#FFF7ED" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <span style="color:#9A3412">Data Analysis (Criterion B)</span>
+        <span class="expand-arrow" style="color:#EA580C">\u25BC</span>
+      </div>
+      <div class="expand-body" style="color:#7C2D12">
+        You typically do not need many sources here, but some situations require them:<br><br>
+        If you use a specific equation for data processing (e.g., the Arrhenius equation, Beer-Lambert law), cite where it comes from.<br><br>
+        If you use a specific statistical method, cite the justification for choosing it.
+      </div>
+    </div>
+    <div class="expand-box" style="background:#FDF2F8" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <span style="color:#9D174D">Conclusion (Criterion C)</span>
+        <span class="expand-arrow" style="color:#DB2777">\u25BC</span>
+      </div>
+      <div class="expand-body" style="color:#831843">
+        This is the second most important section for sources. You must:<br><br>
+        <strong>Compare to published values:</strong> If you measured the enthalpy of combustion of ethanol, cite the accepted literature value and state your source (e.g., NIST, your textbook).<br><br>
+        <strong>Compare to similar studies:</strong> If someone else investigated the same or a similar question, cite their findings and compare. Google Scholar is the best place to find these.<br><br>
+        <strong>Explain using theory:</strong> Use established chemical principles (cited) to explain why your results turned out the way they did.
+      </div>
+    </div>
+    <div class="expand-box" style="background:#FAF5FF" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <span style="color:#6B21A8">Evaluation (Criterion D)</span>
+        <span class="expand-arrow" style="color:#7C3AED">\u25BC</span>
+      </div>
+      <div class="expand-body" style="color:#581C87">
+        When you suggest improvements, cite evidence that the improvement would work:<br><br>
+        <strong>Example:</strong> "Using a spectrophotometer instead of visual colour matching would reduce subjective error. According to Skoog et al. (2014), spectrophotometry provides absorbance readings with a precision of +/- 0.001, compared to the estimated +/- 10% error in visual assessment."<br><br>
+        This shows the examiner you have actually researched better techniques, not just guessed at them.
+      </div>
+    </div>
+  </div>`;
+
+  // PRACTICE SCENARIOS
+  const scenarios = [
+    { q:"You are writing about the effect of temperature on enzyme activity. You find a blog post that explains the lock-and-key model with nice diagrams but has no author name, no date, and no references. What do you do?",
+      opts:[
+        "Cite the blog post because the information looks correct.",
+        "Use the diagrams but do not cite the source.",
+        "Use the blog to understand the concept, then find the same information in your textbook or a journal article and cite that instead.",
+        "Skip the topic entirely since you cannot find a good source."
+      ],
+      correct: 2,
+      feedback:"The blog helped you understand the concept, and that is fine. But for your IA, cite a reliable source (your textbook or a published paper) that covers the same theory. Never cite an anonymous, undated source in a scientific investigation."
+    },
+    { q:"You need the standard enthalpy of combustion of methanol for your Conclusion. You find three different values: one from a random homework help website, one from your IB textbook (Brown & Ford), and one from the NIST Chemistry WebBook. Which do you cite?",
+      opts:[
+        "The homework help website because it was the first result on Google.",
+        "Your IB textbook because it is familiar and easy to reference.",
+        "The NIST WebBook, or cite both NIST and your textbook for cross-referencing.",
+        "Average all three values together."
+      ],
+      correct: 2,
+      feedback:"NIST is the most authoritative source for thermodynamic data. Citing NIST shows the examiner you used a primary, peer-reviewed data source. Citing both NIST and your textbook is even better, as it shows cross-referencing. Never cite homework help websites, and never average values from different sources without justification."
+    },
+    { q:"You found a great journal article on Google Scholar, but you can only read the abstract because the full paper is behind a paywall. What should you do?",
+      opts:[
+        "Cite the article based on the abstract alone, since that contains the key findings.",
+        "Do not use it at all since you cannot read the full paper.",
+        "Check if a free version exists on the author's ResearchGate page, your school library, or Semantic Scholar. If not, the abstract may still be useful for a specific claim.",
+        "Copy the abstract text into your IA."
+      ],
+      correct: 2,
+      feedback:"Always try to access the full paper first (check ResearchGate, your school library, or email the author). If you truly cannot access it, you can cite a specific claim from the abstract, but be transparent: you are working from the abstract only. For an IA, this is acceptable for supporting claims, though having the full paper is always better."
+    },
+    { q:"A classmate tells you about a YouTube video by a chemistry professor that explains your topic perfectly. Can you use it?",
+      opts:[
+        "Yes, cite the YouTube video directly in your bibliography.",
+        "No, videos are never acceptable sources.",
+        "Watch the video to understand the concept, but find the same information in a published source (textbook, paper) and cite that instead. If the professor references specific papers, find those.",
+        "Only if the video has more than 100,000 views."
+      ],
+      correct: 2,
+      feedback:"Videos can be useful for understanding, but they are not strong academic sources. A chemistry professor's explanation in a video is likely based on published material. Find that published material and cite it. View count has nothing to do with scientific reliability."
+    },
+  ];
+  html += `<div class="section" data-section="practice">
+    <p class="body">Test your understanding. For each scenario, choose the best course of action.</p>
+    ${scenarios.map((s,i) => `<div class="scenario-box" data-scenario="${i}">
+      <div class="scenario-q">${s.q}</div>
+      <div class="scenario-opts">
+        ${s.opts.map((o,j) => `<button class="scenario-opt" data-scenario="${i}" data-opt="${j}" onclick="checkScenario(${i},${j})">${o}</button>`).join('')}
+      </div>
+      <div class="scenario-feedback" id="feedback-${i}" style="background:#ECFDF5;color:#065F46">${s.feedback}</div>
+    </div>`).join('')}
+  </div>`;
+
+  // SOURCE CHECKLIST
+  const checkItems = [
+    "I have searched at least two academic search engines (e.g., Google Scholar + PubMed or NIST).",
+    "I have not cited Wikipedia, Yahoo Answers, Quora, or anonymous blog posts.",
+    "Each source I am using passes the CRAAP test (Currency, Relevance, Authority, Accuracy, Purpose).",
+    "I have at least one source that provides the theory behind my investigation.",
+    "I have at least one source with a published or literature value for comparison in my Conclusion.",
+    "I have cited my IB Chemistry textbook if I used information from it.",
+    "If I adapted my methodology from a published source, I have cited it.",
+    "For any equation I used in data processing (e.g., Beer-Lambert, Arrhenius), I have cited the source.",
+    "Every source I am citing has an identifiable author (or institution), date, and title.",
+    "I have saved all my sources to Zotero with complete metadata before writing.",
+    "I have not used a source solely because it was the first Google result.",
+    "If I used news articles, I have also cited the original study they reference.",
+  ];
+  html += `<div class="section" data-section="check">
+    <p class="body">Before you start writing your IA, run through this checklist. Tick each item when confirmed.</p>
+    <div class="checklist-progress" style="background:#ECFDF5">
+      <svg width="54" height="54" viewBox="0 0 54 54" id="progressRing">
+        <circle cx="27" cy="27" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"/>
+        <circle cx="27" cy="27" r="22" fill="none" stroke="#059669" stroke-width="5"
+          stroke-dasharray="0 138.2" stroke-linecap="round" transform="rotate(-90 27 27)"
+          id="progressArc" style="transition:stroke-dasharray 0.4s"/>
+      </svg>
+      <div class="progress-text">
+        <div class="main" style="color:#065F46" id="progressMain">0/${checkItems.length} Complete</div>
+        <div class="sub" style="color:#059669" id="progressSub">Work through each item.</div>
+      </div>
+    </div>
+    <div id="checklistItems">
+      ${checkItems.map((c,i) => `<label class="check-item" onclick="event.stopPropagation()">
+        <input type="checkbox" data-check="${i}" onchange="updateChecklist()">
+        <span>${c}</span>
+      </label>`).join('')}
+    </div>
+  </div>`;
+
+  // COMMON TRAPS
+  const traps = [
+    ["Citing Wikipedia directly","Wikipedia is an encyclopedia, not a primary source. It is community-edited and can change at any time. Use Wikipedia to find original references listed at the bottom of the article, then go to those original sources and cite them instead."],
+    ["Using only your textbook","Your IB textbook is a good starting point, but relying on it exclusively suggests you did not do any independent research. The top-scoring IAs use a mix of textbooks, journal articles, and data from reputable databases."],
+    ["Citing sources you did not actually read","If you found a reference in someone else's bibliography and copied it into yours without reading it, that is academic dishonesty. Only cite sources you have actually consulted. If you found a source through another paper, read the original before citing it."],
+    ["Searching only in English","If you speak another language, searching in that language may uncover useful sources (particularly local environmental data or regional studies). You can cite non-English sources; just note the language and provide a translated title in brackets if needed."],
+    ["Using outdated data without acknowledging it","A 1998 paper might have relevant theory, but if you use a data value from it in your Conclusion, check whether more recent measurements exist. If you must use older data, acknowledge the publication date and note that values may have been updated since then."],
+    ["Collecting sources after writing the IA","This is backwards. Research first, write second. If you write your IA and then scramble to find sources to back up what you already said, you will end up forcing citations into places they do not fit. The background research should shape your investigation, not the other way around."],
+    ["Confusing open-access with low quality","Some students think that if a paper is free, it must be unreliable. This is wrong. Many high-quality journals publish open-access papers (e.g., PLOS ONE, Royal Society of Chemistry journals with open access options). Free does not mean low quality."],
+    ["Using AI-generated text as a source","AI chatbots do not produce citable sources. They generate text based on patterns, not from a specific publication. If an AI tool gives you useful information, verify it independently and cite the real source. Never cite ChatGPT, Copilot, or any AI in your bibliography."],
+  ];
+  html += `<div class="section" data-section="traps">
+    <p class="body">These are the most common mistakes students make when collecting sources for their IA. Avoid all of them.</p>
+    ${traps.map((t,i) => `<div class="warning-item" data-warn="${i}" onclick="toggleWarning(${i})">
+      <div class="warning-header">
+        <div class="warning-header-left">
+          <span class="warning-x">\u2717</span>
+          <span class="warning-title">${t[0]}</span>
+        </div>
+        <span class="expand-arrow" style="color:#94A3B8">\u25BC</span>
+      </div>
+      <div class="warning-body">${t[1]}</div>
+    </div>`).join('')}
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+buildSections();
+
+function goTo(idx) {
+  activeIdx = idx;
+  render();
+}
+function navigate(dir) {
+  const next = activeIdx + dir;
+  if (next >= 0 && next < sections.length) goTo(next);
+}
+
+function render() {
+  const s = sections[activeIdx];
+  document.querySelectorAll('.nav-pill').forEach((btn,i) => {
+    if (i === activeIdx) {
+      btn.classList.add('active');
+      btn.style.background = s.color;
+      btn.style.color = '#fff';
+      btn.style.boxShadow = `0 2px 8px ${s.color}33`;
+      btn.querySelector('.pill-num').style.background = 'rgba(255,255,255,0.25)';
+      btn.querySelector('.pill-num').style.color = '#fff';
+    } else {
+      btn.classList.remove('active');
+      btn.style.background = '#fff';
+      btn.style.color = '#64748B';
+      btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+      const si = sections[i];
+      btn.querySelector('.pill-num').style.background = si.color + '18';
+      btn.querySelector('.pill-num').style.color = si.color;
+    }
+  });
+  document.getElementById('sectionIcon').style.background = s.color + '15';
+  document.getElementById('sectionIcon').style.color = s.color;
+  document.getElementById('sectionIcon').textContent = s.icon;
+  document.getElementById('sectionTitle').textContent = s.title;
+  document.querySelectorAll('.section').forEach(el => {
+    el.classList.toggle('active', el.dataset.section === s.id);
+  });
+  const prev = document.getElementById('btnPrev');
+  const next = document.getElementById('btnNext');
+  prev.disabled = activeIdx === 0;
+  next.disabled = activeIdx === sections.length - 1;
+  next.style.background = activeIdx < sections.length - 1 ? s.color : '#E2E8F0';
+  next.style.boxShadow = activeIdx < sections.length - 1 ? `0 2px 8px ${s.color}44` : 'none';
+  document.querySelector('.content-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleExpand(el) {
+  const body = el.querySelector('.expand-body');
+  const arrow = el.querySelector('.expand-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+function toggleSource(idx) {
+  document.querySelectorAll('.source-card').forEach((el,i) => {
+    if (i === idx) {
+      el.classList.toggle('open');
+      el.querySelector('.expand-arrow').classList.toggle('open');
+    } else {
+      el.classList.remove('open');
+      el.querySelector('.expand-arrow').classList.remove('open');
+    }
+  });
+}
+
+function toggleWarning(idx) {
+  document.querySelectorAll('.warning-item').forEach((el,i) => {
+    if (i === idx) {
+      el.classList.toggle('open');
+      el.querySelector('.expand-arrow').classList.toggle('open');
+    } else {
+      el.classList.remove('open');
+      el.querySelector('.expand-arrow').classList.remove('open');
+    }
+  });
+}
+
+function checkScenario(sIdx, oIdx) {
+  const scenario = document.querySelectorAll('.scenario-box')[sIdx];
+  const btns = scenario.querySelectorAll('.scenario-opt');
+  const correct = [2,2,2,2][sIdx]; // all correct answers are index 2
+  btns.forEach((btn,i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === oIdx && i !== correct) btn.classList.add('wrong');
+  });
+  document.getElementById(`feedback-${sIdx}`).classList.add('show');
+}
+
+function updateChecklist() {
+  const total = 12;
+  const boxes = document.querySelectorAll('[data-check]');
+  let checked = 0;
+  boxes.forEach(cb => {
+    const item = cb.closest('.check-item');
+    if (cb.checked) { checked++; item.classList.add('checked'); }
+    else { item.classList.remove('checked'); }
+  });
+  const pct = Math.round((checked / total) * 100);
+  document.getElementById('progressArc').setAttribute('stroke-dasharray', `${(pct/100)*138.2} 138.2`);
+  document.getElementById('progressMain').textContent = `${checked}/${total} Complete`;
+  const sub = document.getElementById('progressSub');
+  if (pct === 100) sub.textContent = "Your sources look solid. Ready to write.";
+  else if (pct >= 75) sub.textContent = "Almost there. Check the remaining items.";
+  else sub.textContent = "Work through each item.";
+}
+
+render();
+</script>
+</body>
+</html>

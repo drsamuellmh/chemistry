@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry IA Writing Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --surface-warm: #f7f5f0;
+    --border: #e0dbd2;
+    --border-light: #eeebe4;
+    --text: #2b2924;
+    --text-body: #3d3a33;
+    --text-muted: #7a756b;
+    --accent: #1b6b42;
+    --accent-soft: #e4f0e9;
+    --accent-dark: #134e30;
+    --highlight: #fff8e1;
+    --highlight-border: #e6d490;
+    --danger: #9e3a3a;
+    --danger-bg: #fdf0f0;
+    --blue: #2c5f8a;
+    --blue-bg: #edf3f8;
+    --purple: #5c4b8a;
+    --purple-bg: #f0edf6;
+    --shadow: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.07);
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { background: white; font-size: 9pt; line-height: 1.45; }
+    .top-bar, .sidebar, .print-btn-float { display: none !important; }
+    .layout { display: block; }
+    .content { max-width: 100%; padding: 0; margin: 0; }
+    .section-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; margin-bottom: 12pt; }
+    .section-card.collapsed .card-body { display: block !important; }
+    .guide-block { break-inside: avoid; }
+    .level-grid { break-inside: avoid; }
+    .example-box { break-inside: avoid; }
+    .pitfall-box { break-inside: avoid; }
+    .hero { padding: 20pt 0; }
+    .hero h1 { font-size: 18pt; }
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    background: var(--accent-dark);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .top-bar-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .top-bar-left { display: flex; align-items: center; gap: 10px; }
+
+  .top-bar-icon {
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .top-bar-icon svg { width: 16px; height: 16px; }
+
+  .top-bar h1 { font-size: 0.9rem; font-weight: 700; letter-spacing: -0.01em; }
+  .top-bar .subtitle { font-size: 0.72rem; opacity: 0.7; }
+
+  .top-bar .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .top-bar .btn:hover { background: rgba(255,255,255,0.2); }
+  .top-bar .btn svg { width: 14px; height: 14px; }
+
+  /* ===== LAYOUT ===== */
+  .layout {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    min-height: 100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 52px;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+    padding: 20px 16px;
+    border-right: 1px solid var(--border);
+    background: var(--surface-warm);
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+  .sidebar-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 10px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.12s;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: var(--border-light); }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+
+  .nav-num {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-num { background: var(--accent); color: white; }
+
+  .nav-criterion {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ===== CONTENT ===== */
+  .content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 32px 60px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Newsreader', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    line-height: 1.6;
+  }
+
+  .hero-meta {
+    margin-top: 16px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+  }
+
+  /* ===== SECTION CARDS ===== */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.12s;
+  }
+  .card-header:hover { background: #fdfcf9; }
+
+  .card-num {
+    font-family: 'Newsreader', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-title-group { flex: 1; }
+
+  .card-title {
+    font-family: 'Newsreader', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .card-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .card-criterion-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .card-chevron {
+    width: 20px; height: 20px;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .section-card.collapsed .card-chevron { transform: rotate(-90deg); }
+  .section-card.collapsed .card-body { display: none; }
+
+  .card-body { padding: 24px; }
+
+  /* ===== GUIDE CONTENT BLOCKS ===== */
+  .guide-block {
+    margin-bottom: 28px;
+  }
+  .guide-block:last-child { margin-bottom: 0; }
+
+  .guide-block h3 {
+    font-family: 'Newsreader', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .guide-block p, .guide-block li {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-body);
+  }
+
+  .guide-block ul, .guide-block ol {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .guide-block li { margin-bottom: 5px; }
+
+  .guide-block strong { color: var(--text); }
+
+  /* WHAT TO WRITE */
+  .write-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+
+  .write-box .write-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+
+  .write-box p, .write-box li {
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .write-box ul, .write-box ol { padding-left: 18px; margin-top: 4px; }
+
+  /* LEVEL BANDS */
+  .level-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  @media (max-width: 800px) {
+    .level-grid { grid-template-columns: 1fr; }
+  }
+
+  .level-card {
+    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid;
+  }
+
+  .level-card.low {
+    background: #fdf6f0;
+    border-color: #e8d0bc;
+  }
+  .level-card.mid {
+    background: #fdfaef;
+    border-color: #e4d69e;
+  }
+  .level-card.high {
+    background: #eef6f1;
+    border-color: #b3d6c2;
+  }
+
+  .level-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .level-card.low .level-label { color: #9a6840; }
+  .level-card.mid .level-label { color: #8a7330; }
+  .level-card.high .level-label { color: var(--accent); }
+
+  .level-card p, .level-card li {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .level-card ul { padding-left: 16px; margin-top: 4px; }
+  .level-card li { margin-bottom: 3px; }
+
+  /* EXAMPLE BOXES */
+  .example-box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .example-box.good {
+    background: var(--accent-soft);
+    border: 1px solid #b3d6c2;
+  }
+  .example-box.weak {
+    background: var(--danger-bg);
+    border: 1px solid #e0bfbf;
+  }
+  .example-box.info {
+    background: var(--blue-bg);
+    border: 1px solid #b3c9dc;
+  }
+
+  .example-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+  }
+  .example-box.good .example-label { color: var(--accent); }
+  .example-box.weak .example-label { color: var(--danger); }
+  .example-box.info .example-label { color: var(--blue); }
+
+  .example-box p { margin: 0; color: var(--text-body); }
+  .example-box code {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    background: rgba(0,0,0,0.05);
+    padding: 2px 5px;
+    border-radius: 3px;
+  }
+
+  /* PITFALL / WARNING BOXES */
+  .pitfall-box {
+    background: var(--highlight);
+    border: 1px solid var(--highlight-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+
+  .pitfall-box .pitfall-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8a7330;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pitfall-box p, .pitfall-box li {
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+  .pitfall-box ul { padding-left: 18px; margin-top: 4px; }
+  .pitfall-box li { margin-bottom: 3px; }
+
+  /* CHECKLIST LINK */
+  .checklist-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-top: 10px;
+    text-decoration: none;
+  }
+  .checklist-link svg { width: 14px; height: 14px; }
+
+  /* SEPARATOR */
+  .section-sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  /* FOOTER */
+  .footer-bar {
+    text-align: center;
+    padding: 30px 24px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .content { padding: 0 16px 40px; }
+    .hero h1 { font-size: 1.5rem; }
+    .level-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SMOOTH SCROLL */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <div class="top-bar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      </div>
+      <div>
+        <h1>IB Chemistry IA Writing Guide</h1>
+        <div class="subtitle">Section-by-section companion for your investigation report</div>
+      </div>
+    </div>
+    <button class="btn" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / Save PDF
+    </button>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR NAV -->
+<nav class="sidebar">
+  <div class="sidebar-label">Report Sections</div>
+  <a class="nav-item" onclick="goTo('sec-0')"><span class="nav-num">0</span> Before You Start <span class="nav-criterion"></span></a>
+  <a class="nav-item" onclick="goTo('sec-1')"><span class="nav-num">1</span> Introduction <span class="nav-criterion">A1</span></a>
+  <a class="nav-item" onclick="goTo('sec-2')"><span class="nav-num">2</span> Methodology <span class="nav-criterion">A2-A3</span></a>
+  <a class="nav-item" onclick="goTo('sec-3')"><span class="nav-num">3</span> Raw Data <span class="nav-criterion">B1</span></a>
+  <a class="nav-item" onclick="goTo('sec-4')"><span class="nav-num">4</span> Processing <span class="nav-criterion">B2-B3</span></a>
+  <a class="nav-item" onclick="goTo('sec-5')"><span class="nav-num">5</span> Conclusion <span class="nav-criterion">C1-C2</span></a>
+  <a class="nav-item" onclick="goTo('sec-6')"><span class="nav-num">6</span> Evaluation <span class="nav-criterion">D1-D2</span></a>
+  <a class="nav-item" onclick="goTo('sec-7')"><span class="nav-num">7</span> Formatting <span class="nav-criterion">General</span></a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+<div class="hero">
+  <h1>How to Write Your Chemistry IA</h1>
+  <p>This guide walks you through every section of your scientific investigation report. It tells you what to write, why it matters, what your examiner is looking for at each level, and common mistakes to avoid. Keep it open while you write.</p>
+  <div class="hero-meta">
+    <span class="hero-tag">IB Chemistry SL &amp; HL</span>
+    <span class="hero-tag">First Assessment 2025</span>
+    <span class="hero-tag">3,000 word limit</span>
+    <span class="hero-tag">24 marks total</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 0: BEFORE YOU START -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-0">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">0</div>
+    <div class="card-title-group">
+      <div class="card-title">Before You Start Writing</div>
+      <div class="card-subtitle">Key facts about the IA that will save you time</div>
+    </div>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <div class="guide-block">
+      <h3>The big picture</h3>
+      <p>Your IA is a scientific investigation worth 20% of your final grade. You have a 3,000 word limit (tables, graphs, equations, citations, and bibliography do not count toward this). The report is marked on four criteria, each worth 6 marks and weighted equally at 25%:</p>
+      <ul>
+        <li><strong>Criterion A: Research Design</strong> - your research question, context, methodology</li>
+        <li><strong>Criterion B: Data Analysis</strong> - how you record, process, and present your data</li>
+        <li><strong>Criterion C: Conclusion</strong> - how you answer your research question and place it in scientific context</li>
+        <li><strong>Criterion D: Evaluation</strong> - how you assess what went wrong and what could be improved</li>
+      </ul>
+      <p>Each criterion is marked using a "best fit" approach across three bands (1-2, 3-4, 5-6). The examiner reads your whole report and decides which band best describes your work overall for each criterion. They do not count individual items.</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>Three things students always get wrong</h3>
+      <div class="pitfall-box">
+        <div class="pitfall-label">Common mistakes that cost marks</div>
+        <ul>
+          <li><strong>Missing sections.</strong> The most common: no Conclusion section, or no Evaluation section. If a section is missing, you will score very low on that entire criterion. Every section in this guide is required.</li>
+          <li><strong>Writing too much in some sections, not enough in others.</strong> You have 3,000 words. Do not spend 1,500 on the introduction and leave 200 for your conclusion. Plan your word count.</li>
+          <li><strong>Treating it like an essay.</strong> This is a science report, not an English essay. Be precise, be direct, and use data. The examiner wants evidence, not eloquence.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What goes at the top of your report</h3>
+      <p>Before your introduction, include the following on your cover page or at the top:</p>
+      <ul>
+        <li>Your investigation title</li>
+        <li>Your candidate code (not your name, for anonymity during moderation)</li>
+        <li>Group member codes, if you worked collaboratively</li>
+        <li>Your word count</li>
+        <li>Whether this is SL or HL</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 1: INTRODUCTION & BACKGROUND -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-1">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">1</div>
+    <div class="card-title-group">
+      <div class="card-title">Introduction &amp; Background</div>
+      <div class="card-subtitle">Your research question, context, and the chemistry behind it</div>
+    </div>
+    <span class="card-criterion-badge">Criterion A1</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>What this section is for</h3>
+      <p>This is where you set up your entire investigation. By the end of this section, the reader should understand: what question you are investigating, what the chemistry behind it is, why it matters, and what you expect to find.</p>
+      <p>This section feeds directly into <strong>Criterion A, first strand</strong>: "The research question is described within a specific and appropriate context." The key words at each level are <em>stated</em> (1-2), <em>outlined within a broad context</em> (3-4), and <em>described within a specific and appropriate context</em> (5-6).</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>What to write</h3>
+      <div class="write-box">
+        <div class="write-label">Include all of the following</div>
+        <ol>
+          <li><strong>Research question (RQ).</strong> State it clearly and early. It should name your independent variable (with range and units), your dependent variable (with units), and the system you are studying. Format: "How does [IV with range and units] affect [DV with units] in [system], measured by [method]?"</li>
+          <li><strong>Variables.</strong> Clearly identify your IV, DV, and the key control variables you plan to keep constant.</li>
+          <li><strong>Background chemistry.</strong> Explain the relevant chemical theory. What chemical principle, reaction, or phenomenon does your investigation involve? Include balanced equations where relevant.</li>
+          <li><strong>Why this matters.</strong> Give a brief context: is this relevant to industry, the environment, health, food science? This does not need to be long, just specific.</li>
+          <li><strong>Prediction.</strong> Based on the theory you described, what do you expect to happen? This should follow logically from your background chemistry.</li>
+          <li><strong>IB syllabus connection.</strong> Briefly mention which part of the syllabus your investigation connects to (e.g., "This investigation relates to Reactivity 2.2: how the nature of reactants affects rate").</li>
+          <li><strong>References.</strong> Every factual claim about chemistry must be cited. Use in-text citations, not just a bibliography at the end.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What the examiner sees at each level</h3>
+      <div class="level-grid">
+        <div class="level-card low">
+          <div class="level-label">Band 1-2</div>
+          <p>The RQ is there but with no background. Variables are named but not explained. No theory, no equations, no citations. The reader does not understand why you are doing this investigation.</p>
+        </div>
+        <div class="level-card mid">
+          <div class="level-label">Band 3-4</div>
+          <p>The RQ is present with some context. There is some background chemistry but it might be vague or only loosely connected to the RQ. Variables are identified. The context is broad rather than specific.</p>
+        </div>
+        <div class="level-card high">
+          <div class="level-label">Band 5-6</div>
+          <p>The RQ is embedded in a specific context with relevant background theory. Chemical equations are included. The prediction follows logically from the theory. Sources are cited. Everything connects.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>Examples</h3>
+      <div class="example-box weak">
+        <div class="example-label">Weak research question</div>
+        <p>"How does temperature affect reaction rate?"</p>
+        <p>Problem: no specific system, no IV range, no DV measurement method, no units.</p>
+      </div>
+      <div class="example-box good">
+        <div class="example-label">Strong research question</div>
+        <p>"How does the temperature (20, 30, 40, 50, 60 degrees C) of 1.0 mol/dm3 hydrochloric acid affect the initial rate of reaction with 0.5 g of calcium carbonate, measured by the volume of CO2 gas collected (cm3) in the first 30 seconds?"</p>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <div class="pitfall-box">
+        <div class="pitfall-label">Watch out for these</div>
+        <ul>
+          <li><strong>RQ is too long.</strong> If your RQ is more than 2-3 lines, it is probably trying to do too much. Keep it focused.</li>
+          <li><strong>Background theory copied from a textbook without connecting it to your investigation.</strong> The examiner needs to see that you understand how the theory relates to what you are measuring.</li>
+          <li><strong>No citations.</strong> If you claim a fact about chemistry, it needs a source. Omitted referencing can be treated as academic malpractice by the IB.</li>
+          <li><strong>Using HL content at SL without realizing it.</strong> If you are SL, you can still use advanced content, but be aware that topics like entropy (Reactivity 1.4) are HL-only. You will not be penalised, but acknowledge it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After writing this section, check items 1-9 on the IA Checklist (Section 1)</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 2: METHODOLOGY -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-2">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">2</div>
+    <div class="card-title-group">
+      <div class="card-title">Methodology</div>
+      <div class="card-subtitle">Your experimental design, variable control, and step-by-step procedure</div>
+    </div>
+    <span class="card-criterion-badge">Criterion A2-A3</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>What this section is for</h3>
+      <p>This section covers the second and third strands of Criterion A. It answers two questions: (1) why did you design the experiment this way? and (2) could someone else repeat it from your description alone?</p>
+      <p>The IB explicitly states that "methodological considerations" include: the selection of methods for measuring IV and DV, decisions about range, interval, and repetition, identification of control variables, and recognition of safety, ethical, or environmental issues.</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>What to write</h3>
+      <div class="write-box">
+        <div class="write-label">Part 1: Methodological justification (Criterion A2)</div>
+        <ol>
+          <li><strong>How you measure the IV.</strong> What equipment do you use? Why that equipment?</li>
+          <li><strong>How you measure the DV.</strong> What technique or instrument? Why is this appropriate for your system?</li>
+          <li><strong>Range and intervals of your IV.</strong> State the specific values with units. Justify why this range: is it wide enough to show a trend? Are the intervals evenly spaced and sensible?</li>
+          <li><strong>Control variables.</strong> For each one, state: what it is, why it matters (what would happen if it changed), and how you control it. Do not just list them.</li>
+          <li><strong>Number of trials.</strong> State how many repeats you do and why. Three is the minimum for calculating a meaningful mean; five is better. Justify it.</li>
+          <li><strong>Safety, environmental, and ethical considerations.</strong> Be specific. "Wear goggles" is not enough. State what the hazard is, what you do about it, and how you dispose of waste.</li>
+        </ol>
+      </div>
+
+      <div class="write-box">
+        <div class="write-label">Part 2: Procedure description (Criterion A3)</div>
+        <ol>
+          <li><strong>Materials and apparatus list.</strong> Include the precision of every measuring instrument (e.g., "25.00 cm3 burette, +/- 0.05 cm3"). This is not optional.</li>
+          <li><strong>Step-by-step method.</strong> Write it so another student in your school could follow it and get comparable results. Include specific volumes, concentrations, temperatures, and times.</li>
+          <li><strong>Diagram or photograph.</strong> Include a labelled diagram of your setup. This is expected.</li>
+          <li><strong>Preliminary trials.</strong> If you did any, describe them briefly. If you did not, acknowledge that and explain why.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What the examiner sees at each level</h3>
+      <div class="level-grid">
+        <div class="level-card low">
+          <div class="level-label">Band 1-2: "Stated"</div>
+          <p>Methodological choices are listed but not justified. The procedure lacks enough detail to repeat. No diagram. Control variables just named.</p>
+        </div>
+        <div class="level-card mid">
+          <div class="level-label">Band 3-4: "Described"</div>
+          <p>Methodological choices are described with some justification. Procedure is mostly reproducible but has a few gaps (e.g., missing concentrations, unclear timing). Control variables discussed.</p>
+        </div>
+        <div class="level-card high">
+          <div class="level-label">Band 5-6: "Explained"</div>
+          <p>Every methodological decision is explained and connected to the theory or to data quality. Procedure is fully reproducible. No ambiguities. Diagram included. Preliminary trials discussed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>The difference between "stated", "described", and "explained"</h3>
+      <p>This distinction drives the mark bands. Understanding it is essential:</p>
+      <div class="example-box info">
+        <div class="example-label">Example: Controlling temperature</div>
+        <p><strong>Stated (1-2):</strong> "Temperature was kept constant."</p>
+        <p><strong>Described (3-4):</strong> "Temperature was controlled at 25 degrees C using a water bath."</p>
+        <p><strong>Explained (5-6):</strong> "Temperature was controlled at 25.0 +/- 0.5 degrees C using a thermostatted water bath, because the rate constant is temperature-dependent according to the Arrhenius equation; even a 5 degree C variation could change the rate by approximately 15%, which would obscure the effect of the independent variable."</p>
+      </div>
+      <p>Notice the pattern: stated = what. Described = what and how. Explained = what, how, and why it matters to your results.</p>
+    </div>
+
+    <div class="guide-block">
+      <div class="pitfall-box">
+        <div class="pitfall-label">Watch out for these</div>
+        <ul>
+          <li><strong>Listing control variables without explaining how they are controlled.</strong> "pH was kept constant" is not enough. How? Buffer solution? Which one? What pH?</li>
+          <li><strong>Procedure that cannot be reproduced.</strong> If you write "add some acid to the solution" instead of "add 10.0 cm3 of 1.0 mol/dm3 HCl using a graduated pipette", you will lose marks.</li>
+          <li><strong>No apparatus precision values.</strong> Every measuring instrument must have its uncertainty listed.</li>
+          <li><strong>No diagram.</strong> This is expected by the rubric. A simple labelled drawing is fine.</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After writing this section, check items 1-13 on the IA Checklist (Section 2)</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 3: RAW DATA -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-3">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">3</div>
+    <div class="card-title-group">
+      <div class="card-title">Raw Data</div>
+      <div class="card-subtitle">How you present the data you collected</div>
+    </div>
+    <span class="card-criterion-badge">Criterion B1</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>What this section is for</h3>
+      <p>This is where you present all the data you collected, exactly as you recorded it. Do not process anything yet. No averages, no calculations, no graphs. Just the raw numbers from your experiment.</p>
+      <p>The examiner is looking for two things from Criterion B1: <strong>clear</strong> communication (easy to follow) and <strong>precise</strong> communication (correct conventions, units, decimal places, significant figures).</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>What to write</h3>
+      <div class="write-box">
+        <div class="write-label">Include all of the following</div>
+        <ol>
+          <li><strong>Raw data tables.</strong> These must be properly formatted tables in your document (not screenshots, not pasted images from Excel). Each table should show every trial for every IV value.</li>
+          <li><strong>Table formatting.</strong> Sequentially numbered (Table 1, Table 2...), descriptive title, column headers with variable name and units, consistent significant figures, uncertainties in the header row (e.g., "Temperature / degrees C (+/- 0.5)").</li>
+          <li><strong>Qualitative observations.</strong> What did you actually see during the experiment? Colour changes, precipitate forming, gas bubbles, unexpected events. Record these in a separate table or alongside your quantitative data.</li>
+          <li><strong>Reference in text.</strong> Do not just place the table and move on. Write a sentence directing the reader to it: "The raw data for all trials is presented in Table 1."</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What the examiner sees at each level</h3>
+      <div class="level-grid">
+        <div class="level-card low">
+          <div class="level-label">Band 1-2</div>
+          <p>Data is present but messy: missing units, inconsistent decimal places, no table titles, pasted as images. Hard to read.</p>
+        </div>
+        <div class="level-card mid">
+          <div class="level-label">Band 3-4</div>
+          <p>Data is either clear OR precise, but not both. Tables are organised but may have minor issues: a missing unit, inconsistent sig figs, no uncertainty in the header.</p>
+        </div>
+        <div class="level-card high">
+          <div class="level-label">Band 5-6</div>
+          <p>Data is both clear and precise. Tables are properly formatted with all conventions followed. Qualitative observations included. Nothing is missing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>Significant figures: how to get them right</h3>
+      <p>Your sig figs should match the precision of the instrument you used. If your balance reads to 0.01 g, your mass values should have two decimal places (e.g., 2.54 g, not 2.5 g or 2.540 g). If your burette reads to 0.05 cm3, record to two decimal places (e.g., 24.50 cm3). Be consistent throughout the table.</p>
+    </div>
+
+    <div class="guide-block">
+      <div class="pitfall-box">
+        <div class="pitfall-label">Watch out for these</div>
+        <ul>
+          <li><strong>Data tables as screenshots or images.</strong> The examiner expects typed, formatted tables. Pasting a screenshot of an Excel spreadsheet makes it look like you did not format your report properly.</li>
+          <li><strong>"Tabel" instead of "Table".</strong> A very common typo. Proofread.</li>
+          <li><strong>Missing trials.</strong> If you said you would do 5 trials, there should be 5 data points for every IV level. If a trial was discarded, say so and explain why.</li>
+          <li><strong>No qualitative observations.</strong> Even if your experiment is quantitative, there are almost always things you can observe: colour of solutions, rate of bubbling, precipitate clarity. These support the higher bands.</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After writing this section, check items 1-7 on the IA Checklist (Section 3)</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 4: DATA PROCESSING -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-4">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">4</div>
+    <div class="card-title-group">
+      <div class="card-title">Data Processing &amp; Analysis</div>
+      <div class="card-subtitle">Calculations, graphs, uncertainty propagation, and statistical treatment</div>
+    </div>
+    <span class="card-criterion-badge">Criterion B2-B3</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>What this section is for</h3>
+      <p>This is where you turn raw numbers into meaningful results. You calculate averages, propagate uncertainties, apply chemical equations, create graphs, and draw trendlines. The processing should directly help you answer your research question.</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>What to write</h3>
+      <div class="write-box">
+        <div class="write-label">Part 1: Calculations (Criterion B3)</div>
+        <ol>
+          <li><strong>Sample calculations.</strong> Show at least one fully worked example for every type of calculation you perform. You do not need to show every single calculation, but the reader must be able to follow your method.</li>
+          <li><strong>Mean values.</strong> Calculate means from your repeated trials. Present these in a processed data table.</li>
+          <li><strong>Any relevant chemistry calculations.</strong> Molarity, percentage yield, rate constant, enthalpy, or whatever your investigation requires. Make sure the chemical principles are applied correctly.</li>
+        </ol>
+      </div>
+
+      <div class="write-box">
+        <div class="write-label">Part 2: Graphs (Criterion B1 / B3)</div>
+        <ol>
+          <li><strong>Choose the right graph type.</strong> Scatter plot for continuous IV vs DV. Bar chart for categorical data. Do not default to a line graph for everything.</li>
+          <li><strong>Format properly.</strong> Every graph needs: a descriptive title, labelled axes with variable name and units, appropriate scale (data should fill most of the graph area), data points clearly visible.</li>
+          <li><strong>Trendlines.</strong> Add a line or curve of best fit where appropriate. Include the equation and R-squared value. If the relationship is not linear, do not force a straight line.</li>
+        </ol>
+      </div>
+
+      <div class="write-box">
+        <div class="write-label">Part 3: Uncertainty treatment (Criterion B2)</div>
+        <ol>
+          <li><strong>Propagate uncertainties through your calculations.</strong> Show how measurement uncertainties carry through to your final results. For addition/subtraction, add absolute uncertainties. For multiplication/division, add percentage uncertainties.</li>
+          <li><strong>Error bars on graphs.</strong> These should reflect either the propagated uncertainty or the standard deviation of your repeats.</li>
+          <li><strong>Percentage uncertainty or percentage error.</strong> Calculate and report this for your key results.</li>
+          <li><strong>Comment on outliers.</strong> If any data points fall far from the trend, identify them. Decide whether to include or exclude them, and justify your choice.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What the examiner sees at each level</h3>
+      <div class="level-grid">
+        <div class="level-card low">
+          <div class="level-label">Band 1-2</div>
+          <p>Some processing but with major problems: wrong calculations, no graphs, uncertainties ignored, processing does not connect to the RQ.</p>
+        </div>
+        <div class="level-card mid">
+          <div class="level-label">Band 3-4</div>
+          <p>Processing is done with some gaps: uncertainties considered but with omissions, graphs present but with formatting issues, calculations mostly correct but with some errors.</p>
+        </div>
+        <div class="level-card high">
+          <div class="level-label">Band 5-6</div>
+          <p>Processing is appropriate and accurate. Uncertainties are properly propagated. Graphs are clear and precise. Everything feeds into answering the RQ. No mathematical errors.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <div class="pitfall-box">
+        <div class="pitfall-label">Watch out for these</div>
+        <ul>
+          <li><strong>Forcing a linear trendline on non-linear data.</strong> If your data curves, try a polynomial, logarithmic, or exponential fit. Report honestly what the data shows.</li>
+          <li><strong>R-squared = 0.72 does not mean "strong correlation".</strong> It means only 72% of the variance is explained. Be honest about what your R-squared value actually indicates.</li>
+          <li><strong>Showing uncertainty propagation but never linking it to your conclusion.</strong> If you calculate a percentage uncertainty of 15%, you need to discuss what that means for the reliability of your results later in Section 5.</li>
+          <li><strong>Using standard deviation when half-range is more appropriate, or vice versa.</strong> If you have many trials (5+), standard deviation is appropriate. For fewer trials, half-range may be more honest. Justify your choice.</li>
+          <li><strong>No sample calculation shown.</strong> Even if the calculation is simple, show one worked example. The examiner needs to see your method.</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After writing this section, check items 1-13 on the IA Checklist (Section 4)</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 5: CONCLUSION -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-5">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">5</div>
+    <div class="card-title-group">
+      <div class="card-title">Conclusion</div>
+      <div class="card-subtitle">Answering your research question and placing it in scientific context</div>
+    </div>
+    <span class="card-criterion-badge">Criterion C1-C2</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>What this section is for</h3>
+      <p>This is one of the most commonly missing sections in student IAs. Many students think the data analysis "speaks for itself." It does not. You need a separate, explicit conclusion that directly answers your research question.</p>
+      <p>Criterion C has two strands. Strand 1 (C1): is your conclusion relevant to the RQ and consistent with your analysis? Strand 2 (C2): is your conclusion justified through comparison to accepted scientific context?</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>What to write</h3>
+      <div class="write-box">
+        <div class="write-label">Part 1: Answering your research question (Criterion C1)</div>
+        <ol>
+          <li><strong>Direct answer to the RQ.</strong> Start with a clear statement: "Increasing the temperature from 20 to 60 degrees C increased the initial rate of reaction from X to Y cm3/s." Do not make the reader hunt for your answer.</li>
+          <li><strong>Reference your processed data.</strong> Quote specific values from your processed data tables or graphs. "As shown in Table 3, the mean rate increased by Z% across the range tested."</li>
+          <li><strong>Explain the pattern.</strong> Do not just describe the trend ("it went up"). Explain why it happened using chemistry: "This is consistent with the Arrhenius equation, as higher temperature increases the proportion of particles with energy greater than or equal to the activation energy, increasing the frequency of effective collisions."</li>
+          <li><strong>Consider uncertainties.</strong> Discuss whether your data reliably supports your conclusion, given the uncertainties you calculated. If your percentage uncertainty is large, say so honestly.</li>
+          <li><strong>Do not overclaim.</strong> Stay within the scope of your data. Avoid phrases like "this proves that..." Science does not prove; it supports or is consistent with.</li>
+        </ol>
+      </div>
+
+      <div class="write-box">
+        <div class="write-label">Part 2: Scientific context (Criterion C2)</div>
+        <ol>
+          <li><strong>Compare to literature values.</strong> Find published data for the same or similar systems. How do your results compare? If your value for activation energy is 50 kJ/mol and the literature value is 54 kJ/mol, calculate the percentage difference and comment on it.</li>
+          <li><strong>Explain discrepancies.</strong> If your results differ from published values, suggest why. Link this to your experimental limitations (which you will discuss more in Section 6).</li>
+          <li><strong>Connect to broader chemistry.</strong> Place your findings within the wider chemical framework. How do your results relate to established principles?</li>
+          <li><strong>Cite your sources.</strong> Every comparison to published data needs a proper citation.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What the examiner sees at each level</h3>
+      <div class="level-grid">
+        <div class="level-card low">
+          <div class="level-label">Band 1-2: "Stated"</div>
+          <p>A conclusion exists but is not supported by the analysis. Scientific context is superficial ("the textbook says rate increases with temperature, which matches my results").</p>
+        </div>
+        <div class="level-card mid">
+          <div class="level-label">Band 3-4: "Described"</div>
+          <p>Conclusion is relevant but not fully consistent with the analysis (e.g., ignores uncertainties, cherry-picks data). Some comparison to scientific context but without depth.</p>
+        </div>
+        <div class="level-card high">
+          <div class="level-label">Band 5-6: "Justified"</div>
+          <p>Conclusion is fully consistent with the analysis, including uncertainties. Justified through relevant comparison to literature values and published scientific context. Sources cited.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <p>The IB clarification states: "A conclusion that is fully consistent requires the interpretation of processed data including associated uncertainties." This means that if you do not discuss how your uncertainties affect your conclusion, you cannot reach the 5-6 band.</p>
+    </div>
+
+    <div class="guide-block">
+      <div class="pitfall-box">
+        <div class="pitfall-label">Watch out for these</div>
+        <ul>
+          <li><strong>No conclusion section at all.</strong> This is the single most common problem. Without it, you score 0 on Criterion C.</li>
+          <li><strong>Claiming your hypothesis was "proven."</strong> Never use this word. Say "supported by" or "consistent with."</li>
+          <li><strong>No literature comparison.</strong> Even a brief comparison to a textbook value is better than nothing. But a comparison to published research data is what the top band expects.</li>
+          <li><strong>Uncertainty propagation shown in Section 4 but never connected to the conclusion.</strong> If you calculated uncertainties, use them here. Otherwise, why did you calculate them?</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After writing this section, check items 1-12 on the IA Checklist (Section 5)</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 6: EVALUATION -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-6">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">6</div>
+    <div class="card-title-group">
+      <div class="card-title">Evaluation</div>
+      <div class="card-subtitle">Weaknesses, limitations, and realistic improvements</div>
+    </div>
+    <span class="card-criterion-badge">Criterion D1-D2</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>What this section is for</h3>
+      <p>This is the second most commonly missing section. The examiner wants you to be honest about what went wrong, why it matters, and what you would change if you did the experiment again.</p>
+      <p>Criterion D has two strands. Strand 1 (D1): identifying weaknesses and limitations. Strand 2 (D2): suggesting realistic improvements. The word "realistic" is important: improvements must be achievable in a school lab.</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>What to write</h3>
+      <div class="write-box">
+        <div class="write-label">Part 1: Weaknesses and limitations (Criterion D1)</div>
+        <p>For each weakness, you need three things: what it is, whether it is a systematic or random error, and what impact it had on your results.</p>
+        <ol>
+          <li><strong>Identify specific weaknesses in your methodology.</strong> Think about: how well were variables controlled? How precise were your measurements? How much did your data vary?</li>
+          <li><strong>Identify limitations in scope.</strong> Think about: was your IV range wide enough? Are there assumptions you made that might not hold? How far can you generalize from your data?</li>
+          <li><strong>Explain the impact of each weakness.</strong> This is what separates the 5-6 band from the 3-4 band. Do not just name the problem. Explain which direction the error pushes your results, and roughly how much it matters relative to your other sources of error.</li>
+        </ol>
+      </div>
+
+      <div class="write-box">
+        <div class="write-label">Part 2: Improvements (Criterion D2)</div>
+        <ol>
+          <li><strong>Each improvement must address a specific weakness.</strong> Do not suggest random improvements. Link each one directly to a weakness you identified above.</li>
+          <li><strong>Keep it realistic.</strong> "Use a mass spectrometer" is not realistic for a school lab. "Use a digital balance with +/- 0.001 g precision instead of +/- 0.01 g" is realistic.</li>
+          <li><strong>Explain how each improvement would help.</strong> This is the difference between "described" (3-4) and "explained" (5-6). State what the improvement would do to your data quality or reliability.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>What the examiner sees at each level</h3>
+      <div class="level-grid">
+        <div class="level-card low">
+          <div class="level-label">Band 1-2: "Generic"</div>
+          <p>Weaknesses are generic and could apply to any experiment: "human error", "equipment could have been more accurate", "not enough time." Improvements are vague.</p>
+        </div>
+        <div class="level-card mid">
+          <div class="level-label">Band 3-4: "Specific"</div>
+          <p>Weaknesses are specific to this experiment. Improvements are relevant and described. But the impact of each weakness is not explained.</p>
+        </div>
+        <div class="level-card high">
+          <div class="level-label">Band 5-6: "Impact explained"</div>
+          <p>Weaknesses are specific with their relative impact explained (which errors matter most and why). Improvements directly address identified weaknesses and their expected impact is explained.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>Example: weak vs strong evaluation point</h3>
+      <div class="example-box weak">
+        <div class="example-label">Weak (generic, no impact)</div>
+        <p><strong>Weakness:</strong> "The equipment was not very accurate."</p>
+        <p><strong>Improvement:</strong> "Use better equipment."</p>
+      </div>
+      <div class="example-box good">
+        <div class="example-label">Strong (specific, impact explained, linked improvement)</div>
+        <p><strong>Weakness:</strong> "The temperature of the water bath fluctuated by +/- 3 degrees C during the 10-minute reaction period. Since the rate constant is temperature-dependent (Arrhenius equation), this variation would affect the rate by approximately 20%, which is larger than the 8% uncertainty from the burette readings. This makes temperature control the most significant source of error."</p>
+        <p><strong>Improvement:</strong> "Replace the uncontrolled water bath with a thermostatted water bath accurate to +/- 0.5 degrees C. This would reduce the temperature-related uncertainty from approximately 20% to under 4%, making it a minor rather than dominant source of error."</p>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <div class="pitfall-box">
+        <div class="pitfall-label">Watch out for these</div>
+        <ul>
+          <li><strong>"Human error."</strong> This is the single most common phrase examiners flag as generic. Never write it. Instead, identify the specific mistake and explain its impact.</li>
+          <li><strong>Listing weaknesses that do not connect to improvements.</strong> Every weakness should have a matching improvement, and every improvement should trace back to a weakness.</li>
+          <li><strong>Suggesting university-level equipment.</strong> "Use GC-MS" or "Use an industrial spectrophotometer" is not realistic for your school. Suggest improvements that your school lab could actually implement.</li>
+          <li><strong>Completely missing this section.</strong> As with the conclusion, if this section is absent, you score 0 on Criterion D. Write it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After writing this section, check items 1-10 on the IA Checklist (Section 6)</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 7: FORMATTING -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-7">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="card-num">7</div>
+    <div class="card-title-group">
+      <div class="card-title">Formatting &amp; General Requirements</div>
+      <div class="card-subtitle">Word count, referencing, and presentation standards</div>
+    </div>
+    <span class="card-criterion-badge">General</span>
+    <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+
+    <div class="guide-block">
+      <h3>Word count</h3>
+      <p>Your IA has a strict <strong>3,000 word limit</strong>. Words in tables, graphs, equations, citations, and the bibliography do not count. If you exceed 3,000 words, the examiner will stop reading at the 3,000 word mark and will not assess anything beyond that point. Plan your sections carefully.</p>
+      <div class="example-box info">
+        <div class="example-label">Suggested word allocation (approximate)</div>
+        <p>Introduction &amp; Background: 600-800 words. Methodology: 500-700 words. Raw Data: mostly tables, minimal text. Data Processing: 400-600 words (plus graphs/tables). Conclusion: 400-500 words. Evaluation: 400-500 words.</p>
+        <p>These are rough guides. Adjust based on what your investigation needs, but do not let any one section eat up more than a third of your total.</p>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>Referencing</h3>
+      <p>The IB requires appropriate referencing. Omitted or improper referencing can be treated as academic malpractice. You must:</p>
+      <ul>
+        <li>Use <strong>in-text citations</strong> every time you state a fact from an outside source. A bibliography at the end is not enough on its own.</li>
+        <li>Use a <strong>consistent referencing style</strong> (APA, MLA, or whatever your school uses). The format does not matter as much as consistency.</li>
+        <li>Include a <strong>bibliography</strong> at the end listing all sources. It must be detailed enough that the examiner could find the source.</li>
+      </ul>
+    </div>
+
+    <div class="guide-block">
+      <h3>Tables and figures</h3>
+      <ul>
+        <li>Number all tables sequentially (Table 1, Table 2...) and all figures sequentially (Figure 1, Figure 2...).</li>
+        <li>Give each table and figure a descriptive title.</li>
+        <li>Always reference tables and figures in the body text. Do not place a table and leave it unmentioned.</li>
+      </ul>
+    </div>
+
+    <div class="guide-block">
+      <h3>Academic integrity</h3>
+      <p>Your IA must be your own work. If you collaborated with other students on data collection, you must still write the entire report individually. Shared writing is not permitted. All authoring, including the description of the methodology, must be done individually.</p>
+    </div>
+
+    <div class="guide-block">
+      <h3>Final check before submission</h3>
+      <div class="write-box">
+        <div class="write-label">Run through this before you submit</div>
+        <ol>
+          <li>Is your candidate code on the report (not your name)?</li>
+          <li>Is the word count within 3,000?</li>
+          <li>Do all six sections exist (Introduction, Methodology, Raw Data, Processing, Conclusion, Evaluation)?</li>
+          <li>Are all tables and figures numbered, titled, and referenced in the text?</li>
+          <li>Are in-text citations used throughout, with a bibliography at the end?</li>
+          <li>Are significant figures consistent with instrument precision?</li>
+          <li>Are uncertainties shown in data tables and propagated in calculations?</li>
+          <li>Does your conclusion directly answer your research question?</li>
+          <li>Does your evaluation avoid "human error" and use specific, linked weaknesses and improvements?</li>
+          <li>Have you proofread for "Tabel" and other recurring typos?</li>
+        </ol>
+      </div>
+    </div>
+
+    <span class="checklist-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg> After finalising your report, check items 1-5 on the IA Checklist (Section 7)</span>
+  </div>
+</div>
+
+
+<div class="footer-bar">
+  IB Chemistry IA Writing Guide, aligned with the IB Chemistry Guide (First Assessment 2025). For formative use only.
+</div>
+
+</main>
+</div>
+
+<script>
+function toggle(header) {
+  header.closest('.section-card').classList.toggle('collapsed');
+}
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.remove('collapsed');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // Update active nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// Highlight nav on scroll
+const sections = document.querySelectorAll('.section-card');
+const navItems = document.querySelectorAll('.nav-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach((nav, i) => {
+        nav.classList.toggle('active', nav.getAttribute('onclick')?.includes(id));
+      });
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naming Compounds — Grade 9 & 10 Chemistry</title>
+<style>
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%);
+    color: #1f2937;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(30, 64, 175, 0.08);
+    overflow: hidden;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: linear-gradient(135deg, #1e40af 0%, #6366f1 100%);
+    color: white;
+    padding: 28px 32px;
+  }
+  header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  header p { font-size: 14px; opacity: 0.92; margin-top: 4px; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    background: #f8fafc;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-btn {
+    padding: 8px 14px;
+    border: 1.5px solid #cbd5e1;
+    background: white;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .nav-btn:hover { border-color: #6366f1; color: #4338ca; }
+  .nav-btn.active {
+    background: #4338ca;
+    color: white;
+    border-color: #4338ca;
+    box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+  }
+
+  /* ---------- Sections ---------- */
+  .section {
+    padding: 36px 40px;
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .section .subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .section p { margin-bottom: 14px; }
+  .section ul, .section ol { margin-bottom: 14px; padding-left: 24px; }
+  .section li { margin-bottom: 6px; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 18px 0;
+  }
+  .card.blue { background: #eff6ff; border-color: #bfdbfe; }
+  .card.green { background: #ecfdf5; border-color: #a7f3d0; }
+  .card.amber { background: #fffbeb; border-color: #fde68a; }
+  .card.red { background: #fef2f2; border-color: #fecaca; }
+  .card.purple { background: #faf5ff; border-color: #e9d5ff; }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1e293b;
+  }
+  .card.blue h3 { color: #1e3a8a; }
+  .card.green h3 { color: #065f46; }
+  .card.amber h3 { color: #92400e; }
+  .card.red h3 { color: #991b1b; }
+
+  /* ---------- Compare grid ---------- */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    padding: 22px;
+    border-radius: 12px;
+    border: 2px solid;
+  }
+  .compare-card.ionic { background: #eff6ff; border-color: #3b82f6; }
+  .compare-card.covalent { background: #ecfdf5; border-color: #10b981; }
+  .compare-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .compare-card.ionic h3 { color: #1d4ed8; }
+  .compare-card.covalent h3 { color: #047857; }
+
+  /* ---------- Formula display ---------- */
+  .formula {
+    font-family: "Cambria Math", Georgia, serif;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .formula sub { font-size: 0.7em; vertical-align: sub; }
+  .formula sup { font-size: 0.7em; vertical-align: super; }
+  .formula-big {
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e3a8a;
+    text-align: center;
+    margin: 12px 0;
+  }
+  .formula-big sub { font-size: 0.65em; }
+  .formula-big sup { font-size: 0.65em; }
+
+  /* ---------- Example tables ---------- */
+  table.examples {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  table.examples th {
+    background: #1e40af;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  table.examples td {
+    padding: 10px 14px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 14px;
+  }
+  table.examples tr:nth-child(even) td { background: #fafbff; }
+
+  /* ---------- Charge balance visualizer ---------- */
+  .visualizer {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .viz-controls {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+  .viz-controls label {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .viz-controls select {
+    margin-top: 4px;
+    padding: 8px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 180px;
+  }
+  .viz-controls select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  .viz-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: center;
+    min-height: 180px;
+    padding: 20px 12px;
+    background: linear-gradient(180deg, #fafbff 0%, #f0f4ff 100%);
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  .ion-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+  .ion {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    min-height: 64px;
+    padding: 10px 14px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: relative;
+    animation: popIn 0.4s ease;
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .ion.cation { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+  .ion.anion { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+  .ion .symbol { font-size: 16px; line-height: 1; }
+  .ion .charge { font-size: 11px; line-height: 1; margin-top: 2px; opacity: 0.95; }
+  .ion-arrow {
+    font-size: 28px;
+    color: #6366f1;
+    font-weight: 700;
+  }
+  .viz-output {
+    text-align: center;
+    padding: 14px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+  .viz-output .label {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .viz-output .formula-result {
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 6px 0;
+  }
+  .viz-output .formula-result sub { font-size: 0.65em; }
+  .viz-output .name-result {
+    font-size: 16px;
+    font-weight: 500;
+    color: #334155;
+    font-style: italic;
+  }
+  .viz-explainer {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #78350f;
+    margin-top: 12px;
+  }
+
+  /* ---------- Practice / drag-drop ---------- */
+  .practice-area { margin: 20px 0; }
+  .dragdrop-prompt {
+    background: #eef2ff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: #3730a3;
+    border-left: 4px solid #6366f1;
+  }
+  .drag-pool {
+    background: #f9fafb;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    min-height: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+  .drag-bins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .drag-bins { grid-template-columns: 1fr; }
+  }
+  .drag-bin {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    min-height: 140px;
+    transition: all 0.2s;
+  }
+  .drag-bin.over {
+    border-color: #6366f1;
+    background: #eef2ff;
+    transform: scale(1.01);
+  }
+  .drag-bin h4 {
+    text-align: center;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .drag-bin.ionic-bin h4 { color: #1d4ed8; }
+  .drag-bin.covalent-bin h4 { color: #047857; }
+  .drag-bin .bin-contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    min-height: 60px;
+  }
+  .drag-item {
+    background: white;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: grab;
+    font-family: "Cambria Math", Georgia, serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #1e293b;
+    transition: all 0.15s;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .drag-item:hover {
+    border-color: #6366f1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  }
+  .drag-item.dragging { opacity: 0.4; cursor: grabbing; }
+  .drag-item.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+  .drag-item.incorrect {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+  .drag-item sub { font-size: 0.7em; }
+  .drag-item sup { font-size: 0.7em; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: #4338ca;
+    color: white;
+  }
+  .btn-primary:hover { background: #3730a3; transform: translateY(-1px); }
+  .btn-secondary {
+    background: #e5e7eb;
+    color: #1f2937;
+  }
+  .btn-secondary:hover { background: #d1d5db; }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Quiz ---------- */
+  .quiz-q {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .quiz-q .qnum {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6366f1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .quiz-q .qtext {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 8px 0 14px;
+    color: #1e293b;
+  }
+  .quiz-q .qtext .formula { font-size: 18px; }
+  .quiz-options {
+    display: grid;
+    gap: 8px;
+  }
+  .quiz-option {
+    padding: 10px 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    font-size: 14px;
+    color: #334155;
+    text-align: left;
+  }
+  .quiz-option:hover:not(:disabled) {
+    border-color: #6366f1;
+    background: #f5f7ff;
+  }
+  .quiz-option.selected {
+    border-color: #4338ca;
+    background: #eef2ff;
+    font-weight: 600;
+  }
+  .quiz-option.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .quiz-option.incorrect {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct {
+    background: #dcfce7;
+    color: #14532d;
+    border-left: 4px solid #16a34a;
+  }
+  .quiz-feedback.incorrect {
+    background: #fee2e2;
+    color: #7f1d1d;
+    border-left: 4px solid #dc2626;
+  }
+  .quiz-summary {
+    background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+    color: white;
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 18px;
+    display: none;
+  }
+  .quiz-summary.show { display: block; }
+  .quiz-summary h3 { font-size: 22px; margin-bottom: 8px; }
+  .quiz-summary .score { font-size: 36px; font-weight: 700; margin: 8px 0; }
+
+  /* ---------- Feedback box ---------- */
+  .feedback-area {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+  }
+  .feedback-area.show { display: block; }
+  .feedback-area.success { background: #dcfce7; color: #14532d; border-left: 4px solid #16a34a; }
+  .feedback-area.fail { background: #fee2e2; color: #7f1d1d; border-left: 4px solid #dc2626; }
+
+  /* ---------- Match table ---------- */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 16px 0;
+  }
+  @media (max-width: 720px) {
+    .match-grid { grid-template-columns: 1fr; }
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .match-col h4 {
+    text-align: center;
+    color: #475569;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .match-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    min-height: 56px;
+  }
+  .match-slot .label {
+    font-weight: 600;
+    color: #1e293b;
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 16px;
+    min-width: 80px;
+  }
+  .match-slot.over { background: #eef2ff; border-color: #6366f1; }
+  .match-slot .slot-target {
+    flex: 1;
+    min-height: 32px;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .match-slot.correct .slot-target { border-color: #16a34a; background: #f0fdf4; }
+  .match-slot.incorrect .slot-target { border-color: #dc2626; background: #fef2f2; }
+
+  /* ---------- Footer / progress ---------- */
+  .footer-bar {
+    padding: 18px 32px;
+    background: #f8fafc;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .progress-text { font-size: 13px; color: #64748b; }
+  .progress-text strong { color: #4338ca; }
+
+  /* ---------- Misc ---------- */
+  .key-point {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 18px;
+    margin: 14px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #78350f;
+  }
+  .key-point strong { color: #92400e; }
+  .warn {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    padding: 12px 18px;
+    margin: 14px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #7f1d1d;
+  }
+  .term {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95em;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .pill.ionic { background: #dbeafe; color: #1d4ed8; }
+  .pill.covalent { background: #d1fae5; color: #047857; }
+
+  /* ---------- Stepwise rule cards (covalent section) ---------- */
+  .rule-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: white;
+    border: 1px solid #d1fae5;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .rule-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+  }
+  .rule-body { flex: 1; min-width: 0; }
+  .rule-body h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #047857;
+    margin-bottom: 8px;
+  }
+  .rule-body p { margin-bottom: 8px; font-size: 14px; }
+  .rule-body ul { margin-top: 6px; }
+  .mini-eg {
+    background: #f0fdf4;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #10b981;
+    font-size: 13px;
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
+  }
+  .prefix-mini {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13px;
+    background: white;
+  }
+  .prefix-mini td {
+    padding: 6px 10px;
+    border: 1px solid #d1fae5;
+  }
+  .prefix-mini td:nth-child(odd) {
+    background: #ecfdf5;
+    font-weight: 700;
+    color: #047857;
+    text-align: center;
+    width: 36px;
+  }
+  .practice-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  .practice-row .prompt {
+    font-family: "Cambria Math", Georgia, serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: #1e3a8a;
+    min-width: 100px;
+  }
+  .practice-row .name-prompt {
+    font-weight: 500;
+    font-size: 15px;
+    color: #1e3a8a;
+    min-width: 200px;
+    font-family: inherit;
+  }
+  .practice-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .practice-row input.formula-input {
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 16px;
+  }
+  .practice-row input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  .practice-row .check-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .practice-row .row-feedback {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 90px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Naming Ionic &amp; Covalent Compounds</h1>
+    <p>Grade 9 &amp; 10 Chemistry · Foundation for IB DP</p>
+  </header>
+
+  <nav class="nav" id="nav">
+    <button class="nav-btn active" data-section="0">1. Overview</button>
+    <button class="nav-btn" data-section="1">2. Ionic Rules</button>
+    <button class="nav-btn" data-section="2">3. Charge Balance</button>
+    <button class="nav-btn" data-section="3">4. Transition Metals</button>
+    <button class="nav-btn" data-section="4">5. Polyatomic Ions</button>
+    <button class="nav-btn" data-section="5">6. Covalent Rules</button>
+    <button class="nav-btn" data-section="6">7. Practice</button>
+    <button class="nav-btn" data-section="7">8. Quiz</button>
+  </nav>
+
+  <!-- ============== SECTION 0: OVERVIEW ============== -->
+  <section class="section active" id="sec-0">
+    <h2>The big picture: two systems, one logic</h2>
+    <p class="subtitle">Why ionic and covalent compounds are named differently</p>
+
+    <p>Before learning rules, understand the <em>why</em>. The naming system tells you what kind of compound you're looking at. Once you spot whether a compound is ionic or covalent, the right naming rules follow automatically.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card ionic">
+        <h3><span class="pill ionic">IONIC</span> Metal + Non-metal</h3>
+        <p>Made of <strong>ions</strong> — atoms that have given up or grabbed electrons. The metal becomes a positive ion (cation), the non-metal becomes a negative ion (anion).</p>
+        <p>Example: <span class="formula">NaCl</span>, <span class="formula">MgO</span>, <span class="formula">CaCl<sub>2</sub></span></p>
+        <p><strong>No prefixes needed.</strong> The charges of the ions fix the ratio, so there is only one possible formula.</p>
+      </div>
+      <div class="compare-card covalent">
+        <h3><span class="pill covalent">COVALENT</span> Non-metal + Non-metal</h3>
+        <p>Atoms <strong>share electrons</strong> — no charges involved. Any two non-metals can combine in many different ratios.</p>
+        <p>Example: <span class="formula">CO</span>, <span class="formula">CO<sub>2</sub></span>, <span class="formula">NO</span>, <span class="formula">NO<sub>2</sub></span>, <span class="formula">N<sub>2</sub>O<sub>4</sub></span></p>
+        <p><strong>Prefixes are essential.</strong> Without them, you can't tell <span class="formula">CO</span> apart from <span class="formula">CO<sub>2</sub></span> by name.</p>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <h3>Quick check: is it ionic or covalent?</h3>
+      <p>Look at the elements in the formula:</p>
+      <ul>
+        <li><strong>Metal + Non-metal</strong> → ionic. <span class="formula">KBr</span>, <span class="formula">Al<sub>2</sub>O<sub>3</sub></span>, <span class="formula">FeCl<sub>3</sub></span></li>
+        <li><strong>Non-metal + Non-metal</strong> → covalent. <span class="formula">H<sub>2</sub>O</span>, <span class="formula">SO<sub>2</sub></span>, <span class="formula">PCl<sub>5</sub></span></li>
+        <li><strong>Polyatomic ions (contain NH<sub>4</sub><sup>+</sup>, NO<sub>3</sub><sup>&minus;</sup>, SO<sub>4</sub><sup>2&minus;</sup>, etc.)</strong> → still ionic, even though the polyatomic itself is held together by covalent bonds.</li>
+      </ul>
+    </div>
+
+    <div class="key-point">
+      <strong>Note on organic compounds:</strong> Compounds like methane (CH<sub>4</sub>), ethanol (C<sub>2</sub>H<sub>5</sub>OH), and glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) are covalent, but they use a completely different naming system (IUPAC nomenclature for organic compounds). <em>Organic naming is not tested at this level</em> — you'll meet it later in Grade 11/12.
+    </div>
+  </section>
+
+  <!-- ============== SECTION 1: IONIC RULES ============== -->
+  <section class="section" id="sec-1">
+    <h2>Naming ionic compounds</h2>
+    <p class="subtitle">Simple ionic compounds: Group 1, Group 2, Group 13 metals with non-metals</p>
+
+    <div class="card blue">
+      <h3>The three rules</h3>
+      <ol>
+        <li><strong>Metal first, non-metal second</strong> — write the cation (positive ion) before the anion (negative ion).</li>
+        <li><strong>Metal keeps its name</strong> — sodium, magnesium, aluminium, etc.</li>
+        <li><strong>Non-metal name ends in <span class="term">-ide</span></strong> — chlorine → chlorid<u>e</u>, oxygen → oxid<u>e</u>, sulfur → sulfid<u>e</u>, nitrogen → nitrid<u>e</u>.</li>
+      </ol>
+    </div>
+
+    <h3 style="margin-top: 20px; color: #1e3a8a;">Worked examples</h3>
+    <table class="examples">
+      <thead>
+        <tr><th>Formula</th><th>Ions</th><th>Name</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="formula">NaCl</span></td><td>Na<sup>+</sup> + Cl<sup>&minus;</sup></td><td>sodium chloride</td></tr>
+        <tr><td><span class="formula">KBr</span></td><td>K<sup>+</sup> + Br<sup>&minus;</sup></td><td>potassium bromide</td></tr>
+        <tr><td><span class="formula">MgO</span></td><td>Mg<sup>2+</sup> + O<sup>2&minus;</sup></td><td>magnesium oxide</td></tr>
+        <tr><td><span class="formula">CaCl<sub>2</sub></span></td><td>Ca<sup>2+</sup> + 2 Cl<sup>&minus;</sup></td><td>calcium chloride</td></tr>
+        <tr><td><span class="formula">Al<sub>2</sub>O<sub>3</sub></span></td><td>2 Al<sup>3+</sup> + 3 O<sup>2&minus;</sup></td><td>aluminium oxide</td></tr>
+        <tr><td><span class="formula">Mg<sub>3</sub>N<sub>2</sub></span></td><td>3 Mg<sup>2+</sup> + 2 N<sup>3&minus;</sup></td><td>magnesium nitride</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card red">
+      <h3>Why no "mono", "di", "tri" for ionic compounds?</h3>
+      <p>Look at <span class="formula">CaCl<sub>2</sub></span>. We do <strong>not</strong> say "calcium <s>dichloride</s>". Why?</p>
+      <p>Because there is <strong>only one possible ratio</strong> in which Ca and Cl can combine. Ca is always 2+, Cl is always 1&minus;. To balance the charges, you need exactly one Ca<sup>2+</sup> for every two Cl<sup>&minus;</sup>. There is no other option.</p>
+      <p>Since the charges of the ions fix the ratio uniquely, the prefix would be redundant. The name "calcium chloride" already tells you everything: balanced charges between Ca<sup>2+</sup> and Cl<sup>&minus;</sup>.</p>
+      <p>Compare this with covalent compounds — there, prefixes are <em>essential</em> because the same two elements can combine in many different ratios.</p>
+    </div>
+
+    <div class="key-point">
+      <strong>Charges you must know for Grade 9/10:</strong><br>
+      Group 1 metals: 1+ &nbsp; (Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>) &nbsp;·&nbsp;
+      Group 2 metals: 2+ &nbsp; (Mg<sup>2+</sup>, Ca<sup>2+</sup>) &nbsp;·&nbsp;
+      Group 13: 3+ &nbsp; (Al<sup>3+</sup>)<br>
+      Group 15 non-metals: 3&minus; &nbsp; (N<sup>3&minus;</sup>, P<sup>3&minus;</sup>) &nbsp;·&nbsp;
+      Group 16: 2&minus; &nbsp; (O<sup>2&minus;</sup>, S<sup>2&minus;</sup>) &nbsp;·&nbsp;
+      Group 17: 1&minus; &nbsp; (F<sup>&minus;</sup>, Cl<sup>&minus;</sup>, Br<sup>&minus;</sup>, I<sup>&minus;</sup>)
+    </div>
+  </section>
+
+  <!-- ============== SECTION 2: CHARGE BALANCE VISUALIZER ============== -->
+  <section class="section" id="sec-2">
+    <h2>Charge balance visualizer</h2>
+    <p class="subtitle">Drag the ions together and watch the formula build itself</p>
+
+    <p>The <strong>total positive charge</strong> must always equal the <strong>total negative charge</strong> in an ionic compound. Pick a cation and an anion below, and the visualizer will show how many of each are needed to balance.</p>
+
+    <div class="visualizer">
+      <div class="viz-controls">
+        <label>
+          Cation (metal)
+          <select id="cation-select"></select>
+        </label>
+        <label>
+          Anion (non-metal)
+          <select id="anion-select"></select>
+        </label>
+      </div>
+
+      <div class="viz-stage">
+        <div class="ion-stack" id="cation-stack"></div>
+        <div class="ion-arrow">+</div>
+        <div class="ion-stack" id="anion-stack"></div>
+      </div>
+
+      <div class="viz-output">
+        <div class="label">Formula</div>
+        <div class="formula-result" id="formula-out"></div>
+        <div class="label" style="margin-top: 8px;">Name</div>
+        <div class="name-result" id="name-out"></div>
+      </div>
+
+      <div class="viz-explainer" id="explainer"></div>
+    </div>
+
+    <div class="card">
+      <h3>How the visualizer works</h3>
+      <p>To balance any two charges of magnitudes <em>a</em> and <em>b</em>:</p>
+      <ul>
+        <li>Number of cations = <em>b</em> &nbsp;÷&nbsp; gcd(<em>a</em>, <em>b</em>)</li>
+        <li>Number of anions = <em>a</em> &nbsp;÷&nbsp; gcd(<em>a</em>, <em>b</em>)</li>
+      </ul>
+      <p>Example: Al<sup>3+</sup> with O<sup>2&minus;</sup>. You need 2 aluminium (giving 2×3 = 6+) and 3 oxide (giving 3×2 = 6&minus;). Total charge = 0. Formula: <span class="formula">Al<sub>2</sub>O<sub>3</sub></span>.</p>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 3: TRANSITION METALS ============== -->
+  <section class="section" id="sec-3">
+    <h2>Transition metals: use Roman numerals</h2>
+    <p class="subtitle">Why iron can be FeCl<sub>2</sub> <em>or</em> FeCl<sub>3</sub></p>
+
+    <p>Most main-group metals have a <strong>fixed charge</strong>. Sodium is always Na<sup>+</sup>. Calcium is always Ca<sup>2+</sup>. Aluminium is always Al<sup>3+</sup>. Their name alone tells you the charge.</p>
+
+    <p>Transition metals are different. They can form ions with <strong>more than one possible charge</strong>. So just saying "iron chloride" is ambiguous — is it FeCl<sub>2</sub> (Fe<sup>2+</sup>) or FeCl<sub>3</sub> (Fe<sup>3+</sup>)?</p>
+
+    <div class="card amber">
+      <h3>The rule: add a Roman numeral in brackets</h3>
+      <p>Write the metal's charge as a Roman numeral immediately after the metal name, with no space:</p>
+      <ul>
+        <li>FeCl<sub>2</sub> → iron<strong>(II)</strong> chloride</li>
+        <li>FeCl<sub>3</sub> → iron<strong>(III)</strong> chloride</li>
+        <li>CuO → copper<strong>(II)</strong> oxide</li>
+        <li>Cu<sub>2</sub>O → copper<strong>(I)</strong> oxide</li>
+      </ul>
+      <p><strong>The Roman numeral shows the charge on the metal ion, not the number of metal atoms.</strong></p>
+    </div>
+
+    <h3 style="margin-top: 20px; color: #1e3a8a;">Common transition metal charges</h3>
+    <table class="examples">
+      <thead>
+        <tr><th>Metal</th><th>Common ions</th><th>Example compound</th><th>Name</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Iron (Fe)</td><td>Fe<sup>2+</sup>, Fe<sup>3+</sup></td><td>Fe<sub>2</sub>O<sub>3</sub></td><td>iron(III) oxide</td></tr>
+        <tr><td>Copper (Cu)</td><td>Cu<sup>+</sup>, Cu<sup>2+</sup></td><td>CuCl<sub>2</sub></td><td>copper(II) chloride</td></tr>
+        <tr><td>Manganese (Mn)</td><td>Mn<sup>2+</sup>, Mn<sup>4+</sup>, Mn<sup>7+</sup></td><td>MnO<sub>2</sub></td><td>manganese(IV) oxide</td></tr>
+        <tr><td>Chromium (Cr)</td><td>Cr<sup>2+</sup>, Cr<sup>3+</sup>, Cr<sup>6+</sup></td><td>Cr<sub>2</sub>O<sub>3</sub></td><td>chromium(III) oxide</td></tr>
+        <tr><td>Lead (Pb)*</td><td>Pb<sup>2+</sup>, Pb<sup>4+</sup></td><td>PbO<sub>2</sub></td><td>lead(IV) oxide</td></tr>
+        <tr><td>Zinc (Zn)</td><td>Zn<sup>2+</sup> only</td><td>ZnCl<sub>2</sub></td><td>zinc chloride <em>(no Roman numeral needed)</em></td></tr>
+        <tr><td>Silver (Ag)</td><td>Ag<sup>+</sup> only</td><td>AgNO<sub>3</sub></td><td>silver nitrate <em>(no Roman numeral needed)</em></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size: 12px; color: #64748b; margin-top: 6px;">*Lead is in Group 14 but behaves similarly. Zinc and silver are exceptions: although they're transition metals, they only form one common ion, so no Roman numeral is needed.</p>
+
+    <div class="card blue">
+      <h3>Working backwards: name → formula</h3>
+      <p>Given the name <strong>iron(III) sulfide</strong>:</p>
+      <ol>
+        <li>"iron(III)" tells you the ion is Fe<sup>3+</sup></li>
+        <li>"sulfide" tells you the ion is S<sup>2&minus;</sup></li>
+        <li>Balance the charges: lcm(3, 2) = 6, so you need 2 Fe<sup>3+</sup> and 3 S<sup>2&minus;</sup></li>
+        <li>Formula: <span class="formula">Fe<sub>2</sub>S<sub>3</sub></span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Try it yourself — name from formula</h3>
+      <p>Type your answer (lowercase, e.g. "iron(II) chloride"):</p>
+      <div id="tm-practice"></div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 4: POLYATOMIC IONS ============== -->
+  <section class="section" id="sec-4">
+    <h2>Polyatomic ions</h2>
+    <p class="subtitle">Ions made of more than one atom — treat them as a single unit</p>
+
+    <p>So far we've only seen ions made of single atoms (Na<sup>+</sup>, Cl<sup>&minus;</sup>, O<sup>2&minus;</sup>). But many ions are <strong>groups of atoms with an overall charge</strong>. They behave like a single unit and have their own names.</p>
+
+    <h3 style="margin-top: 20px; color: #1e3a8a;">The common polyatomic ions to memorise</h3>
+    <table class="examples">
+      <thead>
+        <tr><th>Formula</th><th>Name</th><th>Charge</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="formula">NH<sub>4</sub><sup>+</sup></span></td><td>ammonium</td><td>1+</td></tr>
+        <tr><td><span class="formula">OH<sup>&minus;</sup></span></td><td>hydroxide</td><td>1&minus;</td></tr>
+        <tr><td><span class="formula">NO<sub>3</sub><sup>&minus;</sup></span></td><td>nitrate</td><td>1&minus;</td></tr>
+        <tr><td><span class="formula">HCO<sub>3</sub><sup>&minus;</sup></span></td><td>hydrogencarbonate (bicarbonate)</td><td>1&minus;</td></tr>
+        <tr><td><span class="formula">CO<sub>3</sub><sup>2&minus;</sup></span></td><td>carbonate</td><td>2&minus;</td></tr>
+        <tr><td><span class="formula">SO<sub>4</sub><sup>2&minus;</sup></span></td><td>sulfate</td><td>2&minus;</td></tr>
+        <tr><td><span class="formula">PO<sub>4</sub><sup>3&minus;</sup></span></td><td>phosphate</td><td>3&minus;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card amber">
+      <h3>Brackets — when do you need them?</h3>
+      <p>If you need <strong>more than one</strong> polyatomic ion in a formula, put the polyatomic ion in <strong>brackets</strong> with a subscript outside:</p>
+      <ul>
+        <li>Calcium hydroxide: Ca<sup>2+</sup> + 2 OH<sup>&minus;</sup> → <span class="formula">Ca(OH)<sub>2</sub></span> &nbsp;<em>not</em> CaOH<sub>2</sub></li>
+        <li>Ammonium sulfate: 2 NH<sub>4</sub><sup>+</sup> + SO<sub>4</sub><sup>2&minus;</sup> → <span class="formula">(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></span></li>
+        <li>Aluminium nitrate: Al<sup>3+</sup> + 3 NO<sub>3</sub><sup>&minus;</sup> → <span class="formula">Al(NO<sub>3</sub>)<sub>3</sub></span></li>
+      </ul>
+      <p>If you only need one of the polyatomic ion, no brackets are needed:</p>
+      <ul>
+        <li>Sodium nitrate: <span class="formula">NaNO<sub>3</sub></span> &nbsp;(only one NO<sub>3</sub><sup>&minus;</sup>)</li>
+        <li>Potassium hydroxide: <span class="formula">KOH</span></li>
+      </ul>
+    </div>
+
+    <div class="key-point">
+      <strong>Naming rule for polyatomic compounds:</strong> The polyatomic name <em>does not</em> change to "-ide". Keep the polyatomic ion's own name. So <span class="formula">Na<sub>2</sub>SO<sub>4</sub></span> is sodium <strong>sulfate</strong>, not sodium "sulfide" (sulfide would be S<sup>2&minus;</sup>, a totally different ion).
+    </div>
+
+    <h3 style="margin-top: 20px; color: #1e3a8a;">Worked examples</h3>
+    <table class="examples">
+      <thead>
+        <tr><th>Formula</th><th>Ions</th><th>Name</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="formula">Na<sub>2</sub>CO<sub>3</sub></span></td><td>2 Na<sup>+</sup> + CO<sub>3</sub><sup>2&minus;</sup></td><td>sodium carbonate</td></tr>
+        <tr><td><span class="formula">KNO<sub>3</sub></span></td><td>K<sup>+</sup> + NO<sub>3</sub><sup>&minus;</sup></td><td>potassium nitrate</td></tr>
+        <tr><td><span class="formula">(NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub></span></td><td>3 NH<sub>4</sub><sup>+</sup> + PO<sub>4</sub><sup>3&minus;</sup></td><td>ammonium phosphate</td></tr>
+        <tr><td><span class="formula">Fe(OH)<sub>3</sub></span></td><td>Fe<sup>3+</sup> + 3 OH<sup>&minus;</sup></td><td>iron(III) hydroxide</td></tr>
+        <tr><td><span class="formula">CuSO<sub>4</sub></span></td><td>Cu<sup>2+</sup> + SO<sub>4</sub><sup>2&minus;</sup></td><td>copper(II) sulfate</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============== SECTION 5: COVALENT RULES ============== -->
+  <section class="section" id="sec-5">
+    <h2>Naming covalent compounds</h2>
+    <p class="subtitle">Two non-metals: prefixes do the heavy lifting</p>
+
+    <p>Covalent compounds are made of two (or more) <strong>non-metals</strong> sharing electrons. There are <strong>no ions and no charges</strong> — and that creates a problem the ionic system doesn't have: the same two elements can combine in many different ratios.</p>
+
+    <div class="card red">
+      <h3>The motivation — why prefixes are essential</h3>
+      <p>Nitrogen and oxygen alone produce all of these — each one a different, stable compound:</p>
+      <ul>
+        <li><span class="formula">NO</span> — nitrogen monoxide</li>
+        <li><span class="formula">NO<sub>2</sub></span> — nitrogen dioxide</li>
+        <li><span class="formula">N<sub>2</sub>O</span> — dinitrogen monoxide</li>
+        <li><span class="formula">N<sub>2</sub>O<sub>3</sub></span> — dinitrogen trioxide</li>
+        <li><span class="formula">N<sub>2</sub>O<sub>4</sub></span> — dinitrogen tetroxide</li>
+        <li><span class="formula">N<sub>2</sub>O<sub>5</sub></span> — dinitrogen pentoxide</li>
+      </ul>
+      <p>If we just said "nitrogen oxide", which one would you mean? <strong>Prefixes are essential</strong> for telling them apart. Without them the name is ambiguous.</p>
+    </div>
+
+    <h3 style="margin-top: 28px; color: #1e3a8a;">The five rules — one at a time</h3>
+
+    <!-- Rule 1: Order via electronegativity -->
+    <div class="rule-card">
+      <div class="rule-num">1</div>
+      <div class="rule-body">
+        <h4>Write the less electronegative element first</h4>
+        <p><strong>Electronegativity</strong> is how strongly an atom pulls on shared electrons. The more electronegative an atom, the more strongly it tugs the electron pair toward itself.</p>
+        <p>On the periodic table, electronegativity <strong>increases across a period</strong> (left → right) and <strong>decreases down a group</strong>. So the most electronegative elements sit in the <strong>top-right</strong>: F, O, Cl, N. Carbon, sulfur, phosphorus and hydrogen are less electronegative.</p>
+        <p>In the name of a covalent compound, the <strong>less electronegative element comes first</strong>. Helpfully, the formula is almost always written in the same order — so you can usually just name the elements left-to-right as they appear.</p>
+        <p class="mini-eg"><strong>Example:</strong> <span class="formula">CO<sub>2</sub></span> — carbon (less electronegative) before oxygen (more electronegative). Name starts with "carbon".</p>
+      </div>
+    </div>
+
+    <!-- Rule 2: Greek prefixes -->
+    <div class="rule-card">
+      <div class="rule-num">2</div>
+      <div class="rule-body">
+        <h4>Use a Greek prefix to show the number of atoms</h4>
+        <p>One prefix per element — it tells you exactly how many atoms of that element are in the compound.</p>
+        <table class="prefix-mini">
+          <tr><td>1</td><td>mono-</td><td>4</td><td>tetra-</td><td>7</td><td>hepta-</td><td>10</td><td>deca-</td></tr>
+          <tr><td>2</td><td>di-</td><td>5</td><td>penta-</td><td>8</td><td>octa-</td><td></td><td></td></tr>
+          <tr><td>3</td><td>tri-</td><td>6</td><td>hexa-</td><td>9</td><td>nona-</td><td></td><td></td></tr>
+        </table>
+        <p class="mini-eg"><strong>Example:</strong> <span class="formula">SF<sub>6</sub></span> — 6 fluorine atoms → "hexafluoride".</p>
+      </div>
+    </div>
+
+    <!-- Rule 3: -ide -->
+    <div class="rule-card">
+      <div class="rule-num">3</div>
+      <div class="rule-body">
+        <h4>The second element name ends in -ide</h4>
+        <p>Just like in ionic naming: oxygen → ox<u>ide</u>, chlorine → chlor<u>ide</u>, sulfur → sulf<u>ide</u>, nitrogen → nitr<u>ide</u>, fluorine → fluor<u>ide</u>.</p>
+        <p class="mini-eg"><strong>Example:</strong> <span class="formula">PCl<sub>3</sub></span> — chlorine becomes "chloride" → phosphorus trichloride.</p>
+      </div>
+    </div>
+
+    <!-- Rule 4: drop mono only from first element -->
+    <div class="rule-card">
+      <div class="rule-num">4</div>
+      <div class="rule-body">
+        <h4>If there's only ONE atom of the first element, drop "mono-"</h4>
+        <p>The "mono-" prefix is <strong>only ever omitted from the first element</strong>. On the second element, "mono-" stays.</p>
+        <ul>
+          <li><span class="formula">CO</span> → carbon <strong>mon</strong>oxide ✓ &nbsp; <em>not</em> <s>monocarbon monoxide</s></li>
+          <li><span class="formula">CO<sub>2</sub></span> → carbon dioxide ✓ &nbsp; <em>not</em> <s>monocarbon dioxide</s></li>
+          <li><span class="formula">N<sub>2</sub>O</span> → dinitrogen <strong>mon</strong>oxide ✓ &nbsp;(the "mono" stays on the second element)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Rule 5: vowel drop -->
+    <div class="rule-card">
+      <div class="rule-num">5</div>
+      <div class="rule-body">
+        <h4>Drop the final vowel when 'a' or 'o' meets a vowel</h4>
+        <p>If a prefix ends in <strong>a</strong> or <strong>o</strong>, and the next part of the name starts with a vowel (in practice, almost always "oxide"), drop the final letter of the prefix for smoother pronunciation. <strong>"i" is never dropped.</strong></p>
+        <table class="prefix-mini" style="font-size:13px;">
+          <tr><td style="width:auto; background:#10b981; color:white;">Combine</td><td style="text-align:left;">mon<u>o</u> + <u>o</u>xide</td><td>→</td><td style="text-align:left; background:#ecfdf5; color:#047857; font-weight:700; width:auto;">mon<strong>o</strong>xide</td><td style="background:white; color:#64748b; width:auto; text-align:left;">e.g. CO</td></tr>
+          <tr><td style="width:auto; background:#10b981; color:white;">Combine</td><td style="text-align:left;">tetr<u>a</u> + <u>o</u>xide</td><td>→</td><td style="text-align:left; background:#ecfdf5; color:#047857; font-weight:700; width:auto;">tetr<strong>o</strong>xide</td><td style="background:white; color:#64748b; width:auto; text-align:left;">e.g. N₂O₄</td></tr>
+          <tr><td style="width:auto; background:#10b981; color:white;">Combine</td><td style="text-align:left;">pent<u>a</u> + <u>o</u>xide</td><td>→</td><td style="text-align:left; background:#ecfdf5; color:#047857; font-weight:700; width:auto;">pent<strong>o</strong>xide</td><td style="background:white; color:#64748b; width:auto; text-align:left;">e.g. N₂O₅</td></tr>
+          <tr><td style="width:auto; background:#10b981; color:white;">Combine</td><td style="text-align:left;">dec<u>a</u> + <u>o</u>xide</td><td>→</td><td style="text-align:left; background:#ecfdf5; color:#047857; font-weight:700; width:auto;">dec<strong>o</strong>xide</td><td style="background:white; color:#64748b; width:auto; text-align:left;">e.g. P₄O₁₀</td></tr>
+          <tr><td style="width:auto; background:#94a3b8; color:white;">No drop</td><td style="text-align:left;">d<u>i</u> + <u>o</u>xide</td><td>→</td><td style="text-align:left; background:#f1f5f9; color:#475569; font-weight:700; width:auto;">d<strong>i</strong>oxide</td><td style="background:white; color:#64748b; width:auto; text-align:left;">e.g. CO₂ (i stays)</td></tr>
+          <tr><td style="width:auto; background:#94a3b8; color:white;">No drop</td><td style="text-align:left;">tr<u>i</u> + <u>o</u>xide</td><td>→</td><td style="text-align:left; background:#f1f5f9; color:#475569; font-weight:700; width:auto;">tr<strong>i</strong>oxide</td><td style="background:white; color:#64748b; width:auto; text-align:left;">e.g. SO₃ (i stays)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 28px; color: #1e3a8a;">Put it together — work through P₂O₅</h3>
+    <div class="card blue">
+      <ol>
+        <li><strong>Identify each element and count atoms.</strong> P: 2 atoms. O: 5 atoms.</li>
+        <li><strong>Less electronegative first.</strong> P is less electronegative than O, so phosphorus is named first.</li>
+        <li><strong>First element + prefix.</strong> Phosphorus, count 2 → "diphosphorus".</li>
+        <li><strong>Second element with -ide + prefix.</strong> Oxygen → oxide. Count 5 → penta + oxide. Apply rule 5 (drop 'a' before vowel) → "pentoxide".</li>
+        <li><strong>Combine:</strong> <span class="formula">P<sub>2</sub>O<sub>5</sub></span> → <strong>diphosphorus pentoxide</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="warn">
+      <strong>Common mistakes to avoid:</strong>
+      <ul style="margin-top: 6px; margin-bottom: 0;">
+        <li><s>monocarbon dioxide</s> — never put "mono-" on the first element. Just "carbon dioxide".</li>
+        <li><s>dinitrogen pentaoxide</s> — drop the 'a': "pent<strong>o</strong>xide".</li>
+        <li><s>dinitrogen trioxide</s> being written as <s>dinitrogen troxide</s> — "i" never drops; it stays as "trioxide".</li>
+        <li><s>nitrogen oxide</s> for NO₂ — ambiguous; you must say "nitrogen dioxide".</li>
+        <li><s>iron(II) chloride</s> for a covalent compound — Roman numerals belong to transition-metal ionic compounds only.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top: 28px; color: #1e3a8a;">Worked examples — formula → name</h3>
+    <table class="examples">
+      <thead>
+        <tr><th>Formula</th><th>Name</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="formula">CO</span></td><td>carbon monoxide</td><td>R4: "mono" dropped from carbon &nbsp;·&nbsp; R5: mono+oxide → monoxide</td></tr>
+        <tr><td><span class="formula">CO<sub>2</sub></span></td><td>carbon dioxide</td><td>R4: "mono" dropped &nbsp;·&nbsp; "di" keeps the i</td></tr>
+        <tr><td><span class="formula">SO<sub>2</sub></span></td><td>sulfur dioxide</td><td>"di" keeps the i</td></tr>
+        <tr><td><span class="formula">SO<sub>3</sub></span></td><td>sulfur trioxide</td><td>"tri" keeps the i</td></tr>
+        <tr><td><span class="formula">N<sub>2</sub>O</span></td><td>dinitrogen monoxide</td><td>"mono" kept on the second element &nbsp;·&nbsp; mono+oxide → monoxide</td></tr>
+        <tr><td><span class="formula">N<sub>2</sub>O<sub>4</sub></span></td><td>dinitrogen tetroxide</td><td>R5: tetra+oxide → tetroxide</td></tr>
+        <tr><td><span class="formula">PCl<sub>5</sub></span></td><td>phosphorus pentachloride</td><td>no vowel clash → "penta" stays</td></tr>
+        <tr><td><span class="formula">SF<sub>6</sub></span></td><td>sulfur hexafluoride</td><td>no vowel clash → "hexa" stays</td></tr>
+        <tr><td><span class="formula">P<sub>4</sub>O<sub>10</sub></span></td><td>tetraphosphorus decoxide</td><td>"tetra" + phosphorus (no clash) &nbsp;·&nbsp; deca+oxide → decoxide</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top: 28px; color: #1e3a8a;">Practice — name it (formula → name)</h3>
+    <div class="card">
+      <p>Type the name of each covalent compound below (lowercase, e.g. "sulfur dioxide"):</p>
+      <div id="cov-name-practice"></div>
+    </div>
+
+    <h3 style="margin-top: 28px; color: #1e3a8a;">Practice — formula it (name → formula)</h3>
+    <div class="card">
+      <p>Type the formula for each compound name (use ordinary digits for subscripts, e.g. "SO3", "PCl5"):</p>
+      <div id="cov-formula-practice"></div>
+    </div>
+
+    <div class="warn">
+      <strong>Important — this does NOT apply to organic compounds.</strong><br>
+      Organic compounds (carbon-hydrogen chains like CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>2</sub>H<sub>5</sub>OH, etc.) are also covalent, but they use a completely separate naming system called <em>IUPAC organic nomenclature</em>. <strong>You will not be tested on organic naming at this level.</strong> Covalent naming rules in this lesson apply only to <em>inorganic</em> covalent compounds — typically combinations of two non-metals where carbon-hydrogen chains are not the focus.
+    </div>
+
+    <div class="key-point">
+      <strong>Compare:</strong> ionic naming uses <em>no prefixes</em> because the charges fix the ratio. Covalent naming <em>requires prefixes</em> because there is nothing else to fix the ratio — the same two elements can form many different compounds.
+    </div>
+  </section>
+
+  <!-- ============== SECTION 6: PRACTICE ============== -->
+  <section class="section" id="sec-6">
+    <h2>Practice: sort &amp; match</h2>
+    <p class="subtitle">Build the habit of spotting ionic vs covalent on sight</p>
+
+    <h3 style="color: #1e3a8a;">Activity 1 — Sort by bond type</h3>
+    <div class="practice-area" id="sort-activity">
+      <div class="dragdrop-prompt">Drag each formula into the correct bin: Ionic or Covalent.</div>
+      <div class="drag-pool" id="sort-pool"></div>
+      <div class="drag-bins">
+        <div class="drag-bin ionic-bin" data-bin="ionic">
+          <h4>Ionic</h4>
+          <div class="bin-contents"></div>
+        </div>
+        <div class="drag-bin covalent-bin" data-bin="covalent">
+          <h4>Covalent</h4>
+          <div class="bin-contents"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkSort()">Check answers</button>
+        <button class="btn btn-secondary" onclick="resetSort()">Reset</button>
+      </div>
+      <div class="feedback-area" id="sort-feedback"></div>
+    </div>
+
+    <h3 style="color: #1e3a8a; margin-top: 32px;">Activity 2 — Match the polyatomic ion to its name</h3>
+    <div class="practice-area" id="match-activity">
+      <div class="dragdrop-prompt">Drag each ion name on the right onto the matching formula on the left.</div>
+      <div class="match-grid">
+        <div class="match-col" id="match-slots"></div>
+        <div class="match-col">
+          <h4>Names</h4>
+          <div class="drag-pool" id="match-pool" style="min-height: 320px; align-items: flex-start;"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkMatch()">Check answers</button>
+        <button class="btn btn-secondary" onclick="resetMatch()">Reset</button>
+      </div>
+      <div class="feedback-area" id="match-feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 7: QUIZ ============== -->
+  <section class="section" id="sec-7">
+    <h2>Self-check quiz</h2>
+    <p class="subtitle">12 questions covering everything in this lesson</p>
+
+    <div id="quiz-container"></div>
+
+    <div class="btn-row" style="margin-top: 24px;">
+      <button class="btn btn-primary" onclick="submitQuiz()">Submit quiz</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+    </div>
+
+    <div class="quiz-summary" id="quiz-summary">
+      <h3>Your score</h3>
+      <div class="score" id="quiz-score"></div>
+      <div id="quiz-message"></div>
+    </div>
+  </section>
+
+  <!-- ============== Footer ============== -->
+  <div class="footer-bar">
+    <button class="btn btn-secondary" id="prev-btn" onclick="changeSection(-1)">← Previous</button>
+    <div class="progress-text">Section <strong id="cur-num">1</strong> of <strong>8</strong></div>
+    <button class="btn btn-primary" id="next-btn" onclick="changeSection(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+/* ===================== Navigation ===================== */
+let currentSection = 0;
+const totalSections = 8;
+const navButtons = document.querySelectorAll('.nav-btn');
+
+navButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    goToSection(parseInt(btn.dataset.section));
+  });
+});
+
+function goToSection(idx) {
+  if (idx < 0 || idx >= totalSections) return;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  navButtons.forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + idx).classList.add('active');
+  navButtons[idx].classList.add('active');
+  currentSection = idx;
+  document.getElementById('cur-num').textContent = idx + 1;
+  document.getElementById('prev-btn').disabled = (idx === 0);
+  document.getElementById('next-btn').disabled = (idx === totalSections - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function changeSection(delta) {
+  goToSection(currentSection + delta);
+}
+
+/* ===================== Charge balance visualizer ===================== */
+const cations = [
+  { id: 'Na', symbol: 'Na', charge: 1, name: 'sodium' },
+  { id: 'K', symbol: 'K', charge: 1, name: 'potassium' },
+  { id: 'Li', symbol: 'Li', charge: 1, name: 'lithium' },
+  { id: 'Mg', symbol: 'Mg', charge: 2, name: 'magnesium' },
+  { id: 'Ca', symbol: 'Ca', charge: 2, name: 'calcium' },
+  { id: 'Al', symbol: 'Al', charge: 3, name: 'aluminium' },
+  { id: 'NH4', symbol: 'NH₄', charge: 1, name: 'ammonium', isPoly: true }
+];
+const anions = [
+  { id: 'Cl', symbol: 'Cl', charge: 1, name: 'chloride', root: 'Cl' },
+  { id: 'Br', symbol: 'Br', charge: 1, name: 'bromide', root: 'Br' },
+  { id: 'F', symbol: 'F', charge: 1, name: 'fluoride', root: 'F' },
+  { id: 'O', symbol: 'O', charge: 2, name: 'oxide', root: 'O' },
+  { id: 'S', symbol: 'S', charge: 2, name: 'sulfide', root: 'S' },
+  { id: 'N', symbol: 'N', charge: 3, name: 'nitride', root: 'N' },
+  { id: 'OH', symbol: 'OH', charge: 1, name: 'hydroxide', root: 'OH', isPoly: true },
+  { id: 'NO3', symbol: 'NO₃', charge: 1, name: 'nitrate', root: 'NO3', isPoly: true },
+  { id: 'SO4', symbol: 'SO₄', charge: 2, name: 'sulfate', root: 'SO4', isPoly: true },
+  { id: 'CO3', symbol: 'CO₃', charge: 2, name: 'carbonate', root: 'CO3', isPoly: true },
+  { id: 'PO4', symbol: 'PO₄', charge: 3, name: 'phosphate', root: 'PO4', isPoly: true }
+];
+
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+function buildIonicFormula(cation, anion) {
+  const g = gcd(cation.charge, anion.charge);
+  const nCat = anion.charge / g;
+  const nAn = cation.charge / g;
+
+  // Build formula string with proper HTML subscripts
+  let catPart, anPart;
+  if (cation.isPoly) {
+    catPart = nCat > 1 ? `(${cation.symbol})<sub>${nCat}</sub>` : cation.symbol;
+  } else {
+    catPart = nCat > 1 ? `${cation.symbol}<sub>${nCat}</sub>` : cation.symbol;
+  }
+  if (anion.isPoly) {
+    anPart = nAn > 1 ? `(${anion.symbol})<sub>${nAn}</sub>` : anion.symbol;
+  } else {
+    anPart = nAn > 1 ? `${anion.symbol}<sub>${nAn}</sub>` : anion.symbol;
+  }
+
+  return { formula: catPart + anPart, nCat, nAn };
+}
+
+function setupVisualizer() {
+  const cs = document.getElementById('cation-select');
+  const as = document.getElementById('anion-select');
+  cations.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = `${c.name} (${c.symbol}${'⁺'.repeat(1)}${c.charge > 1 ? c.charge : ''})`;
+    // Better label format:
+    const supCharge = c.charge === 1 ? '⁺' : (c.charge === 2 ? '²⁺' : '³⁺');
+    o.textContent = `${c.name} — ${c.symbol}${supCharge}`;
+    cs.appendChild(o);
+  });
+  anions.forEach(a => {
+    const o = document.createElement('option');
+    o.value = a.id;
+    const supCharge = a.charge === 1 ? '⁻' : (a.charge === 2 ? '²⁻' : '³⁻');
+    o.textContent = `${a.name} — ${a.symbol}${supCharge}`;
+    as.appendChild(o);
+  });
+  cs.value = 'Ca';
+  as.value = 'Cl';
+  cs.addEventListener('change', updateVisualizer);
+  as.addEventListener('change', updateVisualizer);
+  updateVisualizer();
+}
+
+function updateVisualizer() {
+  const cId = document.getElementById('cation-select').value;
+  const aId = document.getElementById('anion-select').value;
+  const cation = cations.find(c => c.id === cId);
+  const anion = anions.find(a => a.id === aId);
+
+  const { formula, nCat, nAn } = buildIonicFormula(cation, anion);
+
+  // Build the ion stacks
+  const cStack = document.getElementById('cation-stack');
+  const aStack = document.getElementById('anion-stack');
+  cStack.innerHTML = '';
+  aStack.innerHTML = '';
+
+  const catSup = cation.charge === 1 ? '+' : cation.charge + '+';
+  const anSup = anion.charge === 1 ? '−' : anion.charge + '−';
+
+  for (let i = 0; i < nCat; i++) {
+    const d = document.createElement('div');
+    d.className = 'ion cation';
+    d.innerHTML = `<span class="symbol">${cation.symbol}</span><span class="charge">${catSup}</span>`;
+    d.style.animationDelay = (i * 0.06) + 's';
+    cStack.appendChild(d);
+  }
+  for (let i = 0; i < nAn; i++) {
+    const d = document.createElement('div');
+    d.className = 'ion anion';
+    d.innerHTML = `<span class="symbol">${anion.symbol}</span><span class="charge">${anSup}</span>`;
+    d.style.animationDelay = (i * 0.06) + 's';
+    aStack.appendChild(d);
+  }
+
+  document.getElementById('formula-out').innerHTML = formula;
+
+  // Build the name
+  let name = cation.name + ' ' + anion.name;
+  document.getElementById('name-out').textContent = name;
+
+  // Explainer
+  const totalPos = nCat * cation.charge;
+  const totalNeg = nAn * anion.charge;
+  const explainer = document.getElementById('explainer');
+  explainer.innerHTML =
+    `<strong>Charge check:</strong> ${nCat} × ${cation.charge}+ = <strong>${totalPos}+</strong> &nbsp;·&nbsp; ` +
+    `${nAn} × ${anion.charge}− = <strong>${totalNeg}−</strong>. ` +
+    `Charges balance — total = 0. ✓`;
+}
+
+/* ===================== Transition metal practice ===================== */
+const tmPractice = [
+  { formula: 'FeCl<sub>2</sub>', answer: 'iron(ii) chloride', display: 'FeCl₂' },
+  { formula: 'Cu<sub>2</sub>O', answer: 'copper(i) oxide', display: 'Cu₂O' },
+  { formula: 'Fe<sub>2</sub>O<sub>3</sub>', answer: 'iron(iii) oxide', display: 'Fe₂O₃' },
+  { formula: 'CuCl<sub>2</sub>', answer: 'copper(ii) chloride', display: 'CuCl₂' }
+];
+
+function setupTmPractice() {
+  const c = document.getElementById('tm-practice');
+  c.innerHTML = '';
+  tmPractice.forEach((q, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; align-items:center; gap:12px; margin:10px 0; flex-wrap:wrap;';
+    row.innerHTML = `
+      <span style="font-family:'Cambria Math', Georgia, serif; font-weight:600; font-size:18px; color:#1e3a8a; min-width:80px;">${q.formula}</span>
+      <input type="text" data-i="${i}" class="tm-input" placeholder="e.g. iron(II) chloride"
+        style="flex:1; min-width:200px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:14px;">
+      <button class="btn btn-primary" data-i="${i}" onclick="checkTm(${i})" style="padding:8px 16px; font-size:13px;">Check</button>
+      <span class="tm-feedback" data-i="${i}" style="font-size:13px; font-weight:600;"></span>
+    `;
+    c.appendChild(row);
+  });
+}
+
+function checkTm(i) {
+  const input = document.querySelector(`.tm-input[data-i="${i}"]`);
+  const fb = document.querySelector(`.tm-feedback[data-i="${i}"]`);
+  const userAns = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const expected = tmPractice[i].answer;
+  if (userAns === expected) {
+    fb.textContent = '✓ Correct';
+    fb.style.color = '#16a34a';
+    input.style.borderColor = '#16a34a';
+    input.style.background = '#f0fdf4';
+  } else {
+    fb.textContent = '✗ Try again';
+    fb.style.color = '#dc2626';
+    input.style.borderColor = '#dc2626';
+    input.style.background = '#fef2f2';
+  }
+}
+
+/* ===================== Covalent name practice (formula → name) ===================== */
+const covNamePractice = [
+  { formula: 'SO<sub>3</sub>', answer: 'sulfur trioxide' },
+  { formula: 'N<sub>2</sub>O<sub>5</sub>', answer: 'dinitrogen pentoxide' },
+  { formula: 'CO', answer: 'carbon monoxide' },
+  { formula: 'PCl<sub>5</sub>', answer: 'phosphorus pentachloride' },
+  { formula: 'N<sub>2</sub>O<sub>4</sub>', answer: 'dinitrogen tetroxide' }
+];
+
+function setupCovNamePractice() {
+  const c = document.getElementById('cov-name-practice');
+  if (!c) return;
+  c.innerHTML = '';
+  covNamePractice.forEach((q, i) => {
+    const row = document.createElement('div');
+    row.className = 'practice-row';
+    row.innerHTML = `
+      <span class="prompt">${q.formula}</span>
+      <input type="text" data-i="${i}" class="covn-input" placeholder="e.g. sulfur dioxide">
+      <button class="btn btn-primary check-btn" data-i="${i}" onclick="checkCovName(${i})">Check</button>
+      <span class="row-feedback covn-feedback" data-i="${i}"></span>
+    `;
+    c.appendChild(row);
+  });
+}
+
+function checkCovName(i) {
+  const input = document.querySelector(`.covn-input[data-i="${i}"]`);
+  const fb = document.querySelector(`.covn-feedback[data-i="${i}"]`);
+  const userAns = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const expected = covNamePractice[i].answer;
+  if (userAns === expected) {
+    fb.textContent = '✓ Correct';
+    fb.style.color = '#16a34a';
+    input.style.borderColor = '#16a34a';
+    input.style.background = '#f0fdf4';
+  } else {
+    fb.textContent = '✗ Try again';
+    fb.style.color = '#dc2626';
+    input.style.borderColor = '#dc2626';
+    input.style.background = '#fef2f2';
+  }
+}
+
+/* ===================== Covalent formula practice (name → formula) ===================== */
+const covFormulaPractice = [
+  { name: 'carbon dioxide', answer: 'CO2' },
+  { name: 'dinitrogen tetroxide', answer: 'N2O4' },
+  { name: 'sulfur hexafluoride', answer: 'SF6' },
+  { name: 'phosphorus trichloride', answer: 'PCl3' },
+  { name: 'dinitrogen monoxide', answer: 'N2O' }
+];
+
+function normalizeFormula(s) {
+  // Strip whitespace and convert unicode subscripts to plain digits
+  const subMap = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
+  return s.replace(/\s+/g, '').replace(/[₀-₉]/g, c => subMap[c] || c);
+}
+
+function setupCovFormulaPractice() {
+  const c = document.getElementById('cov-formula-practice');
+  if (!c) return;
+  c.innerHTML = '';
+  covFormulaPractice.forEach((q, i) => {
+    const row = document.createElement('div');
+    row.className = 'practice-row';
+    row.innerHTML = `
+      <span class="name-prompt">${q.name}</span>
+      <input type="text" data-i="${i}" class="covf-input formula-input" placeholder="e.g. SO3">
+      <button class="btn btn-primary check-btn" data-i="${i}" onclick="checkCovFormula(${i})">Check</button>
+      <span class="row-feedback covf-feedback" data-i="${i}"></span>
+    `;
+    c.appendChild(row);
+  });
+}
+
+function checkCovFormula(i) {
+  const input = document.querySelector(`.covf-input[data-i="${i}"]`);
+  const fb = document.querySelector(`.covf-feedback[data-i="${i}"]`);
+  const userAns = normalizeFormula(input.value);
+  const expected = covFormulaPractice[i].answer;
+  // Case-sensitive comparison — chemistry case matters
+  if (userAns === expected) {
+    fb.textContent = '✓ Correct';
+    fb.style.color = '#16a34a';
+    input.style.borderColor = '#16a34a';
+    input.style.background = '#f0fdf4';
+  } else if (userAns.toLowerCase() === expected.toLowerCase()) {
+    fb.textContent = '✗ Check capitalisation (e.g. PCl5, not pcl5)';
+    fb.style.color = '#dc2626';
+    input.style.borderColor = '#dc2626';
+    input.style.background = '#fef2f2';
+  } else {
+    fb.textContent = '✗ Try again';
+    fb.style.color = '#dc2626';
+    input.style.borderColor = '#dc2626';
+    input.style.background = '#fef2f2';
+  }
+}
+
+/* ===================== Practice sort activity ===================== */
+const sortItems = [
+  { id: 's1', formula: 'NaCl', type: 'ionic' },
+  { id: 's2', formula: 'CO<sub>2</sub>', type: 'covalent' },
+  { id: 's3', formula: 'MgO', type: 'ionic' },
+  { id: 's4', formula: 'SO<sub>3</sub>', type: 'covalent' },
+  { id: 's5', formula: 'AlCl<sub>3</sub>', type: 'ionic' },
+  { id: 's6', formula: 'PCl<sub>5</sub>', type: 'covalent' },
+  { id: 's7', formula: 'K<sub>2</sub>O', type: 'ionic' },
+  { id: 's8', formula: 'N<sub>2</sub>O<sub>4</sub>', type: 'covalent' },
+  { id: 's9', formula: 'CuSO<sub>4</sub>', type: 'ionic' },
+  { id: 's10', formula: 'SF<sub>6</sub>', type: 'covalent' }
+];
+
+function setupSort() {
+  const pool = document.getElementById('sort-pool');
+  pool.innerHTML = '';
+  // Shuffle for visual variety
+  const shuffled = [...sortItems].sort(() => Math.random() - 0.5);
+  shuffled.forEach(item => {
+    const el = createDragItem(item.id, item.formula, item.type);
+    pool.appendChild(el);
+  });
+  // Clear bins
+  document.querySelectorAll('#sort-activity .bin-contents').forEach(b => b.innerHTML = '');
+  // Set up bin event listeners
+  document.querySelectorAll('#sort-activity .drag-bin').forEach(bin => {
+    bin.addEventListener('dragover', e => { e.preventDefault(); bin.classList.add('over'); });
+    bin.addEventListener('dragleave', () => bin.classList.remove('over'));
+    bin.addEventListener('drop', e => {
+      e.preventDefault();
+      bin.classList.remove('over');
+      const id = e.dataTransfer.getData('text/plain');
+      const item = document.getElementById(id);
+      if (item) {
+        bin.querySelector('.bin-contents').appendChild(item);
+        item.classList.remove('correct', 'incorrect');
+      }
+    });
+  });
+  // Pool can also receive (drag back)
+  pool.addEventListener('dragover', e => { e.preventDefault(); });
+  pool.addEventListener('drop', e => {
+    e.preventDefault();
+    const id = e.dataTransfer.getData('text/plain');
+    const item = document.getElementById(id);
+    if (item) {
+      pool.appendChild(item);
+      item.classList.remove('correct', 'incorrect');
+    }
+  });
+}
+
+function createDragItem(id, html, type) {
+  const el = document.createElement('div');
+  el.className = 'drag-item';
+  el.id = id;
+  el.draggable = true;
+  el.innerHTML = html;
+  el.dataset.type = type;
+  el.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text/plain', id);
+    el.classList.add('dragging');
+  });
+  el.addEventListener('dragend', () => el.classList.remove('dragging'));
+  return el;
+}
+
+function checkSort() {
+  const fb = document.getElementById('sort-feedback');
+  let correctCount = 0, totalPlaced = 0, totalItems = sortItems.length;
+  document.querySelectorAll('#sort-activity .drag-bin').forEach(bin => {
+    const binType = bin.dataset.bin;
+    bin.querySelectorAll('.drag-item').forEach(item => {
+      totalPlaced++;
+      if (item.dataset.type === binType) {
+        item.classList.add('correct');
+        item.classList.remove('incorrect');
+        correctCount++;
+      } else {
+        item.classList.add('incorrect');
+        item.classList.remove('correct');
+      }
+    });
+  });
+  const unsorted = totalItems - totalPlaced;
+  fb.classList.add('show');
+  if (correctCount === totalItems) {
+    fb.className = 'feedback-area show success';
+    fb.textContent = `✓ Perfect — all ${totalItems} correct!`;
+  } else {
+    fb.className = 'feedback-area show fail';
+    fb.textContent = `${correctCount}/${totalItems} correct. ${unsorted > 0 ? `(${unsorted} not placed yet.) ` : ''}Look at the red items — remember: metal+non-metal = ionic, non-metal+non-metal = covalent.`;
+  }
+}
+
+function resetSort() {
+  setupSort();
+  document.getElementById('sort-feedback').classList.remove('show');
+}
+
+/* ===================== Match polyatomic ions activity ===================== */
+const matchItems = [
+  { formula: 'NH<sub>4</sub><sup>+</sup>', name: 'ammonium', id: 'm1' },
+  { formula: 'OH<sup>−</sup>', name: 'hydroxide', id: 'm2' },
+  { formula: 'NO<sub>3</sub><sup>−</sup>', name: 'nitrate', id: 'm3' },
+  { formula: 'CO<sub>3</sub><sup>2−</sup>', name: 'carbonate', id: 'm4' },
+  { formula: 'SO<sub>4</sub><sup>2−</sup>', name: 'sulfate', id: 'm5' },
+  { formula: 'PO<sub>4</sub><sup>3−</sup>', name: 'phosphate', id: 'm6' }
+];
+
+function setupMatch() {
+  const slotsCol = document.getElementById('match-slots');
+  const pool = document.getElementById('match-pool');
+  slotsCol.innerHTML = '<h4>Formulas</h4>';
+  pool.innerHTML = '';
+
+  matchItems.forEach(item => {
+    // Slot
+    const slot = document.createElement('div');
+    slot.className = 'match-slot';
+    slot.dataset.answer = item.name;
+    slot.innerHTML = `<span class="label">${item.formula}</span><div class="slot-target"></div>`;
+    slotsCol.appendChild(slot);
+    // Drag handlers on slot
+    const target = slot.querySelector('.slot-target');
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault();
+      slot.classList.remove('over');
+      const id = e.dataTransfer.getData('text/plain');
+      const dragged = document.getElementById(id);
+      if (dragged) {
+        // If target already has a child, swap back to pool
+        const existing = target.querySelector('.drag-item');
+        if (existing) pool.appendChild(existing);
+        target.appendChild(dragged);
+        dragged.classList.remove('correct', 'incorrect');
+        slot.classList.remove('correct', 'incorrect');
+      }
+    });
+  });
+
+  // Shuffle names
+  const shuffled = [...matchItems].sort(() => Math.random() - 0.5);
+  shuffled.forEach(item => {
+    const el = createDragItem(item.id, item.name, item.name);
+    el.style.fontFamily = 'inherit';
+    pool.appendChild(el);
+  });
+
+  // Pool drop (return)
+  pool.addEventListener('dragover', e => { e.preventDefault(); });
+  pool.addEventListener('drop', e => {
+    e.preventDefault();
+    const id = e.dataTransfer.getData('text/plain');
+    const dragged = document.getElementById(id);
+    if (dragged) {
+      pool.appendChild(dragged);
+      dragged.classList.remove('correct', 'incorrect');
+      // Clear any slot that thought it had this
+      document.querySelectorAll('#match-activity .match-slot').forEach(s => s.classList.remove('correct', 'incorrect'));
+    }
+  });
+}
+
+function checkMatch() {
+  const fb = document.getElementById('match-feedback');
+  let correctCount = 0;
+  const slots = document.querySelectorAll('#match-activity .match-slot');
+  slots.forEach(slot => {
+    const target = slot.querySelector('.slot-target');
+    const dragged = target.querySelector('.drag-item');
+    if (dragged && dragged.dataset.type === slot.dataset.answer) {
+      slot.classList.add('correct');
+      slot.classList.remove('incorrect');
+      dragged.classList.add('correct');
+      dragged.classList.remove('incorrect');
+      correctCount++;
+    } else if (dragged) {
+      slot.classList.add('incorrect');
+      slot.classList.remove('correct');
+      dragged.classList.add('incorrect');
+      dragged.classList.remove('correct');
+    }
+  });
+  fb.classList.add('show');
+  if (correctCount === matchItems.length) {
+    fb.className = 'feedback-area show success';
+    fb.textContent = `✓ All ${matchItems.length} matched correctly!`;
+  } else {
+    fb.className = 'feedback-area show fail';
+    fb.textContent = `${correctCount}/${matchItems.length} correct. Check the red ones and try again.`;
+  }
+}
+
+function resetMatch() {
+  setupMatch();
+  document.getElementById('match-feedback').classList.remove('show');
+}
+
+/* ===================== Quiz ===================== */
+const quizQuestions = [
+  {
+    q: 'What is the name of <span class="formula">MgCl<sub>2</sub></span>?',
+    options: ['magnesium chloride', 'magnesium dichloride', 'monomagnesium dichloride', 'magnesium(II) chloride'],
+    correct: 0,
+    feedback: 'Ionic compounds don\'t use prefixes — the charges (Mg²⁺ and Cl⁻) fix the ratio uniquely. Magnesium has a fixed charge, so no Roman numeral is needed.'
+  },
+  {
+    q: 'What is the name of <span class="formula">CO<sub>2</sub></span>?',
+    options: ['carbon oxide', 'carbon dioxide', 'monocarbon dioxide', 'carbon(IV) oxide'],
+    correct: 1,
+    feedback: 'CO₂ is covalent (two non-metals) so prefixes are needed. The "mono" on the first element is dropped.'
+  },
+  {
+    q: 'Which compound is named <strong>iron(III) chloride</strong>?',
+    options: ['FeCl<sub>2</sub>', 'FeCl<sub>3</sub>', 'Fe<sub>3</sub>Cl', 'Fe<sub>2</sub>Cl<sub>3</sub>'],
+    correct: 1,
+    feedback: 'The (III) tells you Fe³⁺. To balance with Cl⁻ you need one Fe³⁺ and three Cl⁻, giving FeCl₃.'
+  },
+  {
+    q: 'Why don\'t we use prefixes like "di" or "tri" when naming ionic compounds?',
+    options: [
+      'Because ionic compounds always have a 1:1 ratio.',
+      'Because the charges of the ions fix the ratio uniquely, so prefixes would be redundant.',
+      'Because prefixes are only used for metals.',
+      'Because ionic compounds don\'t contain more than one of each ion.'
+    ],
+    correct: 1,
+    feedback: 'Exactly right. For example, Ca²⁺ can only combine with Cl⁻ in a 1:2 ratio — there is no other balanced option, so "calcium chloride" is unambiguous.'
+  },
+  {
+    q: 'What is the formula for <strong>aluminium oxide</strong>?',
+    options: ['AlO', 'AlO<sub>2</sub>', 'Al<sub>2</sub>O<sub>3</sub>', 'Al<sub>3</sub>O<sub>2</sub>'],
+    correct: 2,
+    feedback: 'Al³⁺ and O²⁻. To balance: 2 × 3+ = 6+ and 3 × 2− = 6−. Formula: Al₂O₃.'
+  },
+  {
+    q: 'What is the name of <span class="formula">N<sub>2</sub>O<sub>5</sub></span>?',
+    options: ['nitrogen oxide', 'nitrogen pentoxide', 'dinitrogen pentoxide', 'dinitrogen(V) oxide'],
+    correct: 2,
+    feedback: 'Both prefixes are needed: "di-" for two nitrogen atoms, "penta-" + "oxide" → "pentoxide" (final "a" dropped for smoother pronunciation).'
+  },
+  {
+    q: 'What is the formula for <strong>copper(II) sulfate</strong>?',
+    options: ['Cu<sub>2</sub>SO<sub>4</sub>', 'CuSO<sub>4</sub>', 'Cu(SO<sub>4</sub>)<sub>2</sub>', 'CuS'],
+    correct: 1,
+    feedback: 'Cu²⁺ and SO₄²⁻. Charges balance 1:1, so the formula is CuSO₄.'
+  },
+  {
+    q: 'Which of these is correctly named?',
+    options: ['NaCl — sodium monochloride', 'CO — carbon monoxide', 'MgO — magnesium(II) oxide', 'CaCl<sub>2</sub> — calcium dichloride'],
+    correct: 1,
+    feedback: 'CO is covalent, so "monoxide" is correct (mono is kept because it\'s the second element). The others incorrectly add prefixes or Roman numerals to ionic compounds with fixed-charge metals.'
+  },
+  {
+    q: 'What is the formula for <strong>ammonium sulfate</strong>?',
+    options: ['NH<sub>4</sub>SO<sub>4</sub>', '(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>', 'NH<sub>4</sub>(SO<sub>4</sub>)<sub>2</sub>', 'N<sub>2</sub>H<sub>8</sub>SO<sub>4</sub>'],
+    correct: 1,
+    feedback: 'NH₄⁺ (1+) and SO₄²⁻ (2−). You need two ammonium ions per sulfate ion, and brackets show that the subscript applies to the whole ammonium group: (NH₄)₂SO₄.'
+  },
+  {
+    q: 'Which compound name correctly uses a Roman numeral?',
+    options: ['sodium(I) chloride', 'aluminium(III) oxide', 'iron(II) sulfide', 'magnesium(II) chloride'],
+    correct: 2,
+    feedback: 'Roman numerals are only used for metals with variable charge (mainly transition metals). Na, Al and Mg all have fixed charges, so they should not have Roman numerals. Iron has both Fe²⁺ and Fe³⁺, so the Roman numeral is required.'
+  },
+  {
+    q: 'Why do covalent compounds need prefixes when ionic compounds don\'t?',
+    options: [
+      'Because covalent compounds are made of larger molecules.',
+      'Because non-metals can combine in many different ratios — there are no charges to fix a unique ratio.',
+      'Because prefixes were invented for non-metals.',
+      'Because covalent bonds are stronger than ionic bonds.'
+    ],
+    correct: 1,
+    feedback: 'Exactly. CO, CO₂, N₂O, NO, NO₂, N₂O₄, N₂O₅ are all different compounds of the same two elements. Without prefixes you couldn\'t name them unambiguously.'
+  },
+  {
+    q: 'What is the name of <span class="formula">Fe(OH)<sub>3</sub></span>?',
+    options: ['iron(II) hydroxide', 'iron(III) hydroxide', 'iron trihydroxide', 'iron(III) trihydroxide'],
+    correct: 1,
+    feedback: 'OH⁻ is 1−, and there are 3 of them, so the iron must be Fe³⁺. Name: iron(III) hydroxide. No prefix needed because ionic.'
+  }
+];
+
+function setupQuiz() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = '';
+  quizQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.dataset.i = i;
+    let optsHtml = '<div class="quiz-options">';
+    q.options.forEach((opt, j) => {
+      optsHtml += `<button class="quiz-option" data-q="${i}" data-o="${j}" onclick="selectOption(${i}, ${j})">${opt}</button>`;
+    });
+    optsHtml += '</div>';
+    div.innerHTML = `
+      <div class="qnum">Question ${i + 1}</div>
+      <div class="qtext">${q.q}</div>
+      ${optsHtml}
+      <div class="quiz-feedback" data-i="${i}"></div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  const opts = document.querySelectorAll(`.quiz-option[data-q="${qIdx}"]`);
+  opts.forEach(o => o.classList.remove('selected'));
+  opts[oIdx].classList.add('selected');
+}
+
+function submitQuiz() {
+  let score = 0;
+  quizQuestions.forEach((q, i) => {
+    const selected = document.querySelector(`.quiz-option[data-q="${i}"].selected`);
+    const fb = document.querySelector(`.quiz-feedback[data-i="${i}"]`);
+    const allOpts = document.querySelectorAll(`.quiz-option[data-q="${i}"]`);
+    allOpts.forEach(o => o.disabled = true);
+
+    if (selected) {
+      const chosen = parseInt(selected.dataset.o);
+      if (chosen === q.correct) {
+        score++;
+        selected.classList.add('correct');
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '<strong>✓ Correct.</strong> ' + q.feedback;
+      } else {
+        selected.classList.add('incorrect');
+        allOpts[q.correct].classList.add('correct');
+        fb.className = 'quiz-feedback show incorrect';
+        fb.innerHTML = '<strong>✗ Not quite.</strong> ' + q.feedback;
+      }
+    } else {
+      allOpts[q.correct].classList.add('correct');
+      fb.className = 'quiz-feedback show incorrect';
+      fb.innerHTML = '<strong>No answer chosen.</strong> ' + q.feedback;
+    }
+  });
+
+  const summary = document.getElementById('quiz-summary');
+  const scoreEl = document.getElementById('quiz-score');
+  const msgEl = document.getElementById('quiz-message');
+  scoreEl.textContent = `${score} / ${quizQuestions.length}`;
+  let msg = '';
+  const pct = score / quizQuestions.length;
+  if (pct === 1) msg = 'Outstanding — you have mastered the naming rules!';
+  else if (pct >= 0.8) msg = 'Excellent work. Read through any explanations for the questions you missed.';
+  else if (pct >= 0.6) msg = 'Good progress. Review the sections on the topics you got wrong, then try the quiz again.';
+  else msg = 'Keep going. Re-read the lesson sections, especially the rules pages, and retry the quiz.';
+  msgEl.textContent = msg;
+  summary.classList.add('show');
+  summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-summary').classList.remove('show');
+  setupQuiz();
+}
+
+/* ===================== Init ===================== */
+document.addEventListener('DOMContentLoaded', () => {
+  setupVisualizer();
+  setupTmPractice();
+  setupCovNamePractice();
+  setupCovFormulaPractice();
+  setupSort();
+  setupMatch();
+  setupQuiz();
+  goToSection(0);
+});
+</script>
+</body>
+</html>

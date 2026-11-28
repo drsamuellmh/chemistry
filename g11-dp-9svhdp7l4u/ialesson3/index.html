@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3: Data Collection & Processing Design — Grade 11 Chemistry</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #1F4E79;
+            --light-blue: #D6E4F0;
+            --dark-gray: #333;
+            --light-gray: #f5f5f5;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --white: #ffffff;
+            --border: #ccc;
+            --teal: #00897B;
+            --teal-light: #E0F2F1;
+        }
+
+        html, body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--dark-gray);
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            line-height: 1.6;
+        }
+
+        body { padding: 20px; overflow-x: hidden; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, #164361 100%);
+            color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .header p { font-size: 16px; opacity: 0.95; margin-bottom: 20px; }
+
+        .student-info {
+            display: flex; gap: 15px; justify-content: center;
+            flex-wrap: wrap; align-items: center; margin-bottom: 20px;
+        }
+        .student-info input {
+            padding: 10px 15px; border: 2px solid var(--white);
+            border-radius: 6px; font-size: 14px;
+            background: rgba(255,255,255,0.1); color: var(--white); min-width: 250px;
+        }
+        .student-info input::placeholder { color: rgba(255,255,255,0.7); }
+
+        .instructions {
+            background: #fff3cd; border-left: 4px solid #ff9800;
+            padding: 15px 20px; margin: 20px 30px; border-radius: 6px;
+            font-size: 14px; color: #333;
+        }
+
+        /* Progress */
+        .progress-section { padding: 20px 30px; border-bottom: 1px solid var(--light-gray); }
+        .progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+        .progress-bar { width: 100%; height: 24px; background: var(--light-gray); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, var(--success) 0%, #45a049 100%);
+            width: 0%; transition: width 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 11px; font-weight: 600;
+        }
+        .time-estimate { font-size: 13px; color: #666; margin-top: 10px; text-align: center; }
+
+        /* Content */
+        .content { padding: 30px; }
+        .section { margin-bottom: 40px; }
+        .section-header {
+            background: var(--navy); color: var(--white);
+            padding: 15px 20px; border-radius: 8px 8px 0 0;
+            margin: -30px -30px 20px -30px; padding-left: 30px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-header h2 { font-size: 18px; font-weight: 700; }
+        .section-time { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-left: auto; }
+
+        /* Form elements */
+        textarea, input[type="text"], input[type="number"], select {
+            width: 100%; padding: 12px; border: 1px solid var(--border);
+            border-radius: 6px; font-family: inherit; font-size: 14px;
+            resize: vertical; transition: border-color 0.2s;
+        }
+        textarea:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            outline: none; border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.1);
+        }
+        textarea.medium { min-height: 120px; }
+        textarea.small { min-height: 80px; }
+
+        /* Question cards */
+        .question-card {
+            background: var(--light-gray); border-radius: 8px;
+            padding: 20px; margin-bottom: 20px;
+            border-left: 4px solid var(--navy);
+        }
+        .question-card label {
+            font-weight: 600; display: block; margin-bottom: 10px; font-size: 14px;
+        }
+        .question-card .hint {
+            font-size: 12px; color: #666; margin-bottom: 10px; font-style: italic;
+        }
+
+        /* Feedback boxes */
+        .feedback-box {
+            margin-top: 10px; padding: 12px; border-radius: 6px;
+            font-size: 13px; display: none;
+        }
+        .feedback-box.correct { background: #e8f5e9; border: 1px solid var(--success); color: #2e7d32; display: block; }
+        .feedback-box.incorrect { background: #ffebee; border: 1px solid var(--danger); color: #c62828; display: block; }
+        .feedback-box.info { background: #e3f2fd; border: 1px solid #1976d2; color: #0d47a1; display: block; }
+
+        /* Mini-lesson */
+        .mini-lesson {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border: 2px solid var(--success); border-radius: 10px;
+            margin: 20px 0; overflow: hidden;
+        }
+        .mini-lesson-toggle {
+            padding: 15px 20px; cursor: pointer; display: flex;
+            align-items: center; justify-content: space-between;
+            font-weight: 700; font-size: 15px; color: #2e7d32;
+            user-select: none;
+        }
+        .mini-lesson-toggle:hover { background: rgba(0,0,0,0.03); }
+        .mini-lesson-toggle .arrow { transition: transform 0.3s; font-size: 18px; }
+        .mini-lesson-toggle .arrow.open { transform: rotate(180deg); }
+        .mini-lesson-body { padding: 0 20px 20px; font-size: 14px; line-height: 1.7; }
+        .mini-lesson-body p { margin-bottom: 12px; }
+
+        /* Vocab grid */
+        .vocab-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px; margin: 15px 0;
+        }
+        .vocab-item {
+            background: var(--white); border-radius: 8px; padding: 12px;
+            border-left: 3px solid var(--teal);
+        }
+        .vocab-item strong { color: var(--teal); display: block; margin-bottom: 4px; font-size: 13px; }
+        .vocab-item span { font-size: 12px; color: #555; }
+
+        /* Scaffold steps */
+        .scaffold-steps { margin: 15px 0; }
+        .scaffold-step {
+            display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start;
+        }
+        .scaffold-number {
+            background: var(--teal); color: var(--white);
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700; flex-shrink: 0;
+        }
+        .scaffold-text { font-size: 13px; padding-top: 3px; }
+
+        /* Apparatus uncertainty table */
+        .apparatus-table {
+            width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 13px;
+        }
+        .apparatus-table th {
+            background: var(--navy); color: var(--white);
+            padding: 10px 12px; text-align: left; font-weight: 600;
+        }
+        .apparatus-table td {
+            padding: 10px 12px; border-bottom: 1px solid #e0e0e0;
+        }
+        .apparatus-table tr:nth-child(even) { background: #f9f9f9; }
+        .apparatus-table .highlight-cell { background: #FFF9C4; font-weight: 600; }
+
+        /* Worked example */
+        .worked-example {
+            background: #FFF8E1; border: 2px solid var(--warning);
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .worked-example h4 {
+            color: #E65100; margin-bottom: 12px; font-size: 15px;
+        }
+        .worked-example .step {
+            margin-bottom: 12px; padding-left: 15px;
+            border-left: 3px solid var(--warning); font-size: 13px;
+        }
+        .worked-example .formula {
+            background: var(--white); border-radius: 6px; padding: 10px;
+            font-family: 'Courier New', monospace; font-size: 14px;
+            margin: 8px 0; text-align: center;
+        }
+
+        /* MCQ styles */
+        .mcq-options { margin: 10px 0; }
+        .mcq-option {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 15px; margin: 6px 0; border-radius: 6px;
+            background: var(--white); border: 1px solid var(--border);
+            cursor: pointer; transition: all 0.2s; font-size: 14px;
+        }
+        .mcq-option:hover { border-color: var(--navy); background: var(--light-blue); }
+        .mcq-option input[type="radio"] { width: auto; cursor: pointer; }
+        .mcq-feedback { margin-top: 8px; padding: 10px; border-radius: 6px; font-size: 13px; display: none; }
+
+        /* Drag list */
+        .drag-list { margin: 15px 0; }
+        .drag-list-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 15px; margin: 6px 0;
+            background: var(--white); border: 2px solid var(--border);
+            border-radius: 8px; cursor: grab; user-select: none;
+            transition: all 0.2s; font-size: 14px;
+        }
+        .drag-list-item:hover { border-color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .drag-list-item.dragging { opacity: 0.5; cursor: grabbing; }
+        .drag-list-item.drag-over { border-color: var(--success); background: #e8f5e9; }
+        .drag-list-handle {
+            color: #999; font-size: 18px; cursor: grab; flex-shrink: 0;
+        }
+        .drag-list-rank {
+            background: var(--navy); color: var(--white);
+            width: 24px; height: 24px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+
+        /* Flowchart */
+        .flowchart { margin: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+        .flowchart-step {
+            background: var(--light-blue); border: 2px solid var(--navy);
+            border-radius: 10px; padding: 15px 25px; max-width: 500px;
+            width: 100%; text-align: center; position: relative;
+        }
+        .flowchart-step .step-title { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+        .flowchart-step .step-detail { font-size: 12px; color: #555; }
+        .flowchart-arrow {
+            font-size: 24px; color: var(--navy); line-height: 1;
+            margin: 4px 0;
+        }
+
+        /* Peer review section */
+        .peer-review-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;
+        }
+        .peer-box {
+            border: 2px solid var(--border); border-radius: 8px; padding: 20px;
+        }
+        .peer-box h4 { color: var(--navy); margin-bottom: 10px; font-size: 14px; }
+
+        /* Check buttons */
+        .check-btn {
+            padding: 10px 20px; background: var(--navy); color: var(--white);
+            border: none; border-radius: 6px; cursor: pointer;
+            font-size: 14px; font-weight: 600; margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .check-btn:hover { background: #164361; }
+
+        .reset-btn {
+            padding: 10px 20px; background: #757575; color: var(--white);
+            border: none; border-radius: 6px; cursor: pointer;
+            font-size: 13px; font-weight: 600; margin-top: 10px; margin-left: 10px;
+            transition: background 0.2s;
+        }
+        .reset-btn:hover { background: #616161; }
+
+        /* Save indicator & export */
+        .save-indicator {
+            position: fixed; bottom: 20px; left: 20px;
+            background: var(--success); color: var(--white);
+            padding: 12px 20px; border-radius: 6px;
+            font-size: 13px; font-weight: 600;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 1000;
+        }
+        .save-indicator.show { opacity: 1; pointer-events: auto; }
+
+        .export-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            padding: 14px 24px; background: var(--navy); color: var(--white);
+            border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(31, 78, 121, 0.3);
+            transition: all 0.3s; z-index: 1000;
+        }
+        .export-btn:hover { background: #164361; box-shadow: 0 6px 16px rgba(31, 78, 121, 0.4); transform: translateY(-2px); }
+        .export-btn:active { transform: translateY(0); }
+
+        /* Interactive number input */
+        .calc-input {
+            width: 100px; padding: 8px; text-align: center;
+            border: 2px solid var(--border); border-radius: 6px;
+            font-size: 14px; font-family: 'Courier New', monospace;
+        }
+        .calc-input:focus { border-color: var(--navy); }
+        .calc-input.correct { border-color: var(--success); background: #e8f5e9; }
+        .calc-input.incorrect { border-color: var(--danger); background: #ffebee; }
+
+        .calc-row {
+            display: flex; align-items: center; gap: 10px;
+            margin: 10px 0; font-size: 14px; flex-wrap: wrap;
+        }
+
+        /* Raw data table */
+        .data-table-wrapper {
+            overflow-x: auto; margin: 15px 0;
+        }
+        .data-table {
+            width: 100%; border-collapse: collapse; font-size: 13px;
+        }
+        .data-table caption {
+            text-align: left; font-weight: 700; font-size: 14px;
+            color: var(--navy); margin-bottom: 10px; caption-side: top;
+        }
+        .data-table th {
+            background: var(--navy); color: var(--white);
+            padding: 10px 8px; text-align: center; font-weight: 600;
+            font-size: 12px; line-height: 1.4;
+        }
+        .data-table th .unit {
+            display: block; font-weight: 400; font-size: 11px; opacity: 0.9;
+        }
+        .data-table td {
+            padding: 4px; border: 1px solid var(--border); text-align: center;
+        }
+        .data-table td.row-label {
+            background: var(--light-gray); font-weight: 600; padding: 8px 12px;
+            white-space: nowrap; width: 80px;
+        }
+        .data-table td input {
+            width: 100%; border: none; background: transparent;
+            text-align: center; font-size: 13px; padding: 8px 4px;
+            font-family: 'Courier New', monospace;
+        }
+        .data-table td input:focus {
+            outline: none; background: #FFF9C4;
+        }
+        .data-table td input::placeholder {
+            color: #bbb; font-family: inherit; font-size: 11px;
+        }
+        .data-table .concordant-cell select {
+            width: 100%; border: none; background: transparent;
+            text-align: center; font-size: 13px; padding: 6px 2px; cursor: pointer;
+        }
+        .table-note {
+            font-size: 12px; color: #666; margin-top: 8px; font-style: italic;
+        }
+
+        /* Table construction tips */
+        .table-rules {
+            background: #F3E5F5; border: 2px solid #9C27B0;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .table-rules h4 { color: #6A1B9A; margin-bottom: 12px; font-size: 15px; }
+        .table-rule {
+            display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; font-size: 13px;
+        }
+        .table-rule .rule-icon {
+            flex-shrink: 0; font-size: 16px;
+        }
+        .table-rule .rule-bad {
+            background: #ffebee; padding: 3px 8px; border-radius: 4px;
+            font-family: monospace; font-size: 12px; color: #c62828;
+            text-decoration: line-through; display: inline-block; margin: 2px 0;
+        }
+        .table-rule .rule-good {
+            background: #e8f5e9; padding: 3px 8px; border-radius: 4px;
+            font-family: monospace; font-size: 12px; color: #2e7d32;
+            display: inline-block; margin: 2px 0;
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: var(--white); padding: 0; }
+            .container { box-shadow: none; max-width: 100%; }
+            .export-btn, .save-indicator, .check-btn, .reset-btn { display: none; }
+            textarea, input[type="text"], input[type="number"], select {
+                border: none; background: transparent; color: var(--dark-gray); padding-left: 0;
+            }
+            section { page-break-inside: avoid; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header { padding: 25px 20px; }
+            .header h1 { font-size: 22px; }
+            .content { padding: 20px; }
+            .student-info { flex-direction: column; }
+            .student-info input { min-width: 100%; }
+            .peer-review-grid { grid-template-columns: 1fr; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Lesson 3: Data Collection & Processing Design</h1>
+            <p>Uncertainties, Data Tables & Processing Pathway</p>
+            <p style="font-size: 14px; margin-top: 15px;">Grade 11 Chemistry — Acid–Base Titration Investigation</p>
+
+            <div class="student-info">
+                <input type="text" id="studentName" placeholder="Enter your name here *" />
+            </div>
+
+            <div class="instructions">
+                <strong>Collaborative Work:</strong> In this lesson you will design your data table, learn about measurement uncertainties, plan your data processing pathway, and peer-review a partner's experimental design from Lesson 2.
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-label">
+                    <span>Overall Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-estimate">⏱ Estimated time: 55 minutes</div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- ============ PART A: RAW DATA TABLE ============ -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Part A: Designing Your Raw Data Table</h2>
+                    <div class="section-time">15 min</div>
+                </div>
+
+                <p style="margin: 15px 0; font-size: 14px;">A well-designed raw data table is essential for IB Chemistry. It must include all measurements you will record during the experiment, with correct units and uncertainties. Let's learn how to build one properly.</p>
+
+                <!-- Mini-lesson: How to construct a data table -->
+                <div class="table-rules">
+                    <h4>📋 How to Construct a Proper IB Data Table</h4>
+                    <p style="font-size: 13px; margin-bottom: 15px;">IB examiners look for specific things in your raw data table. Get these right and you avoid losing easy marks:</p>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">1️⃣</span>
+                        <div><strong>Descriptive title</strong> — Every table needs a title that tells the reader exactly what data is in it. Not just "Data" or "Results".<br>
+                        <span class="rule-bad">Table 1: Results</span><br>
+                        <span class="rule-good">Table 1: Raw titration data for the determination of ethanoic acid concentration</span></div>
+                    </div>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">2️⃣</span>
+                        <div><strong>Units in headings, NOT in cells</strong> — Write the unit once in the column heading. Never repeat it in every data cell.<br>
+                        <span class="rule-bad">24.80 cm³ (in every cell)</span><br>
+                        <span class="rule-good">Column heading: "Initial burette reading / cm³ (±0.05 cm³)" → cells just have: 0.50</span></div>
+                    </div>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">3️⃣</span>
+                        <div><strong>Uncertainties in headings</strong> — The uncertainty goes next to the unit in the column heading. This tells the reader the precision of every value in that column.<br>
+                        <span class="rule-bad">Volume / cm³</span><br>
+                        <span class="rule-good">Volume / cm³ (±0.05 cm³)</span></div>
+                    </div>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">4️⃣</span>
+                        <div><strong>Use the solidus ( / ) for units</strong> — IB convention uses a forward slash between the quantity name and the unit, not brackets or parentheses for units.<br>
+                        <span class="rule-bad">Volume (cm³)</span><br>
+                        <span class="rule-good">Volume / cm³</span></div>
+                    </div>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">5️⃣</span>
+                        <div><strong>Consistent decimal places</strong> — All values in a column should have the same number of decimal places, matching the instrument's precision. Burette readings: 2 d.p.</div>
+                    </div>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">6️⃣</span>
+                        <div><strong>Enough trials</strong> — You need at least 5 trials (including a rough trial) to ensure you get 3 concordant results. Concordant = within ±0.10 cm³ of each other.</div>
+                    </div>
+
+                    <div class="table-rule">
+                        <span class="rule-icon">7️⃣</span>
+                        <div><strong>Include a "concordant?" column</strong> — This helps you (and the examiner) see at a glance which trials you will use to calculate your mean titre.</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <label>Q1a. Before looking at the table below, what column headings do you think your raw data table needs?</label>
+                    <div class="hint">Think about: what readings do you take from the burette? What do you calculate from those readings? What else might you want to record?</div>
+                    <textarea id="q1a" class="small" placeholder="List your column headings here..."></textarea>
+                </div>
+
+                <div class="question-card">
+                    <label>Q1b. How many trials will you perform, and why?</label>
+                    <div class="hint">Consider: What does IB expect? Why do we need repeated trials? What makes a set of trials "concordant"?</div>
+                    <textarea id="q1b" class="small" placeholder="I will perform ... trials because ..."></textarea>
+                </div>
+
+                <!-- THE ACTUAL DATA TABLE -->
+                <div class="question-card" style="background: #fff; border-left-color: var(--teal);">
+                    <label style="color: var(--teal);">Q1c. Your Raw Data Table — Record your results here during the experiment</label>
+                    <div class="hint">This table follows all 7 rules above. During the experiment, type your burette readings directly into the cells. The titre volume column is for you to calculate (final − initial).</div>
+
+                    <div class="data-table-wrapper">
+                        <table class="data-table" id="rawDataTable">
+                            <caption>Table 1: Raw titration data for the determination of ethanoic acid concentration using NaOH</caption>
+                            <thead>
+                                <tr>
+                                    <th>Trial</th>
+                                    <th>Initial burette reading<span class="unit">/ cm³ (±0.05 cm³)</span></th>
+                                    <th>Final burette reading<span class="unit">/ cm³ (±0.05 cm³)</span></th>
+                                    <th>Titre volume<span class="unit">/ cm³ (±0.10 cm³)</span></th>
+                                    <th>Concordant?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="row-label">Rough</td>
+                                    <td><input type="text" data-cell="rough-initial" placeholder="0.00" /></td>
+                                    <td><input type="text" data-cell="rough-final" placeholder="—" /></td>
+                                    <td><input type="text" data-cell="rough-titre" placeholder="—" /></td>
+                                    <td class="concordant-cell">
+                                        <select data-cell="rough-conc">
+                                            <option value="">—</option>
+                                            <option value="No">No (rough)</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="row-label">1</td>
+                                    <td><input type="text" data-cell="t1-initial" placeholder="0.00" /></td>
+                                    <td><input type="text" data-cell="t1-final" placeholder="—" /></td>
+                                    <td><input type="text" data-cell="t1-titre" placeholder="—" /></td>
+                                    <td class="concordant-cell">
+                                        <select data-cell="t1-conc">
+                                            <option value="">—</option>
+                                            <option value="Yes">Yes ✓</option>
+                                            <option value="No">No ✗</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="row-label">2</td>
+                                    <td><input type="text" data-cell="t2-initial" placeholder="0.00" /></td>
+                                    <td><input type="text" data-cell="t2-final" placeholder="—" /></td>
+                                    <td><input type="text" data-cell="t2-titre" placeholder="—" /></td>
+                                    <td class="concordant-cell">
+                                        <select data-cell="t2-conc">
+                                            <option value="">—</option>
+                                            <option value="Yes">Yes ✓</option>
+                                            <option value="No">No ✗</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="row-label">3</td>
+                                    <td><input type="text" data-cell="t3-initial" placeholder="0.00" /></td>
+                                    <td><input type="text" data-cell="t3-final" placeholder="—" /></td>
+                                    <td><input type="text" data-cell="t3-titre" placeholder="—" /></td>
+                                    <td class="concordant-cell">
+                                        <select data-cell="t3-conc">
+                                            <option value="">—</option>
+                                            <option value="Yes">Yes ✓</option>
+                                            <option value="No">No ✗</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="row-label">4</td>
+                                    <td><input type="text" data-cell="t4-initial" placeholder="0.00" /></td>
+                                    <td><input type="text" data-cell="t4-final" placeholder="—" /></td>
+                                    <td><input type="text" data-cell="t4-titre" placeholder="—" /></td>
+                                    <td class="concordant-cell">
+                                        <select data-cell="t4-conc">
+                                            <option value="">—</option>
+                                            <option value="Yes">Yes ✓</option>
+                                            <option value="No">No ✗</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="row-label">5</td>
+                                    <td><input type="text" data-cell="t5-initial" placeholder="0.00" /></td>
+                                    <td><input type="text" data-cell="t5-final" placeholder="—" /></td>
+                                    <td><input type="text" data-cell="t5-titre" placeholder="—" /></td>
+                                    <td class="concordant-cell">
+                                        <select data-cell="t5-conc">
+                                            <option value="">—</option>
+                                            <option value="Yes">Yes ✓</option>
+                                            <option value="No">No ✗</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="table-note">💡 Tip: The rough trial is always excluded from the mean. You need at least 3 concordant trials (within ±0.10 cm³ of each other) to calculate a reliable mean titre.</p>
+                </div>
+
+                <div class="question-card">
+                    <label>Q1d. Look at the table above. Explain why the titre volume has an uncertainty of ±0.10 cm³ (not ±0.05 cm³).</label>
+                    <div class="hint">Think about how the titre is calculated from the burette readings.</div>
+                    <textarea id="q1d" class="small" placeholder="The titre volume uncertainty is ±0.10 cm³ because ..."></textarea>
+                </div>
+            </section>
+
+            <!-- ============ PART B: UNDERSTANDING UNCERTAINTIES ============ -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Part B: Understanding Measurement Uncertainties</h2>
+                    <div class="section-time">20 min</div>
+                </div>
+
+                <!-- MINI-LESSON: WHY uncertainties matter -->
+                <div class="mini-lesson" id="uncertaintyMiniLesson">
+                    <div class="mini-lesson-toggle" id="uncertaintyToggle">
+                        <span>📐 Mini-Lesson: Why Do Uncertainties Matter?</span>
+                        <span class="arrow open" id="uncertaintyArrow">▼</span>
+                    </div>
+                    <div class="mini-lesson-body" id="uncertaintyBody">
+                        <p>Every measurement you take in the lab has a built-in limit to its precision. No measuring instrument is perfect — there is always a range within which the "true" value could lie. This range is called the <strong>uncertainty</strong>.</p>
+
+                        <p>In IB Chemistry, acknowledging uncertainties is not optional — it is a core part of data collection and processing. The IB wants you to understand three things:</p>
+
+                        <div class="scaffold-steps">
+                            <div class="scaffold-step">
+                                <div class="scaffold-number">1</div>
+                                <div class="scaffold-text"><strong>WHERE</strong> do uncertainties come from? — Every measuring instrument (burette, pipette, balance, volumetric flask) has a stated precision. The manufacturer tells you how precise the instrument is.</div>
+                            </div>
+                            <div class="scaffold-step">
+                                <div class="scaffold-number">2</div>
+                                <div class="scaffold-text"><strong>HOW</strong> do you find the uncertainty for each instrument? — Read the label or look up the specification. For instruments where you take a reading (like a burette), the uncertainty is half the smallest division — but a burette is read <em>twice</em>, so the uncertainty doubles.</div>
+                            </div>
+                            <div class="scaffold-step">
+                                <div class="scaffold-number">3</div>
+                                <div class="scaffold-text"><strong>WHY</strong> does it matter? — To know how trustworthy your final answer is. If you calculate a concentration, you need to say "my answer is X ± Y", so the reader knows how confident to be in your result.</div>
+                            </div>
+                        </div>
+
+                        <div class="vocab-grid">
+                            <div class="vocab-item">
+                                <strong>Absolute Uncertainty</strong>
+                                <span>The ± value in the same units as the measurement. e.g., 25.00 ± 0.05 cm³</span>
+                            </div>
+                            <div class="vocab-item">
+                                <strong>Percentage Uncertainty</strong>
+                                <span>= (absolute uncertainty ÷ measured value) × 100%. Shows relative size of error.</span>
+                            </div>
+                            <div class="vocab-item">
+                                <strong>Propagation</strong>
+                                <span>Combining uncertainties from multiple measurements to find the total uncertainty in a calculated result.</span>
+                            </div>
+                            <div class="vocab-item">
+                                <strong>Significant Figures</strong>
+                                <span>Your final answer should have the same number of sig figs as (or fewer than) the least precise measurement.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOW to select uncertainties for each apparatus -->
+                <div class="mini-lesson" id="apparatusMiniLesson" style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%); border-color: #1976d2;">
+                    <div class="mini-lesson-toggle" id="apparatusToggle" style="color: #1565C0;">
+                        <span>🔬 Mini-Lesson: How to Find the Uncertainty for Each Apparatus</span>
+                        <span class="arrow open" id="apparatusArrow">▼</span>
+                    </div>
+                    <div class="mini-lesson-body" id="apparatusBody">
+                        <p>Different instruments have different uncertainties. Here is how to determine them for a titration experiment:</p>
+
+                        <table class="apparatus-table">
+                            <thead>
+                                <tr>
+                                    <th>Apparatus</th>
+                                    <th>Uncertainty</th>
+                                    <th>Why this value?</th>
+                                    <th>Typical reading</th>
+                                    <th>% Uncertainty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>50 cm³ Burette</strong></td>
+                                    <td class="highlight-cell">±0.05 cm³</td>
+                                    <td>Smallest division is 0.1 cm³. Half of that = ±0.05. But you read twice (initial + final), so total = ±0.05 × 2 = <strong>±0.10 cm³</strong> for the titre volume.</td>
+                                    <td>~24.80 cm³ titre</td>
+                                    <td>0.10/24.80 × 100 = <strong>0.40%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>25.0 cm³ Pipette</strong></td>
+                                    <td class="highlight-cell">±0.06 cm³</td>
+                                    <td>This is the manufacturer's stated tolerance for a Class B pipette. It is printed on the pipette or in the spec sheet.</td>
+                                    <td>25.00 cm³</td>
+                                    <td>0.06/25.00 × 100 = <strong>0.24%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>250 cm³ Volumetric Flask</strong></td>
+                                    <td class="highlight-cell">±0.30 cm³</td>
+                                    <td>Manufacturer's stated tolerance. It is engraved or printed on the flask.</td>
+                                    <td>250.00 cm³</td>
+                                    <td>0.30/250.00 × 100 = <strong>0.12%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Concentration of NaOH (given)</strong></td>
+                                    <td class="highlight-cell">±1.0%</td>
+                                    <td>If the teacher prepares the solution, a typical uncertainty in the stated concentration is ~1%. Ask your teacher for the exact value.</td>
+                                    <td>0.100 mol dm⁻³</td>
+                                    <td><strong>1.0%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p style="margin-top: 12px;"><strong>Key insight:</strong> The concentration of NaOH has by far the largest percentage uncertainty (1.0%) — this is the <em>dominant</em> uncertainty. The volumetric flask has the smallest (0.12%). When you propagate uncertainties, the dominant source contributes the most to the overall error.</p>
+                    </div>
+                </div>
+
+                <!-- Q2a: Burette uncertainty -->
+                <div class="question-card">
+                    <label>Q2a. What is the absolute uncertainty of a single burette reading?</label>
+                    <div class="hint">Look at the apparatus table above. The smallest graduation on a burette is 0.1 cm³.</div>
+                    <div class="mcq-options" id="q2a-options">
+                        <label class="mcq-option">
+                            <input type="radio" name="q2a" value="±0.01 cm³" /> ±0.01 cm³
+                        </label>
+                        <label class="mcq-option">
+                            <input type="radio" name="q2a" value="±0.05 cm³" /> ±0.05 cm³
+                        </label>
+                        <label class="mcq-option">
+                            <input type="radio" name="q2a" value="±0.10 cm³" /> ±0.10 cm³
+                        </label>
+                        <label class="mcq-option">
+                            <input type="radio" name="q2a" value="±0.50 cm³" /> ±0.50 cm³
+                        </label>
+                    </div>
+                    <div class="mcq-feedback" id="q2a-feedback"></div>
+                </div>
+
+                <!-- Q2b: Titre uncertainty -->
+                <div class="question-card">
+                    <label>Q2b. A titre volume is calculated from TWO burette readings (final − initial). What is the uncertainty in the titre volume?</label>
+                    <div class="hint">When you subtract two readings, their absolute uncertainties ADD together.</div>
+                    <div class="mcq-options" id="q2b-options">
+                        <label class="mcq-option">
+                            <input type="radio" name="q2b" value="±0.05 cm³" /> ±0.05 cm³ (same as one reading)
+                        </label>
+                        <label class="mcq-option">
+                            <input type="radio" name="q2b" value="±0.10 cm³" /> ±0.10 cm³ (doubled because two readings)
+                        </label>
+                        <label class="mcq-option">
+                            <input type="radio" name="q2b" value="±0.025 cm³" /> ±0.025 cm³ (halved)
+                        </label>
+                    </div>
+                    <div class="mcq-feedback" id="q2b-feedback"></div>
+                </div>
+
+                <!-- Q2c: Calculate percentage uncertainty -->
+                <div class="question-card">
+                    <label>Q2c. A student measures a mean titre of 24.80 cm³. Calculate the percentage uncertainty in this titre volume.</label>
+                    <div class="hint">Percentage uncertainty = (absolute uncertainty ÷ measured value) × 100. Use the titre uncertainty you found in Q2b.</div>
+                    <div class="calc-row">
+                        <span>Percentage uncertainty =</span>
+                        <input type="text" class="calc-input" id="q2c-input" placeholder="?.??" />
+                        <span>%</span>
+                        <button class="check-btn" id="q2c-check">Check</button>
+                    </div>
+                    <div class="feedback-box" id="q2c-feedback"></div>
+                </div>
+
+                <!-- Q2d: Rank uncertainties by drag -->
+                <div class="question-card">
+                    <label>Q2d. Rank these uncertainty sources from LARGEST to SMALLEST percentage uncertainty.</label>
+                    <div class="hint">Drag the items to reorder them. The source with the largest % uncertainty should be at the top (rank 1).</div>
+                    <div class="drag-list" id="q2d-dragList">
+                        <!-- items populated by JS -->
+                    </div>
+                    <button class="check-btn" id="q2d-check">Check My Ranking</button>
+                    <button class="reset-btn" id="q2d-reset">Reset</button>
+                    <div class="feedback-box" id="q2d-feedback"></div>
+                </div>
+
+                <!-- Q2e: Which dominates? -->
+                <div class="question-card">
+                    <label>Q2e. Which single source of uncertainty contributes the most to the overall error in your calculated concentration?</label>
+                    <div class="hint">Look at your ranking. What does this tell you about where to focus your efforts if you wanted to improve accuracy?</div>
+                    <textarea id="q2e" class="small" placeholder="The largest source of uncertainty is ... because ..."></textarea>
+                </div>
+            </section>
+
+            <!-- ============ PART C: HOW TO PROPAGATE UNCERTAINTIES ============ -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Part C: Propagating Uncertainties — A Worked Pathway</h2>
+                    <div class="section-time">15 min</div>
+                </div>
+
+                <!-- Mini-lesson: HOW to propagate -->
+                <div class="mini-lesson" id="propagateMiniLesson" style="background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%); border-color: var(--warning);">
+                    <div class="mini-lesson-toggle" id="propagateToggle" style="color: #E65100;">
+                        <span>🧮 Mini-Lesson: The Rules of Uncertainty Propagation</span>
+                        <span class="arrow open" id="propagateArrow">▼</span>
+                    </div>
+                    <div class="mini-lesson-body" id="propagateBody">
+                        <p>When you calculate a final result from multiple measurements, the uncertainties from each measurement "propagate" into the final result. Here are the two rules you need:</p>
+
+                        <div class="scaffold-steps">
+                            <div class="scaffold-step">
+                                <div class="scaffold-number">1</div>
+                                <div class="scaffold-text"><strong>Addition / Subtraction:</strong> Add the <em>absolute</em> uncertainties. Example: titre = final reading − initial reading → uncertainty in titre = ±0.05 + ±0.05 = ±0.10 cm³</div>
+                            </div>
+                            <div class="scaffold-step">
+                                <div class="scaffold-number">2</div>
+                                <div class="scaffold-text"><strong>Multiplication / Division:</strong> Add the <em>percentage</em> uncertainties. Example: moles = concentration × volume → %unc(moles) = %unc(concentration) + %unc(volume)</div>
+                            </div>
+                        </div>
+
+                        <p><strong>The overall rule for this titration calculation:</strong></p>
+                        <div class="worked-example" style="margin-top: 10px;">
+                            <div class="formula">
+                                Total % uncertainty = %unc(NaOH conc.) + %unc(titre vol.) + %unc(pipette vol.) + %unc(vol. flask)
+                            </div>
+                            <p style="font-size: 13px; margin-top: 8px;">This works because the final concentration calculation involves multiplying and dividing all these measured quantities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The 6-step flowchart -->
+                <h3 style="margin: 20px 0 10px; color: var(--navy); font-size: 16px;">Your Planned Data Processing Pathway</h3>
+                <p style="font-size: 14px; margin-bottom: 15px;">Follow these six steps from raw data to final answer. This is the roadmap you will use in Lesson 4 when you process your actual data.</p>
+
+                <div class="flowchart">
+                    <div class="flowchart-step">
+                        <div class="step-title">Step 1: Identify Concordant Titres</div>
+                        <div class="step-detail">Select titres that are within ±0.10 cm³ of each other. Discard outliers (e.g., a rough titre).</div>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step">
+                        <div class="step-title">Step 2: Calculate Mean Titre</div>
+                        <div class="step-detail">Average the concordant titres. Report to 2 decimal places (matching burette precision).</div>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step">
+                        <div class="step-title">Step 3: Calculate Moles of NaOH</div>
+                        <div class="step-detail">n(NaOH) = concentration × volume. Remember to convert cm³ to dm³ (÷ 1000).</div>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step">
+                        <div class="step-title">Step 4: Use Stoichiometry</div>
+                        <div class="step-detail">From the balanced equation: CH₃COOH + NaOH → CH₃COONa + H₂O (1:1 ratio). So n(CH₃COOH) = n(NaOH).</div>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step">
+                        <div class="step-title">Step 5: Calculate Concentration of CH₃COOH</div>
+                        <div class="step-detail">c = n ÷ V. Use the pipette volume (in dm³) for V. This is the concentration of the diluted sample.</div>
+                    </div>
+                    <div class="flowchart-arrow">↓</div>
+                    <div class="flowchart-step">
+                        <div class="step-title">Step 6: Propagate Uncertainties</div>
+                        <div class="step-detail">Add all percentage uncertainties to find total % uncertainty in your final concentration.</div>
+                    </div>
+                </div>
+
+                <!-- Worked example with interactive calculation -->
+                <div class="worked-example">
+                    <h4>✏️ Worked Example: Propagation Practice</h4>
+                    <p style="font-size: 13px; margin-bottom: 15px;">A student has the following data. Calculate the total percentage uncertainty and the absolute uncertainty in the final concentration.</p>
+
+                    <table class="apparatus-table" style="margin-bottom: 15px;">
+                        <tr><th>Source</th><th>% Uncertainty</th></tr>
+                        <tr><td>NaOH concentration</td><td>1.00%</td></tr>
+                        <tr><td>Titre volume (burette)</td><td>0.40%</td></tr>
+                        <tr><td>Pipette volume</td><td>0.24%</td></tr>
+                        <tr><td>Volumetric flask</td><td>0.12%</td></tr>
+                    </table>
+
+                    <div class="calc-row">
+                        <span>Q3a. Total % uncertainty =</span>
+                        <input type="text" class="calc-input" id="q3a-input" placeholder="?.??" />
+                        <span>%</span>
+                        <button class="check-btn" id="q3a-check">Check</button>
+                    </div>
+                    <div class="feedback-box" id="q3a-feedback"></div>
+
+                    <p style="font-size: 13px; margin-top: 15px;">The student calculated a concentration of 0.842 mol dm⁻³.</p>
+                    <div class="calc-row">
+                        <span>Q3b. Absolute uncertainty = concentration × total % ÷ 100 =</span>
+                        <input type="text" class="calc-input" id="q3b-input" placeholder="?.???" />
+                        <span>mol dm⁻³</span>
+                        <button class="check-btn" id="q3b-check">Check</button>
+                    </div>
+                    <div class="feedback-box" id="q3b-feedback"></div>
+
+                    <div class="question-card" style="margin-top: 15px; background: #fff;">
+                        <label>Q3c. Write the final answer in the correct format: concentration ± absolute uncertainty (with appropriate significant figures)</label>
+                        <input type="text" id="q3c" placeholder="e.g., 0.84 ± 0.01 mol dm⁻³" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PART D: PRE-LAB RISK ASSESSMENT ============ -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Part D: Pre-Lab Risk Assessment</h2>
+                    <div class="section-time">10 min</div>
+                </div>
+
+                <p style="margin: 15px 0; font-size: 14px;">Before you begin the experiment in Lesson 4, you must identify the hazards and plan how to stay safe. Complete this risk assessment — your teacher will check it before you are allowed to start.</p>
+
+                <!-- Mini-lesson: What is a risk assessment? -->
+                <div class="mini-lesson" id="riskMiniLesson" style="background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%); border-color: #E53935;">
+                    <div class="mini-lesson-toggle" id="riskToggle" style="color: #C62828;">
+                        <span>⚠️ Mini-Lesson: Why Do We Do Risk Assessments?</span>
+                        <span class="arrow open" id="riskArrow">▼</span>
+                    </div>
+                    <div class="mini-lesson-body" id="riskBody">
+                        <p>A risk assessment is not just a box-ticking exercise — it is a legal and ethical requirement before any practical work. In IB Chemistry, you need to show that you:</p>
+                        <div class="scaffold-steps">
+                            <div class="scaffold-step">
+                                <div class="scaffold-number" style="background: #E53935;">1</div>
+                                <div class="scaffold-text"><strong>Identify hazards</strong> — What chemicals or equipment could cause harm? Look at GHS hazard symbols, Safety Data Sheets, and common lab risks.</div>
+                            </div>
+                            <div class="scaffold-step">
+                                <div class="scaffold-number" style="background: #E53935;">2</div>
+                                <div class="scaffold-text"><strong>Assess the risk</strong> — How likely is it? How serious would the harm be? A corrosive chemical is a higher risk than a mild irritant.</div>
+                            </div>
+                            <div class="scaffold-step">
+                                <div class="scaffold-number" style="background: #E53935;">3</div>
+                                <div class="scaffold-text"><strong>Plan precautions</strong> — What will you DO to reduce the risk? Be specific: "wear safety goggles" not just "be careful."</div>
+                            </div>
+                            <div class="scaffold-step">
+                                <div class="scaffold-number" style="background: #E53935;">4</div>
+                                <div class="scaffold-text"><strong>Know emergency responses</strong> — What do you do if something goes wrong? Where is the eyewash station? What if acid spills on skin?</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk assessment table -->
+                <div class="question-card" style="border-left-color: #E53935;">
+                    <label style="color: #C62828;">Q4a. Complete the risk assessment for your titration experiment</label>
+
+                    <div class="data-table-wrapper">
+                        <table class="apparatus-table" id="riskTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 22%;">Hazard</th>
+                                    <th style="width: 18%;">GHS Symbol</th>
+                                    <th style="width: 20%;">Risk</th>
+                                    <th style="width: 20%;">Precaution</th>
+                                    <th style="width: 20%;">Emergency Response</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>NaOH solution (0.10 mol dm⁻³)</strong></td>
+                                    <td>
+                                        <select data-risk="r1-symbol" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;">
+                                            <option value="">Select</option>
+                                            <option value="Corrosive">Corrosive ⚠️</option>
+                                            <option value="Irritant">Irritant</option>
+                                            <option value="Flammable">Flammable</option>
+                                            <option value="Toxic">Toxic</option>
+                                        </select>
+                                    </td>
+                                    <td><textarea data-risk="r1-risk" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="What could happen?"></textarea></td>
+                                    <td><textarea data-risk="r1-precaution" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="How to prevent?"></textarea></td>
+                                    <td><textarea data-risk="r1-response" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="If it happens?"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ethanoic acid (CH₃COOH)</strong></td>
+                                    <td>
+                                        <select data-risk="r2-symbol" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;">
+                                            <option value="">Select</option>
+                                            <option value="Corrosive">Corrosive</option>
+                                            <option value="Irritant">Irritant ⚠️</option>
+                                            <option value="Flammable">Flammable</option>
+                                            <option value="Toxic">Toxic</option>
+                                        </select>
+                                    </td>
+                                    <td><textarea data-risk="r2-risk" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="What could happen?"></textarea></td>
+                                    <td><textarea data-risk="r2-precaution" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="How to prevent?"></textarea></td>
+                                    <td><textarea data-risk="r2-response" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="If it happens?"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phenolphthalein indicator</strong></td>
+                                    <td>
+                                        <select data-risk="r3-symbol" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;">
+                                            <option value="">Select</option>
+                                            <option value="Corrosive">Corrosive</option>
+                                            <option value="Irritant">Irritant</option>
+                                            <option value="Flammable">Flammable ⚠️</option>
+                                            <option value="Toxic">Toxic</option>
+                                        </select>
+                                    </td>
+                                    <td><textarea data-risk="r3-risk" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="What could happen?"></textarea></td>
+                                    <td><textarea data-risk="r3-precaution" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="How to prevent?"></textarea></td>
+                                    <td><textarea data-risk="r3-response" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="If it happens?"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Glassware (burette, pipette, flask)</strong></td>
+                                    <td style="font-size: 12px; color: #666; padding: 8px;">Physical hazard — no GHS symbol</td>
+                                    <td><textarea data-risk="r4-risk" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="What could happen?"></textarea></td>
+                                    <td><textarea data-risk="r4-precaution" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="How to prevent?"></textarea></td>
+                                    <td><textarea data-risk="r4-response" style="width:100%; min-height:60px; padding:6px; border:1px solid #ccc; border-radius:4px; font-size:12px;" placeholder="If it happens?"></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button class="check-btn" id="riskCheck">Check My Risk Assessment</button>
+                    <div class="feedback-box" id="risk-feedback"></div>
+                </div>
+
+                <!-- Pre-lab safety checklist -->
+                <div class="question-card" style="border-left-color: #E53935; background: #FFF3F3;">
+                    <label style="color: #C62828;">Q4b. Pre-Lab Safety Checklist — Tick each item before you start the experiment</label>
+                    <div class="hint">Your teacher must see all boxes ticked before you begin Lesson 4.</div>
+                    <div style="margin-top: 12px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px;">
+                            <input type="checkbox" id="safety-1" data-safety="1" style="width: 18px; height: 18px; cursor: pointer;" />
+                            <span>I am wearing safety goggles</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px;">
+                            <input type="checkbox" id="safety-2" data-safety="2" style="width: 18px; height: 18px; cursor: pointer;" />
+                            <span>I know where the eyewash station is</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px;">
+                            <input type="checkbox" id="safety-3" data-safety="3" style="width: 18px; height: 18px; cursor: pointer;" />
+                            <span>I know where the chemical spill kit is</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px;">
+                            <input type="checkbox" id="safety-4" data-safety="4" style="width: 18px; height: 18px; cursor: pointer;" />
+                            <span>My bench is clear of bags and unnecessary items</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px;">
+                            <input type="checkbox" id="safety-5" data-safety="5" style="width: 18px; height: 18px; cursor: pointer;" />
+                            <span>I have read and completed the risk assessment above</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px;">
+                            <input type="checkbox" id="safety-6" data-safety="6" style="width: 18px; height: 18px; cursor: pointer;" />
+                            <span>Teacher has approved my risk assessment: ____________ (teacher initials)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PART E: PEER REVIEW ============ -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Part E: Peer Review</h2>
+                    <div class="section-time">10 min</div>
+                </div>
+
+                <p style="margin: 15px 0; font-size: 14px;">Exchange your Lesson 2 experimental design with a partner. Review their work using the criteria below, then give constructive feedback.</p>
+
+                <div class="question-card">
+                    <label>Partner's name:</label>
+                    <input type="text" id="partnerName" placeholder="Enter your partner's name" />
+                </div>
+
+                <div class="peer-review-grid">
+                    <div class="peer-box">
+                        <h4>Research Question & Variables</h4>
+                        <div style="margin: 8px 0;">
+                            <label style="font-size: 13px; display: block; margin-bottom: 4px;">Is the RQ focused and testable?</label>
+                            <select id="peer-rq">
+                                <option value="">Select</option>
+                                <option value="Yes, clearly focused">Yes, clearly focused</option>
+                                <option value="Mostly, minor revision needed">Mostly, minor revision needed</option>
+                                <option value="Needs significant revision">Needs significant revision</option>
+                            </select>
+                        </div>
+                        <div style="margin: 8px 0;">
+                            <label style="font-size: 13px; display: block; margin-bottom: 4px;">Are variables correctly identified?</label>
+                            <select id="peer-vars">
+                                <option value="">Select</option>
+                                <option value="All correct">All correct</option>
+                                <option value="Minor issues">Minor issues</option>
+                                <option value="Needs revision">Needs revision</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="peer-box">
+                        <h4>Method & Apparatus</h4>
+                        <div style="margin: 8px 0;">
+                            <label style="font-size: 13px; display: block; margin-bottom: 4px;">Is the method detailed enough to follow?</label>
+                            <select id="peer-method">
+                                <option value="">Select</option>
+                                <option value="Very detailed and clear">Very detailed and clear</option>
+                                <option value="Adequate but could improve">Adequate but could improve</option>
+                                <option value="Too vague or missing steps">Too vague or missing steps</option>
+                            </select>
+                        </div>
+                        <div style="margin: 8px 0;">
+                            <label style="font-size: 13px; display: block; margin-bottom: 4px;">Are all essential apparatus listed?</label>
+                            <select id="peer-apparatus">
+                                <option value="">Select</option>
+                                <option value="All essential items present">All essential items present</option>
+                                <option value="Missing 1-2 items">Missing 1-2 items</option>
+                                <option value="Missing several items">Missing several items</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <label>Strengths — What did your partner do well?</label>
+                    <textarea id="peer-strengths" class="small" placeholder="Be specific. What aspects of their design were strong?"></textarea>
+                </div>
+
+                <div class="question-card">
+                    <label>Suggestions — What could be improved?</label>
+                    <textarea id="peer-suggestions" class="small" placeholder="Give constructive, specific suggestions for improvement."></textarea>
+                </div>
+            </section>
+
+        </div><!-- end .content -->
+    </div><!-- end .container -->
+
+    <div class="save-indicator" id="saveIndicator">Saved ✓</div>
+    <button class="export-btn" id="exportBtn">📥 Export as PDF</button>
+
+    <script>
+        // ===== Storage =====
+        const STORAGE_PREFIX = 'lesson3_';
+
+        function saveToLocalStorage(key, value) {
+            try { localStorage.setItem(STORAGE_PREFIX + key, value); } catch(e) {}
+        }
+        function loadFromLocalStorage(key) {
+            try { return localStorage.getItem(STORAGE_PREFIX + key); } catch(e) { return null; }
+        }
+
+        function showSaveIndicator() {
+            var el = document.getElementById('saveIndicator');
+            el.classList.add('show');
+            setTimeout(function() { el.classList.remove('show'); }, 2000);
+        }
+
+        var saveTimeout;
+        function debounce(fn) {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(fn, 500);
+        }
+
+        // ===== Student Name =====
+        function initializeStudent() {
+            var nameInput = document.getElementById('studentName');
+            var savedName = loadFromLocalStorage('studentName') ||
+                            localStorage.getItem('lesson2_studentName') ||
+                            localStorage.getItem('lesson1_studentName');
+            if (savedName) nameInput.value = savedName;
+            nameInput.addEventListener('input', function() {
+                saveToLocalStorage('studentName', nameInput.value);
+                debounce(saveAll);
+            });
+        }
+
+        // ===== Data Table Cells =====
+        function initializeDataTable() {
+            var cells = document.querySelectorAll('#rawDataTable [data-cell]');
+            for (var i = 0; i < cells.length; i++) {
+                (function(cell) {
+                    var key = 'table_' + cell.dataset.cell;
+                    var saved = loadFromLocalStorage(key);
+                    if (saved) cell.value = saved;
+                    var eventType = cell.tagName === 'SELECT' ? 'change' : 'input';
+                    cell.addEventListener(eventType, function() {
+                        saveToLocalStorage(key, cell.value);
+                        debounce(saveAll);
+                        updateProgress();
+                    });
+                })(cells[i]);
+            }
+        }
+
+        // ===== Text Inputs =====
+        var textFields = ['q1a', 'q1b', 'q1d', 'q2e', 'q3c', 'partnerName', 'peer-strengths', 'peer-suggestions'];
+
+        function initializeTextInputs() {
+            textFields.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                var saved = loadFromLocalStorage(id);
+                if (saved) el.value = saved;
+                el.addEventListener('input', function() {
+                    saveToLocalStorage(id, el.value);
+                    debounce(saveAll);
+                    updateProgress();
+                });
+            });
+        }
+
+        // ===== Select Inputs =====
+        var selectFields = ['peer-rq', 'peer-vars', 'peer-method', 'peer-apparatus'];
+
+        function initializeSelects() {
+            selectFields.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                var saved = loadFromLocalStorage(id);
+                if (saved) el.value = saved;
+                el.addEventListener('change', function() {
+                    saveToLocalStorage(id, el.value);
+                    debounce(saveAll);
+                    updateProgress();
+                });
+            });
+        }
+
+        // ===== MCQ: Q2a, Q2b =====
+        var mcqAnswers = {
+            q2a: { correct: '\u00b10.05 cm\u00b3', explanation: 'Correct! The smallest division on a burette is 0.1 cm\u00b3. The uncertainty is half of that: \u00b10.05 cm\u00b3 for a single reading.' },
+            q2b: { correct: '\u00b10.10 cm\u00b3', explanation: 'Correct! A titre requires two readings (initial and final). When subtracting, absolute uncertainties add: \u00b10.05 + \u00b10.05 = \u00b10.10 cm\u00b3.' }
+        };
+
+        function initializeMCQ() {
+            Object.keys(mcqAnswers).forEach(function(mcqId) {
+                var options = document.querySelectorAll('input[name="' + mcqId + '"]');
+                var saved = loadFromLocalStorage(mcqId);
+                if (saved) {
+                    var savedOption = document.querySelector(
+                        'input[name="' + mcqId + '"][value="' + CSS.escape(saved) + '"]'
+                    );
+                    if (savedOption) {
+                        savedOption.checked = true;
+                        showMCQFeedback(mcqId, saved);
+                    }
+                }
+                options.forEach(function(option) {
+                    option.addEventListener('change', function(e) {
+                        var val = e.target.value;
+                        saveToLocalStorage(mcqId, val);
+                        showMCQFeedback(mcqId, val);
+                        updateProgress();
+                    });
+                });
+            });
+        }
+
+        function showMCQFeedback(mcqId, selected) {
+            var fb = document.getElementById(mcqId + '-feedback');
+            if (!fb) return;
+            var data = mcqAnswers[mcqId];
+            if (selected === data.correct) {
+                fb.style.display = 'block';
+                fb.style.background = '#e8f5e9';
+                fb.style.border = '1px solid #4caf50';
+                fb.style.color = '#2e7d32';
+                fb.textContent = '\u2713 ' + data.explanation;
+            } else {
+                fb.style.display = 'block';
+                fb.style.background = '#ffebee';
+                fb.style.border = '1px solid #f44336';
+                fb.style.color = '#c62828';
+                fb.textContent = '\u2717 Not quite. Try again \u2014 re-read the mini-lesson above for a hint.';
+            }
+        }
+
+        // ===== Calculation checks: Q2c, Q3a, Q3b =====
+        var calcAnswers = {
+            'q2c': { value: 0.40, tolerance: 0.02, unit: '%',
+                correct: 'Correct! (0.10 \u00f7 24.80) \u00d7 100 = 0.40%',
+                incorrect: 'Not quite. Use: (absolute uncertainty \u00f7 measured value) \u00d7 100 = (0.10 \u00f7 24.80) \u00d7 100' },
+            'q3a': { value: 1.76, tolerance: 0.02, unit: '%',
+                correct: 'Correct! 1.00 + 0.40 + 0.24 + 0.12 = 1.76%',
+                incorrect: 'Not quite. Add all four percentage uncertainties: 1.00 + 0.40 + 0.24 + 0.12' },
+            'q3b': { value: 0.0148, tolerance: 0.002, unit: 'mol dm\u207b\u00b3',
+                correct: 'Correct! 0.842 \u00d7 1.76 \u00f7 100 = 0.0148 mol dm\u207b\u00b3 (or \u2248 0.015)',
+                incorrect: 'Not quite. Absolute uncertainty = concentration \u00d7 total % \u00f7 100 = 0.842 \u00d7 1.76 \u00f7 100' }
+        };
+
+        function initializeCalcChecks() {
+            Object.keys(calcAnswers).forEach(function(qId) {
+                var input = document.getElementById(qId + '-input');
+                var btn = document.getElementById(qId + '-check');
+                var fb = document.getElementById(qId + '-feedback');
+                if (!input || !btn || !fb) return;
+
+                var saved = loadFromLocalStorage(qId);
+                if (saved) input.value = saved;
+
+                input.addEventListener('input', function() {
+                    saveToLocalStorage(qId, input.value);
+                    input.classList.remove('correct', 'incorrect');
+                    fb.className = 'feedback-box';
+                    debounce(saveAll);
+                });
+
+                btn.addEventListener('click', function() {
+                    var userVal = parseFloat(input.value);
+                    var answer = calcAnswers[qId];
+                    if (isNaN(userVal)) {
+                        fb.className = 'feedback-box incorrect';
+                        fb.textContent = 'Please enter a number.';
+                        return;
+                    }
+                    if (Math.abs(userVal - answer.value) <= answer.tolerance) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                        fb.className = 'feedback-box correct';
+                        fb.textContent = '\u2713 ' + answer.correct;
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        fb.className = 'feedback-box incorrect';
+                        fb.textContent = '\u2717 ' + answer.incorrect;
+                    }
+                    updateProgress();
+                });
+            });
+        }
+
+        // ===== Q2d: Drag-to-rank =====
+        var rankItems = [
+            { id: 'a', text: 'Burette (titre volume): 0.40%' },
+            { id: 'b', text: 'Pipette (25.0 cm\u00b3): 0.24%' },
+            { id: 'c', text: 'NaOH concentration: 1.00%' },
+            { id: 'd', text: 'Volumetric flask (250 cm\u00b3): 0.12%' }
+        ];
+        // Correct order largest to smallest: c (1.00%), a (0.40%), b (0.24%), d (0.12%)
+        var correctRankOrder = ['c', 'a', 'b', 'd'];
+
+        var currentRankOrder = [];
+        var dragSrcIdx = null;
+
+        function initializeDragRank() {
+            var saved = loadFromLocalStorage('q2d-order');
+            if (saved) {
+                try {
+                    currentRankOrder = JSON.parse(saved);
+                    if (!Array.isArray(currentRankOrder) || currentRankOrder.length !== rankItems.length) {
+                        currentRankOrder = ['a', 'c', 'd', 'b'];
+                    }
+                } catch(e) {
+                    currentRankOrder = ['a', 'c', 'd', 'b'];
+                }
+            } else {
+                // Shuffled initial order
+                currentRankOrder = ['a', 'c', 'd', 'b'];
+            }
+            renderDragRank();
+
+            document.getElementById('q2d-check').addEventListener('click', checkRankOrder);
+            document.getElementById('q2d-reset').addEventListener('click', resetRankOrder);
+        }
+
+        function renderDragRank() {
+            var container = document.getElementById('q2d-dragList');
+            container.innerHTML = '';
+
+            currentRankOrder.forEach(function(itemId, idx) {
+                var itemData = rankItems.find(function(r) { return r.id === itemId; });
+                if (!itemData) return;
+
+                var el = document.createElement('div');
+                el.className = 'drag-list-item';
+                el.draggable = true;
+                el.dataset.idx = idx;
+
+                var handle = document.createElement('span');
+                handle.className = 'drag-list-handle';
+                handle.textContent = '\u2630';
+                el.appendChild(handle);
+
+                var rank = document.createElement('span');
+                rank.className = 'drag-list-rank';
+                rank.textContent = String(idx + 1);
+                el.appendChild(rank);
+
+                var text = document.createElement('span');
+                text.textContent = itemData.text;
+                el.appendChild(text);
+
+                // Drag events
+                el.addEventListener('dragstart', (function(currentIdx) {
+                    return function(e) {
+                        dragSrcIdx = currentIdx;
+                        el.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', String(currentIdx));
+                    };
+                })(idx));
+
+                el.addEventListener('dragend', function() {
+                    el.classList.remove('dragging');
+                    var allItems = document.querySelectorAll('.drag-list-item');
+                    for (var i = 0; i < allItems.length; i++) {
+                        allItems[i].classList.remove('drag-over');
+                    }
+                });
+
+                el.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    el.classList.add('drag-over');
+                });
+
+                el.addEventListener('dragleave', function() {
+                    el.classList.remove('drag-over');
+                });
+
+                el.addEventListener('drop', (function(targetIdx) {
+                    return function(e) {
+                        e.preventDefault();
+                        el.classList.remove('drag-over');
+                        var fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+                        if (isNaN(fromIdx) || fromIdx === targetIdx) return;
+                        var moved = currentRankOrder.splice(fromIdx, 1)[0];
+                        currentRankOrder.splice(targetIdx, 0, moved);
+                        saveToLocalStorage('q2d-order', JSON.stringify(currentRankOrder));
+                        renderDragRank();
+                    };
+                })(idx));
+
+                // Click-to-swap fallback
+                el.addEventListener('click', (function(targetIdx) {
+                    return function() {
+                        if (dragSrcIdx !== null && dragSrcIdx !== targetIdx) {
+                            var moved = currentRankOrder.splice(dragSrcIdx, 1)[0];
+                            currentRankOrder.splice(targetIdx, 0, moved);
+                            saveToLocalStorage('q2d-order', JSON.stringify(currentRankOrder));
+                            dragSrcIdx = null;
+                            renderDragRank();
+                        } else {
+                            var allItems = document.querySelectorAll('.drag-list-item');
+                            for (var i = 0; i < allItems.length; i++) {
+                                allItems[i].classList.remove('drag-over');
+                            }
+                            el.classList.add('drag-over');
+                            dragSrcIdx = targetIdx;
+                        }
+                    };
+                })(idx));
+
+                container.appendChild(el);
+            });
+        }
+
+        function checkRankOrder() {
+            var fb = document.getElementById('q2d-feedback');
+            var isCorrect = currentRankOrder.every(function(id, idx) { return id === correctRankOrder[idx]; });
+            if (isCorrect) {
+                fb.className = 'feedback-box correct';
+                fb.textContent = '\u2713 Correct! NaOH concentration (1.00%) > Burette (0.40%) > Pipette (0.24%) > Volumetric flask (0.12%). The NaOH concentration dominates the total uncertainty.';
+            } else {
+                fb.className = 'feedback-box incorrect';
+                var hints = [];
+                if (currentRankOrder[0] !== 'c') hints.push('The largest % uncertainty should be at the top.');
+                if (currentRankOrder[3] !== 'd') hints.push('The smallest % uncertainty should be at the bottom.');
+                fb.textContent = '\u2717 Not quite. ' + hints.join(' ') + ' Re-read the apparatus table in the mini-lesson for the exact values.';
+            }
+            updateProgress();
+        }
+
+        function resetRankOrder() {
+            currentRankOrder = ['a', 'c', 'd', 'b'];
+            saveToLocalStorage('q2d-order', JSON.stringify(currentRankOrder));
+            document.getElementById('q2d-feedback').className = 'feedback-box';
+            renderDragRank();
+        }
+
+        // ===== Mini-lesson toggles =====
+        function initializeToggles() {
+            var toggles = [
+                { toggle: 'uncertaintyToggle', body: 'uncertaintyBody', arrow: 'uncertaintyArrow' },
+                { toggle: 'apparatusToggle', body: 'apparatusBody', arrow: 'apparatusArrow' },
+                { toggle: 'propagateToggle', body: 'propagateBody', arrow: 'propagateArrow' },
+                { toggle: 'riskToggle', body: 'riskBody', arrow: 'riskArrow' }
+            ];
+            toggles.forEach(function(t) {
+                var toggleEl = document.getElementById(t.toggle);
+                var bodyEl = document.getElementById(t.body);
+                var arrowEl = document.getElementById(t.arrow);
+                if (!toggleEl || !bodyEl || !arrowEl) return;
+
+                var savedState = loadFromLocalStorage(t.toggle);
+                if (savedState === 'closed') {
+                    bodyEl.style.display = 'none';
+                    arrowEl.classList.remove('open');
+                }
+
+                toggleEl.addEventListener('click', function() {
+                    var isOpen = bodyEl.style.display !== 'none';
+                    bodyEl.style.display = isOpen ? 'none' : 'block';
+                    if (isOpen) {
+                        arrowEl.classList.remove('open');
+                    } else {
+                        arrowEl.classList.add('open');
+                    }
+                    saveToLocalStorage(t.toggle, isOpen ? 'closed' : 'open');
+                });
+            });
+        }
+
+        // ===== Risk Assessment =====
+        var riskCorrectAnswers = {
+            'r1-symbol': 'Corrosive',
+            'r2-symbol': 'Irritant',
+            'r3-symbol': 'Flammable'
+        };
+
+        function initializeRiskAssessment() {
+            var riskFields = document.querySelectorAll('[data-risk]');
+            for (var i = 0; i < riskFields.length; i++) {
+                (function(field) {
+                    var key = 'risk_' + field.dataset.risk;
+                    var saved = loadFromLocalStorage(key);
+                    if (saved) field.value = saved;
+                    var eventType = (field.tagName === 'SELECT') ? 'change' : 'input';
+                    field.addEventListener(eventType, function() {
+                        saveToLocalStorage(key, field.value);
+                        debounce(saveAll);
+                        updateProgress();
+                    });
+                })(riskFields[i]);
+            }
+
+            document.getElementById('riskCheck').addEventListener('click', checkRiskAssessment);
+        }
+
+        function checkRiskAssessment() {
+            var fb = document.getElementById('risk-feedback');
+            var allCorrect = true;
+            var hints = [];
+
+            // Check GHS symbols
+            Object.keys(riskCorrectAnswers).forEach(function(key) {
+                var el = document.querySelector('[data-risk="' + key + '"]');
+                if (!el || el.value !== riskCorrectAnswers[key]) {
+                    allCorrect = false;
+                    if (key === 'r1-symbol') hints.push('Check the GHS classification for NaOH.');
+                    if (key === 'r2-symbol') hints.push('Ethanoic acid at this concentration is an irritant, not corrosive.');
+                    if (key === 'r3-symbol') hints.push('Phenolphthalein is dissolved in ethanol — think about ethanol\'s hazard.');
+                }
+            });
+
+            // Check that text fields are filled
+            var textFields = document.querySelectorAll('[data-risk$="-risk"], [data-risk$="-precaution"], [data-risk$="-response"]');
+            var filledCount = 0;
+            for (var i = 0; i < textFields.length; i++) {
+                if (textFields[i].value.trim().length > 5) filledCount++;
+            }
+            if (filledCount < 10) {
+                allCorrect = false;
+                hints.push('Some cells are still empty — fill in the risk, precaution, and emergency response for each hazard.');
+            }
+
+            if (allCorrect) {
+                fb.className = 'feedback-box correct';
+                fb.textContent = '\u2713 Excellent! Your risk assessment is complete and the GHS symbols are correct. Show this to your teacher for sign-off.';
+            } else {
+                fb.className = 'feedback-box incorrect';
+                fb.textContent = '\u2717 Not quite complete. ' + hints.join(' ');
+            }
+            updateProgress();
+        }
+
+        // ===== Safety Checkboxes =====
+        function initializeSafetyChecklist() {
+            for (var i = 1; i <= 6; i++) {
+                (function(idx) {
+                    var cb = document.getElementById('safety-' + idx);
+                    if (!cb) return;
+                    var saved = loadFromLocalStorage('safety-' + idx);
+                    if (saved === 'true') cb.checked = true;
+                    cb.addEventListener('change', function() {
+                        saveToLocalStorage('safety-' + idx, String(cb.checked));
+                        debounce(saveAll);
+                        updateProgress();
+                    });
+                })(i);
+            }
+        }
+
+        // ===== Progress =====
+        function updateProgress() {
+            var completed = 0;
+            var total = 15;
+
+            // Q1a, Q1b filled
+            if (document.getElementById('q1a').value.trim().length > 10) completed++;
+            if (document.getElementById('q1b').value.trim().length > 10) completed++;
+
+            // Q1c: data table has at least 3 titre values entered
+            var titreInputs = document.querySelectorAll('[data-cell$="-titre"]');
+            var titresFilled = 0;
+            for (var ti = 0; ti < titreInputs.length; ti++) {
+                if (titreInputs[ti].value.trim().length > 0) titresFilled++;
+            }
+            if (titresFilled >= 3) completed++;
+
+            // Q1d filled
+            var q1dEl = document.getElementById('q1d');
+            if (q1dEl && q1dEl.value.trim().length > 10) completed++;
+
+            // Q2a, Q2b correct
+            var q2aVal = loadFromLocalStorage('q2a');
+            if (q2aVal === mcqAnswers.q2a.correct) completed++;
+            var q2bVal = loadFromLocalStorage('q2b');
+            if (q2bVal === mcqAnswers.q2b.correct) completed++;
+
+            // Q2c correct
+            var q2cVal = parseFloat(document.getElementById('q2c-input').value);
+            if (!isNaN(q2cVal) && Math.abs(q2cVal - 0.40) <= 0.02) completed++;
+
+            // Q2d correct
+            if (currentRankOrder.every(function(id, idx) { return id === correctRankOrder[idx]; })) completed++;
+
+            // Q2e filled
+            if (document.getElementById('q2e').value.trim().length > 10) completed++;
+
+            // Q3a correct
+            var q3aVal = parseFloat(document.getElementById('q3a-input').value);
+            if (!isNaN(q3aVal) && Math.abs(q3aVal - 1.76) <= 0.02) completed++;
+
+            // Q3b correct
+            var q3bVal = parseFloat(document.getElementById('q3b-input').value);
+            if (!isNaN(q3bVal) && Math.abs(q3bVal - 0.0148) <= 0.002) completed++;
+
+            // Risk assessment: GHS symbols correct + text filled
+            var riskSymbolsCorrect = true;
+            var riskKeys = ['r1-symbol', 'r2-symbol', 'r3-symbol'];
+            var riskCorrect = { 'r1-symbol': 'Corrosive', 'r2-symbol': 'Irritant', 'r3-symbol': 'Flammable' };
+            riskKeys.forEach(function(k) {
+                var el = document.querySelector('[data-risk="' + k + '"]');
+                if (!el || el.value !== riskCorrect[k]) riskSymbolsCorrect = false;
+            });
+            if (riskSymbolsCorrect) completed++;
+
+            // Safety checklist: at least 5 of 6 ticked
+            var safetyTicked = 0;
+            for (var si = 1; si <= 6; si++) {
+                var cb = document.getElementById('safety-' + si);
+                if (cb && cb.checked) safetyTicked++;
+            }
+            if (safetyTicked >= 5) completed++;
+
+            // Peer review (2 items: selects + feedback)
+            var selectsFilled = selectFields.filter(function(id) { return document.getElementById(id).value !== ''; }).length >= 3;
+            if (selectsFilled) completed++;
+            var feedbackFilled = document.getElementById('peer-strengths').value.trim().length > 10 &&
+                                 document.getElementById('peer-suggestions').value.trim().length > 10;
+            if (feedbackFilled) completed++;
+
+            var percent = Math.round((completed / total) * 100);
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressFill').textContent = percent > 10 ? percent + '%' : '';
+        }
+
+        // ===== Save All =====
+        function saveAll() {
+            showSaveIndicator();
+        }
+
+        // ===== Export PDF =====
+        function initializeExport() {
+            document.getElementById('exportBtn').addEventListener('click', function() {
+                var studentName = document.getElementById('studentName').value.trim();
+                if (!studentName) {
+                    alert('Please enter your name before exporting.');
+                    return;
+                }
+                var element = document.querySelector('.container');
+                var opt = {
+                    margin: 10,
+                    filename: 'Lesson3_' + studentName.replace(/\s+/g, '_') + '.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                try {
+                    html2pdf().set(opt).from(element).save();
+                } catch (err) {
+                    alert('Error exporting PDF: ' + err.message);
+                }
+            });
+        }
+
+        // ===== Initialize All =====
+        function initAll() {
+            try { initializeStudent(); } catch(e) { console.error('initStudent failed:', e); }
+            try { initializeTextInputs(); } catch(e) { console.error('initTextInputs failed:', e); }
+            try { initializeDataTable(); } catch(e) { console.error('initDataTable failed:', e); }
+            try { initializeSelects(); } catch(e) { console.error('initSelects failed:', e); }
+            try { initializeMCQ(); } catch(e) { console.error('initMCQ failed:', e); }
+            try { initializeCalcChecks(); } catch(e) { console.error('initCalcChecks failed:', e); }
+            try { initializeDragRank(); } catch(e) { console.error('initDragRank failed:', e); }
+            try { initializeToggles(); } catch(e) { console.error('initToggles failed:', e); }
+            try { initializeRiskAssessment(); } catch(e) { console.error('initRisk failed:', e); }
+            try { initializeSafetyChecklist(); } catch(e) { console.error('initSafety failed:', e); }
+            try { initializeExport(); } catch(e) { console.error('initExport failed:', e); }
+            try { updateProgress(); } catch(e) { console.error('updateProgress failed:', e); }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAll);
+        } else {
+            initAll();
+        }
+
+        window.addEventListener('beforeunload', saveAll);
+    </script>
+</body>
+</html>

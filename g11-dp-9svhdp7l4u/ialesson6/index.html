@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6: Full Report Write-Up</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1F4E79 0%, #2d6fa3 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header-meta {
+            font-size: 0.95em;
+            opacity: 0.85;
+            margin-top: 15px;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background-color: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1F4E79 0%, #5a9fd4 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        /* Data Import Card */
+        .import-card {
+            background: white;
+            border-left: 4px solid #1F4E79;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .import-card h3 {
+            color: #1F4E79;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .import-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            font-size: 0.95em;
+        }
+
+        .import-row {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .import-row:last-child {
+            border-bottom: none;
+        }
+
+        .import-label {
+            font-weight: 600;
+            color: #1F4E79;
+        }
+
+        .import-value {
+            color: #555;
+            word-break: break-word;
+        }
+
+        /* Section styles */
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .section-header h2 {
+            color: #1F4E79;
+            font-size: 1.4em;
+            flex: 1;
+        }
+
+        .section-toggle {
+            color: #1F4E79;
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .section-toggle.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .minilesson {
+            background: #D6E4F0;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 3px solid #1F4E79;
+        }
+
+        .minilesson.hidden {
+            display: none;
+        }
+
+        .minilesson h4 {
+            color: #1F4E79;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .minilesson p {
+            font-size: 0.95em;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .minilesson ul {
+            margin-left: 20px;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .minilesson li {
+            margin-bottom: 6px;
+        }
+
+        .formula-box {
+            background: white;
+            padding: 12px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 2px solid #1F4E79;
+        }
+
+        /* Form elements */
+        textarea, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95em;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #1F4E79;
+            box-shadow: 0 0 5px rgba(31, 78, 121, 0.2);
+        }
+
+        .textarea-hint {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: #1F4E79;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .var-table-row {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .var-table-row:last-child {
+            border-bottom: none;
+        }
+
+        .var-label {
+            font-weight: 600;
+            color: #1F4E79;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+        }
+
+        .checklist h3 {
+            color: #1F4E79;
+            margin-bottom: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .checklist-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #1F4E79;
+        }
+
+        /* Bottom controls */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            max-width: 860px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .save-indicator, .btn {
+            pointer-events: all;
+        }
+
+        .save-indicator {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .save-indicator.saving {
+            color: #ff9800;
+        }
+
+        .save-indicator.saved {
+            color: #4caf50;
+        }
+
+        .btn {
+            background: #1F4E79;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #2d6fa3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .import-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .controls {
+                flex-direction: column;
+                bottom: 10px;
+                width: calc(100% - 20px);
+                max-width: none;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .controls, .progress-container, .import-card, .minilesson {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            textarea, input {
+                border: none;
+                background: none;
+            }
+        }
+
+        .data-table-display {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .reminder-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .reminder-box strong {
+            color: #856404;
+        }
+
+        .reminder-box p {
+            color: #856404;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Lesson 6: Full Report Write-Up</h1>
+            <p>Your IB Investigation Report</p>
+            <div class="header-meta">
+                <p>Grade 11 Chemistry — Acid–Base Titration Investigation</p>
+                <p>Estimated time: 60 minutes</p>
+            </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Report Completeness:</span>
+                <span><span id="progressNum">0</span>/15</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Data Import Card -->
+        <div class="import-card">
+            <h3>Data Imported from Previous Lessons</h3>
+            <div class="import-summary">
+                <div>
+                    <div class="import-row">
+                        <span class="import-label">Student Name:</span>
+                        <span class="import-value" id="importName">—</span>
+                    </div>
+                    <div class="import-row">
+                        <span class="import-label">Mean Titre (cm³):</span>
+                        <span class="import-value" id="importTitre">—</span>
+                    </div>
+                    <div class="import-row">
+                        <span class="import-label">NaOH Conc (mol dm⁻³):</span>
+                        <span class="import-value" id="importNaOHConc">—</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="import-row">
+                        <span class="import-label">Pipette Vol (cm³):</span>
+                        <span class="import-value" id="importPipetteVol">—</span>
+                    </div>
+                    <div class="import-row">
+                        <span class="import-label">Final Conc ± Uncertainty:</span>
+                        <span class="import-value" id="importFinalConc">—</span>
+                    </div>
+                    <div class="import-row">
+                        <span class="import-label">Percentage Error:</span>
+                        <span class="import-value" id="importPercentError">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Research Question & Hypothesis -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>1. Research Question & Hypothesis</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>Writing a Focused Research Question</h4>
+                <p>Your research question (RQ) must be:</p>
+                <ul>
+                    <li><strong>Specific</strong> — clearly identifies what you're investigating</li>
+                    <li><strong>Measurable</strong> — you can quantify the answer</li>
+                    <li><strong>Complete</strong> — includes both the independent and dependent variables</li>
+                </ul>
+                <p><strong>Format:</strong> "What is the [dependent variable] when [independent variable]?"</p>
+                <div class="formula-box">
+                    Example: "What is the concentration of ethanoic acid in a commercial vinegar sample, determined by titration with standardised sodium hydroxide solution?"
+                </div>
+                <p><strong>Hypothesis:</strong> Predict the expected result and briefly justify it based on theory.</p>
+            </div>
+
+            <div>
+                <label for="q1a" class="var-label">Q1a: Research Question</label>
+                <textarea id="q1a" placeholder="What is the concentration of ethanoic acid in a commercial vinegar sample, determined by titration with standardised sodium hydroxide solution?"></textarea>
+                <div class="textarea-hint">Be specific and measurable. Include both variables.</div>
+
+                <label for="q1b" class="var-label">Q1b: Hypothesis</label>
+                <textarea id="q1b" placeholder="I hypothesize that the concentration of ethanoic acid will be approximately 0.8-1.0 mol dm⁻³ because typical commercial vinegars contain this concentration..."></textarea>
+                <div class="textarea-hint">Predict the expected result and justify based on theory.</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Variables -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>2. Variables</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>Identifying and Controlling Variables</h4>
+                <ul>
+                    <li><strong>Independent variable:</strong> what you deliberately change or measure (the cause)</li>
+                    <li><strong>Dependent variable:</strong> what you measure as a result (the effect)</li>
+                    <li><strong>Controlled variables:</strong> factors you keep constant to ensure a fair test</li>
+                </ul>
+                <p><strong>For this investigation:</strong></p>
+                <ul>
+                    <li><strong>Independent:</strong> The identity/sample of acid being titrated</li>
+                    <li><strong>Dependent:</strong> The concentration of the acid (determined from titre)</li>
+                    <li><strong>Controlled:</strong> Temperature, conc of NaOH, volume of acid pipetted, etc.</li>
+                </ul>
+            </div>
+
+            <div>
+                <label class="var-label">Independent Variable</label>
+                <input type="text" id="q2a" placeholder="e.g., The type/identity of the acid being titrated">
+                <textarea id="q2a_desc" placeholder="Brief description of how this is varied or measured..."></textarea>
+
+                <label class="var-label" style="margin-top: 15px;">Dependent Variable</label>
+                <input type="text" id="q2b" placeholder="e.g., The concentration of ethanoic acid (mol dm⁻³)">
+                <textarea id="q2b_desc" placeholder="Brief description of how this is measured..."></textarea>
+
+                <label class="var-label" style="margin-top: 20px;">Controlled Variables (up to 5)</label>
+
+                <div class="var-table-row">
+                    <label class="var-label">1. Variable Name</label>
+                    <input type="text" id="cv1_name" placeholder="e.g., Temperature of solutions">
+                    <label class="var-label">How controlled:</label>
+                    <textarea id="cv1_control" placeholder="e.g., All solutions kept at room temperature (~22°C)"></textarea>
+                    <label class="var-label">Why important:</label>
+                    <textarea id="cv1_why" placeholder="e.g., Temperature affects reaction rate and density..."></textarea>
+                </div>
+
+                <div class="var-table-row">
+                    <label class="var-label">2. Variable Name</label>
+                    <input type="text" id="cv2_name" placeholder="e.g., Concentration of NaOH">
+                    <label class="var-label">How controlled:</label>
+                    <textarea id="cv2_control" placeholder="e.g., Use the same standardised NaOH solution throughout"></textarea>
+                    <label class="var-label">Why important:</label>
+                    <textarea id="cv2_why" placeholder="e.g., NaOH concentration directly affects titre value..."></textarea>
+                </div>
+
+                <div class="var-table-row">
+                    <label class="var-label">3. Variable Name</label>
+                    <input type="text" id="cv3_name" placeholder="e.g., Volume of acid pipetted">
+                    <label class="var-label">How controlled:</label>
+                    <textarea id="cv3_control" placeholder="e.g., Always pipette exactly 25.00 cm³ using a calibrated pipette"></textarea>
+                    <label class="var-label">Why important:</label>
+                    <textarea id="cv3_why" placeholder="e.g., Fixed volume ensures stoichiometric consistency..."></textarea>
+                </div>
+
+                <div class="var-table-row">
+                    <label class="var-label">4. Variable Name</label>
+                    <input type="text" id="cv4_name" placeholder="e.g., Type/brand of indicator">
+                    <label class="var-label">How controlled:</label>
+                    <textarea id="cv4_control" placeholder="e.g., Use the same batch of methyl orange indicator throughout"></textarea>
+                    <label class="var-label">Why important:</label>
+                    <textarea id="cv4_why" placeholder="e.g., Different indicators have different colour change ranges..."></textarea>
+                </div>
+
+                <div class="var-table-row">
+                    <label class="var-label">5. Variable Name</label>
+                    <input type="text" id="cv5_name" placeholder="e.g., Type of apparatus (burette, pipette)">
+                    <label class="var-label">How controlled:</label>
+                    <textarea id="cv5_control" placeholder="e.g., Use the same calibrated apparatus for all trials"></textarea>
+                    <label class="var-label">Why important:</label>
+                    <textarea id="cv5_why" placeholder="e.g., Different apparatus have different uncertainties..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Method & Apparatus -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>3. Method & Apparatus</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>Writing a Reproducible Method</h4>
+                <p>Your method must be detailed enough that someone else could repeat your experiment exactly.</p>
+                <ul>
+                    <li>Include <strong>specific quantities</strong> (volumes, masses, concentrations)</li>
+                    <li>Name all <strong>apparatus with uncertainties</strong></li>
+                    <li>Write in <strong>numbered steps</strong></li>
+                    <li>Mention <strong>techniques</strong> and <strong>safety precautions</strong></li>
+                    <li>State <strong>observations</strong> to look for (colour changes, etc.)</li>
+                </ul>
+                <div class="formula-box">
+                    Example apparatus entry: "50.00 cm³ burette (±0.05 cm³)"
+                </div>
+            </div>
+
+            <div>
+                <label for="q3a" class="var-label">Q3a: Apparatus List (with uncertainties)</label>
+                <textarea id="q3a" style="min-height: 150px;" placeholder="• Burette (50 cm³, ±0.05 cm³)&#10;• Pipette (25 cm³, ±0.06 cm³)&#10;• Volumetric flask (250 cm³, ±0.30 cm³)&#10;• Conical flask&#10;• Indicator bottle&#10;• Funnel&#10;• Distilled water&#10;etc."></textarea>
+                <div class="textarea-hint">List all apparatus you used, including uncertainties for measuring devices.</div>
+
+                <label for="q3b" class="var-label" style="margin-top: 15px;">Q3b: Method (Numbered Steps)</label>
+                <textarea id="q3b" style="min-height: 300px;" placeholder="1. Prepare a solution of ethanoic acid by pipetting 25.00 cm³ into a 250 cm³ volumetric flask and diluting to the mark with distilled water.&#10;&#10;2. Fill the burette with standardised NaOH solution (concentration X.XXX mol dm⁻³) and record the initial reading...&#10;&#10;3. Pipette 25.00 cm³ of the acid solution into a conical flask...&#10;&#10;etc."></textarea>
+                <div class="textarea-hint">Write numbered steps. Be specific about volumes, techniques, and observations.</div>
+            </div>
+        </div>
+
+        <!-- Section 4: Raw Data -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>4. Raw Data</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>Presenting Raw Data</h4>
+                <ul>
+                    <li><strong>Table title</strong> — clearly state what data is shown</li>
+                    <li><strong>Column headers</strong> — include units and uncertainties</li>
+                    <li><strong>Appropriate decimal places</strong> — consistent with apparatus uncertainty</li>
+                    <li><strong>Rough trial marked</strong> — label as R</li>
+                    <li><strong>Qualitative observations</strong> — include any observations (colour changes, etc.)</li>
+                </ul>
+            </div>
+
+            <div id="dataTableSection">
+                <p style="color: #999; text-align: center; padding: 20px;">Loading data from Lesson 4...</p>
+            </div>
+
+            <label for="q4a" class="var-label" style="margin-top: 20px;">Q4a: State the Uncertainty of Each Measurement</label>
+            <textarea id="q4a" placeholder="Burette: ±0.10 cm³ (reading error)&#10;Pipette: ±0.06 cm³ (calibration + reading)&#10;Volumetric flask: ±0.30 cm³&#10;etc."></textarea>
+        </div>
+
+        <!-- Section 5: Data Processing -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>5. Data Processing</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>Processing Raw Data Step by Step</h4>
+                <p>Your data processing should follow this chain:</p>
+                <ul>
+                    <li><strong>Identify concordant titres</strong> → Calculate mean titre</li>
+                    <li><strong>Calculate moles of NaOH</strong> from titre and concentration</li>
+                    <li><strong>Use stoichiometry</strong> to find moles of acid</li>
+                    <li><strong>Calculate concentration</strong> of acid using original volume</li>
+                    <li><strong>Propagate uncertainty</strong> through all calculations</li>
+                </ul>
+                <p>Show all working clearly. Each step should display the formula and your numerical values.</p>
+            </div>
+
+            <div>
+                <label for="q5a" class="var-label">Q5a: Concordance Analysis & Mean Titre</label>
+                <textarea id="q5a" placeholder="Titres: 23.45, 23.50, 23.48, 23.46, 23.52 cm³&#10;Range of concordant values: 23.45 – 23.50 cm³&#10;Excluded: 23.52 cm³ (outside range)&#10;Mean titre = (23.45 + 23.50 + 23.48 + 23.46) ÷ 4 = 23.47 cm³"></textarea>
+                <div class="textarea-hint">Which titres are concordant? Show the calculation for mean titre.</div>
+
+                <label for="q5b" class="var-label" style="margin-top: 15px;">Q5b: Moles of NaOH Calculation</label>
+                <textarea id="q5b" placeholder="n(NaOH) = c × V ÷ 1000&#10;n(NaOH) = 0.1000 × 23.47 ÷ 1000 = 0.002347 mol"></textarea>
+                <div class="textarea-hint">Use formula: n = c × V / 1000. Show your numbers.</div>
+
+                <label for="q5c" class="var-label" style="margin-top: 15px;">Q5c: Stoichiometry & Molar Ratio</label>
+                <textarea id="q5c" placeholder="Balanced equation: CH₃COOH + NaOH → CH₃COONa + H₂O&#10;Molar ratio: 1:1&#10;Therefore: n(CH₃COOH) = n(NaOH) = 0.002347 mol"></textarea>
+                <div class="textarea-hint">State the balanced equation and the molar ratio between acid and base.</div>
+
+                <label for="q5d" class="var-label" style="margin-top: 15px;">Q5d: Concentration of Acid Calculation</label>
+                <textarea id="q5d" placeholder="c(CH₃COOH) = n × 1000 ÷ V&#10;c(CH₃COOH) = 0.002347 × 1000 ÷ 25.00 = 0.09388 mol dm⁻³"></textarea>
+                <div class="textarea-hint">Use formula: c = n × 1000 / V. Show your calculation with the original pipetted volume.</div>
+
+                <label for="q5e" class="var-label" style="margin-top: 15px;">Q5e: Uncertainty Propagation</label>
+
+                <div class="reminder-box">
+                    <strong>Sources of uncertainty in this investigation:</strong>
+                    <p>• Burette reading: ±0.10 cm³</p>
+                    <p>• Pipette (acid): ±0.06 cm³</p>
+                    <p>• Volumetric flask: ±0.30 cm³</p>
+                    <p>• NaOH concentration: ±1.0% (or given value)</p>
+                </div>
+
+                <textarea id="q5e" style="min-height: 200px;" placeholder="Percentage uncertainty in titre = (0.10 ÷ 23.47) × 100 = 0.43%&#10;Percentage uncertainty in NaOH conc = 1.0%&#10;Percentage uncertainty in acid volume = (0.06 ÷ 25.00) × 100 = 0.24%&#10;&#10;Total percentage uncertainty = 0.43 + 1.0 + 0.24 = 1.67%&#10;&#10;Absolute uncertainty = 0.09388 × 0.0167 = 0.00157 mol dm⁻³"></textarea>
+                <div class="textarea-hint">Show your full uncertainty calculation. Include all 4 sources.</div>
+
+                <label for="q5f" class="var-label" style="margin-top: 15px;">Q5f: Final Answer (with Uncertainty)</label>
+                <textarea id="q5f" placeholder="c(CH₃COOH) = 0.0939 ± 0.0016 mol dm⁻³" style="min-height: 80px;"></textarea>
+                <div class="textarea-hint">Format: c(CH₃COOH) = X.XXXX ± Y.YYYY mol dm⁻³</div>
+            </div>
+        </div>
+
+        <!-- Section 6: Conclusion & Evaluation -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>6. Conclusion & Evaluation</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>Writing a Strong Conclusion and Evaluation</h4>
+                <p><strong>Conclusion:</strong> State your final answer, compare it to literature values (if available), and comment on the accuracy of your result.</p>
+                <p><strong>Evaluation:</strong> Discuss:</p>
+                <ul>
+                    <li>Random errors (reading, parallax, temperature fluctuations) and their effect</li>
+                    <li>Systematic errors (zero error, calibration) and their direction</li>
+                    <li>Precision vs accuracy achieved</li>
+                    <li>Limitations of the method</li>
+                </ul>
+                <p><strong>Improvements:</strong> Suggest specific, realistic improvements that address the identified errors. Explain why each improvement would help.</p>
+            </div>
+
+            <div>
+                <label for="q6a" class="var-label">Q6a: Conclusion</label>
+                <textarea id="q6a" style="min-height: 150px;" placeholder="The concentration of ethanoic acid in the vinegar sample was determined to be 0.0939 ± 0.0016 mol dm⁻³. This is close to the literature value of approximately 0.80-1.00 mol dm⁻³ for typical vinegar (the discrepancy could be due to dilution). The percentage error was X.XX%, indicating good accuracy. The low uncertainty suggests the method is reasonably precise..."></textarea>
+                <div class="textarea-hint">State your final answer, compare to theory, and evaluate accuracy.</div>
+
+                <label for="q6b" class="var-label" style="margin-top: 15px;">Q6b: Evaluation of Errors</label>
+                <textarea id="q6b" style="min-height: 150px;" placeholder="Random errors: Reading the burette to ±0.05 cm³ introduced parallax error. Using a white tile behind the meniscus would improve reading accuracy. Systematic errors: The burette may have had a zero error not accounted for in initial readings. Temperature varied slightly during the experiment, affecting reaction kinetics. Precision: The range of concordant titres (23.45-23.50) shows ±0.05 cm³ precision. Limitations: The indicator change is subjective..."></textarea>
+                <div class="textarea-hint">Discuss random errors, systematic errors, precision, and limitations.</div>
+
+                <label for="q6c" class="var-label" style="margin-top: 15px;">Q6c: Improvements</label>
+                <textarea id="q6c" style="min-height: 150px;" placeholder="1. Use a burette with 0.05 cm³ divisions instead of 0.1 cm³ to reduce reading uncertainty from ±0.10 to ±0.05 cm³. This would decrease percentage uncertainty in titre.&#10;&#10;2. Conduct the experiment in a temperature-controlled environment (20-25°C) to minimize variations in reaction rate and density that could affect titre values.&#10;&#10;3. Use an electronic pH meter instead of visual indicator to determine the endpoint more objectively, reducing subjective error."></textarea>
+                <div class="textarea-hint">List specific improvements. Explain how each addresses the errors you identified.</div>
+            </div>
+        </div>
+
+        <!-- Section 7: References -->
+        <div class="section">
+            <div class="section-header" onclick="toggleMiniLesson(this)">
+                <h2>7. References</h2>
+                <span class="section-toggle">▼</span>
+            </div>
+
+            <div class="minilesson">
+                <h4>How to Reference in IB</h4>
+                <p>IB requires proper referencing to acknowledge sources of information. Use a consistent format:</p>
+                <div class="formula-box">
+                    Author(s), Year. Title of source. Publisher/Website. Retrieved from [URL]
+                </div>
+                <p><strong>Minimum:</strong> Aim for at least 3 references (textbook, data booklet, reliable websites).</p>
+                <p><strong>Examples:</strong></p>
+                <ul>
+                    <li>International Baccalaureate Organization. (2016). Chemistry Guide. IBO.</li>
+                    <li>Brown, T. L., & LeMay, H. E. (2014). Chemistry: The Central Science. Pearson.</li>
+                    <li>Khan Academy. "Acid-Base Titration". Retrieved from https://www.khanacademy.org/</li>
+                </ul>
+            </div>
+
+            <div>
+                <label for="q7" class="var-label">Q7: References List</label>
+                <textarea id="q7" style="min-height: 150px;" placeholder="1. International Baccalaureate Organization. Chemistry Guide. IBO.&#10;&#10;2. [Your textbook reference]&#10;&#10;3. [Additional source]"></textarea>
+                <div class="textarea-hint">List at least 3 sources in a consistent format.</div>
+            </div>
+        </div>
+
+        <!-- Report Completeness Checklist -->
+        <div class="section">
+            <h2>Report Completeness Checklist</h2>
+            <div class="checklist">
+                <h3>Ensure All Sections Are Complete</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check1" disabled>
+                    <label for="check1">Research question stated</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check2" disabled>
+                    <label for="check2">Hypothesis with justification</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check3" disabled>
+                    <label for="check3">Variables identified (independent, dependent, controlled)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check4" disabled>
+                    <label for="check4">Apparatus list with uncertainties</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check5" disabled>
+                    <label for="check5">Reproducible method (numbered steps)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check6" disabled>
+                    <label for="check6">Raw data presented in table</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check7" disabled>
+                    <label for="check7">Data processing shown (concordance, mean titre)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check8" disabled>
+                    <label for="check8">Moles calculation shown</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check9" disabled>
+                    <label for="check9">Stoichiometry & molar ratio stated</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check10" disabled>
+                    <label for="check10">Concentration calculation shown</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check11" disabled>
+                    <label for="check11">Uncertainty propagation complete</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check12" disabled>
+                    <label for="check12">Final answer with uncertainty stated</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check13" disabled>
+                    <label for="check13">Conclusion discusses accuracy & comparison</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check14" disabled>
+                    <label for="check14">Evaluation addresses errors & precision</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" class="checklist-checkbox" id="check15" disabled>
+                    <label for="check15">References listed (minimum 3)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacer for fixed controls -->
+        <div style="height: 100px;"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="save-indicator" id="saveIndicator">
+            <span>●</span> <span id="saveText">All changes saved</span>
+        </div>
+        <div>
+            <button class="btn" onclick="exportPDF()">Export as PDF</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize state
+        var appState = {};
+        var saveTimeout = null;
+        var fieldIds = ['q1a', 'q1b', 'q2a', 'q2a_desc', 'q2b', 'q2b_desc', 'q3a', 'q3b', 'q4a', 'q5a', 'q5b', 'q5c', 'q5d', 'q5e', 'q5f', 'q6a', 'q6b', 'q6c', 'q7'];
+        var varFieldIds = ['cv1_name', 'cv1_control', 'cv1_why', 'cv2_name', 'cv2_control', 'cv2_why', 'cv3_name', 'cv3_control', 'cv3_why', 'cv4_name', 'cv4_control', 'cv4_why', 'cv5_name', 'cv5_control', 'cv5_why'];
+
+        // Init function
+        function initLesson6() {
+            try {
+                loadAllData();
+                attachEventListeners();
+                updateProgressBar();
+                displayDataTable();
+            } catch (e) {
+                console.error('Error initializing Lesson 6:', e);
+            }
+        }
+
+        function loadAllData() {
+            try {
+                // Load student name from Lesson 1
+                var studentName = localStorage.getItem('lesson1_studentName') || 'Student';
+                document.getElementById('importName').textContent = studentName;
+
+                // Load Lesson 4 data
+                var l4State = localStorage.getItem('lesson4_state');
+                if (l4State) {
+                    var l4Data = JSON.parse(l4State);
+                    document.getElementById('importTitre').textContent = (l4Data.meanTitre !== undefined) ? l4Data.meanTitre.toFixed(2) + ' cm³' : '—';
+                    document.getElementById('importNaOHConc').textContent = (l4Data.naohConc !== undefined) ? l4Data.naohConc.toFixed(4) + ' mol dm⁻³' : '—';
+                    document.getElementById('importPipetteVol').textContent = (l4Data.pipetteVol !== undefined) ? l4Data.pipetteVol.toFixed(2) + ' cm³' : '—';
+
+                    if (l4Data.finalConcentration !== undefined && l4Data.uncertainty !== undefined) {
+                        var concText = l4Data.finalConcentration.toFixed(4) + ' ± ' + l4Data.uncertainty.toFixed(4) + ' mol dm⁻³';
+                        document.getElementById('importFinalConc').textContent = concText;
+                        // Pre-fill Q5f
+                        document.getElementById('q5f').value = 'c(CH₃COOH) = ' + concText;
+                    }
+                }
+
+                // Load Lesson 5 data
+                var l5State = localStorage.getItem('lesson5_state');
+                if (l5State) {
+                    var l5Data = JSON.parse(l5State);
+                    document.getElementById('importPercentError').textContent = (l5Data.percentageError !== undefined) ? l5Data.percentageError.toFixed(2) + '%' : '—';
+
+                    // Pre-fill conclusion, evaluation, improvements
+                    if (l5Data.conclusion) {
+                        document.getElementById('q6a').value = l5Data.conclusion;
+                    }
+                    if (l5Data.evaluation) {
+                        document.getElementById('q6b').value = l5Data.evaluation;
+                    }
+                    if (l5Data.improvements) {
+                        document.getElementById('q6c').value = l5Data.improvements;
+                    }
+                }
+
+                // Load Lesson 6 saved data
+                var l6State = localStorage.getItem('lesson6_state');
+                if (l6State) {
+                    var l6Data = JSON.parse(l6State);
+                    for (var key in l6Data) {
+                        var elem = document.getElementById(key);
+                        if (elem) {
+                            elem.value = l6Data[key];
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error('Error loading data:', e);
+            }
+        }
+
+        function displayDataTable() {
+            try {
+                var l4State = localStorage.getItem('lesson4_state');
+                if (l4State) {
+                    var l4Data = JSON.parse(l4State);
+
+                    if (l4Data.titres && Array.isArray(l4Data.titres)) {
+                        var tableHTML = '<div class="data-table-display"><table>';
+                        tableHTML += '<tr><th>Trial</th><th>Initial (cm³)</th><th>Final (cm³)</th><th>Titre (cm³)</th><th>Observations</th></tr>';
+
+                        l4Data.titres.forEach(function(titre, idx) {
+                            var isRough = (idx === 0) ? ' (R)' : '';
+                            var obs = (l4Data.observations && l4Data.observations[idx]) ? l4Data.observations[idx] : '';
+                            tableHTML += '<tr>';
+                            tableHTML += '<td>' + (idx + 1) + isRough + '</td>';
+                            tableHTML += '<td>' + (l4Data.initialReadings && l4Data.initialReadings[idx] ? l4Data.initialReadings[idx].toFixed(2) : '—') + '</td>';
+                            tableHTML += '<td>' + (l4Data.finalReadings && l4Data.finalReadings[idx] ? l4Data.finalReadings[idx].toFixed(2) : '—') + '</td>';
+                            tableHTML += '<td>' + titre.toFixed(2) + '</td>';
+                            tableHTML += '<td>' + obs + '</td>';
+                            tableHTML += '</tr>';
+                        });
+
+                        tableHTML += '</table></div>';
+                        tableHTML += '<p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Table 4.1:</strong> Titre data from acid–base titration. Trial 1 marked (R) is the rough trial, excluded from concordance analysis.</p>';
+
+                        document.getElementById('dataTableSection').innerHTML = tableHTML;
+                        return;
+                    }
+                }
+
+                // Fallback: empty template
+                var fallbackHTML = '<p style="color: #999; text-align: center; padding: 20px;">No data from Lesson 4 found. Use the table template below to enter your data:</p>';
+                fallbackHTML += '<div class="data-table-display"><table>';
+                fallbackHTML += '<tr><th>Trial</th><th>Initial Burette (cm³)</th><th>Final Burette (cm³)</th><th>Titre (cm³)</th><th>Observations</th></tr>';
+                fallbackHTML += '<tr><td>1 (R)</td><td></td><td></td><td></td><td>Rough trial</td></tr>';
+                fallbackHTML += '<tr><td>2</td><td></td><td></td><td></td><td></td></tr>';
+                fallbackHTML += '<tr><td>3</td><td></td><td></td><td></td><td></td></tr>';
+                fallbackHTML += '<tr><td>4</td><td></td><td></td><td></td><td></td></tr>';
+                fallbackHTML += '<tr><td>5</td><td></td><td></td><td></td><td></td></tr>';
+                fallbackHTML += '<tr><td>6</td><td></td><td></td><td></td><td></td></tr>';
+                fallbackHTML += '</table></div>';
+
+                document.getElementById('dataTableSection').innerHTML = fallbackHTML;
+            } catch (e) {
+                console.error('Error displaying data table:', e);
+            }
+        }
+
+        function attachEventListeners() {
+            try {
+                var allIds = fieldIds.concat(varFieldIds);
+                allIds.forEach(function(id) {
+                    var elem = document.getElementById(id);
+                    if (elem) {
+                        elem.addEventListener('input', function() {
+                            saveData();
+                            updateProgressBar();
+                        });
+                        elem.addEventListener('change', function() {
+                            updateProgressBar();
+                        });
+                    }
+                });
+            } catch (e) {
+                console.error('Error attaching event listeners:', e);
+            }
+        }
+
+        function saveData() {
+            try {
+                if (saveTimeout) {
+                    clearTimeout(saveTimeout);
+                }
+
+                var indicator = document.getElementById('saveIndicator');
+                indicator.classList.remove('saved');
+                indicator.classList.add('saving');
+                document.getElementById('saveText').textContent = 'Saving...';
+
+                saveTimeout = setTimeout(function() {
+                    try {
+                        var state = {};
+                        var allIds = fieldIds.concat(varFieldIds);
+                        allIds.forEach(function(id) {
+                            var elem = document.getElementById(id);
+                            if (elem) {
+                                state[id] = elem.value;
+                            }
+                        });
+
+                        localStorage.setItem('lesson6_state', JSON.stringify(state));
+
+                        indicator.classList.remove('saving');
+                        indicator.classList.add('saved');
+                        document.getElementById('saveText').textContent = 'All changes saved';
+                    } catch (e) {
+                        console.error('Error saving data:', e);
+                    }
+                }, 300);
+            } catch (e) {
+                console.error('Error in saveData:', e);
+            }
+        }
+
+        function updateProgressBar() {
+            try {
+                var completed = 0;
+
+                // 1. Q1a filled (>10 chars)
+                if (document.getElementById('q1a').value.length > 10) completed++;
+
+                // 2. Q1b filled (>10 chars)
+                if (document.getElementById('q1b').value.length > 10) completed++;
+
+                // 3. Independent variable
+                if (document.getElementById('q2a').value.length > 0) completed++;
+
+                // 4. Dependent variable
+                if (document.getElementById('q2b').value.length > 0) completed++;
+
+                // 5. At least 3 controlled variables
+                var cvFilled = 0;
+                for (var i = 1; i <= 5; i++) {
+                    if (document.getElementById('cv' + i + '_name').value.length > 0) cvFilled++;
+                }
+                if (cvFilled >= 3) completed++;
+
+                // 6. Q3a apparatus (>20 chars)
+                if (document.getElementById('q3a').value.length > 20) completed++;
+
+                // 7. Q3b method (>50 chars)
+                if (document.getElementById('q3b').value.length > 50) completed++;
+
+                // 8. Q4a uncertainties (>10 chars)
+                if (document.getElementById('q4a').value.length > 10) completed++;
+
+                // 9. Q5a concordance (>10 chars)
+                if (document.getElementById('q5a').value.length > 10) completed++;
+
+                // 10. Q5b moles (>10 chars)
+                if (document.getElementById('q5b').value.length > 10) completed++;
+
+                // 11. Q5c stoichiometry (>10 chars)
+                if (document.getElementById('q5c').value.length > 10) completed++;
+
+                // 12. Q5d concentration (>10 chars)
+                if (document.getElementById('q5d').value.length > 10) completed++;
+
+                // 13. Q5e propagation (>20 chars)
+                if (document.getElementById('q5e').value.length > 20) completed++;
+
+                // 14. Q6a conclusion (>50 chars)
+                if (document.getElementById('q6a').value.length > 50) completed++;
+
+                // 15. Q6b + Q6c evaluation & improvements (both >30 chars)
+                if (document.getElementById('q6b').value.length > 30 && document.getElementById('q6c').value.length > 30) completed++;
+
+                // 16. Q7 references (>10 chars)
+                // This would be item 16, but we only have 15 items listed, so it's already counted in the above
+
+                // Update progress bar
+                var percentage = (completed / 15) * 100;
+                document.getElementById('progressFill').style.width = percentage + '%';
+                document.getElementById('progressFill').textContent = percentage > 10 ? Math.round(percentage) + '%' : '';
+                document.getElementById('progressNum').textContent = completed;
+
+                // Update checklist
+                updateChecklist();
+            } catch (e) {
+                console.error('Error updating progress bar:', e);
+            }
+        }
+
+        function updateChecklist() {
+            try {
+                var checks = [
+                    function() { return document.getElementById('q1a').value.length > 10; },
+                    function() { return document.getElementById('q1b').value.length > 10; },
+                    function() { return document.getElementById('q2a').value.length > 0 && document.getElementById('q2b').value.length > 0; },
+                    function() { return document.getElementById('q3a').value.length > 20; },
+                    function() { return document.getElementById('q3b').value.length > 50; },
+                    function() { return document.getElementById('q4a').value.length > 10; },
+                    function() { return document.getElementById('q5a').value.length > 10; },
+                    function() { return document.getElementById('q5b').value.length > 10; },
+                    function() { return document.getElementById('q5c').value.length > 10; },
+                    function() { return document.getElementById('q5d').value.length > 10; },
+                    function() { return document.getElementById('q5e').value.length > 20; },
+                    function() { return document.getElementById('q5f').value.length > 10; },
+                    function() { return document.getElementById('q6a').value.length > 50; },
+                    function() { return document.getElementById('q6b').value.length > 50 && document.getElementById('q6c').value.length > 50; },
+                    function() { return document.getElementById('q7').value.length > 10; }
+                ];
+
+                checks.forEach(function(check, idx) {
+                    var checkboxId = 'check' + (idx + 1);
+                    var checkbox = document.getElementById(checkboxId);
+                    if (checkbox) {
+                        checkbox.checked = check();
+                    }
+                });
+            } catch (e) {
+                console.error('Error updating checklist:', e);
+            }
+        }
+
+        function toggleMiniLesson(header) {
+            try {
+                var section = header.closest('.section');
+                var minilesson = section.querySelector('.minilesson');
+                var toggle = section.querySelector('.section-toggle');
+
+                if (minilesson.classList.contains('hidden')) {
+                    minilesson.classList.remove('hidden');
+                    toggle.classList.remove('collapsed');
+                } else {
+                    minilesson.classList.add('hidden');
+                    toggle.classList.add('collapsed');
+                }
+            } catch (e) {
+                console.error('Error toggling mini-lesson:', e);
+            }
+        }
+
+        function exportPDF() {
+            try {
+                var element = document.querySelector('.container');
+                var opt = {
+                    margin: 10,
+                    filename: 'IB_Chemistry_Titration_Report.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                };
+
+                // Get student name for filename
+                var studentName = localStorage.getItem('lesson1_studentName') || 'Student';
+                opt.filename = studentName + '_Titration_Report.pdf';
+
+                // Hide controls before export
+                var controls = document.querySelector('.controls');
+                controls.style.display = 'none';
+
+                html2pdf().set(opt).from(element).save().then(function() {
+                    controls.style.display = 'flex';
+                });
+            } catch (e) {
+                console.error('Error exporting PDF:', e);
+                alert('Error exporting PDF. Please try again.');
+            }
+        }
+
+        // Run initialization on page load
+        document.addEventListener('DOMContentLoaded', initLesson6);
+    </script>
+</body>
+</html>

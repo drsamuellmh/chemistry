@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 5 — Reactions of Alkenes &amp; Polymerisation · Grade 10 IGCSE</title>
+<style>
+  :root { --navy: #1F3864; --blue: #2E75B6; --light-blue: #DEEBF7;
+    --bg: #F4F6FA; --card: #FFFFFF; --text: #1B2745; --muted: #5B6B85;
+    --success: #2E7D32; --error: #C62828; --warn: #E65100; --rule: #D6DEE9;
+    --bromine: #FF9800; --colourless: #E3F2FD;
+    --shadow: 0 1px 3px rgba(20, 40, 80, 0.06), 0 4px 12px rgba(20, 40, 80, 0.06); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--navy); margin: 0 0 0.6em; }
+  h1 { font-size: 1.8rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; color: var(--blue); }
+  p { margin: 0 0 0.9em; }
+  sub { font-size: 0.78em; vertical-align: -0.2em; }
+  strong { color: var(--navy); }
+  .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--navy); color: #fff; padding: 22px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .sidebar .brand { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .sidebar .lesson-title { font-size: 1.05rem; font-weight: 700; margin: 8px 0 24px; line-height: 1.35; }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li { padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #d3dbeb;
+    margin-bottom: 2px; font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+  .nav-list li:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .nav-list li.active { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
+  .nav-list li.done .nav-dot { background: #79D281; border-color: #79D281; }
+  .nav-dot { width: 14px; height: 14px; border: 2px solid #6b7e9c; border-radius: 50%; flex-shrink: 0; }
+  .nav-list li.active .nav-dot { background: #fff; border-color: #fff; }
+  .progress-pill { margin-top: 18px; background: rgba(255,255,255,0.08); border-radius: 999px;
+    padding: 6px 12px; font-size: 0.78rem; display: inline-block; }
+  main { padding: 36px 48px 80px; max-width: 980px; }
+  .crumb { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
+    box-shadow: var(--shadow); margin-bottom: 18px; }
+  .info-card { background: var(--light-blue); border-left: 4px solid var(--blue); border-radius: 6px;
+    padding: 14px 18px; margin: 12px 0; }
+  .info-card .label { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+  button.primary, button.ghost { border: none; padding: 10px 18px; border-radius: 6px;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+  button.primary { background: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--navy); }
+  button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  button.ghost:hover { background: var(--light-blue); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; font-size: 0.92rem; }
+  th { background: var(--light-blue); color: var(--navy); }
+  .equation { background: #FAFCFF; border: 1px dashed var(--rule); border-radius: 6px;
+    padding: 10px 14px; font-size: 1.08rem; text-align: center; margin: 10px 0;
+    font-family: "SF Mono", Monaco, "Courier New", monospace; }
+
+  /* Bromine water test */
+  .br-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 12px 0;
+  }
+  .tt-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px; text-align: center;
+  }
+  .tt-card .tt-name { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .tt-card .tt-formula { color: var(--muted); font-size: 0.9rem; }
+  .tt-svg { display: block; margin: 8px auto; }
+  .tt-status {
+    margin-top: 10px; padding: 6px 10px; border-radius: 6px;
+    font-size: 0.92rem; font-weight: 600;
+  }
+  .tt-status.bromine { background: #FFE0B2; color: #E65100; }
+  .tt-status.reacted { background: #E3F2FD; color: var(--blue); }
+  .tt-action {
+    background: var(--blue); color: #fff; border: none; padding: 8px 14px;
+    border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  .tt-action:hover { background: var(--navy); }
+  .tt-action:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Reagent picker */
+  .reagent-picker {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px; margin: 14px 0;
+  }
+  .reagent-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 14px; cursor: pointer; transition: transform 0.1s, border-color 0.15s;
+  }
+  .reagent-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .reagent-card.active { background: var(--light-blue); border-color: var(--blue); border-width: 2px; }
+  .reagent-card .r-name { font-weight: 700; color: var(--navy); }
+  .reagent-card .r-formula { font-family: "SF Mono", monospace; color: var(--muted); font-size: 0.92rem; margin: 4px 0; }
+  .reagent-card .r-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; background: var(--bg); color: var(--muted);
+  }
+  .reaction-display {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px; margin: 12px 0;
+  }
+  .reaction-display .rd-title { font-weight: 700; color: var(--blue); }
+  .reaction-display .rd-eq {
+    background: var(--light-blue); border-radius: 6px; padding: 12px 16px;
+    text-align: center; margin: 10px 0; font-family: "SF Mono", monospace; font-size: 1.05rem;
+  }
+
+  /* Polymer builder */
+  .polymer-builder {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px; margin: 12px 0;
+  }
+  .monomer-tray { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .monomer-tray .mono-btn {
+    background: var(--light-blue); border: 2px solid var(--blue); color: var(--navy);
+    padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+  }
+  .monomer-tray .mono-btn:hover { background: var(--blue); color: #fff; }
+  .chain-display {
+    background: #FAFCFF; border: 1px dashed var(--rule); border-radius: 8px;
+    padding: 16px; min-height: 80px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 4px; font-family: "SF Mono", monospace; font-size: 1.05rem;
+    overflow-x: auto;
+  }
+  .chain-display .placeholder { color: var(--muted); font-family: inherit; font-style: italic; }
+  .chain-unit {
+    background: #fff; border: 1px solid var(--blue); border-radius: 4px;
+    padding: 6px 8px; display: inline-flex; align-items: center;
+  }
+  .chain-controls { display: flex; gap: 8px; margin-top: 12px; }
+
+  /* Quiz */
+  .quiz-q { margin: 16px 0; padding: 18px 20px; background: #fff;
+    border: 1px solid var(--rule); border-radius: 10px; }
+  .quiz-q .q-num { font-weight: 700; color: var(--blue); margin-bottom: 4px; font-size: 0.85rem; }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option { padding: 10px 14px; border: 1px solid var(--rule); border-radius: 6px;
+    cursor: pointer; background: #fff; transition: background 0.15s, border-color 0.15s; }
+  .option:hover:not(.locked) { background: #F5F8FD; border-color: var(--blue); }
+  .option.selected { border-color: var(--blue); background: #EAF2FA; }
+  .option.correct { border-color: var(--success); background: #E8F5E9; color: #1B5E20; font-weight: 600; }
+  .option.wrong { border-color: var(--error); background: #FFEBEE; color: var(--error); }
+  .option.locked { cursor: default; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.right { background: #E8F5E9; color: #1B5E20; }
+  .feedback.wrong { background: #FFEBEE; color: var(--error); }
+  .score-box { background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 22px; text-align: center; margin: 16px 0; }
+  .score-box .big { font-size: 2.6rem; font-weight: 700; }
+
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: relative; padding: 12px 14px; }
+    .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-list li { padding: 6px 10px; font-size: 0.82rem; }
+    .nav-list li .nav-dot { display: none; }
+    main { padding: 18px; }
+    .br-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Grade 10 IGCSE Chemistry</div>
+  <div class="lesson-title">Lesson 5<br><span style="font-weight:400;opacity:0.85">Reactions of Alkenes &amp; Polymerisation</span></div>
+  <ul class="nav-list" id="navList">
+    <li data-target="s-welcome" class="active"><span class="nav-dot"></span>Welcome</li>
+    <li data-target="s-reactive"><span class="nav-dot"></span>Why reactive?</li>
+    <li data-target="s-combust"><span class="nav-dot"></span>Combustion</li>
+    <li data-target="s-bromine"><span class="nav-dot"></span>Bromine water test</li>
+    <li data-target="s-addition"><span class="nav-dot"></span>Addition reactions</li>
+    <li data-target="s-industrial"><span class="nav-dot"></span>Industrial uses</li>
+    <li data-target="s-polymers"><span class="nav-dot"></span>Polymerisation</li>
+    <li data-target="s-quiz"><span class="nav-dot"></span>Quiz</li>
+  </ul>
+  <div class="progress-pill" id="progressPill">Section 1 of 8</div>
+</aside>
+
+<main>
+
+<section class="section active" id="s-welcome">
+  <div class="crumb">Lesson 5 · Section 1</div>
+  <h1>Reactions of Alkenes &amp; Polymerisation</h1>
+  <p>Unlike alkanes, alkenes are <strong>reactive</strong>. The C=C double bond is their functional group, and almost everything they do happens at that bond.</p>
+  <p>You'll learn:</p>
+  <ul>
+    <li>why alkenes are more reactive than alkanes</li>
+    <li>combustion of alkenes</li>
+    <li>the <strong>bromine water test</strong> for an alkene</li>
+    <li>four <strong>addition reactions</strong> across the C=C: with H<sub>2</sub>, H<sub>2</sub>O, X<sub>2</sub> and HX</li>
+    <li>industrial uses — margarine and ethanol</li>
+    <li>addition polymerisation — building poly(ethene), poly(propene), PVC</li>
+  </ul>
+  <div class="nav-buttons"><div></div><button class="primary" data-nav-next>Start lesson →</button></div>
+</section>
+
+<section class="section" id="s-reactive">
+  <div class="crumb">Section 2</div>
+  <h1>Why alkenes are reactive</h1>
+  <p>Alkenes contain a <strong>C=C double bond</strong> — their functional group. One of the two bonds in the double bond is weaker than a single C–C bond and is easy to break.</p>
+  <p>When a small molecule arrives at the double bond, it can <strong>add across</strong> it: the double bond opens to a single bond, and the two new atoms attach one to each carbon.</p>
+  <div class="info-card">
+    <div class="label">Definition</div>
+    <strong>Addition reaction</strong>: a reaction in which a small molecule is added across a C=C double bond. The double bond becomes a single bond. No atoms are lost — everything in the reactants ends up in <strong>one</strong> product.
+  </div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-combust">
+  <div class="crumb">Section 3</div>
+  <h1>Combustion of alkenes</h1>
+  <p>Like alkanes, alkenes burn in oxygen to give carbon dioxide and water:</p>
+  <div class="equation">C<sub>2</sub>H<sub>4</sub> + 3 O<sub>2</sub> → 2 CO<sub>2</sub> + 2 H<sub>2</sub>O</div>
+  <div class="equation">2 C<sub>3</sub>H<sub>6</sub> + 9 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O</div>
+  <div class="info-card">
+    <div class="label">Why not used as fuels?</div>
+    Alkenes have a <strong>higher carbon-to-hydrogen ratio</strong> than the corresponding alkanes, so they tend to burn with a smokier, yellower flame — incomplete combustion (soot) is more likely. They are also more valuable as feedstocks for plastics and other chemicals.
+  </div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-bromine">
+  <div class="crumb">Section 4 · interactive</div>
+  <h1>The test for an alkene — bromine water</h1>
+  <p>The standard chemical test for an alkene is to add <strong>orange bromine water</strong>:</p>
+  <ul>
+    <li>If an <strong>alkene</strong> is present → the bromine adds across the C=C → bromine water <strong>turns colourless</strong>.</li>
+    <li>If an <strong>alkane</strong> is present → no addition → bromine water <strong>stays orange</strong>.</li>
+  </ul>
+
+  <div class="card">
+    <h3>Try it — click "Add bromine water" on each test tube</h3>
+    <div class="br-grid">
+      <div class="tt-card">
+        <div class="tt-name">Tube A — Hexane (alkane)</div>
+        <div class="tt-formula">C<sub>6</sub>H<sub>14</sub> — saturated</div>
+        <svg viewBox="0 0 100 200" class="tt-svg" width="80" height="160" id="ttA" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 30 20 L 30 170 Q 30 190 50 190 Q 70 190 70 170 L 70 20" fill="none" stroke="#1F3864" stroke-width="3"/>
+          <ellipse cx="50" cy="20" rx="20" ry="3" fill="#1F3864"/>
+          <rect class="tt-liquid" x="32" y="100" width="36" height="88" fill="#cfd6e3" rx="2"/>
+        </svg>
+        <div class="tt-status" id="ttAStatus">Hexane (colourless)</div>
+        <button class="tt-action" id="ttAAdd">Add bromine water</button>
+      </div>
+      <div class="tt-card">
+        <div class="tt-name">Tube B — Hex-1-ene (alkene)</div>
+        <div class="tt-formula">C<sub>6</sub>H<sub>12</sub> — unsaturated</div>
+        <svg viewBox="0 0 100 200" class="tt-svg" width="80" height="160" id="ttB" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 30 20 L 30 170 Q 30 190 50 190 Q 70 190 70 170 L 70 20" fill="none" stroke="#1F3864" stroke-width="3"/>
+          <ellipse cx="50" cy="20" rx="20" ry="3" fill="#1F3864"/>
+          <rect class="tt-liquid" x="32" y="100" width="36" height="88" fill="#cfd6e3" rx="2"/>
+        </svg>
+        <div class="tt-status" id="ttBStatus">Hex-1-ene (colourless)</div>
+        <button class="tt-action" id="ttBAdd">Add bromine water</button>
+      </div>
+    </div>
+    <div id="ttResult" style="margin-top:14px;padding:12px;background:var(--light-blue);border-radius:6px;font-size:0.95rem;display:none"></div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">Equation for the test</div>
+    For ethene: <strong>CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>2</sub>Br–CH<sub>2</sub>Br</strong> (1,2-dibromoethane, colourless).
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-addition">
+  <div class="crumb">Section 5 · interactive</div>
+  <h1>The four addition reactions</h1>
+  <p>Four small molecules can add across the C=C of an alkene. <strong>Click any reagent</strong> to see the reaction with ethene and its conditions.</p>
+
+  <div class="reagent-picker" id="reagentPicker"></div>
+  <div class="reaction-display" id="reactionDisplay">
+    <div class="rd-title" id="rdTitle">Click a reagent above</div>
+    <div class="rd-eq" id="rdEq">—</div>
+    <div id="rdConditions" style="color:var(--muted);font-size:0.92rem"></div>
+    <div id="rdUse" style="margin-top:8px;font-size:0.92rem"></div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">In all four reactions...</div>
+    The C=C double bond <strong>opens to a single C–C bond</strong>; the two pieces of the incoming molecule attach one to each carbon. <strong>One product</strong> molecule, no by-products.
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-industrial">
+  <div class="crumb">Section 6</div>
+  <h1>Industrial uses</h1>
+
+  <div class="card">
+    <h3>Hydrogenation → margarine</h3>
+    <p>Liquid vegetable oils contain unsaturated fatty acid chains with C=C bonds. Adding hydrogen across some of these double bonds (Ni catalyst, ~150 °C) turns the kinks in the chain into straight sections. The fat becomes more solid and spreadable — this is how <strong>margarine</strong> is made.</p>
+    <div class="equation">unsaturated oil + H<sub>2</sub>  →  (partially) saturated fat   [Ni, ~150 °C]</div>
+  </div>
+
+  <div class="card">
+    <h3>Hydration → ethanol</h3>
+    <p>Steam is added across the C=C of ethene, using phosphoric acid as a catalyst at high temperature and pressure. The product is ethanol — the same alcohol that appears in alcoholic drinks, fuel and industrial solvents.</p>
+    <div class="equation">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O  →  CH<sub>3</sub>CH<sub>2</sub>OH   [H<sub>3</sub>PO<sub>4</sub>, 300 °C, 60 atm]</div>
+    <p>This is one of <strong>two industrial routes</strong> to ethanol. The other route is <strong>fermentation</strong>: yeast + sugar → ethanol + CO<sub>2</sub>, at ~30 °C in anaerobic conditions.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Method</th><th>Hydration (alkene + steam)</th><th>Fermentation (yeast + sugar)</th></tr></thead>
+    <tbody>
+      <tr><td>Feedstock</td><td>Ethene (from crude oil, non-renewable)</td><td>Sugar (renewable from plants)</td></tr>
+      <tr><td>Conditions</td><td>300 °C, 60 atm, H<sub>3</sub>PO<sub>4</sub></td><td>~30 °C, anaerobic, yeast</td></tr>
+      <tr><td>Speed</td><td>Fast, continuous</td><td>Slow, batch</td></tr>
+      <tr><td>Energy use</td><td>High</td><td>Low</td></tr>
+      <tr><td>Purity</td><td>Pure ethanol</td><td>Dilute — needs distillation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-polymers">
+  <div class="crumb">Section 7 · interactive</div>
+  <h1>Addition polymerisation</h1>
+  <p>If thousands of small alkene molecules (<strong>monomers</strong>) link end-to-end, you get one very long molecule — a <strong>polymer</strong>. The C=C bonds open up, and the carbons bond to each other in a long chain. <strong>No other product</strong> (no water, no anything) is formed.</p>
+
+  <div class="card">
+    <h3>Build a polymer — click monomers to add them</h3>
+    <div class="polymer-builder">
+      <div class="monomer-tray">
+        <button class="mono-btn" data-mon="ethene">+ ethene (CH<sub>2</sub>=CH<sub>2</sub>)</button>
+        <button class="mono-btn" data-mon="propene">+ propene (CH<sub>2</sub>=CHCH<sub>3</sub>)</button>
+        <button class="mono-btn" data-mon="chloroethene">+ chloroethene (CH<sub>2</sub>=CHCl)</button>
+      </div>
+      <div class="chain-display" id="chainDisplay">
+        <span class="placeholder">Click a monomer above to start a chain…</span>
+      </div>
+      <div id="chainName" style="margin-top:10px;font-weight:700;color:var(--navy)"></div>
+      <div class="chain-controls">
+        <button class="ghost" id="chainClear">Clear chain</button>
+        <button class="primary" id="chainCondense">Show repeat unit</button>
+      </div>
+      <div id="chainCondensed" style="margin-top:12px;display:none"></div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">From monomer to repeat unit — three steps</div>
+    <ol style="margin:6px 0">
+      <li>Draw the monomer with its C=C.</li>
+      <li>Redraw it with a <strong>single</strong> C–C bond between the two carbons (the C=C has "opened").</li>
+      <li>Put brackets around the two carbons, draw bonds extending from each side of the bracket, and add a subscript <em>n</em>.</li>
+    </ol>
+  </div>
+
+  <table>
+    <thead><tr><th>Monomer</th><th>Polymer</th><th>Common uses</th></tr></thead>
+    <tbody>
+      <tr><td>Ethene, CH<sub>2</sub>=CH<sub>2</sub></td><td><strong>Poly(ethene)</strong></td><td>Plastic bags, bottles, food wrap, water pipes</td></tr>
+      <tr><td>Propene, CH<sub>2</sub>=CHCH<sub>3</sub></td><td><strong>Poly(propene)</strong></td><td>Ropes, crates, plastic furniture, carpets</td></tr>
+      <tr><td>Chloroethene, CH<sub>2</sub>=CHCl</td><td><strong>Poly(chloroethene)</strong> (PVC)</td><td>Window frames, drain pipes, electrical insulation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Take the quiz →</button></div>
+</section>
+
+<section class="section" id="s-quiz">
+  <div class="crumb">Section 8 · quiz</div>
+  <h1>Check your understanding</h1>
+  <div id="quizContainer"></div>
+  <div class="score-box" id="scoreBox" style="display:none">
+    <div class="big"><span id="scoreNum">0</span> / 10</div>
+    <div id="scoreMsg" style="margin-top:8px;opacity:0.85"></div>
+    <button class="ghost" style="margin-top:12px;background:#fff" onclick="resetQuiz()">Try again</button>
+  </div>
+  <div style="text-align:center;margin-top:12px"><button class="primary" id="submitQuiz">Submit quiz</button></div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><div></div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// ============== NAV ==============
+const navList = document.getElementById('navList');
+const sections = Array.from(document.querySelectorAll('.section'));
+const progressPill = document.getElementById('progressPill');
+function gotoSection(id) {
+  sections.forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const items = Array.from(navList.children);
+  items.forEach(li => li.classList.remove('active'));
+  const idx = items.findIndex(li => li.dataset.target === id);
+  if (idx >= 0) {
+    items[idx].classList.add('active');
+    for (let i = 0; i < idx; i++) items[i].classList.add('done');
+    progressPill.textContent = `Section ${idx + 1} of ${sections.length}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+navList.addEventListener('click', e => { const li = e.target.closest('li'); if (li) gotoSection(li.dataset.target); });
+document.querySelectorAll('[data-nav-next]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx < sections.length - 1) gotoSection(sections[idx + 1].id);
+}));
+document.querySelectorAll('[data-nav-prev]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx > 0) gotoSection(sections[idx - 1].id);
+}));
+
+// ============== BROMINE TEST ==============
+const ttAAdd = document.getElementById('ttAAdd');
+const ttBAdd = document.getElementById('ttBAdd');
+const ttAStatus = document.getElementById('ttAStatus');
+const ttBStatus = document.getElementById('ttBStatus');
+const ttResult = document.getElementById('ttResult');
+let ttAState = 'none', ttBState = 'none';
+
+function getLiquid(svgId) { return document.getElementById(svgId).querySelector('.tt-liquid'); }
+
+ttAAdd.addEventListener('click', () => {
+  if (ttAState === 'none') {
+    getLiquid('ttA').setAttribute('fill', '#FF9800');
+    ttAStatus.textContent = 'Bromine water added — still ORANGE (no reaction)';
+    ttAStatus.className = 'tt-status bromine';
+    ttAState = 'orange';
+    ttAAdd.disabled = true;
+    checkResult();
+  }
+});
+ttBAdd.addEventListener('click', () => {
+  if (ttBState === 'none') {
+    getLiquid('ttB').setAttribute('fill', '#FF9800');
+    ttBStatus.textContent = 'Bromine added — shaking…';
+    ttBStatus.className = 'tt-status bromine';
+    ttBState = 'shaking';
+    ttBAdd.disabled = true;
+    setTimeout(() => {
+      getLiquid('ttB').setAttribute('fill', '#E3F2FD');
+      ttBStatus.textContent = 'COLOURLESS — alkene confirmed!';
+      ttBStatus.className = 'tt-status reacted';
+      ttBState = 'colourless';
+      checkResult();
+    }, 1000);
+  }
+});
+
+function checkResult() {
+  if ((ttAState === 'orange' || ttAState === 'colourless') && ttBState === 'colourless') {
+    ttResult.style.display = 'block';
+    ttResult.innerHTML = '<strong>Result:</strong> Tube A (hexane) stays orange — no C=C. Tube B (hex-1-ene) decolourises — the C=C reacted with Br<sub>2</sub>.<br><strong>Equation for Tube B:</strong> CH<sub>2</sub>=CH(CH<sub>2</sub>)<sub>3</sub>CH<sub>3</sub> + Br<sub>2</sub> → CH<sub>2</sub>Br–CHBr(CH<sub>2</sub>)<sub>3</sub>CH<sub>3</sub> (colourless dibromoalkane).';
+  }
+}
+
+// ============== REAGENT PICKER ==============
+const REAGENTS = [
+  { id: 'H2', name: 'Hydrogen', formula: 'H₂', tag: 'Hydrogenation',
+    eq: 'CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>  →  CH<sub>3</sub>CH<sub>3</sub>',
+    conditions: 'Nickel catalyst (Ni), ~150 °C.',
+    product: 'ethane (an alkane)',
+    use: 'Industrial use: hydrogenation of vegetable oils to make margarine.' },
+  { id: 'H2O', name: 'Steam', formula: 'H₂O', tag: 'Hydration',
+    eq: 'CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O  →  CH<sub>3</sub>CH<sub>2</sub>OH',
+    conditions: 'Phosphoric acid (H₃PO₄) catalyst, 300 °C, 60 atm.',
+    product: 'ethanol (an alcohol)',
+    use: 'Industrial use: producing ethanol from ethene.' },
+  { id: 'Br2', name: 'Bromine', formula: 'Br₂', tag: 'Halogenation',
+    eq: 'CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub>  →  CH<sub>2</sub>Br–CH<sub>2</sub>Br',
+    conditions: 'Room temperature, no catalyst.',
+    product: '1,2-dibromoethane (a dihaloalkane)',
+    use: 'This reaction is the basis of the bromine water test for alkenes.' },
+  { id: 'HBr', name: 'Hydrogen bromide', formula: 'HBr', tag: 'Adding HX',
+    eq: 'CH<sub>2</sub>=CH<sub>2</sub> + HBr  →  CH<sub>3</sub>CH<sub>2</sub>Br',
+    conditions: 'Room temperature.',
+    product: 'bromoethane (a haloalkane)',
+    use: 'Route to haloalkanes used in further organic synthesis.' },
+];
+
+const reagentPicker = document.getElementById('reagentPicker');
+const rdTitle = document.getElementById('rdTitle');
+const rdEq = document.getElementById('rdEq');
+const rdConditions = document.getElementById('rdConditions');
+const rdUse = document.getElementById('rdUse');
+
+REAGENTS.forEach(r => {
+  const card = document.createElement('div');
+  card.className = 'reagent-card';
+  card.dataset.id = r.id;
+  card.innerHTML = `
+    <span class="r-tag">${r.tag}</span>
+    <div class="r-name">+ ${r.name}</div>
+    <div class="r-formula">${r.formula}</div>`;
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.reagent-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    rdTitle.textContent = r.tag + ': ethene + ' + r.name;
+    rdEq.innerHTML = r.eq;
+    rdConditions.innerHTML = '<strong>Conditions:</strong> ' + r.conditions + '<br><strong>Product:</strong> ' + r.product;
+    rdUse.textContent = r.use;
+  });
+  reagentPicker.appendChild(card);
+});
+reagentPicker.firstElementChild.click();
+
+// ============== POLYMER BUILDER ==============
+const MON_DATA = {
+  ethene: { display: '–CH<sub>2</sub>–CH<sub>2</sub>–', monomer: 'CH<sub>2</sub>=CH<sub>2</sub>', repeat: '–(–CH<sub>2</sub>–CH<sub>2</sub>–)–<sub>n</sub>', name: 'poly(ethene)' },
+  propene: { display: '–CH<sub>2</sub>–CH(CH<sub>3</sub>)–', monomer: 'CH<sub>2</sub>=CHCH<sub>3</sub>', repeat: '–(–CH<sub>2</sub>–CH(CH<sub>3</sub>)–)–<sub>n</sub>', name: 'poly(propene)' },
+  chloroethene: { display: '–CH<sub>2</sub>–CHCl–', monomer: 'CH<sub>2</sub>=CHCl', repeat: '–(–CH<sub>2</sub>–CHCl–)–<sub>n</sub>', name: 'poly(chloroethene), PVC' },
+};
+
+const chainDisplay = document.getElementById('chainDisplay');
+const chainName = document.getElementById('chainName');
+const chainClear = document.getElementById('chainClear');
+const chainCondense = document.getElementById('chainCondense');
+const chainCondensed = document.getElementById('chainCondensed');
+let chainState = []; // array of monomer ids
+
+function renderChain() {
+  if (chainState.length === 0) {
+    chainDisplay.innerHTML = '<span class="placeholder">Click a monomer above to start a chain…</span>';
+    chainName.innerHTML = '';
+    chainCondensed.style.display = 'none';
+    return;
+  }
+  chainDisplay.innerHTML = '';
+  // Add ~~ at start to suggest continuation
+  const left = document.createElement('span');
+  left.style.color = 'var(--muted)';
+  left.textContent = '~~';
+  chainDisplay.appendChild(left);
+  chainState.forEach(id => {
+    const u = document.createElement('span');
+    u.className = 'chain-unit';
+    u.innerHTML = MON_DATA[id].display;
+    chainDisplay.appendChild(u);
+  });
+  const right = document.createElement('span');
+  right.style.color = 'var(--muted)';
+  right.textContent = '~~';
+  chainDisplay.appendChild(right);
+
+  // If all same monomer, name it
+  const allSame = chainState.every(x => x === chainState[0]);
+  if (allSame) {
+    const d = MON_DATA[chainState[0]];
+    chainName.innerHTML = `${chainState.length} ${d.monomer.replace('=','=').split(' ')[0]} units → would polymerise to <strong>${d.name}</strong>`;
+  } else {
+    chainName.innerHTML = '<span style="color:var(--warn)">Mixed monomers — not a simple addition polymer. Try clicking just one type for a clean repeat unit.</span>';
+  }
+}
+
+document.querySelectorAll('.mono-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    if (chainState.length < 8) chainState.push(b.dataset.mon);
+    renderChain();
+  });
+});
+chainClear.addEventListener('click', () => { chainState = []; renderChain(); chainCondensed.style.display = 'none'; });
+chainCondense.addEventListener('click', () => {
+  if (chainState.length === 0) {
+    chainCondensed.style.display = 'block';
+    chainCondensed.innerHTML = '<div style="background:var(--light-blue);padding:12px;border-radius:6px">Add some monomers first.</div>';
+    return;
+  }
+  const allSame = chainState.every(x => x === chainState[0]);
+  chainCondensed.style.display = 'block';
+  if (!allSame) {
+    chainCondensed.innerHTML = '<div style="background:#FFF4E5;padding:12px;border-radius:6px;color:var(--warn)">Use only one type of monomer to get a clean repeat unit.</div>';
+    return;
+  }
+  const d = MON_DATA[chainState[0]];
+  chainCondensed.innerHTML = `
+    <div style="background:var(--light-blue);padding:14px 16px;border-radius:6px">
+      <div style="font-weight:700;color:var(--navy);margin-bottom:6px">Equation</div>
+      <div style="text-align:center;font-family:'SF Mono',monospace;margin:8px 0">
+        n ${d.monomer} → ${d.repeat}
+      </div>
+      <div style="font-weight:700;color:var(--navy);margin-top:8px">Polymer name</div>
+      <div>${d.name}</div>
+    </div>`;
+});
+
+// ============== QUIZ ==============
+const QUIZ = [
+  { q: 'Why are alkenes more reactive than alkanes?',
+    options: ['Alkenes are smaller','Alkenes contain a C=C double bond which can open up in addition reactions','Alkenes contain oxygen','Alkenes are more polar'],
+    correct: 1, why: 'The C=C double bond is the functional group; addition reactions open it to a single bond.' },
+  { q: 'What is the test for an alkene?',
+    options: ['Add water — it dissolves','Add bromine water — it turns from orange to colourless','Add sodium — it fizzes','Add limewater — it goes cloudy'],
+    correct: 1, why: 'Alkenes decolourise bromine water by addition; alkanes do not.' },
+  { q: 'CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> → ?',
+    options: ['CH<sub>3</sub>CH<sub>3</sub>','CH<sub>3</sub>CH<sub>2</sub>OH','CH<sub>2</sub>BrCH<sub>2</sub>Br','CH<sub>4</sub>'],
+    correct: 0, why: 'Hydrogen adds across the C=C → ethane (the alkane). Conditions: Ni catalyst, ~150 °C.' },
+  { q: 'Which reagent + ethene produces ethanol?',
+    options: ['Hydrogen','Bromine','Steam (with H<sub>3</sub>PO<sub>4</sub> catalyst)','Hydrogen chloride'],
+    correct: 2, why: 'Hydration: CH₂=CH₂ + H₂O → CH₃CH₂OH (ethanol). Conditions: H₃PO₄, 300 °C, 60 atm.' },
+  { q: 'Which conditions are used to make margarine from vegetable oils?',
+    options: ['H<sub>2</sub> + Ni catalyst, ~150 °C','H<sub>2</sub>O + H<sub>3</sub>PO<sub>4</sub>, 300 °C, 60 atm','Br<sub>2</sub> at room temperature','Cracking at 700 °C'],
+    correct: 0, why: 'Hydrogenation: H₂ adds across some of the C=C bonds in the oil; Ni catalyst, ~150 °C.' },
+  { q: 'CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → ?',
+    options: ['CH<sub>3</sub>CH<sub>2</sub>Br','CH<sub>2</sub>BrCH<sub>2</sub>Br','CH<sub>2</sub>=CHBr','CH<sub>3</sub>Br + CH<sub>3</sub>Br'],
+    correct: 1, why: 'One Br adds to each carbon of the C=C → 1,2-dibromoethane.' },
+  { q: 'Addition polymerisation requires which monomer feature?',
+    options: ['An OH group','A halogen','A C=C double bond','Two carbon chains'],
+    correct: 2, why: 'The C=C opens up so the monomers can join end-to-end to form a long chain.' },
+  { q: 'What is the repeat unit of poly(ethene)?',
+    options: ['–CH<sub>3</sub>–CH<sub>3</sub>–','–CH<sub>2</sub>–CH<sub>2</sub>–','–CH=CH–','–CH<sub>2</sub>O–'],
+    correct: 1, why: 'Ethene CH₂=CH₂ polymerises to repeat units –CH₂–CH₂– (the C=C becomes single).' },
+  { q: 'The polymer of chloroethene (CH<sub>2</sub>=CHCl) is also called:',
+    options: ['Polythene','PVC','Teflon','Polystyrene'],
+    correct: 1, why: 'Poly(chloroethene) is commonly known as PVC — used for pipes, window frames, electrical insulation.' },
+  { q: 'A student adds bromine water to a colourless liquid X. The bromine water stays orange. X is most likely:',
+    options: ['An alkene','An alkane','Ethanol','Water'],
+    correct: 1, why: 'No decolourisation → no C=C → it is an alkane (or another saturated compound).' },
+];
+const quizContainer = document.getElementById('quizContainer');
+const userAnswers = QUIZ.map(() => null);
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  QUIZ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${QUIZ.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options"></div>
+      <div class="feedback"></div>`;
+    const opts = card.querySelector('.options');
+    q.options.forEach((o, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'option'; btn.innerHTML = o;
+      btn.addEventListener('click', () => selectOption(i, j, card));
+      opts.appendChild(btn);
+    });
+    quizContainer.appendChild(card);
+  });
+}
+function selectOption(qi, oi, card) {
+  if (card.dataset.locked === 'true') return;
+  userAnswers[qi] = oi;
+  card.querySelectorAll('.option').forEach((b, idx) => b.classList.toggle('selected', idx === oi));
+}
+function submitQuiz() {
+  let score = 0;
+  document.querySelectorAll('.quiz-q').forEach((card, i) => {
+    card.dataset.locked = 'true';
+    const opts = card.querySelectorAll('.option');
+    const correct = QUIZ[i].correct, chosen = userAnswers[i];
+    opts.forEach((b, j) => {
+      b.classList.add('locked'); b.classList.remove('selected');
+      if (j === correct) b.classList.add('correct');
+      else if (j === chosen) b.classList.add('wrong');
+    });
+    const fb = card.querySelector('.feedback');
+    if (chosen === correct) { score++; fb.classList.add('show','right'); fb.innerHTML = '<strong>Correct.</strong> ' + QUIZ[i].why; }
+    else if (chosen === null) { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not attempted.</strong> ' + QUIZ[i].why; }
+    else { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not quite.</strong> ' + QUIZ[i].why; }
+  });
+  document.getElementById('scoreBox').style.display = 'block';
+  document.getElementById('scoreNum').textContent = score;
+  let msg = '';
+  if (score === 10) msg = 'Perfect — you\'ve mastered the alkene reactions and polymerisation.';
+  else if (score >= 8) msg = 'Strong understanding. Review the ones you missed.';
+  else if (score >= 6) msg = 'Solid. Revisit the addition reactions section.';
+  else msg = 'Re-read the lesson and try again — particularly the addition reactions and bromine water test.';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('submitQuiz').disabled = true;
+}
+function resetQuiz() {
+  for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+  document.getElementById('scoreBox').style.display = 'none';
+  document.getElementById('submitQuiz').disabled = false;
+  renderQuiz();
+}
+document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+renderQuiz();
+</script>
+</body>
+</html>

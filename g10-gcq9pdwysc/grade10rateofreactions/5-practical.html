@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. Practical — Disappearing Cross</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-practical">
+
+<nav class="topnav">
+    <div class="topnav-inner">
+        <a class='home-link' href='index.html'>⚗️ Rate of Reaction</a>
+        <div class="progress-bar">
+            <div class="progress-step done" style="--section-color: var(--c-intro);"></div>
+            <div class="progress-step done" style="--section-color: var(--c-measure);"></div>
+            <div class="progress-step done" style="--section-color: var(--c-graphs);"></div>
+            <div class="progress-step done" style="--section-color: var(--c-factors);"></div>
+            <div class="progress-step active"></div>
+        </div>
+    </div>
+</nav>
+
+<main class="page">
+
+    <header class="page-header">
+        <span class="section-tag">Lesson 5 of 5</span>
+        <h1>Practical: The Disappearing Cross</h1>
+        <p class="lead">The classic experiment. Time how long a cross takes to vanish under a beaker of cloudy sulfur. Then change the temperature and see what happens.</p>
+    </header>
+
+    <!-- ============== The chemistry ============== -->
+    <div class="card card-accent">
+        <h2>🧪 What's happening?</h2>
+        <p>You mix sodium thiosulfate solution with hydrochloric acid. They react slowly to make a yellow solid called <strong>sulfur</strong>:</p>
+        <div class="formula" style="font-size:18px;">
+            Na₂S₂O₃ (aq) + 2HCl (aq) → 2NaCl (aq) + SO₂ (aq) + S (s) + H₂O (l)
+        </div>
+        <p>The sulfur turns the liquid <strong>cloudy</strong>. You can't see through it any more. So you put a black cross on paper underneath the beaker, and time how long until you can't see the cross.</p>
+        <p class="muted"><strong>Faster reaction</strong> = sulfur forms quickly = cross disappears sooner = <strong>shorter time</strong>.</p>
+    </div>
+
+    <!-- ============== The interactive run ============== -->
+    <div class="card">
+        <h2>🔬 Run the experiment</h2>
+        <p>Choose a temperature and hit "Start". Watch the cross fade. The timer stops when you can't see the cross any more.</p>
+
+        <div class="stage">
+            <div class="prac-grid">
+
+                <!-- Beaker view from above (showing cross fade) -->
+                <div class="prac-view">
+                    <p class="muted center" style="margin-bottom:6px;"><strong>Looking down into the beaker</strong></p>
+                    <svg id="crossSvg" viewBox="0 0 280 280" width="100%" style="max-width:280px;"></svg>
+                    <div class="timer-display">
+                        <span class="readout-label">Time</span>
+                        <span class="timer-num" id="timerNum">0.0 s</span>
+                    </div>
+                </div>
+
+                <!-- Controls + results -->
+                <div class="prac-controls">
+                    <div class="control-group">
+                        <label>🌡 Temperature: <span id="pTempVal" class="value-pill">25 °C</span></label>
+                        <input type="range" id="pTemp" min="20" max="60" value="25" step="5">
+                        <p class="micro">Hotter solution → particles move faster → reacts faster.</p>
+                    </div>
+
+                    <div class="control-buttons">
+                        <button class="btn" id="startBtn">▶ Start</button>
+                        <button class="btn btn-ghost" id="resetExpBtn">↻ Reset</button>
+                    </div>
+
+                    <div class="results-table">
+                        <h3 style="font-size:16px; margin-bottom: 6px;">📊 Your results</h3>
+                        <table class="tbl" style="font-size: 14px;">
+                            <thead><tr><th>Temp (°C)</th><th>Time (s)</th><th>1/t (s⁻¹)</th></tr></thead>
+                            <tbody id="resultsBody">
+                                <tr class="empty"><td colspan="3" class="muted center">No runs yet — hit Start</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button class="btn btn-ghost" id="clearResults">Clear results</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============== Plotting the data ============== -->
+    <div class="card">
+        <h2>📈 Your rate vs temperature graph</h2>
+        <p>Each dot is one of your experimental runs. Higher temperature → bigger 1/t → <strong>faster rate</strong>.</p>
+        <div class="stage center">
+            <svg id="dataPlot" viewBox="0 0 500 320" width="100%" style="max-width:500px; background:white; border-radius:12px;"></svg>
+            <p class="muted" style="margin-top:8px; font-size:14px;">Run the experiment at a few different temperatures to fill in the graph.</p>
+        </div>
+    </div>
+
+    <!-- ============== Why we use 1/t ============== -->
+    <div class="card">
+        <h2>🤔 Why use 1 ÷ time as "rate"?</h2>
+        <p>We can't easily measure how fast sulfur is forming directly. But we know:</p>
+        <ul style="padding-left: 22px; line-height: 1.9;">
+            <li><strong>Same amount of sulfur</strong> needed to hide the cross every time.</li>
+            <li>So <strong>shorter time</strong> = the same sulfur was made <em>faster</em>.</li>
+            <li>That means rate ∝ <strong>1 ÷ time</strong>.</li>
+        </ul>
+        <div class="concept-box">
+            <span class="label">REMEMBER</span>
+            <p>1/t is a <em>proxy</em> for rate — it's not the actual rate in cm³/s, but it tells us the relative speed.</p>
+        </div>
+    </div>
+
+    <!-- ============== Videos ============== -->
+    <div class="card">
+        <h2>🎬 Watch the real thing</h2>
+        <h3 style="margin-top:12px;">Method overview</h3>
+        <div class="video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/N5p06i9ilmo"
+                    title="Measuring rate of reaction - methods"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+        <h3 style="margin-top:18px;">Sodium thiosulfate experiment</h3>
+        <div class="video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/Gl6LVl7oAlU"
+                    title="Sodium thiosulfate disappearing cross experiment"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- ============== Final reflection ============== -->
+    <div class="card" style="background: linear-gradient(135deg, #FFEBEE 0%, #FFF8E1 100%);">
+        <h2>🎓 You made it!</h2>
+        <p>You've covered the full Grade 10 Rate of Reaction topic. You can now:</p>
+        <ul style="padding-left: 22px; line-height: 1.9;">
+            <li>Define rate of reaction and pick the right units</li>
+            <li>Choose a measurement method (gas, mass, or cross) for any reaction</li>
+            <li>Find average, initial, and instantaneous rates from a graph</li>
+            <li>Explain how 4 factors change rate using collision theory</li>
+            <li>Run and analyse the sodium thiosulfate practical</li>
+        </ul>
+        <p style="margin-top: 12px;"><strong>Next step:</strong> close this tab, breathe, then come back tomorrow and try the quizzes again without scrolling for the answer 🙂</p>
+    </div>
+
+    <div class="page-footer">
+        <a class='btn btn-ghost' href='4-factors.html'>← Back</a>
+        <a class='btn' href='index.html'>Back to home →</a>
+    </div>
+
+</main>
+
+<style>
+.prac-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.prac-view { background: white; padding: 14px; border-radius: 12px; text-align: center; }
+.prac-controls { display: flex; flex-direction: column; gap: 14px; }
+
+.timer-display {
+    margin-top: 10px;
+    background: var(--c-practical);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+.timer-num { font-size: 28px; font-weight: 700; line-height: 1; font-family: 'Lexend', monospace; }
+
+.control-buttons { display: flex; gap: 10px; }
+
+.results-table { background: white; padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
+.results-table .tbl { box-shadow: none; }
+
+@media (max-width: 720px) {
+    .prac-grid { grid-template-columns: 1fr; }
+    .prac-view { margin: 0 auto; }
+}
+</style>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const svgEl = (n, a={}) => { const e = document.createElementNS(SVG_NS, n);
+    for (const [k,v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+
+/* ====================================================
+   Cross-disappearing animation
+   ==================================================== */
+const crossSvg = document.getElementById('crossSvg');
+const timerNum = document.getElementById('timerNum');
+const startBtn = document.getElementById('startBtn');
+const resetExpBtn = document.getElementById('resetExpBtn');
+const pTemp = document.getElementById('pTemp');
+const pTempVal = document.getElementById('pTempVal');
+const resultsBody = document.getElementById('resultsBody');
+const clearResults = document.getElementById('clearResults');
+
+let runs = [];   // [{temp, time}]
+
+let liquidEl, crossGroup, beakerEl;
+
+function buildCrossView() {
+    crossSvg.innerHTML = '';
+    // Beaker top-down (a circle)
+    beakerEl = svgEl('circle', { cx: 140, cy: 140, r: 110,
+        fill: 'white', stroke: '#5A5A5A', 'stroke-width': 4 });
+    crossSvg.appendChild(beakerEl);
+
+    // Cross underneath
+    crossGroup = svgEl('g', {});
+    crossGroup.appendChild(svgEl('line', { x1: 90, y1: 140, x2: 190, y2: 140,
+        stroke: '#000', 'stroke-width': 14, 'stroke-linecap': 'round' }));
+    crossGroup.appendChild(svgEl('line', { x1: 140, y1: 90, x2: 140, y2: 190,
+        stroke: '#000', 'stroke-width': 14, 'stroke-linecap': 'round' }));
+    crossSvg.appendChild(crossGroup);
+
+    // Cloudy liquid overlay (starts transparent, becomes opaque)
+    liquidEl = svgEl('circle', { cx: 140, cy: 140, r: 108,
+        fill: '#FFF59D', opacity: 0 });
+    crossSvg.appendChild(liquidEl);
+}
+buildCrossView();
+
+let runTimer = null, startTime = 0, running = false, elapsed = 0;
+
+function predictedTime(temp) {
+    // Empirical: at 25 °C, ~45 s. Halves roughly every +10 °C.
+    // time(T) = 45 * 0.5 ^ ((T - 25)/10)
+    return 45 * Math.pow(0.5, (temp - 25) / 10);
+}
+
+function startRun() {
+    if (running) return;
+    const temp = parseInt(pTemp.value, 10);
+    const targetTime = predictedTime(temp);
+    running = true;
+    elapsed = 0;
+    startTime = performance.now();
+    startBtn.textContent = '⏳ Reacting…';
+    startBtn.disabled = true;
+    pTemp.disabled = true;
+
+    runTimer = requestAnimationFrame(function tick(now) {
+        elapsed = (now - startTime) / 1000;
+        const progress = Math.min(1, elapsed / targetTime);
+        // Cloudiness ramps up; cross becomes invisible at ~0.85 progress
+        liquidEl.setAttribute('opacity', Math.min(0.95, progress * 1.15));
+        timerNum.textContent = elapsed.toFixed(1) + ' s';
+
+        if (progress >= 1) {
+            running = false;
+            startBtn.disabled = false;
+            pTemp.disabled = false;
+            startBtn.textContent = '▶ Start';
+            // Record run
+            runs.push({ temp, time: elapsed });
+            renderResults();
+            renderDataPlot();
+        } else {
+            runTimer = requestAnimationFrame(tick);
+        }
+    });
+}
+
+function resetRun() {
+    if (runTimer) cancelAnimationFrame(runTimer);
+    running = false;
+    startBtn.disabled = false;
+    pTemp.disabled = false;
+    startBtn.textContent = '▶ Start';
+    elapsed = 0;
+    timerNum.textContent = '0.0 s';
+    liquidEl.setAttribute('opacity', 0);
+}
+
+function renderResults() {
+    if (runs.length === 0) {
+        resultsBody.innerHTML = '<tr class="empty"><td colspan="3" class="muted center">No runs yet — hit Start</td></tr>';
+        return;
+    }
+    resultsBody.innerHTML = runs.map(r => `
+        <tr>
+            <td>${r.temp}</td>
+            <td>${r.time.toFixed(1)}</td>
+            <td>${(1 / r.time).toFixed(3)}</td>
+        </tr>
+    `).join('');
+}
+
+pTemp.addEventListener('input', e => {
+    pTempVal.textContent = e.target.value + ' °C';
+});
+
+startBtn.addEventListener('click', startRun);
+resetExpBtn.addEventListener('click', resetRun);
+clearResults.addEventListener('click', () => {
+    runs = [];
+    renderResults();
+    renderDataPlot();
+});
+
+/* ====================================================
+   Data plot — temperature (x) vs 1/t (y)
+   ==================================================== */
+const dataPlot = document.getElementById('dataPlot');
+const dPlot = { x0: 60, y0: 270, w: 400, h: 220 };
+const tempMin = 20, tempMax = 60;
+const rateMax = 0.5;  // 1/t scale
+
+const tempToX = T => dPlot.x0 + (T - tempMin) * dPlot.w / (tempMax - tempMin);
+const rateToY = r => dPlot.y0 - (r / rateMax) * dPlot.h;
+
+function renderDataPlot() {
+    dataPlot.innerHTML = '';
+    // Title
+    const t = svgEl('text', { x: 250, y: 24, 'text-anchor': 'middle',
+        'font-size': 16, 'font-weight': 700, fill: '#2A2A2A' });
+    t.textContent = 'Rate (1/t) vs Temperature';
+    dataPlot.appendChild(t);
+    // Axes
+    dataPlot.appendChild(svgEl('line', { x1: dPlot.x0, y1: dPlot.y0, x2: dPlot.x0 + dPlot.w, y2: dPlot.y0,
+        stroke: '#5A5A5A', 'stroke-width': 2 }));
+    dataPlot.appendChild(svgEl('line', { x1: dPlot.x0, y1: dPlot.y0 - dPlot.h, x2: dPlot.x0, y2: dPlot.y0,
+        stroke: '#5A5A5A', 'stroke-width': 2 }));
+    // X ticks
+    for (let T = tempMin; T <= tempMax; T += 10) {
+        const x = tempToX(T);
+        dataPlot.appendChild(svgEl('line', { x1: x, x2: x, y1: dPlot.y0, y2: dPlot.y0 + 5,
+            stroke: '#5A5A5A', 'stroke-width': 2 }));
+        const lbl = svgEl('text', { x, y: dPlot.y0 + 18, 'text-anchor': 'middle',
+            'font-size': 11, fill: '#5A5A5A' });
+        lbl.textContent = T;
+        dataPlot.appendChild(lbl);
+    }
+    // Y ticks
+    for (let r = 0; r <= rateMax + 0.001; r += 0.1) {
+        const y = rateToY(r);
+        dataPlot.appendChild(svgEl('line', { x1: dPlot.x0 - 5, x2: dPlot.x0, y1: y, y2: y,
+            stroke: '#5A5A5A', 'stroke-width': 2 }));
+        const lbl = svgEl('text', { x: dPlot.x0 - 8, y: y + 4, 'text-anchor': 'end',
+            'font-size': 11, fill: '#5A5A5A' });
+        lbl.textContent = r.toFixed(1);
+        dataPlot.appendChild(lbl);
+    }
+    // Axis labels
+    const xl = svgEl('text', { x: dPlot.x0 + dPlot.w / 2, y: dPlot.y0 + 38, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': 700, fill: '#2A2A2A' });
+    xl.textContent = 'Temperature (°C)';
+    dataPlot.appendChild(xl);
+    const yl = svgEl('text', { x: 18, y: dPlot.y0 - dPlot.h/2, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': 700, fill: '#2A2A2A',
+        transform: `rotate(-90, 18, ${dPlot.y0 - dPlot.h/2})` });
+    yl.textContent = '1 / t  (s⁻¹)';
+    dataPlot.appendChild(yl);
+
+    // Plot points
+    if (runs.length === 0) {
+        const msg = svgEl('text', { x: 250, y: 150, 'text-anchor': 'middle',
+            'font-size': 14, fill: '#5A5A5A', 'font-style': 'italic' });
+        msg.textContent = '(empty — run an experiment to add a point)';
+        dataPlot.appendChild(msg);
+        return;
+    }
+
+    // Line connecting points (sorted by temperature)
+    const sorted = [...runs].sort((a, b) => a.temp - b.temp);
+    if (sorted.length > 1) {
+        let d = '';
+        sorted.forEach((r, i) => {
+            const x = tempToX(r.temp), y = rateToY(1 / r.time);
+            d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        });
+        dataPlot.appendChild(svgEl('path', { d, fill: 'none',
+            stroke: '#E53935', 'stroke-width': 3, opacity: 0.5 }));
+    }
+    // Dots
+    runs.forEach(r => {
+        const x = tempToX(r.temp), y = rateToY(Math.min(rateMax, 1 / r.time));
+        dataPlot.appendChild(svgEl('circle', { cx: x, cy: y, r: 8,
+            fill: '#E53935', stroke: 'white', 'stroke-width': 2 }));
+    });
+}
+renderDataPlot();
+</script>
+
+</body>
+</html>

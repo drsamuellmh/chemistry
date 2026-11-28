@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 — Reactions of Alkanes · Grade 10 IGCSE</title>
+<style>
+  :root { --navy: #1F3864; --blue: #2E75B6; --light-blue: #DEEBF7;
+    --bg: #F4F6FA; --card: #FFFFFF; --text: #1B2745; --muted: #5B6B85;
+    --success: #2E7D32; --error: #C62828; --warn: #E65100; --rule: #D6DEE9;
+    --shadow: 0 1px 3px rgba(20, 40, 80, 0.06), 0 4px 12px rgba(20, 40, 80, 0.06); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--navy); margin: 0 0 0.6em; }
+  h1 { font-size: 1.8rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; color: var(--blue); }
+  p { margin: 0 0 0.9em; }
+  sub { font-size: 0.78em; vertical-align: -0.2em; }
+  strong { color: var(--navy); }
+  .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--navy); color: #fff; padding: 22px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .sidebar .brand { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .sidebar .lesson-title { font-size: 1.05rem; font-weight: 700; margin: 8px 0 24px; line-height: 1.35; }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li { padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #d3dbeb;
+    margin-bottom: 2px; font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+  .nav-list li:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .nav-list li.active { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
+  .nav-list li.done .nav-dot { background: #79D281; border-color: #79D281; }
+  .nav-dot { width: 14px; height: 14px; border: 2px solid #6b7e9c; border-radius: 50%; flex-shrink: 0; }
+  .nav-list li.active .nav-dot { background: #fff; border-color: #fff; }
+  .progress-pill { margin-top: 18px; background: rgba(255,255,255,0.08); border-radius: 999px;
+    padding: 6px 12px; font-size: 0.78rem; display: inline-block; }
+  main { padding: 36px 48px 80px; max-width: 980px; }
+  .crumb { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px;
+    box-shadow: var(--shadow); margin-bottom: 18px; }
+  .info-card { background: var(--light-blue); border-left: 4px solid var(--blue); border-radius: 6px;
+    padding: 14px 18px; margin: 12px 0; }
+  .info-card .label { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
+  .warn-card { background: #FFF4E5; border-left: 4px solid var(--warn); border-radius: 6px; padding: 14px 18px; margin: 12px 0; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+  button.primary, button.ghost { border: none; padding: 10px 18px; border-radius: 6px;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+  button.primary { background: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--navy); }
+  button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  button.ghost:hover { background: var(--light-blue); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; font-size: 0.92rem; }
+  th { background: var(--light-blue); color: var(--navy); }
+
+  /* Equation display */
+  .equation {
+    background: #FAFCFF; border: 1px dashed var(--rule); border-radius: 6px;
+    padding: 10px 14px; font-size: 1.1rem; text-align: center; margin: 10px 0;
+    font-family: "SF Mono", Monaco, "Courier New", monospace;
+  }
+  .equation.live { background: var(--light-blue); border: 1px solid var(--blue); }
+  .equation strong { color: var(--blue); }
+
+  /* Combustion picker */
+  .alkane-picker {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0;
+  }
+  .alkane-picker button {
+    background: #fff; border: 1px solid var(--rule); border-radius: 6px;
+    padding: 8px 14px; cursor: pointer; font-size: 0.95rem;
+  }
+  .alkane-picker button:hover { border-color: var(--blue); background: #F5F8FD; }
+  .alkane-picker button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* Flame icon */
+  .flame-toggle {
+    display: flex; align-items: center; gap: 16px;
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 16px; margin: 12px 0;
+  }
+  .toggle-switch {
+    position: relative; width: 60px; height: 30px;
+    background: #cfd6e3; border-radius: 999px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-switch.on { background: var(--success); }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 24px; height: 24px; background: #fff;
+    border-radius: 50%; transition: transform 0.2s;
+  }
+  .toggle-switch.on::after { transform: translateX(30px); }
+
+  /* CO hazard simulator */
+  .hazard-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 16px; margin: 10px 0;
+  }
+  .hazard-bar {
+    width: 100%; height: 18px; background: #f0f3f8; border-radius: 8px;
+    overflow: hidden; margin: 6px 0;
+  }
+  .hazard-bar .fill {
+    height: 100%; background: linear-gradient(to right, #ffeb3b, #ff9800, #c62828);
+    border-radius: 8px; transition: width 0.4s;
+  }
+
+  /* Substitution reaction */
+  .rxn-stage {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 16px; margin: 10px 0; min-height: 200px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .rxn-stage svg { max-width: 100%; height: auto; }
+  .stage-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; justify-content: center; }
+  .stage-button {
+    background: #fff; border: 1px solid var(--rule); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer; font-size: 0.88rem;
+  }
+  .stage-button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .stage-button:hover { border-color: var(--blue); }
+  .stage-desc {
+    background: var(--light-blue); border-radius: 6px;
+    padding: 10px 14px; font-size: 0.95rem; min-height: 50px;
+  }
+
+  /* identify activity */
+  .id-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px;
+    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+    padding: 10px 14px; margin: 6px 0;
+    align-items: center;
+  }
+  .id-row .eq { font-family: "SF Mono", Monaco, monospace; }
+  .id-row select { padding: 6px 8px; border-radius: 4px; border: 1px solid var(--rule); }
+  .id-row .verdict { font-size: 0.82rem; font-weight: 700; }
+  .id-row .verdict.right { color: var(--success); }
+  .id-row .verdict.wrong { color: var(--error); }
+
+  /* Quiz */
+  .quiz-q { margin: 16px 0; padding: 18px 20px; background: #fff;
+    border: 1px solid var(--rule); border-radius: 10px; }
+  .quiz-q .q-num { font-weight: 700; color: var(--blue); margin-bottom: 4px; font-size: 0.85rem; }
+  .quiz-q .q-text { font-weight: 600; margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option { padding: 10px 14px; border: 1px solid var(--rule); border-radius: 6px;
+    cursor: pointer; background: #fff; transition: background 0.15s, border-color 0.15s; }
+  .option:hover:not(.locked) { background: #F5F8FD; border-color: var(--blue); }
+  .option.selected { border-color: var(--blue); background: #EAF2FA; }
+  .option.correct { border-color: var(--success); background: #E8F5E9; color: #1B5E20; font-weight: 600; }
+  .option.wrong { border-color: var(--error); background: #FFEBEE; color: var(--error); }
+  .option.locked { cursor: default; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 6px; font-size: 0.94rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.right { background: #E8F5E9; color: #1B5E20; }
+  .feedback.wrong { background: #FFEBEE; color: var(--error); }
+  .score-box { background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 22px; text-align: center; margin: 16px 0; }
+  .score-box .big { font-size: 2.6rem; font-weight: 700; }
+
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: relative; padding: 12px 14px; }
+    .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-list li { padding: 6px 10px; font-size: 0.82rem; }
+    .nav-list li .nav-dot { display: none; }
+    main { padding: 18px; }
+    .id-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Grade 10 IGCSE Chemistry</div>
+  <div class="lesson-title">Lesson 4<br><span style="font-weight:400;opacity:0.85">Reactions of Alkanes</span></div>
+  <ul class="nav-list" id="navList">
+    <li data-target="s-welcome" class="active"><span class="nav-dot"></span>Welcome</li>
+    <li data-target="s-unreactive"><span class="nav-dot"></span>Why unreactive?</li>
+    <li data-target="s-combust"><span class="nav-dot"></span>Complete combustion</li>
+    <li data-target="s-incomplete"><span class="nav-dot"></span>Incomplete combustion</li>
+    <li data-target="s-substitution"><span class="nav-dot"></span>Substitution</li>
+    <li data-target="s-identify"><span class="nav-dot"></span>Identify the reaction</li>
+    <li data-target="s-quiz"><span class="nav-dot"></span>Quiz</li>
+  </ul>
+  <div class="progress-pill" id="progressPill">Section 1 of 7</div>
+</aside>
+
+<main>
+
+<section class="section active" id="s-welcome">
+  <div class="crumb">Lesson 4 · Section 1</div>
+  <h1>Reactions of Alkanes</h1>
+  <p>Alkanes only do <strong>two reactions</strong> at this level — combustion and substitution. They are otherwise stubbornly unreactive, which is why we can store petrol next to water without anything happening.</p>
+  <p>You'll learn:</p>
+  <ul>
+    <li>why alkanes are so unreactive</li>
+    <li>how to write balanced equations for <em>complete</em> and <em>incomplete</em> combustion</li>
+    <li>why carbon monoxide is so dangerous</li>
+    <li>how substitution with halogens works, and why it needs UV light</li>
+    <li>how to identify a reaction from its equation</li>
+  </ul>
+  <div class="nav-buttons"><div></div><button class="primary" data-nav-next>Start lesson →</button></div>
+</section>
+
+<section class="section" id="s-unreactive">
+  <div class="crumb">Section 2</div>
+  <h1>Why alkanes are unreactive</h1>
+  <p>Alkanes only contain <strong>C–C and C–H single bonds</strong>. These bonds are:</p>
+  <ul>
+    <li><strong>Strong</strong> — large bond energies, so they need a lot of energy to break.</li>
+    <li><strong>Non-polar</strong> — carbon and hydrogen have almost the same electronegativity, so the bond has very little partial charge to attract acids, bases or polar reagents.</li>
+    <li><strong>No functional group</strong> — there's no "reactive bit" of the molecule for chemicals to attack.</li>
+  </ul>
+  <div class="info-card">
+    <div class="label">Two reactions only</div>
+    The two reactions alkanes <strong>do</strong> undergo are <strong>combustion</strong> (with oxygen, lots of energy released) and <strong>substitution</strong> with halogens (needs UV light to even get going).
+  </div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-combust">
+  <div class="crumb">Section 3 · interactive</div>
+  <h1>Complete combustion</h1>
+  <p>When there is <strong>plenty of oxygen</strong>, an alkane burns completely to give <strong>carbon dioxide and water</strong>:</p>
+  <div class="equation">
+    alkane + excess O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O
+  </div>
+
+  <div class="card">
+    <h3>Pick an alkane to see its balanced equation</h3>
+    <div class="alkane-picker" id="alkanePicker"></div>
+    <div class="equation live" id="combustEq">choose an alkane above</div>
+    <div id="combustExplain" style="color:var(--muted);font-size:0.92rem"></div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">General formula</div>
+    For any alkane C<sub>n</sub>H<sub>2n+2</sub>:<br>
+    <strong>C<sub>n</sub>H<sub>2n+2</sub> + (3n+1)/2 O<sub>2</sub> → n CO<sub>2</sub> + (n+1) H<sub>2</sub>O</strong>
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-incomplete">
+  <div class="crumb">Section 4 · interactive</div>
+  <h1>Incomplete combustion &amp; the CO hazard</h1>
+  <p>When the oxygen supply is <strong>limited</strong> (a poorly ventilated heater, a car engine, a Bunsen burner with the air-hole closed), the alkane does <strong>not</strong> fully oxidise. The products can include:</p>
+  <ul>
+    <li><strong>Carbon monoxide (CO)</strong> — toxic, colourless, odourless gas</li>
+    <li><strong>Carbon (soot)</strong> — solid black smoke</li>
+    <li><strong>Water (H<sub>2</sub>O)</strong> — still produced</li>
+  </ul>
+
+  <div class="card">
+    <h3>Try it — adjust the air supply</h3>
+    <div class="flame-toggle">
+      <span style="font-weight:600">Air supply:</span>
+      <div class="toggle-switch on" id="airToggle"></div>
+      <span id="airLabel" style="font-weight:700;color:var(--success)">Plenty of air</span>
+    </div>
+    <div class="equation live" id="airEq"></div>
+    <div id="airDesc" style="color:var(--muted);font-size:0.92rem;margin-top:8px"></div>
+  </div>
+
+  <div class="warn-card">
+    <div style="font-weight:700;color:var(--warn);margin-bottom:4px">Why CO is dangerous</div>
+    Carbon monoxide is <strong>odourless and colourless</strong>, so victims do not notice it. It binds to <strong>haemoglobin</strong> in the blood far more strongly than oxygen does, preventing the blood from carrying oxygen. Symptoms range from headaches to unconsciousness and death.
+    <div class="hazard-bar"><div class="fill" style="width:35%"></div></div>
+    <div style="font-size:0.85rem;color:var(--muted)">Why it matters: every winter people die from faulty gas heaters, blocked chimneys and running engines indoors. Always install a CO alarm and service gas appliances annually.</div>
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-substitution">
+  <div class="crumb">Section 5 · interactive</div>
+  <h1>Substitution with halogens</h1>
+  <p>The second reaction alkanes undergo is <strong>substitution</strong>: a hydrogen atom is <strong>replaced</strong> by a halogen atom (Cl, Br).</p>
+  <p>The reaction needs <strong>ultraviolet (UV) light</strong> — sunlight is enough. Without UV, no reaction.</p>
+
+  <div class="card">
+    <h3>The reaction in stages</h3>
+    <div class="rxn-stage">
+      <div class="stage-buttons" id="stageButtons">
+        <button class="stage-button active" data-stage="0">1. Reactants</button>
+        <button class="stage-button" data-stage="1">2. UV breaks Cl–Cl</button>
+        <button class="stage-button" data-stage="2">3. Cl swaps an H</button>
+        <button class="stage-button" data-stage="3">4. Products</button>
+      </div>
+      <div id="rxnSvgWrap" style="width:100%;display:flex;justify-content:center"></div>
+      <div class="stage-desc" id="stageDesc">Click any stage button above.</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="label">Overall equation (methane + chlorine)</div>
+    <div class="equation" style="margin:6px 0 4px">CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl   (UV light)</div>
+    The product is <strong>chloromethane</strong>. Note: the H in HCl came from the methane — one H is replaced by Cl.
+  </div>
+
+  <div class="info-card">
+    <div class="label">Further substitution</div>
+    With excess chlorine, more substitution can take place:
+    <ul style="margin:6px 0">
+      <li>CH<sub>3</sub>Cl + Cl<sub>2</sub> → CH<sub>2</sub>Cl<sub>2</sub> + HCl   (dichloromethane)</li>
+      <li>CH<sub>2</sub>Cl<sub>2</sub> + Cl<sub>2</sub> → CHCl<sub>3</sub> + HCl   (trichloromethane)</li>
+      <li>CHCl<sub>3</sub> + Cl<sub>2</sub> → CCl<sub>4</sub> + HCl   (tetrachloromethane)</li>
+    </ul>
+  </div>
+
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Next →</button></div>
+</section>
+
+<section class="section" id="s-identify">
+  <div class="crumb">Section 6 · interactive</div>
+  <h1>Identify the reaction type</h1>
+  <p>For each equation below, decide whether it shows <strong>complete combustion</strong>, <strong>incomplete combustion</strong>, or <strong>substitution</strong>. Use the dropdown.</p>
+  <div id="idBlock"></div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><button class="primary" data-nav-next>Take the quiz →</button></div>
+</section>
+
+<section class="section" id="s-quiz">
+  <div class="crumb">Section 7 · quiz</div>
+  <h1>Check your understanding</h1>
+  <div id="quizContainer"></div>
+  <div class="score-box" id="scoreBox" style="display:none">
+    <div class="big"><span id="scoreNum">0</span> / 10</div>
+    <div id="scoreMsg" style="margin-top:8px;opacity:0.85"></div>
+    <button class="ghost" style="margin-top:12px;background:#fff" onclick="resetQuiz()">Try again</button>
+  </div>
+  <div style="text-align:center;margin-top:12px"><button class="primary" id="submitQuiz">Submit quiz</button></div>
+  <div class="nav-buttons"><button class="ghost" data-nav-prev>← Back</button><div></div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// ============== NAV ==============
+const navList = document.getElementById('navList');
+const sections = Array.from(document.querySelectorAll('.section'));
+const progressPill = document.getElementById('progressPill');
+function gotoSection(id) {
+  sections.forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const items = Array.from(navList.children);
+  items.forEach(li => li.classList.remove('active'));
+  const idx = items.findIndex(li => li.dataset.target === id);
+  if (idx >= 0) {
+    items[idx].classList.add('active');
+    for (let i = 0; i < idx; i++) items[i].classList.add('done');
+    progressPill.textContent = `Section ${idx + 1} of ${sections.length}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+navList.addEventListener('click', e => { const li = e.target.closest('li'); if (li) gotoSection(li.dataset.target); });
+document.querySelectorAll('[data-nav-next]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx < sections.length - 1) gotoSection(sections[idx + 1].id);
+}));
+document.querySelectorAll('[data-nav-prev]').forEach(b => b.addEventListener('click', () => {
+  const cur = document.querySelector('.section.active');
+  const idx = sections.indexOf(cur);
+  if (idx > 0) gotoSection(sections[idx - 1].id);
+}));
+
+// ============== COMBUSTION PICKER ==============
+const ALKANE_RXN = [
+  { name: 'methane',  formula: 'CH<sub>4</sub>',  eq: 'CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O',
+    note: 'Methane needs 2 O₂ → 1 CO₂ + 2 H₂O. This is the main reaction in a gas cooker.' },
+  { name: 'ethane',   formula: 'C<sub>2</sub>H<sub>6</sub>', eq: '2 C<sub>2</sub>H<sub>6</sub> + 7 O<sub>2</sub> → 4 CO<sub>2</sub> + 6 H<sub>2</sub>O',
+    note: 'Tip: doubling the ethane lets the equation balance with whole numbers.' },
+  { name: 'propane',  formula: 'C<sub>3</sub>H<sub>8</sub>', eq: 'C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O',
+    note: 'Propane is the fuel in bottled "LPG" and many barbecues.' },
+  { name: 'butane',   formula: 'C<sub>4</sub>H<sub>10</sub>', eq: '2 C<sub>4</sub>H<sub>10</sub> + 13 O<sub>2</sub> → 8 CO<sub>2</sub> + 10 H<sub>2</sub>O',
+    note: 'Butane is the fuel in lighters. Notice the 13 — odd numbers of O₂ are why we doubled the alkane.' },
+  { name: 'pentane',  formula: 'C<sub>5</sub>H<sub>12</sub>', eq: 'C<sub>5</sub>H<sub>12</sub> + 8 O<sub>2</sub> → 5 CO<sub>2</sub> + 6 H<sub>2</sub>O',
+    note: 'Pentane is a liquid at room temperature.' },
+  { name: 'octane',   formula: 'C<sub>8</sub>H<sub>18</sub>', eq: '2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O',
+    note: 'Octane is the main component of petrol — this is what happens in a car engine on a good day.' },
+];
+const picker = document.getElementById('alkanePicker');
+const combustEq = document.getElementById('combustEq');
+const combustExplain = document.getElementById('combustExplain');
+ALKANE_RXN.forEach((a, i) => {
+  const b = document.createElement('button');
+  b.textContent = a.name;
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.alkane-picker button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    combustEq.innerHTML = a.eq;
+    combustExplain.innerHTML = a.note;
+  });
+  picker.appendChild(b);
+});
+picker.firstElementChild.click();
+
+// ============== AIR SUPPLY TOGGLE ==============
+const airToggle = document.getElementById('airToggle');
+const airLabel = document.getElementById('airLabel');
+const airEq = document.getElementById('airEq');
+const airDesc = document.getElementById('airDesc');
+let airOn = true;
+function updateAir() {
+  if (airOn) {
+    airToggle.classList.add('on');
+    airLabel.textContent = 'Plenty of air (complete combustion)';
+    airLabel.style.color = 'var(--success)';
+    airEq.innerHTML = 'CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O';
+    airDesc.innerHTML = 'Products are <strong>carbon dioxide</strong> and <strong>water</strong> only. The flame is clean and blue, lots of energy released.';
+  } else {
+    airToggle.classList.remove('on');
+    airLabel.textContent = 'Limited air (incomplete combustion)';
+    airLabel.style.color = 'var(--error)';
+    airEq.innerHTML = '2 CH<sub>4</sub> + 3 O<sub>2</sub> → 2 <strong style="color:#C62828">CO</strong> + 4 H<sub>2</sub>O   <span style="color:var(--muted)">(also possible: CH<sub>4</sub> + O<sub>2</sub> → C + 2 H<sub>2</sub>O)</span>';
+    airDesc.innerHTML = 'Products may include <strong style="color:var(--error)">carbon monoxide</strong>, <strong>soot</strong> (carbon) and water. Flame is yellow and smoky; less energy released; CO is toxic.';
+  }
+}
+airToggle.addEventListener('click', () => { airOn = !airOn; updateAir(); });
+updateAir();
+
+// ============== SUBSTITUTION REACTION ==============
+const stageButtons = document.getElementById('stageButtons');
+const stageDesc = document.getElementById('stageDesc');
+const rxnSvgWrap = document.getElementById('rxnSvgWrap');
+
+function buildStageSvg(stage) {
+  rxnSvgWrap.innerHTML = '';
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 560 180');
+  svg.setAttribute('width', '100%');
+  svg.style.maxWidth = '560px';
+
+  function atom(x, y, label, fill, r) {
+    r = r || 14;
+    const c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('fill', fill);
+    svg.appendChild(c);
+    const t = document.createElementNS(SVG_NS, 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y + 5);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#fff');
+    t.setAttribute('font-size', '12'); t.setAttribute('font-weight', '700');
+    t.textContent = label;
+    svg.appendChild(t);
+  }
+  function bond(x1, y1, x2, y2, color, w) {
+    const l = document.createElementNS(SVG_NS, 'line');
+    l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+    l.setAttribute('stroke', color); l.setAttribute('stroke-width', w || 2);
+    svg.appendChild(l);
+  }
+  function label(x, y, t, fill, weight) {
+    const txt = document.createElementNS(SVG_NS, 'text');
+    txt.setAttribute('x', x); txt.setAttribute('y', y);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('fill', fill || '#1B2745'); txt.setAttribute('font-size', '13');
+    if (weight) txt.setAttribute('font-weight', weight);
+    txt.textContent = t;
+    svg.appendChild(txt);
+  }
+
+  // CH4 always on left, Cl2 on right
+  if (stage === 0) {
+    // reactants: CH4 + Cl2
+    // methane
+    atom(80, 90, 'C', '#1F3864', 16);
+    bond(80, 74, 80, 50, '#5B6B85'); atom(80, 40, 'H', '#2E75B6', 10);
+    bond(80, 106, 80, 130, '#5B6B85'); atom(80, 140, 'H', '#2E75B6', 10);
+    bond(64, 90, 40, 90, '#5B6B85'); atom(30, 90, 'H', '#2E75B6', 10);
+    bond(96, 90, 120, 90, '#5B6B85'); atom(130, 90, 'H', '#2E75B6', 10);
+    label(80, 170, 'methane (CH₄)', '#1B2745', '600');
+    // plus
+    label(220, 95, '+', '#5B6B85', '700');
+    // Cl2
+    atom(290, 90, 'Cl', '#2E7D32', 16);
+    bond(306, 90, 354, 90, '#5B6B85');
+    atom(370, 90, 'Cl', '#2E7D32', 16);
+    label(330, 170, 'chlorine (Cl₂)', '#1B2745', '600');
+    // hv (UV)
+    label(490, 95, 'UV light', '#E65100', '700');
+    const sun = document.createElementNS(SVG_NS, 'circle');
+    sun.setAttribute('cx', 490); sun.setAttribute('cy', 70); sun.setAttribute('r', 10);
+    sun.setAttribute('fill', '#FFD600'); sun.setAttribute('stroke', '#E65100'); sun.setAttribute('stroke-width', 2);
+    svg.appendChild(sun);
+    stageDesc.innerHTML = '<strong>Reactants:</strong> a methane molecule and a chlorine molecule. UV light is needed to start the reaction.';
+  } else if (stage === 1) {
+    // UV breaks Cl-Cl into two Cl radicals
+    atom(80, 90, 'C', '#1F3864', 16);
+    bond(80, 74, 80, 50, '#5B6B85'); atom(80, 40, 'H', '#2E75B6', 10);
+    bond(80, 106, 80, 130, '#5B6B85'); atom(80, 140, 'H', '#2E75B6', 10);
+    bond(64, 90, 40, 90, '#5B6B85'); atom(30, 90, 'H', '#2E75B6', 10);
+    bond(96, 90, 120, 90, '#5B6B85'); atom(130, 90, 'H', '#2E75B6', 10);
+    label(80, 170, 'methane', '#1B2745', '600');
+
+    // 2 Cl atoms separated
+    atom(280, 90, 'Cl', '#2E7D32', 16); label(280, 60, 'Cl·', '#E65100', '700');
+    atom(390, 90, 'Cl', '#2E7D32', 16); label(390, 60, 'Cl·', '#E65100', '700');
+    // dashed line between them
+    const dashed = document.createElementNS(SVG_NS, 'line');
+    dashed.setAttribute('x1', 296); dashed.setAttribute('y1', 90); dashed.setAttribute('x2', 374); dashed.setAttribute('y2', 90);
+    dashed.setAttribute('stroke', '#C62828'); dashed.setAttribute('stroke-width', 2);
+    dashed.setAttribute('stroke-dasharray', '6 4'); svg.appendChild(dashed);
+    label(335, 75, 'broken', '#C62828', '700');
+    // UV
+    label(490, 95, 'UV ↯', '#E65100', '700');
+    stageDesc.innerHTML = '<strong>UV light breaks the Cl–Cl bond</strong>, giving two highly reactive chlorine atoms (Cl·) called "free radicals". One unpaired electron each.';
+  } else if (stage === 2) {
+    // Cl swapping an H
+    atom(80, 90, 'C', '#1F3864', 16);
+    bond(80, 74, 80, 50, '#5B6B85'); atom(80, 40, 'H', '#2E75B6', 10);
+    bond(80, 106, 80, 130, '#5B6B85'); atom(80, 140, 'H', '#2E75B6', 10);
+    bond(64, 90, 40, 90, '#5B6B85'); atom(30, 90, 'H', '#2E75B6', 10);
+    bond(96, 90, 130, 90, '#FFB74D', 3); // bond to leaving H highlighted
+    atom(140, 90, 'H', '#E65100', 11);
+    // incoming Cl arrow
+    const arrow = document.createElementNS(SVG_NS, 'path');
+    arrow.setAttribute('d', 'M 230 90 Q 200 60 175 80');
+    arrow.setAttribute('stroke', '#E65100'); arrow.setAttribute('stroke-width', 2); arrow.setAttribute('fill', 'none'); arrow.setAttribute('marker-end', 'url(#arr)');
+    // define arrow marker
+    let defs = svg.querySelector('defs');
+    if (!defs) { defs = document.createElementNS(SVG_NS, 'defs'); svg.appendChild(defs); }
+    const mk = document.createElementNS(SVG_NS, 'marker');
+    mk.setAttribute('id', 'arr'); mk.setAttribute('viewBox','0 0 10 10'); mk.setAttribute('refX', 8); mk.setAttribute('refY', 5);
+    mk.setAttribute('markerWidth', 6); mk.setAttribute('markerHeight', 6); mk.setAttribute('orient', 'auto');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M 0 0 L 10 5 L 0 10 z'); path.setAttribute('fill', '#E65100');
+    mk.appendChild(path); defs.appendChild(mk);
+    svg.appendChild(arrow);
+    atom(250, 90, 'Cl', '#2E7D32', 16); label(250, 60, 'Cl·', '#E65100', '700');
+    label(170, 165, 'H is being replaced by Cl', '#E65100', '700');
+    stageDesc.innerHTML = 'A Cl· radical <strong>removes a hydrogen atom</strong> from methane to make HCl, leaving a CH<sub>3</sub>· radical that then grabs another Cl·.';
+  } else {
+    // products
+    atom(80, 90, 'C', '#1F3864', 16);
+    bond(80, 74, 80, 50, '#5B6B85'); atom(80, 40, 'H', '#2E75B6', 10);
+    bond(80, 106, 80, 130, '#5B6B85'); atom(80, 140, 'H', '#2E75B6', 10);
+    bond(64, 90, 40, 90, '#5B6B85'); atom(30, 90, 'H', '#2E75B6', 10);
+    bond(96, 90, 124, 90, '#5B6B85'); atom(140, 90, 'Cl', '#2E7D32', 12); // Cl smaller
+    label(85, 170, 'chloromethane (CH₃Cl)', '#1F3864', '700');
+
+    label(260, 95, '+', '#5B6B85', '700');
+
+    atom(330, 90, 'H', '#2E75B6', 12);
+    bond(346, 90, 374, 90, '#5B6B85');
+    atom(390, 90, 'Cl', '#2E7D32', 12);
+    label(360, 170, 'hydrogen chloride (HCl)', '#1F3864', '700');
+    stageDesc.innerHTML = '<strong>Products: chloromethane (CH<sub>3</sub>Cl) + hydrogen chloride (HCl).</strong> One H on methane has been substituted by one Cl.';
+  }
+  rxnSvgWrap.appendChild(svg);
+}
+stageButtons.addEventListener('click', e => {
+  const b = e.target.closest('.stage-button');
+  if (!b) return;
+  document.querySelectorAll('.stage-button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  buildStageSvg(parseInt(b.dataset.stage));
+});
+buildStageSvg(0);
+
+// ============== IDENTIFY THE REACTION ==============
+const ID_ITEMS = [
+  { eq: 'CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O', correct: 'complete' },
+  { eq: 'CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl   (UV)', correct: 'substitution' },
+  { eq: '2 C<sub>2</sub>H<sub>6</sub> + 7 O<sub>2</sub> → 4 CO<sub>2</sub> + 6 H<sub>2</sub>O', correct: 'complete' },
+  { eq: '2 CH<sub>4</sub> + 3 O<sub>2</sub> → 2 CO + 4 H<sub>2</sub>O', correct: 'incomplete' },
+  { eq: 'C<sub>2</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Br + HBr   (UV)', correct: 'substitution' },
+  { eq: 'C<sub>3</sub>H<sub>8</sub> + 2 O<sub>2</sub> → 3 C + 4 H<sub>2</sub>O', correct: 'incomplete' },
+];
+const idBlock = document.getElementById('idBlock');
+ID_ITEMS.forEach((it, i) => {
+  const row = document.createElement('div');
+  row.className = 'id-row';
+  row.innerHTML = `
+    <div class="eq">${it.eq}</div>
+    <select>
+      <option value="">— select —</option>
+      <option value="complete">Complete combustion</option>
+      <option value="incomplete">Incomplete combustion</option>
+      <option value="substitution">Substitution</option>
+    </select>
+    <div class="verdict"></div>`;
+  const sel = row.querySelector('select');
+  const verdict = row.querySelector('.verdict');
+  sel.addEventListener('change', () => {
+    if (sel.value === '') { verdict.textContent = ''; return; }
+    if (sel.value === it.correct) {
+      verdict.classList.remove('wrong'); verdict.classList.add('right'); verdict.textContent = '✓ Correct';
+    } else {
+      verdict.classList.remove('right'); verdict.classList.add('wrong'); verdict.textContent = '✗ Try again';
+    }
+  });
+  idBlock.appendChild(row);
+});
+
+// ============== QUIZ ==============
+const QUIZ = [
+  { q: 'Why are alkanes generally unreactive?',
+    options: ['They contain a C=C double bond','They have only strong, non-polar C–C and C–H single bonds and no functional group','They contain too much oxygen','They are too small'],
+    correct: 1, why: 'Alkanes have only strong, non-polar single bonds and no functional group — nothing for reagents to attack.' },
+  { q: 'Complete combustion of methane produces:',
+    options: ['CO + H<sub>2</sub>O', 'CO<sub>2</sub> + H<sub>2</sub>O', 'C + H<sub>2</sub>O', 'CO<sub>2</sub> + H<sub>2</sub>'],
+    correct: 1, why: 'With excess O₂: CH₄ + 2 O₂ → CO₂ + 2 H₂O.' },
+  { q: 'Balance the complete combustion of propane: C<sub>3</sub>H<sub>8</sub> + __ O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O',
+    options: ['3','4','5','6'], correct: 2, why: '3×CO₂ needs 6 O atoms; 4×H₂O needs 4 O atoms — total 10 → 5 O₂.' },
+  { q: 'Incomplete combustion can produce carbon monoxide. Why is CO so dangerous?',
+    options: ['It is highly flammable','It is colourless, odourless and binds strongly to haemoglobin','It dissolves bones','It is radioactive'],
+    correct: 1, why: 'You cannot see or smell it, and it stops the blood from carrying oxygen.' },
+  { q: 'A Bunsen burner with the air-hole CLOSED gives a yellow smoky flame. Which best explains the soot deposited?',
+    options: ['Excess oxygen','Insufficient oxygen leads to incomplete combustion producing carbon','The gas contains oxygen','Too much heat'],
+    correct: 1, why: 'Limited O₂ → incomplete combustion → solid carbon (soot) and possibly CO.' },
+  { q: 'Which is the substitution reaction of an alkane?',
+    options: ['CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O', 'CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl', 'C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub>', 'NaCl + H<sub>2</sub>O → ...'],
+    correct: 1, why: 'A hydrogen atom of CH₄ is replaced by a chlorine atom. The C₂H₄ + Br₂ option is addition, not substitution.' },
+  { q: 'What condition is needed for the substitution reaction of an alkane with chlorine?',
+    options: ['Acid catalyst','UV light (or sunlight)','High pressure','Liquid water'],
+    correct: 1, why: 'UV light breaks Cl–Cl to start the reaction. Without UV, no reaction.' },
+  { q: 'In excess chlorine, methane is eventually converted to:',
+    options: ['CH<sub>3</sub>Cl only', 'CH<sub>4</sub>Cl<sub>4</sub>', 'CCl<sub>4</sub>', 'No reaction'],
+    correct: 2, why: 'Excess Cl₂ substitutes all four hydrogens in turn → CH₃Cl → CH₂Cl₂ → CHCl₃ → CCl₄.' },
+  { q: 'Why does bromine water stay orange when you add it to hexane in the dark?',
+    options: ['Hexane is too cold','Hexane has no C=C and substitution is very slow without UV','Bromine water reacts with the water','Hexane evaporates before reacting'],
+    correct: 1, why: 'Alkanes are very unreactive — substitution only happens with UV light. (Compare with alkenes in lesson 5!)' },
+  { q: 'Which observation indicates INCOMPLETE combustion?',
+    options: ['Clean blue flame','Lots of energy released','Yellow smoky flame producing black soot','No flame at all'],
+    correct: 2, why: 'A yellow smoky flame producing soot tells you the alkane is not fully oxidising — insufficient oxygen.' },
+];
+
+const quizContainer = document.getElementById('quizContainer');
+const userAnswers = QUIZ.map(() => null);
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  QUIZ.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${QUIZ.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options"></div>
+      <div class="feedback"></div>`;
+    const opts = card.querySelector('.options');
+    q.options.forEach((o, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'option'; btn.innerHTML = o;
+      btn.addEventListener('click', () => selectOption(i, j, card));
+      opts.appendChild(btn);
+    });
+    quizContainer.appendChild(card);
+  });
+}
+function selectOption(qi, oi, card) {
+  if (card.dataset.locked === 'true') return;
+  userAnswers[qi] = oi;
+  card.querySelectorAll('.option').forEach((b, idx) => b.classList.toggle('selected', idx === oi));
+}
+function submitQuiz() {
+  let score = 0;
+  document.querySelectorAll('.quiz-q').forEach((card, i) => {
+    card.dataset.locked = 'true';
+    const opts = card.querySelectorAll('.option');
+    const correct = QUIZ[i].correct, chosen = userAnswers[i];
+    opts.forEach((b, j) => {
+      b.classList.add('locked'); b.classList.remove('selected');
+      if (j === correct) b.classList.add('correct');
+      else if (j === chosen) b.classList.add('wrong');
+    });
+    const fb = card.querySelector('.feedback');
+    if (chosen === correct) { score++; fb.classList.add('show','right'); fb.innerHTML = '<strong>Correct.</strong> ' + QUIZ[i].why; }
+    else if (chosen === null) { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not attempted.</strong> ' + QUIZ[i].why; }
+    else { fb.classList.add('show','wrong'); fb.innerHTML = '<strong>Not quite.</strong> ' + QUIZ[i].why; }
+  });
+  document.getElementById('scoreBox').style.display = 'block';
+  document.getElementById('scoreNum').textContent = score;
+  let msg = '';
+  if (score === 10) msg = 'Perfect — you can balance combustion equations and identify reaction types.';
+  else if (score >= 8) msg = 'Strong understanding. Review any you missed.';
+  else if (score >= 6) msg = 'Solid. Look back at the worked equations for the ones you missed.';
+  else msg = 'Re-read the combustion and substitution sections before retrying.';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('submitQuiz').disabled = true;
+}
+function resetQuiz() {
+  for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+  document.getElementById('scoreBox').style.display = 'none';
+  document.getElementById('submitQuiz').disabled = false;
+  renderQuiz();
+}
+document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+renderQuiz();
+</script>
+</body>
+</html>

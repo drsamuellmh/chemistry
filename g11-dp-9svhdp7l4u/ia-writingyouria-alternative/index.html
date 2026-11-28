@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Chemistry IA: Alternative Investigation Types</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --s: #ffffff;
+  --s2: #f7f5f0;
+  --bdr: #e0dbd2;
+  --bdr-lt: #eeebe4;
+  --tx: #2b2924;
+  --bd: #3d3a33;
+  --mu: #7a756b;
+  --ac: #1b6b42;
+  --ac-s: #e4f0e9;
+  --ac-d: #134e30;
+  --bl: #2c5f8a;
+  --bl-bg: #edf3f8;
+  --or: #b8700a;
+  --or-bg: #fdf5e8;
+  --rd: #9e3a3a;
+  --rd-bg: #fdf0f0;
+  --pu: #5c4b8a;
+  --pu-bg: #f0edf6;
+  --yw-bg: #fff8e1;
+  --yw-bd: #e6d490;
+  --r: 10px;
+  --sh: 0 1px 3px rgba(0,0,0,0.05);
+  --sh-md: 0 4px 16px rgba(0,0,0,0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--bd);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  body { background: #fff; font-size: 9pt; line-height: 1.4; }
+  .top-bar { display: none !important; }
+  .content { max-width: 100%; padding: 0; }
+  .card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .card.collapsed .card-body { display: block !important; }
+  .type-selector { display: none !important; }
+}
+
+/* TOP BAR */
+.top-bar {
+  background: #1a3a4a;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.tb-in {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tb-l { display: flex; align-items: center; gap: 10px; }
+.tb-ico {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+}
+.tb-ico svg { width: 16px; height: 16px; }
+.top-bar h1 { font-size: 0.9rem; font-weight: 700; }
+.top-bar .sub { font-size: 0.72rem; opacity: 0.7; }
+.tb-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1);
+  color: #fff; cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  transition: 0.15s;
+}
+.tb-btn:hover { background: rgba(255,255,255,0.2); }
+.tb-btn svg { width: 14px; height: 14px; }
+
+/* CONTENT */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+}
+
+.hero {
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--bdr);
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.85rem; font-weight: 700;
+  color: var(--tx); letter-spacing: -0.03em;
+  line-height: 1.2; margin-bottom: 8px;
+}
+.hero p { font-size: 0.92rem; color: var(--mu); max-width: 720px; }
+.hero-tags { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-tag {
+  font-size: 0.73rem; font-weight: 600;
+  padding: 5px 12px; border-radius: 20px;
+  background: var(--ac-s); color: var(--ac-d);
+}
+
+/* TYPE SELECTOR */
+.type-selector {
+  background: var(--s);
+  border: 2px solid var(--ac);
+  border-radius: 14px;
+  padding: 26px 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--sh-md);
+}
+.type-selector h2 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--ac-d); margin-bottom: 6px;
+}
+.type-selector .hint {
+  font-size: 0.82rem; color: var(--mu); margin-bottom: 16px;
+}
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 700px) { .type-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .type-grid { grid-template-columns: 1fr; } }
+
+.type-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--bdr);
+  background: var(--s);
+  color: var(--bd);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+  line-height: 1.35;
+}
+.type-btn:hover { border-color: var(--ac); color: var(--ac); background: var(--ac-s); }
+.type-btn.active {
+  background: var(--ac);
+  color: #fff;
+  border-color: var(--ac);
+  box-shadow: 0 2px 8px rgba(27,107,66,0.25);
+}
+.type-btn .type-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+.type-btn .type-label { display: block; }
+.type-btn .type-desc {
+  display: block; font-size: 0.7rem; font-weight: 400;
+  opacity: 0.75; margin-top: 2px;
+}
+.type-btn.active .type-desc { opacity: 0.9; }
+
+/* INTRO BOX */
+.intro-box {
+  background: var(--bl-bg);
+  border: 1px solid #b3c9dc;
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.intro-box .lbl {
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--bl); margin-bottom: 5px;
+}
+
+/* CARDS */
+.card {
+  background: var(--s);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r);
+  margin-bottom: 20px;
+  box-shadow: var(--sh);
+  overflow: hidden;
+}
+.card-hdr {
+  padding: 16px 22px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--bdr-lt);
+  transition: 0.12s;
+}
+.card-hdr:hover { background: #fdfcf9; }
+.ci {
+  width: 36px; height: 36px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1.05rem; font-weight: 700;
+  font-family: 'Newsreader', serif;
+}
+.ci-a { background: var(--ac-s); color: var(--ac-d); }
+.ci-b { background: var(--bl-bg); color: var(--bl); }
+.ci-c { background: var(--pu-bg); color: var(--pu); }
+.ci-d { background: var(--or-bg); color: var(--or); }
+.ci-g { background: var(--s2); color: var(--mu); }
+
+.ct-g { flex: 1; }
+.ct { font-family: 'Newsreader', serif; font-size: 1.1rem; font-weight: 700; color: var(--tx); }
+.cs { font-size: 0.76rem; color: var(--mu); margin-top: 1px; }
+.crit-badge {
+  font-size: 0.68rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 5px;
+  flex-shrink: 0;
+}
+.crit-a { background: var(--ac-s); color: var(--ac-d); }
+.crit-b { background: var(--bl-bg); color: var(--bl); }
+.crit-c { background: var(--pu-bg); color: var(--pu); }
+.crit-d { background: var(--or-bg); color: var(--or); }
+.crit-gen { background: var(--s2); color: var(--mu); }
+
+.chv {
+  width: 18px; height: 18px;
+  color: var(--mu);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.card.collapsed .chv { transform: rotate(-90deg); }
+.card.collapsed .card-body { display: none; }
+.card-body { padding: 22px; }
+
+/* SECTION CONTENT */
+h3.sec {
+  font-family: 'Newsreader', serif;
+  font-size: 1.02rem; font-weight: 700;
+  color: var(--tx); margin: 20px 0 8px;
+}
+h3.sec:first-child { margin-top: 0; }
+
+p.b { font-size: 0.86rem; line-height: 1.7; color: var(--bd); margin-bottom: 6px; }
+.b + .b { margin-top: 4px; }
+
+/* BOXES */
+.box {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.box.g { background: var(--ac-s); border: 1px solid #b3d6c2; }
+.box.g .lbl { color: var(--ac); }
+.box.w { background: var(--yw-bg); border: 1px solid var(--yw-bd); }
+.box.w .lbl { color: #8a7330; }
+.box.r { background: var(--rd-bg); border: 1px solid #e0bfbf; }
+.box.r .lbl { color: var(--rd); }
+.box.f { background: var(--bl-bg); border: 1px solid #b3c9dc; }
+.box.f .lbl { color: var(--bl); }
+.box.p { background: var(--pu-bg); border: 1px solid #c4b8dc; }
+.box.p .lbl { color: var(--pu); }
+.box.o { background: var(--or-bg); border: 1px solid #e0c89e; }
+.box.o .lbl { color: var(--or); }
+
+.lbl {
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+/* COMPARISON TABLE */
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 14px 0;
+}
+.diff-table th {
+  background: var(--s2);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--bdr);
+  font-size: 0.78rem;
+}
+.diff-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--bdr);
+  vertical-align: top;
+  line-height: 1.55;
+}
+.diff-table tr:hover { background: #fdfcf9; }
+.diff-table .changed {
+  background: var(--yw-bg);
+}
+.diff-table .na {
+  background: var(--rd-bg);
+  color: var(--rd);
+  font-style: italic;
+}
+
+/* SECTION MAP */
+.section-map {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.map-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--bdr);
+  min-height: 48px;
+}
+.map-num {
+  width: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Newsreader', serif;
+  font-weight: 700; font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.map-content {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.map-content strong { color: var(--tx); }
+.map-content .map-note {
+  font-size: 0.76rem;
+  color: var(--mu);
+  margin-top: 2px;
+}
+.map-status {
+  width: 90px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* Status colors */
+.status-required .map-num { background: var(--ac-s); color: var(--ac-d); }
+.status-required .map-content { background: var(--s); }
+.status-required .map-status { background: var(--ac-s); color: var(--ac-d); }
+
+.status-modified .map-num { background: var(--yw-bg); color: #8a7330; }
+.status-modified .map-content { background: #fffdf5; }
+.status-modified .map-status { background: var(--yw-bg); color: #8a7330; }
+
+.status-not-applicable .map-num { background: var(--rd-bg); color: var(--rd); }
+.status-not-applicable .map-content { background: #fdf8f8; }
+.status-not-applicable .map-status { background: var(--rd-bg); color: var(--rd); }
+
+.status-new .map-num { background: var(--bl-bg); color: var(--bl); }
+.status-new .map-content { background: #f6f9fc; }
+.status-new .map-status { background: var(--bl-bg); color: var(--bl); }
+
+/* COMPARE GRID */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+@media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+.compare-card {
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.compare-card.trad {
+  background: var(--s2);
+  border: 1px solid var(--bdr);
+}
+.compare-card.alt {
+  background: var(--ac-s);
+  border: 1px solid #b3d6c2;
+}
+.compare-card .tag {
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.compare-card.trad .tag { color: var(--mu); }
+.compare-card.alt .tag { color: var(--ac); }
+
+/* CHECKLIST */
+.checklist {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--bdr-lt);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist .check-icon {
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.72rem; font-weight: 700;
+  margin-top: 2px;
+}
+.check-req { background: var(--ac-s); color: var(--ac-d); }
+.check-mod { background: var(--yw-bg); color: #8a7330; }
+.check-na { background: var(--rd-bg); color: var(--rd); }
+
+/* EXAMPLES */
+.ex-box {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+}
+.ex-box.good { background: var(--ac-s); border: 1px solid #b3d6c2; }
+.ex-box.weak { background: var(--rd-bg); border: 1px solid #e0bfbf; }
+.ex-label {
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+.ex-box.good .ex-label { color: var(--ac); }
+.ex-box.weak .ex-label { color: var(--rd); }
+
+/* LEGEND */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+  font-size: 0.76rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.legend-dot {
+  width: 14px; height: 14px;
+  border-radius: 4px;
+}
+.leg-req { background: var(--ac-s); border: 1px solid #b3d6c2; }
+.leg-mod { background: var(--yw-bg); border: 1px solid var(--yw-bd); }
+.leg-na { background: var(--rd-bg); border: 1px solid #e0bfbf; }
+.leg-new { background: var(--bl-bg); border: 1px solid #b3c9dc; }
+
+/* HIDDEN CONTENT */
+.type-content { display: none; }
+.type-content.active { display: block; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px 24px;
+  font-size: 0.75rem;
+  color: var(--mu);
+  border-top: 1px solid var(--bdr);
+  margin-top: 20px;
+}
+
+/* Code */
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  background: rgba(0,0,0,0.06);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+hr.sep { border: none; border-top: 1px solid var(--bdr); margin: 22px 0; }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="tb-in">
+    <div class="tb-l">
+      <div class="tb-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      </div>
+      <div>
+        <h1>IB Chemistry IA: Alternative Investigation Types</h1>
+        <div class="sub">Section-by-section guide for database, simulation, modelling, and fieldwork IAs</div>
+      </div>
+    </div>
+    <button class="tb-btn" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print
+    </button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Writing Your IA: Alternative Approaches</h1>
+  <p>Not every Chemistry IA involves a hands-on lab experiment. The IB recognises four alternative approaches: database analysis, simulations, spreadsheet modelling, and fieldwork. This guide shows you exactly what sections you need for each type and how they differ from a traditional experiment.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">IB Chemistry SL &amp; HL</span>
+    <span class="hero-tag">First Assessment 2025</span>
+    <span class="hero-tag">3,000 word limit</span>
+    <span class="hero-tag">Same 4 criteria, same 24 marks</span>
+  </div>
+</div>
+
+<!-- IMPORTANT NOTE -->
+<div class="box w">
+  <div class="lbl">Important: same rubric, different structure</div>
+  <p>All IA types are assessed using the <strong>same four criteria</strong> (Research Design, Data Analysis, Conclusion, Evaluation) with the <strong>same level descriptors</strong>. What changes is <em>what you write inside each section</em>. The rubric language deliberately says "collecting <strong>or selecting</strong> data" to cover all approaches. Your examiner will not penalise you for choosing an alternative approach, but you must address every criterion properly for your investigation type.</p>
+</div>
+
+<!-- TYPE SELECTOR -->
+<div class="type-selector" id="selector">
+  <h2>Select your investigation type</h2>
+  <p class="hint">Choose one to see section-by-section guidance tailored to that approach.</p>
+  <div class="type-grid">
+    <button class="type-btn" onclick="selectType('database', this)" id="btn-database">
+      <span class="type-icon">&#128202;</span>
+      <span class="type-label">Database</span>
+      <span class="type-desc">Data from external sources</span>
+    </button>
+    <button class="type-btn" onclick="selectType('simulation', this)" id="btn-simulation">
+      <span class="type-icon">&#128187;</span>
+      <span class="type-label">Simulation</span>
+      <span class="type-desc">Virtual experiments</span>
+    </button>
+    <button class="type-btn" onclick="selectType('modelling', this)" id="btn-modelling">
+      <span class="type-icon">&#128200;</span>
+      <span class="type-label">Spreadsheet Modelling</span>
+      <span class="type-desc">Mathematical models</span>
+    </button>
+    <button class="type-btn" onclick="selectType('fieldwork', this)" id="btn-fieldwork">
+      <span class="type-icon">&#127793;</span>
+      <span class="type-label">Fieldwork</span>
+      <span class="type-desc">Data collected in the field</span>
+    </button>
+  </div>
+</div>
+
+
+<!-- ======================================== -->
+<!-- DATABASE INVESTIGATION -->
+<!-- ======================================== -->
+<div class="type-content" id="type-database">
+
+<div class="intro-box">
+  <div class="lbl">What is a database investigation?</div>
+  <p>You extract and analyse quantitative data from one or more published databases, textbooks, or data repositories to answer a chemistry research question. You do not generate the data yourself. Your job is to select, filter, organise, and process existing data in a way that answers your RQ. Example: comparing lattice enthalpies across ionic compounds using data from the IB data booklet and CRC Handbook.</p>
+</div>
+
+<!-- SECTION MAP -->
+<h3 class="sec">Section map: what you need</h3>
+<p class="b">Each row shows a section from the traditional IA structure and what happens to it in a database investigation. Green = keep as is. Yellow = the section exists but the content changes. Red = not applicable, skip it. Blue = new section that does not exist in a traditional IA.</p>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot leg-req"></span> Same as traditional</div>
+  <div class="legend-item"><span class="legend-dot leg-mod"></span> Content changes</div>
+  <div class="legend-item"><span class="legend-dot leg-na"></span> Not applicable</div>
+  <div class="legend-item"><span class="legend-dot leg-new"></span> New section</div>
+</div>
+
+<div class="section-map">
+  <div class="map-row status-required">
+    <div class="map-num">1</div>
+    <div class="map-content"><strong>Research Question</strong><div class="map-note">Same as traditional. State your RQ with IV, DV, and context.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">2</div>
+    <div class="map-content"><strong>Background and Theory</strong><div class="map-note">Same as traditional. Explain the chemistry, relevant equations, and theoretical basis.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-new">
+    <div class="map-num">3</div>
+    <div class="map-content"><strong>Database Selection and Justification</strong><div class="map-note">NEW. Name each database/source, explain why you chose it, and assess its reliability. This replaces the apparatus list.</div></div>
+    <div class="map-status">New</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">4</div>
+    <div class="map-content"><strong>Methodology</strong><div class="map-note">CHANGED. Describe how you filtered, selected, and sampled data. What criteria did you use to include or exclude data points? What controlled variables did you hold constant in your selection?</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-not-applicable">
+    <div class="map-num">-</div>
+    <div class="map-content"><strong>Apparatus List with Precision Values</strong><div class="map-note">Not applicable. You have no physical equipment. Replaced by database selection above.</div></div>
+    <div class="map-status">Skip</div>
+  </div>
+  <div class="map-row status-not-applicable">
+    <div class="map-num">-</div>
+    <div class="map-content"><strong>Lab Setup Diagram</strong><div class="map-note">Not applicable. No physical setup exists.</div></div>
+    <div class="map-status">Skip</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">5</div>
+    <div class="map-content"><strong>Safety, Ethics, and Environment</strong><div class="map-note">CHANGED. Physical safety is not relevant. Instead, address ethical considerations: data integrity, proper attribution of sources, and environmental sustainability of the digital approach. This is not required for database work, but the IB commentary on Example 6 notes it "adds value."</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">6</div>
+    <div class="map-content"><strong>Raw Data</strong><div class="map-note">CHANGED. Present the data you extracted, exactly as it appeared in the source (with original units, precision, and any uncertainties reported by the source). Include the source reference for each data point or column.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">7</div>
+    <div class="map-content"><strong>Processed Data</strong><div class="map-note">Same as traditional. Perform calculations, produce graphs with trendlines, and show statistical analysis.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">8</div>
+    <div class="map-content"><strong>Uncertainty Treatment</strong><div class="map-note">CHANGED. You cannot propagate from instrument precision. Instead: report uncertainties provided by your sources, use standard deviation or range across multiple sources for the same value, and discuss the reliability limitations of your data.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">9</div>
+    <div class="map-content"><strong>Conclusion</strong><div class="map-note">Same as traditional. Answer the RQ using your processed data. Compare to published theory/values.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">10</div>
+    <div class="map-content"><strong>Evaluation</strong><div class="map-note">CHANGED. Weaknesses focus on: data selection bias, limitations of your sources (e.g., different measurement methods across databases), insufficient sample size, and scope limitations. Improvements should be realistic, such as cross-referencing additional databases or averaging values from multiple sources.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- DETAILED CARDS -->
+<div class="card" id="db-crit-a">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-a">A</div>
+    <div class="ct-g">
+      <div class="ct">Research Design: What Changes</div>
+      <div class="cs">RQ context, methodology, and description</div>
+    </div>
+    <span class="crit-badge crit-a">Criterion A</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">A1: Research Question Context</h3>
+    <p class="b">No difference from a traditional IA. Your RQ must contain an IV, a DV (or two correlated variables), a system, and a theoretical basis. What changes is that you are unlikely to have a "method of measurement" clause since you are not measuring anything yourself.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card trad">
+        <div class="tag">Traditional RQ</div>
+        <p>"How does the concentration of CuSO<sub>4</sub> (0.20 to 1.00 mol/dm<sup>3</sup>) affect the mass of copper deposited during electroplating, measured using an analytical balance?"</p>
+      </div>
+      <div class="compare-card alt">
+        <div class="tag">Database RQ</div>
+        <p>"Is there a correlation between the electronegativity difference of monovalent ionic compounds (Group 1 metals with Group 17 halogens) and the percentage difference between their theoretical and experimental lattice enthalpies?"</p>
+      </div>
+    </div>
+
+    <h3 class="sec">A2: Methodological Considerations</h3>
+    <p class="b">This is where database IAs differ most from traditional ones. The IB rubric explicitly includes "the selection of the databases or model and the sampling of data" as a methodological consideration. You must address:</p>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Why these databases?</strong> Name each source and justify your choice. Are they peer-reviewed? How current are they? Are they widely used in the field?</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>How did you select data?</strong> What inclusion/exclusion criteria did you apply? Why those criteria?</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>What are your controlled variables?</strong> In a database IA, these are the constraints you placed on your data selection. For example: "only monovalent ionic compounds" or "only data measured at 298 K and 100 kPa."</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Is the scope sufficient?</strong> Do you have enough data points to draw meaningful conclusions? The IB commentary on Example 6 penalised the student for having insufficient data.</li>
+      <li><span class="check-icon check-mod">&#8776;</span> <strong>Safety/ethics/environment:</strong> Not required in the same way, but the IB notes it "adds value." A brief acknowledgment of data integrity and proper sourcing is sufficient.</li>
+    </ul>
+
+    <div class="box w">
+      <div class="lbl">Common mistake: treating it like a lab method</div>
+      <p>Students doing database IAs often write a method that reads like a list of calculations ("Step 1: calculate the mean, Step 2: plot the graph"). This is data <em>processing</em>, not methodology. Your methodology should describe how you <em>selected and filtered</em> data from the databases, not how you processed it afterwards. The IB commentary on Example 6 specifically criticises the student for not explaining their method of selecting data.</p>
+    </div>
+
+    <h3 class="sec">A3: Description of Methodology</h3>
+    <p class="b">The rubric says the description should allow the investigation "to be reproduced." For a database IA, this means: another student should be able to go to the same databases, apply the same selection criteria, and extract the same data set. You need to state the exact database names, editions, and page/table references.</p>
+  </div>
+</div>
+
+<div class="card" id="db-crit-b">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-b">B</div>
+    <div class="ct-g">
+      <div class="ct">Data Analysis: What Changes</div>
+      <div class="cs">Recording, uncertainties, and processing</div>
+    </div>
+    <span class="crit-badge crit-b">Criterion B</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">B1: Raw Data</h3>
+    <p class="b">Present the data exactly as you found it in the source, before you do anything to it. This is equivalent to "raw data" in a traditional IA. Key differences:</p>
+    <ul class="checklist">
+      <li><span class="check-icon check-mod">&#8776;</span> <strong>No qualitative observations.</strong> You did not observe anything physically. Instead, note any anomalies or patterns in the raw data as you extract it.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Source attribution in the table.</strong> Each column or data set should show where it came from (e.g., "IB Data Booklet, 4th ed." or "CRC Handbook, 97th ed.").</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Original precision.</strong> Record the data with the same number of significant figures and units as the source. Do not round or convert until the processing stage.</li>
+    </ul>
+
+    <h3 class="sec">B2: Uncertainty Treatment</h3>
+    <p class="b">This is the trickiest part of a database IA. You cannot report instrument uncertainties because you did not use any instruments. Instead:</p>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Report source uncertainties</strong> if your database provides them.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Cross-reference sources.</strong> If you have the same value from two databases, the difference between them gives you a measure of uncertainty. Using the average of multiple sources is analogous to taking repeated trials in a lab.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Propagate what you can.</strong> If you calculate derived quantities (e.g., percentage difference, ratios), propagate the uncertainties you have through those calculations.</li>
+      <li><span class="check-icon check-mod">&#8776;</span> <strong>If no uncertainties are available:</strong> State this explicitly, discuss the implications, and use standard deviation across your data set or the range of published values as a proxy. Do not pretend uncertainties do not exist.</li>
+    </ul>
+
+    <div class="box r">
+      <div class="lbl">IB Example 6 lesson</div>
+      <p>In the assessed Example 6 (electronegativity and lattice enthalpies), the IB commentary noted that the student had "only one set of data for each independent variable without specifying the source." This made it difficult to repeat and limited the uncertainty treatment. Using multiple databases for the same values and averaging them would have solved both problems.</p>
+    </div>
+
+    <h3 class="sec">B3: Data Processing</h3>
+    <p class="b">Same expectations as traditional. Calculations, graphs, statistical analysis. One common issue in database IAs: students tend to rely too heavily on graphs without showing sample calculations. Show at least one worked example of every type of calculation you perform.</p>
+  </div>
+</div>
+
+<div class="card" id="db-crit-c">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-c">C</div>
+    <div class="ct-g">
+      <div class="ct">Conclusion: What Changes</div>
+      <div class="cs">Answering the RQ and scientific context</div>
+    </div>
+    <span class="crit-badge crit-c">Criterion C</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">Very little changes here. You still need to directly answer your RQ, reference your processed data, use chemical terminology, and compare to published theory. The one difference: your "published values" comparison might feel circular if your data came from published sources in the first place. To avoid this, compare your <em>findings</em> (the patterns, trends, or relationships you discovered) against theoretical predictions or other researchers' conclusions about the same system.</p>
+
+    <div class="box w">
+      <div class="lbl">Avoiding circular reasoning</div>
+      <p>If your raw data comes from the IB data booklet, you cannot then compare your results to the IB data booklet as "published literature." Compare to a different source, to a theoretical model, or to the conclusions of a published study that investigated the same relationship. The IB commentary on Example 6 questions whether the student truly understood the difference between experimental and theoretical values, partly because this distinction was blurred.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="db-crit-d">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-d">D</div>
+    <div class="ct-g">
+      <div class="ct">Evaluation: What Changes</div>
+      <div class="cs">Weaknesses, limitations, and improvements</div>
+    </div>
+    <span class="crit-badge crit-d">Criterion D</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">This is where database IAs tend to score poorly, because students fall back on generic weaknesses. Your weaknesses and improvements must be specific to the database approach.</p>
+
+    <h3 class="sec">Weaknesses specific to database investigations</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Different measurement methods across sources.</strong> Data from different databases may have been collected using different experimental methods, introducing systematic differences.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Missing uncertainty information.</strong> Most databases do not publish uncertainties alongside their values, limiting your ability to assess reliability.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Selection bias.</strong> Your choice of which compounds, elements, or conditions to include was a deliberate decision that excludes other possibilities.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Limited data scope.</strong> You may have been restricted to a small subset of available data due to time or availability constraints.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Assumption violations.</strong> Theoretical models (e.g., the Born-Lande equation for lattice enthalpy) make simplifying assumptions that may not hold for all your data points.</li>
+    </ul>
+
+    <h3 class="sec">Realistic improvements</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Cross-referencing with additional databases to average values (reducing random error).</li>
+      <li><span class="check-icon check-req">&#10003;</span> Expanding the data set to include more compounds or conditions.</li>
+      <li><span class="check-icon check-req">&#10003;</span> Using primary sources (original research papers) rather than secondary compilations.</li>
+      <li><span class="check-icon check-req">&#10003;</span> Pairing the database analysis with a small-scale experimental verification of key data points.</li>
+    </ul>
+
+    <div class="box r">
+      <div class="lbl">What not to write</div>
+      <p>"The equipment was not very accurate" or "Human error affected the results." You did not use equipment and you did not perform physical measurements. These statements are not relevant to your investigation and will immediately signal to the examiner that you do not understand your own methodology.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+<!-- ======================================== -->
+<!-- SIMULATION INVESTIGATION -->
+<!-- ======================================== -->
+<div class="type-content" id="type-simulation">
+
+<div class="intro-box">
+  <div class="lbl">What is a simulation investigation?</div>
+  <p>You use a computer simulation or virtual laboratory to investigate a chemistry research question. The simulation generates data by modelling a chemical system under conditions you specify. Examples: using PhET simulations to investigate reaction kinetics, or a molecular dynamics simulator to study intermolecular forces. Your job is to design the "experiment" within the simulation, collect the output data, and analyse it as if it were real experimental data.</p>
+</div>
+
+<h3 class="sec">Section map: what you need</h3>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot leg-req"></span> Same as traditional</div>
+  <div class="legend-item"><span class="legend-dot leg-mod"></span> Content changes</div>
+  <div class="legend-item"><span class="legend-dot leg-na"></span> Not applicable</div>
+  <div class="legend-item"><span class="legend-dot leg-new"></span> New section</div>
+</div>
+
+<div class="section-map">
+  <div class="map-row status-required">
+    <div class="map-num">1</div>
+    <div class="map-content"><strong>Research Question</strong><div class="map-note">Same as traditional. IV, DV, system, context.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">2</div>
+    <div class="map-content"><strong>Background and Theory</strong><div class="map-note">Same, but also include a brief explanation of what model the simulation uses (e.g., collision theory, Arrhenius behaviour) and its limitations.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-new">
+    <div class="map-num">3</div>
+    <div class="map-content"><strong>Simulation Selection and Justification</strong><div class="map-note">NEW. Name the simulation, its developer, version, and URL. Explain what chemical model it implements, what assumptions it makes, and why it is appropriate for your RQ.</div></div>
+    <div class="map-status">New</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">4</div>
+    <div class="map-content"><strong>Methodology</strong><div class="map-note">CHANGED. Describe the settings/parameters you used in the simulation, what you varied (IV), what you held constant (controls), and what output you recorded (DV). Include screenshots of the interface showing your settings.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-not-applicable">
+    <div class="map-num">-</div>
+    <div class="map-content"><strong>Physical Apparatus List</strong><div class="map-note">Not applicable. Replace with a list of simulation settings and parameters with their available precision/resolution.</div></div>
+    <div class="map-status">Skip</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">-</div>
+    <div class="map-content"><strong>Lab Setup Diagram</strong><div class="map-note">CHANGED. Replace with annotated screenshots of the simulation interface.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">5</div>
+    <div class="map-content"><strong>Safety, Ethics, and Environment</strong><div class="map-note">CHANGED. No physical safety risks. Briefly address: the ethical implications of relying on simulated vs. real data, limitations of the model, and the environmental benefit of reduced chemical waste.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">6</div>
+    <div class="map-content"><strong>Raw Data</strong><div class="map-note">CHANGED. The simulation output is your raw data. Present it in tables with the parameters you used. Note: simulations may produce exact values with no measurement uncertainty. This affects your uncertainty treatment.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">7</div>
+    <div class="map-content"><strong>Processed Data</strong><div class="map-note">Same as traditional.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">8</div>
+    <div class="map-content"><strong>Uncertainty Treatment</strong><div class="map-note">CHANGED. Simulations often produce deterministic output (no random variation between "trials"). Your uncertainties come from: the resolution/step size of the simulation parameters, the assumptions built into the model, and any stochastic (random) element the simulation includes. You must discuss model uncertainty explicitly.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">9</div>
+    <div class="map-content"><strong>Conclusion</strong><div class="map-note">Same as traditional, but you must compare simulation results to real experimental data from literature to validate your findings.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">10</div>
+    <div class="map-content"><strong>Evaluation</strong><div class="map-note">CHANGED. Weaknesses focus on: the simplifications/assumptions of the model, parameter ranges the simulation cannot handle, and the gap between the simulation and real chemistry. Improvements could include using a more sophisticated simulation, comparing to real lab data, or testing a wider range of parameters.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-a">A</div>
+    <div class="ct-g">
+      <div class="ct">Research Design: Key Differences</div>
+      <div class="cs">Simulation-specific guidance</div>
+    </div>
+    <span class="crit-badge crit-a">Criterion A</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">Methodology must describe the simulation, not just the clicks</h3>
+    <p class="b">Your methodology needs to explain the <em>chemical model</em> the simulation implements, not just "I opened PhET and moved the slider." Another student should be able to reproduce your investigation using the same simulation with the same settings. Include:</p>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Simulation name, developer, version, and access URL</li>
+      <li><span class="check-icon check-req">&#10003;</span> What chemical model it uses (e.g., "uses ideal gas assumptions," "models intermolecular forces using Lennard-Jones potential")</li>
+      <li><span class="check-icon check-req">&#10003;</span> What simplifications or assumptions the simulation makes</li>
+      <li><span class="check-icon check-req">&#10003;</span> Exact parameter values used for each "trial"</li>
+      <li><span class="check-icon check-req">&#10003;</span> Annotated screenshots of the interface</li>
+      <li><span class="check-icon check-req">&#10003;</span> How you defined your controlled variables within the simulation</li>
+    </ul>
+
+    <div class="box w">
+      <div class="lbl">Common mistake: not questioning the model</div>
+      <p>Many students treat simulation output as "true" data. A simulation is only as good as its underlying model. If the simulation assumes ideal gas behaviour, your results will not be valid at high pressures. If it uses a simplified collision model, it may not capture all real-world factors. Acknowledge these limitations in your methodology and evaluate them in Criterion D.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-b">B</div>
+    <div class="ct-g">
+      <div class="ct">Data Analysis: Key Differences</div>
+      <div class="cs">Simulation-specific guidance</div>
+    </div>
+    <span class="crit-badge crit-b">Criterion B</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">The uncertainty problem</h3>
+    <p class="b">Simulations often produce the same output every time you run them with the same inputs. This means you may not have "repeated trials" in the traditional sense. You need to address uncertainty differently:</p>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Parameter resolution:</strong> If your IV slider moves in steps of 0.1, that is a source of uncertainty. Report it.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Model uncertainty:</strong> The simulation's output is only as accurate as its underlying model. Compare output to known experimental values and report the discrepancy.</li>
+      <li><span class="check-icon check-mod">&#8776;</span> <strong>If the simulation has a random element</strong> (stochastic simulations, Monte Carlo): run multiple trials and report standard deviation, just like a real experiment.</li>
+      <li><span class="check-icon check-req">&#10003;</span> <strong>Sensitivity analysis:</strong> Vary your controlled parameters slightly to see how much the output changes. This is the simulation equivalent of assessing error.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-d">D</div>
+    <div class="ct-g">
+      <div class="ct">Evaluation: Key Differences</div>
+      <div class="cs">Simulation-specific weaknesses and improvements</div>
+    </div>
+    <span class="crit-badge crit-d">Criterion D</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">Simulation-specific weaknesses</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Model assumptions that may not hold for all data points (e.g., ideal gas assumption at high pressure)</li>
+      <li><span class="check-icon check-req">&#10003;</span> Limited parameter ranges in the simulation</li>
+      <li><span class="check-icon check-req">&#10003;</span> Absence of real-world factors the simulation does not model (e.g., heat loss, impurities, side reactions)</li>
+      <li><span class="check-icon check-req">&#10003;</span> Deterministic output eliminating the ability to assess experimental variability</li>
+    </ul>
+
+    <h3 class="sec">Realistic improvements</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Validating simulation results with a small-scale lab experiment</li>
+      <li><span class="check-icon check-req">&#10003;</span> Using a more sophisticated simulation that relaxes one of the key assumptions</li>
+      <li><span class="check-icon check-req">&#10003;</span> Extending the parameter range beyond what the current simulation allows</li>
+      <li><span class="check-icon check-req">&#10003;</span> Comparing results from two different simulation tools to assess model dependency</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+
+<!-- ======================================== -->
+<!-- SPREADSHEET MODELLING -->
+<!-- ======================================== -->
+<div class="type-content" id="type-modelling">
+
+<div class="intro-box">
+  <div class="lbl">What is a spreadsheet modelling investigation?</div>
+  <p>You build a mathematical model of a chemical system in a spreadsheet (Excel, Google Sheets) and use it to investigate how changing one variable affects an output. The model is based on chemical equations and theory that you program yourself. Examples: modelling the pH of a buffer as acid is added using the Henderson-Hasselbalch equation, or modelling reaction kinetics using rate equations at different temperatures.</p>
+</div>
+
+<h3 class="sec">Section map: what you need</h3>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot leg-req"></span> Same as traditional</div>
+  <div class="legend-item"><span class="legend-dot leg-mod"></span> Content changes</div>
+  <div class="legend-item"><span class="legend-dot leg-na"></span> Not applicable</div>
+  <div class="legend-item"><span class="legend-dot leg-new"></span> New section</div>
+</div>
+
+<div class="section-map">
+  <div class="map-row status-required">
+    <div class="map-num">1</div>
+    <div class="map-content"><strong>Research Question</strong><div class="map-note">Same as traditional.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">2</div>
+    <div class="map-content"><strong>Background and Theory</strong><div class="map-note">ENHANCED. You must derive or present the mathematical equations your model is based on. This section needs more depth than a traditional IA because the model IS your methodology.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-new">
+    <div class="map-num">3</div>
+    <div class="map-content"><strong>Model Description</strong><div class="map-note">NEW. Explain exactly how your spreadsheet implements the equations. List all formulas, assumptions, and constants used. Annotated screenshots of the spreadsheet layout are expected.</div></div>
+    <div class="map-status">New</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">4</div>
+    <div class="map-content"><strong>Methodology</strong><div class="map-note">CHANGED. Describe the range and intervals of your IV, how the model calculates the DV, and what assumptions you built into the model. Another student should be able to rebuild your spreadsheet from your description.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-not-applicable">
+    <div class="map-num">-</div>
+    <div class="map-content"><strong>Apparatus List / Lab Diagram</strong><div class="map-note">Not applicable. Replaced by model description and spreadsheet screenshots.</div></div>
+    <div class="map-status">Skip</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">5</div>
+    <div class="map-content"><strong>Safety, Ethics, and Environment</strong><div class="map-note">CHANGED. No physical safety. Briefly discuss: the ethical responsibility to state all model assumptions transparently, and the limitation that models can produce plausible but incorrect results if the underlying theory is wrong.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">6</div>
+    <div class="map-content"><strong>Raw Data / Model Output</strong><div class="map-note">CHANGED. Your "raw data" is the output of your model. Present it in tables. If you also used published data to validate the model, present that separately.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">7</div>
+    <div class="map-content"><strong>Processed Data</strong><div class="map-note">Same as traditional. Graphs, trendlines, statistical analysis of the model output.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">8</div>
+    <div class="map-content"><strong>Uncertainty Treatment</strong><div class="map-note">CHANGED. Your model is deterministic: same inputs always give same outputs. Uncertainties come from: the precision of your input constants, the assumptions in your equations, and the difference between model predictions and real experimental data. Sensitivity analysis (varying one constant to see how much the output changes) is the best approach here.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">9</div>
+    <div class="map-content"><strong>Conclusion</strong><div class="map-note">ENHANCED. You must validate your model by comparing its predictions to real experimental or published values. If your model matches reality, explain why. If it does not, explain what the model is missing.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">10</div>
+    <div class="map-content"><strong>Evaluation</strong><div class="map-note">CHANGED. Weaknesses focus on model limitations: which assumptions break down, where the model diverges from experimental data, and what chemical factors it ignores. Improvements: adding more terms to the model, relaxing assumptions, comparing to a more complex model.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-a">A</div>
+    <div class="ct-g">
+      <div class="ct">The Model IS Your Method</div>
+      <div class="cs">This is what makes modelling IAs unique</div>
+    </div>
+    <span class="crit-badge crit-a">Criterion A</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <p class="b">In a traditional IA, your methodology describes what you did physically. In a modelling IA, your methodology describes what equations you used, what assumptions you made, and how you implemented them in a spreadsheet. This means your background theory section and your methodology section are very tightly linked. The quality of your model directly determines your Criterion A mark.</p>
+
+    <h3 class="sec">What to include in your Model Description</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Every equation used, with each variable defined and units stated</li>
+      <li><span class="check-icon check-req">&#10003;</span> Where you got each constant (with citation)</li>
+      <li><span class="check-icon check-req">&#10003;</span> What assumptions you made and why (e.g., "assuming ideal solution behaviour")</li>
+      <li><span class="check-icon check-req">&#10003;</span> How you set up the spreadsheet: column layout, formula references, iteration steps</li>
+      <li><span class="check-icon check-req">&#10003;</span> Annotated screenshots showing the formulas (not just the output values)</li>
+      <li><span class="check-icon check-req">&#10003;</span> How you validated the model works correctly before collecting data (e.g., checking it gives known results for a test case)</li>
+    </ul>
+
+    <div class="box w">
+      <div class="lbl">Common mistake: skipping validation</div>
+      <p>If you build a model and go straight to collecting data without first checking that it gives correct results for a known case, you have no way of knowing if your model is working. Always test your model against at least one known result before using it to investigate your RQ. State this validation step in your methodology.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-d">D</div>
+    <div class="ct-g">
+      <div class="ct">Evaluation: Model-Specific Guidance</div>
+      <div class="cs">Weaknesses and improvements for modelling IAs</div>
+    </div>
+    <span class="crit-badge crit-d">Criterion D</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">Modelling-specific weaknesses</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Simplifying assumptions (e.g., "ideal gas," "dilute solution," "constant temperature") that break down at extreme values</li>
+      <li><span class="check-icon check-req">&#10003;</span> Omitted factors: real systems may have competing reactions, side products, heat loss, or non-ideal behaviour your model ignores</li>
+      <li><span class="check-icon check-req">&#10003;</span> Precision of input constants: small errors in literature constants propagate through calculations</li>
+      <li><span class="check-icon check-req">&#10003;</span> Step size: if your model uses discrete steps (e.g., adding acid in 1 cm<sup>3</sup> increments), a finer step size would give a smoother, more accurate curve</li>
+    </ul>
+
+    <h3 class="sec">Realistic improvements</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Adding a correction term to the model (e.g., activity coefficients instead of concentrations)</li>
+      <li><span class="check-icon check-req">&#10003;</span> Reducing the step size for finer resolution</li>
+      <li><span class="check-icon check-req">&#10003;</span> Comparing the model output to your own experimental data from a small-scale lab test</li>
+      <li><span class="check-icon check-req">&#10003;</span> Extending the model to cover a wider range of conditions</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+
+<!-- ======================================== -->
+<!-- FIELDWORK -->
+<!-- ======================================== -->
+<div class="type-content" id="type-fieldwork">
+
+<div class="intro-box">
+  <div class="lbl">What is a fieldwork investigation?</div>
+  <p>You collect data outside the laboratory, in a real-world environment. Examples: measuring dissolved oxygen in a river at different points, testing soil pH across a transect, or analysing water hardness from different sources. The data is your own (you collected it), but the "controlled conditions" aspect is different from a lab because you cannot fully control the environment.</p>
+</div>
+
+<h3 class="sec">Section map: what you need</h3>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot leg-req"></span> Same as traditional</div>
+  <div class="legend-item"><span class="legend-dot leg-mod"></span> Content changes</div>
+  <div class="legend-item"><span class="legend-dot leg-na"></span> Not applicable</div>
+  <div class="legend-item"><span class="legend-dot leg-new"></span> New section</div>
+</div>
+
+<div class="section-map">
+  <div class="map-row status-required">
+    <div class="map-num">1</div>
+    <div class="map-content"><strong>Research Question</strong><div class="map-note">Same as traditional. Note: the IV may be a location or environmental condition rather than something you manipulate directly.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">2</div>
+    <div class="map-content"><strong>Background and Theory</strong><div class="map-note">Same as traditional. Include the relevant environmental chemistry.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-new">
+    <div class="map-num">3</div>
+    <div class="map-content"><strong>Site Description</strong><div class="map-note">NEW. Describe where you collected data: location, GPS coordinates or map, environmental conditions at the time of collection (temperature, weather, time of day), and any factors that might affect results.</div></div>
+    <div class="map-status">New</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">4</div>
+    <div class="map-content"><strong>Methodology</strong><div class="map-note">CHANGED. Include: sampling strategy (how you chose where and when to collect), number of samples, how you handled samples (storage, transport, time between collection and analysis), and what you measured in the field vs. back in the lab.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">5</div>
+    <div class="map-content"><strong>Apparatus List</strong><div class="map-note">Same. Include both field equipment and any lab equipment used for analysis afterwards.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">-</div>
+    <div class="map-content"><strong>Setup Diagram</strong><div class="map-note">CHANGED. Include a site map or diagram showing sampling locations, plus a diagram of any analysis setup if you processed samples in the lab.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">5</div>
+    <div class="map-content"><strong>Safety, Ethics, and Environment</strong><div class="map-note">ENHANCED. Fieldwork has real safety considerations (outdoor hazards, chemical handling in non-lab settings) and environmental impact (did you disturb the site?). Also address ethical considerations if sampling in protected areas or private land.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">6</div>
+    <div class="map-content"><strong>Raw Data</strong><div class="map-note">Same, but include qualitative field observations (weather, visible pollution, water clarity, odour) alongside quantitative data.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">7</div>
+    <div class="map-content"><strong>Processed Data</strong><div class="map-note">Same as traditional.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">8</div>
+    <div class="map-content"><strong>Uncertainty Treatment</strong><div class="map-note">Same as traditional. Report instrument precision and propagate uncertainties. Fieldwork typically has higher variability, so standard deviation may be particularly important.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-required">
+    <div class="map-num">9</div>
+    <div class="map-content"><strong>Conclusion</strong><div class="map-note">Same as traditional. Compare to published environmental standards or previous studies of similar sites.</div></div>
+    <div class="map-status">Same</div>
+  </div>
+  <div class="map-row status-modified">
+    <div class="map-num">10</div>
+    <div class="map-content"><strong>Evaluation</strong><div class="map-note">CHANGED. Weaknesses focus on: inability to control environmental variables, temporal variation (time of day, season), spatial variation (microhabitats), limited sampling points, and sample degradation during transport. These are unique to fieldwork.</div></div>
+    <div class="map-status">Changed</div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-a">A</div>
+    <div class="ct-g">
+      <div class="ct">Research Design: Fieldwork Specifics</div>
+      <div class="cs">Variables and controls work differently in the field</div>
+    </div>
+    <span class="crit-badge crit-a">Criterion A</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">The IV problem</h3>
+    <p class="b">In a lab, you manipulate your IV. In fieldwork, you often <em>select</em> it: you choose to sample at different locations, different times, or from different sources. The IB rubric accounts for this by saying students investigate by "selecting variables during fieldwork." This is legitimate, but you must be clear about your sampling strategy.</p>
+
+    <h3 class="sec">The control problem</h3>
+    <p class="b">You cannot control the environment. Temperature, weather, time of day, biological activity, and human activity all vary and you cannot hold them constant. This does not disqualify your investigation, but you must:</p>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Identify what you <em>could not</em> control and explain why</li>
+      <li><span class="check-icon check-req">&#10003;</span> Identify what you <em>did</em> control (e.g., sampling at the same time of day, using the same collection method, processing all samples within 2 hours)</li>
+      <li><span class="check-icon check-req">&#10003;</span> Record the uncontrolled variables as observations (e.g., "temperature was 18 degrees C at Site 1 and 21 degrees C at Site 3")</li>
+    </ul>
+
+    <div class="box w">
+      <div class="lbl">Common mistake: ignoring what you cannot control</div>
+      <p>Some students pretend they controlled everything because they think admitting otherwise will cost marks. It will not. What costs marks is failing to acknowledge and discuss the uncontrolled variables. The examiner knows you cannot control the weather. They want to see that you understand the impact it has on your data.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-d">D</div>
+    <div class="ct-g">
+      <div class="ct">Evaluation: Fieldwork Specifics</div>
+      <div class="cs">Environmental variation as a source of error</div>
+    </div>
+    <span class="crit-badge crit-d">Criterion D</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <h3 class="sec">Fieldwork-specific weaknesses</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Temporal variation: conditions changed during the sampling period</li>
+      <li><span class="check-icon check-req">&#10003;</span> Spatial variation: microhabitat differences between sampling points</li>
+      <li><span class="check-icon check-req">&#10003;</span> Sample degradation: time between collection and analysis may have altered the sample</li>
+      <li><span class="check-icon check-req">&#10003;</span> Limited replication: you may only have been able to visit the site once</li>
+      <li><span class="check-icon check-req">&#10003;</span> Confounding variables: multiple environmental factors changing simultaneously</li>
+    </ul>
+
+    <h3 class="sec">Realistic improvements</h3>
+    <ul class="checklist">
+      <li><span class="check-icon check-req">&#10003;</span> Repeat sampling at different times/seasons to assess temporal variation</li>
+      <li><span class="check-icon check-req">&#10003;</span> Increase the number of sampling points along the transect</li>
+      <li><span class="check-icon check-req">&#10003;</span> Analyse samples immediately on-site using portable equipment</li>
+      <li><span class="check-icon check-req">&#10003;</span> Record more environmental variables to identify confounding factors</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+
+<!-- ======================================== -->
+<!-- NO SELECTION STATE -->
+<!-- ======================================== -->
+<div class="type-content active" id="type-none">
+  <div class="box f" style="text-align: center; padding: 32px;">
+    <p style="font-size: 1rem; font-weight: 600; color: var(--bl); margin-bottom: 4px;">Select an investigation type above to see your section-by-section guide.</p>
+    <p style="font-size: 0.84rem; color: var(--mu);">Each type shows exactly which sections you need, what changes from a traditional IA, and common mistakes to avoid.</p>
+  </div>
+</div>
+
+
+<!-- ======================================== -->
+<!-- COMPARISON TABLE (always visible) -->
+<!-- ======================================== -->
+<div id="comparison-section" style="display: none;">
+<hr class="sep">
+
+<div class="card">
+  <div class="card-hdr" onclick="tog(this)">
+    <div class="ci ci-g">&#8644;</div>
+    <div class="ct-g">
+      <div class="ct">Quick Comparison: All Types at a Glance</div>
+      <div class="cs">How each section differs across investigation types</div>
+    </div>
+    <span class="crit-badge crit-gen">Reference</span>
+    <svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="card-body">
+    <table class="diff-table">
+      <thead>
+        <tr>
+          <th style="width: 20%;">Section</th>
+          <th style="width: 20%;">Database</th>
+          <th style="width: 20%;">Simulation</th>
+          <th style="width: 20%;">Modelling</th>
+          <th style="width: 20%;">Fieldwork</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>RQ</strong></td>
+          <td>Same</td>
+          <td>Same</td>
+          <td>Same</td>
+          <td>Same (IV may be selected, not manipulated)</td>
+        </tr>
+        <tr>
+          <td><strong>Background</strong></td>
+          <td>Same</td>
+          <td>Include model description</td>
+          <td class="changed">Enhanced: derive equations</td>
+          <td>Same</td>
+        </tr>
+        <tr>
+          <td><strong>Apparatus / Sources</strong></td>
+          <td class="changed">Database list + justification</td>
+          <td class="changed">Simulation details + screenshots</td>
+          <td class="changed">Spreadsheet setup + formulas</td>
+          <td>Field + lab equipment</td>
+        </tr>
+        <tr>
+          <td><strong>Methodology</strong></td>
+          <td class="changed">Data filtering + selection criteria</td>
+          <td class="changed">Simulation parameters + settings</td>
+          <td class="changed">Model construction + validation</td>
+          <td class="changed">Sampling strategy + site description</td>
+        </tr>
+        <tr>
+          <td><strong>Control variables</strong></td>
+          <td class="changed">Selection constraints on data</td>
+          <td class="changed">Fixed simulation parameters</td>
+          <td class="changed">Held-constant model inputs</td>
+          <td class="changed">Recorded but often uncontrollable</td>
+        </tr>
+        <tr>
+          <td><strong>Safety / Ethics</strong></td>
+          <td class="na">Minimal (data integrity)</td>
+          <td class="na">Minimal (model limitations)</td>
+          <td class="na">Minimal (assumption transparency)</td>
+          <td class="changed">Full: outdoor risks, site impact, permissions</td>
+        </tr>
+        <tr>
+          <td><strong>Raw data</strong></td>
+          <td class="changed">Extracted data with source attribution</td>
+          <td class="changed">Simulation output</td>
+          <td class="changed">Model output</td>
+          <td>Collected data + field observations</td>
+        </tr>
+        <tr>
+          <td><strong>Uncertainties</strong></td>
+          <td class="changed">Source discrepancies, SD across databases</td>
+          <td class="changed">Parameter resolution, model uncertainty</td>
+          <td class="changed">Sensitivity analysis, input constant precision</td>
+          <td>Instrument precision + environmental variability</td>
+        </tr>
+        <tr>
+          <td><strong>Conclusion</strong></td>
+          <td>Same (avoid circular referencing)</td>
+          <td>Compare to real experimental data</td>
+          <td class="changed">Must validate model against real data</td>
+          <td>Compare to published standards</td>
+        </tr>
+        <tr>
+          <td><strong>Evaluation</strong></td>
+          <td class="changed">Data selection bias, source limitations</td>
+          <td class="changed">Model assumptions, missing real factors</td>
+          <td class="changed">Equation limitations, assumption breakdown</td>
+          <td class="changed">Uncontrolled variables, temporal/spatial variation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  IB Chemistry IA Alternative Investigation Types Guide, aligned with the IB Chemistry Guide (First Assessment 2025). For formative use only.
+</div>
+
+</div>
+
+<script>
+function tog(h) { h.closest('.card').classList.toggle('collapsed'); }
+
+function selectType(type, btn) {
+  // Update buttons
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  // Update content
+  document.querySelectorAll('.type-content').forEach(c => c.classList.remove('active'));
+  const target = document.getElementById('type-' + type);
+  if (target) target.classList.add('active');
+  
+  // Show comparison table
+  document.getElementById('comparison-section').style.display = 'block';
+  
+  // Scroll to content
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>

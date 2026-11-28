@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing Your Conclusion & Evaluation - IB Chemistry IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'DM Sans',sans-serif;background:#F5F0EB;color:#2C2420;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding-bottom:56px}
+
+  /* Header */
+  .hdr{background:linear-gradient(150deg,#2C2420 0%,#4A3728 55%,#6B4F3A 100%);padding:38px 28px 34px;position:relative;overflow:hidden}
+  .hdr::before{content:'';position:absolute;top:-50px;right:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,220,170,0.06)}
+  .hdr::after{content:'';position:absolute;bottom:-20px;left:80px;width:100px;height:100px;border-radius:50%;background:rgba(255,220,170,0.04)}
+  .hdr-tag{font-size:10px;font-weight:700;color:#BFA68A;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+  .hdr h1{font-family:'Literata',Georgia,serif;color:#FFF5EB;font-size:27px;font-weight:800;line-height:1.2}
+  .hdr p{margin-top:10px;color:#C4A882;font-size:13px;line-height:1.6}
+
+  /* Tabs */
+  .tabs{padding:18px 16px 0;display:flex;gap:6px;flex-wrap:wrap}
+  .tab{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:22px;border:none;background:#fff;color:#8B7355;font-weight:600;font-size:11px;cursor:pointer;transition:all .18s;font-family:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .tab:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .tab.on{color:#fff}
+  .tab .tn{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+
+  /* Card */
+  .card-wrap{padding:20px 16px}
+  .card{background:#fff;border-radius:14px;padding:28px;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid #E8E0D6}
+  .sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .si{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
+  .st{font-family:'Literata',Georgia,serif;font-size:20px;font-weight:700;color:#2C2420}
+
+  .sec{display:none}.sec.on{display:block}
+  p.b{font-size:14.5px;line-height:1.78;color:#4A3F36;margin-bottom:16px}
+
+  /* Rubric box */
+  .rubric{border-radius:10px;padding:16px 18px;margin-bottom:18px;border:2px solid}
+  .rubric h4{font-size:13px;margin-bottom:8px;font-weight:700}
+  .rubric-row{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}
+  .rubric-mark{min-width:36px;font-weight:800;font-size:12px;padding:3px 0;text-align:center;border-radius:4px;flex-shrink:0}
+  .rubric-desc{font-size:12.5px;line-height:1.6}
+
+  /* Compare boxes */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  @media(max-width:560px){.cmp{grid-template-columns:1fr}}
+  .cmp-box{border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.7}
+  .cmp-label{font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+
+  /* Prompt cards */
+  .prompt{background:#FDF8F3;border:1px solid #E8DDD1;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .prompt-q{font-weight:700;font-size:14px;color:#6B4F3A;margin-bottom:6px}
+  .prompt-hint{font-size:12.5px;color:#8B7355;line-height:1.6}
+  .prompt textarea{width:100%;border:1px solid #D9CCBE;border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;resize:vertical;min-height:60px;margin-top:8px;background:#FFFCF8;color:#2C2420;line-height:1.5}
+  .prompt textarea:focus{outline:none;border-color:#B8956A;box-shadow:0 0 0 3px rgba(184,149,106,.15)}
+
+  /* Sentence starters */
+  .starters{display:grid;gap:8px;margin-bottom:16px}
+  .starter{background:#F5F0EB;border-radius:8px;padding:11px 14px;font-size:13px;line-height:1.6;color:#4A3F36;cursor:pointer;border:1px solid transparent;transition:all .15s;position:relative;user-select:none}
+  .starter:hover{border-color:#C4A882;background:#FDF8F3}
+  .starter::after{content:'Click to copy';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;color:#B8956A;font-weight:600;opacity:0;transition:opacity .15s}
+  .starter:hover::after{opacity:1}
+  .starter.copied{border-color:#5A8F5A;background:#F0F7F0}
+  .starter.copied::after{content:'Copied!';color:#5A8F5A;opacity:1}
+
+  /* Category cards */
+  .cat{border-radius:10px;overflow:hidden;margin-bottom:8px;border:1px solid #E8E0D6;transition:border-color .2s}
+  .cat.open{border-color:#C4A882}
+  .cat-hdr{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff;transition:background .2s}
+  .cat.open .cat-hdr{background:#FDF8F3}
+  .cat-left{display:flex;gap:10px;align-items:center}
+  .cat-icon{font-size:18px}
+  .cat-title{font-weight:600;font-size:13px;color:#2C2420}
+  .cat-sub{font-size:11px;color:#8B7355;margin-top:2px}
+  .arr{color:#BFA68A;font-size:14px;transition:transform .25s}
+  .arr.open{transform:rotate(180deg)}
+  .cat-body{display:none;padding:0 16px 16px}
+  .cat.open .cat-body{display:block}
+
+  /* Weakness builder */
+  .wb-item{background:#FDF8F3;border-radius:8px;padding:14px;margin-bottom:10px;border:1px solid #E8DDD1}
+  .wb-label{font-weight:700;font-size:12px;color:#6B4F3A;margin-bottom:4px}
+  .wb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  @media(max-width:480px){.wb-row{grid-template-columns:1fr}}
+  .wb-row textarea{width:100%;border:1px solid #D9CCBE;border-radius:6px;padding:8px 10px;font-family:inherit;font-size:12px;resize:vertical;min-height:50px;background:#FFFCF8;color:#2C2420;line-height:1.5}
+  .wb-row textarea:focus{outline:none;border-color:#B8956A;box-shadow:0 0 0 3px rgba(184,149,106,.15)}
+  .wb-col-label{font-size:11px;font-weight:600;color:#8B7355;margin-bottom:4px}
+
+  /* Tip */
+  .tip{border-radius:10px;padding:14px 16px;font-size:13px;margin-bottom:16px;line-height:1.65}
+
+  /* Checklist */
+  .chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;border:1px solid #E8E0D6;border-radius:8px;padding:10px 12px;margin-bottom:6px;transition:all .2s;user-select:none}
+  .chk.done{background:#F0F7F0;border-color:#A8D5A8}
+  .chk input{margin-top:2px;accent-color:#6B4F3A;width:16px;height:16px;flex-shrink:0}
+  .chk span{font-size:13px;line-height:1.5;transition:all .2s}
+  .chk.done span{color:#3D6B3D;text-decoration:line-through}
+
+  /* Progress */
+  .prog{border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+  .prog-txt .pm{font-weight:700;font-size:15px}
+  .prog-txt .ps{font-size:12px}
+
+  /* Footer nav */
+  .fnav{display:flex;justify-content:space-between;padding:0 16px;margin-top:4px}
+  .fnav button{padding:10px 20px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;transition:all .18s;font-family:inherit}
+  .bp{border:1px solid #E8E0D6;background:#fff;color:#6B4F3A}
+  .bp:disabled{background:#F5F0EB;color:#C4B8A6;cursor:default}
+  .bn{border:none;color:#fff}
+  .bn:disabled{background:#D9CCBE!important;cursor:default;box-shadow:none!important}
+  .foot{text-align:center;padding:28px 16px 0;font-size:11px;color:#BFA68A}
+
+  /* Level indicator */
+  .lvl{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:16px;font-size:11px;font-weight:700;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-tag">IB Chemistry IA Workshop</div>
+    <h1>Writing Your Conclusion & Evaluation</h1>
+    <p>The two sections students struggle with most, and the two that cost the most marks when done poorly. This guide will walk you through writing both, step by step.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="card-wrap"><div class="card">
+    <div class="sh"><div class="si" id="si"></div><div class="st" id="st"></div></div>
+    <div id="sc"></div>
+  </div></div>
+  <div class="fnav">
+    <button class="bp" id="bp" onclick="nav(-1)">&larr; Previous</button>
+    <button class="bn" id="bn" onclick="nav(1)">Next &rarr;</button>
+  </div>
+  <div class="foot">IB Chemistry IA Conclusion & Evaluation Workshop</div>
+</div>
+
+<script>
+const S=[
+  {id:"overview",icon:"\u{1F3AF}",title:"The Big Picture",color:"#8B5E3C"},
+  {id:"conc-rubric",icon:"C",title:"Conclusion: What the IB Wants",color:"#2D6A4F"},
+  {id:"conc-write",icon:"\u270D",title:"Writing Your Conclusion",color:"#2D6A4F"},
+  {id:"conc-context",icon:"\u{1F4DA}",title:"Scientific Context",color:"#2D6A4F"},
+  {id:"eval-rubric",icon:"D",title:"Evaluation: What the IB Wants",color:"#9B4D2B"},
+  {id:"eval-think",icon:"\u{1F914}",title:"Finding Your Weaknesses",color:"#9B4D2B"},
+  {id:"eval-write",icon:"\u{1F527}",title:"Writing Weaknesses & Improvements",color:"#9B4D2B"},
+  {id:"generic",icon:"\u26A0",title:"Generic vs Specific",color:"#B8860B"},
+  {id:"selfcheck",icon:"\u2713",title:"Self-Assessment Checklist",color:"#5B4A8A"},
+];
+let ai=0;
+
+// Build tabs
+const te=document.getElementById('tabs');
+S.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='tab';b.dataset.i=i;
+  b.innerHTML=`<span class="tn" style="background:${s.color}18;color:${s.color}">${s.icon}</span>${s.title}`;
+  b.onclick=()=>go(i);te.appendChild(b);
+});
+
+// Build sections
+const sc=document.getElementById('sc');
+function build(){
+let h='';
+
+// OVERVIEW
+h+=`<div class="sec" data-s="overview">
+<p class="b">Conclusion and Evaluation together are worth <strong>12 out of 24 marks</strong> on your IA. That is 50% of your total. Yet these are the sections most students leave until last, rush through, or skip entirely.</p>
+<div class="rubric" style="border-color:#E8DDD1;background:#FDF8F3">
+  <h4 style="color:#6B4F3A">How the marks break down</h4>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+    <div style="background:#E8F5E9;border-radius:8px;padding:12px 14px">
+      <div style="font-weight:800;font-size:18px;color:#2D6A4F">Criterion C</div>
+      <div style="font-size:13px;color:#2D6A4F;font-weight:600">Conclusion (6 marks)</div>
+      <div style="font-size:12px;color:#4A7C5E;margin-top:6px;line-height:1.6">Two strands:<br>1. Conclusion quality (does it answer the RQ using your data?)<br>2. Scientific context (does it compare to published values/theory?)</div>
+    </div>
+    <div style="background:#FBE9E7;border-radius:8px;padding:12px 14px">
+      <div style="font-weight:800;font-size:18px;color:#9B4D2B">Criterion D</div>
+      <div style="font-size:13px;color:#9B4D2B;font-weight:600">Evaluation (6 marks)</div>
+      <div style="font-size:12px;color:#7D4930;margin-top:6px;line-height:1.6">Two strands:<br>1. Weaknesses & limitations (what went wrong and why it matters)<br>2. Improvements (how to fix each weakness)</div>
+    </div>
+  </div>
+</div>
+<p class="b">The most common problems:</p>
+<div style="display:grid;gap:8px;margin-bottom:16px">
+  <div style="background:#FFF3E0;border-radius:8px;padding:12px 14px;font-size:13px;color:#7D4930;line-height:1.6"><strong>Missing entirely.</strong> Some students submit an IA with no Conclusion or Evaluation section at all. This means 0/6 for that criterion.</div>
+  <div style="background:#FFF3E0;border-radius:8px;padding:12px 14px;font-size:13px;color:#7D4930;line-height:1.6"><strong>Too generic.</strong> "Human error" and "equipment was not perfect" earn almost nothing. The IB rubric explicitly distinguishes generic from specific.</div>
+  <div style="background:#FFF3E0;border-radius:8px;padding:12px 14px;font-size:13px;color:#7D4930;line-height:1.6"><strong>No link to data.</strong> The conclusion restates the hypothesis but does not reference actual processed results, uncertainties, or trends.</div>
+  <div style="background:#FFF3E0;border-radius:8px;padding:12px 14px;font-size:13px;color:#7D4930;line-height:1.6"><strong>No literature comparison.</strong> The conclusion never compares results to published values, textbook theory, or other studies.</div>
+  <div style="background:#FFF3E0;border-radius:8px;padding:12px 14px;font-size:13px;color:#7D4930;line-height:1.6"><strong>Improvements do not match weaknesses.</strong> The student identifies a problem but suggests an unrelated fix, or suggests improvements without first identifying what went wrong.</div>
+</div>
+<p class="b">This workshop will take you through both sections step by step. Work through each tab in order.</p>
+</div>`;
+
+// CONC RUBRIC
+h+=`<div class="sec" data-s="conc-rubric">
+<p class="b">Here is exactly what the IB rubric says for Criterion C, broken into the two strands. Read this carefully. The key words that separate each level are highlighted.</p>
+<div class="rubric" style="border-color:#A5D6A7;background:#F1F8E9">
+  <h4 style="color:#2D6A4F">Strand 1: Conclusion Quality</h4>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#C8E6C9;color:#2D6A4F">1-2</div><div class="rubric-desc" style="color:#33691E">A conclusion is <strong>stated</strong> that is relevant to the RQ but is <strong>not supported</strong> by the analysis presented.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#A5D6A7;color:#1B5E20">3-4</div><div class="rubric-desc" style="color:#33691E">A conclusion is <strong>described</strong> that is relevant to the RQ but is <strong>not fully consistent</strong> with the analysis presented.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#66BB6A;color:#fff">5-6</div><div class="rubric-desc" style="color:#33691E">A conclusion is <strong>justified</strong> that is relevant to the RQ and <strong>fully consistent</strong> with the analysis presented.</div></div>
+  <div class="tip" style="background:#E8F5E9;color:#1B5E20;margin-top:12px;margin-bottom:0"><strong>Key IB clarification:</strong> "Fully consistent" requires the interpretation of processed data <strong>including associated uncertainties</strong>. If you do not discuss how your uncertainties affect your conclusion, you cannot reach 5-6.</div>
+</div>
+<div class="rubric" style="border-color:#A5D6A7;background:#F1F8E9;margin-top:12px">
+  <h4 style="color:#2D6A4F">Strand 2: Scientific Context</h4>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#C8E6C9;color:#2D6A4F">1-2</div><div class="rubric-desc" style="color:#33691E">The conclusion makes <strong>superficial comparison</strong> to the accepted scientific context.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#A5D6A7;color:#1B5E20">3-4</div><div class="rubric-desc" style="color:#33691E">A conclusion that makes <strong>some relevant comparison</strong> to the accepted scientific context.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#66BB6A;color:#fff">5-6</div><div class="rubric-desc" style="color:#33691E">A conclusion is <strong>justified through relevant comparison</strong> to the accepted scientific context.</div></div>
+  <div class="tip" style="background:#E8F5E9;color:#1B5E20;margin-top:12px;margin-bottom:0"><strong>Scientific context</strong> = published material, published values, course notes, textbooks, or other outside sources. You must cite these sources.</div>
+</div>
+<p class="b" style="margin-top:16px">Notice the progression: <strong>stated &rarr; described &rarr; justified</strong>. To "justify" means to give valid reasons or evidence to support your conclusion. Simply saying what happened is not enough.</p>
+</div>`;
+
+// CONC WRITE
+h+=`<div class="sec" data-s="conc-write">
+<p class="b">Your conclusion must do two things: (1) directly answer your research question using your processed data, and (2) compare your findings to published science. Here is how to build it paragraph by paragraph.</p>
+
+<h4 style="font-size:15px;color:#2D6A4F;margin-bottom:12px">Paragraph 1: Answer the Research Question</h4>
+<div class="cmp">
+  <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2">
+    <div class="cmp-label" style="color:#C62828">Weak (1-2)</div>
+    "The hypothesis was correct. Temperature does affect the rate of reaction. As the temperature increased, the rate increased."
+  </div>
+  <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7">
+    <div class="cmp-label" style="color:#2E7D32">Strong (5-6)</div>
+    "Increasing the temperature of the HCl solution from 25.0 to 65.0 degrees C resulted in an increase in the rate of reaction from 0.0032 to 0.0187 mol/dm3/s (Table 3), representing a 5.8-fold increase. This is consistent with the processed data within the calculated uncertainties of +/- 8.3%."
+  </div>
+</div>
+<div class="starters" id="conc1starters">
+  <div class="starter" onclick="copyStarter(this)">Increasing [IV] from [lowest value with unit] to [highest value with unit] resulted in [an increase/a decrease] in [DV] from [value] to [value] (Table/Figure X)...</div>
+  <div class="starter" onclick="copyStarter(this)">The data shows a [linear/exponential/logarithmic] relationship between [IV] and [DV], as evidenced by [R-squared value / gradient / trend description]...</div>
+  <div class="starter" onclick="copyStarter(this)">Within the range of [IV range], the [DV] [increased/decreased] by [percentage or factor], with the most significant change occurring between [value] and [value]...</div>
+</div>
+
+<h4 style="font-size:15px;color:#2D6A4F;margin:18px 0 12px">Paragraph 2: Discuss Uncertainties</h4>
+<div class="cmp">
+  <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2">
+    <div class="cmp-label" style="color:#C62828">Weak</div>
+    "There were some errors in the experiment."
+  </div>
+  <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7">
+    <div class="cmp-label" style="color:#2E7D32">Strong</div>
+    "The overall propagated uncertainty of +/- 8.3% is smaller than the observed 484% change in rate across the temperature range, indicating that the trend is reliable and not an artifact of experimental error. However, at 25.0 degrees C, the uncertainty (+/- 0.00027 mol/dm3/s) represents 8.3% of the measured value, making the data point at this temperature less reliable than those at higher temperatures."
+  </div>
+</div>
+<div class="starters">
+  <div class="starter" onclick="copyStarter(this)">The propagated uncertainty of +/- [value]% is [smaller/larger] than the observed [percentage change] in [DV], suggesting the overall trend is [reliable/uncertain]...</div>
+  <div class="starter" onclick="copyStarter(this)">The error bars on Figure X [overlap/do not overlap] between adjacent data points, indicating that the differences between [IV values] are [statistically distinguishable/not clearly distinguishable]...</div>
+  <div class="starter" onclick="copyStarter(this)">The R-squared value of [value] indicates that [percentage]% of the variation in [DV] is explained by [IV], while the remaining [percentage]% may be due to uncontrolled variables or random error...</div>
+</div>
+
+<h4 style="font-size:15px;color:#2D6A4F;margin:18px 0 12px">Paragraph 3: Scientific Context (see next section for detail)</h4>
+<p class="b">This is covered in the next tab. For now, know that your conclusion <strong>must</strong> compare your results to published values or accepted theory, with citations.</p>
+
+<h4 style="font-size:15px;color:#C62828;margin:18px 0 12px">Things to NEVER Write in Your Conclusion</h4>
+<div style="display:grid;gap:8px;margin-bottom:4px">
+  <div style="background:#FFEBEE;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65">
+    <strong style="color:#C62828">"The hypothesis was proven correct."</strong>
+    <span style="color:#5D4037"> Experiments do not prove hypotheses. They support or fail to support them. Write: "The data supports the hypothesis that..." or "The results are consistent with..."</span>
+  </div>
+  <div style="background:#FFEBEE;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65">
+    <strong style="color:#C62828">"The experiment was successful."</strong>
+    <span style="color:#5D4037"> This is not a scientific statement. Your conclusion should describe what you found, not whether you are happy with it. Unexpected results are still valid results.</span>
+  </div>
+  <div style="background:#FFEBEE;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65">
+    <strong style="color:#C62828">"As seen in the graph, the rate increases."</strong>
+    <span style="color:#5D4037"> This is a description of data, not a conclusion. You need to quantify it: by how much? Over what range? With what uncertainty? And then explain why using chemistry.</span>
+  </div>
+  <div style="background:#FFEBEE;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65">
+    <strong style="color:#C62828">Introducing new analysis or calculations not already in Criterion B.</strong>
+    <span style="color:#5D4037"> The Conclusion interprets data you already processed. If you need a new calculation, it should appear in your Data Analysis section first. Do not introduce new graphs, new calculations, or new data here.</span>
+  </div>
+  <div style="background:#FFEBEE;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65">
+    <strong style="color:#C62828">"Due to errors, the results were inaccurate."</strong>
+    <span style="color:#5D4037"> Error discussion belongs in the Evaluation (Criterion D), not the Conclusion. In your Conclusion, mention uncertainties and what they mean for reliability, but save the detailed error analysis for the Evaluation.</span>
+  </div>
+</div>
+</div>`;
+
+// CONC CONTEXT
+h+=`<div class="sec" data-s="conc-context">
+<p class="b">"Scientific context" is the second strand of Criterion C. The IB defines it as: published material, published values, course notes, textbooks, or other outside sources. You need to compare your results to these sources and explain whether they agree or disagree.</p>
+
+<h4 style="font-size:15px;color:#2D6A4F;margin-bottom:12px">What counts as scientific context?</h4>
+<div style="display:grid;gap:8px;margin-bottom:18px">
+  <div style="background:#E8F5E9;border-radius:8px;padding:10px 14px;font-size:13px;color:#1B5E20;line-height:1.6"><strong>Published/literature values.</strong> For example, if you measured the activation energy, compare it to the published value from a textbook or journal article.</div>
+  <div style="background:#E8F5E9;border-radius:8px;padding:10px 14px;font-size:13px;color:#1B5E20;line-height:1.6"><strong>Accepted theory.</strong> Explain whether your results agree with the chemical theory you described in your background. For example: "The observed increase in rate with temperature is consistent with the Arrhenius equation and collision theory."</div>
+  <div style="background:#E8F5E9;border-radius:8px;padding:10px 14px;font-size:13px;color:#1B5E20;line-height:1.6"><strong>Other studies.</strong> If someone else did a similar investigation, compare your results to theirs. Were the trends the same? Were the values similar?</div>
+  <div style="background:#E8F5E9;border-radius:8px;padding:10px 14px;font-size:13px;color:#1B5E20;line-height:1.6"><strong>Textbook data.</strong> Compare your measured value to the textbook value and calculate the percentage error.</div>
+</div>
+
+<div class="cmp">
+  <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2">
+    <div class="cmp-label" style="color:#C62828">Superficial (1-2)</div>
+    "The results are consistent with the theory of collision theory. As temperature increases, particles move faster, so there are more collisions."
+  </div>
+  <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7">
+    <div class="cmp-label" style="color:#2E7D32">Justified (5-6)</div>
+    "The experimentally determined activation energy of 42.7 +/- 3.5 kJ/mol is within 8.2% of the published value of 46.4 kJ/mol (Smith et al., 2018). This discrepancy falls within the experimental uncertainty and may be attributable to the difficulty in maintaining constant ionic strength across temperature trials. The positive correlation between temperature and rate constant follows the Arrhenius relationship, as confirmed by the linear Arrhenius plot (R-squared = 0.994, Figure 5)."
+  </div>
+</div>
+
+<div class="starters">
+  <div class="starter" onclick="copyStarter(this)">The experimentally determined value of [your value +/- uncertainty] is within [percentage error]% of the published value of [literature value] ([Author, Year]). This [agreement/discrepancy] suggests...</div>
+  <div class="starter" onclick="copyStarter(this)">The observed [trend/relationship] is consistent with [theory name] as described in [source], which predicts that [what the theory says]...</div>
+  <div class="starter" onclick="copyStarter(this)">Comparing the results to [Author, Year], who investigated [similar topic], the [trend/values] show [agreement/difference]. This may be due to...</div>
+  <div class="starter" onclick="copyStarter(this)">The percentage error between the experimental value ([value]) and the accepted value ([value]) is [percentage]%, which [falls within/exceeds] the propagated uncertainty of [value]%, suggesting that [the method was reliable / systematic errors may be present]...</div>
+</div>
+
+<div class="tip" style="background:#FFF8E1;color:#6D5B00;margin-top:4px"><strong>Important:</strong> If your results <strong>disagree</strong> with the published values, that is completely fine. What matters is that you acknowledge the disagreement, quantify it, and offer a scientific explanation for why it might have occurred. Do not pretend your results match when they do not.</div>
+
+<h4 style="font-size:15px;color:#2D6A4F;margin:12px 0 12px">What if your results are unexpected or anomalous?</h4>
+<p class="b">Students often panic when their results do not match the hypothesis or published values. Do NOT write "the experiment failed" or ignore the problem. Unexpected results are an opportunity to demonstrate scientific thinking, which is exactly what the rubric rewards.</p>
+<div style="display:grid;gap:8px;margin-bottom:4px">
+  <div style="background:#E8F5E9;border-radius:8px;padding:12px 14px;font-size:13px;color:#1B5E20;line-height:1.65"><strong>Step 1: Report what you found honestly.</strong> "The measured enthalpy of combustion was 35% lower than the published value."</div>
+  <div style="background:#E8F5E9;border-radius:8px;padding:12px 14px;font-size:13px;color:#1B5E20;line-height:1.65"><strong>Step 2: Propose a scientific explanation.</strong> "This is likely due to heat loss to the surroundings, as the calorimeter was not insulated, and incomplete combustion, as evidenced by soot deposits on the bottom of the calorimeter."</div>
+  <div style="background:#E8F5E9;border-radius:8px;padding:12px 14px;font-size:13px;color:#1B5E20;line-height:1.65"><strong>Step 3: Consider whether the trend is still valid even if values are off.</strong> "Although the absolute values are lower than published, the relative order of the alcohols (methanol < ethanol < propanol) matches the expected trend from published data, suggesting the systematic error affected all values equally."</div>
+</div>
+<div class="starters">
+  <div class="starter" onclick="copyStarter(this)">Although the experimental value of [value] differs from the published value of [value] by [percentage]%, the overall trend of [description] is consistent with [theory/published data], suggesting that while a systematic error is present, the relative relationship between [IV] and [DV] is valid.</div>
+  <div class="starter" onclick="copyStarter(this)">The anomalous data point at [IV value] may be attributable to [specific possible cause]. Excluding this value, the remaining data shows [description of trend] with R-squared = [value], which [supports/does not support] the expected [relationship type].</div>
+</div>
+</div>`;
+
+// EVAL RUBRIC
+h+=`<div class="sec" data-s="eval-rubric">
+<p class="b">Here is exactly what the IB rubric says for Criterion D. Again, note the key words that separate the levels.</p>
+<div class="rubric" style="border-color:#FFAB91;background:#FBE9E7">
+  <h4 style="color:#9B4D2B">Strand 1: Weaknesses & Limitations</h4>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#FFCCBC;color:#BF360C">1-2</div><div class="rubric-desc" style="color:#4E342E">The report <strong>states generic</strong> methodological weaknesses or limitations.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#FF8A65;color:#fff">3-4</div><div class="rubric-desc" style="color:#4E342E">The report <strong>describes specific</strong> methodological weaknesses or limitations.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#E64A19;color:#fff">5-6</div><div class="rubric-desc" style="color:#4E342E">The report <strong>explains the relative impact</strong> of specific methodological weaknesses or limitations.</div></div>
+</div>
+<div class="rubric" style="border-color:#FFAB91;background:#FBE9E7;margin-top:12px">
+  <h4 style="color:#9B4D2B">Strand 2: Improvements</h4>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#FFCCBC;color:#BF360C">1-2</div><div class="rubric-desc" style="color:#4E342E">Realistic improvements to the investigation are <strong>stated</strong>.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#FF8A65;color:#fff">3-4</div><div class="rubric-desc" style="color:#4E342E">Realistic improvements that are <strong>relevant to identified weaknesses</strong> are <strong>described</strong>.</div></div>
+  <div class="rubric-row"><div class="rubric-mark" style="background:#E64A19;color:#fff">5-6</div><div class="rubric-desc" style="color:#4E342E">Realistic improvements that are <strong>relevant to identified weaknesses</strong> are <strong>explained</strong>.</div></div>
+</div>
+
+<div class="tip" style="background:#FBE9E7;color:#4E342E;margin-top:14px"><strong>Key IB clarifications:</strong><br>
+<strong>"Generic"</strong> = general to many experiments, not specific to yours. (e.g., "human error")<br>
+<strong>"Methodological"</strong> = the overall approach AND the procedural steps.<br>
+<strong>"Weaknesses"</strong> = control of variables, precision of measurement, variation in data.<br>
+<strong>"Limitations"</strong> = how the conclusion is limited by data range, system confines, or assumptions made.</div>
+
+<div class="rubric" style="border-color:#FFAB91;background:#FFF3E0;margin-top:14px">
+  <h4 style="color:#9B4D2B">Weakness vs Limitation: Know the Difference</h4>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+    <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid #FFCCBC">
+      <div style="font-weight:700;font-size:13px;color:#BF360C;margin-bottom:6px">Weakness (something that went wrong)</div>
+      <div style="font-size:12px;color:#4E342E;line-height:1.6">"The water bath temperature fluctuated by +/- 2 degrees C because it was manually heated."<br><br>This is a flaw in your procedure that could have been done better. It affects the <strong>accuracy</strong> or <strong>precision</strong> of your data.</div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:12px;border:1px solid #FFCCBC">
+      <div style="font-weight:700;font-size:13px;color:#BF360C;margin-bottom:6px">Limitation (a constraint on your conclusion)</div>
+      <div style="font-size:12px;color:#4E342E;line-height:1.6">"Only five concentrations were tested (0.10 to 0.50 mol/dm3), so the relationship may not hold outside this range."<br><br>This is not an error; it is a boundary on what you can claim. It limits the <strong>scope</strong> or <strong>generalizability</strong> of your conclusion.</div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:#7D4930;margin-top:10px;line-height:1.6"><strong>Your evaluation should include both.</strong> A strong evaluation has 2 to 3 weaknesses and 1 to 2 limitations, each with its impact explained and a relevant improvement proposed.</div>
+</div>
+
+<p class="b" style="margin-top:16px">The progression here: <strong>stated &rarr; described &rarr; explained</strong>. And for 5-6, you must explain the <strong>relative impact</strong>, meaning which weaknesses matter most and why. A list of weaknesses without any discussion of their effect on your results cannot score above 3-4.</p>
+</div>`;
+
+// EVAL THINK
+h+=`<div class="sec" data-s="eval-think">
+<p class="b">Most students struggle here because they do not know <strong>what to look for</strong>. Use these categories to systematically think through every part of your experiment. Click each category to expand it.</p>
+
+<div class="cat" onclick="toggleCat(this)">
+  <div class="cat-hdr"><div class="cat-left"><span class="cat-icon">\u{1F321}</span><div><div class="cat-title">Control Variables</div><div class="cat-sub">Were they actually controlled?</div></div></div><span class="arr">\u25BC</span></div>
+  <div class="cat-body">
+    <p style="font-size:13px;color:#4A3F36;line-height:1.7;margin-bottom:8px">For every control variable you listed in your methodology, ask: <strong>How well was this actually controlled?</strong></p>
+    <div class="prompt"><div class="prompt-q">Think about it:</div><div class="prompt-hint">Did the temperature stay constant? Did concentrations drift? Was the pH truly stable? How do you know? What was the tolerance? If temperature varied by +/- 2 degrees C, what effect would that have on your results according to theory (e.g., Arrhenius equation)?</div><textarea placeholder="Write your thoughts here..."></textarea></div>
+  </div>
+</div>
+
+<div class="cat" onclick="toggleCat(this)">
+  <div class="cat-hdr"><div class="cat-left"><span class="cat-icon">\u{1F4CF}</span><div><div class="cat-title">Measurement Precision</div><div class="cat-sub">How precise were your instruments?</div></div></div><span class="arr">\u25BC</span></div>
+  <div class="cat-body">
+    <p style="font-size:13px;color:#4A3F36;line-height:1.7;margin-bottom:8px">Consider every measuring device you used. What was its precision? Was it appropriate for what you were measuring?</p>
+    <div class="prompt"><div class="prompt-q">Think about it:</div><div class="prompt-hint">A 100 mL measuring cylinder (+/- 0.5 mL) gives 0.5% uncertainty at 100 mL but 5% at 10 mL. A balance reading to +/- 0.01 g is poor for measuring 0.05 g of product. Which measurement had the largest percentage uncertainty? That is where your weakest link is.</div><textarea placeholder="Write your thoughts here..."></textarea></div>
+  </div>
+</div>
+
+<div class="cat" onclick="toggleCat(this)">
+  <div class="cat-hdr"><div class="cat-left"><span class="cat-icon">\u{1F504}</span><div><div class="cat-title">Data Variation & Repeats</div><div class="cat-sub">How consistent were your trials?</div></div></div><span class="arr">\u25BC</span></div>
+  <div class="cat-body">
+    <p style="font-size:13px;color:#4A3F36;line-height:1.7;margin-bottom:8px">Look at the spread of your data across repeated trials. Large variation = something is not being controlled.</p>
+    <div class="prompt"><div class="prompt-q">Think about it:</div><div class="prompt-hint">At which IV value was the variation between trials the largest? Why might that be? Were 3 trials (or 5) enough? Were there outliers you discarded, and did you justify that? If your standard deviation at one data point is larger than the difference between adjacent data points, that is a significant issue.</div><textarea placeholder="Write your thoughts here..."></textarea></div>
+  </div>
+</div>
+
+<div class="cat" onclick="toggleCat(this)">
+  <div class="cat-hdr"><div class="cat-left"><span class="cat-icon">\u{1F9EA}</span><div><div class="cat-title">Systematic Errors</div><div class="cat-sub">Things that pushed all results in one direction</div></div></div><span class="arr">\u25BC</span></div>
+  <div class="cat-body">
+    <p style="font-size:13px;color:#4A3F36;line-height:1.7;margin-bottom:8px">Systematic errors affect all your data in the same direction. They do not show up as variation between trials; they show up as a consistent offset from the expected value.</p>
+    <div class="prompt"><div class="prompt-q">Think about it:</div><div class="prompt-hint">Was your measured value consistently higher or lower than the published value? Could heat loss, evaporation, incomplete reactions, impure reagents, or a calibration issue explain the offset? Did you use a zero-point or blank measurement? Could there be a parallax reading error that always goes one way?</div><textarea placeholder="Write your thoughts here..."></textarea></div>
+  </div>
+</div>
+
+<div class="cat" onclick="toggleCat(this)">
+  <div class="cat-hdr"><div class="cat-left"><span class="cat-icon">\u{1F4CA}</span><div><div class="cat-title">Range & Scope of Data</div><div class="cat-sub">Did you collect enough, and the right kind?</div></div></div><span class="arr">\u25BC</span></div>
+  <div class="cat-body">
+    <p style="font-size:13px;color:#4A3F36;line-height:1.7;margin-bottom:8px">These are limitations (not weaknesses). They constrain what you can conclude from your results.</p>
+    <div class="prompt"><div class="prompt-q">Think about it:</div><div class="prompt-hint">Was your IV range wide enough to see the full trend? Could the relationship be different outside your tested range? Did you have enough data points (at least 5 IV values recommended)? Are there confounding variables your design could not separate? Does your conclusion only apply to the specific system you tested, or can it be generalized?</div><textarea placeholder="Write your thoughts here..."></textarea></div>
+  </div>
+</div>
+
+<div class="cat" onclick="toggleCat(this)">
+  <div class="cat-hdr"><div class="cat-left"><span class="cat-icon">\u23F1</span><div><div class="cat-title">Procedural Issues</div><div class="cat-sub">Problems in how you did the steps</div></div></div><span class="arr">\u25BC</span></div>
+  <div class="cat-body">
+    <p style="font-size:13px;color:#4A3F36;line-height:1.7;margin-bottom:8px">Think about the actual steps of your procedure. Where could things have gone wrong in practice?</p>
+    <div class="prompt"><div class="prompt-q">Think about it:</div><div class="prompt-hint">Was there a timing issue (started stopwatch late, reaction started before mixing was complete)? Was the endpoint subjective (colour change you had to judge by eye)? Did you have to transfer solutions between containers (loss of reagent)? Was the order of trials randomized, or could there be a progressive effect (e.g., buildup of product, catalyst degradation)?</div><textarea placeholder="Write your thoughts here..."></textarea></div>
+  </div>
+</div>
+
+<div class="tip" style="background:#FFF8E1;color:#6D5B00;margin-top:4px"><strong>Rule of thumb:</strong> Aim for 3 to 5 specific weaknesses/limitations. Each one should be unique and specific to your experiment. More is not better; depth of analysis matters more than length of list.</div>
+</div>`;
+
+// EVAL WRITE
+h+=`<div class="sec" data-s="eval-write">
+<p class="b">For each weakness you identified, you need to write <strong>three things</strong>: what the weakness is, what impact it had on your results, and how to fix it. Here is the structure, with a builder to help you draft each one.</p>
+
+<div class="rubric" style="border-color:#FFAB91;background:#FBE9E7;margin-bottom:18px">
+  <h4 style="color:#9B4D2B">The 3-part structure for each weakness (5-6 level)</h4>
+  <div style="font-size:13px;color:#4E342E;line-height:1.7">
+    <strong>1. State the specific weakness.</strong> What exactly was the problem?<br>
+    <strong>2. Explain the impact.</strong> How did this affect your results? In which direction? By how much?<br>
+    <strong>3. Propose a realistic improvement.</strong> What would you change? Why would it help? Would it be possible in a school lab?
+  </div>
+</div>
+
+<div class="cmp" style="margin-bottom:18px">
+  <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2">
+    <div class="cmp-label" style="color:#C62828">Generic (1-2)</div>
+    "The equipment was not very accurate. Better equipment could be used to get more accurate results."
+  </div>
+  <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7">
+    <div class="cmp-label" style="color:#2E7D32">Specific with impact (5-6)</div>
+    "The 10 mL graduated cylinder (+/- 0.1 mL) used to measure the HCl volume had a percentage uncertainty of 1.0% at 10.0 mL. This contributed the largest single source of uncertainty in the rate calculation. Since the uncertainty affects all trials equally, it is a systematic limitation rather than a source of random error. Using a 10.00 mL volumetric pipette (+/- 0.02 mL) would reduce this uncertainty to 0.2%, giving a 5-fold improvement in precision for this measurement."
+  </div>
+</div>
+
+<h4 style="font-size:15px;color:#9B4D2B;margin-bottom:12px">Full Worked Example (5-6 level)</h4>
+<div style="background:#FDF8F3;border:2px solid #E8DDD1;border-radius:10px;padding:18px;margin-bottom:18px;font-size:13px;color:#4A3F36;line-height:1.8">
+<div style="font-weight:700;color:#9B4D2B;font-size:12px;margin-bottom:8px">EXAMPLE: Rate of reaction between HCl and Na2S2O3</div>
+<strong style="color:#9B4D2B">Weakness:</strong> The endpoint of the reaction was determined by observing when a cross beneath the beaker was no longer visible through the solution. This is a subjective measurement that depends on the observer's judgment and the ambient lighting conditions in the laboratory.
+<br><br>
+<strong style="color:#9B4D2B">Impact:</strong> The subjectivity of this endpoint likely contributed to the variation in trial times, particularly at lower concentrations where the colour change was more gradual. At 0.10 mol/dm3, the three trial times (42.3, 46.1, 44.7 s) had a range of 3.8 s, which represents 8.6% of the mean. This is the largest source of random error in the investigation and reduces confidence in the rate values at low concentrations. Since the observer might consistently stop slightly early or late, there may also be a systematic component.
+<br><br>
+<strong style="color:#9B4D2B">Improvement:</strong> A colorimeter or light sensor connected to a data logger could be used to detect the turbidity of the solution objectively. The sensor would record a continuous absorbance reading, and the endpoint could be defined as the time at which absorbance reaches a fixed threshold value (e.g., 1.5 AU). This removes observer bias entirely and would reduce the variation between trials, particularly at lower concentrations. Colorimeters are standard equipment in most school laboratories.
+</div>
+
+<h4 style="font-size:15px;color:#9B4D2B;margin-bottom:12px">Weakness Builder</h4>
+<p class="b">Use this template to draft each weakness. Write at least 3.</p>
+
+<div id="wbContainer">
+<div class="wb-item">
+  <div class="wb-label">Weakness 1</div>
+  <div class="wb-row"><div><div class="wb-col-label">What is the specific weakness?</div><textarea placeholder="e.g., Temperature was measured using a thermometer with +/- 0.5 degrees C precision, but the water bath fluctuated by +/- 2 degrees C during each trial..."></textarea></div><div><div class="wb-col-label">What impact did this have on results?</div><textarea placeholder="e.g., A 2 degrees C fluctuation at 40 degrees C could cause a ~12% change in rate constant according to the Arrhenius equation, which is larger than the random variation observed..."></textarea></div></div>
+  <div style="margin-top:8px"><div class="wb-col-label">How would you improve this? (Must be realistic for a school lab)</div><textarea placeholder="e.g., Use a thermostatically controlled water bath with digital feedback (+/- 0.1 degrees C) instead of a manually heated water bath. This is available in most school labs and would reduce temperature variation by a factor of 20..."></textarea></div>
+</div>
+
+<div class="wb-item">
+  <div class="wb-label">Weakness 2</div>
+  <div class="wb-row"><div><div class="wb-col-label">What is the specific weakness?</div><textarea placeholder=""></textarea></div><div><div class="wb-col-label">What impact did this have on results?</div><textarea placeholder=""></textarea></div></div>
+  <div style="margin-top:8px"><div class="wb-col-label">How would you improve this?</div><textarea placeholder=""></textarea></div>
+</div>
+
+<div class="wb-item">
+  <div class="wb-label">Weakness 3</div>
+  <div class="wb-row"><div><div class="wb-col-label">What is the specific weakness?</div><textarea placeholder=""></textarea></div><div><div class="wb-col-label">What impact did this have on results?</div><textarea placeholder=""></textarea></div></div>
+  <div style="margin-top:8px"><div class="wb-col-label">How would you improve this?</div><textarea placeholder=""></textarea></div>
+</div>
+</div>
+
+<div class="starters">
+  <div class="starter" onclick="copyStarter(this)">A significant limitation was [specific weakness]. This would have affected [DV] because [chemical/physical reason], potentially [increasing/decreasing] the measured values by approximately [estimated amount]. To address this, [specific improvement] could be used, which would reduce [the source of error] from [current level] to [improved level].</div>
+  <div class="starter" onclick="copyStarter(this)">The [measurement/procedure] was limited by [specific constraint], resulting in an uncertainty of [value]. Since this represents [percentage]% of the measured [DV], it is the [largest/a significant] contributor to overall experimental error. A more appropriate approach would be [improvement], because [reason].</div>
+</div>
+
+<button onclick="addWeakness()" style="width:100%;padding:12px;border:2px dashed #D9CCBE;border-radius:10px;background:#FDF8F3;color:#8B7355;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;transition:all .18s;margin-bottom:12px" onmouseover="this.style.borderColor='#B8956A';this.style.color='#6B4F3A'" onmouseout="this.style.borderColor='#D9CCBE';this.style.color='#8B7355'">+ Add Another Weakness</button>
+</div>`;
+
+// GENERIC VS SPECIFIC
+h+=`<div class="sec" data-s="generic">
+<p class="b">The single biggest reason students score 1-2 instead of 5-6 on Evaluation is writing <strong>generic</strong> weaknesses. Here is the IB's own definition: "Generic is general to many methodologies and not specifically relevant to the methodology of the investigation being evaluated." Let's look at examples.</p>
+
+<div style="display:grid;gap:12px;margin-bottom:18px">
+  <div class="cmp" style="margin-bottom:0">
+    <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2"><div class="cmp-label" style="color:#C62828">Generic (avoid this)</div>"Human error caused inaccurate results."</div>
+    <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7"><div class="cmp-label" style="color:#2E7D32">Specific (write this)</div>"The endpoint of the titration was determined by a colour change from yellow to orange, which is subjective. Different trials may have been stopped at slightly different points, contributing to the +/- 0.15 mL variation between repeat titrations."</div>
+  </div>
+  <div class="cmp" style="margin-bottom:0">
+    <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2"><div class="cmp-label" style="color:#C62828">Generic</div>"The equipment was not accurate enough."</div>
+    <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7"><div class="cmp-label" style="color:#2E7D32">Specific</div>"The 100 mL measuring cylinder (+/- 0.5 mL) used to measure the NaOH volume had a percentage uncertainty of 2.0% at 25.0 mL. This was the largest individual source of uncertainty and could be reduced by using a burette (+/- 0.05 mL), which would lower the uncertainty to 0.2%."</div>
+  </div>
+  <div class="cmp" style="margin-bottom:0">
+    <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2"><div class="cmp-label" style="color:#C62828">Generic</div>"More trials should have been done."</div>
+    <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7"><div class="cmp-label" style="color:#2E7D32">Specific</div>"At 0.10 mol/dm3, the three trial values (14.2, 16.8, 15.1 s) had a standard deviation of 1.3 s, which is 8.7% of the mean. Increasing to 5 trials at this concentration would reduce the standard error and provide a more reliable mean, particularly since this was the data point with the greatest variation."</div>
+  </div>
+  <div class="cmp" style="margin-bottom:0">
+    <div class="cmp-box" style="background:#FFEBEE;border:1px solid #FFCDD2"><div class="cmp-label" style="color:#C62828">Generic</div>"Time was limited so not enough data was collected."</div>
+    <div class="cmp-box" style="background:#E8F5E9;border:1px solid #A5D6A7"><div class="cmp-label" style="color:#2E7D32">Specific</div>"Only five concentrations were tested (0.10 to 0.50 mol/dm3), which limits the certainty of the identified linear relationship. The trend may become non-linear at concentrations below 0.10 or above 0.50 mol/dm3. Extending the range to 0.02 to 1.00 mol/dm3 with at least 8 data points would allow the true shape of the relationship to be identified."</div>
+  </div>
+</div>
+
+<div class="tip" style="background:#FFF8E1;color:#6D5B00"><strong>The test:</strong> Could you copy your weakness sentence into someone else's IA about a completely different topic, and would it still make sense? If yes, it is generic. If no, it is specific. "Human error" applies to every experiment ever done. "+/- 0.5 mL measuring cylinder for 25 mL NaOH" only applies to yours.</div>
+</div>`;
+
+// SELF CHECK
+const ck=[
+  {g:"Conclusion",items:[
+    "My conclusion directly answers the research question stated at the beginning of my IA.",
+    "I reference specific processed data values (with units) from my tables or graphs.",
+    "I discuss whether the trend is linear, exponential, or another relationship, using evidence (R-squared, gradient, etc.).",
+    "I discuss how my calculated uncertainties affect the reliability of my conclusion.",
+    "I compare my results to at least one published/literature value or accepted theory.",
+    "Any literature comparison includes a citation.",
+    "I calculated the percentage error between my value and the published value (where applicable).",
+    "I explain agreement or disagreement with published values, not just state it.",
+    "I do NOT claim to have 'proved' my hypothesis. I use language like 'the data supports' or 'is consistent with'.",
+    "My conclusion does NOT introduce new information or analysis that was not in my Data Analysis section.",
+  ]},
+  {g:"Evaluation",items:[
+    "I have at least 3 specific weaknesses or limitations.",
+    "None of my weaknesses are generic (human error, equipment not perfect, not enough time).",
+    "Each weakness is specific to MY experiment, not a general lab issue.",
+    "For each weakness, I explain what impact it had on my results (direction and approximate magnitude).",
+    "I discuss which weakness had the LARGEST impact (relative impact).",
+    "Each improvement directly addresses a specific weakness I identified.",
+    "All improvements are realistic for a school lab setting.",
+    "For each improvement, I explain WHY it would help (not just what it is).",
+    "I distinguish between systematic errors and random errors where relevant.",
+    "I do NOT suggest 'be more careful' or 'use better equipment' without specifying what equipment and why.",
+  ]}
+];
+h+=`<div class="sec" data-s="selfcheck">
+<p class="b">Before you submit, check your Conclusion and Evaluation against these criteria. Be honest with yourself. Every unchecked item is a potential mark lost.</p>
+<div class="prog" style="background:#EDE7F6" id="progBox">
+  <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#D1C4E9" stroke-width="5"/><circle cx="27" cy="27" r="22" fill="none" stroke="#5B4A8A" stroke-width="5" stroke-dasharray="0 138.2" stroke-linecap="round" transform="rotate(-90 27 27)" id="arc" style="transition:stroke-dasharray .4s"/></svg>
+  <div class="prog-txt"><div class="pm" style="color:#5B4A8A" id="pm">0/20 Complete</div><div class="ps" style="color:#7E6BAD" id="ps">Work through the checklist below.</div></div>
+</div>
+${ck.map(g=>`<h4 style="font-size:14px;color:${g.g==='Conclusion'?'#2D6A4F':'#9B4D2B'};margin:16px 0 10px">${g.g}</h4>
+${g.items.map((it,i)=>`<label class="chk" onclick="event.stopPropagation()"><input type="checkbox" onchange="upChk()"><span>${it}</span></label>`).join('')}`).join('')}
+</div>`;
+
+sc.innerHTML=h;
+}
+build();
+
+function go(i){ai=i;render()}
+function nav(d){const n=ai+d;if(n>=0&&n<S.length)go(n)}
+
+function render(){
+  const s=S[ai];
+  document.querySelectorAll('.tab').forEach((b,i)=>{
+    if(i===ai){b.classList.add('on');b.style.background=s.color;b.style.color='#fff';b.style.boxShadow=`0 2px 8px ${s.color}33`;b.querySelector('.tn').style.background='rgba(255,255,255,.25)';b.querySelector('.tn').style.color='#fff'}
+    else{b.classList.remove('on');b.style.background='#fff';b.style.color='#8B7355';b.style.boxShadow='0 1px 3px rgba(0,0,0,.06)';const si=S[i];b.querySelector('.tn').style.background=si.color+'18';b.querySelector('.tn').style.color=si.color}
+  });
+  document.getElementById('si').style.background=s.color+'15';
+  document.getElementById('si').style.color=s.color;
+  document.getElementById('si').textContent=s.icon;
+  document.getElementById('st').textContent=s.title;
+  document.querySelectorAll('.sec').forEach(el=>{el.classList.toggle('on',el.dataset.s===s.id)});
+  const p=document.getElementById('bp'),n=document.getElementById('bn');
+  p.disabled=ai===0;n.disabled=ai===S.length-1;
+  n.style.background=ai<S.length-1?s.color:'#D9CCBE';
+  n.style.boxShadow=ai<S.length-1?`0 2px 8px ${s.color}44`:'none';
+  document.querySelector('.card-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleCat(el){
+  const was=el.classList.contains('open');
+  // close others
+  document.querySelectorAll('.cat').forEach(c=>{c.classList.remove('open');c.querySelector('.arr').classList.remove('open')});
+  if(!was){el.classList.add('open');el.querySelector('.arr').classList.add('open')}
+}
+
+function copyStarter(el){
+  const text=el.textContent.replace('Click to copy','').replace('Copied!','').trim();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>{
+      el.classList.add('copied');
+      setTimeout(()=>el.classList.remove('copied'),1500);
+    }).catch(()=>fallbackCopy(text,el));
+  }else{
+    fallbackCopy(text,el);
+  }
+}
+function fallbackCopy(text,el){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');el.classList.add('copied');setTimeout(()=>el.classList.remove('copied'),1500)}catch(e){}
+  document.body.removeChild(ta);
+}
+
+let wbCount=3;
+function addWeakness(){
+  wbCount++;
+  const container=document.getElementById('wbContainer');
+  if(!container)return;
+  const div=document.createElement('div');
+  div.className='wb-item';
+  div.innerHTML='<div class="wb-label">Weakness '+wbCount+'</div><div class="wb-row"><div><div class="wb-col-label">What is the specific weakness?</div><textarea placeholder=""></textarea></div><div><div class="wb-col-label">What impact did this have on results?</div><textarea placeholder=""></textarea></div></div><div style="margin-top:8px"><div class="wb-col-label">How would you improve this?</div><textarea placeholder=""></textarea></div>';
+  container.appendChild(div);
+  div.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function upChk(){
+  const total=20;
+  const boxes=document.querySelectorAll('.chk input');
+  let n=0;
+  boxes.forEach(cb=>{const p=cb.closest('.chk');if(cb.checked){n++;p.classList.add('done')}else{p.classList.remove('done')}});
+  const pct=Math.round((n/total)*100);
+  document.getElementById('arc').setAttribute('stroke-dasharray',`${(pct/100)*138.2} 138.2`);
+  document.getElementById('pm').textContent=`${n}/${total} Complete`;
+  const ps=document.getElementById('ps');
+  if(pct===100)ps.textContent="Your Conclusion and Evaluation look ready.";
+  else if(pct>=75)ps.textContent="Almost there. Address the remaining items.";
+  else if(pct>=50)ps.textContent="Good progress. Keep checking.";
+  else ps.textContent="Work through the checklist below.";
+}
+
+render();
+</script>
+</body>
+</html>

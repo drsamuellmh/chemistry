@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DP Chemistry IA — Lab Executive Reference / 实验室主管参考</title>
+<style>
+  :root {
+    --navy: #1F3A5F;
+    --navy-soft: #2C4F7C;
+    --accent: #C0392B;
+    --teal: #1F7A8C;
+    --green: #2E7D32;
+    --grey-bg: #F4F6F8;
+    --border: #DDE3EA;
+    --text: #1A1F2C;
+    --muted: #5A6473;
+    --highlight: #FFF6D6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", Roboto, "Helvetica Neue",
+                 Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+    background: #FAFBFC;
+  }
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px 64px;
+    background: #FFFFFF;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  header.masthead {
+    border-bottom: 3px solid var(--teal);
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+  }
+  header.masthead .eyebrow {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  header.masthead h1 {
+    font-size: 26px;
+    color: var(--navy);
+    margin: 0 0 4px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  header.masthead h1 .sep {
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 8px;
+  }
+  header.masthead p.subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .section {
+    margin: 36px 0;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .section:first-of-type { border-top: none; padding-top: 0; }
+  .section-num {
+    display: inline-block;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 18px;
+    line-height: 1.3;
+  }
+  .section-title .cn {
+    color: var(--navy-soft);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .section-title .sep {
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 10px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .col {
+    font-size: 15px;
+  }
+  .col.cn {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 -apple-system, sans-serif;
+    line-height: 1.85;
+  }
+  .col-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px 0; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  em { font-style: italic; }
+
+  .greeting-box {
+    background: linear-gradient(135deg, var(--teal) 0%, #266F7E 100%);
+    color: #FFFFFF;
+    padding: 22px 26px;
+    border-radius: 6px;
+    margin: 20px 0 28px;
+    box-shadow: 0 2px 12px rgba(31, 122, 140, 0.18);
+  }
+  .greeting-box .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .greeting-box p { font-size: 16px; margin-bottom: 0; line-height: 1.55; }
+  .greeting-box .col.cn p { font-size: 15px; line-height: 1.85; }
+
+  .note-box {
+    background: var(--grey-bg);
+    border-left: 4px solid var(--teal);
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 6px;
+    font-size: 14px;
+  }
+  .grid-table th, .grid-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .grid-table thead th {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .grid-table tr:nth-child(even) td { background: #F8FAFD; }
+
+  .your-area { color: var(--green); font-weight: 700; }
+  .teacher-area { color: var(--teal); font-weight: 700; }
+
+  /* Workflow timeline */
+  .workflow {
+    margin: 16px 0;
+  }
+  .phase {
+    margin-bottom: 16px;
+    border-left: 4px solid var(--navy-soft);
+    border-radius: 0 6px 6px 0;
+    background: #FAFCFE;
+    padding: 14px 18px;
+  }
+  .phase.focus {
+    border-left-color: var(--teal);
+    background: #EAF6F8;
+    box-shadow: 0 1px 6px rgba(31, 122, 140, 0.10);
+  }
+  .phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .phase-title {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14px;
+    letter-spacing: 0.4px;
+  }
+  .phase.focus .phase-title { color: var(--teal); }
+  .phase-actors {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+  }
+  .phase-focus-tag {
+    display: inline-block;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .stage-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .stage {
+    display: flex;
+    gap: 10px;
+    padding: 4px 0;
+    align-items: flex-start;
+  }
+  .stage-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .phase.focus .stage-num { background: var(--teal); }
+  .stage-body { flex: 1; font-size: 13px; line-height: 1.5; }
+
+  .closing-box {
+    background: #F0F8FA;
+    border: 1px solid #C7E2E6;
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-radius: 6px;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* Phased timeline at a glance */
+  .timeline-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin: 16px 0 24px;
+  }
+  .phase-card {
+    background: #FAFCFE;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+  .phase-card.lab-exec {
+    background: #EAF6F8;
+    border-color: var(--teal);
+  }
+  .phase-num {
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .phase-card.lab-exec .phase-num { color: var(--teal); }
+  .phase-name {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text);
+    margin: 4px 0 2px;
+    line-height: 1.3;
+  }
+  .phase-name-cn {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .phase-stages {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .phase-actors {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .actor-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-align: center;
+  }
+  .actor-student { background: #E3EFFD; color: #0C4A8A; }
+  .actor-teacher { background: #DCF1DC; color: #1A5E1A; }
+  .actor-labexec { background: #FCDCD1; color: #8C2918; }
+  /* Document set grid */
+  .doc-set {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+  .doc-card {
+    background: var(--grey-bg);
+    border-left: 4px solid var(--navy);
+    padding: 10px 12px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+  }
+  .doc-card.word { border-left-color: #2B579A; }
+  .doc-card.excel { border-left-color: #217346; }
+  .doc-card.html { border-left-color: var(--accent); }
+  .doc-card .doc-title {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+  .doc-card .doc-desc {
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 4px;
+  }
+  .doc-card .doc-desc-cn {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 11px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, sans-serif;
+  }
+  /* Flow decision */
+  .flow-decision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0 24px;
+  }
+  .flow-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    background: #FAFCFE;
+  }
+  .flow-card.full {
+    border-left: 5px solid var(--navy);
+    background: #F4F7FB;
+  }
+  .flow-card.light {
+    border-left: 5px solid #1B5E20;
+    background: #F1F8E9;
+  }
+  .flow-card .flow-when {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .flow-card .flow-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .flow-card.full .flow-title { color: var(--navy); }
+  .flow-card.light .flow-title { color: #1B5E20; }
+  .flow-card .flow-desc {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .flow-card .flow-desc-cn {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, sans-serif;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .flow-card .flow-templates {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .wrapper { border: none; max-width: 100%; padding: 0; }
+    .greeting-box { box-shadow: none; }
+  }
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 1fr; gap: 16px; }
+    .timeline-strip { grid-template-columns: repeat(2, 1fr); }
+    .doc-set { grid-template-columns: 1fr; }
+    .flow-decision { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header class="masthead">
+    <div class="eyebrow">Diploma Programme · Chemistry · Internal Assessment</div>
+    <h1>Lab Executive Reference <span class="sep">·</span> 实验室主管参考</h1>
+    <p class="subtitle">Bilingual reference document. 双语参考文件</p>
+  </header>
+
+  <!-- Opening message -->
+  <div class="greeting-box">
+    <div class="row">
+      <div class="col">
+        <div class="label">Working together</div>
+        <p>
+          This document outlines how we work together on IA practicals. It's not a set of orders —
+          it's a description of an arrangement we share. Your professional area is resourcing, safety
+          preparation, and scheduling; the teacher's area is academic suitability and method review.
+          The protocol works because we each handle the parts we know best.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="label">合作说明</div>
+        <p>
+          这份文件说明的是我们在 IA 实验中如何分工合作。这不是一份指令清单,
+          而是对我们彼此协作方式的描述。您的专业领域是资源、安全准备和时间安排;
+          老师的领域是学术合适性和方法审核。我们各自负责自己最熟悉的部分,这套流程才能顺畅运作。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Protocol overview — at-a-glance visual block (bilingual) -->
+  <div class="section">
+    <div class="section-num">0</div>
+    <div class="section-title">The protocol at a glance <span class="sep">·</span> <span class="cn">流程一览</span></div>
+    <div class="row">
+      <div class="col">
+        <p style="font-size: 14px;">
+          The IA workflow has 17 numbered steps across 6 phases — but for your day-to-day work, the
+          two visuals below cover what you need: <strong>which phases involve you</strong>, and
+          <strong>which template you'll see arriving in Teams</strong>.
+        </p>
+      </div>
+      <div class="col cn">
+        <p style="font-size: 14px;">
+          IA 流程共有 6 个阶段、17 个步骤 — 但对您的日常工作而言,以下两个图表已经足够:
+          <strong>哪些阶段涉及您</strong>,以及<strong>哪种模板会出现在 Teams 中</strong>。
+        </p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 15px; color: var(--navy); margin-top: 18px;">
+      The six phases <span style="color: var(--muted); font-weight: 400;">·</span>
+      <span style="color: var(--navy-soft); font-size: 14px;">六个阶段</span>
+    </h3>
+    <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">
+      Phases highlighted in teal are where you're directly involved.<br>
+      <span style="font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', -apple-system, sans-serif;">青色高亮的阶段是您直接参与的部分。</span>
+    </p>
+
+    <div class="timeline-strip">
+      <div class="phase-card">
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-name">Design</div>
+        <div class="phase-name-cn">设计</div>
+        <div class="phase-stages">Stages 1–4</div>
+        <div class="phase-actors">
+          <span class="actor-badge actor-student">Student</span>
+          <span class="actor-badge actor-teacher">Teacher</span>
+        </div>
+      </div>
+      <div class="phase-card lab-exec">
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-name">Authorisation</div>
+        <div class="phase-name-cn">审批</div>
+        <div class="phase-stages">Stages 5–8</div>
+        <div class="phase-actors">
+          <span class="actor-badge actor-student">Student</span>
+          <span class="actor-badge actor-teacher">Teacher</span>
+          <span class="actor-badge actor-labexec">Lab Exec</span>
+        </div>
+      </div>
+      <div class="phase-card lab-exec">
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-name">Data Collection</div>
+        <div class="phase-name-cn">数据采集</div>
+        <div class="phase-stages">Stage 9</div>
+        <div class="phase-actors">
+          <span class="actor-badge actor-student">Student</span>
+          <span class="actor-badge actor-labexec">Lab Exec</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">Phase 4</div>
+        <div class="phase-name">Raw Data</div>
+        <div class="phase-name-cn">原始数据</div>
+        <div class="phase-stages">Stages 10–12</div>
+        <div class="phase-actors">
+          <span class="actor-badge actor-student">Student</span>
+          <span class="actor-badge actor-teacher">Teacher</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">Phase 5</div>
+        <div class="phase-name">Analysis Plan</div>
+        <div class="phase-name-cn">分析方案</div>
+        <div class="phase-stages">Stages 13–14</div>
+        <div class="phase-actors">
+          <span class="actor-badge actor-student">Student</span>
+          <span class="actor-badge actor-teacher">Teacher</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">Phase 6</div>
+        <div class="phase-name">Write-up</div>
+        <div class="phase-name-cn">撰写</div>
+        <div class="phase-stages">Stages 15–17</div>
+        <div class="phase-actors">
+          <span class="actor-badge actor-student">Student</span>
+          <span class="actor-badge actor-teacher">Teacher</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 15px; color: var(--navy); margin-top: 18px;">
+      The six documents <span style="color: var(--muted); font-weight: 400;">·</span>
+      <span style="color: var(--navy-soft); font-size: 14px;">六份文件</span>
+    </h3>
+    <div class="doc-set">
+      <div class="doc-card excel">
+        <div class="doc-title">Authorisation Form (Excel)</div>
+        <div class="doc-desc">Per practical. Three signatures (student, teacher, you). You sign Section G after Teams confirmation.</div>
+        <div class="doc-desc-cn">每次实验一份。三个签名(学生、老师、您)。您在 Teams 确认后,方便时在第 G 节签字。</div>
+      </div>
+      <div class="doc-card excel">
+        <div class="doc-title">Cohort Tracker (Excel)</div>
+        <div class="doc-desc">The whole class's progress. Source of truth — you and the teacher both update it.</div>
+        <div class="doc-desc-cn">整个班级的进度,作为唯一依据 — 您和老师都需要更新。</div>
+      </div>
+      <div class="doc-card word">
+        <div class="doc-title">Order Form Template (Word)</div>
+        <div class="doc-desc">For new or changed practicals. Student fills in and posts in Teams. This is what you'll see in chat.</div>
+        <div class="doc-desc-cn">新实验或有变动的实验使用。学生填写后发到 Teams。您在聊天中看到的就是这个。</div>
+      </div>
+      <div class="doc-card word">
+        <div class="doc-title">Follow-up Session Request (Word)</div>
+        <div class="doc-desc">For additional sessions of an already-approved practical. One page, "no changes" declaration. Posted in same Teams chat.</div>
+        <div class="doc-desc-cn">已批准实验的后续场次使用。一页 Word,含「无任何改动」声明。在同一 Teams 聊天中发布。</div>
+      </div>
+      <div class="doc-card html">
+        <div class="doc-title">Student Instructions (HTML)</div>
+        <div class="doc-desc">What students see. You don't usually need this — it's there so you know what they've been told.</div>
+        <div class="doc-desc-cn">学生看到的指引。您通常不需要,放在这里只是让您知道学生收到了什么信息。</div>
+      </div>
+      <div class="doc-card html">
+        <div class="doc-title">Lab Executive Reference (HTML)</div>
+        <div class="doc-desc">This document. Your reference, bilingual.</div>
+        <div class="doc-desc-cn">本文档。您的双语参考。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 15px; color: var(--navy); margin-top: 18px;">
+      Two flows: which template arrives in Teams <span style="color: var(--muted); font-weight: 400;">·</span>
+      <span style="color: var(--navy-soft); font-size: 14px;">两种流程:Teams 中会收到哪种模板</span>
+    </h3>
+    <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">
+      The dividing line is whether anything has changed from what was already approved.<br>
+      <span style="font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', -apple-system, sans-serif;">区分两种流程的关键 — 与已批准的内容相比是否有改动。</span>
+    </p>
+    <div class="flow-decision">
+      <div class="flow-card full">
+        <div class="flow-when">When <span style="color: var(--text);">·</span> 何时</div>
+        <div class="flow-title">Full Flow · 完整流程</div>
+        <div class="flow-desc">
+          New practical, OR reagents/concentrations/equipment/method have changed since the
+          teacher approved the design.
+        </div>
+        <div class="flow-desc-cn">
+          新实验,或者与老师批准时相比,试剂/浓度/仪器/方法有任何改动。
+        </div>
+        <div class="flow-templates">
+          → Order Form (Word) in Teams chat<br>
+          → Teams 中收到 Order Form (Word)
+        </div>
+      </div>
+      <div class="flow-card light">
+        <div class="flow-when">When <span style="color: var(--text);">·</span> 何时</div>
+        <div class="flow-title">Light Flow · 简化流程</div>
+        <div class="flow-desc">
+          Same approved practical, just another supervised session needed (typically after school
+          hours). No new prep — same reagents, same apparatus, same method.
+        </div>
+        <div class="flow-desc-cn">
+          已批准的实验,只是再增加一次有人监督的场次(通常是放学后)。无需新准备 —
+          相同试剂、相同仪器、相同方法。
+        </div>
+        <div class="flow-templates">
+          → Follow-up Session Request (Word) in same Teams chat<br>
+          → 同一 Teams 聊天中收到 Follow-up Session Request (Word)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Your role -->
+  <div class="section">
+    <div class="section-num">1</div>
+    <div class="section-title">Your role <span class="sep">·</span> <span class="cn">您的职责范围</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          In the IA approval workflow, you and the teacher work as a pair. The teacher takes the academic
+          and safety review; you take the resourcing and scheduling — the parts that fall within your
+          professional expertise. Your signature pairs with the teacher's on every Authorisation Form,
+          and once both are present the practical is good to go.
+        </p>
+        <p>
+          We don't expect you to assess the academic side: whether the method is sound, whether the
+          data will work, whether the research question is appropriate. That sits with the teacher.
+          Likewise, your judgment on resources and lab safety isn't something the teacher can replicate —
+          you know the lab inside out.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          在 IA 审批流程中,您与老师是合作伙伴关系。老师负责学术和安全方面的审核,
+          您负责资源和时间安排 — 这些都是您的专业范围。
+          每张申请表都有您和老师各自的签名,两者都齐全后,实验就可以进行。
+        </p>
+        <p>
+          我们不会请您评估学术方面 — 例如方法是否合理、数据是否可行、研究问题是否合适 —
+          这些由老师负责。同样,您对资源和实验室安全的专业判断,
+          老师无法替代,因为您对实验室最为熟悉。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Where you fit in the IA timeline -->
+  <div class="section">
+    <div class="section-num">2</div>
+    <div class="section-title">Where you fit in the IA timeline <span class="sep">·</span> <span class="cn">您在 IA 流程中的位置</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          The full IA journey runs over several months and has six phases. Knowing all of them helps
+          you support students throughout — your most active involvement is in
+          <strong>Phase 2 (Authorisation)</strong> and <strong>Phase 3 (Data Collection)</strong>, but
+          the surrounding phases set the context for what arrives at your bench and when. Students may
+          come back to you in Phase 4 to verify a reading, or in later phases for a chemical certificate
+          or a hazard reference, and we want you to be aware of where they are in the process.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          完整的 IA 流程历时数月,共六个阶段。了解整个流程有助于您在各个环节给予学生支持 —
+          您最直接参与的是<strong>第二阶段(审批)</strong>和<strong>第三阶段(数据采集)</strong>,
+          但前后各阶段为您提供背景,让您了解何时会有什么样的工作来到您手上。
+          学生可能会在第四阶段回来核对某个读数,
+          或在后续阶段询问化学品证明或危险性参考,
+          我们希望您能知道他们当时处于哪个阶段。
+        </p>
+      </div>
+    </div>
+
+    <div class="workflow">
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">PHASE 1 · DESIGN  ·  设计阶段</div>
+          <div class="phase-actors">Student + Teacher / 学生 + 老师</div>
+        </div>
+        <ol class="stage-list">
+          <li class="stage"><div class="stage-num">1</div><div class="stage-body">Student generates Research Question on ManageBac.<br><span style="color:var(--muted)">学生在 ManageBac 上提交研究问题。</span></div></li>
+          <li class="stage"><div class="stage-num">2</div><div class="stage-body">Teacher feedback on the RQ. / 老师对研究问题给予反馈。</div></li>
+          <li class="stage"><div class="stage-num">3</div><div class="stage-body">Student generates full Procedures on ManageBac. / 学生提交完整实验步骤。</div></li>
+          <li class="stage"><div class="stage-num">4</div><div class="stage-body"><strong>Formal teacher feedback on Procedures.</strong> This starts the authorisation clock.<br><span style="color:var(--muted)"><strong>老师正式反馈实验步骤</strong>。审批流程从这里开始计时。</span></div></li>
+        </ol>
+      </div>
+
+      <div class="phase focus">
+        <div class="phase-header">
+          <div class="phase-title">PHASE 2 · AUTHORISATION <span class="phase-focus-tag">You join here</span></div>
+          <div class="phase-actors">Student + Teacher + Lab Executive</div>
+        </div>
+        <ol class="stage-list">
+          <li class="stage"><div class="stage-num">5</div><div class="stage-body">
+            Student completes the Authorisation Form and submits to the teacher (within 1 week of Stage 4).<br>
+            <span style="color:var(--muted)">学生完成申请表并交给老师(第 4 阶段后 1 周内)。</span>
+          </div></li>
+          <li class="stage"><div class="stage-num">6</div><div class="stage-body">
+            <strong>Teacher reviews, signs, and forwards the form to you</strong> (within 1 week of Stage 5).<br>
+            <span style="color:var(--muted)"><strong>老师审核、签字,然后将表格转交给您</strong>(第 5 阶段后 1 周内)。</span>
+          </div></li>
+          <li class="stage"><div class="stage-num">7</div><div class="stage-body">
+            <strong>The student composes the Order Form (a Word template) and posts it in the
+            Teams chat with you and the teacher.</strong> The Order Form contains a clean
+            shopping list — reagents with prices, apparatus, dates, lab room, session objective,
+            Taobao links. You won't need to look up other documents to act on it.<br>
+            <span style="color:var(--muted)"><strong>学生填写订单表格(Word 模板),
+            然后在 Teams 聊天中发布,并 @ 您和老师。</strong>订单表格里有一份清晰的清单 —
+            试剂(含价格)、仪器、日期、实验室、实验目的、淘宝链接。
+            您不需要查阅其他文件就可以处理。</span>
+          </div></li>
+          <li class="stage"><div class="stage-num">8</div><div class="stage-body">
+            <strong>You review the Order Form in Teams</strong>, ask any clarifying questions,
+            and reply to confirm. Your confirmation in Teams is the formal sign-off — once you
+            confirm, the booking goes live and the tracker reads Lab Exec Signed = Y. Add the
+            practical to the school lab calendar on receipt. You can sign the physical
+            Authorisation Form when convenient (e.g., when the student arrives at the lab on
+            the day of the practical).<br>
+            <span style="color:var(--muted)"><strong>您在 Teams 中审阅订单</strong>,
+            如有需要可以提问,然后回复确认。您在 Teams 中的确认就是正式的批准 —
+            您一旦确认,预约即正式生效,追踪表显示 Lab Exec Signed = Y。
+            收到订单后请在学校实验室日历上添加该实验。
+            申请表上的实物签字可以在方便的时候补上(例如学生在实验当天到实验室时)。</span>
+          </div></li>
+        </ol>
+      </div>
+
+      <div class="phase focus">
+        <div class="phase-header">
+          <div class="phase-title">PHASE 3 · DATA COLLECTION <span class="phase-focus-tag">You support here</span></div>
+          <div class="phase-actors">Student + Lab Executive</div>
+        </div>
+        <ol class="stage-list">
+          <li class="stage"><div class="stage-num">9</div><div class="stage-body">
+            Student conducts the practical. For an IA, this typically <strong>spans several sessions
+            across multiple days</strong>, not a single afternoon — depending on how many trials,
+            dilutions, or temperature points the investigation requires. You support each session.
+            <br><span style="color:var(--muted)">学生进行实验。对于 IA 而言,这通常<strong>会持续几天分多次进行</strong>,
+            而不是一次完成 — 具体取决于实验需要的次数、稀释步骤或温度点。您协助每次实验。</span>
+          </div></li>
+        </ol>
+        <div class="note-box" style="margin-top: 10px; background: #FFFFFF; font-size: 13px;">
+          <div class="row">
+            <div class="col">
+              <strong>One Authorisation Form covers a full data-collection campaign.</strong> If a student
+              needs additional sessions for the same investigation (same chemicals, same procedure), they
+              post a <strong>Follow-up Session Request</strong> (a one-page Word template) in the same
+              Teams chat. It contains a "nothing has changed" declaration and the timing details — much
+              lighter than the full Order Form because no new prep is needed. After-school sessions are
+              typical, so the student requests your supervision through this template.
+            </div>
+            <div class="col cn">
+              <strong>一张申请表涵盖整个数据采集过程。</strong>
+              如果学生为同一项研究(相同的化学品、相同的步骤)需要更多次实验,
+              他们会在同一个 Teams 聊天中提交<strong>后续实验申请表</strong>(一页的 Word 模板)。
+              其中包含「无任何改动」的声明和时间安排 — 比完整订单表格更简洁,
+              因为不需要新的准备。后续实验通常在放学后进行,
+              所以学生通过这个模板请您提供监督。
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; padding: 14px 18px; background: #FFF6F4; border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; font-size: 13px;">
+          <div class="row">
+            <div class="col">
+              <strong>If a student wants to change anything from what was approved</strong> — different
+              reagent, different concentration, different equipment, different method — please ask
+              them to stop and submit a fresh Authorisation Form before the next session. Silent
+              procedural changes mid-campaign can invalidate the student's IA in the eyes of the IB.
+              The form protects the student's data, and protects us.
+            </div>
+            <div class="col cn">
+              <strong>如果学生想更改任何已批准的内容</strong> — 不同的试剂、不同的浓度、不同的仪器、
+              不同的方法 — 请让他们暂停,并在下次实验前重新提交申请表。
+              在数据采集过程中悄悄更改步骤,可能导致 IB 认定该学生的 IA 无效。
+              申请表保护学生的数据,也保护我们。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">PHASE 4 · RAW DATA REVIEW  ·  原始数据审阅</div>
+          <div class="phase-actors">Student + Teacher</div>
+        </div>
+        <ol class="stage-list">
+          <li class="stage"><div class="stage-num">10</div><div class="stage-body">Student submits raw results to teacher (within 1 week). / 学生在 1 周内提交原始数据给老师。</div></li>
+          <li class="stage"><div class="stage-num">11</div><div class="stage-body">Teacher comments (within 1 week). / 老师在 1 周内反馈。</div></li>
+          <li class="stage"><div class="stage-num">12</div><div class="stage-body">Raw results returned to student. / 原始数据返回学生。</div></li>
+        </ol>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">PHASE 5 · ANALYSIS PLAN  ·  分析方案</div>
+          <div class="phase-actors">Student + Teacher</div>
+        </div>
+        <ol class="stage-list">
+          <li class="stage"><div class="stage-num">13</div><div class="stage-body">Student submits analysis plan. / 学生提交分析方案。</div></li>
+          <li class="stage"><div class="stage-num">14</div><div class="stage-body">Teacher feedback on plan. / 老师反馈。</div></li>
+        </ol>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">PHASE 6 · WRITE-UP  ·  撰写阶段</div>
+          <div class="phase-actors">Student + Teacher</div>
+        </div>
+        <ol class="stage-list">
+          <li class="stage"><div class="stage-num">15</div><div class="stage-body">50% draft &rarr; teacher feedback. / 50% 初稿 &rarr; 老师反馈。</div></li>
+          <li class="stage"><div class="stage-num">16</div><div class="stage-body">100% draft &rarr; teacher feedback. / 100% 初稿 &rarr; 老师反馈。</div></li>
+          <li class="stage"><div class="stage-num">17</div><div class="stage-body">Final submission &rarr; no further feedback. / 最终提交 &rarr; 不再反馈。</div></li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="note-box">
+      <div class="row">
+        <div class="col">
+          <strong>What this means for your workload:</strong> after the teacher gives formal feedback on
+          a student's Procedures, you can expect that student's Authorisation Form to arrive at your
+          desk within roughly two weeks. After your sign-off, data collection typically begins within
+          the same lab window and may span several sessions across multiple days for the same student
+          and the same investigation.
+        </div>
+        <div class="col cn">
+          <strong>这对您的工作量意味着什么:</strong>当老师对学生的实验步骤给予正式反馈后,
+          您大约会在两周内收到该学生的申请表。您签字之后,数据采集通常会在同一实验时段内开始,
+          且可能跨越数天分多次进行 — 同一位学生、同一项研究。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: The three documents -->
+  <div class="section">
+    <div class="section-num">3</div>
+    <div class="section-title">The three documents <span class="sep">·</span> <span class="cn">三份文件</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>Three documents support the workflow. You'll work mostly with the first two:</p>
+        <ul>
+          <li><strong>Authorisation Form (Excel).</strong> One per student per practical. Sheet 1 is the full form (the student fills it in). Sheet 2 is a Prep Slip, auto-populated for you with just the bits you need.</li>
+          <li><strong>Cohort Tracker (Excel).</strong> One shared file for the whole class. One row per student. This is what we both update and refer to.</li>
+          <li><strong>Student Instructions (HTML).</strong> What the students have been told. You don't need to read it in detail; we share it with you so you know what's been communicated.</li>
+        </ul>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>流程中有三份文件,您主要会用到前两份:</p>
+        <ul>
+          <li><strong>申请表(Excel)。</strong>每位学生每次实验一份。第一页是完整表格(由学生填写);第二页是为您自动生成的准备清单,只包含您需要的内容。</li>
+          <li><strong>追踪表(Excel)。</strong>整个班级共用一份,每位学生一行。这是我们双方都更新和参考的文件。</li>
+          <li><strong>学生须知(HTML)。</strong>学生收到的指引文件。您不必详读,我们共享给您是为了让您知道学生收到了哪些信息。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Reading the form -->
+  <div class="section">
+    <div class="section-num">4</div>
+    <div class="section-title">How orders arrive — Word Order Form via Teams <span class="sep">·</span> <span class="cn">订单如何送达 — 通过 Teams 发送 Word 订单表格</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          Orders arrive in the <strong>Teams chat</strong> with you, the student, and the teacher.
+          The student copy-pastes a filled-in <strong>Word Order Form</strong> into the chat. That
+          post is the formal order and contains everything you need:
+        </p>
+        <ul>
+          <li>Student name, class, IA title, session objective</li>
+          <li>Practical date, start/end time, lab room, special equipment</li>
+          <li>Materials table — reagents with concentration, volume, hazard, est. price (¥), Taobao link</li>
+          <li>Apparatus table — what the student is bringing (for your awareness)</li>
+          <li>Total estimated cost on Taobao (with the ¥200 cap noted)</li>
+          <li>Key safety notes for prep awareness</li>
+          <li>External Links (Taobao bundles, alternative products)</li>
+        </ul>
+        <p>
+          The Authorisation Form workbook (Excel) is the underlying source — you can refer to its
+          <strong>Sheet 2 (Prep Slip)</strong> for the same content laid out for printing. The
+          Order Form post in Teams and Sheet 2 of the Authorisation Form should match. If they
+          don't, please flag in Teams.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          订单会通过 <strong>Teams 聊天</strong>送达,聊天中包含您、学生、老师三方。
+          学生会把填好的 <strong>Word 订单表格</strong>复制粘贴到聊天里。
+          这条信息就是正式订单,包含您需要的所有信息:
+        </p>
+        <ul>
+          <li>学生姓名、班级、IA 题目、本次实验目的</li>
+          <li>实验日期、起止时间、实验室、特殊设备</li>
+          <li>试剂表 — 名称、浓度、体积、危险性、预估价(¥)、淘宝链接</li>
+          <li>仪器表 — 学生自己带的(供您了解)</li>
+          <li>淘宝预估总价(含 ¥200 上限提醒)</li>
+          <li>准备时需要注意的关键安全事项</li>
+          <li>其他链接(淘宝套装、替代产品等)</li>
+        </ul>
+        <p>
+          底层来源是 Authorisation Form 工作簿(Excel)— 您可以参考其
+          <strong>第二页(准备清单)</strong>,内容相同但更适合打印。
+          Teams 中发布的订单和 Authorisation Form 第二页应当一致。
+          如果发现不一致,请在 Teams 中提出。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: Using the tracker -->
+  <div class="section">
+    <div class="section-num">5</div>
+    <div class="section-title">Using the Cohort Tracker <span class="sep">·</span> <span class="cn">如何使用追踪表</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          Before signing a form, it's worth a quick look at the Cohort Tracker to confirm the teacher
+          has already signed for that student. The cell that matters is <strong>Teacher Signed = Y</strong>
+          on the student's row.
+        </p>
+        <ul>
+          <li>If <strong>Teacher Signed = Y</strong> &rarr; great, the form is ready for your review.</li>
+          <li>If <strong>Teacher Signed = N or blank</strong> &rarr; the form has skipped a step; best to send the student back to the teacher first.</li>
+        </ul>
+        <p>
+          Once you've signed, please update the same row: <strong>Lab Exec Signed = Y</strong>, plus
+          the <strong>Lab Date</strong> and <strong>Slot</strong>. The tracker is what tells everyone —
+          including the student — that the practical is now confirmed.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          签字之前,建议先查看追踪表,确认老师已经为该学生签过字。
+          要看的栏目是该学生那一行的 <strong>Teacher Signed = Y</strong>。
+        </p>
+        <ul>
+          <li>如果 <strong>Teacher Signed = Y</strong>,表格可以由您审核了。</li>
+          <li>如果 <strong>Teacher Signed = N 或空白</strong>,说明流程跳了一步,建议让学生先回去找老师。</li>
+        </ul>
+        <p>
+          您签字之后,请在同一行更新:<strong>Lab Exec Signed = Y</strong>,
+          以及 <strong>Lab Date</strong> 和 <strong>Slot</strong>。
+          追踪表是让大家(包括学生)确认实验已落实的依据。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: What your signature represents -->
+  <div class="section">
+    <div class="section-num">6</div>
+    <div class="section-title">What your signature represents <span class="sep">·</span> <span class="cn">您的签字代表什么</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English — your signature represents:</div>
+        <table class="grid-table">
+          <thead><tr><th>Item</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Reagents in Section C can be prepared at the stated concentration in time</td><td class="your-area">YES — your area</td></tr>
+            <tr><td>The equipment is available</td><td class="your-area">YES — your area</td></tr>
+            <tr><td>The requested slot doesn't conflict with another booking</td><td class="your-area">YES — your area</td></tr>
+            <tr><td>From a resourcing standpoint, no outstanding safety concerns</td><td class="your-area">YES — your area</td></tr>
+            <tr><td>The IA design is academically suitable</td><td class="teacher-area">— teacher's area</td></tr>
+            <tr><td>The method will produce good data</td><td class="teacher-area">— teacher's area</td></tr>
+            <tr><td>The research question is appropriate</td><td class="teacher-area">— teacher's area</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文 — 您的签字代表:</div>
+        <table class="grid-table">
+          <thead><tr><th>项目</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>第 C 节所列试剂可按规定浓度按时准备好</td><td class="your-area">是 — 您的领域</td></tr>
+            <tr><td>仪器可用</td><td class="your-area">是 — 您的领域</td></tr>
+            <tr><td>申请的时间段不与其他预约冲突</td><td class="your-area">是 — 您的领域</td></tr>
+            <tr><td>从资源角度看没有未解决的安全问题</td><td class="your-area">是 — 您的领域</td></tr>
+            <tr><td>IA 在学术上是否合适</td><td class="teacher-area">— 老师的领域</td></tr>
+            <tr><td>方法能否产生良好数据</td><td class="teacher-area">— 老师的领域</td></tr>
+            <tr><td>研究问题是否合适</td><td class="teacher-area">— 老师的领域</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: When to send a form back -->
+  <div class="section">
+    <div class="section-num">7</div>
+    <div class="section-title">When to send a form back <span class="sep">·</span> <span class="cn">何时退回表格</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          Your professional judgment matters here. If anything in the form looks incomplete, unsafe,
+          or impractical from your side, the right move is to send it back for revision rather than push
+          through. Examples where this is appropriate:
+        </p>
+        <ul>
+          <li>A reagent is missing or has no concentration listed</li>
+          <li>The apparatus list is incomplete</li>
+          <li>The waste disposal plan is missing or unsafe</li>
+          <li>The requested slot conflicts with another booking</li>
+          <li>The practical needs equipment we don't have</li>
+          <li>Safety information is too vague (general hazards, no PPE specified)</li>
+          <li>The teacher hasn't signed yet</li>
+          <li>A student is asking for next-day prep with no warning</li>
+          <li>The Taobao cost estimate is over ¥200 with no teacher note authorising it (budget cap is ¥200; over-budget forms need an explicit teacher note in Notes)</li>
+        </ul>
+        <p>
+          When you send a form back, please leave a quick note in the <strong>Notes</strong> column of
+          the tracker so we both know what needs fixing — and let the student know what to revise. Sending
+          things back is part of the protocol working well, not a confrontation; the teacher will back
+          you on this.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          您的专业判断在这里很重要。如果表格中有任何不完整、不安全或不切实际的地方,
+          建议退回让学生修改,而不是勉强通过。以下情况都适合退回:
+        </p>
+        <ul>
+          <li>试剂缺失或未注明浓度</li>
+          <li>仪器清单不完整</li>
+          <li>废物处理方案缺失或不安全</li>
+          <li>申请的时间段与其他预约冲突</li>
+          <li>所需设备我们没有</li>
+          <li>安全信息过于模糊(例如笼统的危险描述、未注明防护用具)</li>
+          <li>老师尚未签字</li>
+          <li>学生临时要求第二天准备,没有提前通知</li>
+          <li>淘宝预估总价超过 ¥200,且老师没有在 Notes 中注明授权(预算上限 ¥200,超额需要老师明确说明)</li>
+        </ul>
+        <p>
+          退回时,请在追踪表的 <strong>Notes</strong> 列简单说明原因,让我们双方都知道需要修改什么 —
+          也告诉学生需要怎么改。退回修改是流程正常运转的一部分,不是对学生的为难,
+          老师会支持您的判断。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 8: When to loop the teacher in -->
+  <div class="section">
+    <div class="section-num">8</div>
+    <div class="section-title">When to loop the teacher in <span class="sep">·</span> <span class="cn">何时与老师沟通</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          Some situations work better when handled together with the teacher rather than between you and
+          the student alone. Please give the teacher a heads-up if:
+        </p>
+        <ul>
+          <li>A student tries to bypass the teacher's signature</li>
+          <li>A student forges a signature</li>
+          <li>A student is being rude or pressuring you about a slot</li>
+          <li>A student keeps changing their requirements at short notice</li>
+          <li>You're not sure whether something is safe</li>
+          <li>The same student submits more than one form for the same practical</li>
+        </ul>
+        <p>
+          You're under no obligation to say yes. If something feels off, please flag it. We'd much rather
+          have a quick conversation together than have you absorb a difficult situation on your own.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          有些情况由您和老师一起处理会更顺利,不必由您单独应对。
+          如果出现以下情况,请告知老师:
+        </p>
+        <ul>
+          <li>学生试图跳过老师的签字</li>
+          <li>学生伪造任何签名</li>
+          <li>学生态度不当或施压要求时间段</li>
+          <li>学生频繁临时更改要求</li>
+          <li>您不确定某事是否安全</li>
+          <li>同一位学生为同一个实验提交了多份申请</li>
+        </ul>
+        <p>
+          您不必勉强答应任何事。如果感觉有问题,请告诉老师。
+          我们宁愿一起商量解决,也不希望您一个人扛下来。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9: Communication -->
+  <div class="section">
+    <div class="section-num">9</div>
+    <div class="section-title">Communication <span class="sep">·</span> <span class="cn">沟通方式</span></div>
+    <div class="row">
+      <div class="col">
+        <div class="col-label">English</div>
+        <p>
+          Teams chat is great for the day-to-day operational chatter — your open hours, reagents running
+          low, when you'll be prepping for tomorrow. For approval decisions themselves, the tracker is
+          what we both refer back to, since chats can be hard to find later.
+        </p>
+        <p>
+          If a student asks you about academic things — whether their method is good, whether their RQ
+          works, what the IA criteria are — please send them back to the teacher. That's not a slight
+          on your knowledge; it's just the role split we've agreed on.
+        </p>
+      </div>
+      <div class="col cn">
+        <div class="col-label">中文</div>
+        <p>
+          Teams 聊天非常适合日常的后勤沟通 — 例如您的开放时间、缺少哪种试剂、明天什么时候准备。
+          但具体的审批决定,我们仍以追踪表为准,因为聊天记录之后不易查找。
+        </p>
+        <p>
+          如果学生问您学术问题 — 比如方法是否合适、研究问题是否可行、IA 评分标准是什么 —
+          请让他们去找老师。这不是因为您不懂,而是我们事先约定的分工。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing -->
+  <div class="closing-box">
+    <div class="row">
+      <div class="col">
+        <strong>Thank you for being part of this.</strong> The protocol works because the teacher and you
+        bring different things to it. If anything here feels off — wording, scope, what's expected of you —
+        please tell us. It's a working document and we'll adjust it together.
+      </div>
+      <div class="col cn">
+        <strong>谢谢您的合作。</strong>这个流程之所以可行,是因为老师和您各自贡献了不同的专长。
+        如果其中有任何地方让您感觉不妥 — 措辞、范围、对您的期待 — 请告诉我们。
+        这是一份在不断完善的文件,我们一起调整。
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    DP Chemistry · Internal Assessment · Lab Executive Reference · Bilingual · v1.1
+  </footer>
+
+</div>
+</body>
+</html>
