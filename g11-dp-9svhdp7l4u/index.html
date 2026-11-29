@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0;url=../grade11-dp/">
+<meta http-equiv="refresh" content="0;url=../grade11/">
 <title>Moved</title>
 <script>
 (function(){
   var oldName='g11-dp-9svhdp7l4u';
-  var newName='grade11-dp';
+  var landing='grade11';
+  var resources='grade11-dp';
   var raw=location.pathname;
   var base='';
   if(raw==='/chemistry'||raw.indexOf('/chemistry/')===0){
@@ -20,8 +21,16 @@
   }
   if(rest==='/index.html'||rest==='index.html') rest='/';
   if(!rest) rest='/';
-  location.replace(base+'/'+newName+rest+location.search+location.hash);
+  var dest;
+  if(rest==='/' || rest===''){
+    dest='/'+landing+'/';
+  } else if(resources){
+    dest='/'+resources+rest;
+  } else {
+    dest='/'+landing+'/';
+  }
+  location.replace(base+dest+location.search+location.hash);
 })();
 </script>
 </head>
-<body><p><a href="../grade11-dp/">This page has moved</a>.</p></body></html>
+<body><p><a href="../grade11/">This page has moved</a>.</p></body></html>

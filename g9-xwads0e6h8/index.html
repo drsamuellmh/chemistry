@@ -6,7 +6,8 @@
 <script>
 (function(){
   var oldName='g9-xwads0e6h8';
-  var newName='grade9';
+  var landing='grade9';
+  var resources='grade9';
   var raw=location.pathname;
   var base='';
   if(raw==='/chemistry'||raw.indexOf('/chemistry/')===0){
@@ -20,7 +21,15 @@
   }
   if(rest==='/index.html'||rest==='index.html') rest='/';
   if(!rest) rest='/';
-  location.replace(base+'/'+newName+rest+location.search+location.hash);
+  var dest;
+  if(rest==='/' || rest===''){
+    dest='/'+landing+'/';
+  } else if(resources){
+    dest='/'+resources+rest;
+  } else {
+    dest='/'+landing+'/';
+  }
+  location.replace(base+dest+location.search+location.hash);
 })();
 </script>
 </head>

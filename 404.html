@@ -47,14 +47,18 @@ details .res a.t{font-size:16.5px}
 @media print{header.top{background:#fff;color:#000;border-bottom:2px solid #000}header.top p,header.top .sub{color:#333}button,.linkrow{display:none}details>*{display:block}summary{display:none}}
 </style><script>
 (function(){
+  // [oldPrefix, landing, resourceFolder or '']
+  // Empty leftover path -> landing; a leftover resource path -> resource folder.
   var MAP=[
-    ['dashboard-ba6ioi9gzl','dashboard'],
-    ['g11-dp-9svhdp7l4u','grade11-dp'],
-    ['g12-dp-o08xzg75jj','grade12-dp'],
-    ['g11-nb-8bm4m146i0','grade11-nb'],
-    ['g12-nb-cdncfzri4w','grade12-nb'],
-    ['g10-gcq9pdwysc','grade10'],
-    ['g9-xwads0e6h8','grade9']
+    ['dashboard-ba6ioi9gzl','dashboard',''],
+    ['g11-dp-9svhdp7l4u','grade11','grade11-dp'],
+    ['g12-dp-o08xzg75jj','grade12','grade12-dp'],
+    ['g11-nb-8bm4m146i0','grade11',''],
+    ['g12-nb-cdncfzri4w','grade12',''],
+    ['g10-gcq9pdwysc','grade10','grade10'],
+    ['g9-xwads0e6h8','grade9','grade9'],
+    ['grade11-nb','grade11',''],
+    ['grade12-nb','grade12','']
   ];
   var raw=location.pathname;
   var base='';
@@ -64,12 +68,21 @@ details .res a.t{font-size:16.5px}
   }
   for(var i=0;i<MAP.length;i++){
     var old='/'+MAP[i][0];
-    var dest='/'+MAP[i][1];
+    var landing='/'+MAP[i][1];
+    var resources=MAP[i][2] ? '/'+MAP[i][2] : '';
     if(raw===old||raw===old+'/'||raw.indexOf(old+'/')===0){
       var rest=raw.slice(old.length);
-      if(rest==='/index.html') rest='/';
+      if(rest==='/index.html'||rest==='index.html') rest='/';
       if(!rest) rest='/';
-      location.replace(base+dest+rest+location.search+location.hash);
+      var dest;
+      if(rest==='/' || rest===''){
+        dest=landing+'/';
+      } else if(resources){
+        dest=resources+rest;
+      } else {
+        dest=landing+'/';
+      }
+      location.replace(base+dest+location.search+location.hash);
       return;
     }
   }
