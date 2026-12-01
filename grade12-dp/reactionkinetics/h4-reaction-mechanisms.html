@@ -28,8 +28,9 @@
             <a href="#two-rules">3. The two golden rules + Case A vs Case B</a>
             <a href="#mech-bench">4. Interactive 6-mechanism stepper</a>
             <a href="#examiner-bench">5. Be the examiner: evaluate mechanisms</a>
-            <a href="#profile-bench">6. Multi-step energy profiles</a>
-            <a href="#check">7. Quick check (8 questions)</a>
+            <a href="#same-ratelaw">6. Same rate law, different mechanisms!</a>
+            <a href="#profile-bench">7. Multi-step energy profiles</a>
+            <a href="#check">8. Quick check (9 questions)</a>
           </nav>
         </div>
       </div>
@@ -215,18 +216,115 @@
 
           <div class="grid-2" id="eval-cards"></div>
           <div class="callout wide" id="eval-verdict" hidden></div>
+        </div>
+      </div>
+    </section>
 
-          <div class="callout hl wide">
-            <div class="callout-title">Nature of Science (R2.2.10 NOS): Why Can Kinetics Never "Prove" a Mechanism?</div>
-            <p>Kinetic data can <strong>disprove (rule out)</strong> any mechanism whose predicted rate law disagrees with experiment. However, if a proposed mechanism matches both the overall stoichiometry and the experimental rate law, we describe it only as a <strong>possible / plausible / consistent mechanism</strong>, because an alternative sequence of steps might predict the exact same rate equation unless intermediates are directly confirmed (e.g. by spectroscopy or isotopic labelling).</p>
+    <section class="block" id="same-ratelaw">
+      <div class="wrap">
+        <p class="sec-label hl">6 · Crucial Nature of Science Proof (R2.2.6 &amp; R2.2.10)</p>
+        <h2>Same Rate Equation, Different Mechanisms: Why Kinetics Only Disproves</h2>
+        <div class="prose">
+          <p>Students often ask: <em>"If my proposed mechanism adds up to the balanced equation AND predicts the exact experimental rate law, haven't I proven that this IS the mechanism?"</em></p>
+          <p><strong>No!</strong> Watch what happens for the reaction <span class="mono">2NO(g) + O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g)</span>, whose experimentally measured rate law is <span class="mono"><strong>Rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]</strong></span>. Three rival two-step mechanisms are proposed below:</p>
+        </div>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Proof · Disproving vs Proving</span>
+              <h3>Step through the three experimental tests on Rival Mechanisms A, B, and C</h3>
+            </div>
+            <div class="btn-row" id="rival-btns">
+              <button class="btn hl-btn" type="button" data-rstage="1">Test 1: Check Stoichiometry</button>
+              <button class="btn hl-btn active" type="button" data-rstage="2">Test 2: Apply Experimental Rate Law</button>
+              <button class="btn hl-btn" type="button" data-rstage="3">Test 3: Spectroscopic Intermediate Trap</button>
+            </div>
           </div>
+
+          <div class="grid-3" id="rival-grid">
+            <div class="card top-purple" id="riv-a">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong>Mechanism A (NO<sub>3</sub> route)</strong>
+                <span class="badge hl" id="riv-badge-a">Status</span>
+              </div>
+              <div class="eq-block" style="font-size:13.5px">
+                Step 1 (fast, rev):<br>NO + O<sub>2</sub> &#8652; <span style="color:#c62828;font-weight:700">NO<sub>3</sub></span><br>
+                Step 2 (slow, RDS):<br><span style="color:#c62828;font-weight:700">NO<sub>3</sub></span> + NO &rarr; 2NO<sub>2</sub>
+              </div>
+              <p><strong>Intermediate:</strong> peroxynitrate radical <span class="mono" style="color:#c62828;font-weight:700">NO<sub>3</sub></span> (1 N atom, 3 O atoms).</p>
+              <p><strong>Algebraic rate law:</strong><br>
+                <span class="mono">Rate = k<sub>2</sub>[NO<sub>3</sub>][NO]</span><br>
+                Since <span class="mono">[NO<sub>3</sub>] = K<sub>1</sub>[NO][O<sub>2</sub>]</span>:<br>
+                <span class="mono"><strong>Rate = k[NO]<sup>2</sup>[O<sub>2</sub>]</strong></span></p>
+            </div>
+
+            <div class="card top-purple" id="riv-b">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong>Mechanism B (N<sub>2</sub>O<sub>2</sub> route)</strong>
+                <span class="badge hl" id="riv-badge-b">Status</span>
+              </div>
+              <div class="eq-block" style="font-size:13.5px">
+                Step 1 (fast, rev):<br>NO + NO &#8652; <span style="color:#1f5a96;font-weight:700">N<sub>2</sub>O<sub>2</sub></span><br>
+                Step 2 (slow, RDS):<br><span style="color:#1f5a96;font-weight:700">N<sub>2</sub>O<sub>2</sub></span> + O<sub>2</sub> &rarr; 2NO<sub>2</sub>
+              </div>
+              <p><strong>Intermediate:</strong> dinitrogen dioxide dimer <span class="mono" style="color:#1f5a96;font-weight:700">N<sub>2</sub>O<sub>2</sub></span> (2 N atoms, 2 O atoms: totally different molecule!).</p>
+              <p><strong>Algebraic rate law:</strong><br>
+                <span class="mono">Rate = k<sub>2</sub>'[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]</span><br>
+                Since <span class="mono">[N<sub>2</sub>O<sub>2</sub>] = K<sub>1</sub>'[NO]<sup>2</sup></span>:<br>
+                <span class="mono"><strong>Rate = k[NO]<sup>2</sup>[O<sub>2</sub>]</strong></span></p>
+            </div>
+
+            <div class="card top-brick" id="riv-c">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong>Mechanism C (O atom route)</strong>
+                <span class="badge bad" id="riv-badge-c">Status</span>
+              </div>
+              <div class="eq-block" style="font-size:13.5px">
+                Step 1 (slow, RDS):<br>NO + O<sub>2</sub> &rarr; NO<sub>2</sub> + <span style="color:#7a5200;font-weight:700">O&bull;</span><br>
+                Step 2 (fast):<br><span style="color:#7a5200;font-weight:700">O&bull;</span> + NO &rarr; NO<sub>2</sub>
+              </div>
+              <p><strong>Intermediate:</strong> oxygen atom radical <span class="mono" style="color:#7a5200;font-weight:700">O&bull;</span>.</p>
+              <p><strong>Algebraic rate law:</strong><br>
+                Step 1 is slow:<br>
+                <span class="mono"><strong>Rate = k<sub>1</sub>[NO][O<sub>2</sub>]</strong></span><br>
+                (only 1st order in NO!)</p>
+            </div>
+          </div>
+
+          <div class="callout hl wide" id="rival-summary"></div>
+        </div>
+
+        <details class="reveal hl">
+          <summary>Historical Case Study: How Rate = <i>k</i>[H<sub>2</sub>][I<sub>2</sub>] Fooled Chemists for 73 Years (1894–1967)</summary>
+          <div class="reveal-body">
+            <p>For <span class="mono">H<sub>2</sub>(g) + I<sub>2</sub>(g) &rarr; 2HI(g)</span>, Max Bodenstein measured <span class="mono"><strong>Rate = <i>k</i>[H<sub>2</sub>][I<sub>2</sub>]</strong></span> in 1894. For over 70 years, almost every textbook taught it as a single concerted bimolecular step:</p>
+            <div class="eq-block">
+              <strong>Mechanism 1 (1-step concerted):</strong> H<sub>2</sub> + I<sub>2</sub> &rarr; 2HI (slow) &rArr; <strong>Rate = k[H<sub>2</sub>][I<sub>2</sub>]</strong>
+            </div>
+            <p>In 1967, J. H. Sullivan used UV light to generate iodine atoms (<span class="mono">I&bull;</span>) at low temperature and showed that a multi-step radical pathway predicts the <strong>exact same mathematical rate law</strong>:</p>
+            <div class="eq-block">
+              <strong>Mechanism 2 (3-step radical pre-equilibrium):</strong><br>
+              Step 1 (fast, rev): I<sub>2</sub> &#8652; 2I&bull; &nbsp;&nbsp;&rArr; [I&bull;]<sup>2</sup> = K<sub>1</sub>[I<sub>2</sub>]<br>
+              Step 2 (fast, rev): H<sub>2</sub> + I&bull; &#8652; H<sub>2</sub>I&bull; &nbsp;&nbsp;&rArr; [H<sub>2</sub>I&bull;] = K<sub>2</sub>[H<sub>2</sub>][I&bull;]<br>
+              Step 3 (slow, RDS): H<sub>2</sub>I&bull; + I&bull; &rarr; 2HI<br>
+              Substitute into Step 3: Rate = k<sub>3</sub>[H<sub>2</sub>I&bull;][I&bull;] = k<sub>3</sub>K<sub>2</sub>[H<sub>2</sub>][I&bull;]<sup>2</sup> = k<sub>3</sub>K<sub>2</sub>K<sub>1</sub>[H<sub>2</sub>][I<sub>2</sub>] = <strong>k[H<sub>2</sub>][I<sub>2</sub>]</strong>!
+            </div>
+            <p>Even a 1-step mechanism and a 3-step radical mechanism can collapse to the identical rate expression!</p>
+          </div>
+        </details>
+
+        <div class="callout good wide">
+          <div class="callout-title">Model 2-Mark Paper 2 Answer: "Explain why a rate equation can disprove a mechanism, yet cannot prove one."</div>
+          <p><strong>Mark 1 (Disproving):</strong> Any proposed mechanism whose rate-determining step predicts a rate equation different from the experimental rate equation is falsified and must be rejected (like Mechanism C above).<br>
+             <strong>Mark 2 (Why not proving):</strong> Two or more <em>different</em> reaction mechanisms involving different elementary steps and different intermediates (like Mechanisms A and B above) can algebraically yield the <strong>exact same rate equation</strong>, so kinetic data alone cannot distinguish between them.</p>
         </div>
       </div>
     </section>
 
     <section class="block" id="profile-bench">
       <div class="wrap">
-        <p class="sec-label hl">6 · Multi-Step Energy Profiles (R2.2.7)</p>
+        <p class="sec-label hl">7 · Multi-Step Energy Profiles (R2.2.7)</p>
         <h2>Reading Two-Step Energy Profiles: Transition States, Intermediates &amp; the RDS</h2>
 
         <div class="bench hl-bench">
@@ -252,8 +350,8 @@
 
     <section class="block" id="check">
       <div class="wrap">
-        <p class="sec-label hl">7 · Self-Test</p>
-        <h2>Lesson H4 Quick Check (8 Mechanism Questions)</h2>
+        <p class="sec-label hl">8 · Self-Test</p>
+        <h2>Lesson H4 Quick Check (9 Mechanism Questions)</h2>
         <div id="qc-h4"></div>
       </div>
     </section>
@@ -447,6 +545,57 @@
     });
 
     // =========================================================================
+    // 2B. Rival Mechanisms Leading to the Same Rate Law (2NO + O2 -> 2NO2)
+    // =========================================================================
+    const RIVAL_STATES = {
+      1: {
+        a: { text: "Passes sum ✓", cls: "good", outline: "2px solid #2e7d32" },
+        b: { text: "Passes sum ✓", cls: "good", outline: "2px solid #2e7d32" },
+        c: { text: "Passes sum ✓", cls: "good", outline: "2px solid #2e7d32" },
+        summary: '<div class="callout-title">Test 1 Result: Stoichiometry Eliminates NONE of Them</div>' +
+          '<p>In Mechanism A, <span class="mono">NO<sub>3</sub></span> cancels; in Mechanism B, <span class="mono">N<sub>2</sub>O<sub>2</sub></span> cancels; in Mechanism C, <span class="mono">O&bull;</span> cancels. All three sum cleanly to <span class="mono">2NO(g) + O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g)</span>. We must measure the experimental rate law next.</p>'
+      },
+      2: {
+        a: { text: "Consistent: k[NO]²[O₂] ✓", cls: "hl", outline: "3px solid #6b3fa0" },
+        b: { text: "Consistent: k[NO]²[O₂] ✓", cls: "hl", outline: "3px solid #6b3fa0" },
+        c: { text: "DISPROVED ✗", cls: "bad", outline: "2px dashed #c62828" },
+        summary: '<div class="callout-title">Test 2 Result: Rate Law DISPROVES C, While A and B Tie Completely!</div>' +
+          '<p><strong>Mechanism C is disproved</strong> because its slow step predicts <span class="mono">Rate = k[NO][O<sub>2</sub>]</span>. However, look at <strong>Mechanism A</strong> (via <span class="mono">NO<sub>3</sub></span>) and <strong>Mechanism B</strong> (via <span class="mono">N<sub>2</sub>O<sub>2</sub></span>): even though they collide in different orders and form completely different intermediates, <strong>both simplify to the exact same expression <span class="mono">Rate = k[NO]<sup>2</sup>[O<sub>2</sub>]</span></strong>! Rate measurements alone can never decide between A and B.</p>'
+      },
+      3: {
+        a: { text: "Look for NO₃ IR bands", cls: "warn", outline: "2px solid #c98a00" },
+        b: { text: "N₂O₂ detected at low T!", cls: "good", outline: "3px solid #2e7d32" },
+        c: { text: "Already disproved ✗", cls: "bad", outline: "1px solid #d5dae1" },
+        summary: '<div class="callout-title">Test 3 Result: Non-Kinetic Evidence Breaks the Tie</div>' +
+          '<p>To tell two kinetically identical mechanisms apart, chemists must look <em>inside</em> the reaction with non-kinetic tools such as low-temperature infrared/UV spectroscopy (to detect whether <span class="mono">N<sub>2</sub>O<sub>2</sub></span> or <span class="mono">NO<sub>3</sub></span> vibrational bands appear), matrix isolation, or isotopic labelling.</p>'
+      }
+    };
+
+    function renderRivalStage(st) {
+      const S = RIVAL_STATES[st];
+      ["a", "b", "c"].forEach(function (id) {
+        const b = byId("riv-badge-" + id);
+        const card = byId("riv-" + id);
+        b.className = "badge " + S[id].cls;
+        b.textContent = S[id].text;
+        card.style.outline = S[id].outline;
+        card.style.opacity = (st >= 2 && id === "c") ? "0.68" : "1";
+      });
+      byId("rival-summary").innerHTML = S.summary;
+    }
+
+    document.querySelectorAll("[data-rstage]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const s = Number(btn.dataset.rstage);
+        document.querySelectorAll("[data-rstage]").forEach(function (b) {
+          b.classList.toggle("active", Number(b.dataset.rstage) === s);
+        });
+        renderRivalStage(s);
+      });
+    });
+    renderRivalStage(2);
+
+    // =========================================================================
     // 3. Multi-Step Energy Profiles (R2.2.7)
     // =========================================================================
     const PROFILES = {
@@ -619,6 +768,17 @@
         ],
         a: 0,
         e: "From Step 1, [N<sub>2</sub>O<sub>2</sub>] &prop; [NO]<sup>2</sup>. In option A, slow Step 2 uses one N<sub>2</sub>O<sub>2</sub> and one H<sub>2</sub>, giving Rate = <i>k</i><sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>] = <i>k</i>[NO]<sup>2</sup>[H<sub>2</sub>] (whereas option B would give [H<sub>2</sub>]<sup>2</sup>!)."
+      },
+      {
+        q: "For 2NO(g) + O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g), Mechanism A (fast NO + O<sub>2</sub> &#8652; NO<sub>3</sub>, then slow NO<sub>3</sub> + NO &rarr; 2NO<sub>2</sub>) and Mechanism B (fast 2NO &#8652; N<sub>2</sub>O<sub>2</sub>, then slow N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> &rarr; 2NO<sub>2</sub>) are compared against the experimental law Rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]. What can kinetic experiments conclude?",
+        o: [
+          "Mechanism A is proven because O<sub>2</sub> reacts in Step 1",
+          "Mechanism B is proven because [NO]<sup>2</sup> appears in the rate equation",
+          "Neither A nor B can be ruled out by the rate law alone because both algebraically predict Rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]; spectroscopic detection of NO<sub>3</sub> vs N<sub>2</sub>O<sub>2</sub> is needed",
+          "Both A and B are disproved because intermediates appear in Step 2"
+        ],
+        a: 2,
+        e: "Substituting [NO<sub>3</sub>] = <i>K</i><sub>1</sub>[NO][O<sub>2</sub>] into A's slow step gives <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>], and substituting [N<sub>2</sub>O<sub>2</sub>] = <i>K</i><sub>1</sub>'[NO]<sup>2</sup> into B's slow step ALSO gives <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]. Kinetics only disproves inconsistent mechanisms; it cannot separate two mechanisms that yield the same rate law."
       }
     ], { title: "Quick check · H4 Reaction Mechanisms & RDS", hl: true });
   </script>
