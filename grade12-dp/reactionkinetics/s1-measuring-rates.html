@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S1 · Measuring Rates, Tangents &amp; Lab Methods · Grade 12 Kinetics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div class="wrap" data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S1</span>
+          <span class="s">&Delta;<i>c</i>/&Delta;<i>t</i></span>
+          <span class="n">R2.2.1</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.2.1 · Tool 1 &amp; Tool 3</p>
+          <h1>Defining Rate, Tangents vs Chords &amp; Lab Monitoring Methods</h1>
+          <p class="lead">Rate of reaction measures how fast reactant concentration falls or product concentration rises per unit time. Master the difference between an <strong>average rate</strong> (chord) and an <strong>instantaneous rate</strong> (tangent), know which laboratory method works for which reaction, and predict how changing conditions reshapes a reaction curve.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#definition">1. Defining rate &amp; stoichiometry</a>
+            <a href="#tangent-bench">2. Chord vs tangent interactive</a>
+            <a href="#lab-methods">3. Six lab monitoring techniques</a>
+            <a href="#curve-bench">4. Predict the new curve</a>
+            <a href="#check">5. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="definition">
+      <div class="wrap">
+        <p class="sec-label sl">1 · Fundamentals (R2.2.1)</p>
+        <h2>Definition, Units &amp; Stoichiometric Rate Ratios</h2>
+
+        <div class="formula-box">
+          Rate of reaction = &Delta;[product] / &Delta;<i>t</i> = &minus;&Delta;[reactant] / &Delta;<i>t</i>
+          <span class="formula-sub">Standard IB units: <span class="mono">mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span> (lab graphs may also use <span class="mono">cm<sup>3</sup> s<sup>&minus;1</sup></span> or <span class="mono">g s<sup>&minus;1</sup></span>). Rate is <strong>always reported as positive</strong>.</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Stoichiometry links rates of different species</h3>
+            <p>In <span class="mono">2N<sub>2</sub>O<sub>5</sub>(g) &rarr; 4NO<sub>2</sub>(g) + O<sub>2</sub>(g)</span>, every 1 mole of <span class="mono">O<sub>2</sub></span> formed produces <strong>4 moles</strong> of <span class="mono">NO<sub>2</sub></span> and consumes <strong>2 moles</strong> of <span class="mono">N<sub>2</sub>O<sub>5</sub></span>:</p>
+            <div class="eq-block">
+              Rate = &minus;&frac12; &Delta;[N<sub>2</sub>O<sub>5</sub>]/&Delta;t = +&frac14; &Delta;[NO<sub>2</sub>]/&Delta;t = +&Delta;[O<sub>2</sub>]/&Delta;t
+            </div>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Why curves flatten (and the equilibrium exception!)</h3>
+            <p>Rate is fastest at <strong><i>t</i> = 0</strong> because reactant concentration is highest (most frequent collisions). As reactants are used up, concentration drops, collisions become less frequent, and the gradient flattens to zero when the limiting reactant runs out.</p>
+            <p><strong>Exception (Slide 6):</strong> in a reversible reaction, concentrations flatten at a non-zero plateau once <em>dynamic equilibrium</em> is reached; rate from a concentration–time gradient only applies before equilibrium.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tangent-bench">
+      <div class="wrap">
+        <p class="sec-label sl">2 · Graph Skill (Slide 7 &amp; Slide 8)</p>
+        <h2>Average Rate (Chord) vs Instantaneous Rate (Tangent)</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Graph Reader · I₂(aq) + HCOOH(aq) → 2I⁻ + 2H⁺ + CO₂(g)</span>
+              <h3>Read the exam wording carefully: an interval wants a chord; one moment wants a tangent</h3>
+            </div>
+            <div class="btn-row" id="mode-btns">
+              <button class="btn active" type="button" data-tmode="t0">Initial rate at <i>t</i> = 0 s (tangent)</button>
+              <button class="btn" type="button" data-tmode="t20">Rate at <i>t</i> = 20 s (tangent)</button>
+              <button class="btn" type="button" data-tmode="t50">Rate at <i>t</i> = 50 s (tangent)</button>
+              <button class="btn" type="button" data-tmode="avg">Average rate over first 60 s (chord)</button>
+            </div>
+          </div>
+
+          <svg id="svg-vol" viewBox="0 0 680 280" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Gas volume of CO2 against time showing chord versus tangent calculation"></svg>
+
+          <div class="callout wide" id="vol-readout"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="lab-methods">
+      <div class="wrap">
+        <p class="sec-label sl">3 · Experimental Techniques (Tool 1)</p>
+        <h2>Six Ways to Monitor Reaction Rate in the Lab (and Their Limitations)</h2>
+
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Technique</th>
+                <th>Type</th>
+                <th>What Is Measured</th>
+                <th>Crucial Exam Limitation / Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Gas collection</strong></td>
+                <td>Continuous</td>
+                <td>Volume of gas collected over time using a gas syringe or inverted measuring cylinder over water.</td>
+                <td>Inverted cylinder over water <strong>fails for water-soluble gases</strong> (<span class="mono">NH<sub>3</sub></span>, <span class="mono">HCl</span>, <span class="mono">SO<sub>2</sub></span>, and partially <span class="mono">CO<sub>2</sub></span>); use a dry gas syringe instead.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Mass loss on balance</strong></td>
+                <td>Continuous</td>
+                <td>Decrease in flask mass as gas escapes through a cotton-wool plug (stops acid spray escaping while letting gas out).</td>
+                <td>Gas must have high molar mass: <strong><span class="mono">CO<sub>2</sub></span> (<span class="mono">M<sub>r</sub> = 44</span>) works well</strong>; <strong><span class="mono">H<sub>2</sub></span> (<span class="mono">M<sub>r</sub> = 2</span>) is too light</strong> to give precise readings on a 2 d.p. balance!</td>
+              </tr>
+              <tr>
+                <td><strong>3. Colorimetry / Spectrophotometry</strong></td>
+                <td>Continuous</td>
+                <td>Absorbance of light at a chosen wavelength by a coloured reactant or product (e.g. <span class="mono">I<sub>2</sub></span>, <span class="mono">Br<sub>2</sub></span>, <span class="mono">MnO<sub>4</sub><sup>&minus;</sup></span>).</td>
+                <td>Calibration curve converts absorbance to concentration. <strong>Cannot monitor a precipitate</strong> forming because suspended solid scatters light rather than absorbing cleanly.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Electrical conductivity</strong></td>
+                <td>Continuous</td>
+                <td>Conductivity probe tracks total concentration and charge of mobile ions in solution.</td>
+                <td>Requires a <strong>net change in ion numbers or charges</strong> between reactants and products (e.g. <span class="mono">CH<sub>3</sub>COOCH<sub>3</sub> + OH<sup>&minus;</sup> &rarr; CH<sub>3</sub>COO<sup>&minus;</sup> + CH<sub>3</sub>OH</span> swaps fast <span class="mono">OH<sup>&minus;</sup></span> for slower ethanoate).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Titration with quenching</strong></td>
+                <td>Discontinuous</td>
+                <td>Withdraw aliquots at timed intervals, <strong>quench</strong> (stop) the reaction immediately, then titrate remaining reactant.</td>
+                <td>Quenching is achieved by plunging into ice water, heavy dilution, or chemically neutralising the catalyst before titrating.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Clock reactions</strong></td>
+                <td>Single-point</td>
+                <td>Time <span class="mono">t</span> to reach one sharp visual endpoint (e.g. disappearing cross in <span class="mono">Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> + HCl</span>, or blue-black starch jump in iodine clock).</td>
+                <td>Here <strong>time <span class="mono">t</span> is the dependent variable</strong> (one reading per flask, <span class="mono">average initial rate &prop; 1/t</span>), whereas in continuous methods time is the independent variable!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="curve-bench">
+      <div class="wrap">
+        <p class="sec-label sl">4 · Classic IB Paper 1A Curve Comparison</p>
+        <h2>Change the Conditions: Does Final Yield Change, or Only Initial Slope?</h2>
+        <div class="prose">
+          <p>Baseline experiment (dashed grey curve): <strong>excess Mg(s) ribbons + 50 cm<sup>3</sup> of 1.0 mol dm<sup>&minus;3</sup> HCl(aq) at 25 &deg;C</strong> (<span class="mono">n(HCl) = 0.050 mol</span> limiting reactant, producing <span class="mono">0.025 mol H<sub>2</sub></span>). Test each change below:</p>
+        </div>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Curve Predictor</span>
+              <h3 id="cond-title">Select a modified experiment</h3>
+            </div>
+            <div class="btn-row" id="cond-btns">
+              <button class="btn active" type="button" data-cond="powder">Powdered Mg (same HCl)</button>
+              <button class="btn" type="button" data-cond="temp">Heated to 35 &deg;C (same HCl)</button>
+              <button class="btn" type="button" data-cond="doubleC">50 cm³ of 2.0 mol dm⁻³ HCl</button>
+              <button class="btn" type="button" data-cond="halfVdoubleC">25 cm³ of 2.0 mol dm⁻³ HCl (Trap!)</button>
+              <button class="btn" type="button" data-cond="halfC">50 cm³ of 0.50 mol dm⁻³ HCl</button>
+            </div>
+          </div>
+
+          <svg id="svg-cond" viewBox="0 0 680 260" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Comparison of baseline gas volume curve against modified reaction condition"></svg>
+          <div class="callout wide" id="cond-explain"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">5 · Self-Test</p>
+        <h2>Lesson S1 Quick Check</h2>
+        <div id="qc-s1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s1-measuring-rates.html");
+
+    // ---------- 1. Tangent vs Chord SVG ----------
+    // V(t) = 40 * (1 - exp(-0.032 * t)) cm^3
+    function volAt(t) { return 40 * (1 - Math.exp(-0.032 * t)); }
+    function dVdt(t) { return 40 * 0.032 * Math.exp(-0.032 * t); }
+
+    function renderVolBench(mode) {
+      const xL = 64, xR = 640, yT = 22, yB = 228;
+      const mapT = function (t) { return xL + (t / 100) * (xR - xL); };
+      const mapV = function (v) { return yB - (v / 44) * (yB - yT); };
+
+      let grid = "";
+      [0, 20, 40, 60, 80, 100].forEach(function (tv) {
+        const x = mapT(tv).toFixed(1);
+        grid += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#eef1f5"/>' +
+          '<text x="' + x + '" y="' + (yB + 17) + '" text-anchor="middle" font-size="11.5" fill="#5a6573">' + tv + '</text>';
+      });
+      [0, 10, 20, 30, 40].forEach(function (vv) {
+        const y = mapV(vv).toFixed(1);
+        grid += '<line x1="' + xL + '" y1="' + y + '" x2="' + xR + '" y2="' + y + '" stroke="#eef1f5"/>' +
+          '<text x="' + (xL - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11.5" fill="#5a6573">' + vv + '</text>';
+      });
+
+      let curve = "";
+      for (let t = 0; t <= 100; t += 2) {
+        curve += (t === 0 ? "M" : "L") + mapT(t).toFixed(1) + "," + mapV(volAt(t)).toFixed(1) + " ";
+      }
+
+      let overlay = "";
+      let note = "";
+
+      if (mode === "avg") {
+        const v60 = volAt(60);
+        const avg = v60 / 60;
+        overlay =
+          '<path d="M' + mapT(0) + ',' + mapV(0) + ' H' + mapT(60).toFixed(1) + ' V' + mapV(v60).toFixed(1) + '" fill="none" stroke="#2e6b3f" stroke-dasharray="4 3"/>' +
+          '<line x1="' + mapT(0) + '" y1="' + mapV(0) + '" x2="' + mapT(60).toFixed(1) + '" y2="' + mapV(v60).toFixed(1) + '" stroke="#2e6b3f" stroke-width="2.6"/>' +
+          '<circle cx="' + mapT(0) + '" cy="' + mapV(0) + '" r="4.5" fill="#2e6b3f"/>' +
+          '<circle cx="' + mapT(60).toFixed(1) + '" cy="' + mapV(v60).toFixed(1) + '" r="4.5" fill="#2e6b3f"/>';
+        note = '<div class="callout-title">Average Rate Over First 60 s (Chord Gradient)</div>' +
+          '<p>Draw the straight <strong>chord</strong> joining (0 s, 0.0 cm<sup>3</sup>) and (60 s, ' + v60.toFixed(1) + ' cm<sup>3</sup>): Average rate = &Delta;<i>V</i> / &Delta;<i>t</i> = ' + v60.toFixed(1) + ' / 60 = <strong>' + avg.toFixed(2) + ' cm<sup>3</sup> s<sup>&minus;1</sup></strong>. Notice this averages out the fast start and slower middle.</p>';
+      } else {
+        const t0 = mode === "t0" ? 0 : (mode === "t20" ? 20 : 50);
+        const v0 = volAt(t0);
+        const slope = dVdt(t0);
+        const tA = Math.max(0, t0 - 20);
+        const tB = Math.min(100, tA + 45);
+        const vA = v0 + slope * (tA - t0);
+        const vB = Math.min(43, v0 + slope * (tB - t0));
+        const realTB = t0 + (vB - v0) / slope;
+
+        overlay =
+          '<path d="M' + mapT(tA).toFixed(1) + ',' + mapV(vA).toFixed(1) + ' H' + mapT(realTB).toFixed(1) + ' V' + mapV(vB).toFixed(1) + '" fill="none" stroke="#a23b1e" stroke-dasharray="4 3"/>' +
+          '<line x1="' + mapT(tA).toFixed(1) + '" y1="' + mapV(vA).toFixed(1) + '" x2="' + mapT(realTB).toFixed(1) + '" y2="' + mapV(vB).toFixed(1) + '" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<circle cx="' + mapT(t0).toFixed(1) + '" cy="' + mapV(v0).toFixed(1) + '" r="5" fill="#a23b1e"/>';
+        note = '<div class="callout-title">Instantaneous Rate at t = ' + t0 + ' s (Tangent Gradient)</div>' +
+          '<p>Draw a long <strong>tangent</strong> touching the curve at <i>t</i> = ' + t0 + ' s: &Delta;<i>V</i> = ' + (vB - vA).toFixed(1) + ' cm<sup>3</sup> over &Delta;<i>t</i> = ' + (realTB - tA).toFixed(1) + ' s &rArr; Rate = <strong>' + slope.toFixed(2) + ' cm<sup>3</sup> s<sup>&minus;1</sup></strong>.</p>';
+      }
+
+      byId("svg-vol").innerHTML =
+        grid +
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.8"/>' +
+        '<path d="' + curve + '" fill="none" stroke="#1f5a96" stroke-width="3"/>' +
+        overlay +
+        '<text x="' + ((xL + xR) / 2) + '" y="268" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430">Time / s</text>' +
+        '<text x="18" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430" transform="rotate(-90 18 ' + ((yT + yB) / 2) + ')">Volume of CO₂ / cm³</text>';
+      byId("vol-readout").innerHTML = note;
+    }
+
+    document.querySelectorAll("[data-tmode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const m = btn.dataset.tmode;
+        document.querySelectorAll("[data-tmode]").forEach(function (b) { b.classList.toggle("active", b.dataset.tmode === m); });
+        renderVolBench(m);
+      });
+    });
+    renderVolBench("t0");
+
+    // ---------- 2. Condition Comparison Curves ----------
+    const CONDS = {
+      powder: {
+        title: "Powdered Mg + 50 cm³ of 1.0 mol dm⁻³ HCl",
+        vFinal: 1.0, kFactor: 2.2,
+        exp: "<strong>Steeper initial gradient, SAME final gas volume:</strong> larger surface area exposes more Mg atoms for more frequent collisions, speeding up the rate. Because HCl is still the limiting reactant (0.050 mol), the final plateau is unchanged."
+      },
+      temp: {
+        title: "Heated to 35 °C + 50 cm³ of 1.0 mol dm⁻³ HCl",
+        vFinal: 1.0, kFactor: 2.1,
+        exp: "<strong>Steeper initial gradient, SAME final gas volume:</strong> higher temperature increases collision frequency and the fraction of collisions with <i>E</i> &ge; <i>E</i><sub>a</sub>, roughly doubling initial rate, while total moles of limiting HCl stay at 0.050 mol."
+      },
+      doubleC: {
+        title: "50 cm³ of 2.0 mol dm⁻³ HCl (Excess Mg)",
+        vFinal: 2.0, kFactor: 2.0,
+        exp: "<strong>Steeper initial gradient AND DOUBLE final gas volume:</strong> doubling [HCl] doubles particles per dm³ (steeper initial slope) AND doubles total moles of limiting HCl (<span class='mono'>n = cV = 2.0 &times; 0.050 = 0.100 mol</span>), doubling total H₂ produced!"
+      },
+      halfVdoubleC: {
+        title: "25 cm³ of 2.0 mol dm⁻³ HCl (Classic Paper 1A Trap!)",
+        vFinal: 1.0, kFactor: 2.0,
+        exp: "<strong>Steeper initial gradient, SAME final gas volume!</strong> Concentration [HCl] doubled (2.0 vs 1.0 mol dm⁻³), so initial rate is faster. However, volume was halved, so total moles of limiting HCl (<span class='mono'>0.025 &times; 2.0 = 0.050 mol</span>) are identical to the baseline!"
+      },
+      halfC: {
+        title: "50 cm³ of 0.50 mol dm⁻³ HCl",
+        vFinal: 0.5, kFactor: 0.5,
+        exp: "<strong>Shallower initial gradient AND HALF final gas volume:</strong> half the particles per unit volume gives a slower initial rate, and half the moles of limiting HCl (<span class='mono'>0.025 mol</span>) yields half the final gas plateau."
+      }
+    };
+
+    function renderCond(key) {
+      const C = CONDS[key];
+      byId("cond-title").textContent = C.title;
+      const xL = 64, xR = 640, yT = 20, yB = 216;
+      const mapT = function (t) { return xL + (t / 100) * (xR - xL); };
+      const mapV = function (v) { return yB - (v / 2.2) * (yB - yT); };
+
+      let baseD = "", modD = "";
+      for (let t = 0; t <= 100; t += 2) {
+        const vb = 1.0 * (1 - Math.exp(-0.045 * t));
+        const vm = C.vFinal * (1 - Math.exp(-0.045 * C.kFactor * t));
+        baseD += (t === 0 ? "M" : "L") + mapT(t).toFixed(1) + "," + mapV(vb).toFixed(1) + " ";
+        modD += (t === 0 ? "M" : "L") + mapT(t).toFixed(1) + "," + mapV(vm).toFixed(1) + " ";
+      }
+
+      byId("svg-cond").innerHTML =
+        '<line x1="' + xL + '" y1="' + mapV(1.0).toFixed(1) + '" x2="' + xR + '" y2="' + mapV(1.0).toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="4 3"/>' +
+        '<line x1="' + xL + '" y1="' + mapV(2.0).toFixed(1) + '" x2="' + xR + '" y2="' + mapV(2.0).toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="4 3"/>' +
+        '<text x="' + (xL - 8) + '" y="' + (mapV(1.0) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="#5a6573">V₀</text>' +
+        '<text x="' + (xL - 8) + '" y="' + (mapV(2.0) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="#5a6573">2V₀</text>' +
+        '<text x="' + (xL - 8) + '" y="' + (mapV(0.5) + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="#5a6573">0.5V₀</text>' +
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.8"/>' +
+        '<path d="' + baseD + '" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="6 4"/>' +
+        '<path d="' + modD + '" fill="none" stroke="#a23b1e" stroke-width="3"/>' +
+        '<text x="510" y="' + (mapV(1.0) + 16).toFixed(1) + '" font-size="11.5" fill="#64748b" font-weight="600">Baseline (1.0 M, 50 cm³)</text>' +
+        '<text x="490" y="' + (mapV(C.vFinal) - 8).toFixed(1) + '" font-size="12" fill="#a23b1e" font-weight="700">Modified curve</text>' +
+        '<text x="' + ((xL + xR) / 2) + '" y="248" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430">Time / s</text>' +
+        '<text x="18" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430" transform="rotate(-90 18 ' + ((yT + yB) / 2) + ')">Volume of H₂ / cm³</text>';
+      byId("cond-explain").innerHTML = '<div class="callout-title">Curve Analysis</div><p>' + C.exp + '</p>';
+    }
+
+    document.querySelectorAll("[data-cond]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const k = btn.dataset.cond;
+        document.querySelectorAll("[data-cond]").forEach(function (b) { b.classList.toggle("active", b.dataset.cond === k); });
+        renderCond(k);
+      });
+    });
+    renderCond("powder");
+
+    quickCheck(byId("qc-s1"), [
+      {
+        q: "Why is measuring mass loss on a digital balance unsuitable for monitoring the rate of Zn(s) + 2HCl(aq) &rarr; ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g)?",
+        o: [
+          "Hydrogen gas dissolves completely in water",
+          "H<sub>2</sub> has a very low molar mass (2.02 g mol<sup>&minus;1</sup>), so the mass lost is too small for precise readings",
+          "Zinc is a solid catalyst",
+          "The reaction is endothermic"
+        ],
+        a: 1,
+        e: "Mass-loss rate monitoring works well for dense gases like CO<sub>2</sub> (<i>M</i><sub>r</sub> = 44), whereas escaping H<sub>2</sub> (<i>M</i><sub>r</sub> = 2) produces negligible mass change on a standard top-pan balance."
+      },
+      {
+        q: "For N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rarr; 2NH<sub>3</sub>(g), if NH<sub>3</sub> is forming at 0.30 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>, at what rate is H<sub>2</sub> being consumed?",
+        o: [
+          "0.15 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
+          "0.20 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
+          "0.45 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
+          "0.90 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>"
+        ],
+        a: 2,
+        e: "Mole ratio H<sub>2</sub> : NH<sub>3</sub> = 3 : 2. Therefore rate of H<sub>2</sub> consumption = (3/2) &times; 0.30 = 0.45 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>."
+      },
+      {
+        q: "An exam question asks: 'Determine the rate of reaction at <i>t</i> = 30 s from the graph.' What must you draw on the graph?",
+        o: [
+          "Divide the concentration at 30 s by 30 s",
+          "A chord from <i>t</i> = 0 s to <i>t</i> = 30 s",
+          "A tangent to the curve touching at <i>t</i> = 30 s, using a large triangle to calculate &Delta;<i>y</i> / &Delta;<i>x</i>",
+          "A horizontal line across from <i>t</i> = 30 s to the y-axis"
+        ],
+        a: 2,
+        e: "'Rate at <i>t</i> = 30 s' asks for an instantaneous rate, which equals the magnitude of the gradient of the tangent drawn at <i>t</i> = 30 s."
+      },
+      {
+        q: "Excess CaCO<sub>3</sub> chips react with 100 cm<sup>3</sup> of 1.0 mol dm<sup>&minus;3</sup> HCl. In a second run, excess CaCO<sub>3</sub> chips react with 50 cm<sup>3</sup> of 2.0 mol dm<sup>&minus;3</sup> HCl at the same temperature. Compared with Run 1, Run 2 has:",
+        o: [
+          "Faster initial rate and twice the final volume of CO<sub>2</sub>",
+          "Faster initial rate and the SAME final volume of CO<sub>2</sub>",
+          "Same initial rate and half the final volume of CO<sub>2</sub>",
+          "Slower initial rate and the same final volume of CO<sub>2</sub>"
+        ],
+        a: 1,
+        e: "Run 2 has double the HCl concentration (2.0 vs 1.0 mol dm<sup>&minus;3</sup> &rarr; steeper initial slope), while total moles of limiting HCl are equal (0.100 &times; 1.0 = 0.10 mol vs 0.050 &times; 2.0 = 0.10 mol &rarr; identical final CO<sub>2</sub> volume)."
+      },
+      {
+        q: "Why is colorimetry NOT appropriate for monitoring the precipitation reaction Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>(aq) + 2HCl(aq) &rarr; 2NaCl(aq) + SO<sub>2</sub>(g) + H<sub>2</sub>O(l) + S(s)?",
+        o: [
+          "Sulfur is colourless",
+          "Solid sulfur precipitate scatters light unpredictably rather than absorbing a clean wavelength according to Beer–Lambert's law",
+          "HCl is a strong acid",
+          "The reaction is too slow to time"
+        ],
+        a: 1,
+        e: "Colorimetry requires a homogeneous coloured solution; precipitates scatter light (so a disappearing-cross clock method or turbidity sensor is used instead)."
+      },
+      {
+        q: "When sampling a reaction mixture at timed intervals for titration, what does 'quenching' each sample mean?",
+        o: [
+          "Heating the sample so the titration endpoint is sharper",
+          "Rapidly stopping the reaction in the withdrawn sample (e.g. by ice-bath cooling or dilution) so concentration stops changing during the titration",
+          "Adding universal indicator",
+          "Boiling off excess solvent"
+        ],
+        a: 1,
+        e: "Without quenching, the reaction would keep progressing inside the conical flask while you titrate, invalidating the timestamp."
+      }
+    ], { title: "Quick check · S1 Measuring Rates & Lab Methods" });
+  </script>
+</body>
+</html>

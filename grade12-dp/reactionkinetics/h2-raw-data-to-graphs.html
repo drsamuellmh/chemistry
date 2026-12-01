@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H2 · Raw Data to Rate Graphs &amp; All 9 Order Graphs · Grade 12 Kinetics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div class="wrap" data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H2</span>
+          <span class="s">3&times;3</span>
+          <span class="n">9 Graphs</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Focus</span> Reactivity 2.2.1 &amp; 2.2.10</p>
+          <h1>From Raw Lab Data to Rate Graphs &amp; All 9 Order Graphs</h1>
+          <p class="lead">Students often memorise concentration–time and rate–concentration shapes as separate pictures without seeing how one produces the other. First, trace how raw laboratory data becomes a <strong>[A] vs <i>t</i></strong> curve and how tangent gradients build the <strong>Rate vs [A]</strong> graph. Then inspect all <strong>9 graphs</strong> across zero, first, and second order.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#how-drawn">1. How raw data becomes both graphs</a>
+            <a href="#pipeline-bench">2. Interactive tangent-to-rate builder</a>
+            <a href="#nine-graphs">3. The 3 &times; 3 = 9 graphs master grid</a>
+            <a href="#explicit-cards">4. Explicit guide to all 9 graphs</a>
+            <a href="#check">5. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how-drawn">
+      <div class="wrap">
+        <p class="sec-label hl">1 · Experimental Procedure to Graph</p>
+        <h2>How Do You Actually Draw These Graphs from Raw Lab Data?</h2>
+        <div class="prose">
+          <p>No laboratory instrument has a dial that reads "Rate in mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>" directly. Every kinetics graph starts with raw experimental readings over time. There are <strong>two experimental routes</strong> to build a <strong>Rate vs [A]</strong> graph:</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Route A: Continuous Monitoring (One Reaction Flask)</h3>
+            <ol>
+              <li><strong>Collect raw data against time:</strong> record gas volume <span class="mono">V</span>, mass loss <span class="mono">&Delta;m</span>, or colorimeter absorbance <span class="mono">A</span> every 10–20 s in a single run.</li>
+              <li><strong>Convert raw signal into [A]:</strong> use stoichiometry (for a gas, <span class="mono">[A]<sub>t</sub> = [A]<sub>0</sub>(1 &minus; V<sub>t</sub>/V<sub>final</sub>)</span>) or a Beer–Lambert calibration line (<span class="mono">Absorbance &prop; [A]</span>) to get a table of <span class="mono">(t, [A])</span>.</li>
+              <li><strong>Plot [A] against <i>t</i>:</strong> plot the points on graph paper with <span class="mono">t / s</span> on the horizontal axis and <span class="mono">[A] / mol dm<sup>&minus;3</sup></span> on the vertical axis, then draw one smooth curve of best fit (never join dots with ruler segments).</li>
+              <li><strong>Draw tangents at several concentrations:</strong> at 4–6 points along the curve, use a ruler to draw a tangent touching the curve at <span class="mono">(t, [A])</span>. Measure a <strong>large</strong> gradient triangle (<span class="mono">Rate = &minus;&Delta;[A] / &Delta;t</span>, dropping the negative sign so rate is positive).</li>
+              <li><strong>Plot Rate against [A]:</strong> take each pair of <span class="mono">([A], Rate from tangent)</span> and plot <span class="mono">Rate</span> on the y-axis against <span class="mono">[A]</span> on the x-axis.</li>
+            </ol>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Route B: Initial Rates Across Multiple Flasks</h3>
+            <ol>
+              <li><strong>Prepare 5 separate runs:</strong> keep temperature and all other reactants constant, varying only the known starting concentration <span class="mono">[A]<sub>0</sub></span> (e.g. 0.10, 0.20, 0.30, 0.40, 0.50 mol dm<sup>&minus;3</sup>).</li>
+              <li><strong>Measure the initial tangent at <i>t</i> = 0 for each run:</strong> draw the steepest tangent right at <span class="mono">t = 0</span> on each run's progress curve (or in a clock reaction, measure the time <span class="mono">t</span> to reach a small fixed amount of product and compute <span class="mono">1/t</span> as a proxy for initial rate).</li>
+              <li><strong>Why chemists love <i>t</i> = 0:</strong> at the instant of mixing, no product has built up to cause reverse reactions, and <span class="mono">[A]</span> is still accurately equal to the prepared starting concentration <span class="mono">[A]<sub>0</sub></span>.</li>
+              <li><strong>Plot Initial Rate against [A]<sub>0</sub>:</strong> plot the five <span class="mono">([A]<sub>0</sub>, Initial Rate)</span> points directly to reveal the zero-, first-, or second-order shape.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pipeline-bench">
+      <div class="wrap">
+        <p class="sec-label hl">2 · Interactive Workbench</p>
+        <h2>Watch Tangents on [A] vs <i>t</i> Build the Rate vs [A] Graph Live</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Synchronised Dual-Graph Builder</span>
+              <h3>Choose an order, then scrub through time to measure tangent gradients</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose reaction order dataset">
+              <button class="btn hl-btn" type="button" data-pord="0">Zero order (<i>m</i> = 0)</button>
+              <button class="btn hl-btn active" type="button" data-pord="1">First order (<i>m</i> = 1)</button>
+              <button class="btn hl-btn" type="button" data-pord="2">Second order (<i>m</i> = 2)</button>
+            </div>
+          </div>
+
+          <div class="btn-row" id="time-btns" aria-label="Select time point for tangent"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Step A: Plot raw data ([A] vs <i>t</i>) &amp; draw tangent</h4>
+              <svg id="svg-ct" viewBox="0 0 380 265" style="width:100%;display:block" role="img" aria-label="Concentration against time graph with live tangent triangle"></svg>
+              <p class="muted" id="ct-calc" style="font-size:14px"></p>
+            </div>
+
+            <div class="card">
+              <h4>Step B: Plot derived ( [A], Rate ) points on Rate vs [A]</h4>
+              <svg id="svg-rc" viewBox="0 0 380 265" style="width:100%;display:block" role="img" aria-label="Rate against concentration graph built from the tangent gradients"></svg>
+              <p class="muted" id="rc-calc" style="font-size:14px"></p>
+            </div>
+          </div>
+
+          <div class="scroll-x">
+            <table class="data hl-table" id="pipe-table">
+              <thead>
+                <tr>
+                  <th class="num">Time <i>t</i> / s</th>
+                  <th class="num">Raw [A] / mol dm<sup>&minus;3</sup></th>
+                  <th class="num">Tangent &Delta;[A] / &Delta;<i>t</i></th>
+                  <th class="num">Instantaneous Rate / mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></th>
+                  <th>Point on Rate vs [A]</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="nine-graphs">
+      <div class="wrap">
+        <p class="sec-label hl">3 · The Complete 3 &times; 3 Matrix (9 Graphs)</p>
+        <h2>Three Graph Families &times; Three Reaction Orders = 9 Graphs</h2>
+        <div class="prose">
+          <p>Why are there <strong>9 graphs</strong> in total? Because for each of the three reaction orders (<strong>zero order</strong>, <strong>first order</strong>, and <strong>second order</strong>), chemists examine <strong>three distinct coordinate plots</strong>:</p>
+          <ol>
+            <li><strong>Row 1 (Graphs 1–3): Concentration vs Time</strong> (<span class="mono">[A]</span> against <span class="mono">t</span>): directly required in IB R2.2.10.</li>
+            <li><strong>Row 2 (Graphs 4–6): Rate vs Concentration</strong> (<span class="mono">Rate</span> against <span class="mono">[A]</span>): directly required in IB R2.2.10.</li>
+            <li><strong>Row 3 (Graphs 7–9): Linearised Straight-Line Plots</strong> (<span class="mono">[A]</span> vs <span class="mono">t</span>, <span class="mono">ln[A]</span> vs <span class="mono">t</span>, and <span class="mono">1/[A]</span> vs <span class="mono">t</span>, plus <span class="mono">Rate</span> vs <span class="mono">[A]<sup>2</sup></span>): turns curved graphs into straight lines so you can confirm 1st vs 2nd order with certainty and read <span class="mono">k</span> directly from a linear gradient.</li>
+          </ol>
+        </div>
+
+        <div class="callout hl wide">
+          <div class="callout-title">IB Exam Scope Note (R2.2.10 vs IA &amp; Extension)</div>
+          <p>IB DP Chemistry Paper 1A and Paper 2 explicitly require sketching, identifying, and analysing <strong>Graphs 1–6</strong> (concentration–time and rate–concentration, including constant half-life for first order). <strong>Graphs 7–9</strong> (the integrated straight-line plots <span class="mono">ln[A]</span> vs <span class="mono">t</span> and <span class="mono">1/[A]</span> vs <span class="mono">t</span>) complete the 9-graph toolkit: on a raw <span class="mono">[A]</span> vs <span class="mono">t</span> plot, both 1st and 2nd order curve downwards, so linearising is how chemists and IB Internal Assessment investigations prove which curve is which and extract <span class="mono">k</span> from a straight line.</p>
+        </div>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive 9-Graph Matrix</span>
+              <h3>Click any of the 9 graphs to inspect its equation, gradient, and half-life behaviour</h3>
+            </div>
+            <div class="btn-row">
+              <button class="btn hl-btn active" type="button" id="toggle-hl-lines">Show half-life (<i>t</i><sub>1/2</sub>) guides on Row 1</button>
+              <button class="btn" type="button" id="toggle-g9-mode">Graph 9 view: 1/[A] vs <i>t</i> (switch to Rate vs [A]²)</button>
+            </div>
+          </div>
+
+          <div class="grid-9" id="matrix-grid"></div>
+
+          <div class="callout hl wide" id="matrix-inspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="explicit-cards">
+      <div class="wrap">
+        <p class="sec-label hl">4 · Complete Reference</p>
+        <h2>Explicit Breakdown of Every Single Graph (Graphs 1 to 9)</h2>
+        <p class="muted" style="max-width:var(--read)">Every detail examiners ask for: exact geometry, axis intercepts, gradient meaning, how to extract <i>k</i>, half-life behaviour, and why particles produce that shape.</p>
+
+        <div class="grid-3" id="all-nine-cards"></div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">5 · Self-Test</p>
+        <h2>Lesson H2 Quick Check</h2>
+        <div id="qc-h2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h2-raw-data-to-graphs.html");
+
+    // =========================================================================
+    // 1. Synchronised Dual-Graph Pipeline (Raw [A] vs t -> Tangents -> Rate vs [A])
+    // =========================================================================
+    const TIMES = [0, 20, 40, 60, 80, 100];
+    const A0 = 0.80;
+
+    // Realistic kinetic parameters so all 3 span t = 0..120 s cleanly on [0, 0.80]
+    const PIPE_MODELS = {
+      0: {
+        name: "Zero order (Rate = k)",
+        k: 0.0060,
+        kUnit: "mol dm⁻³ s⁻¹",
+        concAt: function (t) { return Math.max(0, A0 - 0.0060 * t); },
+        rateAt: function (c) { return c > 0 ? 0.0060 : 0; },
+        summary: "Every tangent along the straight line has the exact same gradient (−0.0060 mol dm⁻³ s⁻¹), so plotting Rate against [A] gives a horizontal flat line at Rate = k."
+      },
+      1: {
+        name: "First order (Rate = k[A])",
+        k: 0.020,
+        kUnit: "s⁻¹",
+        concAt: function (t) { return A0 * Math.exp(-0.020 * t); },
+        rateAt: function (c) { return 0.020 * c; },
+        summary: "As [A] drops exponentially, the tangent becomes proportionally shallower. Plotting those tangent rates against [A] produces a straight line through the origin (0, 0) with gradient = k = 0.020 s⁻¹."
+      },
+      2: {
+        name: "Second order (Rate = k[A]²)",
+        k: 0.040,
+        kUnit: "mol⁻¹ dm³ s⁻¹",
+        concAt: function (t) { return 1 / (1 / A0 + 0.040 * t); },
+        rateAt: function (c) { return 0.040 * c * c; },
+        summary: "Concentration plunges steeply at the start and flattens out slowly later. When [A] halves (0.80 → 0.40), the tangent gradient drops to one-quarter! Plotting Rate against [A] gives an upward parabola through (0, 0)."
+      }
+    };
+
+    let curOrd = 1;
+    let curTimeIdx = 1; // default t = 20 s
+
+    const timeBtnsHost = byId("time-btns");
+    TIMES.forEach(function (t, idx) {
+      const b = el("button", "btn" + (idx === curTimeIdx ? " active" : ""), "Tangent at <i>t</i> = " + t + " s");
+      b.type = "button";
+      b.addEventListener("click", function () {
+        curTimeIdx = idx;
+        Array.prototype.forEach.call(timeBtnsHost.children, function (c, ci) {
+          c.classList.toggle("active", ci === idx);
+        });
+        renderPipeline();
+      });
+      timeBtnsHost.appendChild(b);
+    });
+
+    document.querySelectorAll("[data-pord]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        curOrd = Number(btn.dataset.pord);
+        document.querySelectorAll("[data-pord]").forEach(function (b) {
+          b.classList.toggle("active", Number(b.dataset.pord) === curOrd);
+        });
+        renderPipeline();
+      });
+    });
+
+    function renderPipeline() {
+      const M = PIPE_MODELS[curOrd];
+      // Plot box: x from 58 to 356 (width 298, t = 0..120), y from 22 to 218 (height 196, [A] = 0..0.85)
+      const xL = 58, xR = 356, yT = 22, yB = 218;
+      const tMax = 120, cMax = 0.85;
+      const mapT = function (t) { return xL + (t / tMax) * (xR - xL); };
+      const mapC = function (c) { return yB - (c / cMax) * (yB - yT); };
+
+      // Build smooth curve on [A] vs t
+      let dCurve = "";
+      for (let t = 0; t <= tMax; t += 2) {
+        const c = M.concAt(t);
+        dCurve += (t === 0 ? "M" : "L") + mapT(t).toFixed(1) + "," + mapC(c).toFixed(1) + " ";
+      }
+
+      const tSel = TIMES[curTimeIdx];
+      const cSel = M.concAt(tSel);
+      const rSel = M.rateAt(cSel); // -dc/dt = +rSel
+
+      // Tangent line y(t) = cSel - rSel * (t - tSel), clipped to [0, tMax] and [0, cMax]
+      const tangPts = [];
+      [0, tMax].forEach(function (tCand) {
+        const cCand = cSel - rSel * (tCand - tSel);
+        if (cCand >= 0 && cCand <= cMax) tangPts.push({ t: tCand, c: cCand });
+      });
+      if (rSel > 0) {
+        const tAtTop = tSel - (cMax - cSel) / rSel;
+        if (tAtTop > 0 && tAtTop < tMax) tangPts.push({ t: tAtTop, c: cMax });
+        const tAtBot = tSel + cSel / rSel;
+        if (tAtBot > 0 && tAtBot < tMax) tangPts.push({ t: tAtBot, c: 0 });
+      }
+      tangPts.sort(function (a, b) { return a.t - b.t; });
+      const p1 = tangPts[0] || { t: 0, c: cSel };
+      const p2 = tangPts[tangPts.length - 1] || { t: tMax, c: cSel };
+
+      // Raw dots on [A] vs t
+      let ctDots = "";
+      TIMES.forEach(function (t, i) {
+        const c = M.concAt(t);
+        const isSel = i === curTimeIdx;
+        ctDots += '<circle cx="' + mapT(t).toFixed(1) + '" cy="' + mapC(c).toFixed(1) + '" r="' + (isSel ? 5.5 : 3.8) +
+          '" fill="' + (isSel ? "#a23b1e" : "#1f5a96") + '" stroke="#fff" stroke-width="1.5"/>';
+      });
+
+      // Grid & ticks for [A] vs t
+      let ctGrid = "";
+      [0, 30, 60, 90, 120].forEach(function (tv) {
+        const x = mapT(tv).toFixed(1);
+        ctGrid += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#eef1f5"/>' +
+          '<text x="' + x + '" y="' + (yB + 16) + '" text-anchor="middle" font-size="11" fill="#5a6573">' + tv + '</text>';
+      });
+      [0, 0.2, 0.4, 0.6, 0.8].forEach(function (cv) {
+        const y = mapC(cv).toFixed(1);
+        ctGrid += '<line x1="' + xL + '" y1="' + y + '" x2="' + xR + '" y2="' + y + '" stroke="#eef1f5"/>' +
+          '<text x="' + (xL - 7) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#5a6573">' + cv.toFixed(1) + '</text>';
+      });
+
+      // Triangle legs from p1 to p2
+      const triHTML =
+        '<path d="M' + mapT(p1.t).toFixed(1) + ',' + mapC(p1.c).toFixed(1) +
+        ' L' + mapT(p1.t).toFixed(1) + ',' + mapC(p2.c).toFixed(1) +
+        ' L' + mapT(p2.t).toFixed(1) + ',' + mapC(p2.c).toFixed(1) +
+        '" fill="none" stroke="#a23b1e" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<line x1="' + mapT(p1.t).toFixed(1) + '" y1="' + mapC(p1.c).toFixed(1) +
+        '" x2="' + mapT(p2.t).toFixed(1) + '" y2="' + mapC(p2.c).toFixed(1) +
+        '" stroke="#a23b1e" stroke-width="2.2"/>';
+
+      byId("svg-ct").innerHTML =
+        ctGrid +
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.8"/>' +
+        '<path d="' + dCurve + '" fill="none" stroke="#1f5a96" stroke-width="2.8"/>' +
+        triHTML +
+        ctDots +
+        '<text x="' + ((xL + xR) / 2) + '" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430">Time, t / s</text>' +
+        '<text x="15" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430" transform="rotate(-90 15 ' + ((yT + yB) / 2) + ')">[A] / mol dm⁻³</text>';
+
+      const dC = (p2.c - p1.c);
+      const dT = (p2.t - p1.t);
+      byId("ct-calc").innerHTML =
+        "At <strong><i>t</i> = " + tSel + " s</strong>, [A] = <strong>" + cSel.toFixed(3) + " mol dm<sup>&minus;3</sup></strong>. " +
+        "Tangent triangle: &Delta;[A] = " + dC.toFixed(3) + " mol dm<sup>&minus;3</sup> over &Delta;<i>t</i> = " + dT.toFixed(1) + " s &rarr; " +
+        "Rate = <strong>" + rSel.toFixed(4) + " mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></strong>.";
+
+      // ---------- Right graph: Rate vs [A] ----------
+      const rMax = curOrd === 0 ? 0.012 : (curOrd === 1 ? 0.018 : 0.028);
+      const mapConcX = function (c) { return xL + (c / cMax) * (xR - xL); };
+      const mapRateY = function (r) { return yB - (r / rMax) * (yB - yT); };
+
+      let rcGrid = "";
+      [0, 0.2, 0.4, 0.6, 0.8].forEach(function (cv) {
+        const x = mapConcX(cv).toFixed(1);
+        rcGrid += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#eef1f5"/>' +
+          '<text x="' + x + '" y="' + (yB + 16) + '" text-anchor="middle" font-size="11" fill="#5a6573">' + cv.toFixed(1) + '</text>';
+      });
+      for (let i = 0; i <= 4; i++) {
+        const rv = (rMax * i) / 4;
+        const y = mapRateY(rv).toFixed(1);
+        rcGrid += '<line x1="' + xL + '" y1="' + y + '" x2="' + xR + '" y2="' + y + '" stroke="#eef1f5"/>' +
+          '<text x="' + (xL - 6) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="10.5" fill="#5a6573">' + rv.toFixed(3) + '</text>';
+      }
+
+      let dRateCurve = "";
+      for (let step = 0; step <= 80; step++) {
+        const c = (step / 80) * 0.82;
+        const r = curOrd === 0 ? 0.0060 : M.rateAt(c);
+        dRateCurve += (step === 0 ? "M" : "L") + mapConcX(c).toFixed(1) + "," + mapRateY(r).toFixed(1) + " ";
+      }
+
+      let rcDots = "";
+      TIMES.forEach(function (t, i) {
+        const c = M.concAt(t);
+        const r = M.rateAt(c);
+        const isSel = i === curTimeIdx;
+        rcDots += '<circle cx="' + mapConcX(c).toFixed(1) + '" cy="' + mapRateY(r).toFixed(1) + '" r="' + (isSel ? 6 : 4) +
+          '" fill="' + (isSel ? "#a23b1e" : "#6b3fa0") + '" stroke="#fff" stroke-width="1.5"/>';
+        if (isSel) {
+          rcDots += '<line x1="' + mapConcX(c).toFixed(1) + '" y1="' + yB + '" x2="' + mapConcX(c).toFixed(1) + '" y2="' + mapRateY(r).toFixed(1) + '" stroke="#a23b1e" stroke-dasharray="3 3"/>' +
+            '<line x1="' + xL + '" y1="' + mapRateY(r).toFixed(1) + '" x2="' + mapConcX(c).toFixed(1) + '" y2="' + mapRateY(r).toFixed(1) + '" stroke="#a23b1e" stroke-dasharray="3 3"/>';
+        }
+      });
+
+      byId("svg-rc").innerHTML =
+        rcGrid +
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.8"/>' +
+        '<path d="' + dRateCurve + '" fill="none" stroke="#6b3fa0" stroke-width="2.6"/>' +
+        rcDots +
+        '<text x="' + ((xL + xR) / 2) + '" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430">[A] / mol dm⁻³</text>' +
+        '<text x="14" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b2430" transform="rotate(-90 14 ' + ((yT + yB) / 2) + ')">Rate / mol dm⁻³ s⁻¹</text>';
+
+      byId("rc-calc").textContent = M.summary;
+
+      // Populate table
+      const tbody = byId("pipe-table").querySelector("tbody");
+      tbody.innerHTML = TIMES.map(function (t, i) {
+        const c = M.concAt(t);
+        const r = M.rateAt(c);
+        const cls = i === curTimeIdx ? ' class="sel-a clickable"' : ' class="clickable"';
+        return '<tr' + cls + ' data-tidx="' + i + '">' +
+          '<td class="num">' + t + '</td>' +
+          '<td class="num">' + c.toFixed(3) + '</td>' +
+          '<td class="num">&minus;' + r.toFixed(4) + '</td>' +
+          '<td class="num"><strong>' + r.toFixed(4) + '</strong></td>' +
+          '<td>([A] = ' + c.toFixed(2) + ', Rate = ' + r.toFixed(4) + ')</td>' +
+        '</tr>';
+      }).join("");
+
+      tbody.querySelectorAll("tr").forEach(function (tr) {
+        tr.addEventListener("click", function () {
+          curTimeIdx = Number(tr.dataset.tidx);
+          Array.prototype.forEach.call(timeBtnsHost.children, function (c, ci) {
+            c.classList.toggle("active", ci === curTimeIdx);
+          });
+          renderPipeline();
+        });
+      });
+    }
+    renderPipeline();
+
+    // =========================================================================
+    // 2. All 9 Order Graphs (3 x 3 Grid + Explicit Descriptions)
+    // =========================================================================
+    let showHalfLife = true;
+    let g9AltMode = false; // false = 1/[A] vs t; true = Rate vs [A]^2
+
+    const NINE_GRAPHS = [
+      {
+        num: 1,
+        badge: "IB R2.2.10 Core",
+        badgeCls: "hl",
+        title: "Graph 1 · Zero Order: [A] vs t",
+        xAxis: "Time, t / s",
+        yAxis: "[A] / mol dm⁻³",
+        eq: "[A]ₜ = [A]₀ − kt",
+        shape: "Straight line sloping downwards with constant negative gradient until [A] hits zero and stops.",
+        intercepts: "y-intercept = [A]₀; hits the time axis at t = [A]₀ / k.",
+        kRule: "Gradient = −k, so k = −(gradient) directly from the straight line.",
+        halfLife: "Successive half-lives DECREASE (each t₁/₂ is half the previous one: t₁/₂ = [A]₀ / 2k).",
+        why: "Common when a catalyst surface or enzyme active site is completely saturated: rate stays fixed at k regardless of how much excess [A] remains above the surface."
+      },
+      {
+        num: 2,
+        badge: "IB R2.2.10 Core",
+        badgeCls: "hl",
+        title: "Graph 2 · First Order: [A] vs t",
+        xAxis: "Time, t / s",
+        yAxis: "[A] / mol dm⁻³",
+        eq: "[A]ₜ = [A]₀ e^(−kt)",
+        shape: "Smooth exponential decay curve; approaches the time axis asymptotically.",
+        intercepts: "y-intercept = [A]₀ at t = 0; approaches [A] = 0 asymptotically.",
+        kRule: "Instantaneous rate at any point = −(tangent gradient). Also k = ln(2) / t₁/₂ ≈ 0.693 / t₁/₂.",
+        halfLife: "Successive half-lives are CONSTANT (e.g. 0.8 → 0.4 takes 35 s; 0.4 → 0.2 also takes 35 s; 0.2 → 0.1 also takes 35 s). Always check at least two half-lives on an exam graph!",
+        why: "Rate is directly proportional to [A]: when half the particles remain, collisions happen half as fast, so halving again takes the exact same time."
+      },
+      {
+        num: 3,
+        badge: "IB R2.2.10 Core",
+        badgeCls: "hl",
+        title: "Graph 3 · Second Order: [A] vs t",
+        xAxis: "Time, t / s",
+        yAxis: "[A] / mol dm⁻³",
+        eq: "1/[A]ₜ = 1/[A]₀ + kt",
+        shape: "Downward curve that drops MORE steeply at the start than first order, then tails off much more flatly.",
+        intercepts: "y-intercept = [A]₀ at t = 0; approaches [A] = 0 very slowly.",
+        kRule: "Instantaneous rate = −(tangent gradient) = k[A]². Cannot read k from a single chord; linearise or substitute a tangent rate and [A].",
+        halfLife: "Successive half-lives DOUBLE (increase as [A] falls: t₁/₂ = 1 / (k[A]₀)). If t₁/₂1 = 20 s, then t₁/₂2 = 40 s and t₁/₂3 = 80 s.",
+        why: "Depends on pairs of A particles colliding ([A]²). Once [A] gets low, two A molecules rarely meet, so the tail drags out."
+      },
+      {
+        num: 4,
+        badge: "IB R2.2.10 Core",
+        badgeCls: "hl",
+        title: "Graph 4 · Zero Order: Rate vs [A]",
+        xAxis: "[A] / mol dm⁻³",
+        yAxis: "Rate / mol dm⁻³ s⁻¹",
+        eq: "Rate = k[A]⁰ = k",
+        shape: "Horizontal straight line parallel to the concentration axis.",
+        intercepts: "y-intercept = k (constant height for all non-zero [A]).",
+        kRule: "Gradient = 0; the rate constant k equals the y-value (vertical height) of the horizontal line!",
+        halfLife: "Doubling or tripling [A] changes Rate by ×1 (no change).",
+        why: "Changing [A] does not change the number of collisions in the rate-determining step (either [A] reacts after the RDS or a catalyst surface is saturated)."
+      },
+      {
+        num: 5,
+        badge: "IB R2.2.10 Core",
+        badgeCls: "hl",
+        title: "Graph 5 · First Order: Rate vs [A]",
+        xAxis: "[A] / mol dm⁻³",
+        yAxis: "Rate / mol dm⁻³ s⁻¹",
+        eq: "Rate = k[A]",
+        shape: "Upward straight line passing directly through the origin (0, 0).",
+        intercepts: "Passes through (0, 0): when [A] = 0, Rate = 0.",
+        kRule: "Gradient of the straight line = k (in s⁻¹).",
+        halfLife: "Directly proportional: double [A] → Rate × 2; triple [A] → Rate × 3.",
+        why: "One molecule of A participates in the rate-determining step, so doubling [A] doubles RDS frequency."
+      },
+      {
+        num: 6,
+        badge: "IB R2.2.10 Core",
+        badgeCls: "hl",
+        title: "Graph 6 · Second Order: Rate vs [A]",
+        xAxis: "[A] / mol dm⁻³",
+        yAxis: "Rate / mol dm⁻³ s⁻¹",
+        eq: "Rate = k[A]²",
+        shape: "Upward-curving parabola starting at the origin (0, 0) with zero initial slope and curving ever steeper.",
+        intercepts: "Passes through (0, 0). Exam trap: never start the parabola above (0, 0)!",
+        kRule: "Gradient increases as 2k[A] (not constant). Find k by substituting any point ( [A], Rate ) into k = Rate / [A]², or plot Rate vs [A]².",
+        halfLife: "Quadratic scaling: double [A] → Rate × 4; triple [A] → Rate × 9.",
+        why: "Two particles of A are involved in (or up to) the rate-determining step, so collision probability scales with [A] × [A] = [A]²."
+      },
+      {
+        num: 7,
+        badge: "Linearised Check",
+        badgeCls: "rxn",
+        title: "Graph 7 · Zero Order Linearised: [A] vs t",
+        xAxis: "Time, t / s",
+        yAxis: "[A] / mol dm⁻³",
+        eq: "[A] = −kt + [A]₀  (y = mx + c)",
+        shape: "Already a straight line with negative slope without transforming the y-axis.",
+        intercepts: "y-intercept = [A]₀.",
+        kRule: "Gradient m = −k (units: mol dm⁻³ s⁻¹). If [A] vs t is straight (R² ≈ 1), zero order is confirmed.",
+        halfLife: "No logarithm or reciprocal needed because zero order is inherently linear in concentration–time.",
+        why: "Serves as the first straight-line test in integrated kinetics analysis (popular in IB Chemistry IAs)."
+      },
+      {
+        num: 8,
+        badge: "Linearised Check",
+        badgeCls: "rxn",
+        title: "Graph 8 · First Order Linearised: ln[A] vs t",
+        xAxis: "Time, t / s",
+        yAxis: "ln [A]",
+        eq: "ln[A] = −kt + ln[A]₀  (y = mx + c)",
+        shape: "Straight line sloping downwards across all times.",
+        intercepts: "y-intercept = ln[A]₀ (can be negative if [A]₀ < 1 mol dm⁻³!).",
+        kRule: "Gradient m = −k (units: s⁻¹). Straightness of ln[A] vs t proves the curve in Graph 2 is genuinely first order rather than second order.",
+        halfLife: "Since ln([A]₀/2) − ln[A]₀ = −ln 2 = −kt₁/₂, we immediately derive t₁/₂ = ln(2)/k.",
+        why: "Taking natural logs turns exponential decay [A]₀e^(−kt) into a linear equation y = mx + c."
+      },
+      {
+        num: 9,
+        badge: "Linearised Check",
+        badgeCls: "rxn",
+        title: "Graph 9 · Second Order Linearised: 1/[A] vs t (or Rate vs [A]²)",
+        xAxis: "Time, t / s",
+        yAxis: "1 / [A]  (dm³ mol⁻¹)",
+        eq: "1/[A] = +kt + 1/[A]₀   (or Rate = k[A]²)",
+        shape: "Straight line sloping UPWARDS (positive gradient) from y-intercept 1/[A]₀ (or through (0,0) when plotting Rate vs [A]²).",
+        intercepts: "For 1/[A] vs t: positive y-intercept = 1/[A]₀ (NOT zero!). For Rate vs [A]²: passes through (0, 0).",
+        kRule: "Gradient m = +k (units: mol⁻¹ dm³ s⁻¹). Notice Graph 9 slopes UP (+k) whereas Graph 8 slopes DOWN (−k)!",
+        halfLife: "Substituting [A] = [A]₀/2 gives 2/[A]₀ − 1/[A]₀ = kt₁/₂, proving t₁/₂ = 1/(k[A]₀).",
+        why: "Either plotting 1/[A] against t OR plotting Rate against [A]² straightens second-order kinetics so k is simply the straight-line gradient."
+      }
+    ];
+
+    let activeGraphIdx = 1; // highlight Graph 2 initially
+
+    function drawMiniGraphSVG(idx) {
+      // Viewbox 240 x 165; plot area x: 36..222, y: 16..134
+      const xL = 38, xR = 222, yT = 16, yB = 134;
+      const w = xR - xL, h = yB - yT;
+      let path = "";
+      let extra = "";
+      const col = idx < 6 ? "#6b3fa0" : "#a23b1e";
+
+      if (idx === 0 || idx === 6) {
+        // Zero order [A] vs t: straight line down
+        const xEnd = xL + w * 0.88;
+        path = "M" + xL + "," + (yT + 10) + " L" + xEnd + "," + yB;
+        if (idx === 0 && showHalfLife) {
+          const y0 = yT + 10;
+          const yHalf = y0 + (yB - y0) * 0.5;
+          const yQuar = y0 + (yB - y0) * 0.75;
+          const xHalf = xL + (xEnd - xL) * 0.5;
+          const xQuar = xL + (xEnd - xL) * 0.75;
+          extra =
+            '<path d="M' + xL + ',' + yHalf + ' H' + xHalf + ' V' + yB + '" fill="none" stroke="#2e6b3f" stroke-dasharray="3 2"/>' +
+            '<path d="M' + xL + ',' + yQuar + ' H' + xQuar + ' V' + yB + '" fill="none" stroke="#2e6b3f" stroke-dasharray="3 2"/>' +
+            '<text x="' + (xL + 8) + '" y="' + (yB - 6) + '" font-size="9.5" fill="#2e6b3f" font-weight="700">t₁/₂ shrinks</text>';
+        }
+        if (idx === 6) {
+          extra = '<text x="132" y="64" font-size="10.5" fill="#a23b1e" font-weight="700">slope = &minus;k</text>';
+        }
+      } else if (idx === 1) {
+        // First order [A] vs t: exponential decay with equal half-lives
+        for (let i = 0; i <= 50; i++) {
+          const u = i / 50;
+          const x = xL + u * w;
+          const y = yB - (h - 10) * Math.pow(0.5, u * 3.2);
+          path += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+        }
+        if (showHalfLife) {
+          const x1 = xL + (1 / 3.2) * w;
+          const x2 = xL + (2 / 3.2) * w;
+          const y1 = yB - (h - 10) * 0.5;
+          const y2 = yB - (h - 10) * 0.25;
+          extra =
+            '<path d="M' + xL + ',' + y1.toFixed(1) + ' H' + x1.toFixed(1) + ' V' + yB + '" fill="none" stroke="#2e6b3f" stroke-dasharray="3 2"/>' +
+            '<path d="M' + xL + ',' + y2.toFixed(1) + ' H' + x2.toFixed(1) + ' V' + yB + '" fill="none" stroke="#2e6b3f" stroke-dasharray="3 2"/>' +
+            '<text x="' + ((xL + x1) / 2).toFixed(1) + '" y="' + (yB - 5) + '" text-anchor="middle" font-size="9.5" fill="#2e6b3f" font-weight="700">t₁/₂</text>' +
+            '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (yB - 5) + '" text-anchor="middle" font-size="9.5" fill="#2e6b3f" font-weight="700">same t₁/₂</text>';
+        }
+      } else if (idx === 2) {
+        // Second order [A] vs t: 1/(1 + u*5.5), doubling half-lives
+        for (let i = 0; i <= 50; i++) {
+          const u = i / 50;
+          const x = xL + u * w;
+          const y = yB - (h - 10) * (1 / (1 + u * 5.0));
+          path += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+        }
+        if (showHalfLife) {
+          const x1 = xL + (1 / 5.0) * w; // [A] = 1/2
+          const x2 = xL + (3 / 5.0) * w; // [A] = 1/4 (elapsed +2/5 = 2x!)
+          const y1 = yB - (h - 10) * 0.5;
+          const y2 = yB - (h - 10) * 0.25;
+          extra =
+            '<path d="M' + xL + ',' + y1.toFixed(1) + ' H' + x1.toFixed(1) + ' V' + yB + '" fill="none" stroke="#2e6b3f" stroke-dasharray="3 2"/>' +
+            '<path d="M' + xL + ',' + y2.toFixed(1) + ' H' + x2.toFixed(1) + ' V' + yB + '" fill="none" stroke="#2e6b3f" stroke-dasharray="3 2"/>' +
+            '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (yB - 5) + '" text-anchor="middle" font-size="9.5" fill="#2e6b3f" font-weight="700">2 &times; t₁/₂</text>';
+        }
+      } else if (idx === 3) {
+        // Zero order Rate vs [A]: horizontal
+        const yMid = yT + h * 0.42;
+        path = "M" + xL + "," + yMid + " L" + xR + "," + yMid;
+        extra = '<text x="' + (xL + 8) + '" y="' + (yMid - 7) + '" font-size="10.5" fill="#6b3fa0" font-weight="700">y = k (gradient = 0)</text>';
+      } else if (idx === 4) {
+        // First order Rate vs [A]: straight through origin
+        path = "M" + xL + "," + yB + " L" + (xR - 10) + "," + (yT + 10);
+        extra = '<circle cx="' + xL + '" cy="' + yB + '" r="3.5" fill="#6b3fa0"/>' +
+          '<text x="132" y="92" font-size="10.5" fill="#6b3fa0" font-weight="700">slope = k</text>';
+      } else if (idx === 5) {
+        // Second order Rate vs [A]: parabola through origin
+        for (let i = 0; i <= 50; i++) {
+          const u = i / 50;
+          const x = xL + u * (w - 10);
+          const y = yB - (h - 10) * (u * u);
+          path += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+        }
+        extra = '<circle cx="' + xL + '" cy="' + yB + '" r="3.5" fill="#6b3fa0"/>' +
+          '<text x="122" y="108" font-size="10.5" fill="#6b3fa0" font-weight="700">&prop; [A]²</text>';
+      } else if (idx === 7) {
+        // ln[A] vs t: straight line down
+        path = "M" + xL + "," + (yT + 14) + " L" + (xR - 8) + "," + (yB - 12);
+        extra = '<text x="124" y="64" font-size="10.5" fill="#a23b1e" font-weight="700">slope = &minus;k</text>' +
+          '<text x="' + (xL + 5) + '" y="' + (yT + 12) + '" font-size="9.5" fill="#5a6573">ln[A]₀</text>';
+      } else if (idx === 8) {
+        if (!g9AltMode) {
+          // 1/[A] vs t: straight line UP from positive intercept 1/[A]0
+          path = "M" + xL + "," + (yB - 26) + " L" + (xR - 8) + "," + (yT + 12);
+          extra = '<circle cx="' + xL + '" cy="' + (yB - 26) + '" r="3.5" fill="#a23b1e"/>' +
+            '<text x="' + (xL + 6) + '" y="' + (yB - 13) + '" font-size="9.5" fill="#5a6573">1/[A]₀</text>' +
+            '<text x="126" y="84" font-size="10.5" fill="#a23b1e" font-weight="700">slope = +k</text>';
+        } else {
+          // Rate vs [A]^2: straight line UP through (0,0)
+          path = "M" + xL + "," + yB + " L" + (xR - 8) + "," + (yT + 12);
+          extra = '<circle cx="' + xL + '" cy="' + yB + '" r="3.5" fill="#a23b1e"/>' +
+            '<text x="122" y="90" font-size="10.5" fill="#a23b1e" font-weight="700">slope = +k</text>';
+        }
+      }
+
+      const g = NINE_GRAPHS[idx];
+      const xLbl = (idx === 8 && g9AltMode) ? "[A]² / mol² dm⁻⁶" : g.xAxis;
+      const yLbl = (idx === 8 && g9AltMode) ? "Rate / mol dm⁻³ s⁻¹" : g.yAxis;
+
+      return '<svg viewBox="0 0 240 165" style="width:100%;display:block;background:#fbfcfe;border:1px solid #e4e8ef;border-radius:6px" role="img" aria-label="' + g.title + '">' +
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.6"/>' +
+        extra +
+        '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2.7"/>' +
+        '<text x="' + ((xL + xR) / 2) + '" y="154" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1b2430">' + xLbl + '</text>' +
+        '<text x="13" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#1b2430" transform="rotate(-90 13 ' + ((yT + yB) / 2) + ')">' + yLbl + '</text>' +
+      '</svg>';
+    }
+
+    function renderNineMatrix() {
+      const grid = byId("matrix-grid");
+      grid.innerHTML = "";
+      NINE_GRAPHS.forEach(function (g, i) {
+        const card = el("div", "card" + (i < 6 ? " top-purple" : " top-brick"));
+        card.style.cursor = "pointer";
+        if (i === activeGraphIdx) {
+          card.style.outline = "3px solid #6b3fa0";
+        }
+        const displayTitle = (i === 8 && g9AltMode) ? "Graph 9 · Second Order: Rate vs [A]²" : g.title;
+        card.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+            '<span class="badge ' + g.badgeCls + '">' + g.badge + '</span>' +
+            '<span class="mono muted" style="font-size:12px">#' + g.num + '</span>' +
+          '</div>' +
+          '<h4 style="font-size:15px">' + displayTitle + '</h4>' +
+          drawMiniGraphSVG(i) +
+          '<p class="mono" style="font-size:12.5px;color:var(--muted)">' + g.eq + '</p>';
+        card.addEventListener("click", function () {
+          activeGraphIdx = i;
+          renderNineMatrix();
+        });
+        grid.appendChild(card);
+      });
+
+      const cur = NINE_GRAPHS[activeGraphIdx];
+      byId("matrix-inspector").innerHTML =
+        '<div class="callout-title">Selected: ' + cur.title + ' &nbsp;(' + cur.eq + ')</div>' +
+        '<p><strong>Exact shape &amp; intercepts:</strong> ' + cur.shape + ' ' + cur.intercepts + '</p>' +
+        '<p><strong>How to find <i>k</i>:</strong> ' + cur.kRule + '</p>' +
+        '<p><strong>Half-life / scaling check:</strong> ' + cur.halfLife + '</p>' +
+        '<p><strong>Why it looks like this:</strong> ' + cur.why + '</p>';
+    }
+
+    byId("toggle-hl-lines").addEventListener("click", function (ev) {
+      showHalfLife = !showHalfLife;
+      ev.currentTarget.classList.toggle("active", showHalfLife);
+      renderNineMatrix();
+    });
+
+    byId("toggle-g9-mode").addEventListener("click", function (ev) {
+      g9AltMode = !g9AltMode;
+      ev.currentTarget.textContent = g9AltMode
+        ? "Graph 9 view: Rate vs [A]² (switch to 1/[A] vs t)"
+        : "Graph 9 view: 1/[A] vs t (switch to Rate vs [A]²)";
+      renderNineMatrix();
+    });
+
+    renderNineMatrix();
+
+    // Render all 9 explicit reference cards below for reading & clean printing
+    const cardsHost = byId("all-nine-cards");
+    NINE_GRAPHS.forEach(function (g, i) {
+      const c = el("div", "card " + (i < 6 ? "top-purple" : "top-brick"));
+      c.innerHTML =
+        '<div><span class="badge ' + g.badgeCls + '">' + g.badge + '</span></div>' +
+        '<h3>' + g.title + '</h3>' +
+        '<p class="mono" style="font-size:13px;background:var(--panel);padding:5px 8px;border-radius:4px">' + g.eq + '</p>' +
+        '<ul>' +
+          '<li><strong>Shape:</strong> ' + g.shape + '</li>' +
+          '<li><strong>Intercepts:</strong> ' + g.intercepts + '</li>' +
+          '<li><strong>Finding <i>k</i>:</strong> ' + g.kRule + '</li>' +
+          '<li><strong>Half-life / Scaling:</strong> ' + g.halfLife + '</li>' +
+          '<li><strong>Particle reason:</strong> ' + g.why + '</li>' +
+        '</ul>';
+      cardsHost.appendChild(c);
+    });
+
+    // =========================================================================
+    // 3. Quick Check H2
+    // =========================================================================
+    quickCheck(byId("qc-h2"), [
+      {
+        q: "How is a Rate vs [A] graph obtained experimentally from a single continuous run monitoring [A] over time?",
+        o: [
+          "By plotting 1/<i>t</i> directly against time",
+          "By drawing tangents at several concentrations on the [A] vs <i>t</i> curve and plotting each tangent's magnitude (&minus;&Delta;[A]/&Delta;<i>t</i>) against [A]",
+          "By dividing the initial concentration [A]<sub>0</sub> by each timestamp <i>t</i>",
+          "By differentiating the balanced stoichiometric coefficients"
+        ],
+        a: 1,
+        e: "The instantaneous rate at any concentration [A] equals the magnitude of the tangent gradient on [A] vs <i>t</i> at that point. Plotting those gradients against [A] constructs the Rate vs [A] curve."
+      },
+      {
+        q: "Both first-order and second-order reactions produce downward-sloping curves on a concentration–time ([A] vs <i>t</i>) graph. How can you distinguish them directly on that graph?",
+        o: [
+          "First order touches the x-axis whereas second order does not",
+          "Measure at least two successive half-lives (<i>t</i><sub>1/2</sub>): first order has constant <i>t</i><sub>1/2</sub>, whereas second order has doubling <i>t</i><sub>1/2</sub>",
+          "First order starts at the origin (0, 0) whereas second order starts at [A]<sub>0</sub>",
+          "They cannot be distinguished without knowing Δ<i>H</i>"
+        ],
+        a: 1,
+        e: "Constant successive half-lives (0.80 &rarr; 0.40 &rarr; 0.20 mol dm<sup>&minus;3</sup> taking equal time intervals) uniquely identify a first-order decay curve."
+      },
+      {
+        q: "Which pair of graphs BOTH represent a zero-order reactant?",
+        o: [
+          "[A] vs <i>t</i> is horizontal; Rate vs [A] slopes downwards",
+          "[A] vs <i>t</i> is a straight line with negative gradient; Rate vs [A] is a horizontal line at Rate = <i>k</i>",
+          "[A] vs <i>t</i> is a curve with constant <i>t</i><sub>1/2</sub>; Rate vs [A] is a straight line through (0, 0)",
+          "[A] vs <i>t</i> is a straight line through (0, 0); Rate vs [A] is an upward parabola"
+        ],
+        a: 1,
+        e: "For zero order, Rate = <i>k</i> is constant (horizontal Rate vs [A] line), meaning [A] falls by the same amount every second (straight downward line on [A] vs <i>t</i> with slope &minus;<i>k</i>)."
+      },
+      {
+        q: "A plot of Rate (y-axis) against [X] (x-axis) is a straight line passing through the origin with gradient 0.045 s<sup>&minus;1</sup>. What are the order with respect to X and the value of <i>k</i> (assuming X is the only reactant)?",
+        o: [
+          "Zero order; <i>k</i> = 0.045 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
+          "First order; <i>k</i> = 0.045 s<sup>&minus;1</sup>",
+          "Second order; <i>k</i> = 0.045 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>",
+          "First order; <i>k</i> = &minus;0.045 s<sup>&minus;1</sup>"
+        ],
+        a: 1,
+        e: "For first order, Rate = <i>k</i>[X] has the form <i>y = mx</i>: a straight line through (0, 0) whose gradient equals <i>k</i> = 0.045 s<sup>&minus;1</sup>."
+      },
+      {
+        q: "In an IB Chemistry IA kinetics investigation, a student plots ln[A] against <i>t</i> and gets a curve, then plots 1/[A] against <i>t</i> and gets a straight line with positive gradient +0.12 dm<sup>3</sup> mol<sup>&minus;1</sup> s<sup>&minus;1</sup>. What can the student conclude?",
+        o: [
+          "First order with <i>k</i> = 0.12 s<sup>&minus;1</sup>",
+          "Zero order with <i>k</i> = 0.12 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
+          "Second order with <i>k</i> = 0.12 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>",
+          "Second order with <i>k</i> = &minus;0.12 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>"
+        ],
+        a: 2,
+        e: "Because 1/[A] = <i>kt</i> + 1/[A]<sub>0</sub> is linear with positive slope +<i>k</i>, a straight line on 1/[A] vs <i>t</i> confirms second order and gives <i>k</i> = 0.12 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>."
+      },
+      {
+        q: "What is a common student error when sketching a second-order Rate vs [A] graph in Paper 2?",
+        o: [
+          "Starting the curve above (0, 0) on the y-axis or drawing a straight line instead of a curve with zero initial gradient at (0, 0)",
+          "Labelling the x-axis as [A] / mol dm<sup>&minus;3</sup>",
+          "Drawing the curve concave upwards",
+          "Showing Rate increasing as [A] increases"
+        ],
+        a: 0,
+        e: "Since Rate = <i>k</i>[A]<sup>2</sup>, when [A] = 0 the rate must be strictly zero, and the curve starts flat at (0, 0) before curving upwards ever more steeply."
+      },
+      {
+        q: "How can a curved second-order Rate vs [A] graph be replotted using rate and concentration data alone to produce a straight line through the origin of gradient <i>k</i>?",
+        o: [
+          "Plot Rate against [A]<sup>2</sup>",
+          "Plot Rate against 1/<i>t</i>",
+          "Plot [A] against <i>t</i>",
+          "Plot Rate<sup>2</sup> against [A]"
+        ],
+        a: 0,
+        e: "Since Rate = <i>k</i>([A]<sup>2</sup>), letting <i>y</i> = Rate and <i>x</i> = [A]<sup>2</sup> gives <i>y = kx</i>, a straight line through (0, 0) with gradient <i>k</i>."
+      }
+    ], { title: "Quick check · H2 Raw Data & All 9 Order Graphs", hl: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H1 · Rate Equations &amp; Orders · Grade 12 Kinetics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div class="wrap" data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H1</span>
+          <span class="s"><i>k</i>[A]<sup><i>m</i></sup></span>
+          <span class="n">R2.2.9–10</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Only</span> Reactivity 2.2.9 &amp; 2.2.10</p>
+          <h1>The Rate Law: Orders &amp; How to Write a Rate Equation</h1>
+          <p class="lead">A balanced chemical equation tells you reacting mole ratios from start to finish, but it tells you nothing about how fast the reaction runs. Only an experimentally determined <strong>rate equation</strong> (rate law) links reaction rate mathematically to reactant concentrations.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#anatomy">1. Anatomy of the rate law</a>
+            <a href="#stoich-myth">2. Why stoichiometry fails</a>
+            <a href="#writing-rules">3. Six rules for writing rate equations</a>
+            <a href="#scaler-bench">4. Interactive concentration scaler</a>
+            <a href="#builder-bench">5. Notation checker</a>
+            <a href="#check">6. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="anatomy">
+      <div class="wrap">
+        <p class="sec-label hl">1 · Core Definition</p>
+        <h2>What Is a Rate Equation (Rate Law)?</h2>
+        <div class="prose">
+          <p>For a general reaction involving reactants A and B, the <strong>rate equation</strong> (also called the <strong>rate expression</strong> or <strong>rate law</strong>) takes the form:</p>
+        </div>
+
+        <div class="formula-box hl">
+          Rate = <i>k</i> [A]<sup><i>m</i></sup> [B]<sup><i>n</i></sup>
+          <span class="formula-sub">Overall order of reaction = <i>m</i> + <i>n</i> &nbsp;&middot;&nbsp; In IB Chemistry, only integer orders (0, 1, 2) are assessed per reactant.</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Every symbol explained</h3>
+            <ul>
+              <li><strong>Rate:</strong> instantaneous speed of reaction, always positive, measured in <span class="mono">mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span>.</li>
+              <li><strong><i>k</i> (lowercase!):</strong> the <strong>rate constant</strong>. Fixed at a fixed temperature (and fixed catalyst), regardless of how much [A] or [B] you add.</li>
+              <li><strong>[A], [B]:</strong> molar concentrations of species A and B in <span class="mono">mol dm<sup>&minus;3</sup></span>. Square brackets are compulsory.</li>
+              <li><strong><i>m</i>, <i>n</i>:</strong> the <strong>order of reaction with respect to A</strong> and <strong>with respect to B</strong>. Found strictly by experiment.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>What integer orders 0, 1, and 2 mean</h3>
+            <ul>
+              <li><strong>Zero order (<i>m</i> = 0):</strong> <span class="mono">[A]<sup>0</sup> = 1</span>. Changing [A] has <strong>no effect</strong> on rate. Double [A] &rarr; rate &times; 2<sup>0</sup> = <strong>&times;1</strong> (unchanged).</li>
+              <li><strong>First order (<i>m</i> = 1):</strong> <span class="mono">Rate &prop; [A]<sup>1</sup></span>. Rate scales in direct proportion. Double [A] &rarr; rate &times; 2<sup>1</sup> = <strong>&times;2</strong>; triple [A] &rarr; <strong>&times;3</strong>.</li>
+              <li><strong>Second order (<i>m</i> = 2):</strong> <span class="mono">Rate &prop; [A]<sup>2</sup></span>. Rate scales with the square of concentration. Double [A] &rarr; rate &times; 2<sup>2</sup> = <strong>&times;4</strong>; triple [A] &rarr; <strong>&times;9</strong>; halve [A] &rarr; <strong>&times;&frac14;</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="stoich-myth">
+      <div class="wrap">
+        <p class="sec-label hl">2 · Crucial Principle (R2.2.9)</p>
+        <h2>Why You Can Never Read Orders from the Balanced Equation</h2>
+        <div class="prose">
+          <p>The stoichiometric coefficients in an overall balanced equation count total moles consumed across <em>all</em> steps combined. The rate equation, by contrast, counts only the particles colliding up to and including the slowest elementary step (Lesson H4). Compare the balanced equation and the actual measured rate law for these four real reactions:</p>
+        </div>
+
+        <div class="scroll-x">
+          <table class="data hl-table">
+            <thead>
+              <tr>
+                <th>Overall Balanced Equation</th>
+                <th>Experimental Rate Equation</th>
+                <th>Overall Order</th>
+                <th>What Would Happen If You Guessed from Stoichiometry?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2N<sub>2</sub>O<sub>5</sub>(g) &rarr; 4NO<sub>2</sub>(g) + O<sub>2</sub>(g)</td>
+                <td class="mono"><strong>Rate = k[N<sub>2</sub>O<sub>5</sub>]</strong></td>
+                <td>1st order (1)</td>
+                <td>Coefficient is <strong>2</strong>, yet the reaction is <strong>first order</strong> in N<sub>2</sub>O<sub>5</sub>.</td>
+              </tr>
+              <tr>
+                <td>NO<sub>2</sub>(g) + CO(g) &rarr; NO(g) + CO<sub>2</sub>(g) &nbsp;(below 225 &deg;C)</td>
+                <td class="mono"><strong>Rate = k[NO<sub>2</sub>]<sup>2</sup></strong></td>
+                <td>2nd order (2 + 0 = 2)</td>
+                <td>CO is a main reactant in the equation, yet it is <strong>zero order</strong> (absent from the rate law), while NO<sub>2</sub> has coefficient 1 yet order <strong>2</strong>.</td>
+              </tr>
+              <tr>
+                <td>BrO<sub>3</sub><sup>&minus;</sup>(aq) + 5Br<sup>&minus;</sup>(aq) + 6H<sup>+</sup>(aq) &rarr; 3Br<sub>2</sub>(aq) + 3H<sub>2</sub>O(l)</td>
+                <td class="mono"><strong>Rate = k[BrO<sub>3</sub><sup>&minus;</sup>][Br<sup>&minus;</sup>][H<sup>+</sup>]<sup>2</sup></strong></td>
+                <td>4th order (1 + 1 + 2 = 4)</td>
+                <td>Coefficients are 1, 5, and 6 (sum 12!), whereas the experimental orders are 1, 1, and 2.</td>
+              </tr>
+              <tr>
+                <td>CH<sub>3</sub>COCH<sub>3</sub>(aq) + I<sub>2</sub>(aq) &rarr; CH<sub>3</sub>COCH<sub>2</sub>I(aq) + H<sup>+</sup>(aq) + I<sup>&minus;</sup>(aq) &nbsp;(H<sup>+</sup> catalyst)</td>
+                <td class="mono"><strong>Rate = k[CH<sub>3</sub>COCH<sub>3</sub>][H<sup>+</sup>]</strong></td>
+                <td>2nd order (1 + 1 = 2)</td>
+                <td>Reactant I<sub>2</sub> is <strong>zero order</strong> (omitted!), while the acid catalyst <strong>H<sup>+</sup></strong> appears as first order because it participates in the slow step.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap wide">
+          <div class="callout-title">Examiner Warning</div>
+          <p>Only when an equation represents a <strong>single elementary step</strong> (one collision event, Lesson H4) do its coefficients match its orders. For an overall chemical equation, assuming coefficients equal orders scores zero every time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="writing-rules">
+      <div class="wrap">
+        <p class="sec-label hl">3 · Exam Technique</p>
+        <h2>How to Write a Rate Equation Properly (Six Non-Negotiable Rules)</h2>
+
+        <div class="steps">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Start with "Rate = <i>k</i> ..." using lowercase <i>k</i></h4>
+              <p>Always include <span class="mono">Rate =</span> and lowercase <span class="mono"><i>k</i></span>. Writing <span class="mono">[A][B]<sup>2</sup></span> without <span class="mono"><i>k</i></span> or writing uppercase <span class="mono"><i>K</i></span> (which means equilibrium constant in IB Chemistry) loses the mark.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Use square brackets <span class="mono">[ ]</span> around exact chemical formulas (including ion charges)</h4>
+              <p>Square brackets specifically denote molar concentration (<span class="mono">mol dm<sup>&minus;3</sup></span>). Never use round parentheses like <span class="mono">(Br<sup>&minus;</sup>)</span>, and never drop ionic charges: write <span class="mono">[OH<sup>&minus;</sup>]</span>, not <span class="mono">[OH]</span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Leave out zero-order species completely</h4>
+              <p>Because <span class="mono">[X]<sup>0</sup> = 1</span>, clean IB form omits zero-order reactants: write <span class="mono">Rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup></span> rather than leaving <span class="mono">[CO]<sup>0</sup></span> in your final answer (unless a question specifically asks for powers of all listed species).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Omit the superscript "1" for first-order species</h4>
+              <p>Just like algebra, <span class="mono">[A]<sup>1</sup></span> is written simply as <span class="mono">[A]</span>. Write explicit superscripts for orders 2 or higher, placed <em>outside</em> the closing square bracket: <span class="mono">[NO]<sup>2</sup></span>, never <span class="mono">[NO<sup>2</sup>]</span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">5</div>
+            <div>
+              <h4>Catalysts (and occasionally products) CAN appear in a rate equation</h4>
+              <p>If a homogeneous catalyst such as <span class="mono">H<sup>+</sup>(aq)</span> takes part in or before the rate-determining step, its concentration affects the rate and belongs in the rate equation.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">6</div>
+            <div>
+              <h4>Reaction intermediates NEVER appear in a final rate equation</h4>
+              <p>An intermediate is made and consumed mid-reaction; you cannot measure or set its starting concentration in a bottle. If a slow step contains an intermediate, you must substitute it out in terms of genuine reactants (covered step by step in Lesson H4).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="scaler-bench">
+      <div class="wrap">
+        <p class="sec-label hl">4 · Interactive Workbench</p>
+        <h2>Concentration Multiplier &amp; Combined-Changes Explorer</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Rate Scaler</span>
+              <h3>Test single or simultaneous concentration changes on Rate = <i>k</i>[A]<sup><i>m</i></sup>[B]<sup><i>n</i></sup></h3>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" data-preset="cancel">Preset: &times;2 and &times;&frac12; cancel</button>
+              <button class="btn" type="button" data-preset="trap">Preset: 2nd-order halve trap</button>
+              <button class="btn" type="button" data-preset="zero">Preset: zero-order decoy</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Choose reaction orders</h4>
+              <label style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+                <span>Order wrt A (<i>m</i>):</span>
+                <select id="ord-a">
+                  <option value="0">0 (zero order)</option>
+                  <option value="1" selected>1 (first order)</option>
+                  <option value="2">2 (second order)</option>
+                </select>
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+                <span>Order wrt B (<i>n</i>):</span>
+                <select id="ord-b">
+                  <option value="0">0 (zero order)</option>
+                  <option value="1">1 (first order)</option>
+                  <option value="2" selected>2 (second order)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="card">
+              <h4>Change starting concentrations (at constant <i>T</i>)</h4>
+              <label style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+                <span>Scale [A] by:</span>
+                <select id="fac-a">
+                  <option value="0.5">&times; 0.5 (halved)</option>
+                  <option value="1" selected>&times; 1 (unchanged)</option>
+                  <option value="2">&times; 2 (doubled)</option>
+                  <option value="3">&times; 3 (tripled)</option>
+                  <option value="4">&times; 4 (quadrupled)</option>
+                </select>
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+                <span>Scale [B] by:</span>
+                <select id="fac-b">
+                  <option value="0.5">&times; 0.5 (halved)</option>
+                  <option value="1">&times; 1 (unchanged)</option>
+                  <option value="2" selected>&times; 2 (doubled)</option>
+                  <option value="3">&times; 3 (tripled)</option>
+                  <option value="4">&times; 4 (quadrupled)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><div class="k">Written Rate Equation</div><div class="v" id="sc-eq">Rate = k[A][B]²</div></div>
+            <div class="stat"><div class="k">Overall Order</div><div class="v" id="sc-ov">3 (third order)</div></div>
+            <div class="stat"><div class="k">Rate Multiplier</div><div class="v" id="sc-mult" style="color:var(--purple)">&times; 4</div></div>
+            <div class="stat"><div class="k">Effect on k (constant T)</div><div class="v">Unchanged (&times; 1)</div></div>
+          </div>
+
+          <div class="eq-block" id="sc-work"></div>
+
+          <svg id="sc-svg" viewBox="0 0 700 130" style="width:100%;max-width:700px;display:block" role="img" aria-label="Comparison bar chart of original rate versus new rate"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="builder-bench">
+      <div class="wrap">
+        <p class="sec-label hl">5 · Notation Practice</p>
+        <h2>Write the Rate Equation: Spot &amp; Fix Common IB Errors</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Notation Validator</span>
+              <h3 id="nb-prompt-title">Scenario 1 of 4</h3>
+            </div>
+            <div class="btn-row" id="nb-tabs"></div>
+          </div>
+
+          <p id="nb-desc" style="font-size:16px;font-weight:600"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <label for="nb-input" class="mono" style="font-weight:700">Your answer:</label>
+            <input id="nb-input" type="text" style="flex:1;min-width:240px;font-family:var(--f-mono)" placeholder="e.g. Rate = k[NO2]^2" autocomplete="off" spellcheck="false">
+            <button class="btn primary" type="button" id="nb-check">Check notation</button>
+            <button class="btn" type="button" id="nb-show">Show model format</button>
+          </div>
+          <p class="muted" style="font-size:13.5px">Tip: type powers with <span class="mono">^</span> (for example <span class="mono">Rate = k[NO]^2[O2]</span>) and ion charges inside the brackets (for example <span class="mono">[OH-]</span> or <span class="mono">[H+]</span>).</p>
+          <div id="nb-feedback" class="callout wide" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">6 · Self-Test</p>
+        <h2>Lesson H1 Quick Check</h2>
+        <div id="qc-h1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h1-rate-law.html");
+
+    // ---------- Concentration Scaler ----------
+    const ordA = byId("ord-a");
+    const ordB = byId("ord-b");
+    const facA = byId("fac-a");
+    const facB = byId("fac-b");
+
+    function formatRateEqHTML(m, n) {
+      if (m === 0 && n === 0) return "Rate = <i>k</i>";
+      let s = "Rate = <i>k</i>";
+      if (m > 0) s += "[A]" + (m > 1 ? "<sup>" + m + "</sup>" : "");
+      if (n > 0) s += "[B]" + (n > 1 ? "<sup>" + n + "</sup>" : "");
+      return s;
+    }
+
+    const ORD_WORDS = ["0 (zero)", "1 (first)", "2 (second)", "3 (third)", "4 (fourth)"];
+
+    function updateScaler() {
+      const m = Number(ordA.value);
+      const n = Number(ordB.value);
+      const fa = Number(facA.value);
+      const fb = Number(facB.value);
+      const partA = Math.pow(fa, m);
+      const partB = Math.pow(fb, n);
+      const mult = partA * partB;
+
+      byId("sc-eq").innerHTML = formatRateEqHTML(m, n);
+      byId("sc-ov").textContent = ORD_WORDS[m + n] + " order";
+      byId("sc-mult").innerHTML = "&times; " + Number(mult.toPrecision(4));
+
+      byId("sc-work").innerHTML =
+        "New Rate / Old Rate = ([A]<sub>new</sub> / [A]<sub>old</sub>)<sup>" + m + "</sup> &times; ([B]<sub>new</sub> / [B]<sub>old</sub>)<sup>" + n + "</sup>" +
+        " = (" + fa + ")<sup>" + m + "</sup> &times; (" + fb + ")<sup>" + n + "</sup>" +
+        " = " + Number(partA.toPrecision(4)) + " &times; " + Number(partB.toPrecision(4)) +
+        " = <strong>&times;" + Number(mult.toPrecision(4)) + "</strong>";
+
+      const maxVal = Math.max(1, mult);
+      const wOld = Math.max(18, Math.round((1 / maxVal) * 440));
+      const wNew = Math.max(18, Math.round((mult / maxVal) * 440));
+
+      byId("sc-svg").innerHTML =
+        '<text x="12" y="42" font-size="14" font-weight="600" fill="#1b2430">Original rate</text>' +
+        '<rect x="135" y="24" width="' + wOld + '" height="26" rx="4" fill="#5a6573"/>' +
+        '<text x="' + (145 + wOld) + '" y="42" font-size="13.5" font-weight="700" fill="#5a6573">1.00 &times; Rate₀</text>' +
+        '<text x="12" y="92" font-size="14" font-weight="600" fill="#1b2430">New rate</text>' +
+        '<rect x="135" y="74" width="' + wNew + '" height="26" rx="4" fill="#6b3fa0"/>' +
+        '<text x="' + (145 + wNew) + '" y="92" font-size="13.5" font-weight="700" fill="#6b3fa0">' + Number(mult.toPrecision(4)) + ' &times; Rate₀</text>';
+    }
+
+    [ordA, ordB, facA, facB].forEach(function (s) { s.addEventListener("change", updateScaler); });
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const p = btn.dataset.preset;
+        if (p === "cancel") { ordA.value = "1"; ordB.value = "1"; facA.value = "2"; facB.value = "0.5"; }
+        if (p === "trap")   { ordA.value = "1"; ordB.value = "2"; facA.value = "2"; facB.value = "0.5"; }
+        if (p === "zero")   { ordA.value = "0"; ordB.value = "2"; facA.value = "4"; facB.value = "1"; }
+        updateScaler();
+      });
+    });
+    updateScaler();
+
+    // ---------- Notation Validator ----------
+    const NB_CASES = [
+      {
+        label: "1. Zero-order reactant",
+        desc: "Reaction: NO₂(g) + CO(g) → NO(g) + CO₂(g). Experiments show the reaction is second order with respect to NO₂ and zero order with respect to CO.",
+        model: "Rate = k[NO2]^2",
+        validNorms: ["rate=k[no2]^2"],
+        speciesCheck: function (raw) {
+          if (/K\[/.test(raw) || /=\s*K/.test(raw)) return "Use lowercase k for the rate constant. Uppercase K denotes the equilibrium constant.";
+          if (/\(/.test(raw)) return "Use square brackets [NO2], never round parentheses (NO2), to denote molar concentration.";
+          if (/co/i.test(raw)) return "CO is zero order ([CO]^0 = 1), so omit [CO] completely from the written rate equation.";
+          if (/\[no2\^2\]/i.test(raw)) return "Place the exponent outside the closing square bracket: [NO2]^2, not [NO2^2].";
+          return null;
+        }
+      },
+      {
+        label: "2. Ionic charges",
+        desc: "Reaction: (CH₃)₃CBr + OH⁻ → (CH₃)₃COH + Br⁻. Suppose a reaction is first order in RBr and second order in OH⁻.",
+        model: "Rate = k[RBr][OH-]^2",
+        validNorms: ["rate=k[rbr][oh-]^2", "rate=k[oh-]^2[rbr]", "rate=k[(ch3)3cbr][oh-]^2"],
+        speciesCheck: function (raw) {
+          if (/K/.test(raw.split("=")[1] || "")) return "Check capitalisation: write lowercase k for the rate constant.";
+          if (/\[oh\]/i.test(raw)) return "Never drop ionic charges inside concentration brackets: write [OH-], not [OH].";
+          if (/\^1\b/.test(raw)) return "Omit the superscript 1 on first-order species: write [RBr] rather than [RBr]^1.";
+          return null;
+        }
+      },
+      {
+        label: "3. Acid-catalysed iodination",
+        desc: "Reaction: CH₃COCH₃ + I₂ → CH₃COCH₂I + HI (catalysed by H⁺). Data show first order in CH₃COCH₃, zero order in I₂, and first order in H⁺.",
+        model: "Rate = k[CH3COCH3][H+]",
+        validNorms: ["rate=k[ch3coch3][h+]", "rate=k[h+][ch3coch3]"],
+        speciesCheck: function (raw) {
+          if (/i2/i.test(raw)) return "I₂ is zero order, so omit [I2] from the rate equation.";
+          if (!/h\+/i.test(raw)) return "Include [H+]! Even though H⁺ is a catalyst, it is first order experimentally and belongs in the rate equation.";
+          if (/\[h\]/i.test(raw)) return "Include the positive charge on the hydrogen ion: [H+].";
+          return null;
+        }
+      },
+      {
+        label: "4. Zero order overall",
+        desc: "Decomposition of NH₃(g) on a saturated hot tungsten surface: 2NH₃(g) → N₂(g) + 3H₂(g). Experiments show the reaction is zero order with respect to NH₃.",
+        model: "Rate = k",
+        validNorms: ["rate=k"],
+        speciesCheck: function (raw) {
+          if (/nh3/i.test(raw)) return "Because NH₃ is zero order ([NH3]^0 = 1), simplify all the way to Rate = k.";
+          if (/=\s*K\s*$/.test(raw)) return "Use lowercase k, not uppercase K.";
+          return null;
+        }
+      }
+    ];
+
+    let nbIdx = 0;
+    const nbTabs = byId("nb-tabs");
+    const nbInput = byId("nb-input");
+    const nbFb = byId("nb-feedback");
+
+    function loadNbCase(i) {
+      nbIdx = i;
+      byId("nb-prompt-title").textContent = "Scenario " + (i + 1) + " of " + NB_CASES.length;
+      byId("nb-desc").textContent = NB_CASES[i].desc;
+      nbInput.value = "";
+      nbFb.hidden = true;
+      Array.prototype.forEach.call(nbTabs.children, function (b, bi) {
+        b.classList.toggle("active", bi === i);
+      });
+    }
+
+    NB_CASES.forEach(function (c, i) {
+      const b = el("button", "btn hl-btn" + (i === 0 ? " active" : ""), c.label);
+      b.type = "button";
+      b.addEventListener("click", function () { loadNbCase(i); });
+      nbTabs.appendChild(b);
+    });
+    loadNbCase(0);
+
+    byId("nb-check").addEventListener("click", function () {
+      const raw = nbInput.value.trim();
+      const c = NB_CASES[nbIdx];
+      nbFb.hidden = false;
+      if (!raw) {
+        nbFb.className = "callout warn wide";
+        nbFb.innerHTML = '<div class="callout-title">Empty input</div><p>Type a full rate equation starting with <span class="mono">Rate = k...</span></p>';
+        return;
+      }
+      if (!/^rate\s*=/i.test(raw)) {
+        nbFb.className = "callout trap wide";
+        nbFb.innerHTML = '<div class="callout-title">Missing left-hand side</div><p>Always write a complete equation starting with <span class="mono">Rate = ...</span>, not just an expression.</p>';
+        return;
+      }
+      const specificErr = c.speciesCheck(raw);
+      if (specificErr) {
+        nbFb.className = "callout trap wide";
+        nbFb.innerHTML = '<div class="callout-title">Markscheme Trap Caught</div><p>' + specificErr + '</p>';
+        return;
+      }
+      const norm = raw.replace(/\s+/g, "").replace(/²/g, "^2").replace(/³/g, "^3").replace(/−/g, "-").toLowerCase();
+      if (c.validNorms.indexOf(norm) !== -1) {
+        nbFb.className = "callout good wide";
+        nbFb.innerHTML = '<div class="callout-title">Full Marks</div><p>Clean IB notation: <span class="mono">' + c.model + '</span>.</p>';
+      } else {
+        nbFb.className = "callout warn wide";
+        nbFb.innerHTML = '<div class="callout-title">Check formulas or exponents</div><p>Compare your answer carefully against the expected form: <span class="mono">' + c.model + '</span>.</p>';
+      }
+    });
+
+    byId("nb-show").addEventListener("click", function () {
+      nbInput.value = NB_CASES[nbIdx].model;
+      nbFb.hidden = false;
+      nbFb.className = "callout hl wide";
+      nbFb.innerHTML = '<div class="callout-title">Model Answer</div><p><span class="mono">' + NB_CASES[nbIdx].model + '</span></p>';
+    });
+
+    // ---------- Quick Check H1 ----------
+    quickCheck(byId("qc-h1"), [
+      {
+        q: "For the reaction 2NO(g) + Cl<sub>2</sub>(g) &rarr; 2NOCl(g), which statement about the rate equation is definitely true before any kinetic experiment is carried out?",
+        o: [
+          "Rate = <i>k</i>[NO]<sup>2</sup>[Cl<sub>2</sub>]",
+          "The orders with respect to NO and Cl<sub>2</sub> cannot be deduced from the balanced equation alone",
+          "The overall order must equal 3 because 2 + 1 = 3",
+          "NOCl must appear in the denominator of the rate equation"
+        ],
+        a: 1,
+        e: "Orders of reaction depend on the reaction mechanism and can only be determined experimentally (R2.2.9), never assumed from stoichiometric coefficients."
+      },
+      {
+        q: "A reaction obeys the rate equation Rate = <i>k</i>[X][Y]<sup>2</sup>. At constant temperature, [X] is tripled and [Y] is halved. By what factor does the initial rate change?",
+        o: [
+          "&times; 0.75 (three-quarters of original rate)",
+          "&times; 1.5",
+          "&times; 3.0",
+          "&times; 6.0"
+        ],
+        a: 0,
+        e: "Factor = (3)<sup>1</sup> &times; (0.5)<sup>2</sup> = 3 &times; 0.25 = 0.75. Notice that halving a second-order reactant reduces the rate by a factor of four."
+      },
+      {
+        q: "A reaction has Rate = <i>k</i>[A]<sup>2</sup>[B]<sup>0</sup>. How should this rate equation be written, and what happens to the rate constant <i>k</i> when [A] is doubled at constant temperature?",
+        o: [
+          "Rate = <i>k</i>[A]<sup>2</sup>; <i>k</i> quadruples",
+          "Rate = <i>k</i>[A]<sup>2</sup>; <i>k</i> remains unchanged",
+          "Rate = <i>K</i>(A)<sup>2</sup>; <i>k</i> remains unchanged",
+          "Rate = <i>k</i>[A]<sup>2</sup>[B]; <i>k</i> doubles"
+        ],
+        a: 1,
+        e: "[B]<sup>0</sup> = 1 so [B] is omitted. Doubling [A] quadruples the <em>rate</em>, while the rate constant <i>k</i> only changes if temperature changes or a catalyst is added."
+      },
+      {
+        q: "In a reaction performed in a gas vessel of volume <i>V</i>, the rate equation is Rate = <i>k</i>[P][Q]<sup>2</sup>. If the volume of the container is halved at constant temperature, how does the rate change?",
+        o: [
+          "Rate increases by a factor of 2",
+          "Rate increases by a factor of 4",
+          "Rate increases by a factor of 8",
+          "Rate decreases by a factor of 8"
+        ],
+        a: 2,
+        e: "Since <i>c = n/V</i>, halving the container volume doubles the concentration of <em>every</em> gas: [P] &times; 2 and [Q] &times; 2. Therefore Rate changes by (2)<sup>1</sup> &times; (2)<sup>2</sup> = 2 &times; 4 = &times;8."
+      },
+      {
+        q: "Which type of chemical species can NEVER appear in the final experimental rate equation of a reaction?",
+        o: [
+          "A reactant with stoichiometric coefficient 1",
+          "A homogeneous catalyst such as H<sup>+</sup>(aq)",
+          "A short-lived reaction intermediate formed in Step 1 and consumed in Step 2",
+          "An aqueous ion carrying a negative charge"
+        ],
+        a: 2,
+        e: "Reaction intermediates never appear in the overall equation or the final rate law; catalysts and reactants can appear if they act in or before the rate-determining step."
+      },
+      {
+        q: "For Rate = <i>k</i>[BrO<sub>3</sub><sup>&minus;</sup>][Br<sup>&minus;</sup>][H<sup>+</sup>]<sup>2</sup>, what are the order with respect to H<sup>+</sup> and the overall order of reaction?",
+        o: [
+          "Order wrt H<sup>+</sup> = 6; overall order = 12",
+          "Order wrt H<sup>+</sup> = 2; overall order = 4",
+          "Order wrt H<sup>+</sup> = 2; overall order = 3",
+          "Order wrt H<sup>+</sup> = 1; overall order = 4"
+        ],
+        a: 1,
+        e: "Read the exponents in the rate equation: 1 (for BrO<sub>3</sub><sup>&minus;</sup>) + 1 (for Br<sup>&minus;</sup>) + 2 (for H<sup>+</sup>) = overall order 4."
+      }
+    ], { title: "Quick check · H1 Rate Equations & Orders", hl: true });
+  </script>
+</body>
+</html>

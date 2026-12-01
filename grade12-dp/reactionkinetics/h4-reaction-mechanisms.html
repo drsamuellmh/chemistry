@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H4 · Reaction Mechanisms, RDS &amp; Intermediates · Grade 12 Kinetics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div class="wrap" data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H4</span>
+          <span class="s">RDS</span>
+          <span class="n">R2.2.6–8</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Priority Deep Dive</span> Reactivity 2.2.6, 2.2.7 &amp; 2.2.8 (+ R3.4 Link)</p>
+          <h1>Reaction Mechanisms: Elementary Steps, RDS &amp; Eliminating Intermediates</h1>
+          <p class="lead">Reaction mechanisms are the single biggest mark-loser in HL kinetics because students mix up intermediates, catalysts, and transition states, or stop halfway when the slow step is Step 2. This guide breaks every mechanism question into mechanical, error-proof steps.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#molecularity">1. Elementary steps &amp; molecularity</a>
+            <a href="#species-spotter">2. Intermediate vs catalyst vs transition state</a>
+            <a href="#two-rules">3. The two golden rules + Case A vs Case B</a>
+            <a href="#mech-bench">4. Interactive 6-mechanism stepper</a>
+            <a href="#examiner-bench">5. Be the examiner: evaluate mechanisms</a>
+            <a href="#profile-bench">6. Multi-step energy profiles</a>
+            <a href="#check">7. Quick check (8 questions)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="molecularity">
+      <div class="wrap">
+        <p class="sec-label hl">1 · Why Reactions Happen in Steps (R2.2.6 &amp; R2.2.8)</p>
+        <h2>Elementary Steps &amp; Molecularity</h2>
+        <div class="prose">
+          <p>Look at <span class="mono">BrO<sub>3</sub><sup>&minus;</sup> + 5Br<sup>&minus;</sup> + 6H<sup>+</sup> &rarr; 3Br<sub>2</sub> + 3H<sub>2</sub>O</span>. For twelve ions to crash into the exact same point in space at the exact same picosecond with the right geometry is statistically impossible. Instead, reactions proceed as a sequence of simple one-collision or bond-breaking events called <strong>elementary steps</strong>. That sequence is the <strong>reaction mechanism</strong>.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card top-purple">
+            <h3>Unimolecular (1 particle)</h3>
+            <p class="mono">A &rarr; products</p>
+            <p>A single molecule or ion breaks apart or rearranges on its own (for example <span class="mono">(CH<sub>3</sub>)<sub>3</sub>CBr &rarr; (CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + Br<sup>&minus;</sup></span> in S<sub>N</sub>1). Elementary rate law: <span class="mono">rate = k[A]</span>.</p>
+          </div>
+          <div class="card top-purple">
+            <h3>Bimolecular (2 particles)</h3>
+            <p class="mono">A + B &rarr; products &nbsp;or&nbsp; 2A &rarr; products</p>
+            <p>Two reactant particles collide in one elementary event (for example <span class="mono">CH<sub>3</sub>CH<sub>2</sub>Br + OH<sup>&minus;</sup></span> in S<sub>N</sub>2). Elementary rate law: <span class="mono">rate = k[A][B]</span> or <span class="mono">k[A]<sup>2</sup></span>.</p>
+          </div>
+          <div class="card top-brick">
+            <h3>Termolecular (3 particles: very rare!)</h3>
+            <p class="mono">A + B + C &rarr; products</p>
+            <p>Simultaneous three-body collisions are exceedingly rare. When an overall reaction is 3rd order (like <span class="mono">Rate = k[NO]<sup>2</sup>[O<sub>2</sub>]</span>), it almost always occurs via <strong>two sequential bimolecular steps</strong> rather than one 3-particle collision!</p>
+          </div>
+        </div>
+
+        <div class="callout hl wide">
+          <div class="callout-title">Key Distinction: Order vs Molecularity</div>
+          <p><strong>Order</strong> is an <em>experimental</em> quantity applying to the overall rate law. <strong>Molecularity</strong> is a <em>theoretical</em> count of reacting particles in <strong>one single elementary step</strong>. Because an elementary step is a single collision event, <strong>you ARE allowed to read exponents directly from the coefficients of an elementary step</strong> (never from an overall equation!).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="species-spotter">
+      <div class="wrap">
+        <p class="sec-label hl">2 · Stop Mixing These Three Up!</p>
+        <h2>Reaction Intermediate vs Catalyst vs Transition State</h2>
+        <div class="prose">
+          <p>Both intermediates and homogeneous catalysts cancel out when you add elementary steps together. Use the <strong>"Where Does It Appear First?" Rule</strong> so you never confuse them again:</p>
+        </div>
+
+        <div class="scroll-x">
+          <table class="data hl-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Reaction Intermediate</th>
+                <th>Homogeneous Catalyst</th>
+                <th>Transition State (Activated Complex)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>How to spot it in the steps</strong></td>
+                <td>Appears <strong>first on the RIGHT</strong> (formed in an early step), then <strong>consumed on the LEFT</strong> of a later step.</td>
+                <td>Appears <strong>first on the LEFT</strong> (consumed in an early step), then <strong>regenerated on the RIGHT</strong> of a later step.</td>
+                <td>Not written as a separate step product; exists fleetingly at the instant bonds are half-broken and half-formed (<span class="mono">[X&middot;&middot;&middot;Y&middot;&middot;&middot;Z]<sup>&ddagger;</sup></span>).</td>
+              </tr>
+              <tr>
+                <td><strong>Position on energy profile</strong></td>
+                <td>Local <strong>minimum (valley / dip)</strong> between two activation peaks.</td>
+                <td>Lowers the peak height by providing an alternative pathway.</td>
+                <td>Local <strong>maximum (top of each peak)</strong>. One peak per elementary step.</td>
+              </tr>
+              <tr>
+                <td><strong>Can it be detected / isolated?</strong></td>
+                <td>Real chemical species with fully formed bonds (e.g. carbocation <span class="mono">R<sup>+</sup></span>, <span class="mono">NO<sub>3</sub></span>); short-lived, sometimes detectable spectroscopically.</td>
+                <td>Present in the bottle before the reaction starts and still present unchanged at the end.</td>
+                <td><strong>Never isolable</strong>; unstable arrangement with partial bonds at maximum potential energy.</td>
+              </tr>
+              <tr>
+                <td><strong>In overall equation?</strong></td>
+                <td><strong>No</strong> (cancels out).</td>
+                <td><strong>No</strong> (cancels out; written above the reaction arrow).</td>
+                <td><strong>No</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Allowed in final Rate Equation?</strong></td>
+                <td><span class="badge bad">NEVER</span> Must be substituted out!</td>
+                <td><span class="badge good">YES</span> Appears if involved in or before the RDS!</td>
+                <td><span class="badge bad">NO</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="two-rules">
+      <div class="wrap">
+        <p class="sec-label hl">3 · The Complete Method (R2.2.6)</p>
+        <h2>The Two Golden Rules &amp; How to Handle Step 1 Slow vs Step 2 Slow</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Golden Rule 1: Stoichiometry Test</h3>
+            <p>When you add all elementary steps together and cancel identical species on opposite sides of the arrows, the net result <strong>must equal the exact balanced overall chemical equation</strong> (with right coefficients).</p>
+          </div>
+          <div class="card top-purple">
+            <h3>Golden Rule 2: Rate-Determining Step (RDS) Test</h3>
+            <p>The overall rate is governed by the slowest elementary step, the <strong>rate-determining step (RDS)</strong>. The rate law deduced from the RDS (substituting any intermediate from fast steps <em>before</em> the RDS) <strong>must match the experimental rate equation</strong>. Any species entering <em>after</em> the RDS is <strong>zero order</strong>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Case A (Straightforward): Step 1 IS the Slow Step (RDS)</h3>
+            <p><strong>Overall:</strong> <span class="mono">NO<sub>2</sub>(g) + CO(g) &rarr; NO(g) + CO<sub>2</sub>(g)</span><br>
+               <strong>Experimental rate law:</strong> <span class="mono">Rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup></span></p>
+            <div class="eq-block">
+              Step 1 (slow, RDS): NO<sub>2</sub> + NO<sub>2</sub> &rarr; NO + <span style="color:#c62828;font-weight:700">NO<sub>3</sub></span><br>
+              Step 2 (fast): &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#c62828;font-weight:700">NO<sub>3</sub></span> + CO &rarr; NO<sub>2</sub> + CO<sub>2</sub>
+            </div>
+            <ul>
+              <li><strong>Sum check:</strong> <span class="mono">NO<sub>3</sub></span> (red intermediate: made in Step 1, eaten in Step 2) and one <span class="mono">NO<sub>2</sub></span> cancel &rarr; <span class="mono">NO<sub>2</sub> + CO &rarr; NO + CO<sub>2</sub></span>. &#10003;</li>
+              <li><strong>Rate law from Step 1 (RDS):</strong> two <span class="mono">NO<sub>2</sub></span> molecules collide in Step 1 &rarr; <span class="mono">Rate = k<sub>1</sub>[NO<sub>2</sub>]<sup>2</sup></span>. Both are genuine reactants, so we are done immediately!</li>
+              <li><strong>Why CO is zero order:</strong> CO only reacts in fast Step 2 <em>after</em> the bottleneck, so adding more CO cannot speed up slow Step 1.</li>
+            </ul>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Case B (The HL Exam Trap!): Step 2 IS the Slow Step (RDS)</h3>
+            <p><strong>Overall:</strong> <span class="mono">2NO(g) + O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g)</span><br>
+               <strong>Experimental rate law:</strong> <span class="mono">Rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]</span></p>
+            <div class="eq-block">
+              Step 1 (fast, reversible): NO + O<sub>2</sub> &#8652; <span style="color:#c62828;font-weight:700">NO<sub>3</sub></span><br>
+              Step 2 (slow, RDS): &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#c62828;font-weight:700">NO<sub>3</sub></span> + NO &rarr; 2NO<sub>2</sub>
+            </div>
+            <ol>
+              <li><strong>Write raw RDS rate law (Step 2):</strong> <span class="mono">Rate = k<sub>2</sub>[<span style="color:#c62828">NO<sub>3</sub></span>][NO]</span>.</li>
+              <li><strong>STOP! Spot the intermediate:</strong> <span class="mono" style="color:#c62828">NO<sub>3</sub></span> is an intermediate! You lose the mark if you stop here.</li>
+              <li><strong>Use Step 1's fast equilibrium</strong> (<span class="mono">rate<sub>fwd</sub> = rate<sub>rev</sub></span>):<br>
+                  <span class="mono">k<sub>1</sub>[NO][O<sub>2</sub>] = k<sub>&minus;1</sub>[<span style="color:#c62828">NO<sub>3</sub></span>] &rArr; [<span style="color:#c62828">NO<sub>3</sub></span>] = (k<sub>1</sub>/k<sub>&minus;1</sub>)[NO][O<sub>2</sub>]</span>.</li>
+              <li><strong>Substitute back into Step 2</strong> (keep Step 2's own <span class="mono">[NO]</span>!):<br>
+                  <span class="mono">Rate = k<sub>2</sub> &times; (k<sub>1</sub>/k<sub>&minus;1</sub>)[NO][O<sub>2</sub>] &times; [NO] = <strong>k[NO]<sup>2</sup>[O<sub>2</sub>]</strong></span>. &#10003;</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="mech-bench">
+      <div class="wrap">
+        <p class="sec-label hl">4 · Interactive Mechanism Stepper</p>
+        <h2>Step Through Six Classic IB HL Reaction Mechanisms</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Explicit Step-by-Step Mechanism Analyser</span>
+              <h3 id="m-title">Mechanism 1</h3>
+            </div>
+            <div class="btn-row" id="m-tabs"></div>
+          </div>
+
+          <div class="eq-block" id="m-steps-box" style="font-size:15.5px;line-height:1.85"></div>
+
+          <div class="stat-row" id="m-stats"></div>
+
+          <div class="steps" id="m-walkthrough"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="examiner-bench">
+      <div class="wrap">
+        <p class="sec-label hl">5 · Evaluate Proposed Mechanisms (AO3 Skill)</p>
+        <h2>Be the Examiner: Which Proposed Mechanism Is Consistent with the Data?</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Mechanism Evaluation Lab + Nature of Science</span>
+              <h3>Overall reaction: 2ICl(g) + H<sub>2</sub>(g) &rarr; I<sub>2</sub>(g) + 2HCl(g) &nbsp;&middot;&nbsp; Experimental: Rate = <i>k</i>[ICl][H<sub>2</sub>]</h3>
+            </div>
+          </div>
+          <p class="muted">Click each proposed mechanism below to test it against Stoichiometry, the RDS Rate Equation, and Molecularity:</p>
+
+          <div class="grid-2" id="eval-cards"></div>
+          <div class="callout wide" id="eval-verdict" hidden></div>
+
+          <div class="callout hl wide">
+            <div class="callout-title">Nature of Science (R2.2.10 NOS): Why Can Kinetics Never "Prove" a Mechanism?</div>
+            <p>Kinetic data can <strong>disprove (rule out)</strong> any mechanism whose predicted rate law disagrees with experiment. However, if a proposed mechanism matches both the overall stoichiometry and the experimental rate law, we describe it only as a <strong>possible / plausible / consistent mechanism</strong>, because an alternative sequence of steps might predict the exact same rate equation unless intermediates are directly confirmed (e.g. by spectroscopy or isotopic labelling).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="profile-bench">
+      <div class="wrap">
+        <p class="sec-label hl">6 · Multi-Step Energy Profiles (R2.2.7)</p>
+        <h2>Reading Two-Step Energy Profiles: Transition States, Intermediates &amp; the RDS</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Two-Step Profile Explorer</span>
+              <h3>Toggle which step is the RDS and whether the overall reaction is exothermic or endothermic</h3>
+            </div>
+            <div class="btn-row">
+              <button class="btn hl-btn active" type="button" data-prof="s1-exo">Step 1 = RDS (Exo)</button>
+              <button class="btn hl-btn" type="button" data-prof="s2-exo">Step 2 = RDS (Exo)</button>
+              <button class="btn hl-btn" type="button" data-prof="s1-endo">Step 1 = RDS (Endo)</button>
+              <button class="btn hl-btn" type="button" data-prof="s2-endo">Step 2 = RDS (Endo)</button>
+            </div>
+          </div>
+
+          <svg id="prof-svg" viewBox="0 0 760 300" style="width:100%;max-width:760px;display:block;margin:0 auto" role="img" aria-label="Two-step reaction energy profile showing TS1, Intermediate valley, TS2, Ea1, Ea2, and delta H"></svg>
+
+          <div class="callout hl wide" id="prof-caption"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">7 · Self-Test</p>
+        <h2>Lesson H4 Quick Check (8 Mechanism Questions)</h2>
+        <div id="qc-h4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h4-reaction-mechanisms.html");
+
+    // =========================================================================
+    // 1. Six Classic IB Mechanisms Interactive Stepper
+    // =========================================================================
+    const MECHS = [
+      {
+        tab: "1. NO₂ + CO (Step 1 slow)",
+        title: "1 · NO₂(g) + CO(g) → NO(g) + CO₂(g)  (Step 1 = RDS)",
+        stepsHTML:
+          "<strong>Step 1 (slow, RDS):</strong> NO<sub>2</sub>(g) + NO<sub>2</sub>(g) &rarr; NO(g) + <span style='color:#c62828;font-weight:700'>NO<sub>3</sub>(g)</span> &nbsp;&nbsp;(bimolecular)<br>" +
+          "<strong>Step 2 (fast):</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#c62828;font-weight:700'>NO<sub>3</sub>(g)</span> + CO(g) &rarr; NO<sub>2</sub>(g) + CO<sub>2</sub>(g) &nbsp;&nbsp;(bimolecular)",
+        interm: "NO₃(g) (made in Step 1, consumed in Step 2)",
+        cat: "None (Note: one NO₂ is regenerated, leaving net 1 NO₂ consumed overall)",
+        rateLaw: "Rate = k[NO₂]²",
+        walk: [
+          { h: "Check Stoichiometry", p: "Sum: 2NO₂ + NO₃ + CO → NO + NO₃ + NO₂ + CO₂. Cancel NO₃ and one NO₂ → <strong>NO₂ + CO → NO + CO₂</strong>. Matches!" },
+          { h: "Write RDS Rate Expression", p: "Step 1 is the slow step and uses two molecules of NO₂: <strong>Rate = k₁[NO₂][NO₂] = k[NO₂]²</strong>." },
+          { h: "Check for Intermediates in Rate Law", p: "NO₂ is a genuine reactant (not an intermediate), so no substitution is needed. CO enters after the RDS, so CO is <strong>zero order</strong>." }
+        ]
+      },
+      {
+        tab: "2. 2NO + O₂ (Step 2 slow!)",
+        title: "2 · 2NO(g) + O₂(g) → 2NO₂(g)  (Step 2 = RDS, Substitute Intermediate!)",
+        stepsHTML:
+          "<strong>Step 1 (fast, reversible):</strong> NO(g) + O<sub>2</sub>(g) &#8652; <span style='color:#c62828;font-weight:700'>NO<sub>3</sub>(g)</span> &nbsp;&nbsp;(bimolecular)<br>" +
+          "<strong>Step 2 (slow, RDS):</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#c62828;font-weight:700'>NO<sub>3</sub>(g)</span> + NO(g) &rarr; 2NO<sub>2</sub>(g) &nbsp;&nbsp;(bimolecular)",
+        interm: "NO₃(g) (cannot stay in rate equation!)",
+        cat: "None",
+        rateLaw: "Rate = k[NO]²[O₂]",
+        walk: [
+          { h: "Check Stoichiometry", p: "Cancel NO₃ on opposite sides → <strong>2NO(g) + O₂(g) → 2NO₂(g)</strong>. Matches!" },
+          { h: "Step A: Raw Rate Law from Slow Step 2", p: "Step 2 is slow: <span class='mono'>Rate = k₂[NO₃][NO]</span>. Stop and check: <strong>NO₃ is an intermediate!</strong>" },
+          { h: "Step B: Express [NO₃] Using Fast Reversible Step 1", p: "At rapid pre-equilibrium in Step 1: <span class='mono'>k₁[NO][O₂] = k₋₁[NO₃]</span>, therefore <span class='mono'>[NO₃] = (k₁/k₋₁)[NO][O₂]</span>." },
+          { h: "Step C: Substitute Out [NO₃] (Keep Step 2's [NO]!)", p: "<span class='mono'>Rate = k₂ &times; (k₁/k₋₁)[NO][O₂] &times; [NO] = <strong>k[NO]²[O₂]</strong></span> (overall 3rd order achieved via two bimolecular steps!)." }
+        ]
+      },
+      {
+        tab: "3. 2NO + Br₂ (Step 2 slow!)",
+        title: "3 · 2NO(g) + Br₂(g) → 2NOBr(g)  (Step 2 = RDS, Substitute NOBr₂)",
+        stepsHTML:
+          "<strong>Step 1 (fast, reversible):</strong> NO(g) + Br<sub>2</sub>(g) &#8652; <span style='color:#c62828;font-weight:700'>NOBr<sub>2</sub>(g)</span> &nbsp;&nbsp;(bimolecular)<br>" +
+          "<strong>Step 2 (slow, RDS):</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#c62828;font-weight:700'>NOBr<sub>2</sub>(g)</span> + NO(g) &rarr; 2NOBr(g) &nbsp;&nbsp;(bimolecular)",
+        interm: "NOBr₂(g)",
+        cat: "None",
+        rateLaw: "Rate = k[NO]²[Br₂]",
+        walk: [
+          { h: "Step A: Raw Rate Law from Slow Step 2", p: "<span class='mono'>Rate = k₂[NOBr₂][NO]</span>. NOBr₂ is formed in Step 1 and consumed in Step 2 (intermediate)." },
+          { h: "Step B: Fast Pre-Equilibrium Substitution", p: "From Step 1: <span class='mono'>[NOBr₂] = (k₁/k₋₁)[NO][Br₂]</span>." },
+          { h: "Step C: Combine Powers Carefully", p: "<span class='mono'>Rate = k₂(k₁/k₋₁)[NO][Br₂][NO] = <strong>k[NO]²[Br₂]</strong></span>." }
+        ]
+      },
+      {
+        tab: "4. Catalyst vs Intermediate",
+        title: "4 · 2SO₂(g) + O₂(g) → 2SO₃(g) Catalysed by NO(g) (Slide 30)",
+        stepsHTML:
+          "<strong>Step 1:</strong> 2<span style='color:#2e6b3f;font-weight:700'>NO(g)</span> + O<sub>2</sub>(g) &rarr; 2<span style='color:#c62828;font-weight:700'>NO<sub>2</sub>(g)</span><br>" +
+          "<strong>Step 2 (×2):</strong> 2<span style='color:#c62828;font-weight:700'>NO<sub>2</sub>(g)</span> + 2SO<sub>2</sub>(g) &rarr; 2<span style='color:#2e6b3f;font-weight:700'>NO(g)</span> + 2SO<sub>3</sub>(g)",
+        interm: "NO₂(g) (appears FIRST on the right in Step 1, eaten on the left in Step 2)",
+        cat: "NO(g) (appears FIRST on the left in Step 1, regenerated on the right in Step 2!)",
+        rateLaw: "Depends on which step is slower (NO cancels overall, NO₂ cancels overall)",
+        walk: [
+          { h: "Spot the Catalyst (Green)", p: "<strong>NO(g)</strong> goes in as a reactant in Step 1 and comes back out unchanged in Step 2 &rarr; <strong>homogeneous catalyst</strong>." },
+          { h: "Spot the Intermediate (Red)", p: "<strong>NO₂(g)</strong> is absent at the start, produced in Step 1, and consumed in Step 2 &rarr; <strong>reaction intermediate</strong>." },
+          { h: "Stoichiometry Check", p: "Both 2NO and 2NO₂ cancel when adding Step 1 and doubled Step 2, leaving <strong>2SO₂(g) + O₂(g) → 2SO₃(g)</strong>." }
+        ]
+      },
+      {
+        tab: "5. SN1 vs SN2 (R3.4 Link)",
+        title: "5 · Halogenoalkane Hydrolysis: Tertiary SN1 vs Primary SN2 (R3.4 Link)",
+        stepsHTML:
+          "<strong>Tertiary RBr (S<sub>N</sub>1, 2 steps):</strong><br>" +
+          "&nbsp;&nbsp;Step 1 (slow, RDS): (CH<sub>3</sub>)<sub>3</sub>CBr &rarr; <span style='color:#c62828;font-weight:700'>(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup></span> + Br<sup>&minus;</sup> &nbsp;(unimolecular)<br>" +
+          "&nbsp;&nbsp;Step 2 (fast): &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#c62828;font-weight:700'>(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup></span> + OH<sup>&minus;</sup> &rarr; (CH<sub>3</sub>)<sub>3</sub>COH &nbsp;(bimolecular)<br>" +
+          "<strong>Primary RBr (S<sub>N</sub>2, 1 concerted step):</strong><br>" +
+          "&nbsp;&nbsp;Step 1 (only step = RDS): CH<sub>3</sub>CH<sub>2</sub>Br + OH<sup>&minus;</sup> &rarr; [HO&middot;&middot;&middot;CH<sub>2</sub>(CH<sub>3</sub>)&middot;&middot;&middot;Br]<sup>&ddagger;</sup> &rarr; CH<sub>3</sub>CH<sub>2</sub>OH + Br<sup>&minus;</sup> &nbsp;(bimolecular)",
+        interm: "SN1 has planar carbocation intermediate (CH₃)₃C⁺; SN2 has NO intermediate (only a transition state!)",
+        cat: "None",
+        rateLaw: "SN1: Rate = k[(CH₃)₃CBr] (units of k: s⁻¹) · SN2: Rate = k[CH₃CH₂Br][OH⁻] (units: mol⁻¹ dm³ s⁻¹)",
+        walk: [
+          { h: "Why SN1 is First Order Overall", p: "Only (CH₃)₃CBr breaks heterolytically in slow Step 1 (unimolecular). Nucleophile OH⁻ attacks the carbocation intermediate in fast Step 2, so OH⁻ is zero order!" },
+          { h: "Why SN2 is Second Order Overall", p: "Primary halogenoalkane + OH⁻ collide together in a single concerted bimolecular step passing through one transition state peak with no intermediate dip." },
+          { h: "IB Linking Question (R2.2.11 & R3.4)", p: "Measuring units of <i>k</i> (<span class='mono'>s⁻¹</span> vs <span class='mono'>mol⁻¹ dm³ s⁻¹</span>) and energy profile peaks (2 peaks with dip for S<sub>N</sub>1 vs 1 peak for S<sub>N</sub>2) directly distinguishes the two mechanisms!" }
+        ]
+      },
+      {
+        tab: "6. H₂O₂ + 2I⁻ + 2H⁺",
+        title: "6 · H₂O₂(aq) + 2I⁻(aq) + 2H⁺(aq) → I₂(aq) + 2H₂O(l)",
+        stepsHTML:
+          "<strong>Step 1 (slow, RDS):</strong> H<sub>2</sub>O<sub>2</sub> + I<sup>&minus;</sup> &rarr; <span style='color:#c62828;font-weight:700'>HIO</span> + <span style='color:#c62828;font-weight:700'>OH<sup>&minus;</sup></span> &nbsp;(bimolecular)<br>" +
+          "<strong>Step 2 (fast):</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#c62828;font-weight:700'>HIO</span> + H<sup>+</sup> + I<sup>&minus;</sup> &rarr; I<sub>2</sub> + H<sub>2</sub>O<br>" +
+          "<strong>Step 3 (fast):</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#c62828;font-weight:700'>OH<sup>&minus;</sup></span> + H<sup>+</sup> &rarr; H<sub>2</sub>O",
+        interm: "HIO and OH⁻ (formed in Step 1, consumed in Steps 2 and 3)",
+        cat: "None",
+        rateLaw: "Rate = k[H₂O₂][I⁻]  (zero order wrt H⁺!)",
+        walk: [
+          { h: "Check Stoichiometry", p: "HIO and OH⁻ cancel across the three steps, summing to <strong>H₂O₂ + 2I⁻ + 2H⁺ → I₂ + 2H₂O</strong>." },
+          { h: "Deduce Rate Law from Step 1 (RDS)", p: "Only one H₂O₂ and one I⁻ collide in slow Step 1, so <strong>Rate = k[H₂O₂][I⁻]</strong> (1st order in I⁻ even though its overall coefficient is 2, and 0th order in H⁺ because H⁺ only enters in fast Steps 2 and 3!)." }
+        ]
+      }
+    ];
+
+    const mTabs = byId("m-tabs");
+    function renderMech(idx) {
+      const m = MECHS[idx];
+      byId("m-title").textContent = m.title;
+      byId("m-steps-box").innerHTML = m.stepsHTML;
+      byId("m-stats").innerHTML =
+        '<div class="stat"><div class="k">Intermediate(s)</div><div class="v" style="font-size:14.5px;color:#c62828">' + m.interm + '</div></div>' +
+        '<div class="stat"><div class="k">Catalyst</div><div class="v" style="font-size:14.5px;color:#2e6b3f">' + m.cat + '</div></div>' +
+        '<div class="stat"><div class="k">Predicted Rate Law</div><div class="v" style="font-size:15px;color:#6b3fa0">' + m.rateLaw + '</div></div>';
+      byId("m-walkthrough").innerHTML = m.walk.map(function (w, wi) {
+        return '<div class="step hl-step"><div class="sn">' + (wi + 1) + '</div><div><h4>' + w.h + '</h4><p>' + w.p + '</p></div></div>';
+      }).join("");
+    }
+
+    MECHS.forEach(function (m, i) {
+      const b = el("button", "btn hl-btn" + (i === 0 ? " active" : ""), m.tab);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(mTabs.children, function (c, ci) { c.classList.toggle("active", ci === i); });
+        renderMech(i);
+      });
+      mTabs.appendChild(b);
+    });
+    renderMech(0);
+
+    // =========================================================================
+    // 2. Examiner Mechanism Evaluator
+    // =========================================================================
+    const PROPOSALS = [
+      {
+        name: "Mechanism I (Single concerted step)",
+        steps: "Step 1 (slow): 2ICl + H₂ → I₂ + 2HCl",
+        ok: false,
+        verdictCls: "trap",
+        verdictTitle: "Rejected · Fails Rate Law (and Termolecular)",
+        reason: "A single elementary step with 2ICl + H₂ would be termolecular and predict Rate = k[ICl]²[H₂] (2nd order in ICl), contradicting the experimental Rate = k[ICl][H₂]."
+      },
+      {
+        name: "Mechanism II (Two bimolecular steps, Step 1 slow)",
+        steps: "Step 1 (slow): ICl + H₂ → HI + HCl<br>Step 2 (fast): HI + ICl → I₂ + HCl",
+        ok: true,
+        verdictCls: "good",
+        verdictTitle: "Accepted as Consistent! · Passes Every Check",
+        reason: "1. Steps sum cleanly (intermediate HI cancels) to 2ICl + H₂ → I₂ + 2HCl. 2. Both steps are bimolecular. 3. Slow Step 1 predicts Rate = k[ICl][H₂], matching experiment!"
+      },
+      {
+        name: "Mechanism III (Same steps as II, but Step 2 slow)",
+        steps: "Step 1 (fast, rev): ICl + H₂ ⇌ HI + HCl<br>Step 2 (slow): HI + ICl → I₂ + HCl",
+        ok: false,
+        verdictCls: "trap",
+        verdictTitle: "Rejected · Fails Rate Law Check",
+        reason: "If Step 2 were slow, Rate = k₂[HI][ICl]. Substituting [HI] = K₁[ICl][H₂]/[HCl] from Step 1 gives Rate = k[ICl]²[H₂][HCl]⁻¹, which disagrees with Rate = k[ICl][H₂]."
+      },
+      {
+        name: "Mechanism IV (Wrong stoichiometry)",
+        steps: "Step 1 (slow): ICl + H₂ → HCl + I<br>Step 2 (fast): I + H₂ → HI + H",
+        ok: false,
+        verdictCls: "trap",
+        verdictTitle: "Rejected · Fails Golden Rule 1 (Stoichiometry)",
+        reason: "Even though Step 1 predicts Rate = k[ICl][H₂], adding Step 1 and Step 2 produces ICl + 2H₂ → HCl + HI + H, which does NOT sum to the balanced equation 2ICl + H₂ → I₂ + 2HCl!"
+      }
+    ];
+
+    const evalHost = byId("eval-cards");
+    const evalVerdict = byId("eval-verdict");
+    PROPOSALS.forEach(function (p) {
+      const card = el("div", "card top-purple");
+      card.style.cursor = "pointer";
+      card.innerHTML =
+        '<h4>' + p.name + '</h4>' +
+        '<div class="eq-block" style="font-size:13.5px">' + p.steps + '</div>' +
+        '<span class="mono" style="font-size:12.5px;color:var(--purple);font-weight:700">Click to evaluate &rarr;</span>';
+      card.addEventListener("click", function () {
+        evalVerdict.hidden = false;
+        evalVerdict.className = "callout wide " + p.verdictCls;
+        evalVerdict.innerHTML = '<div class="callout-title">' + p.verdictTitle + '</div><p>' + p.reason + '</p>';
+      });
+      evalHost.appendChild(card);
+    });
+
+    // =========================================================================
+    // 3. Multi-Step Energy Profiles (R2.2.7)
+    // =========================================================================
+    const PROFILES = {
+      "s1-exo": {
+        yR: 155, yP: 225, yI: 135, yTS1: 48, yTS2: 96,
+        rds: 1,
+        note: "<strong>Exothermic 2-step reaction with Step 1 = RDS:</strong> Peak 1 (TS₁) has the larger activation barrier (<i>E</i><sub>a1</sub> = 155 &minus; 48 units &gt; <i>E</i><sub>a2</sub> = 135 &minus; 96 units). The valley between the two peaks is the <strong>reaction intermediate</strong>. Overall &Delta;<i>H</i> &lt; 0 because products lie below reactants."
+      },
+      "s2-exo": {
+        yR: 165, yP: 230, yI: 145, yTS1: 105, yTS2: 46,
+        rds: 2,
+        note: "<strong>Exothermic 2-step reaction with Step 2 = RDS:</strong> Step 1 is a fast pre-equilibrium with a small barrier (<i>E</i><sub>a1</sub>), followed by a much larger barrier (<i>E</i><sub>a2</sub>) climbing to TS₂. Because Step 2 is the rate-determining step, species from BOTH Step 1 and Step 2 govern the rate law!"
+      },
+      "s1-endo": {
+        yR: 225, yP: 150, yI: 130, yTS1: 44, yTS2: 92,
+        rds: 1,
+        note: "<strong>Endothermic 2-step reaction with Step 1 = RDS:</strong> Products sit higher in enthalpy than reactants (&Delta;<i>H</i> &gt; 0). Step 1 has the huge activation climb <i>E</i><sub>a1</sub> from reactants to TS₁, whereas Step 2 has only a small climb <i>E</i><sub>a2</sub> from the intermediate valley to TS₂."
+      },
+      "s2-endo": {
+        yR: 228, yP: 145, yI: 175, yTS1: 132, yTS2: 46,
+        rds: 2,
+        note: "<strong>Endothermic 2-step reaction with Step 2 = RDS:</strong> Step 1 crosses a modest barrier to TS₁ into the intermediate dip, then Step 2 climbs the largest barrier <i>E</i><sub>a2</sub> to TS₂ before settling at products (&Delta;<i>H</i> &gt; 0)."
+      }
+    };
+
+    function renderProfile(key) {
+      const P = PROFILES[key];
+      const svg = byId("prof-svg");
+      // Smooth two-hump path from x=80..680
+      const path =
+        "M 75," + P.yR + " H 165 " +
+        "C 205," + P.yR + " 230," + P.yTS1 + " 265," + P.yTS1 + " " +
+        "C 300," + P.yTS1 + " 330," + P.yI + " 370," + P.yI + " " +
+        "C 410," + P.yI + " 445," + P.yTS2 + " 485," + P.yTS2 + " " +
+        "C 525," + P.yTS2 + " 555," + P.yP + " 595," + P.yP + " H 690";
+
+      const col1 = P.rds === 1 ? "#a23b1e" : "#1f5a96";
+      const col2 = P.rds === 2 ? "#a23b1e" : "#1f5a96";
+
+      svg.innerHTML =
+        '<defs><marker id="pa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1b2430"/></marker></defs>' +
+        '<path d="M 55,22 V 262 H 715" fill="none" stroke="#1b2430" stroke-width="2"/>' +
+        '<text x="385" y="288" text-anchor="middle" font-size="13" font-weight="600" fill="#1b2430">Reaction coordinate (progress of reaction)</text>' +
+        '<text x="20" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="#1b2430" transform="rotate(-90 20 142)">Potential energy / Enthalpy</text>' +
+        // Reference dashed lines
+        '<line x1="165" y1="' + P.yR + '" x2="660" y2="' + P.yR + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        '<line x1="335" y1="' + P.yI + '" x2="515" y2="' + P.yI + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        // Main curve
+        '<path d="' + path + '" fill="none" stroke="#6b3fa0" stroke-width="3.2"/>' +
+        // Points: TS1, Intermediate, TS2
+        '<circle cx="265" cy="' + P.yTS1 + '" r="5" fill="' + col1 + '"/>' +
+        '<circle cx="370" cy="' + P.yI + '" r="5" fill="#2e6b3f"/>' +
+        '<circle cx="485" cy="' + P.yTS2 + '" r="5" fill="' + col2 + '"/>' +
+        // Labels
+        '<text x="120" y="' + (P.yR - 10) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Reactants</text>' +
+        '<text x="642" y="' + (P.yP - 10) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Products</text>' +
+        '<text x="265" y="' + (P.yTS1 - 11) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + col1 + '">TS₁' + (P.rds === 1 ? ' (RDS)' : '') + '</text>' +
+        '<text x="485" y="' + (P.yTS2 - 11) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + col2 + '">TS₂' + (P.rds === 2 ? ' (RDS)' : '') + '</text>' +
+        '<text x="370" y="' + (P.yI + 20) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#2e6b3f">Intermediate</text>' +
+        // Ea1 arrow (from yR up to yTS1)
+        '<line x1="265" y1="' + P.yR + '" x2="265" y2="' + (P.yTS1 + 7) + '" stroke="' + col1 + '" stroke-width="2" marker-end="url(#pa)"/>' +
+        '<text x="257" y="' + ((P.yR + P.yTS1) / 2 + 4) + '" text-anchor="end" font-size="12" font-weight="700" fill="' + col1 + '">Eₐ₁</text>' +
+        // Ea2 arrow (from yI up to yTS2)
+        '<line x1="485" y1="' + P.yI + '" x2="485" y2="' + (P.yTS2 + 7) + '" stroke="' + col2 + '" stroke-width="2" marker-end="url(#pa)"/>' +
+        '<text x="494" y="' + ((P.yI + P.yTS2) / 2 + 4) + '" font-size="12" font-weight="700" fill="' + col2 + '">Eₐ₂</text>' +
+        // Delta H arrow (from yR to yP)
+        '<line x1="650" y1="' + P.yR + '" x2="650" y2="' + (P.yP + (P.yP > P.yR ? -6 : 6)) + '" stroke="#1b2430" stroke-width="2" marker-end="url(#pa)"/>' +
+        '<text x="660" y="' + ((P.yR + P.yP) / 2 + 4) + '" font-size="12.5" font-weight="700" fill="#1b2430">&Delta;H</text>';
+
+      byId("prof-caption").innerHTML = '<div class="callout-title">Profile Interpretation</div><p>' + P.note + '</p>';
+    }
+
+    document.querySelectorAll("[data-prof]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const k = btn.dataset.prof;
+        document.querySelectorAll("[data-prof]").forEach(function (b) { b.classList.toggle("active", b.dataset.prof === k); });
+        renderProfile(k);
+      });
+    });
+    renderProfile("s1-exo");
+
+    // =========================================================================
+    // 4. Quick Check H4 (8 Explicit Mechanism Questions)
+    // =========================================================================
+    quickCheck(byId("qc-h4"), [
+      {
+        q: "Consider the mechanism:<br>Step 1: Cl&bull; + O<sub>3</sub> &rarr; ClO&bull; + O<sub>2</sub><br>Step 2: ClO&bull; + O&bull; &rarr; Cl&bull; + O<sub>2</sub><br>Identify the roles of Cl&bull; and ClO&bull; accurately.",
+        o: [
+          "Cl&bull; is an intermediate; ClO&bull; is a catalyst",
+          "Cl&bull; is a homogeneous catalyst; ClO&bull; is a reaction intermediate",
+          "Both Cl&bull; and ClO&bull; are reaction intermediates",
+          "ClO&bull; is a transition state; Cl&bull; is a reactant"
+        ],
+        a: 1,
+        e: "Apply the First-Appearance Test: Cl&bull; enters on the LEFT of Step 1 and is regenerated on the RIGHT of Step 2 (catalyst). ClO&bull; is produced on the RIGHT of Step 1 and consumed on the LEFT of Step 2 (intermediate)."
+      },
+      {
+        q: "A reaction has proposed mechanism:<br>Step 1 (slow): X<sub>2</sub> + Y &rarr; XY + X<br>Step 2 (fast): X + Y &rarr; XY<br>What are the overall balanced equation and the predicted rate equation?",
+        o: [
+          "X<sub>2</sub> + 2Y &rarr; 2XY ; &nbsp;Rate = <i>k</i>[X<sub>2</sub>][Y]<sup>2</sup>",
+          "X<sub>2</sub> + 2Y &rarr; 2XY ; &nbsp;Rate = <i>k</i>[X<sub>2</sub>][Y]",
+          "X<sub>2</sub> + Y &rarr; XY ; &nbsp;Rate = <i>k</i>[X<sub>2</sub>][Y]",
+          "X<sub>2</sub> + 2Y &rarr; 2XY ; &nbsp;Rate = <i>k</i>[X][Y]"
+        ],
+        a: 1,
+        e: "Adding Steps 1 &amp; 2 cancels intermediate X, giving overall equation X<sub>2</sub> + 2Y &rarr; 2XY. Slow Step 1 involves one X<sub>2</sub> and one Y, predicting Rate = <i>k</i>[X<sub>2</sub>][Y]."
+      },
+      {
+        q: "Consider the mechanism for 2A + B &rarr; C:<br>Step 1 (fast, reversible): A + B &#8652; D<br>Step 2 (slow): D + A &rarr; C<br>What rate equation is predicted by this mechanism?",
+        o: [
+          "Rate = <i>k</i>[D][A]",
+          "Rate = <i>k</i>[A][B]",
+          "Rate = <i>k</i>[A]<sup>2</sup>[B]",
+          "Rate = <i>k</i>[A][B]<sup>2</sup>"
+        ],
+        a: 2,
+        e: "Slow Step 2 gives Rate = <i>k</i><sub>2</sub>[D][A]. Since D is an intermediate, use Step 1's equilibrium [D] = (<i>k</i><sub>1</sub>/<i>k</i><sub>&minus;1</sub>)[A][B]. Substituting gives Rate = <i>k</i>[A][B][A] = <i>k</i>[A]<sup>2</sup>[B]."
+      },
+      {
+        q: "On a potential energy profile for a two-step reaction mechanism, how many transition states and how many reaction intermediates are present?",
+        o: [
+          "1 transition state and 2 intermediates",
+          "2 transition states (the two peaks) and 1 intermediate (the energy valley between them)",
+          "2 transition states and 2 intermediates",
+          "1 transition state (highest peak) and 1 intermediate (second peak)"
+        ],
+        a: 1,
+        e: "Every elementary step passes through its own transition state (peak). Between Step 1's peak and Step 2's peak lies one local minimum representing the reaction intermediate."
+      },
+      {
+        q: "Why does CO NOT appear in the rate equation Rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup> for NO<sub>2</sub>(g) + CO(g) &rarr; NO(g) + CO<sub>2</sub>(g) below 225 &deg;C?",
+        o: [
+          "Because CO is a gas with low molar mass",
+          "Because CO acts as a heterogeneous catalyst",
+          "Because CO participates only in a fast step that occurs AFTER the rate-determining step",
+          "Because CO has a stoichiometric coefficient of 1"
+        ],
+        a: 2,
+        e: "Only species colliding in or before the rate-determining step influence the overall reaction rate. Any reactant consumed in a fast step after the RDS is zero order."
+      },
+      {
+        q: "Which hydrolysis reaction proceeds via a two-step mechanism involving a carbocation intermediate, and what is the molecularity of its rate-determining step?",
+        o: [
+          "CH<sub>3</sub>CH<sub>2</sub>Br + OH<sup>&minus;</sup> (S<sub>N</sub>2); bimolecular RDS",
+          "(CH<sub>3</sub>)<sub>3</sub>CBr + OH<sup>&minus;</sup> (S<sub>N</sub>1); unimolecular RDS",
+          "(CH<sub>3</sub>)<sub>3</sub>CBr + OH<sup>&minus;</sup> (S<sub>N</sub>1); bimolecular RDS",
+          "CH<sub>3</sub>Br + OH<sup>&minus;</sup> (S<sub>N</sub>1); termolecular RDS"
+        ],
+        a: 1,
+        e: "Tertiary halogenoalkanes such as (CH<sub>3</sub>)<sub>3</sub>CBr undergo S<sub>N</sub>1: slow unimolecular C&ndash;Br heterolysis forms the planar (CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> carbocation intermediate, followed by fast OH<sup>&minus;</sup> attack."
+      },
+      {
+        q: "What is the correct Nature of Science statement regarding a proposed mechanism whose predicted rate equation matches experimental kinetic data?",
+        o: [
+          "The mechanism is definitively proven to be the exact pathway",
+          "The mechanism is consistent with the kinetic data (supported, not proven), as another mechanism might predict the same rate law",
+          "The mechanism must have Step 1 as its rate-determining step",
+          "The reaction must be exothermic overall"
+        ],
+        a: 1,
+        e: "Kinetics can falsify (disprove) an inconsistent mechanism, whereas matching the rate law shows the mechanism is plausible/consistent rather than uniquely proven."
+      },
+      {
+        q: "For 2H<sub>2</sub>(g) + 2NO(g) &rarr; N<sub>2</sub>(g) + 2H<sub>2</sub>O(g), the experimental rate law is Rate = <i>k</i>[H<sub>2</sub>][NO]<sup>2</sup>. Which slow step (preceded by fast reversible 2NO &#8652; N<sub>2</sub>O<sub>2</sub>) predicts this rate law?",
+        o: [
+          "Step 2 (slow): N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> &rarr; N<sub>2</sub>O + H<sub>2</sub>O &nbsp;(followed by fast N<sub>2</sub>O + H<sub>2</sub> &rarr; N<sub>2</sub> + H<sub>2</sub>O)",
+          "Step 2 (slow): N<sub>2</sub>O<sub>2</sub> + 2H<sub>2</sub> &rarr; N<sub>2</sub> + 2H<sub>2</sub>O",
+          "Step 2 (slow): N<sub>2</sub>O<sub>2</sub> &rarr; N<sub>2</sub> + O<sub>2</sub>",
+          "Step 2 (slow): NO + H<sub>2</sub> &rarr; NH<sub>2</sub>O"
+        ],
+        a: 0,
+        e: "From Step 1, [N<sub>2</sub>O<sub>2</sub>] &prop; [NO]<sup>2</sup>. In option A, slow Step 2 uses one N<sub>2</sub>O<sub>2</sub> and one H<sub>2</sub>, giving Rate = <i>k</i><sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>] = <i>k</i>[NO]<sup>2</sup>[H<sub>2</sub>] (whereas option B would give [H<sub>2</sub>]<sup>2</sup>!)."
+      }
+    ], { title: "Quick check · H4 Reaction Mechanisms & RDS", hl: true });
+  </script>
+</body>
+</html>
