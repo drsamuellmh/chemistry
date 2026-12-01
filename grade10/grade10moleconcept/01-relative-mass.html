@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 · Relative Atomic &amp; Formula Mass · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-mass)">
+        <span class="z">S1</span>
+        <span class="s">Mᵣ</span>
+        <span class="n">Formula mass</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S1 · Foundations</p>
+        <h1>Relative atomic &amp; formula mass</h1>
+        <p class="lead">Before we can count with moles, we need to know how heavy one atom or formula unit is compared to carbon-12, and how to read brackets in chemical formulae without losing an atom.</p>
+        <nav class="toc">
+          <a href="#isotopes">Isotopes &amp; Aᵣ</a>
+          <a href="#mr-builder">Mᵣ builder</a>
+          <a href="#units">Mᵣ vs molar mass</a>
+          <a href="#g9-refresher">G9 refresher</a>
+          <a href="#check">Quick check</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Isotopes and Ar -->
+  <section class="block" id="isotopes">
+    <div class="wrap">
+      <p class="label">Part 1 · Relative atomic mass (Aᵣ)</p>
+      <h2>Why is chlorine 35.5 and not a whole number?</h2>
+      <div class="prose">
+        <p><strong>Relative atomic mass (Aᵣ)</strong> is the average mass of the isotopes of an element compared to 1/12 of the mass of one carbon-12 atom. Because it is a weighted average, it is rarely a whole number.</p>
+        <p>Try dragging the abundance slider below or pick a real element. Watch how the balance point tilts towards whichever isotope is more common.</p>
+      </div>
+
+      <div class="formula-box">
+        Aᵣ = Σ (isotope mass × % abundance) ÷ 100
+        <span class="formula-sub">Aᵣ is a ratio, so it has <strong>no unit</strong>.</span>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive isotope balance · see how weighted average works</div>
+        <div class="btn-row" id="iso-presets">
+          <button class="btn" type="button" data-p="Cl" aria-pressed="true">Chlorine (Cl-35 &amp; Cl-37)</button>
+          <button class="btn" type="button" data-p="B" aria-pressed="false">Boron (B-10 &amp; B-11)</button>
+          <button class="btn" type="button" data-p="Li" aria-pressed="false">Lithium (Li-6 &amp; Li-7)</button>
+          <button class="btn" type="button" data-p="Cu" aria-pressed="false">Copper (Cu-63 &amp; Cu-65)</button>
+        </div>
+
+        <div class="slider">
+          <label for="iso-slider" id="iso-label">Lighter isotope %</label>
+          <input id="iso-slider" type="range" min="0" max="100" step="0.1" value="75">
+          <output id="iso-out">75.0%</output>
+        </div>
+
+        <svg id="iso-svg" viewBox="0 0 640 160" style="width:100%;max-width:640px;display:block;margin:0 auto" role="img" aria-label="Weighted average balance beam for two isotopes"></svg>
+
+        <div class="info-panel" id="iso-calc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Formula mass builder -->
+  <section class="block" id="mr-builder">
+    <div class="wrap">
+      <p class="label">Part 2 · Relative molecular mass &amp; relative formula mass (Mᵣ)</p>
+      <h2>Count every atom, especially inside brackets</h2>
+      <div class="prose">
+        <p>To find <strong>Mᵣ</strong>, add up the Aᵣ of every atom in the formula. The number right after a bracket multiplies <em>everything inside the bracket</em>. A dot in a hydrated salt (like <span class="mono">CuSO₄·5H₂O</span>) means you <strong>add</strong> the water molecules.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive Mᵣ builder · click a compound to unpack its atoms</div>
+        <div class="btn-row" id="mr-btns"></div>
+        <div id="mr-display"></div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Exam wording: molecular mass vs formula mass</strong>
+        Use <strong>relative molecular mass</strong> for covalent molecules made of non-metals (e.g. H₂O, CO₂, CH₄). Use <strong>relative formula mass</strong> for ionic compounds made of ions (e.g. NaCl, CaCO₃, Mg(NO₃)₂). Both use the symbol Mᵣ and neither has a unit.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Mr vs Molar mass -->
+  <section class="block" id="units">
+    <div class="wrap">
+      <p class="label">Part 3 · The unit trap</p>
+      <h2>Mᵣ has no unit; molar mass (M) has the unit g mol⁻¹</h2>
+      <div class="scroll-x">
+        <table class="data">
+          <thead>
+            <tr><th>Term</th><th>Symbol</th><th>Meaning</th><th>Example (H₂O)</th><th>Unit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Relative atomic mass</td><td class="mono">Aᵣ</td><td>Weighted average mass of isotopes compared to 1/12 of ¹²C</td><td class="mono">H = 1, O = 16</td><td>No unit</td></tr>
+            <tr><td>Relative molecular mass</td><td class="mono">Mᵣ</td><td>Sum of Aᵣ values in one molecule (covalent)</td><td class="mono">18</td><td>No unit</td></tr>
+            <tr><td>Relative formula mass</td><td class="mono">Mᵣ</td><td>Sum of Aᵣ values in one formula unit (ionic)</td><td class="mono">NaCl = 58.5</td><td>No unit</td></tr>
+            <tr class="hi-row"><td>Molar mass</td><td class="mono">M</td><td>Actual mass of one mole of the substance</td><td class="mono">18 g mol⁻¹</td><td class="mono">g mol⁻¹</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Grade 9 Refresher -->
+  <section class="block" id="g9-refresher">
+    <div class="wrap">
+      <p class="label">Grade 9 Refresher</p>
+      <h2>Rusty on ionic formulae? Open this reference</h2>
+      <details class="reveal wide">
+        <summary>Common ions table &amp; how to balance charges</summary>
+        <p style="margin-bottom:10px">For an ionic compound, balance total positive and negative charges so the overall charge is zero. Write the formula without showing charges (e.g. Al³⁺ and O²⁻ → 2 × (+3) + 3 × (−2) = 0 → <strong>Al₂O₃</strong>).</p>
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr><th>Positive ions</th><th>Charge</th><th>Negative ions</th><th>Charge</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Group 1: Li⁺, Na⁺, K⁺; also Ag⁺, NH₄⁺ (ammonium)</td><td class="mono">1+</td><td>Group 17 halides: F⁻, Cl⁻, Br⁻, I⁻; also OH⁻, NO₃⁻</td><td class="mono">1−</td></tr>
+              <tr><td>Group 2: Mg²⁺, Ca²⁺, Ba²⁺; also Cu²⁺, Zn²⁺, Fe²⁺, Pb²⁺</td><td class="mono">2+</td><td>Group 16: O²⁻, S²⁻; also SO₄²⁻, CO₃²⁻</td><td class="mono">2−</td></tr>
+              <tr><td>Group 13: Al³⁺; also Fe³⁺</td><td class="mono">3+</td><td>Group 15: N³⁻</td><td class="mono">3−</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Section 5: Quick check -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Check yourself</p>
+      <h2>S1 Quick check</h2>
+      <div id="qc-s1"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("01-relative-mass.html");
+
+/* ---------- Bench 1: Isotope Balance ---------- */
+const ISO_PRESETS = {
+  Cl: { name: "Chlorine", sym: "Cl", m1: 35, m2: 37, p1: 75.0 },
+  B:  { name: "Boron",    sym: "B",  m1: 10, m2: 11, p1: 20.0 },
+  Li: { name: "Lithium",  sym: "Li", m1: 6,  m2: 7,  p1: 7.5  },
+  Cu: { name: "Copper",   sym: "Cu", m1: 63, m2: 65, p1: 69.2 }
+};
+let curIso = ISO_PRESETS.Cl;
+
+function drawIso() {
+  const p1 = parseFloat(byId("iso-slider").value);
+  const p2 = 100 - p1;
+  byId("iso-label").textContent = curIso.sym + "-" + curIso.m1 + " abundance";
+  byId("iso-out").textContent = p1.toFixed(1) + "%";
+
+  const ar = (curIso.m1 * p1 + curIso.m2 * p2) / 100;
+  const frac = (ar - curIso.m1) / (curIso.m2 - curIso.m1); // 0 to 1
+  const leftX = 90, rightX = 550;
+  const fulcX = leftX + frac * (rightX - leftX);
+  const r1 = 14 + (p1 / 100) * 26;
+  const r2 = 14 + (p2 / 100) * 26;
+
+  byId("iso-svg").innerHTML =
+    '<line x1="' + leftX + '" y1="90" x2="' + rightX + '" y2="90" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>' +
+    '<polygon points="' + fulcX + ',94 ' + (fulcX - 16) + ',126 ' + (fulcX + 16) + ',126" fill="var(--accent)"/>' +
+    '<circle cx="' + leftX + '" cy="' + (84 - r1) + '" r="' + r1.toFixed(1) + '" fill="var(--c-mass)" opacity="0.88"/>' +
+    '<text x="' + leftX + '" y="' + (89 - r1) + '" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="var(--f-mono)">' + curIso.m1 + '</text>' +
+    '<circle cx="' + rightX + '" cy="' + (84 - r2) + '" r="' + r2.toFixed(1) + '" fill="var(--c-mol)" opacity="0.88"/>' +
+    '<text x="' + rightX + '" y="' + (89 - r2) + '" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="var(--f-mono)">' + curIso.m2 + '</text>' +
+    '<text x="' + leftX + '" y="114" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--f-mono)">' + curIso.sym + '-' + curIso.m1 + ' (' + p1.toFixed(1) + '%)</text>' +
+    '<text x="' + rightX + '" y="114" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--f-mono)">' + curIso.sym + '-' + curIso.m2 + ' (' + p2.toFixed(1) + '%)</text>' +
+    '<text x="' + fulcX + '" y="148" text-anchor="middle" fill="var(--accent)" font-size="15" font-weight="800" font-family="var(--f-mono)">Aᵣ = ' + ar.toFixed(2) + '</text>';
+
+  byId("iso-calc").innerHTML =
+    '<div class="eq">Aᵣ(' + curIso.sym + ') = ((' + curIso.m1 + ' × ' + p1.toFixed(1) + ') + (' + curIso.m2 + ' × ' + p2.toFixed(1) + ')) ÷ 100 = <strong>' + ar.toFixed(2) + '</strong></div>' +
+    '<p style="margin-top:8px">Notice that <strong>' + ar.toFixed(1) + '</strong> is closer to <strong>' + (p1 > 50 ? curIso.m1 : (p1 < 50 ? curIso.m2 : "the exact midpoint")) + '</strong> because ' +
+    (p1 === 50 ? 'both isotopes are equally common.' : (curIso.sym + '-' + (p1 > 50 ? curIso.m1 : curIso.m2) + ' is the more abundant isotope.')) + '</p>';
+}
+
+document.querySelectorAll("#iso-presets button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    curIso = ISO_PRESETS[b.dataset.p];
+    byId("iso-slider").value = curIso.p1;
+    document.querySelectorAll("#iso-presets button").forEach(function (x) {
+      x.setAttribute("aria-pressed", String(x === b));
+    });
+    drawIso();
+  });
+});
+byId("iso-slider").addEventListener("input", drawIso);
+drawIso();
+
+/* ---------- Bench 2: Mr Builder ---------- */
+const COMPOUNDS = [
+  { formula: "H₂O",        name: "Water",              kind: "molecular", parts: [{ el: "H", n: 2, ar: 1 }, { el: "O", n: 1, ar: 16 }], note: "Simple covalent molecule: 2 H and 1 O." },
+  { formula: "CO₂",        name: "Carbon dioxide",     kind: "molecular", parts: [{ el: "C", n: 1, ar: 12 }, { el: "O", n: 2, ar: 16 }], note: "Covalent molecule: 1 C and 2 O." },
+  { formula: "Ca(OH)₂",    name: "Calcium hydroxide",  kind: "ionic",     parts: [{ el: "Ca", n: 1, ar: 40 }, { el: "O", n: 2, ar: 16 }, { el: "H", n: 2, ar: 1 }], note: "The 2 outside (OH)₂ multiplies both O and H: 1 Ca, 2 O, 2 H." },
+  { formula: "Mg(NO₃)₂",   name: "Magnesium nitrate",  kind: "ionic",     parts: [{ el: "Mg", n: 1, ar: 24 }, { el: "N", n: 2, ar: 14 }, { el: "O", n: 6, ar: 16 }], note: "Inside (NO₃)₂ there are 2 × 1 = 2 N atoms and 2 × 3 = 6 O atoms." },
+  { formula: "(NH₄)₂SO₄",  name: "Ammonium sulfate",   kind: "ionic",     parts: [{ el: "N", n: 2, ar: 14 }, { el: "H", n: 8, ar: 1 }, { el: "S", n: 1, ar: 32 }, { el: "O", n: 4, ar: 16 }], note: "(NH₄)₂ gives 2 N and 2 × 4 = 8 H. Plus 1 S and 4 O." },
+  { formula: "Al₂(SO₄)₃",  name: "Aluminium sulfate",  kind: "ionic",     parts: [{ el: "Al", n: 2, ar: 27 }, { el: "S", n: 3, ar: 32 }, { el: "O", n: 12, ar: 16 }], note: "Watch out! (SO₄)₃ gives 3 S and 3 × 4 = 12 O atoms." },
+  { formula: "CuSO₄·5H₂O", name: "Hydrated copper(II) sulfate", kind: "ionic", parts: [{ el: "Cu", n: 1, ar: 64 }, { el: "S", n: 1, ar: 32 }, { el: "O (in SO₄)", n: 4, ar: 16 }, { el: "5 × H₂O", n: 5, ar: 18 }], note: "The dot means ADD 5 water molecules (5 × 18 = 90). Never multiply the whole compound by 5!" }
+];
+
+const mrBtns = byId("mr-btns");
+COMPOUNDS.forEach(function (c, idx) {
+  const b = el("button", "btn", c.formula);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(idx === 3));
+  b.addEventListener("click", function () {
+    Array.prototype.forEach.call(mrBtns.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    showMr(c);
+  });
+  mrBtns.appendChild(b);
+});
+
+function showMr(c) {
+  let total = 0;
+  let rows = "";
+  const sumTerms = [];
+  c.parts.forEach(function (p) {
+    const sub = p.n * p.ar;
+    total += sub;
+    sumTerms.push("(" + p.n + " × " + p.ar + ")");
+    rows += "<tr><td><strong>" + p.el + "</strong></td><td class='num'>" + p.n + "</td><td class='num'>" + p.ar + "</td><td class='num'>" + sub + "</td></tr>";
+  });
+  const kindLabel = c.kind === "molecular"
+    ? '<span class="pill-badge">Relative molecular mass (covalent molecule)</span>'
+    : '<span class="pill-badge good">Relative formula mass (ionic compound)</span>';
+
+  byId("mr-display").innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">' +
+      '<h3>' + c.formula + ' · ' + c.name + '</h3>' + kindLabel +
+    '</div>' +
+    '<p class="muted" style="margin-bottom:10px">' + c.note + '</p>' +
+    '<div class="scroll-x"><table class="data">' +
+      '<thead><tr><th>Part</th><th class="num">Count</th><th class="num">Aᵣ / Mᵣ</th><th class="num">Subtotal</th></tr></thead>' +
+      '<tbody>' + rows + '<tr class="hi-row"><td colspan="3">Total Mᵣ</td><td class="num">' + total + '</td></tr></tbody>' +
+    '</table></div>' +
+    '<div class="stat-row" style="margin-top:12px">' +
+      '<div class="stat"><div class="k">Calculation</div><div class="v" style="font-size:1rem">' + sumTerms.join(" + ") + ' = ' + total + '</div></div>' +
+      '<div class="stat"><div class="k">Mᵣ (no unit)</div><div class="v">' + total + '</div></div>' +
+      '<div class="stat"><div class="k">Molar mass (M)</div><div class="v">' + total + ' g mol⁻¹</div></div>' +
+    '</div>';
+}
+showMr(COMPOUNDS[3]);
+
+/* ---------- Quick Check ---------- */
+quickCheck(byId("qc-s1"), [
+  {
+    q: "Boron is 20% boron-10 and 80% boron-11. What is the relative atomic mass (Aᵣ) of boron?",
+    o: ["10.2", "10.5", "10.8", "10.8 g mol⁻¹"],
+    a: 2,
+    e: "Aᵣ = (10 × 20 + 11 × 80) ÷ 100 = 1080 ÷ 100 = 10.8. Remember Aᵣ has no unit!"
+  },
+  {
+    q: "How many oxygen atoms are in one formula unit of Ca(NO₃)₂?",
+    o: ["3", "5", "6", "9"],
+    a: 2,
+    e: "The subscript 2 outside the bracket multiplies the 3 oxygen atoms inside: 2 × 3 = 6 oxygen atoms."
+  },
+  {
+    q: "Calculate Mᵣ for Ca(OH)₂. (Aᵣ: Ca = 40, O = 16, H = 1)",
+    o: ["57", "58", "74", "114"],
+    a: 2,
+    e: "Mᵣ = 40 + 2 × (16 + 1) = 40 + 34 = 74."
+  },
+  {
+    q: "Calculate Mᵣ for CuSO₄·5H₂O. (Aᵣ: Cu = 64, S = 32, O = 16, H = 1)",
+    o: ["160", "178", "250", "800"],
+    a: 2,
+    e: "CuSO₄ = 64 + 32 + 64 = 160. Five water molecules = 5 × 18 = 90. Total = 160 + 90 = 250."
+  },
+  {
+    q: "For which substance should Mᵣ be called 'relative formula mass' rather than 'relative molecular mass'?",
+    o: ["CO₂", "H₂O", "CH₄", "MgO"],
+    a: 3,
+    e: "MgO is an ionic compound made of Mg²⁺ and O²⁻ ions, so it has a relative formula mass. CO₂, H₂O and CH₄ are covalent molecules."
+  },
+  {
+    q: "What is the key difference between Mᵣ and molar mass (M)?",
+    o: ["They have different numerical values", "Mᵣ has no unit, whereas molar mass has the unit g mol⁻¹", "Molar mass is only for elements", "Mᵣ is measured in grams"],
+    a: 1,
+    e: "Mᵣ is a ratio compared with 1/12 of a carbon-12 atom, so the units cancel. Molar mass is the actual mass of 1 mole in g mol⁻¹."
+  }
+], { title: "S1 Quick check", dataNote: "Aᵣ: H 1, O 16, S 32, Ca 40, Cu 64" });
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S5 · Empirical &amp; Molecular Formulae · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-emp)">
+        <span class="z">S5</span>
+        <span class="s">P₂O₅</span>
+        <span class="n">Formulae</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S5 · Deducing formulae from data</p>
+        <h1>Empirical &amp; molecular formulae</h1>
+        <p class="lead">An empirical formula is the simplest whole-number ratio of atoms. A molecular formula is the actual number of atoms in one molecule. Follow one four-row table every time, and you will never get stuck on decimals.</p>
+        <nav class="toc">
+          <a href="#definitions">Two definitions</a>
+          <a href="#emp-stepper">4-stage table stepper</a>
+          <a href="#mol-stacker">Empirical → Molecular stacker</a>
+          <a href="#check">Quick check</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Two definitions -->
+  <section class="block" id="definitions">
+    <div class="wrap">
+      <p class="label">Part 1 · Know both exam definitions</p>
+      <h2>Simplest ratio vs actual molecule</h2>
+      <div class="grid-2">
+        <div class="card accent-top" style="--c:var(--c-emp)">
+          <h3>Empirical formula</h3>
+          <p>The formula showing the <strong>simplest whole-number ratio</strong> of the different atoms or ions in a compound.</p>
+          <p class="muted mono">Examples: CH₂O, P₂O₅, MgO, CH₂</p>
+        </div>
+        <div class="card accent-top" style="--c:var(--c-mol)">
+          <h3>Molecular formula</h3>
+          <p>The formula showing the <strong>actual number of atoms</strong> of each element in one molecule of the compound.</p>
+          <p class="muted mono">Examples: C₆H₁₂O₆, P₄O₁₀, C₃H₆</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 4-Stage Empirical Formula Stepper -->
+  <section class="block" id="emp-stepper">
+    <div class="wrap">
+      <p class="label">Part 2 · The 4-stage table that always works</p>
+      <h2>Step through the empirical formula table</h2>
+      <div class="prose">
+        <p>When percentages are given, imagine a <strong>100 g sample</strong> so 44% becomes 44 g. Pick a problem below and click <strong>Next stage</strong> to watch each row of the table fill in explicitly.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive 4-stage empirical formula builder</div>
+        <div class="btn-row" id="emp-presets"></div>
+
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="emp-next">Next stage →</button>
+          <button class="btn" type="button" id="emp-all">Show all 4 stages</button>
+          <button class="btn" type="button" id="emp-reset">Reset</button>
+          <span class="muted mono" id="emp-prog" style="margin-left:auto"></span>
+        </div>
+
+        <div class="scroll-x" id="emp-table-wrap"></div>
+        <div class="info-panel" id="emp-explain"></div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>What if Stage 3 gives a decimal like 1 : 2.5?</strong>
+        NEVER round 2.5 to 3! Multiply <strong>every</strong> element in the ratio by a small integer to clear the fraction:
+        <span class="mono">.5 → × 2</span> (so 1 : 2.5 becomes 2 : 5), <span class="mono">.33 or .67 → × 3</span>, <span class="mono">.25 → × 4</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Empirical -> Molecular Block Stacker -->
+  <section class="block" id="mol-stacker">
+    <div class="wrap">
+      <p class="label">Part 3 · From empirical to molecular formula</p>
+      <h2>Stack empirical blocks until they match Mᵣ</h2>
+      <div class="prose">
+        <p>Every molecular formula is a whole-number multiple of its empirical formula. Find how many blocks fit by dividing the real <strong>Mᵣ</strong> by the <strong>empirical formula mass</strong>.</p>
+      </div>
+
+      <div class="formula-box">
+        multiplier = Mᵣ ÷ empirical formula mass
+        <span class="formula-sub">Then multiply every subscript in the empirical formula by that whole number.</span>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive molecular formula block stacker</div>
+        <div class="btn-row" id="mol-btns"></div>
+        <div class="slider">
+          <label for="mult-slider">Multiplier (n blocks)</label>
+          <input id="mult-slider" type="range" min="1" max="6" step="1" value="6">
+          <output id="mult-out">× 6</output>
+        </div>
+        <svg id="stack-svg" viewBox="0 0 680 120" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Stacked empirical formula blocks forming a molecular formula"></svg>
+        <div class="info-panel" id="stack-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Quick check -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Check yourself</p>
+      <h2>S5 Quick check</h2>
+      <div id="qc-s5"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("05-empirical-molecular.html");
+
+/* ---------- Bench 1: 4-Stage Empirical Formula Stepper ---------- */
+const EMP_PROBS = [
+  {
+    label: "P₂O₅ (44% P, 56% O · decimal trap!)",
+    prompt: "A compound is 44% phosphorus and 56% oxygen by mass. (Aᵣ: P = 31, O = 16)",
+    els: ["P", "O"],
+    mass: ["44 g", "56 g"],
+    ar: ["31", "16"],
+    moles: ["44 ÷ 31 = 1.42 mol", "56 ÷ 16 = 3.50 mol"],
+    divSmall: ["1.42 ÷ 1.42 = 1.00", "3.50 ÷ 1.42 = 2.46 ≈ 2.5"],
+    whole: ["1 × 2 = 2", "2.5 × 2 = 5"],
+    formula: "P₂O₅",
+    tip: "Stage 3 gave 1 : 2.5. Do NOT round 2.5! Multiply both numbers by 2 to get the whole-number ratio 2 : 5 → P₂O₅."
+  },
+  {
+    label: "MgO (0.24 g Mg, 0.16 g O)",
+    prompt: "0.24 g of magnesium combines with 0.16 g of oxygen. (Aᵣ: Mg = 24, O = 16)",
+    els: ["Mg", "O"],
+    mass: ["0.24 g", "0.16 g"],
+    ar: ["24", "16"],
+    moles: ["0.24 ÷ 24 = 0.010 mol", "0.16 ÷ 16 = 0.010 mol"],
+    divSmall: ["0.010 ÷ 0.010 = 1", "0.010 ÷ 0.010 = 1"],
+    whole: ["1", "1"],
+    formula: "MgO",
+    tip: "Both elements are 0.010 mol, so the ratio is already 1 : 1 → MgO."
+  },
+  {
+    label: "CH₂O (40.0% C, 6.7% H, 53.3% O)",
+    prompt: "An organic compound is 40.0% C, 6.7% H and 53.3% O by mass. (Aᵣ: C = 12, H = 1, O = 16)",
+    els: ["C", "H", "O"],
+    mass: ["40.0 g", "6.7 g", "53.3 g"],
+    ar: ["12", "1", "16"],
+    moles: ["40.0 ÷ 12 = 3.33 mol", "6.7 ÷ 1 = 6.70 mol", "53.3 ÷ 16 = 3.33 mol"],
+    divSmall: ["3.33 ÷ 3.33 = 1", "6.70 ÷ 3.33 = 2.01 ≈ 2", "3.33 ÷ 3.33 = 1"],
+    whole: ["1", "2", "1"],
+    formula: "CH₂O",
+    tip: "3.33 is the smallest mole value. Dividing all three by 3.33 gives 1 : 2 : 1 → CH₂O."
+  },
+  {
+    label: "SiO₂ (47% Si, 53% O)",
+    prompt: "Sand is 47% silicon and 53% oxygen by mass. (Aᵣ: Si = 28, O = 16)",
+    els: ["Si", "O"],
+    mass: ["47 g", "53 g"],
+    ar: ["28", "16"],
+    moles: ["47 ÷ 28 = 1.68 mol", "53 ÷ 16 = 3.31 mol"],
+    divSmall: ["1.68 ÷ 1.68 = 1", "3.31 ÷ 1.68 = 1.97 ≈ 2"],
+    whole: ["1", "2"],
+    formula: "SiO₂",
+    tip: "1.97 is within rounding error of 2, so the whole-number ratio is 1 : 2 → SiO₂."
+  },
+  {
+    label: "CH₄ (75% C, 25% H)",
+    prompt: "A hydrocarbon is 75% carbon and 25% hydrogen by mass. (Aᵣ: C = 12, H = 1)",
+    els: ["C", "H"],
+    mass: ["75 g", "25 g"],
+    ar: ["12", "1"],
+    moles: ["75 ÷ 12 = 6.25 mol", "25 ÷ 1 = 25.0 mol"],
+    divSmall: ["6.25 ÷ 6.25 = 1", "25.0 ÷ 6.25 = 4"],
+    whole: ["1", "4"],
+    formula: "CH₄",
+    tip: "Dividing by 6.25 gives an exact 1 : 4 ratio → CH₄."
+  }
+];
+
+let curEmp = 0, empStage = 1;
+const empPresets = byId("emp-presets");
+EMP_PROBS.forEach(function (p, i) {
+  const b = el("button", "btn", p.label);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", function () {
+    curEmp = i; empStage = 1;
+    Array.prototype.forEach.call(empPresets.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderEmp();
+  });
+  empPresets.appendChild(b);
+});
+
+function renderEmp() {
+  const p = EMP_PROBS[curEmp];
+  byId("emp-prog").textContent = "Stage " + empStage + " of 4";
+  const th = "<tr><th>Stage</th>" + p.els.map(function (e) { return "<th>" + e + "</th>"; }).join("") + "</tr>";
+  const rows = [];
+  rows.push("<tr class='" + (empStage === 1 ? "hi-row" : "") + "'><td><strong>1. Mass (or % in 100 g)</strong></td>" + p.mass.map(function (x) { return "<td class='mono'>" + x + "</td>"; }).join("") + "</tr>");
+  if (empStage >= 2) {
+    rows.push("<tr class='" + (empStage === 2 ? "hi-row" : "") + "'><td><strong>2. Convert to moles (÷ Aᵣ)</strong></td>" + p.moles.map(function (x) { return "<td class='mono'>" + x + "</td>"; }).join("") + "</tr>");
+  }
+  if (empStage >= 3) {
+    rows.push("<tr class='" + (empStage === 3 ? "hi-row" : "") + "'><td><strong>3. Divide by smallest mole</strong></td>" + p.divSmall.map(function (x) { return "<td class='mono'>" + x + "</td>"; }).join("") + "</tr>");
+  }
+  if (empStage >= 4) {
+    rows.push("<tr class='hi-row'><td><strong>4. Simplest whole-number ratio</strong></td>" + p.whole.map(function (x) { return "<td class='mono'><strong>" + x + "</strong></td>"; }).join("") + "</tr>");
+  }
+  byId("emp-table-wrap").innerHTML =
+    '<p style="margin-bottom:8px"><strong>Problem:</strong> ' + p.prompt + '</p>' +
+    '<table class="data"><thead>' + th + '</thead><tbody>' + rows.join("") + '</tbody></table>';
+
+  const stageNotes = [
+    "Stage 1: Write the mass of each element. If given %, treat it as grams in a 100 g sample.",
+    "Stage 2: Divide each mass by its relative atomic mass (Aᵣ) from the Periodic Table to get moles of atoms.",
+    "Stage 3: Find the SMALLEST mole value and divide every column by that smallest number.",
+    "Stage 4: Result = <strong>" + p.formula + "</strong>. " + p.tip
+  ];
+  byId("emp-explain").innerHTML = "<p>" + stageNotes[empStage - 1] + "</p>";
+}
+
+byId("emp-next").addEventListener("click", function () { if (empStage < 4) { empStage++; renderEmp(); } });
+byId("emp-all").addEventListener("click", function () { empStage = 4; renderEmp(); });
+byId("emp-reset").addEventListener("click", function () { empStage = 1; renderEmp(); });
+renderEmp();
+
+/* ---------- Bench 2: Empirical -> Molecular Block Stacker ---------- */
+const MOL_FAMILIES = [
+  { emp: "CH₂O", empMass: 30, maxK: 6, parts: [["C", 1], ["H", 2], ["O", 1]], defMult: 6, names: { 1: "Methanal", 2: "Ethanoic acid", 3: "Lactic acid", 5: "Ribose", 6: "Glucose" } },
+  { emp: "P₂O₅", empMass: 142, maxK: 2, parts: [["P", 2], ["O", 5]], defMult: 2, names: { 1: "Empirical unit only", 2: "Tetraphosphorus decoxide (P₄O₁₀)" } },
+  { emp: "CH₂",  empMass: 14, maxK: 6, parts: [["C", 1], ["H", 2]], defMult: 3, names: { 1: "Empirical unit only", 2: "Ethene", 3: "Propene", 4: "Butene", 5: "Pentene", 6: "Hexene" } }
+];
+let curFam = MOL_FAMILIES[0];
+const molBtns = byId("mol-btns");
+MOL_FAMILIES.forEach(function (f, i) {
+  const b = el("button", "btn", "Empirical: " + f.emp + " (mass " + f.empMass + ")");
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", function () {
+    curFam = f;
+    byId("mult-slider").max = String(f.maxK);
+    byId("mult-slider").value = f.defMult;
+    Array.prototype.forEach.call(molBtns.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawStack();
+  });
+  molBtns.appendChild(b);
+});
+
+function toSub(n) {
+  if (n === 1) return "";
+  const map = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+  return String(n).split("").map(function (c) { return map[c] || c; }).join("");
+}
+
+function drawStack() {
+  const k = parseInt(byId("mult-slider").value, 10);
+  byId("mult-out").textContent = "× " + k;
+  const realMr = curFam.empMass * k;
+  const molFormula = curFam.parts.map(function (p) { return p[0] + toSub(p[1] * k); }).join("");
+  const nameHint = curFam.names[k] ? " (" + curFam.names[k] + ")" : "";
+
+  const bw = 96, gap = 12;
+  const totalW = k * bw + (k - 1) * gap;
+  const startX = (680 - totalW) / 2;
+  let svg = "";
+  for (let i = 0; i < k; i++) {
+    const x = startX + i * (bw + gap);
+    svg += '<rect x="' + x.toFixed(1) + '" y="22" width="' + bw + '" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--c-emp)" stroke-width="2.5"/>';
+    svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="52" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="800" font-family="var(--f-mono)">' + curFam.emp + '</text>';
+    svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="74" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--f-mono)">mass ' + curFam.empMass + '</text>';
+  }
+  svg += '<text x="340" y="108" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="700" font-family="var(--f-mono)">' + k + ' blocks × ' + curFam.empMass + ' = Mᵣ ' + realMr + ' → ' + molFormula + '</text>';
+  byId("stack-svg").innerHTML = svg;
+
+  byId("stack-info").innerHTML =
+    '<div class="eq">Multiplier = Mᵣ ÷ empirical mass = ' + realMr + ' ÷ ' + curFam.empMass + ' = <strong>' + k + '</strong></div>' +
+    '<p style="margin-top:8px">Multiply every subscript in <strong>' + curFam.emp + '</strong> by <strong>' + k + '</strong> → molecular formula = <strong>' + molFormula + '</strong>' + nameHint + '.</p>';
+}
+byId("mult-slider").addEventListener("input", drawStack);
+drawStack();
+
+/* ---------- Quick Check ---------- */
+quickCheck(byId("qc-s5"), [
+  {
+    q: "A compound contains 80% Cu and 20% O by mass. What is its empirical formula? (Aᵣ: Cu = 64, O = 16)",
+    o: ["Cu₂O", "CuO", "CuO₂", "Cu₄O"],
+    a: 1,
+    e: "In 100 g: Cu = 80 ÷ 64 = 1.25 mol; O = 20 ÷ 16 = 1.25 mol. Ratio 1.25 : 1.25 = 1 : 1 → CuO."
+  },
+  {
+    q: "During an empirical formula calculation, Stage 3 gives a mole ratio of Fe : O = 1 : 1.5. What should you do next?",
+    o: ["Round 1.5 up to 2 to get FeO₂", "Round 1.5 down to 1 to get FeO", "Multiply both numbers by 2 to get Fe₂O₃", "Divide both numbers by 1.5"],
+    a: 2,
+    e: "Never round .5! Multiply both numbers by 2: (1 × 2) : (1.5 × 2) = 2 : 3 → Fe₂O₃."
+  },
+  {
+    q: "A compound has empirical formula CH₂ and Mᵣ = 42. What is its molecular formula? (Aᵣ: C = 12, H = 1)",
+    o: ["C₂H₄", "C₃H₆", "C₄H₈", "C₆H₁₂"],
+    a: 1,
+    e: "Empirical mass of CH₂ = 12 + 2 = 14. Multiplier = 42 ÷ 14 = 3. Multiply subscripts by 3 → C₃H₆."
+  },
+  {
+    q: "A compound has empirical formula CH₂O and Mᵣ = 180. What is its molecular formula?",
+    o: ["C₂H₄O₂", "C₃H₆O₃", "C₅H₁₀O₅", "C₆H₁₂O₆"],
+    a: 3,
+    e: "Empirical mass of CH₂O = 12 + 2 + 16 = 30. Multiplier = 180 ÷ 30 = 6 → C₆H₁₂O₆."
+  },
+  {
+    q: "What is the empirical formula of C₄H₈?",
+    o: ["C₄H₈", "C₂H₄", "CH₂", "CH"],
+    a: 2,
+    e: "Divide both subscripts by their highest common factor (4): C₄H₈ simplifies to CH₂."
+  },
+  {
+    q: "Why can P₂O₅ and P₄O₁₀ describe the same compound?",
+    o: ["They are different elements", "P₂O₅ is the empirical formula (simplest 2:5 ratio) and P₄O₁₀ is the actual molecular formula", "P₂O₅ is ionic and P₄O₁₀ is covalent", "One is a solid and one is a gas"],
+    a: 1,
+    e: "P₂O₅ gives the simplest whole-number ratio (empirical mass 142); P₄O₁₀ is the actual molecule (Mᵣ = 284 = 2 × 142)."
+  }
+], { title: "S5 Quick check", dataNote: "Aᵣ: H 1, C 12, O 16, P 31, Cu 64" });
+</script>
+</body>
+</html>

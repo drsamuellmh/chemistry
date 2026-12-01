@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S8 · Percentage Yield, Purity &amp; Mixed Review · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-yld)">
+        <span class="z">S8</span>
+        <span class="s">★</span>
+        <span class="n">Review</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S8 · Real-world stoichiometry &amp; chapter check</p>
+        <h1>Percentage yield, purity &amp; mixed review</h1>
+        <p class="lead">Real experiments never give 100% of the textbook prediction, and real rocks or chemicals are rarely 100% pure. Here you will separate yield from purity, use an interactive route picker for any exam problem, and test yourself on the whole chapter.</p>
+        <nav class="toc">
+          <a href="#recall">Closed-book recall</a>
+          <a href="#compare">Yield vs Purity lab</a>
+          <a href="#worked-yp">Worked examples</a>
+          <a href="#router">Which equation do I use?</a>
+          <a href="#checklist">Five final checks</a>
+          <a href="#check">Mixed chapter review</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 0: Closed-book recall of the 4 mole equations -->
+  <section class="block" id="recall">
+    <div class="wrap">
+      <p class="label">Warm-up · Closed-book recall (required for Criterion A)</p>
+      <h2>Can you write all four mole equations from memory?</h2>
+      <div class="prose">
+        <p>Say each equation and its required units in your head first, then click to reveal and check yourself.</p>
+      </div>
+      <div class="grid-2">
+        <details class="reveal"><summary>1. Mass, moles &amp; molar mass</summary><p class="mono"><strong>n = m / M</strong> &nbsp;(m = n × M ; M = m / n)<br>Units: m in g, M in g mol⁻¹, n in mol.</p></details>
+        <details class="reveal"><summary>2. Particles, moles &amp; Avogadro constant</summary><p class="mono"><strong>n = N / Nₐ</strong> &nbsp;(N = n × Nₐ)<br>Nₐ = 6.02 × 10²³ mol⁻¹.</p></details>
+        <details class="reveal"><summary>3. Gas volume at RTP &amp; moles</summary><p class="mono"><strong>n = V / 24</strong> &nbsp;(V = n × 24)<br>V in dm³ (divide cm³ by 1000).</p></details>
+        <details class="reveal"><summary>4. Solution concentration, volume &amp; moles</summary><p class="mono"><strong>n = c × V</strong> &nbsp;(c = n / V ; V = n / c)<br>c in mol dm⁻³, V in dm³.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Interactive Yield vs Purity Comparator -->
+  <section class="block" id="compare">
+    <div class="wrap">
+      <p class="label">Part 1 · Two completely different percentages</p>
+      <h2>Percentage yield vs percentage purity</h2>
+      <div class="prose">
+        <p>Students often confuse these two equations. <strong>Yield</strong> asks "How much product did I actually collect compared to the stoichiometric maximum?" <strong>Purity</strong> asks "How much of my solid sample is the real chemical, and how much is dirt or impurity?"</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Yield bench -->
+        <div class="bench">
+          <div class="bench-title">Interactive Percentage Yield lab</div>
+          <div class="formula-box" style="font-size:1rem">
+            % yield = (actual yield ÷ theoretical yield) × 100
+          </div>
+          <div class="slider">
+            <label for="y-theo">Theoretical yield</label>
+            <input id="y-theo" type="range" min="20" max="100" step="5" value="80">
+            <output id="y-theo-out">80.0 g</output>
+          </div>
+          <div class="slider">
+            <label for="y-act">Actual yield</label>
+            <input id="y-act" type="range" min="10" max="105" step="1" value="68">
+            <output id="y-act-out">68.0 g</output>
+          </div>
+          <svg id="y-svg" viewBox="0 0 320 72" style="width:100%" role="img" aria-label="Bar comparing actual yield to theoretical yield"></svg>
+          <div class="info-panel" id="y-info"></div>
+        </div>
+
+        <!-- Purity bench -->
+        <div class="bench">
+          <div class="bench-title">Interactive Percentage Purity lab</div>
+          <div class="formula-box" style="font-size:1rem">
+            % purity = (pure mass ÷ impure sample mass) × 100
+          </div>
+          <div class="slider">
+            <label for="p-imp">Impure sample mass</label>
+            <input id="p-imp" type="range" min="5" max="25" step="1" value="10">
+            <output id="p-imp-out">10.0 g</output>
+          </div>
+          <div class="slider">
+            <label for="p-pure">Pure substance inside</label>
+            <input id="p-pure" type="range" min="1" max="25" step="0.5" value="8.5">
+            <output id="p-pure-out">8.5 g</output>
+          </div>
+          <svg id="p-svg" viewBox="0 0 320 72" style="width:100%" role="img" aria-label="Bar comparing pure mass to impure sample mass"></svg>
+          <div class="info-panel" id="p-info"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Why is actual yield usually below 100%?</h3>
+        <ul>
+          <li><strong>Incomplete reaction</strong> (the reaction does not go all the way to completion).</li>
+          <li><strong>Side reactions</strong> (some reactant forms unwanted by-products).</li>
+          <li><strong>Transfer or filtration losses</strong> (solid or liquid sticks to beakers or filter paper).</li>
+          <li><strong>Purification or drying losses</strong> (product lost while washing or recrystallising).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1B: Multi-step Worked Examples for Yield & Purity -->
+  <section class="block" id="worked-yp">
+    <div class="wrap">
+      <p class="label">Part 1B · Multi-step exam worked examples</p>
+      <h2>How to find theoretical yield or pure mass first</h2>
+      <div class="prose">
+        <p>In exam questions, you rarely get the theoretical yield or pure mass handed to you. Usually you must calculate it from a balanced equation or gas volume first. Step through both real examples below.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive 4-step worked examples · % yield &amp; % purity</div>
+        <div class="btn-row" id="yp-presets">
+          <button class="btn" type="button" data-yp="0" aria-pressed="true">% Yield of iron from 126 g Fe₂O₃</button>
+          <button class="btn" type="button" data-yp="1" aria-pressed="false">% Purity of 10.0 g impure CaCO₃ from CO₂ gas</button>
+        </div>
+        <p id="yp-prompt"></p>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="yp-next">Next step →</button>
+          <button class="btn" type="button" id="yp-all">Show all 4 steps</button>
+          <button class="btn" type="button" id="yp-reset">Reset</button>
+          <span class="muted mono" id="yp-prog" style="margin-left:auto"></span>
+        </div>
+        <div class="steps" id="yp-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Route Picker ("Which equation do I use?") -->
+  <section class="block" id="router">
+    <div class="wrap">
+      <p class="label">Part 2 · Never freeze on a multi-step exam question</p>
+      <h2>Interactive "Which equation do I use?" route picker</h2>
+      <div class="prose">
+        <p>Pick what the question <strong>gives</strong> you about Substance A, and what it <strong>asks</strong> you to find for Substance B. The route picker writes out the exact 3-step plan and equations for you.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive stoichiometry route planner</div>
+        <div class="grid-2">
+          <div>
+            <label for="rt-given" style="font-weight:700;display:block;margin-bottom:6px">1. What are you GIVEN (Substance A)?</label>
+            <select id="rt-given" style="width:100%">
+              <option value="mass">Mass in grams (g)</option>
+              <option value="part">Number of particles (N)</option>
+              <option value="gas">Gas volume at RTP (cm³ or dm³)</option>
+              <option value="sol" selected>Solution concentration &amp; volume (c, V)</option>
+            </select>
+          </div>
+          <div>
+            <label for="rt-need" style="font-weight:700;display:block;margin-bottom:6px">2. What do you NEED (Substance B)?</label>
+            <select id="rt-need" style="width:100%">
+              <option value="mass">Mass in grams (g)</option>
+              <option value="part">Number of particles (N)</option>
+              <option value="gas" selected>Gas volume at RTP (dm³)</option>
+              <option value="sol_c">Solution concentration (c in mol dm⁻³)</option>
+              <option value="sol_v">Solution volume (V in dm³ or cm³)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scroll-x">
+          <svg id="rt-svg" viewBox="0 0 760 120" style="width:100%;max-width:760px;display:block;margin:0 auto" role="img" aria-label="Three-step stoichiometry route diagram"></svg>
+        </div>
+
+        <div class="steps" id="rt-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Five Final Checks -->
+  <section class="block" id="checklist">
+    <div class="wrap">
+      <p class="label">Part 3 · Exam discipline</p>
+      <h2>Five checks before you underline your final answer</h2>
+      <div class="grid-3">
+        <div class="card"><h3>1. Balanced equation</h3><p>Did you balance the equation and read the right coefficient ratio?</p></div>
+        <div class="card"><h3>2. Volumes in dm³</h3><p>Did you divide every cm³ volume by 1000 before using 24 or cV?</p></div>
+        <div class="card"><h3>3. Limiting reactant</h3><p>Were TWO reactant amounts given? If yes, did you check which runs out first?</p></div>
+        <div class="card"><h3>4. Units &amp; 3 s.f.</h3><p>Unit attached (g, mol, dm³, mol dm⁻³), and NO unit on Aᵣ or Mᵣ?</p></div>
+        <div class="card"><h3>5. Sense check</h3><p>Is % yield ≤ 100%? If your lab yield is &gt; 100%, the product is wet or impure!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Mixed Chapter Review -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Full Chapter Check (S1–S8)</p>
+      <h2>Mixed stoichiometry review (8 questions)</h2>
+      <div id="qc-s8"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("08-yield-purity-review.html");
+
+/* ---------- Bench 1A: Yield Lab ---------- */
+function drawYield() {
+  const theo = parseFloat(byId("y-theo").value);
+  const act = parseFloat(byId("y-act").value);
+  byId("y-theo-out").textContent = theo.toFixed(1) + " g";
+  byId("y-act-out").textContent = act.toFixed(1) + " g";
+  const pct = (act / theo) * 100;
+  const barW = Math.min(300, (pct / 100) * 300);
+  const over = pct > 100;
+
+  byId("y-svg").innerHTML =
+    '<rect x="10" y="14" width="300" height="32" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>' +
+    '<rect x="10" y="14" width="' + barW.toFixed(1) + '" height="32" rx="6" fill="' + (over ? "var(--bad)" : "var(--c-yld)") + '"/>' +
+    '<text x="160" y="35" text-anchor="middle" fill="' + (barW > 130 ? "#fff" : "var(--ink)") + '" font-size="14" font-weight="800" font-family="var(--f-mono)">' + pct.toFixed(1) + '% yield</text>' +
+    '<text x="10" y="64" fill="var(--muted)" font-size="11" font-family="var(--f-mono)">0%</text>' +
+    '<text x="310" y="64" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--f-mono)">100% (theoretical max = ' + theo.toFixed(1) + ' g)</text>';
+
+  byId("y-info").innerHTML =
+    '<div class="eq">% yield = (' + act.toFixed(1) + ' ÷ ' + theo.toFixed(1) + ') × 100 = <strong>' + pct.toFixed(1) + '%</strong></div>' +
+    (over
+      ? '<p style="margin-top:8px"><span class="pill-badge bad">Warning: &gt; 100%!</span> A true yield cannot exceed 100%. This signals the product is still <strong>wet</strong>, <strong>contaminated</strong>, or weighed wrongly.</p>'
+      : '<p style="margin-top:8px">You collected ' + act.toFixed(1) + ' g out of the maximum ' + theo.toFixed(1) + ' g predicted by the balanced equation.</p>');
+}
+byId("y-theo").addEventListener("input", drawYield);
+byId("y-act").addEventListener("input", drawYield);
+drawYield();
+
+/* ---------- Bench 1B: Purity Lab ---------- */
+function drawPurity() {
+  const imp = parseFloat(byId("p-imp").value);
+  let pure = parseFloat(byId("p-pure").value);
+  if (pure > imp) {
+    pure = imp;
+    byId("p-pure").value = pure;
+  }
+  byId("p-imp-out").textContent = imp.toFixed(1) + " g";
+  byId("p-pure-out").textContent = pure.toFixed(1) + " g";
+  const pct = (pure / imp) * 100;
+  const pureW = (pct / 100) * 300;
+  const dirt = imp - pure;
+
+  byId("p-svg").innerHTML =
+    '<rect x="10" y="14" width="300" height="32" rx="6" fill="var(--muted)" opacity="0.35"/>' +
+    '<rect x="10" y="14" width="' + pureW.toFixed(1) + '" height="32" rx="6" fill="var(--c-pct)"/>' +
+    '<text x="160" y="35" text-anchor="middle" fill="' + (pureW > 130 ? "#fff" : "var(--ink)") + '" font-size="14" font-weight="800" font-family="var(--f-mono)">' + pct.toFixed(1) + '% pure</text>' +
+    '<text x="10" y="64" fill="var(--good)" font-size="11" font-family="var(--f-mono)">Pure: ' + pure.toFixed(1) + ' g</text>' +
+    '<text x="310" y="64" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--f-mono)">Impurity: ' + dirt.toFixed(1) + ' g</text>';
+
+  byId("p-info").innerHTML =
+    '<div class="eq">% purity = (' + pure.toFixed(1) + ' ÷ ' + imp.toFixed(1) + ') × 100 = <strong>' + pct.toFixed(1) + '%</strong></div>' +
+    '<p style="margin-top:8px">Out of the ' + imp.toFixed(1) + ' g rock/sample, <strong>' + pure.toFixed(1) + ' g</strong> is the desired substance and ' + dirt.toFixed(1) + ' g is inert impurity.</p>';
+}
+byId("p-imp").addEventListener("input", drawPurity);
+byId("p-pure").addEventListener("input", drawPurity);
+drawPurity();
+
+/* ---------- Bench 1C: Multi-Step Yield & Purity Stepper ---------- */
+const YP_PROBS = [
+  {
+    prompt: "<strong>% Yield Problem:</strong> 126 g of Fe₂O₃ reacts with excess CO (<span class='mono'>Fe₂O₃ + 3CO → 2Fe + 3CO₂</span>). Actual iron collected = 78.5 g. Calculate % yield. (Aᵣ: Fe = 56, O = 16)",
+    steps: [
+      { head: "Step 1: Find moles of starting reactant", body: "M(Fe₂O₃) = (2 × 56) + (3 × 16) = 160 g mol⁻¹. n(Fe₂O₃) = 126 ÷ 160 = 0.7875 mol." },
+      { head: "Step 2: Use mole ratio to find theoretical moles of product", body: "Fe₂O₃ : Fe = 1 : 2, so theoretical n(Fe) = 2 × 0.7875 = 1.575 mol." },
+      { head: "Step 3: Calculate theoretical mass of iron", body: "Theoretical mass = 1.575 × 56 = 88.2 g Fe." },
+      { head: "Step 4: Calculate percentage yield", body: "% yield = (actual ÷ theoretical) × 100 = (78.5 ÷ 88.2) × 100 = 89.0%." }
+    ]
+  },
+  {
+    prompt: "<strong>% Purity Problem:</strong> 10.0 g of impure limestone (CaCO₃) reacts with excess HCl (<span class='mono'>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</span>) and gives 2.00 dm³ of CO₂ at RTP. Find % purity. (M(CaCO₃) = 100 g mol⁻¹)",
+    steps: [
+      { head: "Step 1: Convert gas volume at RTP to moles", body: "n(CO₂) = V ÷ 24 = 2.00 ÷ 24 = 0.0833 mol CO₂." },
+      { head: "Step 2: Use balanced equation mole ratio", body: "CaCO₃ : CO₂ = 1 : 1, so n(pure CaCO₃) = 0.0833 mol." },
+      { head: "Step 3: Convert pure moles to pure mass", body: "Pure mass of CaCO₃ = 0.0833 × 100 = 8.33 g." },
+      { head: "Step 4: Divide pure mass by impure sample mass", body: "% purity = (8.33 ÷ 10.0) × 100 = 83.3%." }
+    ]
+  }
+];
+let curYp = 0, ypStep = 1;
+document.querySelectorAll("#yp-presets button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    curYp = parseInt(b.dataset.yp, 10);
+    ypStep = 1;
+    document.querySelectorAll("#yp-presets button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderYp();
+  });
+});
+function renderYp() {
+  const p = YP_PROBS[curYp];
+  byId("yp-prompt").innerHTML = p.prompt;
+  byId("yp-prog").textContent = "Step " + ypStep + " of 4";
+  let html = "";
+  for (let i = 0; i < ypStep; i++) {
+    html += '<div class="step' + (i === ypStep - 1 ? " active" : "") + '"><span class="sn">' + (i + 1) + '</span><div><h4>' + p.steps[i].head + '</h4><p>' + p.steps[i].body + '</p></div></div>';
+  }
+  byId("yp-steps").innerHTML = html;
+}
+byId("yp-next").addEventListener("click", function () { if (ypStep < 4) { ypStep++; renderYp(); } });
+byId("yp-all").addEventListener("click", function () { ypStep = 4; renderYp(); });
+byId("yp-reset").addEventListener("click", function () { ypStep = 1; renderYp(); });
+renderYp();
+
+/* ---------- Bench 2: Route Picker ---------- */
+const GIVEN_MAP = {
+  mass: { short: "Mass of A (g)", eq: "n(A) = m / M", detail: "Find M(A) from the Periodic Table, then divide: n(A) = mass ÷ M(A)." },
+  part: { short: "Particles of A (N)", eq: "n(A) = N / Nₐ", detail: "Divide by Avogadro constant: n(A) = N ÷ (6.02 × 10²³). Use brackets on your calculator!" },
+  gas:  { short: "Gas vol of A (RTP)", eq: "n(A) = V / 24", detail: "Convert cm³ to dm³ (÷ 1000) if needed, then divide: n(A) = V(dm³) ÷ 24." },
+  sol:  { short: "Solution A (c & V)", eq: "n(A) = c × V", detail: "Convert cm³ to dm³ (÷ 1000) first, then multiply: n(A) = c × V(dm³)." }
+};
+const NEED_MAP = {
+  mass:  { short: "Mass of B (g)", eq: "m(B) = n(B) × M(B)", detail: "Multiply moles of B by its molar mass M(B). Attach unit g." },
+  part:  { short: "Particles of B (N)", eq: "N(B) = n(B) × Nₐ", detail: "Multiply n(B) by 6.02 × 10²³. If asked for atoms inside a molecule, multiply by the subscript!" },
+  gas:   { short: "Gas vol of B (dm³)", eq: "V(B) = n(B) × 24", detail: "Multiply n(B) by 24 to get gas volume in dm³ at RTP (multiply by 1000 if cm³ is requested)." },
+  sol_c: { short: "Conc of B (mol dm⁻³)", eq: "c(B) = n(B) / V(B)", detail: "Convert V(B) to dm³ (÷ 1000), then divide: c(B) = n(B) ÷ V(dm³)." },
+  sol_v: { short: "Vol of B (dm³)", eq: "V(B) = n(B) / c(B)", detail: "Divide moles by concentration: V(B) = n(B) ÷ c(B) in dm³ (× 1000 for cm³)." }
+};
+
+function renderRoute() {
+  const g = GIVEN_MAP[byId("rt-given").value];
+  const n = NEED_MAP[byId("rt-need").value];
+
+  byId("rt-svg").innerHTML =
+    '<rect x="10" y="24" width="155" height="72" rx="10" fill="var(--surface-2)" stroke="var(--c-mass)" stroke-width="2.5"/>' +
+    '<text x="87" y="54" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--f-mono)">GIVEN</text>' +
+    '<text x="87" y="76" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">' + g.short + '</text>' +
+
+    '<line x1="168" y1="60" x2="218" y2="60" stroke="var(--accent)" stroke-width="3.5"/>' +
+    '<text x="193" y="48" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700" font-family="var(--f-mono)">Step 1</text>' +
+
+    '<rect x="220" y="24" width="130" height="72" rx="10" fill="var(--accent-soft)" stroke="var(--c-mol)" stroke-width="2.5"/>' +
+    '<text x="285" y="54" text-anchor="middle" fill="var(--c-mol)" font-size="11" font-weight="700" font-family="var(--f-mono)">MOLES A</text>' +
+    '<text x="285" y="76" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="800" font-family="var(--f-mono)">n(A)</text>' +
+
+    '<line x1="353" y1="60" x2="407" y2="60" stroke="var(--accent)" stroke-width="3.5"/>' +
+    '<text x="380" y="48" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700" font-family="var(--f-mono)">ratio</text>' +
+
+    '<rect x="410" y="24" width="130" height="72" rx="10" fill="var(--accent-soft)" stroke="var(--c-mol)" stroke-width="2.5"/>' +
+    '<text x="475" y="54" text-anchor="middle" fill="var(--c-mol)" font-size="11" font-weight="700" font-family="var(--f-mono)">MOLES B</text>' +
+    '<text x="475" y="76" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="800" font-family="var(--f-mono)">n(B)</text>' +
+
+    '<line x1="543" y1="60" x2="592" y2="60" stroke="var(--accent)" stroke-width="3.5"/>' +
+    '<text x="568" y="48" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700" font-family="var(--f-mono)">Step 3</text>' +
+
+    '<rect x="595" y="24" width="155" height="72" rx="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2.5"/>' +
+    '<text x="672" y="54" text-anchor="middle" fill="var(--good)" font-size="11" font-weight="700" font-family="var(--f-mono)">NEEDED</text>' +
+    '<text x="672" y="76" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">' + n.short + '</text>';
+
+  byId("rt-steps").innerHTML =
+    '<div class="step active"><span class="sn">1</span><div><h4>Convert GIVEN → moles of A: <span class="mono">' + g.eq + '</span></h4><p>' + g.detail + '</p></div></div>' +
+    '<div class="step"><span class="sn">2</span><div><h4>Use the balanced equation mole ratio: <span class="mono">n(A) → n(B)</span></h4><p>Compare the big coefficients in the balanced equation (and if TWO reactant amounts are given, check which reactant is limiting first!).</p></div></div>' +
+    '<div class="step"><span class="sn">3</span><div><h4>Convert moles of B → NEEDED: <span class="mono">' + n.eq + '</span></h4><p>' + n.detail + '</p></div></div>';
+}
+byId("rt-given").addEventListener("change", renderRoute);
+byId("rt-need").addEventListener("change", renderRoute);
+renderRoute();
+
+/* ---------- Mixed Chapter Review (8 questions) ---------- */
+quickCheck(byId("qc-s8"), [
+  {
+    q: "(S1) Calculate Mᵣ for aluminium sulfate, Al₂(SO₄)₃. (Aᵣ: Al = 27, S = 32, O = 16)",
+    o: ["150", "214", "342", "342 g mol⁻¹"],
+    a: 2,
+    e: "Mᵣ = (2 × 27) + (3 × 32) + (12 × 16) = 54 + 96 + 192 = 342 (with no unit)."
+  },
+  {
+    q: "(S2) What is the percentage of iron by mass in Fe₂O₃? (Aᵣ: Fe = 56, O = 16)",
+    o: ["35.0%", "56.0%", "70.0%", "77.8%"],
+    a: 2,
+    e: "Mᵣ(Fe₂O₃) = 112 + 48 = 160. %Fe = (112 ÷ 160) × 100 = 70.0%."
+  },
+  {
+    q: "(S3/S4) How many moles are in 25.0 g of CaCO₃? (M = 100 g mol⁻¹)",
+    o: ["0.0250 mol", "0.250 mol", "4.00 mol", "2500 mol"],
+    a: 1,
+    e: "n = m / M = 25.0 ÷ 100 = 0.250 mol."
+  },
+  {
+    q: "(S5) A compound is 40.0% C, 6.7% H and 53.3% O by mass, and Mᵣ = 60. What is its molecular formula?",
+    o: ["CH₂O", "C₂H₄O₂", "C₃H₆O₃", "C₆H₁₂O₆"],
+    a: 1,
+    e: "Moles in 100 g: C 3.33, H 6.70, O 3.33 → empirical formula CH₂O (mass 30). Multiplier = 60 ÷ 30 = 2 → C₂H₄O₂."
+  },
+  {
+    q: "(S6/S7) 2.40 g of Mg reacts with 0.150 mol HCl: Mg + 2HCl → MgCl₂ + H₂. What volume of H₂ forms at RTP?",
+    o: ["1.80 dm³", "2.40 dm³", "3.60 dm³", "4.80 dm³"],
+    a: 0,
+    e: "n(Mg) = 2.40 ÷ 24 = 0.100 mol (needs 0.200 mol HCl). Only 0.150 mol HCl is present, so HCl is limiting. n(H₂) = 0.150 ÷ 2 = 0.0750 mol. V = 0.0750 × 24 = 1.80 dm³."
+  },
+  {
+    q: "(S7) 10.0 g of NaOH (M = 40.0 g mol⁻¹) is made up to 250 cm³ of solution. Find c in mol dm⁻³.",
+    o: ["0.250 mol dm⁻³", "0.500 mol dm⁻³", "1.00 mol dm⁻³", "4.00 mol dm⁻³"],
+    a: 2,
+    e: "n(NaOH) = 10.0 ÷ 40.0 = 0.250 mol. V = 250 ÷ 1000 = 0.250 dm³. c = 0.250 ÷ 0.250 = 1.00 mol dm⁻³."
+  },
+  {
+    q: "(S8) A reaction has theoretical yield 24.0 g and actual yield 21.6 g. Calculate the percentage yield.",
+    o: ["80.0%", "85.0%", "90.0%", "111%"],
+    a: 2,
+    e: "% yield = (21.6 ÷ 24.0) × 100 = 90.0%."
+  },
+  {
+    q: "(S8) 10.0 g of impure CaCO₃ reacts with excess acid and produces 2.16 dm³ of CO₂ at RTP (1:1 ratio). Find the % purity of the CaCO₃.",
+    o: ["80.0%", "83.3%", "90.0%", "92.5%"],
+    a: 2,
+    e: "n(CO₂) = 2.16 ÷ 24 = 0.0900 mol = n(CaCO₃). Pure mass = 0.0900 × 100 = 9.00 g. % purity = (9.00 ÷ 10.0) × 100 = 90.0%."
+  }
+], { title: "S8 Mixed chapter review", dataNote: "Aᵣ: H 1, C 12, O 16, Na 23, Mg 24, Al 27, S 32, Ca 40, Fe 56 · 1 mol gas = 24 dm³ at RTP" });
+</script>
+</body>
+</html>

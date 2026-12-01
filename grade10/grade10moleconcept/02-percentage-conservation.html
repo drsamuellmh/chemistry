@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 · Percentage Composition &amp; Conservation of Mass · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-pct)">
+        <span class="z">S2</span>
+        <span class="s">%</span>
+        <span class="n">Mass %</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S2 · Mass relationships</p>
+        <h1>Percentage composition &amp; conservation of mass</h1>
+        <p class="lead">Counting atoms is not the same as weighing them. Here you will see why SO₂ is 50% sulfur by mass, how to use a 100 g sample, and how conservation of mass lets us scale reacting masses.</p>
+        <nav class="toc">
+          <a href="#pct-vis">Atom ratio vs mass %</a>
+          <a href="#conservation">Conservation of mass</a>
+          <a href="#proportion">Simple proportion</a>
+          <a href="#check">Quick check</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Percentage composition -->
+  <section class="block" id="pct-vis">
+    <div class="wrap">
+      <p class="label">Part 1 · Percentage composition by mass</p>
+      <h2>Why is SO₂ 50% sulfur when there are twice as many oxygen atoms?</h2>
+      <div class="prose">
+        <p>One sulfur atom has Aᵣ = 32, while one oxygen atom has Aᵣ = 16. So <strong>one</strong> sulfur atom weighs the same as <strong>two</strong> oxygen atoms! Always use the element's total mass contribution, never just the atom count.</p>
+      </div>
+
+      <div class="formula-box">
+        % element = (total Aᵣ of element in formula ÷ Mᵣ) × 100
+        <span class="formula-sub">In a <strong>100 g sample</strong>, the percentage tells you directly how many grams of that element are present.</span>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive atom-count vs mass-% visualiser</div>
+        <div class="btn-row" id="pct-btns"></div>
+        <div class="slider">
+          <label for="sample-mass">Sample mass</label>
+          <input id="sample-mass" type="range" min="10" max="200" step="10" value="100">
+          <output id="sample-out">100 g</output>
+        </div>
+        <svg id="pct-svg" viewBox="0 0 680 150" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Comparison of atom count ratio and mass percentage"></svg>
+        <div class="info-panel" id="pct-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Conservation of mass -->
+  <section class="block" id="conservation">
+    <div class="wrap">
+      <p class="label">Part 2 · Conservation of mass</p>
+      <h2>Atoms are rearranged, never created or destroyed</h2>
+      <div class="prose">
+        <p>In a closed system, the total mass of reactants always equals the total mass of products because every atom on the left must appear on the right.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Example · Combustion of propane: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</div>
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr><th>Element</th><th>Reactants (left)</th><th>Products (right)</th><th>Mass on each side</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Carbon (C)</strong></td><td>3 C in C₃H₈</td><td>3 C in 3CO₂</td><td class="num">3 × 12 = 36</td></tr>
+              <tr><td><strong>Hydrogen (H)</strong></td><td>8 H in C₃H₈</td><td>8 H in 4H₂O</td><td class="num">8 × 1 = 8</td></tr>
+              <tr><td><strong>Oxygen (O)</strong></td><td>10 O in 5O₂</td><td>6 O (3CO₂) + 4 O (4H₂O) = 10 O</td><td class="num">10 × 16 = 160</td></tr>
+              <tr class="hi-row"><td colspan="3">Total relative mass: 44 + 160 = 204 (left) and 132 + 72 = 204 (right)</td><td class="num">204 = 204</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row" id="flask-btns">
+          <button class="btn" type="button" data-f="closed" aria-pressed="true">Closed flask (sealed)</button>
+          <button class="btn" type="button" data-f="open" aria-pressed="false">Open flask (CO₂ escapes)</button>
+        </div>
+        <div class="info-panel" id="flask-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Simple proportion -->
+  <section class="block" id="proportion">
+    <div class="wrap">
+      <p class="label">Part 3 · Reacting masses by simple proportion</p>
+      <h2>Scaling a known reaction without needing moles yet</h2>
+      <div class="prose">
+        <p>If you already know that <strong>3.0 g of Mg</strong> burns to form <strong>5.0 g of MgO</strong>, any other mass of magnesium scales by the exact same factor.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive proportion scaler · 2Mg + O₂ → 2MgO</div>
+        <div class="slider">
+          <label for="mg-slider">Mass of Mg burned</label>
+          <input id="mg-slider" type="range" min="0.3" max="9.0" step="0.3" value="1.2">
+          <output id="mg-out">1.2 g</output>
+        </div>
+        <div class="stat-row" id="prop-stats"></div>
+        <div class="info-panel" id="prop-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Quick check -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Check yourself</p>
+      <h2>S2 Quick check</h2>
+      <div id="qc-s2"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("02-percentage-conservation.html");
+
+/* ---------- Bench 1: Atom ratio vs Mass % ---------- */
+const PCT_DATA = [
+  { formula: "SO₂",        name: "Sulfur dioxide",    els: [{ s: "S", n: 1, ar: 32, c: "#c45d17" }, { s: "O", n: 2, ar: 16, c: "#1f5a96" }] },
+  { formula: "H₂O",        name: "Water",             els: [{ s: "H", n: 2, ar: 1, c: "#2e6b3f" },  { s: "O", n: 1, ar: 16, c: "#1f5a96" }] },
+  { formula: "CO₂",        name: "Carbon dioxide",    els: [{ s: "C", n: 1, ar: 12, c: "#586579" }, { s: "O", n: 2, ar: 16, c: "#1f5a96" }] },
+  { formula: "NH₄NO₃",     name: "Ammonium nitrate",  els: [{ s: "N", n: 2, ar: 14, c: "#6b3fa0" }, { s: "H", n: 4, ar: 1, c: "#2e6b3f" }, { s: "O", n: 3, ar: 16, c: "#1f5a96" }] },
+  { formula: "CH₄N₂O",     name: "Urea (fertiliser)", els: [{ s: "N", n: 2, ar: 14, c: "#6b3fa0" }, { s: "C", n: 1, ar: 12, c: "#586579" }, { s: "H", n: 4, ar: 1, c: "#2e6b3f" }, { s: "O", n: 1, ar: 16, c: "#1f5a96" }] },
+  { formula: "(NH₄)₂SO₄",  name: "Ammonium sulfate",  els: [{ s: "N", n: 2, ar: 14, c: "#6b3fa0" }, { s: "H", n: 8, ar: 1, c: "#2e6b3f" }, { s: "S", n: 1, ar: 32, c: "#c45d17" }, { s: "O", n: 4, ar: 16, c: "#1f5a96" }] },
+  { formula: "Fe₂O₃",      name: "Iron(III) oxide",   els: [{ s: "Fe", n: 2, ar: 56, c: "#a23b1e" }, { s: "O", n: 3, ar: 16, c: "#1f5a96" }] }
+];
+let curPct = PCT_DATA[0];
+
+const pctBtns = byId("pct-btns");
+PCT_DATA.forEach(function (d, i) {
+  const b = el("button", "btn", d.formula);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", function () {
+    curPct = d;
+    Array.prototype.forEach.call(pctBtns.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawPct();
+  });
+  pctBtns.appendChild(b);
+});
+
+function drawPct() {
+  const sample = parseFloat(byId("sample-mass").value);
+  byId("sample-out").textContent = sample + " g";
+
+  const totAtoms = curPct.els.reduce(function (a, e) { return a + e.n; }, 0);
+  const mr = curPct.els.reduce(function (a, e) { return a + e.n * e.ar; }, 0);
+
+  let svg = '<text x="10" y="22" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--f-mono)">ATOM COUNT RATIO (total ' + totAtoms + ' atoms)</text>';
+  let x = 10, W = 660;
+  curPct.els.forEach(function (e) {
+    const w = (e.n / totAtoms) * W;
+    svg += '<rect x="' + x.toFixed(1) + '" y="30" width="' + w.toFixed(1) + '" height="36" fill="' + e.c + '" stroke="var(--surface)" stroke-width="2" rx="4"/>';
+    if (w > 46) {
+      svg += '<text x="' + (x + w / 2).toFixed(1) + '" y="53" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">' + e.n + ' ' + e.s + '</text>';
+    }
+    x += w;
+  });
+
+  svg += '<text x="10" y="92" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--f-mono)">PERCENTAGE BY MASS (Mᵣ = ' + mr + ')</text>';
+  x = 10;
+  const rows = [];
+  curPct.els.forEach(function (e) {
+    const massPart = e.n * e.ar;
+    const pct = (massPart / mr) * 100;
+    const grams = (pct / 100) * sample;
+    const w = (massPart / mr) * W;
+    svg += '<rect x="' + x.toFixed(1) + '" y="100" width="' + w.toFixed(1) + '" height="36" fill="' + e.c + '" stroke="var(--surface)" stroke-width="2" rx="4"/>';
+    if (w > 64) {
+      svg += '<text x="' + (x + w / 2).toFixed(1) + '" y="123" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">' + e.s + ' ' + pct.toFixed(1) + '%</text>';
+    }
+    x += w;
+    rows.push("<tr><td><strong>" + e.s + "</strong></td><td class='num'>" + e.n + " × " + e.ar + " = " + massPart + "</td><td class='num'>" + pct.toFixed(1) + "%</td><td class='num'>" + grams.toFixed(1) + " g</td></tr>");
+  });
+
+  byId("pct-svg").innerHTML = svg;
+  byId("pct-info").innerHTML =
+    '<p style="margin-bottom:8px"><strong>' + curPct.formula + ' (' + curPct.name + ')</strong> · Mᵣ = ' + mr + '</p>' +
+    '<div class="scroll-x"><table class="data"><thead><tr><th>Element</th><th class="num">Total Aᵣ</th><th class="num">% by mass</th><th class="num">Mass in ' + sample + ' g</th></tr></thead><tbody>' +
+    rows.join("") + '</tbody></table></div>';
+}
+byId("sample-mass").addEventListener("input", drawPct);
+drawPct();
+
+/* ---------- Bench 1B: Closed vs Open Flask ---------- */
+function setFlask(mode) {
+  document.querySelectorAll("#flask-btns button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.f === mode));
+  });
+  if (mode === "closed") {
+    byId("flask-info").innerHTML =
+      '<span class="pill-badge good">Balance reading: 10.0 g → 10.0 g (unchanged)</span>' +
+      '<p style="margin-top:6px">Reaction: <span class="mono">CaCO₃(s) → CaO(s) + CO₂(g)</span>. In a sealed flask, all 5.6 g of solid CaO and 4.4 g of CO₂ gas stay inside, so total mass stays <strong>10.0 g</strong>.</p>';
+  } else {
+    byId("flask-info").innerHTML =
+      '<span class="pill-badge warn">Balance reading: 10.0 g → 5.6 g (appears to drop by 4.4 g)</span>' +
+      '<p style="margin-top:6px">Reaction: <span class="mono">CaCO₃(s) → CaO(s) + CO₂(g)</span>. Mass is STILL conserved! The missing <strong>4.4 g</strong> is CO₂ gas that escaped into the room (5.6 g + 4.4 g = 10.0 g).</p>';
+  }
+}
+document.querySelectorAll("#flask-btns button").forEach(function (b) {
+  b.addEventListener("click", function () { setFlask(b.dataset.f); });
+});
+setFlask("closed");
+
+/* ---------- Bench 2: Simple proportion ---------- */
+function drawProp() {
+  const mg = parseFloat(byId("mg-slider").value);
+  const factor = mg / 3.0;
+  const mgo = 5.0 * factor;
+  const o2 = mgo - mg;
+  byId("mg-out").textContent = mg.toFixed(1) + " g";
+  byId("prop-stats").innerHTML =
+    '<div class="stat"><div class="k">Scale factor</div><div class="v">' + factor.toFixed(2) + '</div></div>' +
+    '<div class="stat"><div class="k">Oxygen used</div><div class="v">' + o2.toFixed(1) + ' g</div></div>' +
+    '<div class="stat"><div class="k">MgO formed</div><div class="v">' + mgo.toFixed(1) + ' g</div></div>';
+  byId("prop-steps").innerHTML =
+    '<div class="eq">Factor = ' + mg.toFixed(1) + ' ÷ 3.0 = ' + factor.toFixed(2) + '  →  MgO = 5.0 × ' + factor.toFixed(2) + ' = <strong>' + mgo.toFixed(1) + ' g</strong></div>' +
+    '<p style="margin-top:8px">Check conservation of mass: ' + mg.toFixed(1) + ' g Mg + ' + o2.toFixed(1) + ' g O₂ = ' + mgo.toFixed(1) + ' g MgO.</p>';
+}
+byId("mg-slider").addEventListener("input", drawProp);
+drawProp();
+
+/* ---------- Quick Check ---------- */
+quickCheck(byId("qc-s2"), [
+  {
+    q: "What is the percentage of oxygen by mass in CO₂? (Aᵣ: C = 12, O = 16)",
+    o: ["36.4%", "50.0%", "66.7%", "72.7%"],
+    a: 3,
+    e: "Mᵣ(CO₂) = 12 + 32 = 44. %O = (32 ÷ 44) × 100 = 72.7%."
+  },
+  {
+    q: "What is the percentage of nitrogen by mass in ammonium nitrate, NH₄NO₃? (Mᵣ = 80, N = 14)",
+    o: ["17.5%", "28.0%", "35.0%", "70.0%"],
+    a: 2,
+    e: "There are TWO nitrogen atoms in NH₄NO₃ (2 × 14 = 28). %N = (28 ÷ 80) × 100 = 35.0%."
+  },
+  {
+    q: "How many grams of nitrogen are in 20.0 g of NH₄NO₃ (35.0% N)?",
+    o: ["3.50 g", "7.00 g", "14.0 g", "35.0 g"],
+    a: 1,
+    e: "35.0% of 20.0 g = 0.350 × 20.0 = 7.00 g."
+  },
+  {
+    q: "10.0 g of CaCO₃ is heated and forms 5.6 g of CaO plus CO₂ gas. What mass of CO₂ forms?",
+    o: ["4.4 g", "5.6 g", "10.0 g", "15.6 g"],
+    a: 0,
+    e: "By conservation of mass, total product mass equals reactant mass: 10.0 − 5.6 = 4.4 g of CO₂."
+  },
+  {
+    q: "3.0 g of Mg reacts with oxygen to form 5.0 g of MgO. Using simple proportion, what mass of MgO forms from 1.2 g of Mg?",
+    o: ["1.2 g", "2.0 g", "2.5 g", "3.0 g"],
+    a: 1,
+    e: "Scale factor = 1.2 ÷ 3.0 = 0.40. Mass of MgO = 5.0 × 0.40 = 2.0 g."
+  },
+  {
+    q: "Which fertiliser supplies more nitrogen per 100 g: urea (CH₄N₂O, Mᵣ = 60) or ammonium sulfate ((NH₄)₂SO₄, Mᵣ = 132)?",
+    o: ["Urea (46.7% N)", "Ammonium sulfate (21.2% N)", "Both supply 28 g N per 100 g", "Cannot tell without moles"],
+    a: 0,
+    e: "Both have 2 N atoms (mass 28), so the smaller Mᵣ gives the higher percentage: urea is 28/60 × 100 = 46.7% N, whereas ammonium sulfate is 28/132 × 100 = 21.2% N."
+  }
+], { title: "S2 Quick check", dataNote: "Aᵣ: H 1, C 12, N 14, O 16, S 32" });
+</script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 · The Mole &amp; Avogadro Constant · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-mol)">
+        <span class="z">S3</span>
+        <span class="s">Nₐ</span>
+        <span class="n">The mole</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S3 · The core counting unit</p>
+        <h1>The mole &amp; Avogadro constant</h1>
+        <p class="lead">A mole is not a mass. A mole is a counting word, just like a dozen. Once you see why 1 mole of water weighs 18 g while 1 mole of copper weighs 64 g, Mole Equations 1 and 2 become simple.</p>
+        <nav class="toc">
+          <a href="#analogy">Dozen vs Mole</a>
+          <a href="#particles">Atoms, molecules or units?</a>
+          <a href="#triangles">Interactive Equation 1 &amp; 2 lab</a>
+          <a href="#worked">Explicit worked examples</a>
+          <a href="#check">Quick check</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Dozen vs Mole interactive balance -->
+  <section class="block" id="analogy">
+    <div class="wrap">
+      <p class="label">Part 1 · What is a mole?</p>
+      <h2>Same count, different mass: the dozen analogy</h2>
+      <div class="prose">
+        <p>When you buy <strong>1 dozen</strong> eggs, you get 12 eggs. When you buy <strong>1 dozen</strong> watermelons, you still get 12 items, but the watermelons are much heavier! Chemistry uses a much bigger counting word called the <strong>mole (mol)</strong>:</p>
+      </div>
+
+      <div class="formula-box">
+        1 mole = 6.02 × 10²³ particles (Avogadro constant, Nₐ = 6.02 × 10²³ mol⁻¹)
+        <span class="formula-sub">602,000,000,000,000,000,000,000 particles in every single mole.</span>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive 1-mole balance · pick two substances to compare side by side</div>
+        <div class="grid-2">
+          <div>
+            <label for="sub-left" style="font-weight:700;display:block;margin-bottom:6px">Left pan</label>
+            <select id="sub-left" style="width:100%"></select>
+          </div>
+          <div>
+            <label for="sub-right" style="font-weight:700;display:block;margin-bottom:6px">Right pan</label>
+            <select id="sub-right" style="width:100%"></select>
+          </div>
+        </div>
+        <div class="slider">
+          <label for="mol-amt">Amount on BOTH pans</label>
+          <input id="mol-amt" type="range" min="0.5" max="3.0" step="0.5" value="1.0">
+          <output id="mol-amt-out">1.0 mol</output>
+        </div>
+
+        <svg id="mole-scale-svg" viewBox="0 0 680 210" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Balance comparing equal moles of two substances"></svg>
+
+        <div class="info-panel" id="scale-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Representative particles -->
+  <section class="block" id="particles">
+    <div class="wrap">
+      <p class="label">Part 2 · Choose the right particle word</p>
+      <h2>Atoms, molecules, or formula units?</h2>
+      <div class="prose">
+        <p>One mole always contains <span class="mono">6.02 × 10²³</span> particles, but the <em>name</em> of the particle depends on the bonding of the substance:</p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-top" style="--c:var(--c-mass)">
+          <h3>Atoms <span class="tag">Elements (metals &amp; noble gases)</span></h3>
+          <p>Examples: <span class="mono">Fe</span>, <span class="mono">Cu</span>, <span class="mono">Mg</span>, <span class="mono">C</span>, <span class="mono">He</span>.</p>
+          <p class="muted">1 mol Cu = 6.02 × 10²³ Cu atoms (mass = 64 g).</p>
+        </div>
+        <div class="card accent-top" style="--c:var(--c-mol)">
+          <h3>Molecules <span class="tag">Covalent substances</span></h3>
+          <p>Examples: <span class="mono">H₂O</span>, <span class="mono">CO₂</span>, <span class="mono">CH₄</span>, <span class="mono">O₂</span>, <span class="mono">H₂</span>.</p>
+          <p class="muted">1 mol H₂O = 6.02 × 10²³ H₂O molecules (mass = 18 g).</p>
+        </div>
+        <div class="card accent-top" style="--c:var(--c-pct)">
+          <h3>Formula units <span class="tag">Ionic compounds</span></h3>
+          <p>Examples: <span class="mono">NaCl</span>, <span class="mono">NaOH</span>, <span class="mono">CaCO₃</span>, <span class="mono">MgCl₂</span>.</p>
+          <p class="muted">1 mol NaCl = 6.02 × 10²³ NaCl formula units (mass = 58.5 g).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Equation 1 & 2 Lab -->
+  <section class="block" id="triangles">
+    <div class="wrap">
+      <p class="label">Part 3 · Interactive Equation 1 &amp; Equation 2 Lab</p>
+      <h2>Cover what you want to find, then watch every step</h2>
+      <div class="prose">
+        <p>In Grade 10 you must know all rearrangements of <strong>Equation 1</strong> (<span class="mono">n = m / M</span>) and <strong>Equation 2</strong> (<span class="mono">n = N / Nₐ</span>). Pick which quantity you are trying to find, change the numbers, and read the explicit step-by-step working.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive formula triangle &amp; live step-by-step solver</div>
+        <div class="btn-row" id="eq-mode-btns">
+          <button class="btn" type="button" data-mode="n_from_m" aria-pressed="true">Find n from mass (n = m / M)</button>
+          <button class="btn" type="button" data-mode="m_from_n" aria-pressed="false">Find mass from n (m = n × M)</button>
+          <button class="btn" type="button" data-mode="M_from_mn" aria-pressed="false">Find molar mass (M = m / n)</button>
+          <button class="btn" type="button" data-mode="N_from_n" aria-pressed="false">Find particles (N = n × Nₐ)</button>
+          <button class="btn" type="button" data-mode="n_from_N" aria-pressed="false">Find n from particles (n = N / Nₐ)</button>
+        </div>
+
+        <div class="grid-2" style="align-items:center">
+          <div>
+            <svg id="tri-svg" viewBox="0 0 320 220" style="width:100%;max-width:300px;display:block;margin:0 auto" role="img" aria-label="Interactive formula triangle"></svg>
+          </div>
+          <div style="display:grid;gap:12px">
+            <div id="tri-inputs" style="display:grid;gap:10px"></div>
+            <div class="info-panel" id="tri-work"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Explicit step-by-step worked examples -->
+  <section class="block" id="worked">
+    <div class="wrap">
+      <p class="label">Part 4 · Explicit worked examples</p>
+      <h2>Step through these two exam-style problems</h2>
+      <div class="grid-2">
+        <div class="bench">
+          <div class="bench-title">Example 1 · Moles in 4.00 g of NaOH</div>
+          <div class="steps" id="we1-steps">
+            <div class="step"><span class="sn">1</span><div><h4>Identify given and needed</h4><p>Given: <span class="mono">m = 4.00 g</span> of NaOH. Needed: <span class="mono">n</span> (mol).</p></div></div>
+            <div class="step"><span class="sn">2</span><div><h4>Find molar mass M</h4><p><span class="mono">M(NaOH) = 23 + 16 + 1 = 40.0 g mol⁻¹</span>.</p></div></div>
+            <div class="step"><span class="sn">3</span><div><h4>Write equation &amp; substitute</h4><p><span class="mono">n = m / M = 4.00 g ÷ 40.0 g mol⁻¹</span>.</p></div></div>
+            <div class="step"><span class="sn">4</span><div><h4>Calculate with unit &amp; 3 s.f.</h4><p><span class="mono">n = 0.100 mol</span> (of NaOH formula units).</p></div></div>
+          </div>
+        </div>
+
+        <div class="bench">
+          <div class="bench-title">Example 2 · Find molar mass from m and n</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><div><h4>Identify given and needed</h4><p>Given: <span class="mono">0.250 mol</span> of a compound has mass <span class="mono">25.0 g</span>. Needed: <span class="mono">M</span> and <span class="mono">Mᵣ</span>.</p></div></div>
+            <div class="step"><span class="sn">2</span><div><h4>Rearrange Equation 1</h4><p>From <span class="mono">n = m / M</span>, rearrange to <span class="mono">M = m / n</span>.</p></div></div>
+            <div class="step"><span class="sn">3</span><div><h4>Substitute &amp; calculate</h4><p><span class="mono">M = 25.0 g ÷ 0.250 mol = 100 g mol⁻¹</span>.</p></div></div>
+            <div class="step"><span class="sn">4</span><div><h4>State both M and Mᵣ</h4><p>Molar mass <span class="mono">M = 100 g mol⁻¹</span>; relative formula mass <span class="mono">Mᵣ = 100</span> (no unit).</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Quick check -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Check yourself</p>
+      <h2>S3 Quick check</h2>
+      <div id="qc-s3"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("03-the-mole.html");
+
+/* ---------- Bench 1: 1-Mole Balance ---------- */
+const SUBS = [
+  { id: "C",    label: "Carbon (C) · M = 12 g mol⁻¹",         formula: "C",     M: 12,   part: "atoms",         color: "#4a5568" },
+  { id: "H2O",  label: "Water (H₂O) · M = 18 g mol⁻¹",        formula: "H₂O",   M: 18,   part: "molecules",     color: "#2b7bbb" },
+  { id: "CO2",  label: "Carbon dioxide (CO₂) · M = 44 g mol⁻¹", formula: "CO₂", M: 44,   part: "molecules",     color: "#6b3fa0" },
+  { id: "Fe",   label: "Iron (Fe) · M = 56 g mol⁻¹",          formula: "Fe",    M: 56,   part: "atoms",         color: "#a23b1e" },
+  { id: "NaCl", label: "Sodium chloride (NaCl) · M = 58.5 g mol⁻¹", formula: "NaCl", M: 58.5, part: "formula units", color: "#1f8a85" },
+  { id: "Cu",   label: "Copper (Cu) · M = 64 g mol⁻¹",        formula: "Cu",    M: 64,   part: "atoms",         color: "#c45d17" },
+  { id: "CaCO3",label: "Calcium carbonate (CaCO₃) · M = 100 g mol⁻¹", formula: "CaCO₃", M: 100, part: "formula units", color: "#2e6b3f" }
+];
+
+const selL = byId("sub-left"), selR = byId("sub-right");
+SUBS.forEach(function (s, i) {
+  selL.appendChild(el("option", null, s.label)).value = i;
+  selR.appendChild(el("option", null, s.label)).value = i;
+});
+selL.value = "1"; // H2O
+selR.value = "5"; // Cu
+
+function drawMoleScale() {
+  const sL = SUBS[parseInt(selL.value, 10)];
+  const sR = SUBS[parseInt(selR.value, 10)];
+  const n = parseFloat(byId("mol-amt").value);
+  byId("mol-amt-out").textContent = n.toFixed(1) + " mol";
+
+  const mL = n * sL.M;
+  const mR = n * sR.M;
+  const countStr = fmtSci(n * NA, 2);
+
+  // Tilt angle based on mass difference (max 14 deg)
+  const diff = (mR - mL) / Math.max(mL, mR, 1);
+  const angle = Math.max(-14, Math.min(14, diff * 18));
+  const rad = angle * Math.PI / 180;
+  const cx = 340, cy = 135, half = 190;
+  const lx = cx - half * Math.cos(rad), ly = cy - half * Math.sin(rad);
+  const rx = cx + half * Math.cos(rad), ry = cy + half * Math.sin(rad);
+
+  const rL = 22 + Math.min(26, mL / 8);
+  const rR = 22 + Math.min(26, mR / 8);
+
+  byId("mole-scale-svg").innerHTML =
+    '<polygon points="340,138 312,195 368,195" fill="var(--muted)" opacity="0.35"/>' +
+    '<line x1="' + lx.toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + rx.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>' +
+    '<circle cx="340" cy="135" r="7" fill="var(--accent)"/>' +
+    // Left pan
+    '<rect x="' + (lx - 64).toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="128" height="8" rx="4" fill="var(--ink)"/>' +
+    '<circle cx="' + lx.toFixed(1) + '" cy="' + (ly - 10 - rL).toFixed(1) + '" r="' + rL.toFixed(1) + '" fill="' + sL.color + '"/>' +
+    '<text x="' + lx.toFixed(1) + '" y="' + (ly - 6 - rL).toFixed(1) + '" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">' + sL.formula + '</text>' +
+    '<text x="' + lx.toFixed(1) + '" y="' + (ly + 24).toFixed(1) + '" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="700" font-family="var(--f-mono)">' + mL.toFixed(1) + ' g</text>' +
+    // Right pan
+    '<rect x="' + (rx - 64).toFixed(1) + '" y="' + (ry - 8).toFixed(1) + '" width="128" height="8" rx="4" fill="var(--ink)"/>' +
+    '<circle cx="' + rx.toFixed(1) + '" cy="' + (ry - 10 - rR).toFixed(1) + '" r="' + rR.toFixed(1) + '" fill="' + sR.color + '"/>' +
+    '<text x="' + rx.toFixed(1) + '" y="' + (ry - 6 - rR).toFixed(1) + '" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">' + sR.formula + '</text>' +
+    '<text x="' + rx.toFixed(1) + '" y="' + (ry + 24).toFixed(1) + '" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="700" font-family="var(--f-mono)">' + mR.toFixed(1) + ' g</text>';
+
+  byId("scale-info").innerHTML =
+    '<div class="stat-row">' +
+      '<div class="stat"><div class="k">Left: ' + n.toFixed(1) + ' mol ' + sL.formula + '</div><div class="v">' + mL.toFixed(1) + ' g</div><div class="muted" style="font-size:13px">' + countStr + ' ' + sL.part + '</div></div>' +
+      '<div class="stat"><div class="k">Right: ' + n.toFixed(1) + ' mol ' + sR.formula + '</div><div class="v">' + mR.toFixed(1) + ' g</div><div class="muted" style="font-size:13px">' + countStr + ' ' + sR.part + '</div></div>' +
+    '</div>' +
+    '<p style="margin-top:10px"><strong>Key takeaway:</strong> Both pans hold the <strong>exact same number of particles (' + countStr + ')</strong>, because both have ' + n.toFixed(1) + ' mol. They have different masses because one ' + sR.formula + ' particle has a different mass from one ' + sL.formula + ' particle!</p>';
+}
+selL.addEventListener("change", drawMoleScale);
+selR.addEventListener("change", drawMoleScale);
+byId("mol-amt").addEventListener("input", drawMoleScale);
+drawMoleScale();
+
+/* ---------- Bench 2: Interactive Formula Triangle & Solver ---------- */
+let eqMode = "n_from_m";
+
+function drawTriangle(top, bl, br, highlight) {
+  function boxColor(pos) { return pos === highlight ? "var(--accent)" : "var(--surface-2)"; }
+  function txtColor(pos) { return pos === highlight ? "var(--accent-ink)" : "var(--ink)"; }
+  byId("tri-svg").innerHTML =
+    '<polygon points="160,12 20,206 300,206" fill="none" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>' +
+    '<line x1="88" y1="112" x2="232" y2="112" stroke="var(--ink)" stroke-width="2.5"/>' +
+    '<line x1="160" y1="112" x2="160" y2="206" stroke="var(--ink)" stroke-width="2.5"/>' +
+    '<rect x="122" y="42" width="76" height="54" rx="10" fill="' + boxColor("top") + '" stroke="var(--accent)" stroke-width="' + (highlight === "top" ? 3 : 1) + '"/>' +
+    '<text x="160" y="76" text-anchor="middle" fill="' + txtColor("top") + '" font-size="24" font-weight="800" font-family="var(--f-mono)">' + top + '</text>' +
+    '<rect x="58" y="132" width="84" height="54" rx="10" fill="' + boxColor("bl") + '" stroke="var(--accent)" stroke-width="' + (highlight === "bl" ? 3 : 1) + '"/>' +
+    '<text x="100" y="166" text-anchor="middle" fill="' + txtColor("bl") + '" font-size="24" font-weight="800" font-family="var(--f-mono)">' + bl + '</text>' +
+    '<rect x="178" y="132" width="84" height="54" rx="10" fill="' + boxColor("br") + '" stroke="var(--accent)" stroke-width="' + (highlight === "br" ? 3 : 1) + '"/>' +
+    '<text x="220" y="166" text-anchor="middle" fill="' + txtColor("br") + '" font-size="24" font-weight="800" font-family="var(--f-mono)">' + br + '</text>' +
+    '<text x="160" y="106" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="var(--f-mono)">÷</text>' +
+    '<text x="160" y="166" text-anchor="middle" fill="var(--muted)" font-size="14" font-weight="700">×</text>';
+}
+
+function buildTriInputs() {
+  const wrap = byId("tri-inputs");
+  wrap.innerHTML = "";
+  if (eqMode === "n_from_m") {
+    drawTriangle("m", "n", "M", "bl");
+    wrap.innerHTML =
+      '<div class="slider"><label for="inp-a">Mass m (g)</label><input id="inp-a" type="number" step="0.1" value="9.80"><span>g</span></div>' +
+      '<div class="slider"><label for="inp-b">Molar mass M</label><input id="inp-b" type="number" step="0.5" value="98.0"><span>g mol⁻¹</span></div>';
+  } else if (eqMode === "m_from_n") {
+    drawTriangle("m", "n", "M", "top");
+    wrap.innerHTML =
+      '<div class="slider"><label for="inp-a">Moles n</label><input id="inp-a" type="number" step="0.05" value="0.250"><span>mol</span></div>' +
+      '<div class="slider"><label for="inp-b">Molar mass M</label><input id="inp-b" type="number" step="0.5" value="44.0"><span>g mol⁻¹</span></div>';
+  } else if (eqMode === "M_from_mn") {
+    drawTriangle("m", "n", "M", "br");
+    wrap.innerHTML =
+      '<div class="slider"><label for="inp-a">Mass m (g)</label><input id="inp-a" type="number" step="0.5" value="25.0"><span>g</span></div>' +
+      '<div class="slider"><label for="inp-b">Moles n</label><input id="inp-b" type="number" step="0.05" value="0.250"><span>mol</span></div>';
+  } else if (eqMode === "N_from_n") {
+    drawTriangle("N", "n", "Nₐ", "top");
+    wrap.innerHTML =
+      '<div class="slider"><label for="inp-a">Moles n</label><input id="inp-a" type="number" step="0.1" value="0.500"><span>mol</span></div>';
+  } else {
+    drawTriangle("N", "n", "Nₐ", "bl");
+    wrap.innerHTML =
+      '<div class="slider"><label for="inp-a">Particles (× 10²³)</label><input id="inp-a" type="number" step="0.5" value="12.04"><span>× 10²³</span></div>';
+  }
+  wrap.querySelectorAll("input").forEach(function (inp) {
+    inp.addEventListener("input", calcTri);
+  });
+  calcTri();
+}
+
+function calcTri() {
+  const a = parseFloat(byId("inp-a").value);
+  const bEl = byId("inp-b");
+  const b = bEl ? parseFloat(bEl.value) : null;
+  const work = byId("tri-work");
+  if (isNaN(a) || a <= 0 || (bEl && (isNaN(b) || b <= 0))) {
+    work.innerHTML = "<p>Enter positive numbers above to see the step-by-step calculation.</p>";
+    return;
+  }
+  if (eqMode === "n_from_m") {
+    const ans = a / b;
+    work.innerHTML =
+      '<p><strong>Cover n</strong> → m is on top, M is on bottom → <strong>divide</strong>.</p>' +
+      '<div class="eq" style="margin:8px 0">n = m ÷ M = ' + a + ' g ÷ ' + b + ' g mol⁻¹ = <strong>' + fmtSig(ans, 3) + ' mol</strong></div>' +
+      '<p class="muted">Notice how grams (g) cancel out, leaving mol.</p>';
+  } else if (eqMode === "m_from_n") {
+    const ans = a * b;
+    work.innerHTML =
+      '<p><strong>Cover m</strong> → n and M are side by side → <strong>multiply</strong>.</p>' +
+      '<div class="eq" style="margin:8px 0">m = n × M = ' + a + ' mol × ' + b + ' g mol⁻¹ = <strong>' + fmtSig(ans, 3) + ' g</strong></div>' +
+      '<p class="muted">Notice how mol and mol⁻¹ cancel out, leaving grams (g).</p>';
+  } else if (eqMode === "M_from_mn") {
+    const ans = a / b;
+    work.innerHTML =
+      '<p><strong>Cover M</strong> → m is on top, n is on bottom → <strong>divide</strong>.</p>' +
+      '<div class="eq" style="margin:8px 0">M = m ÷ n = ' + a + ' g ÷ ' + b + ' mol = <strong>' + fmtSig(ans, 3) + ' g mol⁻¹</strong></div>' +
+      '<p class="muted">So Mᵣ = ' + fmtSig(ans, 3) + ' (no unit).</p>';
+  } else if (eqMode === "N_from_n") {
+    const ans = a * NA;
+    work.innerHTML =
+      '<p><strong>Cover N</strong> → n and Nₐ are side by side → <strong>multiply</strong>.</p>' +
+      '<div class="eq" style="margin:8px 0">N = n × Nₐ = ' + a + ' × 6.02 × 10²³ = <strong>' + fmtSci(ans, 2) + ' particles</strong></div>' +
+      '<p class="muted">Sense check: ' + (a < 1 ? 'less than 1 mol means fewer than 6.02 × 10²³ particles.' : '1 mol or more means at least 6.02 × 10²³ particles.') + '</p>';
+  } else {
+    const Nval = a * 1e23;
+    const ans = Nval / NA;
+    work.innerHTML =
+      '<p><strong>Cover n</strong> → N is on top, Nₐ is on bottom → <strong>divide</strong>.</p>' +
+      '<div class="eq" style="margin:8px 0">n = N ÷ Nₐ = (' + fmtSci(Nval, 2) + ') ÷ (6.02 × 10²³) = <strong>' + fmtSig(ans, 3) + ' mol</strong></div>' +
+      '<p class="muted">Always use brackets around 6.02 × 10²³ on your calculator!</p>';
+  }
+}
+
+document.querySelectorAll("#eq-mode-btns button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    eqMode = b.dataset.mode;
+    document.querySelectorAll("#eq-mode-btns button").forEach(function (x) {
+      x.setAttribute("aria-pressed", String(x === b));
+    });
+    buildTriInputs();
+  });
+});
+buildTriInputs();
+
+/* ---------- Quick Check ---------- */
+quickCheck(byId("qc-s3"), [
+  {
+    q: "How many moles are in 9.80 g of sulfuric acid, H₂SO₄? (M = 98.0 g mol⁻¹)",
+    o: ["0.0100 mol", "0.100 mol", "10.0 mol", "960 mol"],
+    a: 1,
+    e: "n = m / M = 9.80 ÷ 98.0 = 0.100 mol."
+  },
+  {
+    q: "What is the mass of 0.250 mol of CO₂? (M = 44.0 g mol⁻¹)",
+    o: ["11.0 g", "22.0 g", "44.0 g", "176 g"],
+    a: 0,
+    e: "m = n × M = 0.250 × 44.0 = 11.0 g."
+  },
+  {
+    q: "How many water molecules are in 0.500 mol of H₂O?",
+    o: ["3.01 × 10²³", "6.02 × 10²³", "1.20 × 10²⁴", "9.00 × 10²³"],
+    a: 0,
+    e: "N = n × Nₐ = 0.500 × 6.02 × 10²³ = 3.01 × 10²³ molecules."
+  },
+  {
+    q: "0.500 mol of element X has a mass of 20.0 g. What is the relative atomic mass (Aᵣ) of X?",
+    o: ["10.0", "20.0", "40.0", "40.0 g mol⁻¹"],
+    a: 2,
+    e: "M = m / n = 20.0 ÷ 0.500 = 40.0 g mol⁻¹. Therefore Aᵣ = 40.0 (no unit!)."
+  },
+  {
+    q: "Which contains more particles: 1.00 mol of H₂O (18 g) or 1.00 mol of Cu (64 g)?",
+    o: ["1.00 mol of Cu because it is heavier", "1.00 mol of H₂O because molecules are lighter", "Both contain the exact same number: 6.02 × 10²³ particles", "Cannot tell without temperature"],
+    a: 2,
+    e: "1 mole of ANY substance contains 6.02 × 10²³ representative particles. Mass differs, count is identical."
+  },
+  {
+    q: "Which representative particle word is correct for sodium chloride, NaCl?",
+    o: ["Atoms", "Molecules", "Formula units", "Isotopes"],
+    a: 2,
+    e: "NaCl is an ionic lattice, not a molecule, so we count formula units."
+  }
+], { title: "S3 Quick check", dataNote: "Aᵣ: H 1, C 12, O 16, S 32 · Nₐ = 6.02 × 10²³ mol⁻¹" });
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S7 · Gas Volumes &amp; Solution Concentration · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-gas)">
+        <span class="z">S7</span>
+        <span class="s">24</span>
+        <span class="n">dm³ · cV</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S7 · Equations 3 &amp; 4</p>
+        <h1>Gas volumes &amp; solution concentration</h1>
+        <p class="lead">You cannot easily weigh a gas or a dissolved acid. Instead, chemists measure gas volume (using 24 dm³ mol⁻¹ at RTP) and solution volume + concentration (using c = n / V). Always convert cm³ to dm³ first!</p>
+        <nav class="toc">
+          <a href="#gas">Gas balloons (24 dm³)</a>
+          <a href="#beaker">Solution beaker lab</a>
+          <a href="#titration">Titration stepper</a>
+          <a href="#four-eq">All four mole equations</a>
+          <a href="#check">Quick check</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Molar gas volume at RTP -->
+  <section class="block" id="gas">
+    <div class="wrap">
+      <p class="label">Part 1 · Equation 3: Molar gas volume at RTP</p>
+      <h2>One mole of ANY gas occupies 24 dm³ at RTP</h2>
+      <div class="prose">
+        <p>At room temperature and pressure (RTP), gas particles are so far apart that their own size barely matters. So <strong>1 mole of hydrogen (2 g)</strong> fills the <strong>exact same 24 dm³ balloon</strong> as <strong>1 mole of carbon dioxide (44 g)</strong>!</p>
+      </div>
+
+      <div class="formula-box">
+        n = V ÷ Vₘ &nbsp;&nbsp;|&nbsp;&nbsp; V = n × Vₘ &nbsp;&nbsp;(at RTP: Vₘ = 24 dm³ mol⁻¹)
+        <span class="formula-sub"><strong>V MUST be in dm³!</strong> If given cm³, divide by 1000 first: <span class="mono">dm³ = cm³ ÷ 1000</span>.</span>
+      </div>
+
+      <div class="callout-warn">
+        <strong>RTP vs STP: which molar volume do I use in Grade 10?</strong>
+        In Grade 10 MYP &amp; IGCSE Chemistry, use <strong>RTP</strong> (Room Temperature and Pressure, ~20–25 °C): <strong>Vₘ = 24 dm³ mol⁻¹</strong>.
+        If you see <strong>STP</strong> (Standard Temperature and Pressure, 0 °C) in an online video or later in IB DP, the gas is colder so it takes up less space: <strong>22.7 dm³ mol⁻¹</strong> (IUPAC / IB DP at 100 kPa) or <strong>22.4 dm³ mol⁻¹</strong> (older 1 atm books). Always read whether the question states RTP or STP!
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive gas balloon, RTP/STP switcher &amp; cm³ → dm³ lab</div>
+        <div class="btn-row" id="cond-btns">
+          <button class="btn" type="button" data-vm="24" data-lbl="RTP (24 dm³ mol⁻¹ · Grade 10 default)" aria-pressed="true">RTP: 24 dm³ mol⁻¹ (Grade 10)</button>
+          <button class="btn" type="button" data-vm="22.7" data-lbl="STP (22.7 dm³ mol⁻¹ · IB DP / IUPAC)" aria-pressed="false">STP (IB DP): 22.7 dm³ mol⁻¹</button>
+          <button class="btn" type="button" data-vm="22.4" data-lbl="STP (22.4 dm³ mol⁻¹ · older 1 atm)" aria-pressed="false">STP (older): 22.4 dm³ mol⁻¹</button>
+        </div>
+        <div class="btn-row" id="gas-btns"></div>
+        <div class="slider">
+          <label for="gas-cm3">Gas volume in cm³</label>
+          <input id="gas-cm3" type="range" min="120" max="48000" step="120" value="600">
+          <output id="gas-cm3-out">600 cm³</output>
+        </div>
+
+        <svg id="gas-svg" viewBox="0 0 680 150" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Comparison of four 1-mole gas balloons at 24 dm3"></svg>
+
+        <div class="info-panel" id="gas-work"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Solution Concentration Beaker Lab -->
+  <section class="block" id="beaker">
+    <div class="wrap">
+      <p class="label">Part 2 · Equation 4: Concentration of solutions</p>
+      <h2>Interactive solution beaker lab (mol dm⁻³ &amp; g dm⁻³)</h2>
+      <div class="prose">
+        <p><strong>Concentration</strong> tells you how tightly packed the solute particles are in 1 dm³ of final solution. Always use the <strong>final solution volume</strong>, not simply the volume of water added. Drag the sliders below and watch the liquid level and colour intensity change in real time.</p>
+      </div>
+
+      <div class="formula-box">
+        c = n ÷ V &nbsp;&nbsp;|&nbsp;&nbsp; n = c × V &nbsp;&nbsp;|&nbsp;&nbsp; V = n ÷ c
+        <span class="formula-sub">c in <span class="mono">mol dm⁻³</span>, V in <span class="mono">dm³</span> (cm³ ÷ 1000). Link to mass concentration: <span class="mono">g dm⁻³ = mol dm⁻³ × M</span>.</span>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive beaker lab · change moles and solution volume</div>
+        <div class="btn-row" id="sol-btns"></div>
+
+        <div class="grid-2" style="align-items:center">
+          <div>
+            <svg id="beaker-svg" viewBox="0 0 260 220" style="width:100%;max-width:250px;display:block;margin:0 auto" role="img" aria-label="Interactive beaker showing solution volume and concentration"></svg>
+          </div>
+          <div style="display:grid;gap:12px">
+            <div class="slider">
+              <label for="sol-n">Moles of solute (n)</label>
+              <input id="sol-n" type="range" min="0.02" max="0.50" step="0.02" value="0.20">
+              <output id="sol-n-out">0.20 mol</output>
+            </div>
+            <div class="slider">
+              <label for="sol-v">Solution volume (cm³)</label>
+              <input id="sol-v" type="range" min="100" max="1000" step="50" value="200">
+              <output id="sol-v-out">200 cm³</output>
+            </div>
+            <div class="stat-row" id="sol-stats"></div>
+            <div class="info-panel" id="sol-work"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Titration Stepper -->
+  <section class="block" id="titration">
+    <div class="wrap">
+      <p class="label">Part 3 · Applying n = cV, c = n/V &amp; V = n/c to titrations</p>
+      <h2>Explicit titration calculation stepper</h2>
+      <div class="prose">
+        <p>Choose whether you are finding an <strong>unknown concentration (c = n / V)</strong> or a <strong>new solution volume (V = n / c)</strong>, then step through the calculation one line at a time.</p>
+      </div>
+      <div class="bench">
+        <div class="btn-row" id="tit-presets">
+          <button class="btn" type="button" data-ti="0" aria-pressed="true">Find concentration: HCl + NaOH (1:1)</button>
+          <button class="btn" type="button" data-ti="1" aria-pressed="false">Find volume needed (V = n / c): 25.0 cm³ HCl + NaOH</button>
+        </div>
+        <p id="tit-prompt"></p>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="tit-next">Next step →</button>
+          <button class="btn" type="button" id="tit-all">Show all 4 steps</button>
+          <button class="btn" type="button" id="tit-reset">Reset</button>
+          <span class="muted mono" id="tit-prog" style="margin-left:auto"></span>
+        </div>
+        <div class="steps" id="tit-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Master 4-Equation Toolkit -->
+  <section class="block" id="four-eq">
+    <div class="wrap">
+      <p class="label">Part 4 · Memorise these for S8 &amp; Criterion A</p>
+      <h2>The four mole equations</h2>
+      <div class="scroll-x">
+        <table class="data">
+          <thead>
+            <tr><th>#</th><th>What you know</th><th>Core equation</th><th>Rearrangements</th><th>Required units</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">1</td><td>Mass</td><td class="mono"><strong>n = m / M</strong></td><td class="mono">m = n × M ; M = m / n</td><td>m in g ; M in g mol⁻¹</td></tr>
+            <tr><td class="mono">2</td><td>Number of particles</td><td class="mono"><strong>n = N / Nₐ</strong></td><td class="mono">N = n × Nₐ</td><td>Nₐ = 6.02 × 10²³ mol⁻¹</td></tr>
+            <tr><td class="mono">3</td><td>Gas volume at RTP</td><td class="mono"><strong>n = V / 24</strong></td><td class="mono">V = n × 24</td><td>V in dm³ (cm³ ÷ 1000)</td></tr>
+            <tr><td class="mono">4</td><td>Solution</td><td class="mono"><strong>n = c × V</strong></td><td class="mono">c = n / V ; V = n / c</td><td>c in mol dm⁻³ ; V in dm³</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Quick check -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Check yourself</p>
+      <h2>S7 Quick check</h2>
+      <div id="qc-s7"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("07-gas-concentration.html");
+
+/* ---------- Bench 1: Gas Balloons & cm3 -> dm3 ---------- */
+const GASES = [
+  { f: "H₂",  name: "Hydrogen",       M: 2,  col: "#2b7bbb" },
+  { f: "CH₄", name: "Methane",        M: 16, col: "#2e6b3f" },
+  { f: "O₂",  name: "Oxygen",         M: 32, col: "#a23b1e" },
+  { f: "CO₂", name: "Carbon dioxide", M: 44, col: "#6b3fa0" }
+];
+let curGas = GASES[3]; // CO2
+let curVm = 24;
+let curCondLbl = "RTP (24 dm³ mol⁻¹ · Grade 10 default)";
+
+document.querySelectorAll("#cond-btns button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    curVm = parseFloat(b.dataset.vm);
+    curCondLbl = b.dataset.lbl;
+    document.querySelectorAll("#cond-btns button").forEach(function (x) {
+      x.setAttribute("aria-pressed", String(x === b));
+    });
+    drawGas();
+  });
+});
+
+const gasBtns = byId("gas-btns");
+GASES.forEach(function (g, i) {
+  const b = el("button", "btn", g.f + " (M = " + g.M + " g mol⁻¹)");
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 3));
+  b.addEventListener("click", function () {
+    curGas = g;
+    Array.prototype.forEach.call(gasBtns.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawGas();
+  });
+  gasBtns.appendChild(b);
+});
+
+function drawGas() {
+  const cm3 = parseFloat(byId("gas-cm3").value);
+  const dm3 = cm3 / 1000;
+  const n = dm3 / curVm;
+  const mass = n * curGas.M;
+  byId("gas-cm3-out").textContent = cm3 + " cm³";
+
+  // Draw 4 identical 1-mol balloons to reinforce equal volume
+  let svg = '<text x="340" y="18" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--f-mono)">REFERENCE: 1.00 mol OF ANY GAS AT ' + (curVm === 24 ? "RTP" : "STP") + ' = ' + curVm + ' dm³ (SAME SIZE, DIFFERENT MASS)</text>';
+  GASES.forEach(function (g, i) {
+    const cx = 100 + i * 160;
+    const isSel = g.f === curGas.f;
+    svg += '<ellipse cx="' + cx + '" cy="72" rx="44" ry="40" fill="' + g.col + '" opacity="' + (isSel ? "0.95" : "0.42") + '" stroke="' + (isSel ? "var(--ink)" : "none") + '" stroke-width="3"/>';
+    svg += '<line x1="' + cx + '" y1="112" x2="' + cx + '" y2="132" stroke="var(--muted)" stroke-width="2"/>';
+    svg += '<text x="' + cx + '" y="68" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">' + g.f + '</text>';
+    svg += '<text x="' + cx + '" y="88" text-anchor="middle" fill="#fff" font-size="12" font-family="var(--f-mono)">' + curVm + ' dm³</text>';
+    svg += '<text x="' + cx + '" y="146" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700" font-family="var(--f-mono)">1 mol = ' + g.M + ' g</text>';
+  });
+  byId("gas-svg").innerHTML = svg;
+
+  byId("gas-work").innerHTML =
+    '<p><strong>Selected: ' + curGas.f + ' (' + curGas.name + ', M = ' + curGas.M + ' g mol⁻¹) at ' + curCondLbl + '</strong></p>' +
+    '<div class="eq" style="margin:8px 0">' +
+      'Step 1 (cm³ → dm³): V = ' + cm3 + ' ÷ 1000 = <strong>' + dm3.toFixed(3) + ' dm³</strong><br>' +
+      'Forward (V → n): n = ' + dm3.toFixed(3) + ' ÷ ' + curVm + ' = <strong>' + fmtSig(n, 3) + ' mol</strong><br>' +
+      'Reverse (n → V): V = ' + fmtSig(n, 3) + ' × ' + curVm + ' = <strong>' + dm3.toFixed(3) + ' dm³</strong><br>' +
+      'Bonus (Mass): m = n × M = ' + fmtSig(n, 3) + ' × ' + curGas.M + ' = <strong>' + fmtSig(mass, 3) + ' g</strong>' +
+    '</div>';
+}
+byId("gas-cm3").addEventListener("input", drawGas);
+drawGas();
+
+/* ---------- Bench 2: Solution Beaker Lab ---------- */
+const SOLUTES = [
+  { f: "NaOH", name: "Sodium hydroxide", M: 40.0, col: "#1f5a96" },
+  { f: "HCl",  name: "Hydrochloric acid", M: 36.5, col: "#a23b1e" },
+  { f: "NaCl", name: "Sodium chloride",   M: 58.5, col: "#1f8a85" }
+];
+let curSol = SOLUTES[0];
+const solBtns = byId("sol-btns");
+SOLUTES.forEach(function (s, i) {
+  const b = el("button", "btn", s.f + " (M = " + s.M + " g mol⁻¹)");
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", function () {
+    curSol = s;
+    Array.prototype.forEach.call(solBtns.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawBeaker();
+  });
+  solBtns.appendChild(b);
+});
+
+function drawBeaker() {
+  const n = parseFloat(byId("sol-n").value);
+  const vCm3 = parseFloat(byId("sol-v").value);
+  const vDm3 = vCm3 / 1000;
+  const cMol = n / vDm3;
+  const cGram = cMol * curSol.M;
+  const mass = n * curSol.M;
+
+  byId("sol-n-out").textContent = n.toFixed(2) + " mol";
+  byId("sol-v-out").textContent = vCm3 + " cm³";
+
+  const liqH = 20 + (vCm3 / 1000) * 145;
+  const liqY = 195 - liqH;
+  const alpha = Math.min(0.92, Math.max(0.14, cMol / 2.5));
+
+  byId("beaker-svg").innerHTML =
+    '<rect x="55" y="' + liqY.toFixed(1) + '" width="150" height="' + liqH.toFixed(1) + '" rx="4" fill="' + curSol.col + '" opacity="' + alpha.toFixed(2) + '"/>' +
+    '<path d="M48 25 L55 32 L55 195 Q55 202 62 202 L198 202 Q205 202 205 195 L205 32 L212 25" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<line x1="185" y1="50" x2="205" y2="50" stroke="var(--muted)" stroke-width="1.5"/>' +
+    '<text x="180" y="54" text-anchor="end" fill="var(--muted)" font-size="10" font-family="var(--f-mono)">1000 cm³</text>' +
+    '<line x1="185" y1="122" x2="205" y2="122" stroke="var(--muted)" stroke-width="1.5"/>' +
+    '<text x="180" y="126" text-anchor="end" fill="var(--muted)" font-size="10" font-family="var(--f-mono)">500 cm³</text>' +
+    '<text x="130" y="' + Math.min(182, liqY + liqH / 2 + 5).toFixed(1) + '" text-anchor="middle" fill="' + (alpha > 0.45 ? "#fff" : "var(--ink)") + '" font-size="15" font-weight="800" font-family="var(--f-mono)">' + cMol.toFixed(2) + ' mol dm⁻³</text>';
+
+  byId("sol-stats").innerHTML =
+    '<div class="stat"><div class="k">Volume in dm³</div><div class="v">' + vDm3.toFixed(3) + ' dm³</div></div>' +
+    '<div class="stat"><div class="k">Molar conc (c)</div><div class="v">' + cMol.toFixed(2) + ' mol dm⁻³</div></div>' +
+    '<div class="stat"><div class="k">Mass conc</div><div class="v">' + cGram.toFixed(1) + ' g dm⁻³</div></div>';
+
+  byId("sol-work").innerHTML =
+    '<div class="eq">' +
+      'V = ' + vCm3 + ' ÷ 1000 = ' + vDm3.toFixed(3) + ' dm³<br>' +
+      'Find c: c = n ÷ V = ' + n.toFixed(2) + ' ÷ ' + vDm3.toFixed(3) + ' = <strong>' + cMol.toFixed(2) + ' mol dm⁻³</strong><br>' +
+      'Check n = c × V = ' + cMol.toFixed(2) + ' × ' + vDm3.toFixed(3) + ' = ' + n.toFixed(2) + ' mol &nbsp;|&nbsp; V = n ÷ c = ' + vDm3.toFixed(3) + ' dm³<br>' +
+      'Mass conc = ' + cMol.toFixed(2) + ' × ' + curSol.M + ' = <strong>' + cGram.toFixed(1) + ' g dm⁻³</strong> (' + mass.toFixed(2) + ' g solute)' +
+    '</div>';
+}
+byId("sol-n").addEventListener("input", drawBeaker);
+byId("sol-v").addEventListener("input", drawBeaker);
+drawBeaker();
+
+/* ---------- Bench 3: Titration Stepper ---------- */
+const TIT_PROBS = [
+  {
+    prompt: "<strong>Problem 1:</strong> 20.0 cm³ of HCl(aq) is neutralised by 25.0 cm³ of 0.100 mol dm⁻³ NaOH(aq). Equation: <span class='mono'>HCl + NaOH → NaCl + H₂O</span>. Find c(HCl).",
+    steps: [
+      { head: "Step 1: Convert standard solution volume to dm³ & find moles", body: "Known: 25.0 cm³ of 0.100 mol dm⁻³ NaOH. V = 25.0 ÷ 1000 = 0.0250 dm³. n(NaOH) = c × V = 0.100 × 0.0250 = 0.00250 mol." },
+      { head: "Step 2: Use the balanced equation mole ratio", body: "HCl + NaOH → NaCl + H₂O has a 1 : 1 ratio, so n(HCl) = 0.00250 mol." },
+      { head: "Step 3: Convert unknown solution volume to dm³", body: "V(HCl) = 20.0 cm³ ÷ 1000 = 0.0200 dm³." },
+      { head: "Step 4: Calculate concentration (c = n / V)", body: "c(HCl) = 0.00250 ÷ 0.0200 = 0.125 mol dm⁻³." }
+    ]
+  },
+  {
+    prompt: "<strong>Problem 2:</strong> 25.0 cm³ of 0.200 mol dm⁻³ HCl neutralises NaOH in a 1:1 ratio. What volume of 0.100 mol dm⁻³ NaOH is needed?",
+    steps: [
+      { head: "Step 1: Convert HCl volume to dm³ & find moles (n = c × V)", body: "V(HCl) = 25.0 ÷ 1000 = 0.0250 dm³. n(HCl) = 0.200 × 0.0250 = 0.00500 mol." },
+      { head: "Step 2: Use the 1 : 1 mole ratio", body: "HCl + NaOH → NaCl + H₂O, so n(NaOH) = 0.00500 mol." },
+      { head: "Step 3: Rearrange Equation 4 for volume (V = n / c)", body: "V(NaOH) = 0.00500 ÷ 0.100 = 0.0500 dm³." },
+      { head: "Step 4: Convert dm³ back to cm³ if asked", body: "0.0500 dm³ × 1000 = 50.0 cm³ of 0.100 mol dm⁻³ NaOH." }
+    ]
+  }
+];
+let curTit = 0, titStep = 1;
+document.querySelectorAll("#tit-presets button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    curTit = parseInt(b.dataset.ti, 10);
+    titStep = 1;
+    document.querySelectorAll("#tit-presets button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderTit();
+  });
+});
+function renderTit() {
+  const p = TIT_PROBS[curTit];
+  byId("tit-prompt").innerHTML = p.prompt;
+  byId("tit-prog").textContent = "Step " + titStep + " of 4";
+  let html = "";
+  for (let i = 0; i < titStep; i++) {
+    html += '<div class="step' + (i === titStep - 1 ? " active" : "") + '"><span class="sn">' + (i + 1) + '</span><div><h4>' + p.steps[i].head + '</h4><p>' + p.steps[i].body + '</p></div></div>';
+  }
+  byId("tit-steps").innerHTML = html;
+}
+byId("tit-next").addEventListener("click", function () { if (titStep < 4) { titStep++; renderTit(); } });
+byId("tit-all").addEventListener("click", function () { titStep = 4; renderTit(); });
+byId("tit-reset").addEventListener("click", function () { titStep = 1; renderTit(); });
+renderTit();
+
+/* ---------- Quick Check ---------- */
+quickCheck(byId("qc-s7"), [
+  {
+    q: "How many moles are in 600 cm³ of CO₂ gas at RTP?",
+    o: ["0.0250 mol", "0.250 mol", "25.0 mol", "14.4 mol"],
+    a: 0,
+    e: "Convert cm³ to dm³ FIRST: 600 ÷ 1000 = 0.600 dm³. Then n = V / 24 = 0.600 ÷ 24 = 0.0250 mol."
+  },
+  {
+    q: "What volume does 0.150 mol of N₂ gas occupy at RTP?",
+    o: ["0.00625 dm³", "3.60 dm³", "4.20 dm³", "36.0 dm³"],
+    a: 1,
+    e: "V = n × 24 = 0.150 × 24 = 3.60 dm³."
+  },
+  {
+    q: "0.0400 mol of solute is dissolved to make 250 cm³ of solution. What is its concentration?",
+    o: ["0.0100 mol dm⁻³", "0.160 mol dm⁻³", "0.250 mol dm⁻³", "6.25 mol dm⁻³"],
+    a: 1,
+    e: "V = 250 ÷ 1000 = 0.250 dm³. c = n / V = 0.0400 ÷ 0.250 = 0.160 mol dm⁻³."
+  },
+  {
+    q: "Convert 0.100 mol dm⁻³ NaOH into g dm⁻³. (M(NaOH) = 40.0 g mol⁻¹)",
+    o: ["0.00250 g dm⁻³", "4.00 g dm⁻³", "40.0 g dm⁻³", "400 g dm⁻³"],
+    a: 1,
+    e: "g dm⁻³ = mol dm⁻³ × M = 0.100 × 40.0 = 4.00 g dm⁻³."
+  },
+  {
+    q: "What volume of 0.500 mol dm⁻³ HCl contains 0.0100 mol of HCl?",
+    o: ["0.00500 dm³ (5.0 cm³)", "0.0200 dm³ (20.0 cm³)", "0.200 dm³ (200 cm³)", "50.0 dm³"],
+    a: 1,
+    e: "V = n / c = 0.0100 ÷ 0.500 = 0.0200 dm³ = 20.0 cm³."
+  },
+  {
+    q: "25.0 cm³ of NaOH(aq) is neutralised by 20.0 cm³ of 0.150 mol dm⁻³ HCl (1:1 ratio). Find c(NaOH).",
+    o: ["0.0750 mol dm⁻³", "0.120 mol dm⁻³", "0.150 mol dm⁻³", "0.188 mol dm⁻³"],
+    a: 1,
+    e: "n(HCl) = 0.150 × 0.0200 = 0.00300 mol = n(NaOH). c(NaOH) = 0.00300 ÷ 0.0250 = 0.120 mol dm⁻³."
+  }
+], { title: "S7 Quick check", dataNote: "One mole of any gas occupies 24 dm³ at RTP · M(NaOH) = 40.0 g mol⁻¹" });
+</script>
+</body>
+</html>

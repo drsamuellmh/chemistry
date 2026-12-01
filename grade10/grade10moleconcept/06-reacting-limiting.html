@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S6 · Reacting Masses &amp; Limiting Reactant · Grade 10 MYP Chemistry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head"><div class="wrap" data-nav></div></header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="tile" style="--c:var(--c-lim)">
+        <span class="z">S6</span>
+        <span class="s">2:1</span>
+        <span class="n">Limiting</span>
+      </span>
+      <div>
+        <p class="eyebrow">Lesson S6 · Reaction stoichiometry</p>
+        <h1>Reacting masses &amp; limiting reactant</h1>
+        <p class="lead">The big numbers in a balanced equation are <strong>mole ratios</strong>, never mass ratios. When two reactant amounts are given, one runs out first (the limiting reactant or limiting reagent) and stops the whole reaction.</p>
+        <nav class="toc">
+          <a href="#reactor">Particle limiting simulator</a>
+          <a href="#routine">4-step reacting-mass routine</a>
+          <a href="#trap">The mass-vs-mole trap</a>
+          <a href="#check">Quick check</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Interactive Particle Limiting Reactant Simulator -->
+  <section class="block" id="reactor">
+    <div class="wrap">
+      <p class="label">Part 1 · See which reactant runs out first</p>
+      <h2>Interactive particle limiting-reactant simulator</h2>
+      <div class="prose">
+        <p>Pick a reaction from your Grade 10 course (including the <strong>Precipitation Lab</strong> reaction!) and drag the sliders for starting moles. Watch the particles pair up until one reactant hits <strong>zero</strong>. That reactant is the <strong>limiting reactant (limiting reagent)</strong>.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive limiting-reactant reactor · drag sliders to change starting moles</div>
+        <div class="btn-row" id="rxn-btns"></div>
+
+        <div class="eq" id="rxn-eq" style="text-align:center;font-size:1.1rem;font-weight:700"></div>
+
+        <div class="slider">
+          <label for="sl-a" id="lbl-a">Reactant A</label>
+          <input id="sl-a" type="range" min="1" max="12" step="1" value="4">
+          <output id="out-a">4 mol</output>
+        </div>
+        <div class="slider">
+          <label for="sl-b" id="lbl-b">Reactant B</label>
+          <input id="sl-b" type="range" min="1" max="12" step="1" value="9">
+          <output id="out-b">9 mol</output>
+        </div>
+
+        <div class="scroll-x">
+          <svg id="rxn-svg" viewBox="0 0 720 190" style="width:100%;max-width:720px;display:block;margin:0 auto" role="img" aria-label="Before and after particle diagram showing limiting reactant and excess left over"></svg>
+        </div>
+
+        <div class="stat-row" id="rxn-stats"></div>
+        <div class="info-panel" id="rxn-explain"></div>
+      </div>
+
+      <div class="keyidea">
+        <strong>Exam shortcut: divide moles by coefficient</strong>
+        To find the limiting reactant fast, calculate <span class="mono">available moles ÷ equation coefficient</span> for each reactant. The <strong>smaller</strong> number is the limiting reactant, and it controls how much product can form!
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 4-Step Reacting-Mass Routine -->
+  <section class="block" id="routine">
+    <div class="wrap">
+      <p class="label">Part 2 · The 4-step reacting-mass routine</p>
+      <h2>Balanced equation → moles known → mole ratio → mass unknown</h2>
+      <div class="prose">
+        <p>Every reacting-mass calculation follows the exact same four steps. Pick a worked problem below and click <strong>Next step</strong> to trace every single number.</p>
+      </div>
+
+      <div class="bench">
+        <div class="bench-title">Interactive 4-step reacting-mass stepper</div>
+        <div class="btn-row" id="rm-presets"></div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="rm-next">Next step →</button>
+          <button class="btn" type="button" id="rm-all">Show all 4 steps</button>
+          <button class="btn" type="button" id="rm-reset">Reset</button>
+          <span class="muted mono" id="rm-prog" style="margin-left:auto"></span>
+        </div>
+        <div class="steps" id="rm-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Mass vs Mole Trap -->
+  <section class="block" id="trap">
+    <div class="wrap">
+      <p class="label">Part 3 · Common mistake to avoid</p>
+      <h2>Why a larger mass does NOT mean "in excess"</h2>
+      <div class="callout-warn">
+        <strong>Look at 4.00 g Mg + 5.48 g HCl (Mg + 2HCl → MgCl₂ + H₂)</strong>
+        There is a <em>larger mass</em> of HCl (5.48 g) than Mg (4.00 g), yet <strong>HCl is the limiting reactant</strong>! Why? Because <span class="mono">n(Mg) = 4.00 ÷ 24 = 0.167 mol</span> (which needs <span class="mono">2 × 0.167 = 0.333 mol HCl</span>), whereas <span class="mono">n(HCl) = 5.48 ÷ 36.5 = 0.150 mol</span>. Never compare grams directly; always convert to moles first.
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Quick check -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <p class="label">Check yourself</p>
+      <h2>S6 Quick check</h2>
+      <div id="qc-s6"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+
+<script src="common.js"></script>
+<script>
+mountChrome("06-reacting-limiting.html");
+
+/* ---------- Bench 1: Particle Limiting Reactant Simulator ---------- */
+const RXNS = [
+  {
+    label: "Haber: N₂ + 3H₂ → 2NH₃",
+    eq: "N₂  +  3H₂  →  2NH₃",
+    A: { name: "N₂", c: 1, col: "#1f5a96" },
+    B: { name: "H₂", c: 3, col: "#c45d17" },
+    P: { name: "NH₃", c: 2, col: "#2e6b3f" },
+    defA: 4, defB: 9
+  },
+  {
+    label: "Burning Mg: 2Mg + O₂ → 2MgO",
+    eq: "2Mg  +  O₂  →  2MgO",
+    A: { name: "Mg", c: 2, col: "#6b3fa0" },
+    B: { name: "O₂", c: 1, col: "#a23b1e" },
+    P: { name: "MgO", c: 2, col: "#1f8a85" },
+    defA: 10, defB: 3
+  },
+  {
+    label: "Acid + Metal: Mg + 2HCl → MgCl₂ + H₂",
+    eq: "Mg  +  2HCl  →  MgCl₂ + H₂",
+    A: { name: "Mg", c: 1, col: "#6b3fa0" },
+    B: { name: "HCl", c: 2, col: "#c45d17" },
+    P: { name: "H₂", c: 1, col: "#2e6b3f" },
+    defA: 4, defB: 6
+  },
+  {
+    label: "Precipitation Lab: 2KOH + CaCl₂ → Ca(OH)₂ + 2KCl",
+    eq: "2KOH(aq)  +  CaCl₂(aq)  →  Ca(OH)₂(s)  +  2KCl(aq)",
+    A: { name: "KOH", c: 2, col: "#1f5a96" },
+    B: { name: "CaCl₂", c: 1, col: "#a23b1e" },
+    P: { name: "Ca(OH)₂", c: 1, col: "#2e6b3f" },
+    defA: 5, defB: 4
+  }
+];
+
+let curRxn = RXNS[0];
+const rxnBtns = byId("rxn-btns");
+RXNS.forEach(function (r, i) {
+  const b = el("button", "btn", r.label);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", function () {
+    curRxn = r;
+    byId("sl-a").value = r.defA;
+    byId("sl-b").value = r.defB;
+    Array.prototype.forEach.call(rxnBtns.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawReactor();
+  });
+  rxnBtns.appendChild(b);
+});
+
+function drawDotGrid(x0, y0, count, col, label, maxCols) {
+  maxCols = maxCols || 6;
+  const full = Math.floor(count + 1e-9);
+  const frac = count - full;
+  let s = "";
+  for (let i = 0; i < full; i++) {
+    const colIdx = i % maxCols;
+    const rowIdx = Math.floor(i / maxCols);
+    const cx = x0 + colIdx * 34;
+    const cy = y0 + rowIdx * 34;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + col + '"/>';
+    s += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="var(--f-mono)">' + label + '</text>';
+  }
+  if (frac > 0.05) {
+    const colIdx = full % maxCols;
+    const rowIdx = Math.floor(full / maxCols);
+    const cx = x0 + colIdx * 34;
+    const cy = y0 + rowIdx * 34;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="' + col + '" opacity="0.45" stroke="' + col + '" stroke-width="2" stroke-dasharray="3,2"/>';
+    s += '<text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle" fill="var(--ink)" font-size="8" font-weight="700" font-family="var(--f-mono)">' + frac.toFixed(1) + '</text>';
+  }
+  return s;
+}
+
+function drawReactor() {
+  const r = curRxn;
+  const nA = parseInt(byId("sl-a").value, 10);
+  const nB = parseInt(byId("sl-b").value, 10);
+
+  byId("rxn-eq").textContent = r.eq;
+  byId("lbl-a").textContent = "Starting " + r.A.name + " (coeff " + r.A.c + ")";
+  byId("lbl-b").textContent = "Starting " + r.B.name + " (coeff " + r.B.c + ")";
+  byId("out-a").textContent = nA + " mol";
+  byId("out-b").textContent = nB + " mol";
+
+  const batchesA = nA / r.A.c;
+  const batchesB = nB / r.B.c;
+  const batches = Math.min(batchesA, batchesB);
+  const usedA = batches * r.A.c;
+  const usedB = batches * r.B.c;
+  const leftA = nA - usedA;
+  const leftB = nB - usedB;
+  const prod = batches * r.P.c;
+
+  let limText, exText;
+  if (Math.abs(batchesA - batchesB) < 1e-9) {
+    limText = "Exact stoichiometric mix (neither in excess)";
+    exText = "0 mol left over";
+  } else if (batchesA < batchesB) {
+    limText = r.A.name + " is LIMITING";
+    exText = leftB.toFixed(2).replace(/\.00$/, "") + " mol " + r.B.name + " left over";
+  } else {
+    limText = r.B.name + " is LIMITING";
+    exText = leftA.toFixed(2).replace(/\.00$/, "") + " mol " + r.A.name + " left over";
+  }
+
+  // Visual SVG: Left box = Before, Right box = After (dashed dot shows fractional mole)
+  const prodDraw = Math.min(16, prod);
+  const leftADraw = Math.min(10, leftA);
+  const leftBDraw = Math.min(10, leftB);
+  const leftAOffset = (Math.floor(leftADraw + 1e-9) + (leftADraw - Math.floor(leftADraw + 1e-9) > 0.05 ? 1 : 0)) * 34;
+
+  let svg =
+    '<rect x="8" y="10" width="316" height="170" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>' +
+    '<text x="22" y="32" fill="var(--muted)" font-size="12" font-weight="700" font-family="var(--f-mono)">BEFORE REACTION</text>' +
+    drawDotGrid(36, 58, nA, r.A.col, r.A.name.slice(0, 3), 8) +
+    drawDotGrid(36, 126, nB, r.B.col, r.B.name.slice(0, 3), 8) +
+    '<text x="360" y="102" text-anchor="middle" fill="var(--accent)" font-size="28" font-weight="800">→</text>' +
+    '<rect x="396" y="10" width="316" height="170" rx="12" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>' +
+    '<text x="410" y="32" fill="var(--accent)" font-size="12" font-weight="700" font-family="var(--f-mono)">AFTER REACTION (PRODUCT + EXCESS)</text>' +
+    drawDotGrid(424, 58, prodDraw, r.P.col, r.P.name.slice(0, 3), 8) +
+    drawDotGrid(424, 134, leftADraw, r.A.col, r.A.name.slice(0, 3), 8) +
+    drawDotGrid(424 + leftAOffset, 134, leftBDraw, r.B.col, r.B.name.slice(0, 3), 8);
+  byId("rxn-svg").innerHTML = svg;
+
+  byId("rxn-stats").innerHTML =
+    '<div class="stat"><div class="k">Ratio test: ' + r.A.name + '</div><div class="v">' + nA + ' ÷ ' + r.A.c + ' = ' + batchesA.toFixed(2).replace(/\.00$/, "") + '</div></div>' +
+    '<div class="stat"><div class="k">Ratio test: ' + r.B.name + '</div><div class="v">' + nB + ' ÷ ' + r.B.c + ' = ' + batchesB.toFixed(2).replace(/\.00$/, "") + '</div></div>' +
+    '<div class="stat"><div class="k">Product (' + r.P.name + ') formed</div><div class="v">' + prod.toFixed(2).replace(/\.00$/, "") + ' mol</div></div>' +
+    '<div class="stat"><div class="k">Excess left unreacted</div><div class="v" style="font-size:1rem">' + exText + '</div></div>';
+
+  const precipNote = r.P.name === "Ca(OH)₂" ? " (Only the insoluble Ca(OH)₂(s) precipitate is drawn; KCl stays dissolved in water.)" : "";
+  byId("rxn-explain").innerHTML =
+    '<p><span class="pill-badge ' + (Math.abs(batchesA - batchesB) < 1e-9 ? 'good' : 'bad') + '">' + limText + '</span></p>' +
+    '<p style="margin-top:6px">Reaction completes <strong>' + batches.toFixed(2).replace(/\.00$/, "") + '</strong> full reaction cycles, using ' +
+    usedA.toFixed(2).replace(/\.00$/, "") + ' mol ' + r.A.name + ' and ' + usedB.toFixed(2).replace(/\.00$/, "") + ' mol ' + r.B.name +
+    ' to produce <strong>' + prod.toFixed(2).replace(/\.00$/, "") + ' mol ' + r.P.name + '</strong>.' + precipNote + '</p>';
+}
+
+byId("sl-a").addEventListener("input", drawReactor);
+byId("sl-b").addEventListener("input", drawReactor);
+drawReactor();
+
+/* ---------- Bench 2: 4-Step Reacting-Mass Stepper ---------- */
+const RM_PROBS = [
+  {
+    label: "12 g Mg + O₂ → find O₂ mass",
+    steps: [
+      { head: "Step 1: Write balanced equation & mark known / unknown", body: "2Mg + O₂ → 2MgO. Known: 12.0 g Mg. Unknown: mass of O₂." },
+      { head: "Step 2: Convert known mass to moles (n = m / M)", body: "n(Mg) = 12.0 ÷ 24 = 0.500 mol Mg." },
+      { head: "Step 3: Use the mole ratio from coefficients", body: "Mg : O₂ = 2 : 1, so n(O₂) = 0.500 ÷ 2 = 0.250 mol O₂." },
+      { head: "Step 4: Convert unknown moles to mass (m = n × M)", body: "M(O₂) = 32 g mol⁻¹. m(O₂) = 0.250 × 32 = 8.00 g O₂." }
+    ]
+  },
+  {
+    label: "640 g Fe₂O₃ + 2Al → find Al mass",
+    steps: [
+      { head: "Step 1: Balanced equation", body: "Fe₂O₃ + 2Al → 2Fe + Al₂O₃. Known: 640 g Fe₂O₃. Unknown: mass of Al." },
+      { head: "Step 2: Known moles", body: "M(Fe₂O₃) = (2 × 56) + (3 × 16) = 160 g mol⁻¹. n(Fe₂O₃) = 640 ÷ 160 = 4.00 mol." },
+      { head: "Step 3: Mole ratio", body: "Fe₂O₃ : Al = 1 : 2, so n(Al) = 4.00 × 2 = 8.00 mol Al." },
+      { head: "Step 4: Unknown mass", body: "m(Al) = 8.00 × 27 = 216 g Al." }
+    ]
+  },
+  {
+    label: "Limiting: 4.00 g Mg + 5.48 g HCl",
+    steps: [
+      { head: "Step 1: Balanced equation", body: "Mg + 2HCl → MgCl₂ + H₂. Two reactant masses are given, so check which is limiting!" },
+      { head: "Step 2: Convert BOTH masses to moles", body: "n(Mg) = 4.00 ÷ 24 = 0.167 mol. n(HCl) = 5.48 ÷ 36.5 = 0.150 mol." },
+      { head: "Step 3: Divide each by its coefficient", body: "Mg: 0.167 ÷ 1 = 0.167. HCl: 0.150 ÷ 2 = 0.0750. Since 0.0750 < 0.167, HCl is the limiting reactant!" },
+      { head: "Step 4: Product comes ONLY from the limiting reactant", body: "HCl : H₂ = 2 : 1, so n(H₂) = 0.150 ÷ 2 = 0.0750 mol H₂ (and Mg is in excess)." }
+    ]
+  }
+];
+let curRm = 0, rmStep = 1;
+const rmPresets = byId("rm-presets");
+RM_PROBS.forEach(function (p, i) {
+  const b = el("button", "btn", p.label);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", function () {
+    curRm = i; rmStep = 1;
+    Array.prototype.forEach.call(rmPresets.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderRm();
+  });
+  rmPresets.appendChild(b);
+});
+
+function renderRm() {
+  const p = RM_PROBS[curRm];
+  byId("rm-prog").textContent = "Step " + rmStep + " of " + p.steps.length;
+  let html = "";
+  for (let i = 0; i < rmStep; i++) {
+    html += '<div class="step' + (i === rmStep - 1 ? " active" : "") + '"><span class="sn">' + (i + 1) + '</span><div><h4>' + p.steps[i].head + '</h4><p>' + p.steps[i].body + '</p></div></div>';
+  }
+  byId("rm-steps").innerHTML = html;
+}
+byId("rm-next").addEventListener("click", function () { if (rmStep < 4) { rmStep++; renderRm(); } });
+byId("rm-all").addEventListener("click", function () { rmStep = 4; renderRm(); });
+byId("rm-reset").addEventListener("click", function () { rmStep = 1; renderRm(); });
+renderRm();
+
+/* ---------- Quick Check ---------- */
+quickCheck(byId("qc-s6"), [
+  {
+    q: "For 2Mg + O₂ → 2MgO, what mass of MgO forms when 6.00 g of Mg burns completely? (Aᵣ: Mg = 24, O = 16)",
+    o: ["6.00 g", "10.0 g", "12.0 g", "20.0 g"],
+    a: 1,
+    e: "n(Mg) = 6.00 ÷ 24 = 0.250 mol. Ratio Mg : MgO = 2 : 2 = 1 : 1, so n(MgO) = 0.250 mol. m(MgO) = 0.250 × 40 = 10.0 g."
+  },
+  {
+    q: "For N₂ + 3H₂ → 2NH₃, 4 mol of N₂ is mixed with 9 mol of H₂. Which reactant is limiting and how many moles of NH₃ form?",
+    o: ["N₂ limiting; 8 mol NH₃", "H₂ limiting; 6 mol NH₃", "H₂ limiting; 9 mol NH₃", "Neither is limiting"],
+    a: 1,
+    e: "Divide by coefficients: N₂ = 4 ÷ 1 = 4; H₂ = 9 ÷ 3 = 3. H₂ is limiting. n(NH₃) = 9 × (2/3) = 6 mol, with 1 mol N₂ left over."
+  },
+  {
+    q: "For 2Mg + O₂ → 2MgO, 10 mol Mg is mixed with 3 mol O₂. How many moles of Mg remain unreacted?",
+    o: ["0 mol", "4 mol", "6 mol", "7 mol"],
+    a: 1,
+    e: "O₂ is limiting (3 ÷ 1 = 3 vs 10 ÷ 2 = 5). 3 mol O₂ reacts with 6 mol Mg, leaving 10 − 6 = 4 mol Mg in excess."
+  },
+  {
+    q: "Why do coefficients in a balanced equation show mole ratios rather than mass ratios?",
+    o: ["Because gases have no mass", "Because coefficients count particles/moles, and different substances have different molar masses", "Because mass is not conserved", "Because molar mass is always 1"],
+    a: 1,
+    e: "Coefficients tell you how many particles (and therefore moles) react. Since substances have different molar masses, 1 mol of one does not weigh the same as 1 mol of another."
+  },
+  {
+    q: "For 2Mg + O₂ → 2MgO, what is limiting when 2 mol Mg is mixed with 2 mol O₂?",
+    o: ["Mg", "O₂", "MgO", "Neither"],
+    a: 0,
+    e: "2 mol Mg needs only 1 mol O₂. Since 2 mol O₂ is present, O₂ is in excess and Mg is the limiting reactant."
+  },
+  {
+    q: "What is the definition of the limiting reactant (limiting reagent)?",
+    o: ["The reactant with the smallest mass in grams", "The reactant with the smallest coefficient", "The reactant that is completely used up first and determines the maximum amount of product", "The reactant left over at the end"],
+    a: 2,
+    e: "The limiting reactant runs out first, stopping the reaction and controlling the theoretical yield of product."
+  }
+], { title: "S6 Quick check", dataNote: "Aᵣ: Mg 24, O 16, Al 27, Fe 56" });
+</script>
+</body>
+</html>
