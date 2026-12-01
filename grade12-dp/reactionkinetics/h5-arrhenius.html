@@ -83,7 +83,7 @@
               <tr>
                 <td class="mono"><strong>T</strong></td>
                 <td>Absolute temperature.</td>
-                <td><span class="badge bad">Kelvin (K)</span> (<span class="mono">T / K = t / &deg;C + 273</span>).</td>
+                <td><span class="badge bad">Kelvin (K)</span> (<span class="mono">T / K = t / &deg;C + 273.15</span>, Booklet §1).</td>
               </tr>
             </tbody>
           </table>
@@ -112,7 +112,7 @@
           </div>
           <div class="callout warn">
             <div class="callout-title">Trap 4: Convert &deg;C to K First</div>
-            <p>Add 273 before taking <span class="mono">1/T</span> (25 &deg;C = 298 K).</p>
+            <p>Add 273.15 before taking <span class="mono">1/T</span> (25 &deg;C = 298.15 K, often written 298 K to 3 s.f.).</p>
           </div>
         </div>
 
@@ -354,18 +354,18 @@
       }
       const t1C = Number(rT1), t2C = Number(rT2);
       const k1 = Number(rK1), k2 = Number(rK2);
-      if (!(k1 > 0 && k2 > 0) || t1C === t2C || t1C <= -273 || t2C <= -273 || isNaN(t1C) || isNaN(t2C)) {
-        out.textContent = "Enter two distinct temperatures above −273 °C and positive values for k₁ and k₂.";
+      if (!(k1 > 0 && k2 > 0) || t1C === t2C || t1C <= -273.15 || t2C <= -273.15 || isNaN(t1C) || isNaN(t2C)) {
+        out.textContent = "Enter two distinct temperatures above −273.15 °C and positive values for k₁ and k₂.";
         return;
       }
-      const T1 = t1C + 273, T2 = t2C + 273;
+      const T1 = t1C + 273.15, T2 = t2C + 273.15;
       const lhs = Math.log(k1 / k2), invDiff = (1 / T2) - (1 / T1);
       const eaJ = (lhs * R_GAS) / invDiff;
       const warnHTML = eaJ < 0
         ? '<br><span style="color:var(--bad);font-weight:700">Check inputs: k decreased at the higher temperature, giving a negative apparent E<sub>a</sub> (did you swap k₁ and k₂?).</span>'
         : '';
       out.innerHTML =
-        "1. Convert to kelvin: T<sub>1</sub> = <strong>" + T1 + " K</strong>, &nbsp;T<sub>2</sub> = <strong>" + T2 + " K</strong><br>" +
+        "1. Convert to kelvin (+273.15): T<sub>1</sub> = <strong>" + T1.toFixed(2) + " K</strong>, &nbsp;T<sub>2</sub> = <strong>" + T2.toFixed(2) + " K</strong><br>" +
         "2. ln(k<sub>1</sub> / k<sub>2</sub>) = " + lhs.toFixed(4) + " ; &nbsp;(1/T<sub>2</sub> &minus; 1/T<sub>1</sub>) = " + fmtSciHTML(invDiff, 4) + " K<sup>&minus;1</sup><br>" +
         "3. E<sub>a</sub> = 8.31 &times; (" + lhs.toFixed(4) + ") / (" + fmtSciHTML(invDiff, 4) + ") = <strong>" + Math.round(eaJ) + " J mol<sup>&minus;1</sup> = " + (eaJ / 1000).toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>" +
         warnHTML;

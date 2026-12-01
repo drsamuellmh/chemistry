@@ -114,9 +114,9 @@
 
           <div class="stat-row">
             <div class="stat"><div class="k">Kelvin Ratio (T₂ / T₁)</div><div class="v" id="ke-ratio" style="color:var(--blue)">1.09 &times;</div></div>
-            <div class="stat"><div class="k">Change in Average KE</div><div class="v" id="ke-pct">+9.0%</div></div>
+            <div class="stat"><div class="k">Change in Average Eₖ</div><div class="v" id="ke-pct">+9.0%</div></div>
           </div>
-          <p class="muted" style="font-size:15px">Rule: <span class="mono">Average KE &prop; T (in K)</span> because only the Kelvin scale starts at absolute zero (0 K), where translational kinetic energy reaches zero.</p>
+          <p class="muted" style="font-size:15px">Rule (S1.1.3 &amp; 2025 Booklet §1): <span class="mono">Average E<sub>k</sub> (KE) &prop; T (in K)</span>, where <span class="mono">T / K = t / &deg;C + 273.15</span>, because only the Kelvin scale starts at absolute zero (0 K).</p>
         </div>
       </div>
     </section>
@@ -296,12 +296,12 @@
     function updateKelvin() {
       const c1 = Number(tInit.value);
       const c2 = Number(tFin.value);
-      const k1 = c1 + 273;
-      const k2 = c2 + 273;
+      const k1 = c1 + 273.15;
+      const k2 = c2 + 273.15;
       const ratio = k2 / k1;
       const pct = (ratio - 1) * 100;
-      byId("o-t1").textContent = c1 + " °C (" + k1 + " K)";
-      byId("o-t2").textContent = c2 + " °C (" + k2 + " K)";
+      byId("o-t1").textContent = c1 + " °C (" + k1.toFixed(2) + " K)";
+      byId("o-t2").textContent = c2 + " °C (" + k2.toFixed(2) + " K)";
       byId("ke-ratio").innerHTML = ratio.toFixed(2) + " &times;";
       byId("ke-pct").textContent = (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
 
@@ -309,15 +309,15 @@
       btnKel.classList.toggle("active", c1 === 27 && c2 === 327);
 
       const maxK = 730;
-      const w1 = (k1 / maxK) * 430;
-      const w2 = (k2 / maxK) * 430;
+      const w1 = (k1 / maxK) * 420;
+      const w2 = (k2 / maxK) * 420;
       byId("svg-ke").innerHTML =
-        '<text x="14" y="38" font-size="13.5" font-weight="700" fill="#1b2430">Initial KE (T₁)</text>' +
+        '<text x="14" y="38" font-size="13.5" font-weight="700" fill="#1b2430">Initial Eₖ (T₁)</text>' +
         '<rect x="135" y="20" width="' + w1.toFixed(1) + '" height="26" rx="5" fill="#1f5a96"/>' +
-        '<text x="' + (145 + w1).toFixed(1) + '" y="38" font-size="13.5" font-weight="700" fill="#1f5a96">' + k1 + ' K</text>' +
-        '<text x="14" y="84" font-size="13.5" font-weight="700" fill="#1b2430">Final KE (T₂)</text>' +
+        '<text x="' + (145 + w1).toFixed(1) + '" y="38" font-size="13.5" font-weight="700" fill="#1f5a96">' + k1.toFixed(2) + ' K</text>' +
+        '<text x="14" y="84" font-size="13.5" font-weight="700" fill="#1b2430">Final Eₖ (T₂)</text>' +
         '<rect x="135" y="66" width="' + w2.toFixed(1) + '" height="26" rx="5" fill="#a23b1e"/>' +
-        '<text x="' + (145 + w2).toFixed(1) + '" y="84" font-size="13.5" font-weight="700" fill="#a23b1e">' + k2 + ' K (' + ratio.toFixed(2) + '&times; KE)</text>';
+        '<text x="' + (145 + w2).toFixed(1) + '" y="84" font-size="13.5" font-weight="700" fill="#a23b1e">' + k2.toFixed(2) + ' K (' + ratio.toFixed(2) + '&times; Eₖ)</text>';
     }
     tInit.addEventListener("input", updateKelvin);
     tFin.addEventListener("input", updateKelvin);
@@ -350,7 +350,7 @@
           "Doubles (&times; 2.00)"
         ],
         a: 3,
-        e: "Convert to kelvin first: <i>T</i><sub>1</sub> = 20 + 273 = 293 K; <i>T</i><sub>2</sub> = 313 + 273 = 586 K. Since 586 / 293 = 2.00, the average kinetic energy doubles."
+        e: "Convert to kelvin using the 2025 Booklet (+273.15): <i>T</i><sub>1</sub> = 20 + 273.15 = 293.15 K; <i>T</i><sub>2</sub> = 313 + 273.15 = 586.15 K. Since 586.15 / 293.15 = 2.00, the average kinetic energy (<i>E</i><sub>k</sub>) doubles."
       },
       {
         q: "What is the MAIN reason a small 10 &deg;C rise in temperature often doubles the rate of a chemical reaction?",

@@ -45,7 +45,10 @@
 
         <div class="grid-2">
           <div class="card top-blue">
-            <h3>Stoichiometry links rates of different species</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3>Stoichiometry links species rates</h3>
+              <span class="badge warn">Useful Extension (Not Formula-Tested in 2025)</span>
+            </div>
             <p>In <span class="mono">2N<sub>2</sub>O<sub>5</sub>(g) &rarr; 4NO<sub>2</sub>(g) + O<sub>2</sub>(g)</span>, forming 1 mole of <span class="mono">O<sub>2</sub></span> produces <strong>4 moles</strong> of <span class="mono">NO<sub>2</sub></span> and consumes <strong>2 moles</strong> of <span class="mono">N<sub>2</sub>O<sub>5</sub></span>:</p>
             <div class="eq-block">
               Rate = &minus;&frac12; &Delta;[N<sub>2</sub>O<sub>5</sub>]/&Delta;t = +&frac14; &Delta;[NO<sub>2</sub>]/&Delta;t = +&Delta;[O<sub>2</sub>]/&Delta;t
@@ -192,6 +195,15 @@
 
           <div class="stat-row" id="cond-stats"></div>
           <div class="callout wide" id="cond-explain"></div>
+        </div>
+
+        <div class="callout warn wide">
+          <div class="callout-title">Paper 1B &amp; IA Link (R2.2.3 · NOS, Tool 3, Inquiry 3): Systematic vs Random Error on Rate Graphs</div>
+          <ul style="margin:6px 0 0;padding-left:1.3em">
+            <li><strong>Random error (low precision):</strong> plotted points scatter unevenly above and below the smooth best-fit curve or line (e.g. stopwatch reaction-time variation). Repeating trials and averaging reduces random error.</li>
+            <li><strong>Systematic error (low accuracy):</strong> all points shift consistently in one direction or give a non-zero intercept where (0, 0) is expected (e.g. gas escaping before sealing the bung, or an uncalibrated colorimeter). Repeating the same flawed setup does <em>not</em> remove systematic error.</li>
+            <li><strong>Control variables (Tool 1):</strong> when testing one rate factor (e.g. concentration), hold temperature, total volume, surface area, and catalyst identity strictly constant.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -431,15 +443,15 @@
         e: "Mass-loss rate monitoring works well for dense gases like CO<sub>2</sub> (<i>M</i><sub>r</sub> = 44), whereas escaping H<sub>2</sub> (<i>M</i><sub>r</sub> = 2) produces negligible mass change on a standard top-pan balance."
       },
       {
-        q: "For N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rarr; 2NH<sub>3</sub>(g), if NH<sub>3</sub> is forming at 0.30 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>, at what rate is H<sub>2</sub> being consumed?",
+        q: "A student plots initial rate against [HCl] for a reaction expected to pass through (0, 0). The points lie tightly on a straight line, but every point sits 0.08 cm<sup>3</sup> s<sup>&minus;1</sup> below the accepted curve with a negative y-intercept. What does this graph provide evidence of?",
         o: [
-          "0.15 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
-          "0.20 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
-          "0.45 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>",
-          "0.90 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>"
+          "High random error caused by inconsistent stopwatch timing",
+          "Both zero random error and zero systematic error",
+          "A systematic error (such as gas leaking or uncalibrated zero) with small random error",
+          "An endothermic enthalpy change shifting the baseline downwards"
         ],
         a: 2,
-        e: "Mole ratio H<sub>2</sub> : NH<sub>3</sub> = 3 : 2. Therefore rate of H<sub>2</sub> consumption = (3/2) &times; 0.30 = 0.45 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>."
+        e: "Tight alignment along a smooth line indicates small random error (high precision), while a consistent downward offset / non-zero intercept indicates systematic error (R2.2.3, Tool 3, Inquiry 3)."
       },
       {
         q: "An exam question asks: 'Determine the rate of reaction at <i>t</i> = 30 s from the graph.' What must you draw on the graph?",

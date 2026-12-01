@@ -127,10 +127,10 @@
         <h2>Three Graph Types &times; Three Orders = All 9 Graphs</h2>
 
         <div class="callout hl wide">
-          <div class="callout-title">How the 9 Graphs Fit Together (2025 IB Scope Note)</div>
+          <div class="callout-title">2025 IB Exam Scope Note (What Is Assessed vs Extension)</div>
           <ul style="margin:4px 0 0;padding-left:1.3em">
-            <li><strong>Graphs 1&ndash;6 (<span class="mono">[A] vs t</span> and <span class="mono">Rate vs [A]</span>):</strong> directly assessed on IB HL exams (R2.2.10).</li>
-            <li><strong>Graphs 7&ndash;9 (Straight-line tests <span class="mono">[A]</span>, <span class="mono">ln[A]</span>, and <span class="mono">1/[A] vs t</span>):</strong> complete the 9-graph family by turning curved decay data into a straight line whose gradient gives <span class="mono">k</span> (note: integrated rate equations are not tested numerically in 2025 IB exams, while <span class="mono">Rate vs [A]<sup>2</sup></span> is).</li>
+            <li><strong>Directly assessed under IB R2.2.10 (Graphs 1&ndash;6):</strong> sketching, identifying, and analysing <span class="mono">[A] vs t</span> and <span class="mono">Rate vs [A]</span> for integer orders 0, 1, and 2.</li>
+            <li><strong>Extension / IA Linearisation Tools (not directly assessed on 2025 IB exams):</strong> integrated rate equations (<span class="mono">[A]<sub>t</sub> = [A]<sub>0</sub>e<sup>&minus;kt</sup></span>, <span class="mono">1/[A]<sub>t</sub> = 1/[A]<sub>0</sub> + kt</span>), half-life formulas (<span class="mono">t<sub>1/2</sub></span>), straight-line integrated plots (Graphs 7&ndash;9: <span class="mono">[A]</span>, <span class="mono">ln[A]</span>, <span class="mono">1/[A] vs t</span>), and replotting <span class="mono">Rate vs [A]<sup>2</sup></span> (a useful Tool 3 linearisation technique).</li>
           </ul>
         </div>
 
@@ -391,28 +391,28 @@
       {
         num: 1, ord: 0, badge: "IB R2.2.10", badgeCls: "hl",
         title: "Graph 1 · Zero Order: [A] vs t",
-        xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "[A]ₜ = [A]₀ − kt",
+        xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "Constant gradient = −k  (Ext: [A]ₜ = [A]₀ − kt)",
         shape: "Straight line sloping down from [A]₀ until [A] hits 0.",
         kRule: "Gradient = −k, so k = −(gradient).",
-        halfLife: "Half-lives SHRINK (each t₁/₂ is half the previous one).",
+        halfLife: "Extension / IA note: half-lives shrink (each t₁/₂ is half the previous one).",
         why: "Rate is fixed at k (typical when a catalyst surface or enzyme active site is saturated)."
       },
       {
         num: 2, ord: 1, badge: "IB R2.2.10", badgeCls: "hl",
         title: "Graph 2 · First Order: [A] vs t",
-        xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "[A]ₜ = [A]₀ e^(−kt)",
+        xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "Smooth decay curve  (Ext: [A]ₜ = [A]₀ e^(−kt))",
         shape: "Smooth exponential decay curve from [A]₀, approaching 0 asymptotically.",
-        kRule: "Rate at any point = −(tangent gradient); also k = ln(2) / t₁/₂.",
-        halfLife: "Half-lives are CONSTANT (always check at least two equal halvings on exam graphs).",
+        kRule: "Rate at any point = −(tangent gradient). Extension / IA formula: k = ln(2) / t₁/₂.",
+        halfLife: "Extension / IA note: successive half-lives are constant on a first-order decay curve.",
         why: "Half as many particles give half the collision rate, so halving takes equal time."
       },
       {
         num: 3, ord: 2, badge: "IB R2.2.10", badgeCls: "hl",
         title: "Graph 3 · Second Order: [A] vs t",
-        xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "1/[A]ₜ = 1/[A]₀ + kt",
+        xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "Steeper initial curve  (Ext: 1/[A]ₜ = 1/[A]₀ + kt)",
         shape: "Drops steeper initially than 1st order, then flattens out much more slowly.",
-        kRule: "Substitute a tangent rate and [A] into k = Rate / [A]², or replot linearly.",
-        halfLife: "Half-lives DOUBLE each time (e.g. 20 s, then 40 s, then 80 s).",
+        kRule: "Substitute a tangent rate and [A] into k = Rate / [A]² (or replot linearly in an IA).",
+        halfLife: "Extension / IA note: half-lives double each time (e.g. 20 s, then 40 s, then 80 s).",
         why: "Requires pairs of A colliding ([A]²); at low [A], pairs rarely meet."
       },
       {
@@ -443,7 +443,7 @@
         why: "Two particles of A participate up to the slow step, scaling as [A]²."
       },
       {
-        num: 7, ord: 0, badge: "Straight-Line Test", badgeCls: "rxn",
+        num: 7, ord: 0, badge: "Extension · Linear Test", badgeCls: "warn",
         title: "Graph 7 · Zero Order Linear: [A] vs t",
         xAxis: "Time, t / s", yAxis: "[A] / mol dm⁻³", eq: "[A] = −kt + [A]₀",
         shape: "Already straight with y-intercept [A]₀.",
@@ -452,21 +452,21 @@
         why: "Straightness of [A] vs t immediately confirms zero order."
       },
       {
-        num: 8, ord: 1, badge: "Straight-Line Test", badgeCls: "rxn",
+        num: 8, ord: 1, badge: "Extension · Linear Test", badgeCls: "warn",
         title: "Graph 8 · First Order Linear: ln[A] vs t",
         xAxis: "Time, t / s", yAxis: "ln [A]", eq: "ln[A] = −kt + ln[A]₀",
         shape: "Straight line sloping DOWN from y-intercept ln[A]₀.",
         kRule: "Gradient = −k (units: s⁻¹).",
-        halfLife: "Confirms exponential decay and gives t₁/₂ = ln(2)/k.",
+        halfLife: "Extension / IA test: confirms exponential decay and gives t₁/₂ = ln(2)/k.",
         why: "Natural logarithm converts [A]₀e^(−kt) into y = mx + c."
       },
       {
-        num: 9, ord: 2, badge: "Straight-Line Test", badgeCls: "rxn",
+        num: 9, ord: 2, badge: "Extension · Linear Test", badgeCls: "warn",
         title: "Graph 9 · Second Order Linear: 1/[A] vs t",
         xAxis: "Time, t / s", yAxis: "(1/[A]) / dm³ mol⁻¹", eq: "1/[A] = +kt + 1/[A]₀",
         shape: "Straight line sloping UP from positive y-intercept 1/[A]₀.",
         kRule: "Gradient = +k (units: mol⁻¹ dm³ s⁻¹). Notice positive gradient!",
-        halfLife: "Confirms second-order decay and gives t₁/₂ = 1/(k[A]₀).",
+        halfLife: "Extension / IA test: confirms second-order decay and gives t₁/₂ = 1/(k[A]₀).",
         why: "Reciprocal 1/[A] converts second-order concentration decay into a straight line."
       }
     ];
@@ -475,12 +475,12 @@
       const g = NINE_GRAPHS[idx];
       if (idx === 8 && g9AltMode) {
         return {
-          num: 9, ord: 2, badge: "IB R2.2.10 Linear", badgeCls: "hl",
+          num: 9, ord: 2, badge: "Tool 3 · Linearisation", badgeCls: "warn",
           title: "Graph 9 · Second Order Linear: Rate vs [A]²",
           xAxis: "[A]² / mol² dm⁻⁶", yAxis: "Rate / mol dm⁻³ s⁻¹", eq: "Rate = k[A]²",
           shape: "Straight upward line passing strictly through the origin (0, 0).",
           kRule: "Gradient of Rate vs [A]² equals +k (units: mol⁻¹ dm³ s⁻¹).",
-          halfLife: "Standard IB HL straight-line test to prove 2nd order from Rate data.",
+          halfLife: "Helpful Tool 3 linearisation technique for 2nd-order Rate data (not named in R2.2.10).",
           why: "Plotting Rate against [A]² turns the Graph 6 parabola into y = kx."
         };
       }
@@ -674,15 +674,15 @@
         e: "Each tangent gradient on [A] vs <i>t</i> gives &minus;Rate at that exact concentration."
       },
       {
-        q: "Both 1st-order and 2nd-order [A] vs <i>t</i> graphs curve downwards. How do you tell them apart directly on that graph?",
+        q: "Why is a Rate vs [A] graph usually clearer than a [A] vs <i>t</i> graph for telling first order apart from second order on IB R2.2.10 exam questions?",
         o: [
-          "Check successive half-lives (<i>t</i><sub>1/2</sub>): first order is constant, whereas second order doubles",
-          "Check where the curve begins: first order starts at (0, 0), whereas second order starts at [A]<sub>0</sub>",
-          "Check whether the curve rises: first order slopes downwards, whereas second order slopes upwards",
-          "Measure one single half-life only, since both orders give different units for time"
+          "On Rate vs [A], first order is a straight line through (0, 0) while second order curves upwards, whereas both curve downwards on [A] vs <i>t</i>",
+          "On Rate vs [A], first order is a horizontal line while second order slopes downwards linearly to the x-axis",
+          "On [A] vs <i>t</i>, first order starts at (0, 0) while second order starts at [A]<sub>0</sub> on the y-axis",
+          "On Rate vs [A], only integer orders can be plotted whereas [A] vs <i>t</i> cannot show integer orders"
         ],
         a: 0,
-        e: "Constant successive half-lives uniquely identify a first-order concentration&ndash;time curve."
+        e: "Both first-order and second-order [A] vs <i>t</i> curves decay downwards, whereas Rate vs [A] cleanly separates linear (1st order) from parabolic (2nd order)."
       },
       {
         q: "Which pair of graphs BOTH describe a zero-order reactant?",
@@ -707,15 +707,15 @@
         e: "Rate = <i>k</i>[X] is a straight line through (0, 0) whose gradient equals <i>k</i>."
       },
       {
-        q: "A student plots 1/[A] against <i>t</i> and gets a straight upward line of gradient +0.12 dm<sup>3</sup> mol<sup>&minus;1</sup> s<sup>&minus;1</sup>. What order is [A]?",
+        q: "On a Rate vs [A] curve passing through (0, 0), doubling [A] from 0.20 to 0.40 mol dm<sup>&minus;3</sup> raises Rate from 0.0020 to 0.0080 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>. Deduce the order with respect to A and the value of <i>k</i>.",
         o: [
-          "First order (<i>k</i> = 0.12 s<sup>&minus;1</sup>)",
-          "Zero order (<i>k</i> = 0.12 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>)",
-          "Second order (<i>k</i> = 0.12 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>)",
-          "Third order (<i>k</i> = 0.12 mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup>)"
+          "First order (<i>k</i> = 0.010 s<sup>&minus;1</sup>)",
+          "Zero order (<i>k</i> = 0.0020 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>)",
+          "Second order (<i>k</i> = 0.050 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>)",
+          "Second order (<i>k</i> = 0.010 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>)"
         ],
         a: 2,
-        e: "Because 1/[A] = <i>kt</i> + 1/[A]<sub>0</sub>, a straight upward line confirms second order with gradient +<i>k</i>."
+        e: "Doubling [A] quadruples Rate (0.0080 / 0.0020 = 4 = 2<sup>2</sup> &rArr; second order), and <i>k</i> = 0.0020 / (0.20)<sup>2</sup> = 0.050 mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>."
       },
       {
         q: "Which mistake loses a mark when sketching a second-order Rate vs [A] curve?",
@@ -729,7 +729,7 @@
         e: "When [A] = 0, Rate = <i>k</i>(0)<sup>2</sup> = 0, so the parabola must pass through (0, 0) with zero initial gradient."
       },
       {
-        q: "How can Rate and [A] values for a second-order reactant be replotted to get a straight line through (0, 0) of gradient <i>k</i>?",
+        q: "Using Tool 3 graphing, how can Rate and [A] values for a second-order reactant be replotted to get a straight line through (0, 0) of gradient <i>k</i>?",
         o: [
           "Plot Rate<sup>2</sup> against [A]",
           "Plot Rate against 1/[A]",
