@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-head"><div class="wrap" data-nav></div></header>
+  <header class="site-head"><div data-nav></div></header>
 
   <main>
     <section class="hero">
@@ -16,17 +16,17 @@
         <div class="tile sl">
           <span class="z">S2</span>
           <span class="s">KE &prop; <i>T</i></span>
-          <span class="n">R2.2.2–3</span>
+          <span class="n">R2.2.2&ndash;3</span>
         </div>
         <div>
-          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.2.2 &amp; 2.2.3</p>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.2.2, 2.2.3 &amp; 2.2.5</p>
           <h1>Collision Theory, Kelvin Temperature &amp; the Five Rate Factors</h1>
-          <p class="lead">In a gas or solution at room temperature, trillions of collisions happen every second, yet most reactions are not instantaneous. Why? Because almost all collisions bounce apart unchanged. Every factor that speeds up a reaction works by raising the <strong>frequency of successful collisions</strong>.</p>
+          <p class="lead">Trillions of particle collisions occur every second in solution, yet almost all bounce apart unchanged. Every factor that speeds up a reaction works by increasing the <strong>frequency of successful collisions</strong>.</p>
           <nav class="toc" aria-label="On this page">
-            <a href="#collision">1. Two conditions for successful collisions</a>
-            <a href="#kelvin-bench">2. Kelvin vs Celsius kinetic energy</a>
-            <a href="#five-factors">3. Five rate factors &amp; 10 &deg;C rule</a>
-            <a href="#misconceptions">4. Spot the misconception</a>
+            <a href="#collision">1. Collision rules</a>
+            <a href="#kelvin-bench">2. Kelvin vs &deg;C</a>
+            <a href="#five-factors">3. Five factors</a>
+            <a href="#misconceptions">4. Common myths</a>
             <a href="#check">5. Quick check</a>
           </nav>
         </div>
@@ -35,58 +35,50 @@
 
     <section class="block" id="collision">
       <div class="wrap">
-        <p class="sec-label sl">1 · Collision Theory (R2.2.2)</p>
+        <p class="sec-label sl">Step 1 of 5 · Collision Theory (R2.2.2)</p>
         <h2>What Makes a Collision Successful?</h2>
         <div class="prose">
-          <p>For colliding reactant particles to break existing bonds and form product bonds, <strong>both</strong> of these requirements must be met simultaneously:</p>
+          <p>For colliding reactant particles to break existing bonds and form product bonds, <strong>both</strong> requirements below must be met in the same collision:</p>
         </div>
 
         <div class="grid-2">
           <div class="card top-brick">
             <h3>Requirement 1: Sufficient Energy (<i>E</i> &ge; <i>E</i><sub>a</sub>)</h3>
-            <p>Colliding particles must possess combined kinetic energy greater than or equal to the <strong>activation energy (<i>E</i><sub>a</sub>)</strong> so electron clouds can overcome repulsion and stretch reactant bonds to the transition state. Most collisions fail because of insufficient energy.</p>
+            <p>Colliding particles need combined kinetic energy greater than or equal to the <strong>activation energy (<i>E</i><sub>a</sub>)</strong> so electron clouds overcome repulsion and reactant bonds stretch to the transition state.</p>
           </div>
           <div class="card top-blue">
-            <h3>Requirement 2: Correct Orientation (Collision Geometry)</h3>
-            <p>Even a high-energy collision fails if the reactive atoms are pointing away from each other when the molecules strike.</p>
+            <h3>Requirement 2: Correct Orientation (Geometry)</h3>
+            <p>Even an energetic collision (<span class="mono">E &ge; E<sub>a</sub></span>) bounces off unchanged if the reactive atoms point away from each other on impact.</p>
           </div>
         </div>
 
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Visualising Collision Geometry · CH₃Br + OH⁻</span>
-              <h3>Why orientation matters even when <i>E</i> &ge; <i>E</i><sub>a</sub></h3>
+              <span class="bench-kicker">Interactive Orientation Tester · CH₃Br + OH⁻ &rarr; CH₃OH + Br⁻</span>
+              <h3>Test what happens when high-energy OH⁻ strikes from either end</h3>
             </div>
           </div>
-          <svg viewBox="0 0 720 175" style="width:100%;max-width:720px;display:block;margin:0 auto" role="img" aria-label="Diagram comparing correct backside collision orientation with wrong bromine-side collision">
-            <!-- Correct orientation -->
-            <rect x="14" y="14" width="335" height="148" rx="8" fill="#e3f2e5" stroke="#2e7d32" stroke-width="1.6"/>
-            <text x="28" y="36" font-size="12.5" font-weight="700" fill="#2e7d32">CORRECT GEOMETRY &rarr; REACTION OCCURS</text>
-            <circle cx="72" cy="95" r="20" fill="#1f5a96"/><text x="72" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">HO⁻</text>
-            <line x1="98" y1="95" x2="142" y2="95" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <circle cx="172" cy="95" r="22" fill="#1b2430"/><text x="172" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Cδ+</text>
-            <line x1="194" y1="95" x2="232" y2="95" stroke="#1b2430" stroke-width="3"/>
-            <circle cx="256" cy="95" r="24" fill="#a23b1e"/><text x="256" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Brδ−</text>
-            <text x="180" y="146" text-anchor="middle" font-size="12" fill="#1b2430">Lone pair strikes δ+ carbon directly opposite C–Br</text>
 
-            <!-- Wrong orientation -->
-            <rect x="371" y="14" width="335" height="148" rx="8" fill="#fbe3e3" stroke="#c62828" stroke-width="1.6"/>
-            <text x="538" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c62828">WRONG GEOMETRY &rarr; BOUNCES OFF (NO REACTION)</text>
-            <circle cx="445" cy="95" r="22" fill="#1b2430"/><text x="445" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Cδ+</text>
-            <line x1="467" y1="95" x2="505" y2="95" stroke="#1b2430" stroke-width="3"/>
-            <circle cx="529" cy="95" r="24" fill="#a23b1e"/><text x="529" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Brδ−</text>
-            <line x1="560" y1="95" x2="600" y2="95" stroke="#c62828" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <circle cx="626" cy="95" r="20" fill="#1f5a96"/><text x="626" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">OH⁻</text>
-            <text x="538" y="146" text-anchor="middle" font-size="12" fill="#1b2430">OH⁻ approaches δ− bromine end: electrostatic repulsion!</text>
-          </svg>
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between backside approach, bromine-end approach, and side-by-side comparison. Both collisions below already have <span class="mono">E &ge; E<sub>a</sub></span>!
+          </div>
+
+          <div class="btn-row" id="geom-btns">
+            <button class="btn active" type="button" data-geom="both">Compare Both Orientations</button>
+            <button class="btn" type="button" data-geom="good">Test Correct Geometry (C&delta;+ end)</button>
+            <button class="btn" type="button" data-geom="bad">Test Wrong Geometry (Br&delta;&minus; end)</button>
+          </div>
+
+          <svg id="svg-geom" viewBox="0 0 740 190" style="width:100%;max-width:740px;display:block;margin:0 auto" role="img" aria-label="Diagram comparing correct backside collision orientation with wrong bromine-side collision"></svg>
+          <div class="callout wide" id="geom-note"></div>
         </div>
       </div>
     </section>
 
     <section class="block" id="kelvin-bench">
       <div class="wrap">
-        <p class="sec-label sl">2 · Temperature &amp; Kinetic Energy (Slide 16)</p>
+        <p class="sec-label sl">Step 2 of 5 · Temperature &amp; Kinetic Energy</p>
         <h2>Average Kinetic Energy Is Proportional to KELVIN Temperature</h2>
 
         <div class="bench">
@@ -95,10 +87,16 @@
               <span class="bench-kicker">Interactive Kelvin vs Celsius Trap Checker</span>
               <h3>Why heating from 27 &deg;C to 54 &deg;C does NOT double average kinetic energy</h3>
             </div>
-            <div class="btn-row">
-              <button class="btn active" type="button" id="preset-cel">Try 27 &deg;C &rarr; 54 &deg;C ("fake doubling")</button>
-              <button class="btn" type="button" id="preset-kel">Try 27 &deg;C &rarr; 327 &deg;C (true Kelvin doubling: 300 K &rarr; 600 K)</button>
-            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Compare the classic Celsius trap (<span class="mono">27 &deg;C &rarr; 54 &deg;C</span>) against true Kelvin doubling (<span class="mono">300 K &rarr; 600 K</span>), or drag either temperature slider.
+          </div>
+
+          <div class="btn-row">
+            <span class="row-label">Presets:</span>
+            <button class="btn active" type="button" id="preset-cel">27 &deg;C &rarr; 54 &deg;C (Celsius trap: +9%)</button>
+            <button class="btn" type="button" id="preset-kel">27 &deg;C &rarr; 327 &deg;C (True 2&times; KE: 300 K &rarr; 600 K)</button>
           </div>
 
           <div class="slider-row">
@@ -112,18 +110,20 @@
             <output id="o-t2">54 °C (327 K)</output>
           </div>
 
+          <svg id="svg-ke" viewBox="0 0 680 116" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Relative average kinetic energy bars comparing T1 and T2 in kelvin"></svg>
+
           <div class="stat-row">
             <div class="stat"><div class="k">Kelvin Ratio (T₂ / T₁)</div><div class="v" id="ke-ratio" style="color:var(--blue)">1.09 &times;</div></div>
             <div class="stat"><div class="k">Change in Average KE</div><div class="v" id="ke-pct">+9.0%</div></div>
           </div>
-          <p class="muted" style="font-size:14.5px">Rule: <span class="mono">Average KE &prop; T (in K)</span> because only the Kelvin scale starts at absolute zero (0 K), where translational kinetic energy vanishes.</p>
+          <p class="muted" style="font-size:15px">Rule: <span class="mono">Average KE &prop; T (in K)</span> because only the Kelvin scale starts at absolute zero (0 K), where translational kinetic energy reaches zero.</p>
         </div>
       </div>
     </section>
 
     <section class="block" id="five-factors">
       <div class="wrap">
-        <p class="sec-label sl">3 · Predicting &amp; Explaining Rate Changes (R2.2.3)</p>
+        <p class="sec-label sl">Step 3 of 5 · Predicting &amp; Explaining Rate Changes (R2.2.3 &amp; R2.2.5)</p>
         <h2>The Five Factors That Affect Reaction Rate</h2>
 
         <div class="scroll-x">
@@ -132,38 +132,38 @@
               <tr>
                 <th>Factor</th>
                 <th>Exact Particle Explanation Required on Markschemes</th>
-                <th>Changes Collision Frequency?</th>
-                <th>Changes % of Particles with <i>E</i> &ge; <i>E</i><sub>a</sub>?</th>
+                <th>Collision Frequency?</th>
+                <th>% of Particles with <i>E</i> &ge; <i>E</i><sub>a</sub>?</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>1. Concentration &uarr;</strong> (solutions)</td>
-                <td>More solute particles per unit volume (<span class="mono">dm<sup>3</sup></span>) &rarr; higher collision frequency &rarr; more successful collisions per unit time.</td>
+                <td>More solute particles per unit volume (<span class="mono">dm<sup>3</sup></span>) &rarr; higher collision frequency &rarr; more successful collisions per second.</td>
                 <td><strong>Yes</strong></td>
                 <td>No</td>
               </tr>
               <tr>
                 <td><strong>2. Pressure &uarr;</strong> (gases)</td>
-                <td>Same number of gas molecules in a smaller volume (higher gas concentration) &rarr; higher collision frequency &rarr; more successful collisions per unit time.</td>
+                <td>More gas molecules per unit volume (higher gas concentration) &rarr; higher collision frequency &rarr; more successful collisions per second.</td>
                 <td><strong>Yes</strong></td>
                 <td>No</td>
               </tr>
               <tr>
-                <td><strong>3. Surface area &uarr;</strong> (solids: powder vs lumps)</td>
-                <td>More solid particles exposed at the surface to collide with liquid/gas reactants &rarr; higher collision frequency.</td>
+                <td><strong>3. Surface area &uarr;</strong> (solids)</td>
+                <td>Powdering lumps exposes more surface particles to collide with fluid reactants &rarr; higher collision frequency.</td>
                 <td><strong>Yes</strong></td>
                 <td>No</td>
               </tr>
               <tr>
                 <td><strong>4. Temperature &uarr;</strong></td>
-                <td>(1) Particles move faster so collisions are slightly more frequent, <strong>AND (2, main factor!) a much greater proportion of particles have energy &ge; <i>E</i><sub>a</sub></strong>.</td>
+                <td>(1) Faster particles collide slightly more often, <strong>AND (2, main reason!) a much larger fraction of particles have <i>E</i> &ge; <i>E</i><sub>a</sub></strong>.</td>
                 <td><strong>Yes (minor)</strong></td>
                 <td><span class="badge good">YES (dominant!)</span></td>
               </tr>
               <tr>
-                <td><strong>5. Catalyst added</strong></td>
-                <td>Provides an <strong>alternative reaction pathway with a lower activation energy (<i>E</i><sub>a</sub>)</strong>, so a greater proportion of colliding particles exceed <i>E</i><sub>a</sub> (chemically unchanged at the end).</td>
+                <td><strong>5. Catalyst added</strong> (including <strong>enzymes</strong>)</td>
+                <td>Provides an <strong>alternative pathway of lower activation energy (<i>E</i><sub>a</sub>)</strong> so more colliding particles exceed <i>E</i><sub>a</sub>. Biological catalysts are proteins called <strong>enzymes</strong> (R2.2.5).</td>
                 <td>No</td>
                 <td><span class="badge good">YES</span></td>
               </tr>
@@ -172,43 +172,49 @@
         </div>
 
         <div class="callout warn wide">
-          <div class="callout-title">The 10 &deg;C Doubling Rule of Thumb &amp; Its Three Caveats (Slide 19)</div>
-          <p>Near room temperature, reaction rate roughly doubles for every 10 &deg;C (10 K) rise (+20 &deg;C &rarr; &times;4; +30 &deg;C &rarr; &times;8). Treat this strictly as an <strong>estimate</strong>, never an exact law: (1) the doubling step may be 9 &deg;C or 11 &deg;C depending on <i>E</i><sub>a</sub>; (2) the step changes gradually as temperature rises; and (3) not all reactions follow it.</p>
+          <div class="callout-title">The 10 &deg;C Doubling Rule of Thumb (Estimate Only)</div>
+          <p>Near room temperature, reaction rate roughly doubles for every 10 &deg;C (10 K) rise (+20 &deg;C &rarr; &times;4; +30 &deg;C &rarr; &times;8), subject to three important caveats:</p>
+          <ul style="margin:6px 0 0;padding-left:1.3em">
+            <li>The exact doubling step depends on the reaction's activation energy <i>E</i><sub>a</sub> (e.g. 9 &deg;C or 12 &deg;C).</li>
+            <li>The doubling factor shrinks gradually at much higher temperatures.</li>
+            <li>Enzyme-catalysed reactions denature above their optimum temperature, causing rate to collapse.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="block" id="misconceptions">
       <div class="wrap">
-        <p class="sec-label sl">4 · Examiner Myth-Buster (Slides 36 &amp; 37)</p>
+        <p class="sec-label sl">Step 4 of 5 · Examiner Myth-Buster</p>
         <h2>Click Each Misconception to Reveal the IB Markscheme Fix</h2>
 
         <div class="grid-2">
           <details class="reveal">
             <summary>Myth 1: "Raising temperature increases rate mainly because particles collide more often."</summary>
             <div class="reveal-body">
-              <p><strong>Half-answer penalty!</strong> A 10 K rise from 300 K to 310 K increases collision frequency by less than 2%, yet rate roughly doubles (+100%!). The <strong>dominant reason</strong> is the exponential increase in the <strong>proportion of particles with <i>E</i> &ge; <i>E</i><sub>a</sub></strong>. Always state BOTH reasons and name the energy fraction as the main one.</p>
+              <p><strong>Half-answer penalty!</strong> Heating from 300 K to 310 K increases collision frequency by under 2%, yet rate roughly doubles (+100%).</p>
+              <p>Always state <strong>both</strong> effects and specify that the exponential jump in the <strong>proportion of particles with <i>E</i> &ge; <i>E</i><sub>a</sub></strong> is the main factor.</p>
             </div>
           </details>
 
           <details class="reveal">
             <summary>Myth 2: "A catalyst gives particles more kinetic energy."</summary>
             <div class="reveal-body">
-              <p><strong>Wrong!</strong> Only raising temperature increases particle kinetic energy. A catalyst leaves particle energies completely unchanged; instead it lowers the energy barrier (<i>E</i><sub>a</sub>) via an alternative pathway.</p>
+              <p><strong>Wrong!</strong> Only raising temperature increases particle kinetic energy. A catalyst leaves particle speeds unchanged and instead lowers the barrier (<i>E</i><sub>a</sub>) via an alternative pathway.</p>
             </div>
           </details>
 
           <details class="reveal">
             <summary>Myth 3: "Catalysts do not take part in the reaction at all."</summary>
             <div class="reveal-body">
-              <p>A catalyst frequently reacts in an early step (forming an intermediate) and is <strong>chemically regenerated</strong> in a subsequent step, so there is no net consumption at the end.</p>
+              <p>A catalyst commonly reacts in an early elementary step (forming a reactive intermediate) and is <strong>chemically regenerated</strong> in a later step, giving zero net consumption overall.</p>
             </div>
           </details>
 
           <details class="reveal">
             <summary>Myth 4: "Adding a catalyst increases the equilibrium yield of products."</summary>
             <div class="reveal-body">
-              <p><strong>Wrong (R2.3 link)!</strong> A catalyst lowers <i>E</i><sub>a</sub> for the forward AND reverse reactions by the exact same amount, speeding up both rates equally. Equilibrium is reached faster, with <strong>no change in <i>K</i> or equilibrium yield</strong>.</p>
+              <p><strong>Wrong (R2.3 link)!</strong> A catalyst lowers <i>E</i><sub>a(forward)</sub> and <i>E</i><sub>a(reverse)</sub> by the exact same amount. Equilibrium is reached faster with <strong>no change in <i>K</i> or equilibrium yield</strong>.</p>
             </div>
           </details>
         </div>
@@ -217,7 +223,7 @@
 
     <section class="block" id="check">
       <div class="wrap">
-        <p class="sec-label sl">5 · Self-Test</p>
+        <p class="sec-label sl">Step 5 of 5 · Self-Test</p>
         <h2>Lesson S2 Quick Check</h2>
         <div id="qc-s2"></div>
       </div>
@@ -231,8 +237,61 @@
   <script>
     mountChrome("s2-collision-theory-factors.html");
 
+    // ---------- 1. Interactive Collision Geometry ----------
+    function renderGeom(mode) {
+      const svg = byId("svg-geom");
+      const note = byId("geom-note");
+
+      const goodPanel = function (xOff, w) {
+        const cx = xOff + w / 2;
+        return '<rect x="' + xOff + '" y="12" width="' + w + '" height="164" rx="10" fill="#e3f2e5" stroke="#2e7d32" stroke-width="1.8"/>' +
+          '<text x="' + cx + '" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e5c24">&#10003; CORRECT GEOMETRY &rarr; REACTION</text>' +
+          '<circle cx="' + (cx - 102) + '" cy="98" r="22" fill="#1f5a96"/><text x="' + (cx - 102) + '" y="103" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">HO⁻</text>' +
+          '<line x1="' + (cx - 75) + '" y1="98" x2="' + (cx - 32) + '" y2="98" stroke="#2e7d32" stroke-width="2.8" stroke-dasharray="5 3"/>' +
+          '<circle cx="' + cx + '" cy="98" r="24" fill="#1b2430"/><text x="' + cx + '" y="103" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">C&delta;+</text>' +
+          '<line x1="' + (cx + 24) + '" y1="98" x2="' + (cx + 66) + '" y2="98" stroke="#1b2430" stroke-width="3.2"/>' +
+          '<circle cx="' + (cx + 92) + '" cy="98" r="25" fill="#a23b1e"/><text x="' + (cx + 92) + '" y="103" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Br&delta;&minus;</text>' +
+          '<text x="' + cx + '" y="156" text-anchor="middle" font-size="13.5" fill="#1b2430">Lone pair strikes &delta;+ carbon opposite C&ndash;Br</text>';
+      };
+
+      const badPanel = function (xOff, w) {
+        const cx = xOff + w / 2;
+        return '<rect x="' + xOff + '" y="12" width="' + w + '" height="164" rx="10" fill="#fbe3e3" stroke="#c62828" stroke-width="1.8"/>' +
+          '<text x="' + cx + '" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b71c1c">&#10007; WRONG GEOMETRY &rarr; BOUNCES OFF</text>' +
+          '<circle cx="' + (cx - 95) + '" cy="98" r="24" fill="#1b2430"/><text x="' + (cx - 95) + '" y="103" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">C&delta;+</text>' +
+          '<line x1="' + (cx - 71) + '" y1="98" x2="' + (cx - 30) + '" y2="98" stroke="#1b2430" stroke-width="3.2"/>' +
+          '<circle cx="' + (cx - 4) + '" cy="98" r="25" fill="#a23b1e"/><text x="' + (cx - 4) + '" y="103" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Br&delta;&minus;</text>' +
+          '<line x1="' + (cx + 27) + '" y1="98" x2="' + (cx + 70) + '" y2="98" stroke="#c62828" stroke-width="2.8" stroke-dasharray="5 3"/>' +
+          '<circle cx="' + (cx + 96) + '" cy="98" r="22" fill="#1f5a96"/><text x="' + (cx + 96) + '" y="103" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">OH⁻</text>' +
+          '<text x="' + cx + '" y="156" text-anchor="middle" font-size="13.5" fill="#1b2430">OH⁻ hits &delta;&minus; bromine: electrostatic repulsion!</text>';
+      };
+
+      if (mode === "good") {
+        svg.innerHTML = goodPanel(110, 520);
+        note.innerHTML = '<div class="callout-title">Productive Collision (Both Conditions Met)</div><p>Because <span class="mono">HO<sup>&minus;</sup></span> attacks the electron-deficient <span class="mono">C<sup>&delta;+</sup></span> atom from the backside with <span class="mono">E &ge; E<sub>a</sub></span>, the new <span class="mono">C&ndash;O</span> bond forms as the <span class="mono">C&ndash;Br</span> bond breaks.</p>';
+      } else if (mode === "bad") {
+        svg.innerHTML = badPanel(110, 520);
+        note.innerHTML = '<div class="callout-title">Unproductive Collision (Fails Geometry Requirement)</div><p>Even with <span class="mono">E &ge; E<sub>a</sub></span>, negative <span class="mono">OH<sup>&minus;</sup></span> striking the <span class="mono">Br<sup>&delta;&minus;</sup></span> end experiences electron-cloud repulsion and rebounds without reacting.</p>';
+      } else {
+        svg.innerHTML = goodPanel(12, 350) + badPanel(378, 350);
+        note.innerHTML = '<div class="callout-title">Exam Takeaway</div><p>Only collisions with <strong>both</strong> <span class="mono">E &ge; E<sub>a</sub></span> and correct alignment lead to reaction. In HL Lesson H5, this geometric fraction appears inside the Arrhenius pre-exponential factor <span class="mono">A</span>.</p>';
+      }
+    }
+
+    document.querySelectorAll("[data-geom]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const m = btn.dataset.geom;
+        document.querySelectorAll("[data-geom]").forEach(function (b) { b.classList.toggle("active", b.dataset.geom === m); });
+        renderGeom(m);
+      });
+    });
+    renderGeom("both");
+
+    // ---------- 2. Kelvin vs Celsius Checker ----------
     const tInit = byId("t-init");
     const tFin = byId("t-fin");
+    const btnCel = byId("preset-cel");
+    const btnKel = byId("preset-kel");
 
     function updateKelvin() {
       const c1 = Number(tInit.value);
@@ -245,13 +304,27 @@
       byId("o-t2").textContent = c2 + " °C (" + k2 + " K)";
       byId("ke-ratio").innerHTML = ratio.toFixed(2) + " &times;";
       byId("ke-pct").textContent = (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+
+      btnCel.classList.toggle("active", c1 === 27 && c2 === 54);
+      btnKel.classList.toggle("active", c1 === 27 && c2 === 327);
+
+      const maxK = 730;
+      const w1 = (k1 / maxK) * 430;
+      const w2 = (k2 / maxK) * 430;
+      byId("svg-ke").innerHTML =
+        '<text x="14" y="38" font-size="13.5" font-weight="700" fill="#1b2430">Initial KE (T₁)</text>' +
+        '<rect x="135" y="20" width="' + w1.toFixed(1) + '" height="26" rx="5" fill="#1f5a96"/>' +
+        '<text x="' + (145 + w1).toFixed(1) + '" y="38" font-size="13.5" font-weight="700" fill="#1f5a96">' + k1 + ' K</text>' +
+        '<text x="14" y="84" font-size="13.5" font-weight="700" fill="#1b2430">Final KE (T₂)</text>' +
+        '<rect x="135" y="66" width="' + w2.toFixed(1) + '" height="26" rx="5" fill="#a23b1e"/>' +
+        '<text x="' + (145 + w2).toFixed(1) + '" y="84" font-size="13.5" font-weight="700" fill="#a23b1e">' + k2 + ' K (' + ratio.toFixed(2) + '&times; KE)</text>';
     }
     tInit.addEventListener("input", updateKelvin);
     tFin.addEventListener("input", updateKelvin);
-    byId("preset-cel").addEventListener("click", function () {
+    btnCel.addEventListener("click", function () {
       tInit.value = 27; tFin.value = 54; updateKelvin();
     });
-    byId("preset-kel").addEventListener("click", function () {
+    btnKel.addEventListener("click", function () {
       tInit.value = 27; tFin.value = 327; updateKelvin();
     });
     updateKelvin();
@@ -260,67 +333,67 @@
       {
         q: "Which two conditions are BOTH essential for a collision between reactant particles to result in a chemical reaction?",
         o: [
-          "High pressure and a homogeneous catalyst",
-          "Energy greater than or equal to <i>E</i><sub>a</sub> AND correct collision orientation (geometry)",
-          "Negative enthalpy change (&Delta;<i>H</i> &lt; 0) and gaseous state",
-          "Equal molar masses and high concentration"
+          "Kinetic energy &ge; <i>E</i><sub>a</sub> and correct collision orientation (geometry)",
+          "High total gas pressure and the presence of a homogeneous catalyst",
+          "Negative enthalpy change (&Delta;<i>H</i> &lt; 0) and aqueous or gaseous physical state",
+          "Equal reactant molar masses and stoichiometric reactant concentrations"
         ],
-        a: 1,
+        a: 0,
         e: "By R2.2.2, particles react only when they collide with kinetic energy &ge; <i>E</i><sub>a</sub> and in the proper geometric orientation."
       },
       {
         q: "A gas sample is heated from 20 &deg;C to 313 &deg;C. How does the average kinetic energy of its molecules change?",
         o: [
           "Increases by a factor of 15.65",
-          "Doubles (&times; 2.00)",
-          "Increases by 10%",
-          "Quadruples (&times; 4.00)"
+          "Increases by 10.0%",
+          "Quadruples (&times; 4.00)",
+          "Doubles (&times; 2.00)"
         ],
-        a: 1,
-        e: "Convert to kelvin first: <i>T</i><sub>1</sub> = 20 + 273 = 293 K; <i>T</i><sub>2</sub> = 313 + 273 = 586 K. Since 586 / 293 = 2.00, the average kinetic energy exactly doubles."
+        a: 3,
+        e: "Convert to kelvin first: <i>T</i><sub>1</sub> = 20 + 273 = 293 K; <i>T</i><sub>2</sub> = 313 + 273 = 586 K. Since 586 / 293 = 2.00, the average kinetic energy doubles."
       },
       {
         q: "What is the MAIN reason a small 10 &deg;C rise in temperature often doubles the rate of a chemical reaction?",
         o: [
-          "Particles collide twice as frequently",
-          "Activation energy <i>E</i><sub>a</sub> is halved",
-          "A substantially larger proportion of colliding particles have energy &ge; <i>E</i><sub>a</sub>",
-          "The reaction becomes more exothermic"
+          "Reactant particles collide twice as frequently every second",
+          "The activation energy barrier <i>E</i><sub>a</sub> is cut in half by heating",
+          "A much larger proportion of colliding particles have energy &ge; <i>E</i><sub>a</sub>",
+          "The overall enthalpy change &Delta;<i>H</i> becomes much more exothermic"
         ],
         a: 2,
-        e: "While collision frequency increases slightly, the dominant cause is the much larger fraction of particles in the high-energy Maxwell–Boltzmann tail exceeding <i>E</i><sub>a</sub>."
+        e: "While collision frequency increases slightly, the dominant cause is the much larger fraction of particles in the high-energy Maxwell&ndash;Boltzmann tail exceeding <i>E</i><sub>a</sub>."
       },
       {
-        q: "Adding argon gas at constant volume and constant temperature to a vessel where N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g) is occurring increases total pressure. What happens to the rate of the forward reaction?",
+        q: "Adding argon gas at constant volume and constant temperature to a vessel where N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g) is occurring increases total pressure. What happens to the forward reaction rate?",
         o: [
-          "Rate increases because total pressure increased",
-          "Rate is unchanged because concentrations (partial pressures) of N<sub>2</sub> and H<sub>2</sub> per dm<sup>3</sup> did not change",
-          "Rate decreases because argon absorbs activation energy",
-          "Rate doubles"
+          "Rate increases because total gas pressure inside the container increased",
+          "Rate is unchanged because [N<sub>2</sub>] and [H<sub>2</sub>] in mol dm<sup>&minus;3</sup> did not change",
+          "Rate decreases because unreactive argon atoms absorb activation energy",
+          "Rate doubles because collision frequency with container walls doubles"
         ],
         a: 1,
-        e: "At constant volume, adding an unreactive noble gas does not change [N<sub>2</sub>] or [H<sub>2</sub>] (moles per dm<sup>3</sup>), so the frequency of N<sub>2</sub>–H<sub>2</sub> collisions is unchanged!"
+        e: "At constant volume, adding an unreactive noble gas does not change [N<sub>2</sub>] or [H<sub>2</sub>] (moles per dm<sup>3</sup>), so the frequency of N<sub>2</sub>&ndash;H<sub>2</sub> collisions is unchanged."
       },
       {
-        q: "Which factor increases the rate of reaction WITHOUT changing the collision frequency of reactant particles?",
+        q: "Which change increases the rate of reaction WITHOUT increasing the collision frequency of reactant particles?",
         o: [
-          "Increasing solution concentration",
-          "Decreasing container volume for gases",
-          "Grinding solid lumps into fine powder",
-          "Adding a catalyst at constant temperature"
+          "Doubling the concentration of an aqueous reactant at 25 &deg;C",
+          "Compressing a gaseous reaction mixture into half its original volume",
+          "Grinding solid calcium carbonate marble chips into fine powder",
+          "Adding an enzyme or inorganic catalyst at constant temperature"
         ],
         a: 3,
-        e: "A catalyst provides an alternative pathway of lower <i>E</i><sub>a</sub> so a higher fraction of existing collisions succeed, without speeding up particle motion."
+        e: "A catalyst (including a biological catalyst, or enzyme) provides an alternative pathway of lower <i>E</i><sub>a</sub> so a higher fraction of existing collisions succeed, without speeding up particle motion."
       },
       {
         q: "In a reversible reaction at equilibrium, how does adding a catalyst affect the forward rate, reverse rate, and equilibrium constant <i>K</i>?",
         o: [
-          "Increases forward rate only; increases <i>K</i>",
           "Increases both forward and reverse rates equally; <i>K</i> is unchanged",
-          "Increases forward rate more than reverse rate; <i>K</i> is unchanged",
-          "Decreases reverse rate; increases yield"
+          "Increases forward rate only and increases the equilibrium constant <i>K</i>",
+          "Increases forward rate more than reverse rate while leaving <i>K</i> unchanged",
+          "Decreases reverse activation energy only and increases product yield"
         ],
-        a: 1,
+        a: 0,
         e: "Lowering the transition-state barrier lowers both <i>E</i><sub>a(fwd)</sub> and <i>E</i><sub>a(rev)</sub> by the exact same energy difference, increasing both rates by the same factor and leaving <i>K</i> unchanged."
       }
     ], { title: "Quick check · S2 Collision Theory & Rate Factors" });

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>S3 · Activation Energy, Catalysts &amp; Maxwell–Boltzmann · Grade 12 Kinetics</title>
+  <title>S3 · Activation Energy, Catalysts &amp; Maxwell&ndash;Boltzmann · Grade 12 Kinetics</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-head"><div class="wrap" data-nav></div></header>
+  <header class="site-head"><div data-nav></div></header>
 
   <main>
     <section class="hero">
@@ -16,16 +16,16 @@
         <div class="tile sl">
           <span class="z">S3</span>
           <span class="s"><i>E</i><sub>a</sub></span>
-          <span class="n">R2.2.4–5</span>
+          <span class="n">R2.2.4&ndash;5</span>
         </div>
         <div>
           <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.2.4 &amp; 2.2.5</p>
-          <h1>Activation Energy, Catalysed Profiles &amp; Maxwell–Boltzmann Curves</h1>
-          <p class="lead">Two graphical models appear on almost every IB Chemistry exam: <strong>enthalpy level / reaction profiles</strong> (with and without a catalyst, exothermic and endothermic) and <strong>Maxwell–Boltzmann energy distribution curves</strong>. Learn to read, calculate, and sketch both without losing a single detail mark.</p>
+          <h1>Activation Energy, Catalysed Profiles &amp; Maxwell&ndash;Boltzmann Curves</h1>
+          <p class="lead">Two graphical models appear on almost every IB Chemistry paper: <strong>enthalpy level reaction profiles</strong> and <strong>Maxwell&ndash;Boltzmann energy distribution curves</strong>. Practise reading, calculating, and sketching both without losing detail marks.</p>
           <nav class="toc" aria-label="On this page">
-            <a href="#profile-lab">1. Interactive energy profile &amp; reverse Ea</a>
-            <a href="#mb-lab">2. Maxwell–Boltzmann simulator</a>
-            <a href="#six-rules">3. Six exam sketching rules</a>
+            <a href="#profile-lab">1. Energy profiles</a>
+            <a href="#mb-lab">2. M&ndash;B simulator</a>
+            <a href="#six-rules">3. Sketching rules</a>
             <a href="#check">4. Quick check</a>
           </nav>
         </div>
@@ -34,29 +34,38 @@
 
     <section class="block" id="profile-lab">
       <div class="wrap">
-        <p class="sec-label sl">1 · Energy Profiles &amp; Catalysts (R2.2.4 &amp; R2.2.5)</p>
+        <p class="sec-label sl">Step 1 of 4 · Energy Profiles &amp; Catalysts (R2.2.4 &amp; R2.2.5)</p>
         <h2>Exothermic &amp; Endothermic Profiles (Uncatalysed, Catalysed &amp; Reverse <i>E</i><sub>a</sub>)</h2>
 
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Reaction Profile Explorer (Slides 13 &amp; 14)</span>
-              <h3>Switch between Exothermic and Endothermic, and toggle the Catalysed Pathway</h3>
-            </div>
-            <div class="btn-row">
-              <button class="btn active" type="button" data-ep="endo">Endothermic (&Delta;<i>H</i> &gt; 0 · Slide 14 values)</button>
-              <button class="btn" type="button" data-ep="exo">Exothermic (&Delta;<i>H</i> &lt; 0)</button>
-              <button class="btn primary active" type="button" id="ep-cat-btn">Catalysed pathway: ON</button>
+              <span class="bench-kicker">Interactive Reaction Profile Explorer</span>
+              <h3>Compare forward <i>E</i><sub>a</sub>, reverse <i>E</i><sub>a</sub>, &Delta;<i>H</i>, and the catalysed pathway</h3>
             </div>
           </div>
 
-          <svg id="svg-ep" viewBox="0 0 740 290" style="width:100%;max-width:740px;display:block;margin:0 auto" role="img" aria-label="Reaction energy profile showing reactants, products, Ea uncatalysed, Ea catalysed, reverse Ea, and delta H"></svg>
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between endothermic and exothermic profiles, then toggle the green catalysed pathway ON and OFF. Watch which arrows shrink and why <span class="mono">&Delta;H</span> never moves.
+          </div>
+
+          <div class="btn-row">
+            <button class="btn active" type="button" data-ep="endo">Endothermic (&Delta;<i>H</i> = +50 kJ mol<sup>&minus;1</sup>)</button>
+            <button class="btn" type="button" data-ep="exo">Exothermic (&Delta;<i>H</i> = &minus;60 kJ mol<sup>&minus;1</sup>)</button>
+            <button class="btn toggle-green active" type="button" id="ep-cat-btn">Catalysed pathway: ON</button>
+          </div>
+
+          <svg id="svg-ep" viewBox="0 0 760 305" style="width:100%;max-width:760px;display:block;margin:0 auto" role="img" aria-label="Reaction energy profile showing reactants, products, Ea uncatalysed, Ea catalysed, reverse Ea, and delta H"></svg>
 
           <div class="stat-row" id="ep-stats"></div>
 
           <div class="callout wide">
             <div class="callout-title">Key Exam Relationship: Forward E<sub>a</sub>, Reverse E<sub>a</sub>, and &Delta;H</div>
-            <p>For <strong>any</strong> reaction (taking signs properly): <span class="mono">&Delta;H = E<sub>a(forward)</sub> &minus; E<sub>a(reverse)</sub></span>, which rearranges to <span class="mono"><strong>E<sub>a(reverse)</sub> = E<sub>a(forward)</sub> &minus; &Delta;H</strong></span>. Check both cases: for endothermic (<span class="mono">&Delta;H = +50, E<sub>a(fwd)</sub> = 130</span>), <span class="mono">E<sub>a(rev)</sub> = 130 &minus; 50 = 80 kJ mol<sup>&minus;1</sup></span>; for exothermic (<span class="mono">&Delta;H = &minus;60, E<sub>a(fwd)</sub> = 90</span>), <span class="mono">E<sub>a(rev)</sub> = 90 &minus; (&minus;60) = 150 kJ mol<sup>&minus;1</sup></span>.</p>
+            <p>For every reaction (keeping signs intact): <span class="mono">&Delta;H = E<sub>a(forward)</sub> &minus; E<sub>a(reverse)</sub></span>, so <span class="mono"><strong>E<sub>a(reverse)</sub> = E<sub>a(forward)</sub> &minus; &Delta;H</strong></span>.</p>
+            <ul style="margin:6px 0 0;padding-left:1.3em">
+              <li><strong>Endothermic check:</strong> <span class="mono">E<sub>a(rev)</sub> = 130 &minus; (+50) = 80 kJ mol<sup>&minus;1</sup></span>.</li>
+              <li><strong>Exothermic check:</strong> <span class="mono">E<sub>a(rev)</sub> = 90 &minus; (&minus;60) = 150 kJ mol<sup>&minus;1</sup></span>.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -64,20 +73,26 @@
 
     <section class="block" id="mb-lab">
       <div class="wrap">
-        <p class="sec-label sl">2 · Particle Energy Distributions (R2.2.4 &amp; R2.2.5)</p>
-        <h2>Interactive Maxwell–Boltzmann Energy Distribution Simulator</h2>
+        <p class="sec-label sl">Step 2 of 4 · Particle Energy Distributions (R2.2.4 &amp; R2.2.5)</p>
+        <h2>Interactive Maxwell&ndash;Boltzmann Energy Distribution Simulator</h2>
 
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Area-Conserved Maxwell–Boltzmann Explorer</span>
+              <span class="bench-kicker">Area-Conserved Maxwell&ndash;Boltzmann Explorer</span>
               <h3>Compare baseline <i>T</i><sub>1</sub> = 300 K against a hotter or cooler <i>T</i><sub>2</sub>, and add a catalyst</h3>
             </div>
-            <div class="btn-row">
-              <button class="btn active" type="button" id="mb-hot">Preset: Heating (450 K)</button>
-              <button class="btn" type="button" id="mb-cool">Preset: Cooling (220 K · examiner favourite!)</button>
-              <button class="btn primary" type="button" id="mb-cat">Toggle <i>E</i><sub>a(cat)</sub> marker</button>
-            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Click <em>Cooling (220 K)</em> to see a taller, narrower peak shifted left, drag the temperature slider across 200&ndash;550 K, and toggle the green catalyst marker ON.
+          </div>
+
+          <div class="btn-row">
+            <span class="row-label">Presets:</span>
+            <button class="btn active" type="button" id="mb-hot">Heating (450 K)</button>
+            <button class="btn" type="button" id="mb-cool">Cooling (220 K · taller left peak)</button>
+            <button class="btn toggle-green" type="button" id="mb-cat">Catalyst Eₐ marker: OFF</button>
           </div>
 
           <div class="slider-row">
@@ -86,7 +101,8 @@
             <output id="mb-t2-out">450 K</output>
           </div>
 
-          <svg id="svg-mb" viewBox="0 0 740 300" style="width:100%;max-width:740px;display:block;margin:0 auto" role="img" aria-label="Maxwell-Boltzmann distribution curves at two temperatures showing activation energy threshold"></svg>
+          <svg id="svg-mb" viewBox="0 0 750 310" style="width:100%;max-width:750px;display:block;margin:0 auto" role="img" aria-label="Maxwell-Boltzmann distribution curves at two temperatures showing activation energy threshold"></svg>
+          <p class="muted" style="font-size:14.5px;text-align:center;margin-top:-8px">Dashed blue curve = baseline <span class="mono">T<sub>1</sub> = 300 K</span> · Solid brick curve = <span class="mono">T<sub>2</sub></span> · Shaded tail = fraction of particles at <span class="mono">T<sub>2</sub></span> exceeding active <span class="mono">E<sub>a</sub></span>.</p>
 
           <div class="stat-row" id="mb-stats"></div>
         </div>
@@ -95,8 +111,8 @@
 
     <section class="block" id="six-rules">
       <div class="wrap">
-        <p class="sec-label sl">3 · Full Marks on Paper 2 Sketch Questions (Slide 20)</p>
-        <h2>Six Non-Negotiable Rules for Sketching Maxwell–Boltzmann Curves</h2>
+        <p class="sec-label sl">Step 3 of 4 · Full Marks on Paper 2 Sketch Questions</p>
+        <h2>Six Non-Negotiable Rules for Sketching Maxwell&ndash;Boltzmann Curves</h2>
 
         <div class="steps">
           <div class="step">
@@ -110,35 +126,35 @@
             <div class="sn">2</div>
             <div>
               <h4>Asymptotic right-hand tail: NEVER touch or cross the x-axis</h4>
-              <p>There is no upper limit to kinetic energy. Keep a clear gap above the energy axis at high energy, and do not curl the tail back upwards.</p>
+              <p>There is no upper limit to kinetic energy. Keep a clear gap above the energy axis at high energy, and never curl the tail upwards.</p>
             </div>
           </div>
           <div class="step">
             <div class="sn">3</div>
             <div>
-              <h4>Higher <i>T</i> = LOWER peak shifted to the RIGHT (Cooler <i>T</i> = HIGHER peak shifted LEFT)</h4>
-              <p>Because the energy spread broadens at higher temperature while total particle count stays fixed, the peak height <em>must</em> drop as it shifts right.</p>
+              <h4>Higher <i>T</i> = LOWER peak shifted RIGHT (Cooler <i>T</i> = HIGHER peak shifted LEFT)</h4>
+              <p>Because the energy spread broadens at higher temperature while total particle count stays fixed, peak height <em>must</em> drop as it shifts right.</p>
             </div>
           </div>
           <div class="step">
             <div class="sn">4</div>
             <div>
               <h4>Two temperature curves cross ONCE only, and the hotter tail stays ABOVE</h4>
-              <p>Beyond the single crossover point, the higher-temperature curve stays above the cooler curve all the way out past <i>E</i><sub>a</sub>.</p>
+              <p>Beyond the single crossover point, the higher-temperature curve remains above the cooler curve all the way past <i>E</i><sub>a</sub>.</p>
             </div>
           </div>
           <div class="step">
             <div class="sn">5</div>
             <div>
               <h4>Total area under both curves must look equal</h4>
-              <p>Total area represents total number of particles in the sample, which does not change when heated or cooled.</p>
+              <p>Total area represents total number of particles in the sample, which stays constant when heated or cooled in a closed system.</p>
             </div>
           </div>
           <div class="step">
             <div class="sn">6</div>
             <div>
               <h4>For a catalyst: keep the curve UNCHANGED and move <i>E</i><sub>a(cat)</sub> left</h4>
-              <p>Draw one distribution curve, place <span class="mono">E<sub>a(catalysed)</sub></span> to the left of <span class="mono">E<sub>a(uncatalysed)</sub></span>, and if asked to shade reactive particles with a catalyst, shade the <strong>entire area to the right of <i>E</i><sub>a(cat)</sub></strong> (not merely the strip between the two lines!).</p>
+              <p>Draw one distribution curve, place <span class="mono">E<sub>a(cat)</sub></span> to the left of <span class="mono">E<sub>a(uncat)</sub></span>, and shade the <strong>entire area to the right of <i>E</i><sub>a(cat)</sub></strong> (not merely the strip between the two lines).</p>
             </div>
           </div>
         </div>
@@ -147,7 +163,7 @@
 
     <section class="block" id="check">
       <div class="wrap">
-        <p class="sec-label sl">4 · Self-Test</p>
+        <p class="sec-label sl">Step 4 of 4 · Self-Test</p>
         <h2>Lesson S3 Quick Check</h2>
         <div id="qc-s3"></div>
       </div>
@@ -172,13 +188,13 @@
 
     function renderEP() {
       const D = EP_DATA[epType];
-      const mapE = function (e) { return 250 - ((e - 20) / 200) * 215; };
+      const mapE = function (e) { return 256 - ((e - 20) / 200) * 218; };
       const yR = mapE(D.eR), yP = mapE(D.eP), yU = mapE(D.pUncat), yC = mapE(D.pCat);
 
-      const dUncat = "M 85," + yR.toFixed(1) + " H 190 C 250," + yR.toFixed(1) + " 295," + yU.toFixed(1) + " 355," + yU.toFixed(1) +
-        " C 415," + yU.toFixed(1) + " 465," + yP.toFixed(1) + " 525," + yP.toFixed(1) + " H 655";
-      const dCat = "M 190," + yR.toFixed(1) + " C 250," + yR.toFixed(1) + " 295," + yC.toFixed(1) + " 355," + yC.toFixed(1) +
-        " C 415," + yC.toFixed(1) + " 465," + yP.toFixed(1) + " 525," + yP.toFixed(1);
+      const dUncat = "M 85," + yR.toFixed(1) + " H 195 C 255," + yR.toFixed(1) + " 295," + yU.toFixed(1) + " 355," + yU.toFixed(1) +
+        " C 415," + yU.toFixed(1) + " 455," + yP.toFixed(1) + " 515," + yP.toFixed(1) + " H 625";
+      const dCat = "M 195," + yR.toFixed(1) + " C 255," + yR.toFixed(1) + " 295," + yC.toFixed(1) + " 355," + yC.toFixed(1) +
+        " C 415," + yC.toFixed(1) + " 455," + yP.toFixed(1) + " 515," + yP.toFixed(1);
 
       const dH = D.eP - D.eR;
       const eaFwd = D.pUncat - D.eR;
@@ -188,37 +204,42 @@
       let catSVG = "";
       if (showCat) {
         catSVG =
-          '<path d="' + dCat + '" fill="none" stroke="#2e6b3f" stroke-width="2.8" stroke-dasharray="7 5"/>' +
-          '<line x1="385" y1="' + yR.toFixed(1) + '" x2="385" y2="' + (yC + 5).toFixed(1) + '" stroke="#2e6b3f" stroke-width="2" marker-end="url(#epa)"/>' +
-          '<text x="392" y="' + ((yR + yC) / 2 + 4).toFixed(1) + '" font-size="12" font-weight="700" fill="#2e6b3f">Eₐ(cat) = ' + eaCat + '</text>';
+          '<path d="' + dCat + '" fill="none" stroke="#2e6b3f" stroke-width="3" stroke-dasharray="7 5"/>' +
+          '<line x1="355" y1="' + yR.toFixed(1) + '" x2="355" y2="' + (yC + 5).toFixed(1) + '" stroke="#2e6b3f" stroke-width="2.2" marker-end="url(#epa-g)"/>' +
+          '<text x="355" y="' + (yC - 10).toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e5c24">Eₐ(cat) = ' + eaCat + '</text>';
       }
 
-      byId("svg-ep").innerHTML =
-        '<defs><marker id="epa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1b2430"/></marker></defs>' +
-        '<path d="M 65,20 V 256 H 685" fill="none" stroke="#1b2430" stroke-width="2"/>' +
-        '<line x1="190" y1="' + yR.toFixed(1) + '" x2="625" y2="' + yR.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
-        '<line x1="355" y1="' + yU.toFixed(1) + '" x2="505" y2="' + yU.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
-        '<path d="' + dUncat + '" fill="none" stroke="#1f5a96" stroke-width="3"/>' +
-        catSVG +
-        // Ea(uncat) arrow
-        '<line x1="235" y1="' + yR.toFixed(1) + '" x2="235" y2="' + (yU + 5).toFixed(1) + '" stroke="#1f5a96" stroke-width="2" marker-end="url(#epa)"/>' +
-        '<line x1="225" y1="' + yU.toFixed(1) + '" x2="355" y2="' + yU.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
-        '<text x="227" y="' + ((yR + yU) / 2 + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="700" fill="#1f5a96">Eₐ(uncat) = ' + eaFwd + '</text>' +
-        // Ea(rev) arrow
-        '<line x1="495" y1="' + yP.toFixed(1) + '" x2="495" y2="' + (yU + 5).toFixed(1) + '" stroke="#6b3fa0" stroke-width="1.8" marker-end="url(#epa)"/>' +
-        '<text x="503" y="' + ((yP + yU) / 2 + 4).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#6b3fa0">Eₐ(rev) = ' + eaRev + '</text>' +
-        // Delta H arrow
-        '<line x1="615" y1="' + yR.toFixed(1) + '" x2="615" y2="' + (yP + (yP > yR ? -5 : 5)).toFixed(1) + '" stroke="#a23b1e" stroke-width="2.2" marker-end="url(#epa)"/>' +
-        '<text x="623" y="' + ((yR + yP) / 2 + 4).toFixed(1) + '" font-size="12.5" font-weight="700" fill="#a23b1e">&Delta;H = ' + (dH > 0 ? '+' + dH : dH) + '</text>' +
-        '<text x="135" y="' + (yR - 9).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Reactants (' + D.eR + ')</text>' +
-        '<text x="600" y="' + (yP - 9).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Products (' + D.eP + ')</text>' +
-        '<text x="375" y="280" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430">Reaction pathway</text>' +
-        '<text x="22" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430" transform="rotate(-90 22 138)">Enthalpy / kJ mol⁻¹</text>';
+      const revLabelY = epType === "exo" ? ((yU + yR) / 2) : ((yP + yU) / 2 + 4);
 
+      byId("svg-ep").innerHTML =
+        '<defs>' +
+          '<marker id="epa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1b2430"/></marker>' +
+          '<marker id="epa-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b3f"/></marker>' +
+        '</defs>' +
+        '<path d="M 68,18 V 264 H 735" fill="none" stroke="#1b2430" stroke-width="2"/>' +
+        '<line x1="195" y1="' + yR.toFixed(1) + '" x2="365" y2="' + yR.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        '<line x1="625" y1="' + yR.toFixed(1) + '" x2="660" y2="' + yR.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        '<line x1="625" y1="' + yP.toFixed(1) + '" x2="660" y2="' + yP.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        '<line x1="215" y1="' + yU.toFixed(1) + '" x2="504" y2="' + yU.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        '<line x1="485" y1="' + yP.toFixed(1) + '" x2="515" y2="' + yP.toFixed(1) + '" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+        '<path d="' + dUncat + '" fill="none" stroke="#1f5a96" stroke-width="3.2"/>' +
+        catSVG +
+        '<line x1="225" y1="' + yR.toFixed(1) + '" x2="225" y2="' + (yU + 5).toFixed(1) + '" stroke="#1f5a96" stroke-width="2.1" marker-end="url(#epa)"/>' +
+        '<text x="216" y="' + ((yR + yU) / 2 + 4).toFixed(1) + '" text-anchor="end" font-size="13.5" font-weight="700" fill="#1f5a96">Eₐ(uncat) = ' + eaFwd + '</text>' +
+        '<line x1="494" y1="' + yP.toFixed(1) + '" x2="494" y2="' + (yU + 5).toFixed(1) + '" stroke="#6b3fa0" stroke-width="2" marker-end="url(#epa)"/>' +
+        '<text x="503" y="' + revLabelY.toFixed(1) + '" font-size="13.5" font-weight="700" fill="#6b3fa0">Eₐ(rev) = ' + eaRev + '</text>' +
+        '<line x1="652" y1="' + yR.toFixed(1) + '" x2="652" y2="' + (yP + (yP > yR ? -5 : 5)).toFixed(1) + '" stroke="#a23b1e" stroke-width="2.3" marker-end="url(#epa)"/>' +
+        '<text x="661" y="' + ((yR + yP) / 2 + 5).toFixed(1) + '" font-size="13.5" font-weight="700" fill="#a23b1e">&Delta;H = ' + (dH > 0 ? '+' + dH : '&minus;' + Math.abs(dH)) + '</text>' +
+        '<text x="140" y="' + (yR - 11).toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">Reactants (' + D.eR + ')</text>' +
+        '<text x="572" y="' + (yP + 21).toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">Products (' + D.eP + ')</text>' +
+        '<text x="400" y="292" text-anchor="middle" font-size="14" font-weight="600" fill="#1b2430">Reaction pathway (progress of reaction)</text>' +
+        '<text x="22" y="142" text-anchor="middle" font-size="14" font-weight="600" fill="#1b2430" transform="rotate(-90 22 142)">Enthalpy / kJ mol⁻¹</text>';
+
+      const catStatTxt = showCat ? (eaCat + ' kJ mol⁻¹') : 'OFF (hidden)';
       byId("ep-stats").innerHTML =
-        '<div class="stat"><div class="k">&Delta;H (unchanged by cat!)</div><div class="v" style="color:var(--brick)">' + (dH > 0 ? "+" : "&minus;") + Math.abs(dH) + ' kJ mol⁻¹</div></div>' +
+        '<div class="stat"><div class="k">&Delta;H (unchanged by cat)</div><div class="v" style="color:var(--brick)">' + (dH > 0 ? "+" : "&minus;") + Math.abs(dH) + ' kJ mol⁻¹</div></div>' +
         '<div class="stat"><div class="k">Eₐ (uncatalysed)</div><div class="v">' + eaFwd + ' kJ mol⁻¹</div></div>' +
-        '<div class="stat"><div class="k">Eₐ (catalysed)</div><div class="v" style="color:var(--green)">' + eaCat + ' kJ mol⁻¹</div></div>' +
+        '<div class="stat"><div class="k">Eₐ (catalysed)</div><div class="v" style="color:var(--green)">' + catStatTxt + '</div></div>' +
         '<div class="stat"><div class="k">Eₐ (reverse, uncat)</div><div class="v" style="color:var(--purple)">' + eaRev + ' kJ mol⁻¹</div></div>';
     }
 
@@ -238,13 +259,14 @@
     renderEP();
 
     // ---------- 2. Maxwell-Boltzmann Simulator ----------
-    // Area-normalised 2D/3D-like distribution f(E, T) = (E / s^2) * exp(-E / s) where s proportional to T:
-    // Integral from 0 to inf of (E / s^2) exp(-E/s) dE = 1 for ALL s! Peak at E = s, height = 1/(e*s), starts at (0,0)!
     let mbCat = false;
     const mbSlider = byId("mb-t2");
+    const btnHot = byId("mb-hot");
+    const btnCool = byId("mb-cool");
+    const btnCat = byId("mb-cat");
 
     function fMB(E, T) {
-      const s = T / 100; // T=300 -> s=3.0; peak at E=3.0, area strictly = 1.000
+      const s = T / 100;
       return (E / (s * s)) * Math.exp(-E / s);
     }
     function tailFraction(Ea, T) {
@@ -256,10 +278,12 @@
       const T1 = 300;
       const T2 = Number(mbSlider.value);
       byId("mb-t2-out").textContent = T2 + " K";
+      btnHot.classList.toggle("active", T2 === 450);
+      btnCool.classList.toggle("active", T2 === 220);
 
-      const xL = 62, xR = 700, yT = 20, yB = 252;
+      const xL = 66, xR = 718, yT = 22, yB = 258;
       const eMax = 18;
-      const yMax = 0.22; // T=200 -> s=2.0 -> peak = 1/(2e) = 0.184
+      const yMax = 0.22;
       const mapEX = function (E) { return xL + (E / eMax) * (xR - xL); };
       const mapFY = function (f) { return yB - (f / yMax) * (yB - yT); };
 
@@ -286,50 +310,56 @@
       let catLine = "";
       if (mbCat) {
         catLine =
-          '<line x1="' + mapEX(EaCat).toFixed(1) + '" y1="' + yT + '" x2="' + mapEX(EaCat).toFixed(1) + '" y2="' + yB + '" stroke="#2e6b3f" stroke-width="2.2" stroke-dasharray="6 4"/>' +
-          '<text x="' + (mapEX(EaCat) - 6).toFixed(1) + '" y="42" text-anchor="end" font-size="12" font-weight="700" fill="#2e6b3f">Eₐ(cat)</text>';
+          '<line x1="' + mapEX(EaCat).toFixed(1) + '" y1="' + yT + '" x2="' + mapEX(EaCat).toFixed(1) + '" y2="' + yB + '" stroke="#2e6b3f" stroke-width="2.4" stroke-dasharray="6 4"/>' +
+          '<text x="' + (mapEX(EaCat) - 8).toFixed(1) + '" y="44" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e5c24">Eₐ(cat)</text>';
       }
 
+      const nearPeak = Math.abs(T2 - T1) <= 40;
+      const t1X = nearPeak ? mapEX(3.0) - 48 : mapEX(3.0);
+      const t1Y = mapFY(fMB(3.0, 300)) - (nearPeak ? 12 : 10);
+      const t2X = nearPeak ? mapEX(T2 / 100) + 52 : mapEX(T2 / 100);
+      const t2Y = mapFY(fMB(T2 / 100, T2)) - (T2 === 300 ? 28 : 10);
+
       byId("svg-mb").innerHTML =
-        '<path d="' + shade2 + '" fill="rgba(162,59,30,0.20)"/>' +
+        '<path d="' + shade2 + '" fill="' + (mbCat ? 'rgba(46,107,63,0.20)' : 'rgba(162,59,30,0.20)') + '"/>' +
         '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="2"/>' +
         '<line x1="' + mapEX(Ea).toFixed(1) + '" y1="' + yT + '" x2="' + mapEX(Ea).toFixed(1) + '" y2="' + yB + '" stroke="#1b2430" stroke-width="2" stroke-dasharray="5 4"/>' +
-        '<text x="' + (mapEX(Ea) + 6).toFixed(1) + '" y="42" font-size="12" font-weight="700" fill="#1b2430">Eₐ (uncatalysed)</text>' +
+        '<text x="' + (mapEX(Ea) + 8).toFixed(1) + '" y="44" font-size="13.5" font-weight="700" fill="#1b2430">Eₐ (uncatalysed)</text>' +
         catLine +
-        '<path d="' + d1 + '" fill="none" stroke="#1f5a96" stroke-width="2.6"/>' +
-        '<path d="' + d2 + '" fill="none" stroke="#a23b1e" stroke-width="3"/>' +
-        '<text x="' + mapEX(3.0).toFixed(1) + '" y="' + (mapFY(fMB(3.0, 300)) - 9).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">T₁ = 300 K</text>' +
-        '<text x="' + mapEX(T2 / 100).toFixed(1) + '" y="' + (mapFY(fMB(T2 / 100, T2)) - 9).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">T₂ = ' + T2 + ' K</text>' +
-        '<text x="' + ((xL + xR) / 2) + '" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430">Kinetic energy, E</text>' +
-        '<text x="20" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1b2430" transform="rotate(-90 20 ' + ((yT + yB) / 2) + ')">Number (or fraction) of particles</text>';
+        '<path d="' + d1 + '" fill="none" stroke="#1f5a96" stroke-width="2.6" stroke-dasharray="7 4"/>' +
+        '<path d="' + d2 + '" fill="none" stroke="#a23b1e" stroke-width="3.2"/>' +
+        '<text x="' + t1X.toFixed(1) + '" y="' + t1Y.toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f5a96">T₁ = 300 K</text>' +
+        '<text x="' + t2X.toFixed(1) + '" y="' + t2Y.toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a23b1e">T₂ = ' + T2 + ' K</text>' +
+        '<text x="' + ((xL + xR) / 2) + '" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="#1b2430">Kinetic energy, E</text>' +
+        '<text x="22" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="14" font-weight="600" fill="#1b2430" transform="rotate(-90 22 ' + ((yT + yB) / 2) + ')">Number (or fraction) of particles</text>';
 
       const f1 = tailFraction(Ea, T1) * 100;
       const f2 = tailFraction(Ea, T2) * 100;
       const f2Cat = tailFraction(EaCat, T2) * 100;
+      const catCard = mbCat
+        ? '<div class="stat"><div class="k">&ge; Eₐ(cat) at ' + T2 + ' K</div><div class="v" style="color:var(--green)">' + f2Cat.toFixed(1) + '%</div></div>'
+        : '<div class="stat"><div class="k">Catalyst Marker</div><div class="v" style="color:var(--muted);font-size:1rem">OFF (' + f2Cat.toFixed(1) + '% if ON)</div></div>';
 
       byId("mb-stats").innerHTML =
-        '<div class="stat"><div class="k">Total Area Under Both</div><div class="v">100% (Equal!)</div></div>' +
+        '<div class="stat"><div class="k">Total Area Under Both</div><div class="v">100% (Equal)</div></div>' +
         '<div class="stat"><div class="k">Particles &ge; Eₐ at 300 K</div><div class="v" style="color:var(--blue)">' + f1.toFixed(1) + '%</div></div>' +
         '<div class="stat"><div class="k">Particles &ge; Eₐ at ' + T2 + ' K</div><div class="v" style="color:var(--brick)">' + f2.toFixed(1) + '%</div></div>' +
-        '<div class="stat"><div class="k">With Catalyst at ' + T2 + ' K</div><div class="v" style="color:var(--green)">' + f2Cat.toFixed(1) + '%</div></div>';
+        catCard;
     }
 
     mbSlider.addEventListener("input", renderMB);
-    byId("mb-hot").addEventListener("click", function () {
+    btnHot.addEventListener("click", function () {
       mbSlider.value = 450;
-      byId("mb-hot").classList.add("active");
-      byId("mb-cool").classList.remove("active");
       renderMB();
     });
-    byId("mb-cool").addEventListener("click", function () {
+    btnCool.addEventListener("click", function () {
       mbSlider.value = 220;
-      byId("mb-cool").classList.add("active");
-      byId("mb-hot").classList.remove("active");
       renderMB();
     });
-    byId("mb-cat").addEventListener("click", function (ev) {
+    btnCat.addEventListener("click", function () {
       mbCat = !mbCat;
-      ev.currentTarget.classList.toggle("active", mbCat);
+      btnCat.classList.toggle("active", mbCat);
+      btnCat.textContent = "Catalyst Eₐ marker: " + (mbCat ? "ON" : "OFF");
       renderMB();
     });
     renderMB();
@@ -344,61 +374,61 @@
           "+85 kJ mol<sup>&minus;1</sup>"
         ],
         a: 2,
-        e: "Products lie 85 kJ mol<sup>&minus;1</sup> below reactants, and the peak lies 60 kJ mol<sup>&minus;1</sup> above reactants, so climbing from products back to the peak requires 60 + 85 = +145 kJ mol<sup>&minus;1</sup>."
+        e: "Products lie 85 kJ mol<sup>&minus;1</sup> below reactants, and the peak lies 60 kJ mol<sup>&minus;1</sup> above reactants, so climbing from products back to the peak requires 60 &minus; (&minus;85) = +145 kJ mol<sup>&minus;1</sup>."
       },
       {
-        q: "When a gas sample is COOLED from 400 K to 280 K, how does its Maxwell–Boltzmann distribution curve change?",
+        q: "When a gas sample is COOLED from 400 K to 280 K in a sealed vessel, how does its Maxwell&ndash;Boltzmann distribution curve change?",
         o: [
-          "Peak shifts right and becomes lower; area decreases",
-          "Peak shifts left and becomes HIGHER; total area under the curve remains the same",
-          "Peak shifts left and becomes lower; total area remains the same",
-          "Curve stays identical, and <i>E</i><sub>a</sub> shifts to the right"
+          "Peak shifts right and becomes lower; total area under the curve decreases",
+          "Peak shifts left and becomes lower; total area under the curve stays constant",
+          "Curve stays in the same position while the <i>E</i><sub>a</sub> line shifts to the right",
+          "Peak shifts left and becomes higher; total area under the curve stays constant"
         ],
-        a: 1,
-        e: "Cooling narrows the energy spread (shifting the peak to lower energy on the left). Because total number of particles is constant (same total area), a narrower curve must have a taller peak!"
+        a: 3,
+        e: "Cooling narrows the energy spread (shifting the peak left). Because total number of particles is constant (same total area), a narrower curve must have a taller peak."
       },
       {
-        q: "How is the effect of adding a catalyst correctly represented on a Maxwell–Boltzmann energy distribution diagram at constant temperature?",
+        q: "How is the effect of adding a catalyst correctly represented on a Maxwell&ndash;Boltzmann energy distribution diagram at constant temperature?",
         o: [
-          "Shift the peak of the curve to the right while keeping <i>E</i><sub>a</sub> fixed",
-          "Keep the distribution curve unchanged and draw a second vertical line <i>E</i><sub>a(catalysed)</sub> to the LEFT of <i>E</i><sub>a(uncatalysed)</sub>",
-          "Increase the total area under the curve",
-          "Move <i>E</i><sub>a</sub> to the right"
+          "Keep the distribution curve unchanged and draw <i>E</i><sub>a(catalysed)</sub> to the left of <i>E</i><sub>a(uncatalysed)</sub>",
+          "Shift the peak of the distribution curve to the right while keeping <i>E</i><sub>a</sub> fixed",
+          "Increase the total area under the curve to show more reactive particles",
+          "Lower the peak height and shift <i>E</i><sub>a(catalysed)</sub> further to the right"
         ],
-        a: 1,
-        e: "At constant temperature, particle kinetic energies do not change (same curve). The catalyst provides an alternative pathway with lower <i>E</i><sub>a</sub>, placing <i>E</i><sub>a(cat)</sub> further left so a larger area lies to its right."
+        a: 0,
+        e: "At constant temperature, particle kinetic energies do not change (same curve). The catalyst provides an alternative pathway with lower <i>E</i><sub>a</sub>, placing <i>E</i><sub>a(cat)</sub> further left."
       },
       {
-        q: "What does the total area under a Maxwell–Boltzmann distribution curve represent?",
+        q: "What does the total area under a Maxwell&ndash;Boltzmann distribution curve represent?",
         o: [
-          "Total enthalpy of the system",
-          "Total number of particles in the sample",
-          "Activation energy of the reaction",
-          "Rate constant <i>k</i>"
+          "Total enthalpy content of the reaction mixture",
+          "Total number of particles present in the sample",
+          "Activation energy of the uncatalysed reaction",
+          "Value of the rate constant <i>k</i> at that temperature"
         ],
         a: 1,
         e: "Integrating the number of particles across all energies from zero to infinity gives the total number of particles present."
       },
       {
-        q: "Which feature on a student's hand-drawn Maxwell–Boltzmann sketch will lose a mark on IB Paper 2?",
+        q: "Which feature on a student's hand-drawn Maxwell&ndash;Boltzmann sketch will lose a mark on IB Paper 2?",
         o: [
-          "Starting both curves at the origin (0, 0)",
-          "Having the higher-temperature curve's right-hand tail touch or cross back below the x-axis",
-          "Drawing the higher-temperature peak lower and to the right of the lower-temperature peak",
-          "Labelling the x-axis 'Kinetic energy' and y-axis 'Number of particles'"
+          "Starting both temperature curves accurately at the origin (0, 0)",
+          "Drawing the higher-temperature peak lower and shifted to the right",
+          "Having the two temperature curves cross each other once after the first peak",
+          "Drawing the high-energy tail touching or curling back up from the x-axis"
         ],
-        a: 1,
+        a: 3,
         e: "The high-energy tail is asymptotic to the x-axis and must never touch the axis or curl back upwards."
       },
       {
         q: "Adding a catalyst lowers <i>E</i><sub>a(forward)</sub> by 40 kJ mol<sup>&minus;1</sup>. By how much does it change <i>E</i><sub>a(reverse)</sub> and &Delta;<i>H</i>?",
         o: [
-          "<i>E</i><sub>a(reverse)</sub> lowers by 40 kJ mol<sup>&minus;1</sup>; &Delta;<i>H</i> is unchanged",
           "<i>E</i><sub>a(reverse)</sub> increases by 40 kJ mol<sup>&minus;1</sup>; &Delta;<i>H</i> decreases by 40 kJ mol<sup>&minus;1</sup>",
-          "<i>E</i><sub>a(reverse)</sub> is unchanged; &Delta;<i>H</i> is unchanged",
+          "<i>E</i><sub>a(reverse)</sub> is unchanged; &Delta;<i>H</i> remains completely unchanged",
+          "<i>E</i><sub>a(reverse)</sub> lowers by 40 kJ mol<sup>&minus;1</sup>; &Delta;<i>H</i> remains completely unchanged",
           "Both <i>E</i><sub>a(reverse)</sub> and &Delta;<i>H</i> lower by 40 kJ mol<sup>&minus;1</sup>"
         ],
-        a: 0,
+        a: 2,
         e: "Reactant and product enthalpy levels are fixed (&Delta;<i>H</i> unchanged), so dropping the transition-state barrier by 40 kJ mol<sup>&minus;1</sup> reduces both forward and reverse barriers by 40 kJ mol<sup>&minus;1</sup>."
       }
     ], { title: "Quick check · S3 Activation Energy & Maxwell–Boltzmann" });

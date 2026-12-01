@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-head"><div class="wrap" data-nav></div></header>
+  <header class="site-head"><div data-nav></div></header>
 
   <main>
     <section class="hero">
@@ -16,119 +16,92 @@
         <div class="tile hl">
           <span class="z">H3</span>
           <span class="s"><i>k</i></span>
-          <span class="n">R2.2.9–11</span>
+          <span class="n">R2.2.9&ndash;11</span>
         </div>
         <div>
-          <p class="eyebrow"><span class="badge hl">HL Only</span> Reactivity 2.2.9, 2.2.10 &amp; 2.2.11</p>
-          <h1>Initial Rates Method &amp; Finding the Rate Constant <i>k</i></h1>
-          <p class="lead">The most common HL kinetics calculation gives a table of starting concentrations and initial rates across three or four runs. Learn how to deduce orders systematically (even when no column stays constant), how clock-reaction times (<span class="mono">1/<i>t</i></span>) work, and how to calculate both the numerical value and exact units of <span class="mono"><i>k</i></span>.</p>
-          <nav class="toc" aria-label="On this page">
-            <a href="#initial-method">1. How the initial-rates method works</a>
-            <a href="#no-constant">2. When no reactant stays constant</a>
-            <a href="#detective-bench">3. Interactive table detective</a>
-            <a href="#finding-k">4. Calculating k &amp; unit cancellation</a>
-            <a href="#units-bench">5. Live k unit-cancellation machine</a>
-            <a href="#check">6. Quick check</a>
+          <p class="eyebrow"><span class="badge hl">HL Lesson 3</span> Reactivity 2.2.9 &ndash; 2.2.11</p>
+          <h1>Initial Rates Method &amp; Finding <i>k</i></h1>
+          <p class="lead">Learn how to deduce reaction orders from initial-rate tables (even when no column stays constant), handle clock-reaction times (<span class="mono">1/<i>t</i></span>), and calculate both the numerical value and units of <span class="mono"><i>k</i></span>.</p>
+          <nav class="toc">
+            <a href="#initial-method">1. Controlled pairs &amp; clocks</a>
+            <a href="#no-constant">2. No constant column</a>
+            <a href="#detective-bench">3. Table detective</a>
+            <a href="#units-bench">4. Value &amp; units of k</a>
+            <a href="#check">5. Quick check</a>
           </nav>
         </div>
       </div>
     </section>
 
+    <!-- STEP 1 -->
     <section class="block" id="initial-method">
       <div class="wrap">
-        <p class="sec-label hl">1 · Experimental Logic</p>
-        <h2>Why Measure Initial Rates, and How Do Clock Reactions Fit In?</h2>
+        <p class="sec-label hl">Step 1 of 5 · Core Method</p>
+        <h2>Comparing Initial Rates (and Clock Times 1/<i>t</i>)</h2>
 
         <div class="grid-2">
           <div class="card top-purple">
-            <h3>Why we measure right at <i>t</i> = 0</h3>
-            <p>Once a reaction has been running for 30 seconds, concentrations of all reactants have fallen by unknown amounts (unless tracked continuously), and products may catalyse or reverse the reaction.</p>
-            <p>At <strong><i>t</i> = 0</strong> (the instant of mixing), the concentrations inside the flask are <strong>known exactly</strong> from the volumes and molarities you pipetted in. Comparing initial rates across runs isolates one reactant at a time.</p>
+            <h3>Standard Controlled-Pair Routine</h3>
+            <ol>
+              <li>Pick two experiments where <strong>only one reactant changes</strong>.</li>
+              <li>Use <span class="mono">(Rate<sub>2</sub> / Rate<sub>1</sub>) = ([A]<sub>2</sub> / [A]<sub>1</sub>)<sup><i>m</i></sup></span>.</li>
+              <li><strong>Name the rows on Paper 2!</strong> Example: <em>"Comparing Exp 1 and 3, [Fe<sup>3+</sup>] stays constant while [I<sup>&minus;</sup>] doubles and rate quadruples (2<sup>2</sup> = 4), so second order with respect to I<sup>&minus;</sup>."</em></li>
+            </ol>
           </div>
 
           <div class="card top-brick">
-            <h3>Clock reactions: when tables give Time <i>t</i> instead of Rate</h3>
-            <p>In an iodine clock or sodium thiosulfate ("disappearing cross") experiment, you time how many seconds <span class="mono">t</span> it takes to form a tiny, fixed amount of product <span class="mono">&Delta;[P]<sub>fixed</sub></span>.</p>
-            <p>Therefore <span class="mono">Initial Rate &approx; &Delta;[P]<sub>fixed</sub> / t &prop; 1 / t</span>. <strong>Watch the inverse!</strong> If doubling [A] makes the colour appear in <strong>half the time</strong> (<span class="mono">40 s &rarr; 20 s</span>), the initial rate has <strong>doubled</strong> (<span class="mono">Rate<sub>2</sub> / Rate<sub>1</sub> = t<sub>1</sub> / t<sub>2</sub> = 40 / 20 = 2</span>), so A is first order.</p>
-          </div>
-        </div>
-
-        <div class="steps">
-          <div class="step hl-step">
-            <div class="sn">1</div>
-            <div>
-              <h4>Pick two experiments where ONLY ONE reactant changes</h4>
-              <p>Keep every other reactant constant so any change in initial rate is caused solely by the reactant that changed.</p>
-            </div>
-          </div>
-          <div class="step hl-step">
-            <div class="sn">2</div>
-            <div>
-              <h4>Compute the concentration ratio and the rate ratio</h4>
-              <p>Use <span class="mono">(Rate<sub>2</sub> / Rate<sub>1</sub>) = ([A]<sub>2</sub> / [A]<sub>1</sub>)<sup>m</sup></span>. For example, if <span class="mono">[A]</span> doubles (<span class="mono">&times;2</span>) and Rate quadruples (<span class="mono">&times;4</span>), then <span class="mono">2<sup>m</sup> = 4 &rArr; m = 2</span> (second order).</p>
-            </div>
-          </div>
-          <div class="step hl-step">
-            <div class="sn">3</div>
-            <div>
-              <h4>Write your reasoning explicitly in Paper 2</h4>
-              <p>Examiners award a method mark for naming the experiments compared! Always write: <em>"Comparing Experiments 1 and 3: [RBr] is constant at 1.0 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup>; as [OH<sup>&minus;</sup>] doubles, initial rate quadruples (2<sup>2</sup> = 4), so second order with respect to OH<sup>&minus;</sup>."</em></p>
-            </div>
+            <h3>Clock Reactions: Time <i>t</i> Is Inverse to Rate</h3>
+            <p>When a table lists time <span class="mono">t</span> for a colour change (iodine clock or disappearing cross), <span class="mono"><strong>Initial Rate &prop; 1 / t</strong></span>.</p>
+            <p><strong>Shorter time = faster rate!</strong> If doubling [A] cuts time in half (<span class="mono">80 s &rarr; 40 s</span>), the rate has <strong>doubled</strong> (<span class="mono">80 / 40 = 2</span>), so the reaction is first order with respect to A.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- STEP 2 -->
     <section class="block" id="no-constant">
       <div class="wrap">
-        <p class="sec-label hl">2 · Higher-Difficulty Paper 2 Skill</p>
-        <h2>What If NO Pair of Experiments Keeps the First Reactant Constant?</h2>
+        <p class="sec-label hl">Step 2 of 5 · Harder HL Tables</p>
+        <h2>What If NO Pair of Rows Keeps [A] Constant?</h2>
         <div class="prose">
-          <p>HL papers frequently include a table where you can find order <span class="mono">m</span> (wrt A) from Experiments 1 and 2, but in Experiment 3 <strong>both [A] and [B] change simultaneously</strong>. Do not panic: write the full ratio of the rate equation for two rows and substitute the order you already know!</p>
+          <p>First find A's order (<span class="mono"><i>m</i></span>) from a controlled pair. Then substitute <span class="mono"><i>m</i></span> into the full ratio equation for any two rows where [B] changes:</p>
         </div>
 
         <div class="formula-box hl">
           Rate<sub>3</sub> / Rate<sub>1</sub> = ( [A]<sub>3</sub> / [A]<sub>1</sub> )<sup><i>m</i></sup> &times; ( [B]<sub>3</sub> / [B]<sub>1</sub> )<sup><i>n</i></sup>
-          <span class="formula-sub">Substitute known <i>m</i>, divide out ([A]<sub>3</sub>/[A]<sub>1</sub>)<sup><i>m</i></sup>, and solve cleanly for <i>n</i>.</span>
         </div>
 
-        <details class="reveal hl" open>
-          <summary>Worked Example: Solving a Table with No Constant [A] Row</summary>
-          <div class="reveal-body">
-            <p>Suppose for <span class="mono">2NO(g) + Cl<sub>2</sub>(g) &rarr; 2NOCl(g)</span>:</p>
-            <ul>
-              <li><strong>Exp 1:</strong> <span class="mono">[NO] = 0.10</span>, <span class="mono">[Cl<sub>2</sub>] = 0.10 mol dm<sup>&minus;3</sup></span>, <span class="mono">Rate = 1.8 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span></li>
-              <li><strong>Exp 2:</strong> <span class="mono">[NO] = 0.20</span>, <span class="mono">[Cl<sub>2</sub>] = 0.10 mol dm<sup>&minus;3</sup></span>, <span class="mono">Rate = 7.2 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span></li>
-              <li><strong>Exp 3:</strong> <span class="mono">[NO] = 0.20</span>? No! Suppose <strong>Exp 3 has <span class="mono">[NO] = 0.30</span> and <span class="mono">[Cl<sub>2</sub>] = 0.20 mol dm<sup>&minus;3</sup></span></strong>, with <span class="mono">Rate = 3.24 &times; 10<sup>&minus;2</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span>.</li>
-            </ul>
-            <p><strong>Step 1 (Exp 1 &rarr; 2):</strong> <span class="mono">[Cl<sub>2</sub>]</span> is constant (0.10). <span class="mono">[NO]</span> doubles (<span class="mono">&times;2</span>) and Rate changes by <span class="mono">7.2 / 1.8 = &times;4 = 2<sup>2</sup></span>. So order wrt NO is <strong><i>m</i> = 2</strong>.</p>
-            <p><strong>Step 2 (Exp 1 &rarr; 3 using the ratio equation):</strong></p>
-            <div class="eq-block">
-              Rate<sub>3</sub> / Rate<sub>1</sub> = ([NO]<sub>3</sub> / [NO]<sub>1</sub>)<sup>2</sup> &times; ([Cl<sub>2</sub>]<sub>3</sub> / [Cl<sub>2</sub>]<sub>1</sub>)<sup>n</sup><br>
-              (3.24 &times; 10<sup>&minus;2</sup>) / (1.8 &times; 10<sup>&minus;3</sup>) = (0.30 / 0.10)<sup>2</sup> &times; (0.20 / 0.10)<sup>n</sup><br>
-              18 = (3)<sup>2</sup> &times; 2<sup>n</sup> &rArr; 18 = 9 &times; 2<sup>n</sup> &rArr; 2<sup>n</sup> = 2 &rArr; <strong>n = 1 (first order wrt Cl<sub>2</sub>)</strong>
-            </div>
-            <p>Therefore <strong>Rate = <i>k</i>[NO]<sup>2</sup>[Cl<sub>2</sub>]</strong>.</p>
+        <div class="card top-purple">
+          <h3>Worked Example: 2NO(g) + Cl<sub>2</sub>(g) &rarr; 2NOCl(g)</h3>
+          <div class="eq-block">
+            Exp 1: [NO] = 0.10 mol dm<sup>&minus;3</sup>, [Cl<sub>2</sub>] = 0.10 mol dm<sup>&minus;3</sup> &rarr; Rate = 1.8 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup><br>
+            Exp 2: [NO] = 0.20 mol dm<sup>&minus;3</sup>, [Cl<sub>2</sub>] = 0.10 mol dm<sup>&minus;3</sup> &rarr; Rate = 7.2 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup> &nbsp;(NO &times; 2 gives Rate &times; 4 &rArr; <strong>m = 2</strong>)<br>
+            Exp 3: [NO] = 0.30 mol dm<sup>&minus;3</sup>, [Cl<sub>2</sub>] = 0.20 mol dm<sup>&minus;3</sup> &rarr; Rate = 3.24 &times; 10<sup>&minus;2</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup> &nbsp;(BOTH changed!)
           </div>
-        </details>
+          <div class="eq-block">
+            Compare Exp 1 &rarr; 3: &nbsp; (3.24 &times; 10<sup>&minus;2</sup>) / (1.8 &times; 10<sup>&minus;3</sup>) = (0.30 / 0.10)<sup>2</sup> &times; (0.20 / 0.10)<sup>n</sup><br>
+            18 = 9 &times; 2<sup>n</sup> &rArr; 2<sup>n</sup> = 2 &rArr; <strong>n = 1</strong> &nbsp;&rArr;&nbsp; <strong>Rate = k[NO]<sup>2</sup>[Cl<sub>2</sub>]</strong>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- STEP 3 -->
     <section class="block" id="detective-bench">
       <div class="wrap">
-        <p class="sec-label hl">3 · Interactive Workbench</p>
-        <h2>Initial-Rates Table Detective (Click Any Two Rows to Compare)</h2>
+        <p class="sec-label hl">Step 3 of 5 · Interactive Lab</p>
+        <h2>Initial-Rates Table Detective</h2>
 
         <div class="bench hl-bench">
-          <div class="bench-head">
-            <div>
-              <span class="bench-kicker">Interactive Pair Analyser</span>
-              <h3 id="det-title">Dataset 1</h3>
-            </div>
-            <div class="btn-row" id="det-tabs"></div>
+          <div class="try-prompt">
+            <strong>Try this:</strong> Choose a dataset, then click the <strong>Compare Exp</strong> buttons (or click any two table rows directly) to test controlled pairs and deduce every reaction order.
           </div>
 
-          <p class="muted">Click one row in the table, then click a second row to compare them automatically. Try all four exam datasets, including the non-constant-row challenge and the clock reaction!</p>
+          <div class="btn-row" id="det-tabs"></div>
+
+          <h3 id="det-title">Dataset 1</h3>
+
+          <div class="btn-row" id="det-pair-btns" aria-label="Quick pair comparisons"></div>
 
           <div class="scroll-x">
             <table class="data hl-table" id="det-table"></table>
@@ -137,124 +110,80 @@
           <div class="callout hl wide" id="det-pair-out"></div>
 
           <details class="reveal hl">
-            <summary>Reveal complete rate equation &amp; worked <i>k</i> for this dataset</summary>
+            <summary>Show full rate equation &amp; calculated <i>k</i> for this dataset</summary>
             <div class="reveal-body" id="det-full-sol"></div>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="block" id="finding-k">
+    <!-- STEP 4 -->
+    <section class="block" id="units-bench">
       <div class="wrap">
-        <p class="sec-label hl">4 · Rate Constant Value &amp; Units (R2.2.11)</p>
-        <h2>Calculating <i>k</i> and Cancelling Concentration Units</h2>
+        <p class="sec-label hl">Step 4 of 5 · Value &amp; Units of k (R2.2.11)</p>
+        <h2>Calculating <i>k</i> &amp; Cancelling Units Visually</h2>
 
         <div class="grid-2">
           <div class="card top-purple">
-            <h3>How to calculate the numerical value of <i>k</i></h3>
+            <h3>3 steps to calculate the value of <i>k</i></h3>
             <ol>
-              <li>Rearrange your deduced rate equation to isolate <span class="mono">k</span>:
-                <div class="eq-block" style="margin-top:6px">k = Rate / ( [A]<sup>m</sup> [B]<sup>n</sup> )</div>
-              </li>
-              <li>Substitute the numbers from <strong>any single row</strong> of the experimental table (Row 1 is usually cleanest).</li>
-              <li><strong>Watch powers of scientific notation!</strong> If <span class="mono">[OH<sup>&minus;</sup>] = 2.0 &times; 10<sup>&minus;3</sup></span> and its order is 2, you must square the whole bracket: <span class="mono">(2.0 &times; 10<sup>&minus;3</sup>)<sup>2</sup> = 4.0 &times; 10<sup>&minus;6</sup></span>, never <span class="mono">4.0 &times; 10<sup>&minus;3</sup></span>.</li>
-              <li><strong>Sanity check:</strong> plug in a second row on your calculator. If your orders are right, you will get the <strong>exact same value of <i>k</i></strong>.</li>
+              <li>Rearrange: <span class="mono">k = Rate / ([A]<sup>m</sup>[B]<sup>n</sup>)</span>.</li>
+              <li>Substitute numbers from <strong>any single experiment row</strong> (e.g. Exp 1).</li>
+              <li><strong>Square the entire scientific number!</strong> <span class="mono">(2.0 &times; 10<sup>&minus;3</sup>)<sup>2</sup> = 4.0 &times; 10<sup>&minus;6</sup></span>, never <span class="mono">4.0 &times; 10<sup>&minus;3</sup></span>.</li>
             </ol>
           </div>
 
           <div class="card top-green">
-            <h3>Worked Example (Slide 27): Value &amp; Units of <i>k</i></h3>
-            <p>Given <span class="mono">Rate = <i>k</i>[Na<sub>2</sub>CO<sub>3</sub>][Cl<sup>&minus;</sup>]</span>, and Experiment 1 has <span class="mono">[Na<sub>2</sub>CO<sub>3</sub>] = 0.0250 mol dm<sup>&minus;3</sup></span>, <span class="mono">[Cl<sup>&minus;</sup>] = 0.0125 mol dm<sup>&minus;3</sup></span>, and <span class="mono">Rate = 4.38 &times; 10<sup>&minus;6</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span>:</p>
+            <h3>Worked Example: Peroxodisulfate + Iodide</h3>
+            <p><span class="mono">Rate = k[S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup>][I<sup>&minus;</sup>]</span> with <span class="mono">[S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup>] = 0.0250 mol dm<sup>&minus;3</sup></span>, <span class="mono">[I<sup>&minus;</sup>] = 0.0125 mol dm<sup>&minus;3</sup></span>, <span class="mono">Rate = 4.38 &times; 10<sup>&minus;6</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span>:</p>
             <div class="eq-block">
               k = (4.38 &times; 10<sup>&minus;6</sup>) / (0.0250 &times; 0.0125)<br>
-              k = (4.38 &times; 10<sup>&minus;6</sup>) / (3.125 &times; 10<sup>&minus;4</sup>) = <strong>1.40 &times; 10<sup>&minus;2</sup></strong><br><br>
-              Units = (mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) / [(mol dm<sup>&minus;3</sup>)(mol dm<sup>&minus;3</sup>)]<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1 / (mol dm<sup>&minus;3</sup> s) = <strong>mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></strong>
+              k = <strong>1.40 &times; 10<sup>&minus;2</sup> mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></strong>
             </div>
-            <p class="muted" style="font-size:14px">Note: IB markschemes accept <span class="mono">mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></span> or <span class="mono">dm<sup>3</sup> mol<sup>&minus;1</sup> s<sup>&minus;1</sup></span> in any order, provided every exponent sign is accurate.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="block" id="units-bench">
-      <div class="wrap">
-        <p class="sec-label hl">5 · Interactive Unit Machine</p>
-        <h2>Visual <i>k</i> Unit-Cancellation Machine</h2>
 
         <div class="bench hl-bench">
-          <div class="bench-head">
-            <div>
-              <span class="bench-kicker">Never Memorise Blindly: Cancel Brackets</span>
-              <h3>Select overall order <i>N</i> = 0, 1, 2, 3, or 4 to watch units cancel step by step</h3>
-            </div>
-            <div class="btn-row" id="u-btns">
-              <button class="btn hl-btn" type="button" data-uord="0">Overall 0</button>
-              <button class="btn hl-btn" type="button" data-uord="1">Overall 1</button>
-              <button class="btn hl-btn active" type="button" data-uord="2">Overall 2</button>
-              <button class="btn hl-btn" type="button" data-uord="3">Overall 3</button>
-              <button class="btn hl-btn" type="button" data-uord="4">Overall 4</button>
-            </div>
+          <div class="try-prompt">
+            <strong>Live Unit-Cancellation Machine:</strong> Pick an overall order <i>N</i> below to see the stacked fraction cancel one <span class="mono">(mol dm<sup>&minus;3</sup>)</span> bracket and flip the remaining denominator powers.
           </div>
 
-          <div class="eq-block" id="u-visual" style="font-size:16px;line-height:1.85"></div>
+          <div class="btn-row" id="u-btns">
+            <span class="row-label">Overall Order:</span>
+            <button class="btn hl-btn" type="button" data-uord="0">Overall 0</button>
+            <button class="btn hl-btn" type="button" data-uord="1">Overall 1</button>
+            <button class="btn hl-btn active" type="button" data-uord="2">Overall 2</button>
+            <button class="btn hl-btn" type="button" data-uord="3">Overall 3</button>
+            <button class="btn hl-btn" type="button" data-uord="4">Overall 4</button>
+          </div>
+
+          <div class="eq-block" id="u-visual"></div>
 
           <div class="scroll-x">
             <table class="data hl-table">
               <thead>
                 <tr>
                   <th>Overall Order (<i>N</i>)</th>
-                  <th>Example Rate Equation</th>
-                  <th>Fraction Before Cancelling</th>
-                  <th>Final Units of <i>k</i></th>
+                  <th>Units of <i>k</i></th>
+                  <th>Formula Check: mol<sup>1&minus;N</sup> dm<sup>3N&minus;3</sup> s<sup>&minus;1</sup></th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong>0 (zero)</strong></td>
-                  <td class="mono">Rate = k</td>
-                  <td class="mono">(mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) / 1</td>
-                  <td class="mono"><strong>mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></strong></td>
-                </tr>
-                <tr>
-                  <td><strong>1 (first)</strong></td>
-                  <td class="mono">Rate = k[A]</td>
-                  <td class="mono">(mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) / (mol dm<sup>&minus;3</sup>)</td>
-                  <td class="mono"><strong>s<sup>&minus;1</sup></strong></td>
-                </tr>
-                <tr>
-                  <td><strong>2 (second)</strong></td>
-                  <td class="mono">Rate = k[A][B] &nbsp;or&nbsp; k[A]<sup>2</sup></td>
-                  <td class="mono">(mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) / (mol dm<sup>&minus;3</sup>)<sup>2</sup></td>
-                  <td class="mono"><strong>mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></strong></td>
-                </tr>
-                <tr>
-                  <td><strong>3 (third)</strong></td>
-                  <td class="mono">Rate = k[A]<sup>2</sup>[B]</td>
-                  <td class="mono">(mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) / (mol dm<sup>&minus;3</sup>)<sup>3</sup></td>
-                  <td class="mono"><strong>mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup></strong></td>
-                </tr>
-                <tr>
-                  <td><strong>General formula (<i>N</i>)</strong></td>
-                  <td class="mono">Overall order = N</td>
-                  <td class="mono">(mol dm<sup>&minus;3</sup>)<sup>1&minus;N</sup> s<sup>&minus;1</sup></td>
-                  <td class="mono"><strong>mol<sup>1&minus;N</sup> dm<sup>3N&minus;3</sup> s<sup>&minus;1</sup></strong></td>
-                </tr>
+                <tr><td><strong>0 (zero)</strong></td><td class="mono"><strong>mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></strong></td><td>Identical units to Rate</td></tr>
+                <tr><td><strong>1 (first)</strong></td><td class="mono"><strong>s<sup>&minus;1</sup></strong></td><td>Concentration brackets cancel completely</td></tr>
+                <tr><td><strong>2 (second)</strong></td><td class="mono"><strong>mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></strong></td><td>Also accepted as <span class="mono">dm<sup>3</sup> mol<sup>&minus;1</sup> s<sup>&minus;1</sup></span></td></tr>
+                <tr><td><strong>3 (third)</strong></td><td class="mono"><strong>mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup></strong></td><td>Also accepted as <span class="mono">dm<sup>6</sup> mol<sup>&minus;2</sup> s<sup>&minus;1</sup></span></td></tr>
               </tbody>
             </table>
-          </div>
-
-          <div class="callout warn wide">
-            <div class="callout-title">Check What Changes k vs What Does Not!</div>
-            <p><strong>Changes <i>k</i>:</strong> changing <strong>temperature <i>T</i></strong> (higher <i>T</i> &rarr; larger <i>k</i>) or adding a <strong>catalyst</strong> (lower <i>E</i><sub>a</sub> &rarr; larger <i>k</i>). &nbsp;&middot;&nbsp; <strong>Does NOT change <i>k</i>:</strong> changing reactant concentrations, gas pressure, or vessel volume at constant temperature!</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- STEP 5 -->
     <section class="block" id="check">
       <div class="wrap">
-        <p class="sec-label hl">6 · Self-Test</p>
+        <p class="sec-label hl">Step 5 of 5 · Check Understanding</p>
         <h2>Lesson H3 Quick Check</h2>
         <div id="qc-h3"></div>
       </div>
@@ -268,14 +197,11 @@
   <script>
     mountChrome("h3-initial-rates-and-k.html");
 
-    // =========================================================================
-    // 1. Initial-Rates Table Detective
-    // =========================================================================
     const DATASETS = [
       {
-        tab: "1. Two reactants (Slide 26)",
-        title: "Dataset 1 · RBr + OH⁻ → ROH + Br⁻",
-        species: ["[RBr]", "[OH⁻]"],
+        tab: "1. Two reactants",
+        title: "Dataset 1 · 2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(aq)",
+        species: ["[Fe³⁺]", "[I⁻]"],
         orders: [1, 2],
         isClock: false,
         rows: [
@@ -284,14 +210,13 @@
           { c: [1.0e-3, 4.0e-3], r: 1.2e-2 }
         ],
         solHTML:
-          "<p>1. <strong>Exp 1 &rarr; 2:</strong> [OH<sup>&minus;</sup>] constant (2.0 &times; 10<sup>&minus;3</sup>); [RBr] &times; 2 &rarr; Rate &times; 2 (3.0 &times; 10<sup>&minus;3</sup> to 6.0 &times; 10<sup>&minus;3</sup>) &rArr; <strong>1st order wrt RBr</strong>.</p>" +
-          "<p>2. <strong>Exp 1 &rarr; 3:</strong> [RBr] constant (1.0 &times; 10<sup>&minus;3</sup>); [OH<sup>&minus;</sup>] &times; 2 &rarr; Rate &times; 4 (3.0 &times; 10<sup>&minus;3</sup> to 1.2 &times; 10<sup>&minus;2</sup>) &rArr; <strong>2nd order wrt OH<sup>&minus;</sup></strong>.</p>" +
-          "<p>3. <strong>Rate = <i>k</i>[RBr][OH<sup>&minus;</sup>]<sup>2</sup></strong> (overall order = 3). Using Exp 1: <i>k</i> = 3.0 &times; 10<sup>&minus;3</sup> / [(1.0 &times; 10<sup>&minus;3</sup>)(2.0 &times; 10<sup>&minus;3</sup>)<sup>2</sup>] = 3.0 &times; 10<sup>&minus;3</sup> / (4.0 &times; 10<sup>&minus;9</sup>) = <strong>7.5 &times; 10<sup>5</sup> mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup></strong>.</p>"
+          "<p><strong>Rate = <i>k</i>[Fe<sup>3+</sup>][I<sup>&minus;</sup>]<sup>2</sup></strong> (first order in Fe<sup>3+</sup> from Exp 1&rarr;2; second order in I<sup>&minus;</sup> from Exp 1&rarr;3).</p>" +
+          "<p>Using Exp 1: <i>k</i> = 3.0 &times; 10<sup>&minus;3</sup> / [(1.0 &times; 10<sup>&minus;3</sup>)(2.0 &times; 10<sup>&minus;3</sup>)<sup>2</sup>] = <strong>7.5 &times; 10<sup>5</sup> mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup></strong>.</p>"
       },
       {
         tab: "2. Three reactants + zero order",
-        title: "Dataset 2 · CH₃COCH₃ + I₂ (H⁺ catalyst)",
-        species: ["[Propanone]", "[I₂]", "[H⁺]"],
+        title: "Dataset 2 · CH₃COCH₃(aq) + I₂(aq) (H⁺ catalyst)",
+        species: ["[CH₃COCH₃]", "[I₂]", "[H⁺]"],
         orders: [1, 0, 1],
         isClock: false,
         rows: [
@@ -301,14 +226,12 @@
           { c: [0.20, 0.0050, 0.30], r: 1.68e-5 }
         ],
         solHTML:
-          "<p>1. <strong>Exp 1 &rarr; 2:</strong> [Propanone] &times; 2 &rarr; Rate &times; 2 &rArr; <strong>1st order wrt propanone</strong>.</p>" +
-          "<p>2. <strong>Exp 1 &rarr; 3:</strong> [I<sub>2</sub>] &times; 3 &rarr; Rate &times; 1 (unchanged at 5.6 &times; 10<sup>&minus;6</sup>!) &rArr; <strong>0 order wrt I<sub>2</sub></strong> (omit from rate law).</p>" +
-          "<p>3. <strong>Exp 1 &rarr; 4:</strong> [H<sup>+</sup>] &times; 3 &rarr; Rate &times; 3 &rArr; <strong>1st order wrt H<sup>+</sup></strong>.</p>" +
-          "<p>4. <strong>Rate = <i>k</i>[CH<sub>3</sub>COCH<sub>3</sub>][H<sup>+</sup>]</strong> (overall order = 2). Using Exp 1: <i>k</i> = 5.6 &times; 10<sup>&minus;6</sup> / (0.20 &times; 0.10) = <strong>2.8 &times; 10<sup>&minus;4</sup> mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></strong>.</p>"
+          "<p><strong>Rate = <i>k</i>[CH<sub>3</sub>COCH<sub>3</sub>][H<sup>+</sup>]</strong> (I<sub>2</sub> is zero order from Exp 1&rarr;3 because tripling [I<sub>2</sub>] leaves Rate unchanged).</p>" +
+          "<p>Using Exp 1: <i>k</i> = 5.6 &times; 10<sup>&minus;6</sup> / (0.20 &times; 0.10) = <strong>2.8 &times; 10<sup>&minus;4</sup> mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></strong>.</p>"
       },
       {
-        tab: "3. No constant column (HL trap)",
-        title: "Dataset 3 · 2NO(g) + Cl₂(g) → 2NOCl(g) (No Constant [NO] Pair!)",
+        tab: "3. No constant column",
+        title: "Dataset 3 · 2NO(g) + Cl₂(g) → 2NOCl(g)",
         species: ["[NO]", "[Cl₂]"],
         orders: [2, 1],
         isClock: false,
@@ -318,13 +241,12 @@
           { c: [0.30, 0.20], r: 3.24e-2 }
         ],
         solHTML:
-          "<p>1. <strong>Exp 1 &rarr; 2:</strong> [Cl<sub>2</sub>] constant (0.10); [NO] &times; 2 &rarr; Rate &times; 4 &rArr; <strong>2nd order wrt NO</strong>.</p>" +
-          "<p>2. <strong>Exp 1 &rarr; 3 (both change!):</strong> Rate<sub>3</sub>/Rate<sub>1</sub> = 3.24 &times; 10<sup>&minus;2</sup> / 1.8 &times; 10<sup>&minus;3</sup> = 18. Substitute known NO order (2): 18 = (0.30/0.10)<sup>2</sup> &times; (0.20/0.10)<sup><i>n</i></sup> = 9 &times; 2<sup><i>n</i></sup> &rArr; 2<sup><i>n</i></sup> = 2 &rArr; <strong>1st order wrt Cl<sub>2</sub></strong>.</p>" +
-          "<p>3. <strong>Rate = <i>k</i>[NO]<sup>2</sup>[Cl<sub>2</sub>]</strong>. Using Exp 1: <i>k</i> = 1.8 &times; 10<sup>&minus;3</sup> / (0.10<sup>2</sup> &times; 0.10) = <strong>1.8 mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup></strong>.</p>"
+          "<p>Exp 1&rarr;2 gives second order in NO. Exp 1&rarr;3: Rate ratio = 18 = (3)<sup>2</sup> &times; (2)<sup><i>n</i></sup> &rArr; <i>n</i> = 1.</p>" +
+          "<p><strong>Rate = <i>k</i>[NO]<sup>2</sup>[Cl<sub>2</sub>]</strong>, and <i>k</i> = 1.8 &times; 10<sup>&minus;3</sup> / (0.10<sup>2</sup> &times; 0.10) = <strong>1.8 mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup></strong>.</p>"
       },
       {
-        tab: "4. Clock reaction (Time t given)",
-        title: "Dataset 4 · Peroxodisulfate–Iodide Clock: S₂O₈²⁻ + 2I⁻ → 2SO₄²⁻ + I₂",
+        tab: "4. Clock reaction (Time t)",
+        title: "Dataset 4 · Iodine Clock: S₂O₈²⁻(aq) + 2I⁻(aq)",
         species: ["[S₂O₈²⁻]", "[I⁻]"],
         orders: [1, 1],
         isClock: true,
@@ -334,26 +256,18 @@
           { c: [0.080, 0.080], t: 22, r: 1 / 22 }
         ],
         solHTML:
-          "<p>1. Because this is a clock reaction, <strong>Initial Rate &prop; 1/<i>t</i></strong>: shorter time means faster rate!</p>" +
-          "<p>2. <strong>Exp 1 &rarr; 2:</strong> [I<sup>&minus;</sup>] constant; [S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup>] &times; 2 &rarr; clock time halves (88 s &rarr; 44 s), so relative rate (1/<i>t</i>) <strong>doubles</strong> &rArr; <strong>1st order wrt S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup></strong>.</p>" +
-          "<p>3. <strong>Exp 2 &rarr; 3:</strong> [S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup>] constant; [I<sup>&minus;</sup>] &times; 2 &rarr; clock time halves (44 s &rarr; 22 s), so relative rate <strong>doubles</strong> &rArr; <strong>1st order wrt I<sup>&minus;</sup></strong>.</p>" +
-          "<p>4. <strong>Rate = <i>k</i>[S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup>][I<sup>&minus;</sup>]</strong> (overall order = 2, units of true <i>k</i>: <span class=\"mono\">mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></span>).</p>"
+          "<p>Halving clock time means Rate (1/<i>t</i>) doubled! Both reactants are first order: <strong>Rate = <i>k</i>[S<sub>2</sub>O<sub>8</sub><sup>2&minus;</sup>][I<sup>&minus;</sup>]</strong> (units of <i>k</i>: <span class=\"mono\">mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></span>).</p>"
       }
     ];
 
-    let dsIdx = 0;
-    let selRows = [0, 1];
-
+    let dsIdx = 0, selRows = [0, 1];
     const detTabs = byId("det-tabs");
     DATASETS.forEach(function (ds, i) {
       const b = el("button", "btn hl-btn" + (i === 0 ? " active" : ""), ds.tab);
       b.type = "button";
       b.addEventListener("click", function () {
-        dsIdx = i;
-        selRows = [0, 1];
-        Array.prototype.forEach.call(detTabs.children, function (c, ci) {
-          c.classList.toggle("active", ci === i);
-        });
+        dsIdx = i; selRows = [0, 1];
+        Array.prototype.forEach.call(detTabs.children, function (c, ci) { c.classList.toggle("active", ci === i); });
         renderDetective();
       });
       detTabs.appendChild(b);
@@ -364,36 +278,45 @@
       byId("det-title").textContent = ds.title;
       byId("det-full-sol").innerHTML = ds.solHTML;
 
-      let thead = "<thead><tr><th>Exp</th>";
-      ds.species.forEach(function (sp) {
-        thead += '<th class="num">' + sp + ' / mol dm<sup>&minus;3</sup></th>';
-      });
-      if (ds.isClock) {
-        thead += '<th class="num">Clock Time <i>t</i> / s</th><th class="num">1 / <i>t</i> (s<sup>&minus;1</sup>)</th>';
-      } else {
-        thead += '<th class="num">Initial Rate / mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></th>';
+      const i1 = Math.min(selRows[0], selRows[1]), i2 = Math.max(selRows[0], selRows[1]);
+
+      // One-click pair buttons
+      const pairHost = byId("det-pair-btns");
+      pairHost.innerHTML = '<span class="row-label">Compare:</span>';
+      for (let a = 0; a < ds.rows.length; a++) {
+        for (let b = a + 1; b < ds.rows.length; b++) {
+          const pb = el("button", "btn" + (a === i1 && b === i2 ? " active" : ""), "Exp " + (a + 1) + " &amp; " + (b + 1));
+          pb.type = "button";
+          pb.addEventListener("click", function () {
+            selRows = [a, b];
+            renderDetective();
+          });
+          pairHost.appendChild(pb);
+        }
       }
-      thead += "</tr></thead>";
+
+      let thead = "<thead><tr><th>Exp</th>";
+      ds.species.forEach(function (sp) { thead += '<th class="num">' + sp + ' / mol dm<sup>&minus;3</sup></th>'; });
+      thead += ds.isClock
+        ? '<th class="num">Time <i>t</i> / s</th><th class="num">(1 / <i>t</i>) / s<sup>&minus;1</sup></th></tr></thead>'
+        : '<th class="num">Initial Rate / mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></th></tr></thead>';
 
       let tbody = "<tbody>";
       ds.rows.forEach(function (row, ri) {
-        const cls = ri === selRows[0] ? "sel-a clickable" : (ri === selRows[1] ? "sel-b clickable" : "clickable");
+        const cls = ri === i1 ? "sel-a clickable" : (ri === i2 ? "sel-b clickable" : "clickable");
         tbody += '<tr class="' + cls + '" data-ri="' + ri + '"><td><strong>Exp ' + (ri + 1) + '</strong></td>';
         row.c.forEach(function (cv) {
-          tbody += '<td class="num">' + fmtSciHTML(cv, 2) + '</td>';
+          const sig = (cv < 0.02 && cv >= 0.001 && (cv * 10000) % 10 !== 0) ? 2 : 2;
+          tbody += '<td class="num">' + fmtSciHTML(cv, sig) + '</td>';
         });
-        if (ds.isClock) {
-          tbody += '<td class="num">' + row.t + '</td><td class="num">' + row.r.toFixed(4) + '</td>';
-        } else {
-          tbody += '<td class="num">' + fmtSciHTML(row.r, 3) + '</td>';
-        }
-        tbody += "</tr>";
+        tbody += ds.isClock
+          ? '<td class="num">' + row.t + '</td><td class="num">' + row.r.toFixed(4) + '</td></tr>'
+          : '<td class="num">' + fmtSciHTML(row.r, 3) + '</td></tr>';
       });
       tbody += "</tbody>";
 
       const tbl = byId("det-table");
       tbl.innerHTML = thead + tbody;
-
       tbl.querySelectorAll("tbody tr").forEach(function (tr) {
         tr.addEventListener("click", function () {
           const clicked = Number(tr.dataset.ri);
@@ -403,113 +326,79 @@
         });
       });
 
-      // Compare selRows[0] and selRows[1] (order by lower to higher index for clarity)
-      const i1 = Math.min(selRows[0], selRows[1]);
-      const i2 = Math.max(selRows[0], selRows[1]);
       const r1 = ds.rows[i1], r2 = ds.rows[i2];
       const rateRatio = r2.r / r1.r;
-
-      const changing = [];
-      const constant = [];
+      const changing = [], constant = [];
       ds.species.forEach(function (sp, si) {
         const ratio = r2.c[si] / r1.c[si];
-        if (Math.abs(ratio - 1) < 1e-6) {
-          constant.push(sp);
-        } else {
-          changing.push({ sp: sp, ratio: ratio, trueOrd: ds.orders[si] });
-        }
+        if (Math.abs(ratio - 1) < 1e-6) constant.push(sp);
+        else changing.push({ sp: sp, ratio: ratio, trueOrd: ds.orders[si] });
       });
 
-      let msg = '<div class="callout-title">Comparing Exp ' + (i1 + 1) + ' &rarr; Exp ' + (i2 + 1) + '</div>';
-      if (ds.isClock) {
-        msg += '<p>Clock time changed from <strong>' + r1.t + ' s</strong> to <strong>' + r2.t + ' s</strong>, so relative rate (<i>t</i><sub>' + (i1 + 1) + '</sub> / <i>t</i><sub>' + (i2 + 1) + '</sub>) changed by <strong>&times;' + Number(rateRatio.toPrecision(3)) + '</strong>.</p>';
-      } else {
-        msg += '<p>Rate ratio (Exp ' + (i2 + 1) + ' / Exp ' + (i1 + 1) + ') = <strong>&times;' + Number(rateRatio.toPrecision(3)) + '</strong>.</p>';
-      }
+      let items = "";
+      items += ds.isClock
+        ? '<li><strong>Rate change:</strong> time went from ' + r1.t + ' s to ' + r2.t + ' s, so Rate (1/<i>t</i>) changed by <strong>&times;' + Number(rateRatio.toPrecision(3)) + '</strong>.</li>'
+        : '<li><strong>Rate change:</strong> Initial Rate changed by <strong>&times;' + Number(rateRatio.toPrecision(3)) + '</strong>.</li>';
 
       if (changing.length === 1) {
         const ch = changing[0];
-        msg += '<p>Held constant: <strong>' + (constant.join(", ") || "all others") + '</strong>. Changing species: <strong>' + ch.sp + '</strong> changed by <strong>&times;' + Number(ch.ratio.toPrecision(3)) + '</strong>.</p>' +
-          '<p>Since (' + Number(ch.ratio.toPrecision(3)) + ')<sup><i>m</i></sup> = ' + Number(rateRatio.toPrecision(3)) + ', we immediately deduce <strong>order = ' + ch.trueOrd + '</strong> with respect to ' + ch.sp + '.</p>';
+        items += '<li><strong>Held constant:</strong> ' + (constant.join(", ") || "all other species") + '.</li>';
+        items += '<li><strong>Deduction:</strong> ' + ch.sp + ' changed by <strong>&times;' + Number(ch.ratio.toPrecision(3)) + '</strong> &rArr; (' + Number(ch.ratio.toPrecision(3)) + ')<sup><i>m</i></sup> = ' + Number(rateRatio.toPrecision(3)) + ' &rArr; <strong>order = ' + ch.trueOrd + '</strong> with respect to ' + ch.sp + '.</li>';
       } else {
-        const parts = changing.map(function (c) { return c.sp + " (&times;" + Number(c.ratio.toPrecision(3)) + ")"; }).join(" and ");
-        msg += '<p><strong>Two concentrations changed simultaneously:</strong> ' + parts + '.</p>' +
-          '<p>Use the algebraic ratio formula: <span class="mono">Rate<sub>' + (i2 + 1) + '</sub> / Rate<sub>' + (i1 + 1) + '</sub> = ' +
-          changing.map(function (c) { return "(" + Number(c.ratio.toPrecision(3)) + ")<sup>order(" + c.sp + ")</sup>"; }).join(" &times; ") +
-          ' = ' + Number(rateRatio.toPrecision(3)) + '</span>. First deduce one order from a controlled pair (such as Exp 1 &amp; Exp 2), then substitute it here!</p>';
+        items += '<li><strong>Multiple concentrations changed:</strong> ' + changing.map(function (c) { return c.sp + " (&times;" + Number(c.ratio.toPrecision(3)) + ")"; }).join(" and ") + '.</li>';
+        items += '<li><strong>How to solve:</strong> substitute the order already found from a controlled pair into <span class="mono">Rate ratio = ' + Number(rateRatio.toPrecision(3)) + '</span> to isolate the remaining order.</li>';
       }
-      byId("det-pair-out").innerHTML = msg;
+      byId("det-pair-out").innerHTML = '<div class="callout-title">Comparison Result: Exp ' + (i1 + 1) + ' &rarr; Exp ' + (i2 + 1) + '</div><ul style="margin:6px 0 0;padding-left:1.3em">' + items + '</ul>';
     }
     renderDetective();
 
-    // =========================================================================
-    // 2. Live k Unit-Cancellation Machine
-    // =========================================================================
     function renderUnitMachine(N) {
-      let denomStr = "";
-      if (N === 0) {
-        denomStr = "1 &nbsp;(no concentration terms)";
-      } else {
-        const blocks = [];
-        for (let i = 0; i < N; i++) {
-          if (i === 0) {
-            blocks.push('<span style="text-decoration:line-through;color:#2e7d32;font-weight:700">(mol dm<sup>&minus;3</sup>)</span>');
-          } else {
-            blocks.push('<span style="color:#6b3fa0;font-weight:700">(mol dm<sup>&minus;3</sup>)</span>');
-          }
-        }
-        denomStr = blocks.join(" &times; ");
-      }
+      const cancelPill = '<span class="badge good" style="font-family:var(--f-mono);font-size:14px">(mol dm<sup>&minus;3</sup>) &#10003; cancels</span>';
+      const keepPill = '<span class="badge hl" style="font-family:var(--f-mono);font-size:14px">(mol dm<sup>&minus;3</sup>)</span>';
 
-      const numStr = N === 0
-        ? '<span style="color:#6b3fa0;font-weight:700">(mol dm<sup>&minus;3</sup>)</span> &times; <strong>s<sup>&minus;1</sup></strong>'
-        : '<span style="text-decoration:line-through;color:#2e7d32;font-weight:700">(mol dm<sup>&minus;3</sup>)</span> &times; <strong>s<sup>&minus;1</sup></strong>';
+      const numHTML = N === 0
+        ? keepPill + ' &times; <strong>s<sup>&minus;1</sup></strong>'
+        : cancelPill + ' &times; <strong>s<sup>&minus;1</sup></strong>';
 
-      const molPow = 1 - N;
-      const dmPow = 3 * N - 3;
-      let finalUnit = "";
-      if (N === 0) finalUnit = "mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>";
-      else if (N === 1) finalUnit = "s<sup>&minus;1</sup> &nbsp;(both mol dm<sup>&minus;3</sup> brackets cancel completely!)";
-      else {
-        const mPart = "mol<sup>&minus;" + Math.abs(molPow) + "</sup>";
-        const dPart = "dm<sup>" + dmPow + "</sup>";
-        finalUnit = mPart + " " + dPart + " s<sup>&minus;1</sup> &nbsp;&nbsp;(also accepted as " + dPart + " " + mPart + " s<sup>&minus;1</sup>)";
-      }
+      const denHTML = N === 0
+        ? '1 &nbsp;<span class="muted" style="font-size:13.5px">(zero concentration terms)</span>'
+        : Array.from({ length: N }, function (_, i) {
+            return i === 0 ? cancelPill : keepPill;
+          }).join(" &times; ");
+
+      const molPow = 1 - N, dmPow = 3 * N - 3;
+      const finalUnit = N === 0 ? "mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>"
+        : (N === 1 ? "s<sup>&minus;1</sup>" : "mol<sup>&minus;" + Math.abs(molPow) + "</sup> dm<sup>" + dmPow + "</sup> s<sup>&minus;1</sup>");
 
       byId("u-visual").innerHTML =
-        '<div><strong>Step 1 (Write fraction):</strong> Units of <i>k</i> = Rate units &divide; [Conc]<sup>' + N + '</sup> units</div>' +
-        '<div><strong>Step 2 (Cancel matching bracket):</strong> &nbsp; [ ' + numStr + ' ] &nbsp;&divide;&nbsp; [ ' + denomStr + ' ]</div>' +
-        '<div><strong>Step 3 (Bring remaining denominator powers up by flipping signs):</strong> &nbsp; <span style="font-size:18px;color:var(--purple)"><strong>' + finalUnit + '</strong></span></div>';
+        '<div class="unit-frac-wrap">' +
+          '<span><strong>Units of <i>k</i></strong> &nbsp;=&nbsp;</span>' +
+          '<span class="unit-frac">' +
+            '<span class="uf-num">' + numHTML + '</span>' +
+            '<span class="uf-den">' + denHTML + '</span>' +
+          '</span>' +
+          '<span>&nbsp;=&nbsp; <strong style="font-size:19px;color:var(--purple)">' + finalUnit + '</strong></span>' +
+        '</div>';
     }
 
     document.querySelectorAll("[data-uord]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const n = Number(btn.dataset.uord);
-        document.querySelectorAll("[data-uord]").forEach(function (b) {
-          b.classList.toggle("active", Number(b.dataset.uord) === n);
-        });
+        document.querySelectorAll("[data-uord]").forEach(function (b) { b.classList.toggle("active", Number(b.dataset.uord) === n); });
         renderUnitMachine(n);
       });
     });
     renderUnitMachine(2);
 
-    // =========================================================================
-    // 3. Quick Check H3
-    // =========================================================================
     quickCheck(byId("qc-h3"), [
       {
-        q: "For A + B &rarr; C, Exp 1 ([A] = 0.10, [B] = 0.20 mol dm<sup>&minus;3</sup>) has initial rate 4.0 &times; 10<sup>&minus;4</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>. Exp 2 ([A] = 0.20, [B] = 0.20) has rate 8.0 &times; 10<sup>&minus;4</sup>. Exp 3 ([A] = 0.20, [B] = 0.60) has rate 7.2 &times; 10<sup>&minus;3</sup>. What is the rate equation?",
-        o: [
-          "Rate = <i>k</i>[A][B]",
-          "Rate = <i>k</i>[A]<sup>2</sup>[B]",
-          "Rate = <i>k</i>[A][B]<sup>2</sup>",
-          "Rate = <i>k</i>[A]<sup>2</sup>[B]<sup>3</sup>"
-        ],
+        q: "Concentrations are in mol dm<sup>&minus;3</sup> and initial rates in mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>. Exp 1 ([A]=0.10, [B]=0.20) has Rate = 4.0 &times; 10<sup>&minus;4</sup>. Exp 2 ([A]=0.20, [B]=0.20) has Rate = 8.0 &times; 10<sup>&minus;4</sup>. Exp 3 ([A]=0.20, [B]=0.60) has Rate = 7.2 &times; 10<sup>&minus;3</sup>. Deduce the rate equation.",
+        o: ["Rate = <i>k</i>[A][B]", "Rate = <i>k</i>[A]<sup>2</sup>[B]", "Rate = <i>k</i>[A][B]<sup>2</sup>", "Rate = <i>k</i>[A]<sup>2</sup>[B]<sup>3</sup>"],
         a: 2,
-        e: "Exp 1 &rarr; 2: [A] &times; 2 gives Rate &times; 2 &rArr; 1st order in A. Exp 2 &rarr; 3: [A] is constant (0.20) while [B] &times; 3 gives Rate ratio (7.2 &times; 10<sup>&minus;3</sup>) / (8.0 &times; 10<sup>&minus;4</sup>) = 9 = 3<sup>2</sup> &rArr; 2nd order in B."
+        e: "Exp 1&rarr;2: [A] &times; 2 gives Rate &times; 2 (first order). Exp 2&rarr;3: [B] &times; 3 gives Rate &times; 9 = 3<sup>2</sup> (second order)."
       },
       {
-        q: "Using the data from Q1 above (Rate = <i>k</i>[A][B]<sup>2</sup>; Exp 1: [A] = 0.10, [B] = 0.20 mol dm<sup>&minus;3</sup>, Rate = 4.0 &times; 10<sup>&minus;4</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>), what is the value and unit of <i>k</i>?",
+        q: "Using Exp 1 above (Rate = <i>k</i>[A][B]<sup>2</sup>; [A]=0.10 mol dm<sup>&minus;3</sup>, [B]=0.20 mol dm<sup>&minus;3</sup>, Rate = 4.0 &times; 10<sup>&minus;4</sup> mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>), calculate <i>k</i> and its units.",
         o: [
           "1.0 &times; 10<sup>&minus;1</sup> mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup>",
           "2.0 &times; 10<sup>&minus;2</sup> mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>",
@@ -517,51 +406,36 @@
           "4.0 &times; 10<sup>&minus;3</sup> mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup>"
         ],
         a: 0,
-        e: "<i>k</i> = (4.0 &times; 10<sup>&minus;4</sup>) / [0.10 &times; (0.20)<sup>2</sup>] = (4.0 &times; 10<sup>&minus;4</sup>) / (4.0 &times; 10<sup>&minus;3</sup>) = 0.10 = 1.0 &times; 10<sup>&minus;1</sup>. Overall order = 3, so units are mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup>."
+        e: "<i>k</i> = 4.0 &times; 10<sup>&minus;4</sup> / (0.10 &times; 0.040) = 0.10, with overall third-order units mol<sup>&minus;2</sup> dm<sup>6</sup> s<sup>&minus;1</sup>."
       },
       {
-        q: "In an iodine clock experiment at constant [B], doubling [A] reduces the time taken for the blue-black colour to appear from 60 s to 15 s. What is the order of reaction with respect to A?",
-        o: [
-          "Zero order",
-          "First order",
-          "Second order",
-          "Fourth order"
-        ],
-        a: 2,
-        e: "Initial rate &prop; 1/<i>t</i>. Rate<sub>2</sub> / Rate<sub>1</sub> = <i>t</i><sub>1</sub> / <i>t</i><sub>2</sub> = 60 / 15 = 4. When [A] &times; 2 causes Rate &times; 4 (2<sup>2</sup>), the order wrt A is 2."
+        q: "In an iodine clock run at constant [B], doubling [A] cuts the colour-appearance time from 60 s to 15 s. What is the order with respect to A?",
+        o: ["Zero order", "First order", "Third order", "Second order"],
+        a: 3,
+        e: "Rate &prop; 1/<i>t</i>, so Rate<sub>2</sub>/Rate<sub>1</sub> = 60 / 15 = 4 = 2<sup>2</sup> &rArr; second order."
       },
       {
-        q: "For X + Y &rarr; Z, you already deduced that X is first order. Comparing Exp 1 ([X] = 0.10, [Y] = 0.10, Rate = 2.0 &times; 10<sup>&minus;3</sup>) with Exp 3 ([X] = 0.30, [Y] = 0.20, Rate = 6.0 &times; 10<sup>&minus;3</sup>), what is the order with respect to Y?",
-        o: [
-          "Zero order",
-          "First order",
-          "Second order",
-          "Third order"
-        ],
-        a: 0,
-        e: "Rate<sub>3</sub>/Rate<sub>1</sub> = 6.0 / 2.0 = 3. Substitute X's first-order change: 3 = (0.30/0.10)<sup>1</sup> &times; (0.20/0.10)<sup><i>n</i></sup> = 3 &times; 2<sup><i>n</i></sup> &rArr; 2<sup><i>n</i></sup> = 1 &rArr; <i>n</i> = 0 (zero order wrt Y!)."
-      },
-      {
-        q: "A rate constant is reported as <i>k</i> = 3.8 &times; 10<sup>&minus;2</sup> s<sup>&minus;1</sup>. What is the overall order of this reaction?",
-        o: [
-          "Zero order",
-          "First order",
-          "Second order",
-          "Cannot be deduced from the units of <i>k</i>"
-        ],
+        q: "X is known to be first order (all concentrations in mol dm<sup>&minus;3</sup>, rates in mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>). Comparing Exp 1 ([X]=0.10, [Y]=0.10, Rate = 2.0 &times; 10<sup>&minus;3</sup>) with Exp 3 ([X]=0.30, [Y]=0.20, Rate = 6.0 &times; 10<sup>&minus;3</sup>), what is the order with respect to Y?",
+        o: ["First order", "Zero order", "Second order", "Third order"],
         a: 1,
-        e: "Only an overall first-order reaction cancels (mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) / (mol dm<sup>&minus;3</sup>) cleanly to s<sup>&minus;1</sup>."
+        e: "Rate ratio = 3 = (3)<sup>1</sup> &times; (2)<sup><i>n</i></sup> &rArr; 2<sup><i>n</i></sup> = 1 &rArr; <i>n</i> = 0 (zero order)."
       },
       {
-        q: "Which change will alter the numerical value of the rate constant <i>k</i> for a given reaction?",
+        q: "A rate constant has units s<sup>&minus;1</sup>. What is the overall order of reaction?",
+        o: ["Zero order", "First order", "Second order", "Third order"],
+        a: 1,
+        e: "First-order reactions cancel mol dm<sup>&minus;3</sup> completely, leaving s<sup>&minus;1</sup>."
+      },
+      {
+        q: "Which change alters the numerical value of the rate constant <i>k</i>?",
         o: [
-          "Doubling the initial concentration of every reactant",
-          "Halving the volume of a gaseous reaction vessel at constant temperature",
-          "Adding an appropriate catalyst or increasing the temperature",
-          "Running the reaction with a larger total volume of the same solutions"
+          "Doubling the initial concentrations [A] and [B]",
+          "Halving the volume of a gaseous reaction vessel at constant <i>T</i>",
+          "Using twice the volume of every aqueous reactant solution",
+          "Increasing the temperature or adding a suitable catalyst"
         ],
-        a: 2,
-        e: "By the Arrhenius equation <i>k</i> = <i>A</i>e<sup>&minus;<i>E</i><sub>a</sub>/<i>RT</i></sup>, <i>k</i> depends only on temperature <i>T</i> and activation energy <i>E</i><sub>a</sub> (which a catalyst lowers)."
+        a: 3,
+        e: "Only temperature <i>T</i> and activation energy <i>E</i><sub>a</sub> (catalyst) change the rate constant <i>k</i>."
       }
     ], { title: "Quick check · H3 Initial Rates & Rate Constant k", hl: true });
   </script>

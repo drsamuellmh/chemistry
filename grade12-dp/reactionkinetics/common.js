@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Reactivity 2.2: Reaction Kinetics — shared navigation, formatting & quiz engine
-   IB DP Chemistry (First Assessment 2025) · Grade 12 · Plain JS, zero CDN.
+   Reactivity 2.2: Reaction Kinetics · Student-First Navigation & Step Engine
+   Plain JS, zero external requests.
    ========================================================================== */
 
 const LESSONS = [
-  { file: "index.html",                      title: "Course Map & Overview",                          short: "Overview",      num: "R2.2", level: "ALL" },
-  { file: "h1-rate-law.html",                title: "Rate Equations & Orders of Reaction",            short: "H1 Rate Law",   num: "H1",   level: "HL"  },
-  { file: "h2-raw-data-to-graphs.html",      title: "Raw Data to Rate Graphs & All 9 Order Graphs",   short: "H2 9 Graphs",   num: "H2",   level: "HL"  },
-  { file: "h3-initial-rates-and-k.html",     title: "Initial Rates Method & Rate Constant k",         short: "H3 Initial & k",num: "H3",   level: "HL"  },
-  { file: "h4-reaction-mechanisms.html",     title: "Reaction Mechanisms, RDS & Intermediates",       short: "H4 Mechanisms", num: "H4",   level: "HL"  },
-  { file: "h5-arrhenius.html",               title: "The Arrhenius Equation (Ea & A)",                short: "H5 Arrhenius",  num: "H5",   level: "HL"  },
-  { file: "s1-measuring-rates.html",         title: "Measuring Rates, Tangents & Lab Methods",        short: "S1 Tangents",   num: "S1",   level: "SL"  },
-  { file: "s2-collision-theory-factors.html",title: "Collision Theory, Kelvin KE & Rate Factors",     short: "S2 Collisions", num: "S2",   level: "SL"  },
-  { file: "s3-activation-energy-mb.html",    title: "Activation Energy, Catalysts & Maxwell–Boltzmann",short: "S3 Ea & M–B",  num: "S3",   level: "SL"  }
+  { file: "index.html",                      title: "Course Map & Overview",                          short: "Course Map",    num: "R2.2", level: "ALL", idxLabel: "Course Map" },
+  { file: "s1-measuring-rates.html",         title: "Measuring Rates, Tangents & Lab Methods",        short: "S1 Tangents",   num: "S1",   level: "SL",  idxLabel: "Core 1 of 3 (S1)" },
+  { file: "s2-collision-theory-factors.html",title: "Collision Theory, Kelvin KE & Rate Factors",     short: "S2 Collisions", num: "S2",   level: "SL",  idxLabel: "Core 2 of 3 (S2)" },
+  { file: "s3-activation-energy-mb.html",    title: "Activation Energy, Catalysts & Maxwell–Boltzmann",short: "S3 Ea & M–B",  num: "S3",   level: "SL",  idxLabel: "Core 3 of 3 (S3)" },
+  { file: "h1-rate-law.html",                title: "Rate Equations & How to Write Them",             short: "H1 Rate Law",   num: "H1",   level: "HL",  idxLabel: "HL 1 of 5 (H1)" },
+  { file: "h2-raw-data-to-graphs.html",      title: "Raw Data to Graphs & All 9 Order Graphs",        short: "H2 9 Graphs",   num: "H2",   level: "HL",  idxLabel: "HL 2 of 5 (H2)" },
+  { file: "h3-initial-rates-and-k.html",     title: "Initial Rates Method & Finding k",               short: "H3 Initial & k",num: "H3",   level: "HL",  idxLabel: "HL 3 of 5 (H3)" },
+  { file: "h4-reaction-mechanisms.html",     title: "Reaction Mechanisms, RDS & Intermediates",       short: "H4 Mechanisms", num: "H4",   level: "HL",  idxLabel: "HL 4 of 5 (H4)" },
+  { file: "h5-arrhenius.html",               title: "The Arrhenius Equation (Ea & A)",                short: "H5 Arrhenius",  num: "H5",   level: "HL",  idxLabel: "HL 5 of 5 (H5)" }
 ];
 
-const R_GAS = 8.31; // J K^-1 mol^-1 (IB Chemistry Data Booklet)
+const R_GAS = 8.31; // J K^-1 mol^-1 (IB Chemistry Data Booklet Section 2)
 
 function el(tag, cls, html) {
   const n = document.createElement(tag);
@@ -28,26 +28,34 @@ function byId(id) {
   return document.getElementById(id);
 }
 
+/* Preserves trailing significant zeros (e.g. 0.10 stays "0.10") and avoids "10.0 x 10^-4" */
 function fmtSciHTML(num, sig) {
   sig = sig || 3;
   if (!isFinite(num) || num === 0) return "0";
+  const sign = num < 0 ? "&minus;" : "";
   const abs = Math.abs(num);
-  if (abs >= 0.01 && abs < 10000) {
-    return Number(num.toPrecision(sig)).toString();
+  if (abs >= 0.01 && abs < Math.pow(10, sig)) {
+    return sign + abs.toPrecision(sig);
   }
-  const exp = Math.floor(Math.log10(abs));
-  const mant = num / Math.pow(10, exp);
-  return mant.toFixed(sig - 1) + " &times; 10<sup>" + (exp < 0 ? "&minus;" + Math.abs(exp) : exp) + "</sup>";
+  let exp = Math.floor(Math.log10(abs));
+  let mant = abs / Math.pow(10, exp);
+  if (Number(mant.toFixed(sig - 1)) >= 10) {
+    exp += 1;
+    mant /= 10;
+  }
+  return sign + mant.toFixed(sig - 1) + " &times; 10<sup>" + (exp < 0 ? "&minus;" + Math.abs(exp) : exp) + "</sup>";
 }
 
 function mountNav(activeFile) {
   const host = document.querySelector("[data-nav]");
   if (!host) return;
-  const pills = LESSONS.map(function (l) {
-    const cur = l.file === activeFile ? ' aria-current="page"' : "";
-    const cls = l.level === "HL" ? ' class="hl-pill"' : "";
-    return '<a href="' + l.file + '"' + cls + cur + ">" + l.short + "</a>";
-  }).join("");
+  const siteHead = host.closest(".site-head");
+  const curLesson = LESSONS.find(function (l) { return l.file === activeFile; }) || LESSONS[0];
+
+  host.className = "wrap head-main";
+  const defaultLabel = activeFile === "index.html"
+    ? "All 8 Lessons &#9662;"
+    : curLesson.idxLabel + " &middot; All Lessons &#9662;";
 
   host.innerHTML =
     '<div class="brand-group">' +
@@ -57,7 +65,204 @@ function mountNav(activeFile) {
         '<span>Reaction Kinetics</span>' +
       '</a>' +
     '</div>' +
-    '<nav class="lesson-pills" aria-label="Kinetics lessons">' + pills + "</nav>";
+    '<button class="lesson-drawer-toggle" type="button" id="drawer-btn" aria-expanded="false">' + defaultLabel + '</button>';
+
+  const drawer = el("div", "lesson-drawer");
+  drawer.hidden = true;
+
+  function renderCard(l) {
+    const cur = l.file === activeFile ? ' aria-current="page"' : "";
+    const cls = "drawer-link" + (l.level === "HL" ? " hl-item" : "");
+    return '<a class="' + cls + '" href="' + l.file + '"' + cur + '><strong>' + l.idxLabel + '</strong>' + l.title + '</a>';
+  }
+
+  const slCards = LESSONS.filter(function (l) { return l.level === "SL"; }).map(renderCard).join("");
+  const hlCards = LESSONS.filter(function (l) { return l.level === "HL"; }).map(renderCard).join("");
+  const mapCard = renderCard(LESSONS[0]);
+
+  drawer.innerHTML =
+    '<div class="wrap">' +
+      '<div class="drawer-group-label">Overview</div>' +
+      '<div class="drawer-grid">' + mapCard + '</div>' +
+      '<div class="drawer-group-label">Part 1 &middot; Core Foundations (SL &amp; HL &middot; S1 to S3)</div>' +
+      '<div class="drawer-grid">' + slCards + '</div>' +
+      '<div class="drawer-group-label">Part 2 &middot; Higher Level Extension (HL Only &middot; H1 to H5)</div>' +
+      '<div class="drawer-grid">' + hlCards + '</div>' +
+    '</div>';
+  siteHead.appendChild(drawer);
+
+  const btn = byId("drawer-btn");
+  function setDrawerOpen(open) {
+    drawer.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.innerHTML = open ? "Close menu &#10005;" : defaultLabel;
+  }
+
+  btn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    setDrawerOpen(drawer.hidden);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !drawer.hidden) setDrawerOpen(false);
+  });
+  document.addEventListener("click", function (ev) {
+    if (!drawer.hidden && !siteHead.contains(ev.target)) setDrawerOpen(false);
+  });
+}
+
+/* Automatic Guided Step-by-Step Mode on Lesson Pages */
+function mountGuidedSteps(activeFile) {
+  if (activeFile === "index.html") return;
+  const lessonIdx = LESSONS.findIndex(function (l) { return l.file === activeFile; });
+  const curLesson = LESSONS[lessonIdx];
+  const nextLesson = lessonIdx >= 0 && lessonIdx < LESSONS.length - 1 ? LESSONS[lessonIdx + 1] : null;
+  const isHL = curLesson && curLesson.level === "HL";
+  const sections = Array.prototype.slice.call(document.querySelectorAll("main > section.block"));
+  if (sections.length <= 1) return;
+
+  const siteHead = document.querySelector(".site-head");
+  const hero = document.querySelector("main > section.hero");
+  const barWrap = el("div", "step-bar-wrap");
+  const barInner = el("div", "wrap step-bar-inner");
+  const tabRow = el("div", "step-tabs");
+  tabRow.setAttribute("role", "tablist");
+  tabRow.setAttribute("aria-label", "Lesson steps");
+
+  const viewAllBtn = el("button", "view-all-btn", "Show entire page");
+  viewAllBtn.type = "button";
+  viewAllBtn.setAttribute("aria-pressed", "false");
+
+  let curStep = 0;
+  let showAll = false;
+  const visited = { 0: true };
+
+  const tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  const stepTitles = sections.map(function (sec, idx) {
+    if (tocLinks[idx]) return tocLinks[idx].textContent.replace(/^\d+\.\s*/, "").trim();
+    const h2 = sec.querySelector("h2");
+    return h2 ? h2.textContent.trim() : ("Part " + (idx + 1));
+  });
+
+  const tabBtns = stepTitles.map(function (title, idx) {
+    const b = el("button", "step-tab" + (isHL ? " hl-mode" : ""), '<span class="st-num">' + (idx + 1) + '</span><span>' + title + '</span>');
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+    b.addEventListener("click", function () {
+      showAll = false;
+      viewAllBtn.setAttribute("aria-pressed", "false");
+      viewAllBtn.textContent = "Show entire page";
+      document.body.classList.remove("all-steps-mode");
+      activateStep(idx, true);
+    });
+    tabRow.appendChild(b);
+    return b;
+  });
+
+  const pagers = sections.map(function (sec, idx) {
+    const wrap = sec.querySelector(".wrap");
+    const pager = el("div", "step-pager");
+    if (idx > 0) {
+      const prevBtn = el("button", "step-pager-btn", "&larr; Step " + idx + ": " + stepTitles[idx - 1]);
+      prevBtn.type = "button";
+      prevBtn.addEventListener("click", function () { activateStep(idx - 1, true); });
+      pager.appendChild(prevBtn);
+    }
+    if (idx < sections.length - 1) {
+      const nextBtn = el("button", "step-pager-btn next" + (isHL ? " hl-next" : ""), "Next &middot; Step " + (idx + 2) + ": " + stepTitles[idx + 1] + " &rarr;");
+      nextBtn.type = "button";
+      nextBtn.addEventListener("click", function () { activateStep(idx + 1, true); });
+      pager.appendChild(nextBtn);
+    } else if (activeFile === "s3-activation-energy-mb.html") {
+      // Clear SL exit + HL continuation!
+      const group = el("div", "btn-row", "");
+      group.style.marginLeft = "auto";
+      group.innerHTML =
+        '<a class="step-pager-btn" href="index.html">&#10003; SL Core Complete &middot; Course Map</a>' +
+        '<a class="step-pager-btn next hl-next" href="h1-rate-law.html">HL Students Continue &rarr; H1 Rate Law</a>';
+      pager.appendChild(group);
+    } else if (nextLesson) {
+      const finishLink = el("a", "step-pager-btn next" + (nextLesson.level === "HL" ? " hl-next" : ""),
+        "Next Lesson &middot; " + nextLesson.num + ": " + nextLesson.short.replace(/^[SH]\d\s*/, "") + " &rarr;");
+      finishLink.href = nextLesson.file;
+      pager.appendChild(finishLink);
+    } else {
+      const doneLink = el("a", "step-pager-btn next hl-next", "&#10003; All R2.2 Complete &middot; Back to Course Map");
+      doneLink.href = "index.html";
+      pager.appendChild(doneLink);
+    }
+    wrap.appendChild(pager);
+    return pager;
+  });
+
+  function activateStep(idx, scrollUp) {
+    curStep = idx;
+    visited[idx] = true;
+    sections.forEach(function (sec, si) {
+      sec.hidden = !showAll && (si !== idx);
+    });
+    pagers.forEach(function (pg) {
+      pg.hidden = showAll;
+    });
+    tabBtns.forEach(function (b, bi) {
+      const isAct = !showAll && bi === idx;
+      b.classList.toggle("active", isAct);
+      b.classList.toggle("visited", Boolean(visited[bi]));
+      b.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    if (tabBtns[idx] && tabRow.scrollWidth > tabRow.clientWidth) {
+      tabRow.scrollLeft = Math.max(0, tabBtns[idx].offsetLeft - (tabRow.clientWidth - tabBtns[idx].offsetWidth) / 2);
+    }
+    if (scrollUp && !showAll) {
+      const headH = siteHead ? siteHead.offsetHeight + 8 : 68;
+      const topY = barWrap.getBoundingClientRect().top + window.scrollY - headH;
+      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+    }
+  }
+
+  viewAllBtn.addEventListener("click", function () {
+    showAll = !showAll;
+    viewAllBtn.setAttribute("aria-pressed", showAll ? "true" : "false");
+    viewAllBtn.textContent = showAll ? "Back to step-by-step mode" : "Show entire page";
+    document.body.classList.toggle("all-steps-mode", showAll);
+    activateStep(curStep, false);
+  });
+
+  barInner.appendChild(tabRow);
+  barInner.appendChild(viewAllBtn);
+  barWrap.appendChild(barInner);
+  if (hero && hero.nextSibling) {
+    hero.parentNode.insertBefore(barWrap, hero.nextSibling);
+  }
+
+  function syncFromHash() {
+    const hash = (window.location.hash || "").replace(/^#/, "");
+    if (!hash) return false;
+    const foundIdx = sections.findIndex(function (sec) {
+      return sec.id === hash || sec.querySelector("#" + CSS.escape(hash));
+    });
+    if (foundIdx >= 0) {
+      showAll = false;
+      viewAllBtn.setAttribute("aria-pressed", "false");
+      viewAllBtn.textContent = "Show entire page";
+      document.body.classList.remove("all-steps-mode");
+      activateStep(foundIdx, false);
+      requestAnimationFrame(function () {
+        const headH = siteHead ? siteHead.offsetHeight + 8 : 68;
+        const target = byId(hash);
+        const anchorEl = (target && target !== sections[foundIdx]) ? target : barWrap;
+        const topY = anchorEl.getBoundingClientRect().top + window.scrollY - headH;
+        window.scrollTo({ top: Math.max(0, topY), behavior: "auto" });
+      });
+      return true;
+    }
+    return false;
+  }
+
+  window.addEventListener("hashchange", syncFromHash);
+  if (!syncFromHash()) {
+    activateStep(0, false);
+  }
 }
 
 function mountFoot(activeFile) {
@@ -68,11 +273,13 @@ function mountFoot(activeFile) {
   const next = idx >= 0 && idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
   let html = "";
   if (prev) {
-    html += '<a href="' + prev.file + '"><small>&larr; Previous</small><span>' +
+    html += '<a href="' + prev.file + '"><small>&larr; Previous Lesson</small><span>' +
       prev.num + " &middot; " + prev.title + "</span></a>";
   }
-  if (next) {
-    html += '<a class="next" href="' + next.file + '"><small>Next &rarr;</small><span>' +
+  if (activeFile === "s3-activation-energy-mb.html") {
+    html += '<a class="next" href="h1-rate-law.html"><small>HL Extension Starts Next &rarr;</small><span>H1 &middot; Rate Equations (HL Students Only)</span></a>';
+  } else if (next) {
+    html += '<a class="next" href="' + next.file + '"><small>Next Lesson &rarr;</small><span>' +
       next.num + " &middot; " + next.title + "</span></a>";
   }
   host.innerHTML = html;
@@ -83,12 +290,30 @@ function mountFoot(activeFile) {
   }
 }
 
-function mountChrome(activeFile) {
-  mountNav(activeFile);
-  mountFoot(activeFile);
+/* Expand closed <details> automatically when printing to PDF/A4 */
+function mountPrintSupport() {
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details:not([open])").forEach(function (d) {
+      d.dataset.printOpened = "1";
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    document.querySelectorAll("details[data-print-opened]").forEach(function (d) {
+      delete d.dataset.printOpened;
+      d.open = false;
+    });
+  });
 }
 
-/* Instant-feedback Quick Check (supports HTML sub/sup in stems, options, and explanations) */
+function mountChrome(activeFile) {
+  mountNav(activeFile);
+  mountGuidedSteps(activeFile);
+  mountFoot(activeFile);
+  mountPrintSupport();
+}
+
+/* Instant-feedback Quick Check */
 function quickCheck(container, questions, opts) {
   opts = opts || {};
   if (!container || !questions || !questions.length) return null;
@@ -97,14 +322,15 @@ function quickCheck(container, questions, opts) {
   const root = el("div", "qc" + (opts.hl ? " hl-qc" : ""));
   const head = el("div", "qc-head");
   head.appendChild(el("h3", null, opts.title || "Quick check"));
-  const score = el("span", "qc-score", "Score: 0 / " + questions.length);
-  head.appendChild(score);
+  const scoreTop = el("span", "qc-score", "Score: 0 / " + questions.length);
+  head.appendChild(scoreTop);
   root.appendChild(head);
 
   if (opts.note) {
     root.appendChild(el("p", "muted", opts.note));
   }
 
+  const scoreBot = el("span", "qc-score", "Score: 0 / " + questions.length);
   let correct = 0;
 
   questions.forEach(function (q, qi) {
@@ -130,7 +356,9 @@ function quickCheck(container, questions, opts) {
         fb.className = "qc-fb " + (isRight ? "right" : "wrong");
         fb.innerHTML = (isRight ? "<strong>Correct.</strong> " : "<strong>Check the step:</strong> ") + q.e;
         if (isRight) correct += 1;
-        score.textContent = "Score: " + correct + " / " + questions.length;
+        const txt = "Score: " + correct + " / " + questions.length;
+        scoreTop.textContent = txt;
+        scoreBot.textContent = txt;
       });
       optWrap.appendChild(b);
     });
@@ -140,14 +368,15 @@ function quickCheck(container, questions, opts) {
     root.appendChild(qEl);
   });
 
-  const resetRow = el("div", "btn-row");
+  const foot = el("div", "qc-foot");
   const resetBtn = el("button", "btn", "Reset quick check");
   resetBtn.type = "button";
   resetBtn.addEventListener("click", function () {
     quickCheck(container, questions, opts);
   });
-  resetRow.appendChild(resetBtn);
-  root.appendChild(resetRow);
+  foot.appendChild(resetBtn);
+  foot.appendChild(scoreBot);
+  root.appendChild(foot);
 
   container.appendChild(root);
   return root;

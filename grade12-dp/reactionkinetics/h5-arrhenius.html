@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-head"><div class="wrap" data-nav></div></header>
+  <header class="site-head"><div data-nav></div></header>
 
   <main>
     <section class="hero">
@@ -16,42 +16,43 @@
         <div class="tile hl">
           <span class="z">H5</span>
           <span class="s">ln <i>k</i></span>
-          <span class="n">R2.2.12–13</span>
+          <span class="n">R2.2.12&ndash;13</span>
         </div>
         <div>
-          <p class="eyebrow"><span class="badge hl">HL Only</span> Reactivity 2.2.12 &amp; 2.2.13</p>
-          <h1>The Arrhenius Equation: Linking <i>k</i>, Temperature, <i>E</i><sub>a</sub> &amp; <i>A</i></h1>
-          <p class="lead">Concentration changes the rate without changing <span class="mono"><i>k</i></span>, whereas heating a reaction makes <span class="mono"><i>k</i></span> climb exponentially. The Arrhenius equation turns that exponential curve into a straight-line graph (<span class="mono">ln <i>k</i></span> against <span class="mono">1/<i>T</i></span>) from which we measure activation energy <span class="mono"><i>E</i><sub>a</sub></span> and the Arrhenius factor <span class="mono"><i>A</i></span>.</p>
-          <nav class="toc" aria-label="On this page">
-            <a href="#equations">1. Exponential, linear &amp; two-point forms</a>
-            <a href="#traps">2. Four unit &amp; graph traps</a>
-            <a href="#worked">3. Three worked IB calculations</a>
-            <a href="#plot-bench">4. Interactive dual Arrhenius plotter</a>
-            <a href="#solver-bench">5. Two-temperature Ea calculator</a>
-            <a href="#check">6. Quick check</a>
+          <p class="eyebrow"><span class="badge hl">HL Lesson 5</span> Reactivity 2.2.12 &amp; 2.2.13</p>
+          <h1>The Arrhenius Equation (<i>E</i><sub>a</sub> &amp; <i>A</i>)</h1>
+          <p class="lead">Heating a reaction makes <span class="mono"><i>k</i></span> climb exponentially. Plotting <span class="mono">ln <i>k</i></span> against <span class="mono">1/<i>T</i></span> turns that curve into a straight line so you can determine <span class="mono"><i>E</i><sub>a</sub></span> and <span class="mono"><i>A</i></span>.</p>
+          <nav class="toc">
+            <a href="#equations">1. Equations &amp; units</a>
+            <a href="#traps">2. Traps &amp; worked examples</a>
+            <a href="#plot-bench">3. Dual Arrhenius plotter</a>
+            <a href="#solver-bench">4. Two-temperature solver</a>
+            <a href="#check">5. Quick check</a>
           </nav>
         </div>
       </div>
     </section>
 
+    <!-- STEP 1 -->
     <section class="block" id="equations">
       <div class="wrap">
-        <p class="sec-label hl">1 · Data Booklet Equations (Section 1)</p>
-        <h2>Three Forms of the Arrhenius Equation &amp; Every Symbol's Meaning</h2>
+        <p class="sec-label hl">Step 1 of 5 · 2025 IB Data Booklet §1</p>
+        <h2>The Equations &amp; Every Unit You Need</h2>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <div class="formula-box hl">
             <i>k</i> = <i>A</i> e<sup>&minus;<i>E</i><sub>a</sub> / <i>RT</i></sup>
-            <span class="formula-sub"><strong>Exponential form:</strong> shows <i>k</i> rises exponentially as <i>T</i> increases or <i>E</i><sub>a</sub> decreases.</span>
+            <span class="formula-sub"><span class="badge hl">Booklet §1</span> <strong>Exponential form:</strong> <span class="mono">e<sup>&minus;E<sub>a</sub>/RT</sup></span> represents the fraction of collisions with <span class="mono">E &ge; E<sub>a</sub></span>.</span>
           </div>
           <div class="formula-box hl">
             ln <i>k</i> = &minus;(<i>E</i><sub>a</sub> / <i>R</i>)(1 / <i>T</i>) + ln <i>A</i>
-            <span class="formula-sub"><strong>Linear form (<i>y = mx + c</i>):</strong> plot <span class="mono">y = ln k</span> vs <span class="mono">x = 1/T</span>; gradient <span class="mono">m = &minus;E<sub>a</sub>/R</span>.</span>
+            <span class="formula-sub"><span class="badge hl">Booklet §1</span> <strong>Linear form:</strong> <span class="mono">y = ln k</span> vs <span class="mono">x = 1/T</span> has gradient <span class="mono">&minus;E<sub>a</sub>/R</span> and intercept <span class="mono">ln A</span> at <span class="mono">1/T = 0</span>.</span>
           </div>
-          <div class="formula-box hl">
-            ln(<i>k</i><sub>1</sub> / <i>k</i><sub>2</sub>) = (<i>E</i><sub>a</sub> / <i>R</i>)(1/<i>T</i><sub>2</sub> &minus; 1/<i>T</i><sub>1</sub>)
-            <span class="formula-sub"><strong>Two-temperature form:</strong> finds <i>E</i><sub>a</sub> (or <i>k</i><sub>2</sub>) from rate constants at two temperatures.</span>
-          </div>
+        </div>
+
+        <div class="callout hl wide">
+          <div class="callout-title">Derived Two-Temperature Equation (Not Printed in 2025 Booklet)</div>
+          <p>Subtracting <span class="mono">ln k<sub>2</sub></span> from <span class="mono">ln k<sub>1</sub></span> eliminates <span class="mono">ln A</span> to give: &nbsp; <span class="mono"><strong>ln(k<sub>1</sub> / k<sub>2</sub>) = (E<sub>a</sub> / R)(1/T<sub>2</sub> &minus; 1/T<sub>1</sub>)</strong></span> &nbsp;(equivalently <span class="mono">ln(k<sub>2</sub> / k<sub>1</sub>) = (E<sub>a</sub> / R)(1/T<sub>1</sub> &minus; 1/T<sub>2</sub>)</span>).</p>
         </div>
 
         <div class="scroll-x">
@@ -59,35 +60,30 @@
             <thead>
               <tr>
                 <th>Symbol</th>
-                <th>Name &amp; Physical Meaning</th>
-                <th>Required Units in Calculation</th>
+                <th>Meaning</th>
+                <th>Compulsory Unit</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="mono"><strong>k</strong></td>
-                <td><strong>Rate constant</strong> from the rate equation <span class="mono">Rate = k[A]<sup>m</sup>[B]<sup>n</sup></span>.</td>
-                <td>Depends on overall order (e.g. <span class="mono">s<sup>&minus;1</sup></span>, <span class="mono">mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup></span>). Note that <span class="mono">ln k</span> itself is dimensionless.</td>
-              </tr>
-              <tr>
                 <td class="mono"><strong>A</strong></td>
-                <td><strong>Arrhenius factor</strong> (frequency / pre-exponential factor): accounts for the <strong>frequency of collisions with proper orientation (collision geometry)</strong> (R2.2.13). Treated as constant over small temperature ranges.</td>
-                <td><strong>Identical units to <i>k</i>!</strong> Because <span class="mono">e<sup>&minus;E<sub>a</sub>/RT</sup></span> has no units, <span class="mono">A</span> always carries the exact same units as <span class="mono">k</span>.</td>
+                <td><strong>Arrhenius factor (frequency factor):</strong> frequency of collisions with proper geometry (R2.2.13).</td>
+                <td><strong>Exact same units as <i>k</i></strong> (since <span class="mono">e<sup>&minus;E<sub>a</sub>/RT</sup></span> is dimensionless).</td>
               </tr>
               <tr>
                 <td class="mono"><strong>E<sub>a</sub></strong></td>
-                <td><strong>Activation energy:</strong> minimum energy required for colliding particles to react.</td>
-                <td><span class="badge bad">J mol<sup>&minus;1</sup></span> inside the equation (to match <span class="mono">R</span>!). Convert to <span class="mono">kJ mol<sup>&minus;1</sup></span> (&divide; 1000) at the end.</td>
+                <td><strong>Activation energy</strong>.</td>
+                <td><span class="badge bad">J mol<sup>&minus;1</sup></span> inside the formula! Divide by 1000 for <span class="mono">kJ mol<sup>&minus;1</sup></span> at the end.</td>
               </tr>
               <tr>
                 <td class="mono"><strong>R</strong></td>
-                <td><strong>Molar gas constant</strong> (IB Data Booklet Section 2).</td>
+                <td>Molar gas constant (Data Booklet §2).</td>
                 <td><span class="mono">8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span></td>
               </tr>
               <tr>
                 <td class="mono"><strong>T</strong></td>
-                <td><strong>Absolute temperature</strong>.</td>
-                <td><span class="badge bad">Kelvin (K)</span> (<span class="mono">T / K = t / &deg;C + 273</span>; <span class="mono">1/T</span> has units <span class="mono">K<sup>&minus;1</sup></span>).</td>
+                <td>Absolute temperature.</td>
+                <td><span class="badge bad">Kelvin (K)</span> (<span class="mono">T / K = t / &deg;C + 273</span>).</td>
               </tr>
             </tbody>
           </table>
@@ -95,94 +91,71 @@
       </div>
     </section>
 
+    <!-- STEP 2 -->
     <section class="block" id="traps">
       <div class="wrap">
-        <p class="sec-label hl">2 · Where Marks Are Lost</p>
-        <h2>Four Classic Arrhenius Exam Traps</h2>
+        <p class="sec-label hl">Step 2 of 5 · Exam Technique</p>
+        <h2>Four Classic Traps &amp; Worked IB Calculations</h2>
 
         <div class="grid-2">
           <div class="callout trap">
-            <div class="callout-title">Trap 1: Forgetting J &harr; kJ (Factor of 1000 Error)</div>
-            <p>Because <span class="mono">R = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span> is in joules, <span class="mono">E<sub>a</sub> = &minus;gradient &times; 8.31</span> comes out in <strong>J mol<sup>&minus;1</sup></strong>. Always divide by 1000 when reporting <span class="mono">kJ mol<sup>&minus;1</sup></span> (typical answers lie between 25 and 250 kJ mol<sup>&minus;1</sup>).</p>
+            <div class="callout-title">Trap 1: J vs kJ (&divide; 1000)</div>
+            <p><span class="mono">E<sub>a</sub> = &minus;gradient &times; 8.31</span> gives <strong>J mol<sup>&minus;1</sup></strong>. Always divide by 1000 when the question asks for <span class="mono">kJ mol<sup>&minus;1</sup></span>.</p>
           </div>
-
           <div class="callout trap">
-            <div class="callout-title">Trap 2: Truncated x-Axis When Finding ln A (Slide 35!)</div>
-            <p>On almost every exam graph of <span class="mono">ln k</span> vs <span class="mono">1/T</span>, the x-axis starts around <span class="mono">2.0 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup></span>, <strong>NOT at 0</strong>! Reading where the line hits the drawn vertical axis does NOT give <span class="mono">ln A</span>. Instead, substitute a point <span class="mono">(1/T, ln k)</span> on the line into <span class="mono">ln A = ln k &minus; (gradient &times; 1/T)</span>.</p>
+            <div class="callout-title">Trap 2: Truncated 1/T Axis!</div>
+            <p>Exam x-axes start near <span class="mono">2.5 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup></span>, NOT at 0! Never read the left border as <span class="mono">ln A</span>; substitute a point on the line into <span class="mono">ln k = gradient(1/T) + ln A</span>.</p>
           </div>
-
           <div class="callout warn">
-            <div class="callout-title">Trap 3: Ignoring 10<sup>&minus;3</sup> K<sup>&minus;1</sup> on the Horizontal Axis</div>
-            <p>Check the x-axis label! If it says <span class="mono">(1/T) / 10<sup>&minus;3</sup> K<sup>&minus;1</sup></span> and you read <span class="mono">&Delta;x = 0.80</span>, the true <span class="mono">&Delta;(1/T)</span> is <span class="mono">0.80 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup></span> (making the gradient around <span class="mono">&minus;5000 K</span>, not <span class="mono">&minus;5 K</span>).</p>
+            <div class="callout-title">Trap 3: Check for 10<sup>&minus;3</sup> K<sup>&minus;1</sup></div>
+            <p>Include the <span class="mono">&times; 10<sup>&minus;3</sup></span> factor from the x-axis label when calculating <span class="mono">&Delta;(1/T)</span>.</p>
           </div>
-
           <div class="callout warn">
-            <div class="callout-title">Trap 4: Leaving Temperature in Celsius (&deg;C)</div>
-            <p>Never compute <span class="mono">1/25</span> for 25 &deg;C! Convert every Celsius temperature to kelvin first (<span class="mono">25 + 273 = 298 K</span>, so <span class="mono">1/T = 3.36 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup></span>).</p>
+            <div class="callout-title">Trap 4: Convert &deg;C to K First</div>
+            <p>Add 273 before taking <span class="mono">1/T</span> (25 &deg;C = 298 K).</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="block" id="worked">
-      <div class="wrap">
-        <p class="sec-label hl">3 · Worked IB Problems (Slides 34 &amp; 35)</p>
-        <h2>Step-by-Step Worked Calculations</h2>
-
-        <details class="reveal hl" open>
-          <summary>Worked Example 1 (Slide 34): Finding <i>E</i><sub>a</sub> from <i>k</i>, <i>T</i>, and <i>A</i> at One Temperature</summary>
+        <details class="reveal hl">
+          <summary>Worked Example 1: Finding <i>E</i><sub>a</sub> from <i>k</i>, <i>T</i>, and <i>A</i></summary>
           <div class="reveal-body">
-            <p><strong>Given:</strong> <span class="mono">k = 6.25 &times; 10<sup>&minus;4</sup> s<sup>&minus;1</sup></span> at <span class="mono">T = 400 K</span>, <span class="mono">A = 4.6 &times; 10<sup>13</sup> s<sup>&minus;1</sup></span>, <span class="mono">R = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span>. Find <span class="mono">E<sub>a</sub></span> in <span class="mono">kJ mol<sup>&minus;1</sup></span>.</p>
+            <p>Given <span class="mono">k = 6.25 &times; 10<sup>&minus;4</sup> s<sup>&minus;1</sup></span> at <span class="mono">T = 400.0 K</span> and <span class="mono">A = 4.60 &times; 10<sup>13</sup> s<sup>&minus;1</sup></span>:</p>
             <div class="eq-block">
-              1. Rearrange linear form: ln k = ln A &minus; E<sub>a</sub>/(RT) &rArr; E<sub>a</sub> = (ln A &minus; ln k) &times; R &times; T<br>
-              2. Evaluate logs: ln(4.6 &times; 10<sup>13</sup>) = 31.460 ; &nbsp; ln(6.25 &times; 10<sup>&minus;4</sup>) = &minus;7.378<br>
-              3. Substitute: E<sub>a</sub> = [31.460 &minus; (&minus;7.378)] &times; 8.31 &times; 400 = 38.838 &times; 3324 = 129,100 J mol<sup>&minus;1</sup><br>
-              4. Convert to kJ mol<sup>&minus;1</sup> (&divide; 1000): <strong>E<sub>a</sub> = 129 kJ mol<sup>&minus;1</sup></strong> (3 s.f.)
+              E<sub>a</sub> = (ln A &minus; ln k) &times; R &times; T<br>
+              E<sub>a</sub> = [31.460 &minus; (&minus;7.378)] &times; 8.31 &times; 400.0 = 1.29 &times; 10<sup>5</sup> J mol<sup>&minus;1</sup> = <strong>129 kJ mol<sup>&minus;1</sup></strong>
             </div>
           </div>
         </details>
 
         <details class="reveal hl">
-          <summary>Worked Example 2 (Slide 35): Finding <i>E</i><sub>a</sub> and <i>A</i> from a ln <i>k</i> vs 1/<i>T</i> Graph (Truncated Axis!)</summary>
+          <summary>Worked Example 2: Finding <i>E</i><sub>a</sub> &amp; <i>A</i> from a Truncated Graph</summary>
           <div class="reveal-body">
-            <p><strong>Given:</strong> A plot of <span class="mono">ln k</span> against <span class="mono">1/T</span> has gradient <span class="mono">&minus;3666.6 K</span> and passes through the point <span class="mono">(1/T = 2.60 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup>, ln k = &minus;7.0)</span>. Determine <span class="mono">E<sub>a</sub></span> and <span class="mono">A</span>.</p>
+            <p>For a first-order reaction (<span class="mono">k</span> in <span class="mono">s<sup>&minus;1</sup></span>), the line of best fit has gradient <span class="mono">&minus;3667 K</span> and passes through <span class="mono">(2.60 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup>, ln k = &minus;7.00)</span>:</p>
             <div class="eq-block">
-              1. Gradient = &minus;E<sub>a</sub> / R = &minus;3666.6 K<br>
-              &nbsp;&nbsp;&nbsp;E<sub>a</sub> = 3666.6 &times; 8.31 = 30,469 J mol<sup>&minus;1</sup> = <strong>30.5 kJ mol<sup>&minus;1</sup></strong><br><br>
-              2. Substitute the known point into y = mx + c to find c = ln A:<br>
-              &nbsp;&nbsp;&nbsp;&minus;7.0 = (&minus;3666.6 &times; 2.60 &times; 10<sup>&minus;3</sup>) + ln A = &minus;9.533 + ln A<br>
-              &nbsp;&nbsp;&nbsp;ln A = &minus;7.0 + 9.533 = +2.533 &rArr; A = e<sup>2.533</sup> = <strong>12.6</strong> (with same units as k)
-            </div>
-          </div>
-        </details>
-
-        <details class="reveal hl">
-          <summary>Worked Example 3: Using the Two-Temperature Formula</summary>
-          <div class="reveal-body">
-            <p><strong>Given:</strong> Rate constant <span class="mono">k<sub>1</sub> = 1.5 &times; 10<sup>&minus;3</sup> s<sup>&minus;1</sup></span> at <span class="mono">27 &deg;C</span> and <span class="mono">k<sub>2</sub> = 4.5 &times; 10<sup>&minus;3</sup> s<sup>&minus;1</sup></span> at <span class="mono">37 &deg;C</span>. Find <span class="mono">E<sub>a</sub></span>.</p>
-            <div class="eq-block">
-              1. Convert to kelvin: T<sub>1</sub> = 27 + 273 = 300 K ; &nbsp; T<sub>2</sub> = 37 + 273 = 310 K<br>
-              2. Data Booklet equation: ln(k<sub>1</sub> / k<sub>2</sub>) = (E<sub>a</sub> / R)(1/T<sub>2</sub> &minus; 1/T<sub>1</sub>)<br>
-              &nbsp;&nbsp;&nbsp;ln(1.5 / 4.5) = (E<sub>a</sub> / 8.31)(1/310 &minus; 1/300)<br>
-              &nbsp;&nbsp;&nbsp;&minus;1.0986 = (E<sub>a</sub> / 8.31)(&minus;1.0753 &times; 10<sup>&minus;4</sup>)<br>
-              3. Solve: E<sub>a</sub> = (&minus;1.0986 &times; 8.31) / (&minus;1.0753 &times; 10<sup>&minus;4</sup>) = 84,900 J mol<sup>&minus;1</sup> = <strong>84.9 kJ mol<sup>&minus;1</sup></strong>
+              1. E<sub>a</sub> = 3667 &times; 8.31 = 30,473 J mol<sup>&minus;1</sup> = <strong>30.5 kJ mol<sup>&minus;1</sup></strong><br>
+              2. &minus;7.00 = (&minus;3667 &times; 2.60 &times; 10<sup>&minus;3</sup>) + ln A &rArr; ln A = 2.534 &rArr; A = e<sup>2.534</sup> = <strong>12.6 s<sup>&minus;1</sup></strong>
             </div>
           </div>
         </details>
       </div>
     </section>
 
+    <!-- STEP 3 -->
     <section class="block" id="plot-bench">
       <div class="wrap">
-        <p class="sec-label hl">4 · Interactive Arrhenius Plotter</p>
-        <h2>Compare Exponential <i>k</i> vs <i>T</i> and Linear ln <i>k</i> vs 1/<i>T</i></h2>
+        <p class="sec-label hl">Step 3 of 5 · Interactive Lab</p>
+        <h2>Dual Arrhenius Graph Explorer</h2>
 
         <div class="bench hl-bench">
-          <div class="bench-head">
-            <div>
-              <span class="bench-kicker">Interactive Dual Arrhenius Explorer</span>
-              <h3>Adjust <i>E</i><sub>a</sub> and ln <i>A</i> (dashed grey curve shows uncatalysed 75 kJ mol<sup>&minus;1</sup> reference)</h3>
-            </div>
+          <div class="try-prompt">
+            <strong>Try this:</strong> Click the presets or drag the sliders to compare against the dashed grey reference (<span class="mono">E<sub>a</sub> = 75 kJ mol<sup>&minus;1</sup>, ln A = 22</span>). Notice how adding a catalyst (lower <span class="mono">E<sub>a</sub></span>) makes <span class="mono">ln k</span> vs <span class="mono">1/T</span> shallower and higher up!
+          </div>
+
+          <div class="btn-row">
+            <span class="row-label">Presets:</span>
+            <button class="btn hl-btn" type="button" data-arrp="75,22">Uncatalysed ref (75 kJ mol⁻¹)</button>
+            <button class="btn hl-btn active" type="button" data-arrp="55,22">Catalysed (55 kJ mol⁻¹)</button>
+            <button class="btn hl-btn" type="button" data-arrp="100,22">High barrier (100 kJ mol⁻¹)</button>
           </div>
 
           <div class="slider-row">
@@ -198,71 +171,76 @@
 
           <div class="grid-2">
             <div class="card">
-              <h4>Exponential plot: <i>k</i> against <i>T</i> (280 K to 400 K)</h4>
-              <svg id="svg-kt" viewBox="0 0 380 250" style="width:100%;display:block" role="img" aria-label="Exponential Arrhenius curve of rate constant k against temperature T"></svg>
+              <h4>1. Exponential: <i>k</i> vs <i>T</i></h4>
+              <svg id="svg-kt" viewBox="0 0 410 270" style="width:100%;display:block" role="img" aria-label="Exponential k vs T graph"></svg>
             </div>
             <div class="card">
-              <h4>Linearised plot: ln <i>k</i> against 1/<i>T</i> (10<sup>&minus;3</sup> K<sup>&minus;1</sup>)</h4>
-              <svg id="svg-lnk" viewBox="0 0 380 250" style="width:100%;display:block" role="img" aria-label="Linear Arrhenius plot of ln k against reciprocal temperature 1/T"></svg>
+              <h4>2. Linear: ln <i>k</i> vs 1/<i>T</i></h4>
+              <svg id="svg-lnk" viewBox="0 0 410 270" style="width:100%;display:block" role="img" aria-label="Linear ln k vs 1/T graph"></svg>
             </div>
           </div>
+          <p class="muted" style="font-size:14.5px;text-align:center;margin-top:-8px">Solid purple = your chosen <span class="mono">E<sub>a</sub></span> &amp; <span class="mono">ln A</span> · Dashed grey = fixed reference (<span class="mono">E<sub>a</sub> = 75 kJ mol<sup>&minus;1</sup>, ln A = 22</span>).</p>
 
           <div class="stat-row">
-            <div class="stat"><div class="k">Line Gradient (&minus;E<sub>a</sub>/R)</div><div class="v" id="st-grad" style="color:var(--purple)">&minus;6619 K</div></div>
+            <div class="stat"><div class="k">Gradient (&minus;E<sub>a</sub>/R)</div><div class="v" id="st-grad" style="color:var(--purple)">&minus;6619 K</div></div>
             <div class="stat"><div class="k">k at 300 K</div><div class="v" id="st-k300"></div></div>
-            <div class="stat"><div class="k">k at 310 K (+10 K)</div><div class="v" id="st-k310"></div></div>
-            <div class="stat"><div class="k">10 K Factor (k₃₁₀ / k₃₀₀)</div><div class="v" id="st-ratio"></div></div>
+            <div class="stat"><div class="k">10 K Rise (k₃₁₀ / k₃₀₀)</div><div class="v" id="st-ratio"></div></div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- STEP 4 -->
     <section class="block" id="solver-bench">
       <div class="wrap">
-        <p class="sec-label hl">5 · Two-Temperature Solver</p>
-        <h2>Live Two-Temperature <i>E</i><sub>a</sub> Calculator</h2>
+        <p class="sec-label hl">Step 4 of 5 · Two-Temperature Solver</p>
+        <h2>Check Any Two-Temperature Calculation</h2>
 
         <div class="bench hl-bench">
-          <div class="bench-head">
-            <div>
-              <span class="bench-kicker">Step-by-Step Verification Tool</span>
-              <h3>Enter two temperatures (&deg;C) and their rate constants to see the exact working</h3>
-            </div>
+          <div class="try-prompt">
+            <strong>Try this:</strong> Enter any two temperatures (in &deg;C) and rate constants <span class="mono">k<sub>1</sub>, k<sub>2</sub></span> (in matching units), or load a preset below to verify your step-by-step working.
+          </div>
+
+          <div class="btn-row">
+            <span class="row-label">Presets:</span>
+            <button class="btn hl-btn active" type="button" id="tp-p1">25 &deg;C &rarr; 45 &deg;C (4.5&times; faster)</button>
+            <button class="btn hl-btn" type="button" id="tp-p2">27 &deg;C &rarr; 37 &deg;C (10 K doubling)</button>
           </div>
 
           <div class="grid-2">
             <div class="card">
-              <h4>Condition 1</h4>
+              <h4>Temperature 1</h4>
               <label style="display:flex;justify-content:space-between;align-items:center">
-                <span>Temperature <i>t</i><sub>1</sub> / &deg;C:</span>
-                <input id="c-t1" type="number" value="25" step="1" style="width:110px">
+                <span><i>t</i><sub>1</sub> / &deg;C:</span>
+                <input id="c-t1" type="number" value="25" step="1" style="width:120px">
               </label>
               <label style="display:flex;justify-content:space-between;align-items:center">
-                <span>Rate constant <i>k</i><sub>1</sub>:</span>
+                <span><i>k</i><sub>1</sub> (same units as <i>k</i><sub>2</sub>):</span>
                 <input id="c-k1" type="number" value="0.0012" step="any" style="width:130px">
               </label>
             </div>
             <div class="card">
-              <h4>Condition 2</h4>
+              <h4>Temperature 2</h4>
               <label style="display:flex;justify-content:space-between;align-items:center">
-                <span>Temperature <i>t</i><sub>2</sub> / &deg;C:</span>
-                <input id="c-t2" type="number" value="45" step="1" style="width:110px">
+                <span><i>t</i><sub>2</sub> / &deg;C:</span>
+                <input id="c-t2" type="number" value="45" step="1" style="width:120px">
               </label>
               <label style="display:flex;justify-content:space-between;align-items:center">
-                <span>Rate constant <i>k</i><sub>2</sub>:</span>
+                <span><i>k</i><sub>2</sub> (same units as <i>k</i><sub>1</sub>):</span>
                 <input id="c-k2" type="number" value="0.0054" step="any" style="width:130px">
               </label>
             </div>
           </div>
 
-          <div class="eq-block" id="two-pt-out" style="line-height:1.8"></div>
+          <div class="eq-block" id="two-pt-out"></div>
         </div>
       </div>
     </section>
 
+    <!-- STEP 5 -->
     <section class="block" id="check">
       <div class="wrap">
-        <p class="sec-label hl">6 · Self-Test</p>
+        <p class="sec-label hl">Step 5 of 5 · Check Understanding</p>
         <h2>Lesson H5 Quick Check</h2>
         <div id="qc-h5"></div>
       </div>
@@ -276,14 +254,17 @@
   <script>
     mountChrome("h5-arrhenius.html");
 
-    const slEa = byId("sl-ea");
-    const slLnA = byId("sl-lna");
+    const slEa = byId("sl-ea"), slLnA = byId("sl-lna");
 
     function updateArrheniusPlots() {
-      const eaKJ = Number(slEa.value);
-      const lnA = Number(slLnA.value);
+      const eaKJ = Number(slEa.value), lnA = Number(slLnA.value);
       byId("out-ea").textContent = eaKJ + " kJ mol⁻¹";
       byId("out-lna").textContent = lnA.toFixed(1);
+
+      document.querySelectorAll("[data-arrp]").forEach(function (btn) {
+        const parts = btn.dataset.arrp.split(",");
+        btn.classList.toggle("active", Number(parts[0]) === eaKJ && Number(parts[1]) === lnA);
+      });
 
       const grad = -(eaKJ * 1000) / R_GAS;
       const refGrad = -(75 * 1000) / R_GAS;
@@ -293,174 +274,174 @@
       const k300 = kAt(300), k310 = kAt(310);
       byId("st-grad").innerHTML = "&minus;" + Math.round(Math.abs(grad)) + " K";
       byId("st-k300").innerHTML = fmtSciHTML(k300, 3);
-      byId("st-k310").innerHTML = fmtSciHTML(k310, 3);
       byId("st-ratio").innerHTML = "&times; " + (k310 / k300).toFixed(2);
 
-      // Left SVG: k vs T (280..400 K), scaled to max of k(400)
-      const xL = 56, xR = 356, yT = 20, yB = 208;
-      const kMax = Math.max(kAt(400), kRefAt(400)) * 1.06;
+      const xL = 68, xR = 388, yT = 22, yB = 222;
+      const kMax = Math.max(kAt(400), kRefAt(400)) * 1.08;
       const mapTX = function (T) { return xL + ((T - 280) / 120) * (xR - xL); };
       const mapKY = function (k) { return yB - Math.min(1, k / kMax) * (yB - yT); };
 
-      let pathK = "", pathKRef = "";
+      let pathK = "", pathKRef = "", tTicks = "";
       for (let T = 280; T <= 400; T += 3) {
         pathK += (T === 280 ? "M" : "L") + mapTX(T).toFixed(1) + "," + mapKY(kAt(T)).toFixed(1) + " ";
         pathKRef += (T === 280 ? "M" : "L") + mapTX(T).toFixed(1) + "," + mapKY(kRefAt(T)).toFixed(1) + " ";
       }
-
-      let tTicks = "";
-      [280, 310, 340, 370, 400].forEach(function (Tv) {
+      [280, 320, 360, 400].forEach(function (Tv) {
         const x = mapTX(Tv).toFixed(1);
-        tTicks += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#eef1f5"/>' +
-          '<text x="' + x + '" y="' + (yB + 16) + '" text-anchor="middle" font-size="11" fill="#5a6573">' + Tv + '</text>';
+        tTicks += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#edf0f5"/>' +
+          '<text x="' + x + '" y="' + (yB + 19) + '" text-anchor="middle" font-size="13" fill="#5a6573">' + Tv + '</text>';
       });
 
       byId("svg-kt").innerHTML =
         tTicks +
-        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.8"/>' +
-        '<path d="' + pathKRef + '" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>' +
-        '<path d="' + pathK + '" fill="none" stroke="#6b3fa0" stroke-width="2.8"/>' +
-        '<text x="' + ((xL + xR) / 2) + '" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430">Temperature, T / K</text>' +
-        '<text x="16" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430" transform="rotate(-90 16 ' + ((yT + yB) / 2) + ')">Rate constant, k (relative)</text>';
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="2"/>' +
+        '<path d="' + pathKRef + '" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 4"/>' +
+        '<path d="' + pathK + '" fill="none" stroke="#643899" stroke-width="3.2"/>' +
+        '<text x="' + ((xL + xR) / 2) + '" y="258" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1b2430">Temperature, T / K</text>' +
+        '<text x="20" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1b2430" transform="rotate(-90 20 ' + ((yT + yB) / 2) + ')">Rate constant, k</text>';
 
-      // Right SVG: ln k vs 1/T (from 2.5e-3 to 3.6e-3 K^-1)
-      const invMin = 2.5, invMax = 3.6; // in 10^-3 K^-1
-      const yMaxLn = 18, yMinLn = -22;
-      const mapInvX = function (invm) { return xL + ((invm - invMin) / (invMax - invMin)) * (xR - xL); };
-      const mapLnY = function (lnk) {
-        const cl = Math.max(yMinLn, Math.min(yMaxLn, lnk));
-        return yB - ((cl - yMinLn) / (yMaxLn - yMinLn)) * (yB - yT);
-      };
-
-      const ln1 = lnA + grad * (invMin * 1e-3);
-      const ln2 = lnA + grad * (invMax * 1e-3);
-      const rln1 = 22 + refGrad * (invMin * 1e-3);
-      const rln2 = 22 + refGrad * (invMax * 1e-3);
+      // Wide y-range [-35, +18] so NO slider setting ever clamps or distorts the straight-line gradient!
+      const invMin = 2.5, invMax = 3.6, yMaxLn = 18, yMinLn = -35;
+      const mapInvX = function (iv) { return xL + ((iv - invMin) / (invMax - invMin)) * (xR - xL); };
+      const mapLnY = function (lk) { return yB - ((lk - yMinLn) / (yMaxLn - yMinLn)) * (yB - yT); };
 
       let invTicks = "";
-      [2.6, 2.8, 3.0, 3.2, 3.4, 3.6].forEach(function (iv) {
+      [2.6, 3.0, 3.4].forEach(function (iv) {
         const x = mapInvX(iv).toFixed(1);
-        invTicks += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#eef1f5"/>' +
-          '<text x="' + x + '" y="' + (yB + 16) + '" text-anchor="middle" font-size="11" fill="#5a6573">' + iv.toFixed(1) + '</text>';
+        invTicks += '<line x1="' + x + '" y1="' + yT + '" x2="' + x + '" y2="' + yB + '" stroke="#edf0f5"/>' +
+          '<text x="' + x + '" y="' + (yB + 19) + '" text-anchor="middle" font-size="13" fill="#5a6573">' + iv.toFixed(1) + '</text>';
       });
-      [-20, -10, 0, 10].forEach(function (lv) {
+      [-30, -20, -10, 0, 10].forEach(function (lv) {
         const y = mapLnY(lv).toFixed(1);
-        invTicks += '<line x1="' + xL + '" y1="' + y + '" x2="' + xR + '" y2="' + y + '" stroke="#eef1f5"/>' +
-          '<text x="' + (xL - 6) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#5a6573">' + lv + '</text>';
+        invTicks += '<line x1="' + xL + '" y1="' + y + '" x2="' + xR + '" y2="' + y + '" stroke="#edf0f5"/>' +
+          '<text x="' + (xL - 8) + '" y="' + (Number(y) + 4.5) + '" text-anchor="end" font-size="13" fill="#5a6573">' + lv + '</text>';
       });
 
+      const yRefEnd = mapLnY(22 + refGrad * invMax * 1e-3);
       byId("svg-lnk").innerHTML =
         invTicks +
-        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="1.8"/>' +
-        '<line x1="' + mapInvX(invMin).toFixed(1) + '" y1="' + mapLnY(rln1).toFixed(1) + '" x2="' + mapInvX(invMax).toFixed(1) + '" y2="' + mapLnY(rln2).toFixed(1) + '" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>' +
-        '<line x1="' + mapInvX(invMin).toFixed(1) + '" y1="' + mapLnY(ln1).toFixed(1) + '" x2="' + mapInvX(invMax).toFixed(1) + '" y2="' + mapLnY(ln2).toFixed(1) + '" stroke="#6b3fa0" stroke-width="2.8"/>' +
-        '<text x="245" y="42" font-size="11" font-weight="700" fill="#6b3fa0">slope = &minus;Eₐ/R = &minus;' + Math.round(Math.abs(grad)) + ' K</text>' +
-        '<text x="' + ((xL + xR) / 2) + '" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430">(1 / T) / 10⁻³ K⁻¹ (note: axis starts at 2.5, NOT 0!)</text>' +
-        '<text x="16" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#1b2430" transform="rotate(-90 16 ' + ((yT + yB) / 2) + ')">ln k</text>';
+        '<path d="M' + xL + ',' + yT + ' V' + yB + ' H' + xR + '" fill="none" stroke="#1b2430" stroke-width="2"/>' +
+        '<line x1="' + mapInvX(invMin).toFixed(1) + '" y1="' + mapLnY(22 + refGrad * invMin * 1e-3).toFixed(1) + '" x2="' + mapInvX(invMax).toFixed(1) + '" y2="' + yRefEnd.toFixed(1) + '" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 4"/>' +
+        '<line x1="' + mapInvX(invMin).toFixed(1) + '" y1="' + mapLnY(lnA + grad * invMin * 1e-3).toFixed(1) + '" x2="' + mapInvX(invMax).toFixed(1) + '" y2="' + mapLnY(lnA + grad * invMax * 1e-3).toFixed(1) + '" stroke="#643899" stroke-width="3.2"/>' +
+        '<text x="' + (xR - 6) + '" y="40" text-anchor="end" font-size="13" font-weight="700" fill="#643899">grad = &minus;' + Math.round(Math.abs(grad)) + ' K</text>' +
+        '<text x="' + (xR - 6) + '" y="58" text-anchor="end" font-size="12" font-weight="600" fill="#64748b">Ref: Eₐ = 75 kJ mol⁻¹</text>' +
+        '<text x="' + ((xL + xR) / 2) + '" y="258" text-anchor="middle" font-size="13" font-weight="600" fill="#1b2430">(1/T) / 10⁻³ K⁻¹ (starts at 2.5, NOT 0)</text>' +
+        '<text x="20" y="' + ((yT + yB) / 2) + '" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1b2430" transform="rotate(-90 20 ' + ((yT + yB) / 2) + ')">ln k</text>';
     }
-
     slEa.addEventListener("input", updateArrheniusPlots);
     slLnA.addEventListener("input", updateArrheniusPlots);
+    document.querySelectorAll("[data-arrp]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const parts = btn.dataset.arrp.split(",");
+        slEa.value = parts[0];
+        slLnA.value = parts[1];
+        updateArrheniusPlots();
+      });
+    });
     updateArrheniusPlots();
 
-    // Two-temperature calculator
     function updateTwoPt() {
-      const t1C = Number(byId("c-t1").value);
-      const t2C = Number(byId("c-t2").value);
-      const k1 = Number(byId("c-k1").value);
-      const k2 = Number(byId("c-k2").value);
+      const rT1 = byId("c-t1").value.trim(), rT2 = byId("c-t2").value.trim();
+      const rK1 = byId("c-k1").value.trim(), rK2 = byId("c-k2").value.trim();
       const out = byId("two-pt-out");
 
-      if (!(k1 > 0 && k2 > 0) || t1C === t2C || t1C <= -273 || t2C <= -273) {
-        out.innerHTML = "Enter two distinct temperatures above &minus;273 &deg;C and positive values for <i>k</i><sub>1</sub> and <i>k</i><sub>2</sub>.";
+      byId("tp-p1").classList.toggle("active", rT1 === "25" && rT2 === "45" && rK1 === "0.0012" && rK2 === "0.0054");
+      byId("tp-p2").classList.toggle("active", rT1 === "27" && rT2 === "37" && rK1 === "0.010" && rK2 === "0.020");
+
+      if (!rT1 || !rT2 || !rK1 || !rK2) {
+        out.textContent = "Fill in all four boxes above to see the complete step-by-step Arrhenius calculation.";
         return;
       }
-      const T1 = t1C + 273;
-      const T2 = t2C + 273;
-      const lhs = Math.log(k1 / k2);
-      const invDiff = (1 / T2) - (1 / T1);
+      const t1C = Number(rT1), t2C = Number(rT2);
+      const k1 = Number(rK1), k2 = Number(rK2);
+      if (!(k1 > 0 && k2 > 0) || t1C === t2C || t1C <= -273 || t2C <= -273 || isNaN(t1C) || isNaN(t2C)) {
+        out.textContent = "Enter two distinct temperatures above −273 °C and positive values for k₁ and k₂.";
+        return;
+      }
+      const T1 = t1C + 273, T2 = t2C + 273;
+      const lhs = Math.log(k1 / k2), invDiff = (1 / T2) - (1 / T1);
       const eaJ = (lhs * R_GAS) / invDiff;
-      const eaKJ = eaJ / 1000;
-      const lnA = Math.log(k1) + eaJ / (R_GAS * T1);
-
+      const warnHTML = eaJ < 0
+        ? '<br><span style="color:var(--bad);font-weight:700">Check inputs: k decreased at the higher temperature, giving a negative apparent E<sub>a</sub> (did you swap k₁ and k₂?).</span>'
+        : '';
       out.innerHTML =
-        "1. Convert temperatures to kelvin: T<sub>1</sub> = " + t1C + " + 273 = <strong>" + T1 + " K</strong> ; &nbsp; T<sub>2</sub> = " + t2C + " + 273 = <strong>" + T2 + " K</strong><br>" +
-        "2. Evaluate ln(k<sub>1</sub>/k<sub>2</sub>) = ln(" + k1 + " / " + k2 + ") = <strong>" + lhs.toFixed(4) + "</strong><br>" +
-        "3. Evaluate (1/T<sub>2</sub> &minus; 1/T<sub>1</sub>) = (1/" + T2 + " &minus; 1/" + T1 + ") = <strong>" + invDiff.toExponential(4) + " K<sup>&minus;1</sup></strong><br>" +
-        "4. E<sub>a</sub> = R &times; ln(k<sub>1</sub>/k<sub>2</sub>) / (1/T<sub>2</sub> &minus; 1/T<sub>1</sub>) = 8.31 &times; (" + lhs.toFixed(4) + ") / (" + invDiff.toExponential(4) + ") = <strong>" + Math.round(eaJ) + " J mol<sup>&minus;1</sup> = " + eaKJ.toFixed(1) + " kJ mol<sup>&minus;1</sup></strong><br>" +
-        "5. Implied ln A = ln k<sub>1</sub> + E<sub>a</sub>/(RT<sub>1</sub>) = <strong>" + lnA.toFixed(2) + "</strong>";
+        "1. Convert to kelvin: T<sub>1</sub> = <strong>" + T1 + " K</strong>, &nbsp;T<sub>2</sub> = <strong>" + T2 + " K</strong><br>" +
+        "2. ln(k<sub>1</sub> / k<sub>2</sub>) = " + lhs.toFixed(4) + " ; &nbsp;(1/T<sub>2</sub> &minus; 1/T<sub>1</sub>) = " + fmtSciHTML(invDiff, 4) + " K<sup>&minus;1</sup><br>" +
+        "3. E<sub>a</sub> = 8.31 &times; (" + lhs.toFixed(4) + ") / (" + fmtSciHTML(invDiff, 4) + ") = <strong>" + Math.round(eaJ) + " J mol<sup>&minus;1</sup> = " + (eaJ / 1000).toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>" +
+        warnHTML;
     }
-    ["c-t1", "c-t2", "c-k1", "c-k2"].forEach(function (id) {
-      byId(id).addEventListener("input", updateTwoPt);
+    ["c-t1", "c-t2", "c-k1", "c-k2"].forEach(function (id) { byId(id).addEventListener("input", updateTwoPt); });
+    byId("tp-p1").addEventListener("click", function () {
+      byId("c-t1").value = "25"; byId("c-t2").value = "45"; byId("c-k1").value = "0.0012"; byId("c-k2").value = "0.0054";
+      updateTwoPt();
+    });
+    byId("tp-p2").addEventListener("click", function () {
+      byId("c-t1").value = "27"; byId("c-t2").value = "37"; byId("c-k1").value = "0.010"; byId("c-k2").value = "0.020";
+      updateTwoPt();
     });
     updateTwoPt();
 
     quickCheck(byId("qc-h5"), [
       {
-        q: "A graph of ln <i>k</i> (y-axis) against 1/<i>T</i> in K<sup>&minus;1</sup> (x-axis) yields a straight line of gradient &minus;6200 K. What is the activation energy <i>E</i><sub>a</sub> in kJ mol<sup>&minus;1</sup>? (<i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>)",
-        o: [
-          "+6.20 kJ mol<sup>&minus;1</sup>",
-          "+51.5 kJ mol<sup>&minus;1</sup>",
-          "&minus;51.5 kJ mol<sup>&minus;1</sup>",
-          "+51,500 kJ mol<sup>&minus;1</sup>"
-        ],
+        q: "A plot of ln <i>k</i> vs 1/<i>T</i> (K<sup>&minus;1</sup>) has gradient &minus;6200 K. Calculate <i>E</i><sub>a</sub> in kJ mol<sup>&minus;1</sup> (<i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>).",
+        o: ["+6.20 kJ mol<sup>&minus;1</sup>", "+51.5 kJ mol<sup>&minus;1</sup>", "&minus;51.5 kJ mol<sup>&minus;1</sup>", "+51,500 kJ mol<sup>&minus;1</sup>"],
         a: 1,
-        e: "Gradient = &minus;<i>E</i><sub>a</sub>/<i>R</i> = &minus;6200 K &rArr; <i>E</i><sub>a</sub> = 6200 &times; 8.31 = 51,522 J mol<sup>&minus;1</sup> = +51.5 kJ mol<sup>&minus;1</sup> (activation energy is always positive, and divide J by 1000 for kJ)."
+        e: "<i>E</i><sub>a</sub> = 6200 &times; 8.31 = 51,522 J mol<sup>&minus;1</sup> = +51.5 kJ mol<sup>&minus;1</sup>."
       },
       {
-        q: "What does the Arrhenius factor <i>A</i> represent physically, and what are its units for a second-order reaction with <i>k</i> in mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>?",
+        q: "What does the Arrhenius factor <i>A</i> represent, and what are its units when <i>k</i> is in mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup>?",
         o: [
-          "Fraction of particles exceeding <i>E</i><sub>a</sub>; dimensionless",
-          "Frequency of collisions with proper orientation; units mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup> (identical to <i>k</i>)",
-          "Enthalpy of reaction; units kJ mol<sup>&minus;1</sup>",
-          "Collision frequency regardless of geometry; units s<sup>&minus;1</sup> for all reactions"
+          "Fraction of particles exceeding <i>E</i><sub>a</sub>; dimensionless (no units)",
+          "Overall enthalpy change of reaction; kJ mol<sup>&minus;1</sup>",
+          "Total gas pressure of colliding reactants; kPa",
+          "Frequency of collisions with proper geometry; mol<sup>&minus;1</sup> dm<sup>3</sup> s<sup>&minus;1</sup> (same as <i>k</i>)"
         ],
-        a: 1,
-        e: "By R2.2.13, <i>A</i> takes into account the frequency of collisions with proper orientation, and because e<sup>&minus;<i>E</i><sub>a</sub>/<i>RT</i></sup> is unitless, <i>A</i> has the exact same units as <i>k</i>."
+        a: 3,
+        e: "<i>A</i> accounts for collision frequency and orientation and shares the exact units of <i>k</i>."
       },
       {
-        q: "How does adding a catalyst (assuming similar collision geometry <i>A</i>) change the linear Arrhenius plot of ln <i>k</i> against 1/<i>T</i>?",
+        q: "How does adding a catalyst change the linear plot of ln <i>k</i> vs 1/<i>T</i> (assuming <i>A</i> is similar)?",
         o: [
-          "The line becomes steeper (more negative gradient)",
-          "The line becomes shallower (less negative gradient) because <i>E</i><sub>a</sub> is smaller, so ln <i>k</i> is higher at every temperature",
-          "The gradient turns positive",
-          "The line shifts downwards with unchanged gradient"
+          "Gives a steeper negative gradient positioned lower down",
+          "Gives a shallower negative gradient (smaller <i>E</i><sub>a</sub>) positioned higher up",
+          "Changes the gradient from negative to positive",
+          "Shifts the line downwards with an identical gradient"
         ],
         a: 1,
-        e: "Since gradient = &minus;<i>E</i><sub>a</sub>/<i>R</i>, lowering <i>E</i><sub>a</sub> gives a smaller magnitude of negative slope (shallower downward line) lying higher up (larger ln <i>k</i>)."
+        e: "Smaller <i>E</i><sub>a</sub> makes &minus;<i>E</i><sub>a</sub>/<i>R</i> less steep and increases ln <i>k</i> at every temperature."
       },
       {
-        q: "On a published exam graph of ln <i>k</i> against 1/<i>T</i>, the horizontal axis runs from 2.8 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup> to 3.6 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup>, and the line crosses the drawn vertical axis at ln <i>k</i> = &minus;2.0. Does ln <i>A</i> equal &minus;2.0?",
+        q: "An exam x-axis of 1/<i>T</i> starts at 2.8 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup>, where the line crosses the left axis at ln <i>k</i> = &minus;2.0. Does ln <i>A</i> = &minus;2.0?",
         o: [
-          "Yes, the vertical axis crossing always equals ln <i>A</i>",
-          "No, ln <i>A</i> is the intercept at 1/<i>T</i> = 0; since the axis is truncated at 2.8 &times; 10<sup>&minus;3</sup> K<sup>&minus;1</sup>, you must substitute a point and the gradient into ln <i>k</i> = (&minus;<i>E</i><sub>a</sub>/<i>R</i>)(1/<i>T</i>) + ln <i>A</i>",
-          "Yes, provided temperature is in kelvin",
-          "No, the intercept equals &minus;<i>E</i><sub>a</sub>/<i>R</i>"
-        ],
-        a: 1,
-        e: "In <i>y = mx + c</i>, the intercept <i>c</i> = ln <i>A</i> occurs only at <i>x</i> = 1/<i>T</i> = 0. Reading a truncated axis at <i>x</i> = 2.8 &times; 10<sup>&minus;3</sup> is one of the most common IB HL Paper 2 errors."
-      },
-      {
-        q: "Using ln(<i>k</i><sub>1</sub>/<i>k</i><sub>2</sub>) = (<i>E</i><sub>a</sub>/<i>R</i>)(1/<i>T</i><sub>2</sub> &minus; 1/<i>T</i><sub>1</sub>), if <i>k</i> doubles when a reaction is heated from 300 K to 310 K, which expression gives <i>E</i><sub>a</sub> in J mol<sup>&minus;1</sup>?",
-        o: [
-          "8.31 &times; ln(2) / (1/300 &minus; 1/310)",
-          "8.31 &times; ln(0.5) / (1/300 &minus; 1/310)",
-          "8.31 &times; ln(2) &times; (310 &minus; 300)",
-          "ln(2) / (8.31 &times; 10)"
+          "No: ln <i>A</i> is the intercept at 1/<i>T</i> = 0, so substitute a point and gradient into ln <i>k</i> = gradient(1/<i>T</i>) + ln <i>A</i>",
+          "Yes: where the line meets the vertical axis always equals ln <i>A</i>",
+          "Yes: provided temperature was converted to kelvin before plotting",
+          "No: the intercept at 1/<i>T</i> = 0 equals &minus;<i>E</i><sub>a</sub> / <i>R</i> instead of ln <i>A</i>"
         ],
         a: 0,
-        e: "Let <i>T</i><sub>1</sub> = 300 K and <i>T</i><sub>2</sub> = 310 K, so <i>k</i><sub>1</sub>/<i>k</i><sub>2</sub> = 1/2: ln(1/2) = &minus;ln(2) = (<i>E</i><sub>a</sub>/8.31)(1/310 &minus; 1/300). Multiplying both sides by &minus;1 gives ln(2) = (<i>E</i><sub>a</sub>/8.31)(1/300 &minus; 1/310)."
+        e: "Never read a truncated vertical axis as the y-intercept; extrapolate algebraically to 1/<i>T</i> = 0."
       },
       {
-        q: "Two uncatalysed reactions have identical Arrhenius factors <i>A</i> at 298 K, but Reaction X has <i>E</i><sub>a</sub> = 45 kJ mol<sup>&minus;1</sup> and Reaction Y has <i>E</i><sub>a</sub> = 95 kJ mol<sup>&minus;1</sup>. Which statement is true?",
+        q: "If <i>k</i> doubles when heated from 300 K to 310 K, which expression gives <i>E</i><sub>a</sub> in J mol<sup>&minus;1</sup>?",
         o: [
-          "Reaction Y has the larger rate constant <i>k</i> at 298 K",
-          "Reaction X has the larger rate constant <i>k</i> at 298 K, while Reaction Y's rate constant is more sensitive to a 10 K rise in temperature",
-          "Both have the same rate constant at 298 K",
-          "Reaction X has the steeper negative gradient on ln <i>k</i> vs 1/<i>T</i>"
+          "8.31 &times; ln(0.5) / (1/300 &minus; 1/310)",
+          "8.31 &times; ln(2) &times; (310 &minus; 300)",
+          "8.31 &times; ln(2) / (1/300 &minus; 1/310)",
+          "ln(2) / (8.31 &times; 10)"
+        ],
+        a: 2,
+        e: "ln(1/2) = &minus;ln(2) = (<i>E</i><sub>a</sub>/8.31)(1/310 &minus; 1/300), which rearranges to 8.31 &times; ln(2) / (1/300 &minus; 1/310)."
+      },
+      {
+        q: "Reaction X has <i>E</i><sub>a</sub> = 45 kJ mol<sup>&minus;1</sup> and Reaction Y has <i>E</i><sub>a</sub> = 95 kJ mol<sup>&minus;1</sup> (same <i>A</i>). At 298 K:",
+        o: [
+          "Y has the larger <i>k</i> and the shallower gradient on ln <i>k</i> vs 1/<i>T</i>",
+          "X has the larger <i>k</i>, while Y has the steeper negative gradient on ln <i>k</i> vs 1/<i>T</i>",
+          "Both reactions have identical values of <i>k</i> at 298 K",
+          "X has both the larger <i>k</i> and the steeper negative gradient"
         ],
         a: 1,
-        e: "Lower <i>E</i><sub>a</sub> gives a much larger e<sup>&minus;<i>E</i><sub>a</sub>/<i>RT</i></sup> and larger <i>k</i> at 298 K, whereas higher <i>E</i><sub>a</sub> gives a steeper slope (&minus;<i>E</i><sub>a</sub>/<i>R</i>), meaning <i>k</i> changes by a larger relative factor per 10 K increase."
+        e: "Lower <i>E</i><sub>a</sub> gives faster rate (larger <i>k</i>), whereas higher <i>E</i><sub>a</sub> gives a steeper &minus;<i>E</i><sub>a</sub>/<i>R</i> gradient."
       }
     ], { title: "Quick check · H5 The Arrhenius Equation", hl: true });
   </script>
