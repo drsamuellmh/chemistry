@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S2 · Alloys &amp; Enhanced Properties (S2.4.3) · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S2</span>
+          <span class="s">Alloy</span>
+          <span class="n">S2.4.3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core · 2 of 4</span> Structure 2.4.3</p>
+          <h1>Alloys: Mixtures, Non-Directional Bonding &amp; Enhanced Properties</h1>
+          <p class="lead">Pure metals like iron, copper, and gold are often too soft for bridges, tools, or cookware. Mixing in a second element creates an <strong>alloy</strong> with disrupted cation layers that resist sliding, boosting hardness, strength, or corrosion (rusting or chemical wearing away) resistance.</p>
+          <nav class="toc" aria-label="Lesson steps">
+            <a href="#step-alloy-def">1. Why Alloys Are Mixtures</a>
+            <a href="#step-alloy-lab">2. Interactive Lattice &amp; Shear Lab</a>
+            <a href="#step-alloy-uses">3. Common Alloys &amp; Uses</a>
+            <a href="#step-qc">4. Quick Check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="step-alloy-def">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · S2.4.3 &amp; S1.1 Link</p>
+        <h2>Alloys as Physical Mixtures Held by Non-Directional Bonding</h2>
+        <p style="max-width:var(--read)">An <strong>alloy</strong> is a mixture (often a homogeneous, uniformly mixed solid solution) of a metal with one or more other metals or non-metals (such as carbon in steel). The elements are mixed physically in the molten state and cooled; they are <strong>not chemically combined</strong> in a fixed stoichiometric (whole-number chemical) ratio.</p>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>Why Mixture, Not Compound? (S1.1 Link)</h3>
+            <ul style="margin:6px 0 0 18px">
+              <li><strong>Variable composition:</strong> Brass can contain 60&ndash;70% copper and 30&ndash;40% zinc; steel can vary from 0.1% to 1.5% carbon depending on the job.</li>
+              <li><strong>No fixed chemical formula:</strong> Different elements keep their metallic character and can be separated by physical processes such as fractional melting (melting at different temperatures).</li>
+              <li><strong>Shared electron sea:</strong> Cations of the different elements sit within the same sea of delocalised valence electrons.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why Non-Directional Bonding Makes Alloys Possible</h3>
+            <p>In covalent structures, bonds point in fixed directions between specific pairs of atoms. In a metallic lattice, the electrostatic attraction between cations and delocalised electrons is <strong>non-directional</strong> (it acts equally in all directions).</p>
+            <p style="margin-top:8px">Because of this non-directional attraction, foreign atoms of a different size or charge can be introduced into the lattice without shattering the metallic bond.</p>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:18px">
+          <strong>Core Paper 2 Explanation (3 Marks):</strong> Why is an alloy harder and less malleable (harder to hammer or bend into shape) than a pure metal?
+          <ol style="margin:8px 0 0 18px">
+            <li>An alloy contains atoms (or ions) of <strong>different sizes</strong>.</li>
+            <li>These different-sized atoms <strong>distort the regular arrangement</strong> of metal cation layers.</li>
+            <li>Therefore, it is <strong>more difficult for the layers to slide over each other</strong> when a shear (sideways) force is applied.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="step-alloy-lab">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Interactive Lattice Lab</p>
+        <h2>Substitutional vs Interstitial Alloys Under Shear Force</h2>
+        <p style="max-width:var(--read)">Compare a pure metal lattice with a <strong>substitutional alloy</strong> (similar-sized foreign metal atoms replace host cations) and an <strong>interstitial alloy</strong> (small non-metal atoms such as carbon fill the interstitial gaps between host cations). Drag the sideways shear force slider to test how easily the top layers slide.</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <h3>Alloy Lattice &amp; Shear-Resistance Lab</h3>
+            <span class="badge sl">Switch lattice &amp; push slider</span>
+          </div>
+
+          <p class="muted" style="font-size:15px;margin:0 0 10px">Tip: push sideways shear force to <strong>100%</strong>, then switch between the three lattices to compare how far the top row slides.</p>
+          <div class="btn-row" id="alloy-modes" role="group" aria-label="Lattice type" style="margin-bottom:14px">
+            <button class="btn active" type="button" data-mode="pure" aria-pressed="true">Pure Metal (e.g. Pure Fe / Cu)</button>
+            <button class="btn" type="button" data-mode="sub" aria-pressed="false">Substitutional Alloy (e.g. Brass Cu/Zn)</button>
+            <button class="btn" type="button" data-mode="inter" aria-pressed="false">Interstitial Alloy (e.g. Carbon Steel Fe/C)</button>
+          </div>
+
+          <div class="ctrl-row" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+            <label for="shear-slider" style="font-weight:700;font-size:15px">Sideways shear force: <span id="shear-val">0%</span></label>
+            <input id="shear-slider" type="range" min="0" max="100" value="0" aria-valuetext="0%" style="width:min(240px,100%);accent-color:var(--blue)">
+            <button class="btn" type="button" id="shear-reset">Reset force</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="alloy-svg" viewBox="0 0 760 320" role="img" aria-label="Particle diagram comparing pure metal, substitutional alloy, and interstitial alloy under sideways shear force" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto"></svg>
+          </div>
+
+          <div class="ro-grid" style="margin-top:14px">
+            <div class="ro-card"><span class="ro-k">Lattice Type</span><span class="ro-v" id="al-type">Pure metal</span></div>
+            <div class="ro-card"><span class="ro-k">Layer Packing</span><span class="ro-v" id="al-pack">Regular rows</span></div>
+            <div class="ro-card"><span class="ro-k">Layer Slip</span><span class="ro-v" id="al-slip">Slides easily</span></div>
+            <div class="ro-card"><span class="ro-k">Hardness</span><span class="ro-v" id="al-hard">Soft / malleable</span></div>
+          </div>
+
+          <div id="alloy-detail" class="readout" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="step-alloy-uses">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · S2.4.3 Applications</p>
+        <h2>Common Alloys, Enhanced Properties &amp; Uses</h2>
+        <p style="max-width:var(--read)">Select any alloy below to inspect its components, how its properties improve over the pure base metal, and where engineers use it. Notice that alloying can also <em>lower</em> the melting point (as in solder) or prevent rusting (as in stainless steel).</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <h3>Common Alloys Explorer</h3>
+            <span class="badge sl">Select an alloy</span>
+          </div>
+
+          <div class="btn-row" id="alloy-pick" role="group" aria-label="Select common alloy" style="margin-bottom:14px">
+            <button class="btn active" type="button" data-alloy="brass" aria-pressed="true">Brass</button>
+            <button class="btn" type="button" data-alloy="bronze" aria-pressed="false">Bronze</button>
+            <button class="btn" type="button" data-alloy="steel" aria-pressed="false">Carbon Steel</button>
+            <button class="btn" type="button" data-alloy="stainless" aria-pressed="false">Stainless Steel</button>
+            <button class="btn" type="button" data-alloy="solder" aria-pressed="false">Solder</button>
+          </div>
+
+          <div id="alloy-card-box" class="readout" aria-live="polite"></div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:18px">
+          <table>
+            <thead>
+              <tr>
+                <th>Alloy</th>
+                <th>Elements Present</th>
+                <th>Key Enhanced Properties</th>
+                <th>Typical Uses</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Brass</strong></td>
+                <td>Copper (Cu) + Zinc (Zn)</td>
+                <td>Harder and stronger than pure Cu; corrosion resistant; rings clearly when struck (acoustic resonance)</td>
+                <td>Door handles, hinges, plumbing fittings, musical instruments</td>
+              </tr>
+              <tr>
+                <td><strong>Bronze</strong></td>
+                <td>Copper (Cu) + Tin (Sn)</td>
+                <td>Hard, strong, high resistance to saltwater corrosion</td>
+                <td>Medals, sculptures, bells, ship propellers and fittings</td>
+              </tr>
+              <tr>
+                <td><strong>Steel</strong></td>
+                <td>Iron (Fe) + Carbon (C) (+ Cr, V, Mo in alloy steels)</td>
+                <td>Much harder and higher tensile strength (resistance to pulling) than pure Fe</td>
+                <td>Bridges, building frames, car bodies, rails, tools</td>
+              </tr>
+              <tr>
+                <td><strong>Stainless Steel</strong></td>
+                <td>Iron (Fe) + Chromium (Cr) + Nickel (Ni) + Carbon (C)</td>
+                <td>Strong and corrosion resistant (Cr forms a thin protective Cr<sub>2</sub>O<sub>3</sub> layer)</td>
+                <td>Cutlery, surgical instruments, kitchen sinks, cookware</td>
+              </tr>
+              <tr>
+                <td><strong>Solder</strong></td>
+                <td>Tin (Sn) + Lead (Pb) (or lead-free Sn/Ag/Cu)</td>
+                <td>Lower melting point than pure Sn or Pb; conducts electricity</td>
+                <td>Joining metal components in electrical circuits and jewellery</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip" style="margin-top:16px">
+          <strong>Exam Scope Note (2025 IB Guide):</strong> You do <strong>not</strong> need to memorise exact alloy recipes. Instead, be ready to take any example given in a question (or one you know, such as brass, bronze, or stainless steel) and explain its enhanced properties using <strong>non-directional metallic bonding</strong> and <strong>disrupted cation layers</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="step-qc">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S2 Quick Check</h2>
+        <div id="qc-s2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav class="foot-nav" data-foot aria-label="Lesson navigation"></nav>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s2-alloys-and-properties.html");
+
+    const alloyModes = {
+      pure: {
+        type: "Pure metal",
+        pack: "Regular rows",
+        slip: "Slides easily",
+        hard: "Soft / malleable",
+        note: "<strong>Pure metal:</strong> All cations have the same size and sit in neat, uniform planes. A moderate sideways shear force slides the upper rows cleanly over the lower rows while the delocalised electron sea maintains attraction."
+      },
+      sub: {
+        type: "Substitutional alloy",
+        pack: "Distorted layers",
+        slip: "Resists sliding",
+        hard: "Harder & stronger",
+        note: "<strong>Substitutional alloy (e.g. brass Cu/Zn or bronze Cu/Sn):</strong> Foreign metal atoms of different atomic radius replace some host cations. The irregular packing bends the planes so layers jam under shear force."
+      },
+      inter: {
+        type: "Interstitial alloy",
+        pack: "Gaps filled by small atoms",
+        slip: "Strongly locked",
+        hard: "Very hard & strong",
+        note: "<strong>Interstitial alloy (e.g. carbon steel Fe/C):</strong> Much smaller non-metal atoms (carbon) fit into the interstitial gaps between iron cations, locking the metallic layers against sliding and increasing tensile strength."
+      }
+    };
+
+    let curAlloyMode = "pure";
+    let curShear = 0;
+
+    function drawAlloy() {
+      const m = alloyModes[curAlloyMode];
+      const f = curShear / 100;
+      const slidePx = curAlloyMode === "pure" ? f * 46 : (curAlloyMode === "sub" ? f * 10 : f * 6);
+
+      let svg = '<rect x="0" y="0" width="760" height="320" fill="#F8FAFD" rx="10"/>';
+      // Legend row at top
+      svg += '<text x="380" y="28" text-anchor="middle" font-size="11.5" fill="#44505E">Key: M\u207A = host metal cation &middot; X\u207A = foreign metal cation &middot; C = interstitial carbon atom &middot; e\u207B = delocalised electron</text>';
+      // Delocalised electron sea tint
+      svg += '<rect x="95" y="48" width="570" height="218" rx="16" fill="#E6F1FC" stroke="#B7D2EE" stroke-width="1.5"/>';
+
+      // Force arrow at top-left
+      const arrowLen = 28 + f * 58;
+      svg += '<defs><marker id="arr-sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#C2410C"/></marker></defs>';
+      if (curShear > 0) {
+        svg += '<line x1="16" y1="102" x2="' + (16 + arrowLen).toFixed(1) + '" y2="102" stroke="#C2410C" stroke-width="4" marker-end="url(#arr-sh)"/>';
+        svg += '<text x="16" y="84" font-size="12" font-weight="700" fill="#C2410C">Shear force</text>';
+      } else {
+        svg += '<text x="16" y="96" font-size="11.5" fill="#5A6573">Push slider</text>';
+        svg += '<text x="16" y="112" font-size="11.5" fill="#5A6573">to apply force</text>';
+      }
+
+      // Draw 3 rows x 8 columns of host cations
+      const cols = 8;
+      const rows = 3;
+      const startX = 148;
+      const stepX = 62;
+      const rowY = [102, 160, 218];
+
+      for (let r = 0; r < rows; r++) {
+        const rowShift = (r === 0 ? slidePx : (r === 1 ? slidePx * 0.35 : 0));
+        for (let c = 0; c < cols; c++) {
+          let cx = startX + c * stepX + rowShift;
+          let cy = rowY[r];
+          let rad = 22;
+          let fill = "#2B6CB0";
+          let stroke = "#1A4971";
+          let lbl = "M\u207A";
+
+          if (curAlloyMode === "sub") {
+            const isSub = (r === 0 && (c === 2 || c === 6)) || (r === 1 && (c === 4)) || (r === 2 && (c === 1 || c === 5));
+            if (isSub) {
+              rad = 28;
+              fill = "#D97706";
+              stroke = "#92400E";
+              lbl = "X\u207A";
+              cy += (r === 1 ? -4 : 3);
+            } else {
+              // Slight distortion near foreign atoms
+              cy += ((r + c) % 2 === 0 ? -3 : 3);
+            }
+          }
+          svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rad + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 5).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">' + lbl + '</text>';
+        }
+      }
+
+      // Interstitial small carbon atoms
+      if (curAlloyMode === "inter") {
+        const gaps = [
+          { x: startX + 31 + slidePx * 0.5, y: 132 },
+          { x: startX + 155 + slidePx * 0.5, y: 132 },
+          { x: startX + 279 + slidePx * 0.5, y: 132 },
+          { x: startX + 403 + slidePx * 0.5, y: 132 },
+          { x: startX + 93 + slidePx * 0.2, y: 192 },
+          { x: startX + 217 + slidePx * 0.2, y: 192 },
+          { x: startX + 341 + slidePx * 0.2, y: 192 }
+        ];
+        gaps.forEach(function (g) {
+          svg += '<circle cx="' + g.x.toFixed(1) + '" cy="' + g.y.toFixed(1) + '" r="10" fill="#374151" stroke="#111827" stroke-width="1.8"/>';
+          svg += '<text x="' + g.x.toFixed(1) + '" y="' + (g.y + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">C</text>';
+        });
+      }
+
+      // Delocalised electron dots placed cleanly clear of all cations
+      const ePts = [[113,66],[210,64],[334,64],[458,64],[618,64],[113,188],[638,140],[179,254],[303,254],[427,254],[551,254]];
+      ePts.forEach(function (pt) {
+        svg += '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="4.5" fill="#1D7A56"/>';
+        svg += '<text x="' + (pt[0] + 7) + '" y="' + (pt[1] + 3) + '" font-size="10" font-weight="700" fill="#1D7A56">e\u207B</text>';
+      });
+
+      // Status banner at bottom of SVG
+      let statusTxt = "Regular planes ready to slide";
+      if (curAlloyMode === "pure" && curShear >= 30) statusTxt = "Top layer slides smoothly over lower layers (malleable)";
+      else if (curAlloyMode === "sub" && curShear >= 30) statusTxt = "Larger foreign cations distort planes and jam layer sliding";
+      else if (curAlloyMode === "inter" && curShear >= 30) statusTxt = "Small interstitial C atoms wedge between layers and prevent slip";
+      else if (curAlloyMode === "sub") statusTxt = "Different-sized cations disrupt regular rows";
+      else if (curAlloyMode === "inter") statusTxt = "Small non-metal atoms sit in the spaces between cations";
+
+      svg += '<text x="380" y="294" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B2430">' + escHtml(statusTxt) + '</text>';
+
+      byId("alloy-svg").innerHTML = svg;
+      byId("al-type").textContent = m.type;
+      byId("al-pack").textContent = m.pack;
+      byId("al-slip").textContent = m.slip;
+      byId("al-hard").textContent = m.hard;
+      byId("alloy-detail").innerHTML = m.note;
+    }
+
+    document.querySelectorAll("#alloy-modes button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curAlloyMode = b.dataset.mode;
+        document.querySelectorAll("#alloy-modes button").forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        drawAlloy();
+      });
+    });
+
+    const shearSlider = byId("shear-slider");
+    shearSlider.addEventListener("input", function () {
+      curShear = Number(shearSlider.value);
+      byId("shear-val").textContent = curShear + "%";
+      shearSlider.setAttribute("aria-valuetext", curShear + "%");
+      drawAlloy();
+    });
+    byId("shear-reset").addEventListener("click", function () {
+      curShear = 0;
+      shearSlider.value = "0";
+      byId("shear-val").textContent = "0%";
+      shearSlider.setAttribute("aria-valuetext", "0%");
+      drawAlloy();
+    });
+    drawAlloy();
+
+    const ALLOY_INFO = {
+      brass: "<strong>Brass (Copper + Zinc):</strong> Substitutional alloy. Replacing some Cu atoms with slightly larger Zn atoms disrupts the regular lattice, making brass harder and more resistant to wear and corrosion than pure copper. Used in door handles, hinges, and brass musical instruments.",
+      bronze: "<strong>Bronze (Copper + Tin):</strong> Substitutional alloy. Larger tin atoms distort the copper lattice strongly, producing a hard, durable material that resists saltwater corrosion. Used in ship fittings, sculptures, and medals.",
+      steel: "<strong>Carbon Steel (Iron + Carbon, often with Cr, V, or Mo):</strong> Interstitial alloy. Small carbon atoms occupy spaces between iron cations, preventing layer sliding and giving much higher tensile strength than pure iron. Used in bridges, cars, and construction.",
+      stainless: "<strong>Stainless Steel (Iron + Chromium + Nickel + Carbon):</strong> Combines interstitial hardening from carbon with corrosion protection from chromium, which forms an invisible, self-healing chromium(III) oxide (Cr<sub>2</sub>O<sub>3</sub>) passive (unreactive protective) layer on the surface. Used in cutlery, surgical tools, and cookware.",
+      solder: "<strong>Solder (Tin + Lead, or lead-free Tin + Silver + Copper):</strong> Mixing different metal atoms disrupts regular crystal packing so the alloy melts at a lower temperature than pure tin or lead, while still conducting electricity cleanly when solidified. Used to join components on circuit boards."
+    };
+
+    function showAlloyInfo(key) {
+      byId("alloy-card-box").innerHTML = ALLOY_INFO[key];
+      document.querySelectorAll("#alloy-pick button").forEach(function (b) {
+        const act = b.dataset.alloy === key;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+    }
+    document.querySelectorAll("#alloy-pick button").forEach(function (b) {
+      b.addEventListener("click", function () { showAlloyInfo(b.dataset.alloy); });
+    });
+    showAlloyInfo("brass");
+
+    quickCheck(byId("qc-s2"), [
+      {
+        q: "Why are alloys classified as mixtures rather than chemical compounds?",
+        o: [
+          "Their components always separate into visible solid layers when the molten alloy cools.",
+          "Their components mix physically in variable ratios without fixed-ratio chemical bonding.",
+          "Their lattices contain only non-metal atoms held together by weak dispersion forces.",
+          "Their delocalised electrons become locked into directional covalent bonds upon cooling."
+        ],
+        a: 1,
+        e: "Alloys have variable composition (for example, different percentages of carbon in steel) and are physical mixtures sharing a metallic electron sea rather than fixed-ratio compounds."
+      },
+      {
+        q: "Which feature of metallic bonding makes it possible to form alloys from different elements?",
+        o: [
+          "The strict 109.5&deg; tetrahedral bond angles between adjacent metal atoms.",
+          "The permanent dipole&ndash;dipole attractions between neutral metal molecules.",
+          "The complete transfer of valence electrons to form isolated gaseous anions.",
+          "The non-directional electrostatic attraction between cations and delocalised electrons."
+        ],
+        a: 3,
+        e: "Because metallic bonding is non-directional, cations of different elements and sizes can still be held together by the shared sea of delocalised electrons."
+      },
+      {
+        q: "Why is bronze (copper + tin) significantly harder than pure copper?",
+        o: [
+          "Different-sized tin atoms distort the regular copper layers, making layer sliding harder.",
+          "Tin reacts with copper to form a giant covalent network with zero delocalised electrons.",
+          "Tin forms directional covalent bonds with copper that prevent electron movement.",
+          "Tin supplies extra delocalised electrons without changing the regular lattice geometry."
+        ],
+        a: 0,
+        e: "Introducing larger tin atoms disrupts the regular planes of copper cations, increasing resistance to layer sliding under shear force."
+      },
+      {
+        q: "In carbon steel, small carbon atoms fit into the spaces between iron cations. What type of alloy is carbon steel?",
+        o: [
+          "A substitutional alloy",
+          "A condensation copolymer",
+          "An interstitial alloy",
+          "An ionic lattice alloy"
+        ],
+        a: 2,
+        e: "Carbon atoms have a much smaller atomic radius than iron atoms, so they occupy interstitial spaces between the iron cations rather than replacing iron atoms."
+      },
+      {
+        q: "Which statement best explains why stainless steel resists rusting far better than plain carbon steel?",
+        o: [
+          "Stainless steel contains no iron atoms, so rusting reactions cannot occur at all.",
+          "Nickel removes all delocalised electrons from the surface so oxidation stops.",
+          "Chromium raises the melting point of iron above the temperature needed for rusting.",
+          "Chromium forms a thin protective oxide layer that blocks oxygen and water from iron."
+        ],
+        a: 3,
+        e: "Chromium (typically &ge;10.5% in stainless steel) reacts with oxygen in air to form a dense, self-healing passive (unreactive protective) layer of Cr<sub>2</sub>O<sub>3</sub>."
+      },
+      {
+        q: "Solder is an alloy used to join wires on electrical circuit boards. Which pair of properties makes solder well suited for this job?",
+        o: [
+          "Lower melting point than its pure component metals and good electrical conductivity",
+          "Higher melting point than copper and very high tensile strength under tension",
+          "Extremely high melting point (above 2000 &deg;C) and zero electrical conductivity",
+          "Lower melting point than copper and electrical insulation to prevent short circuits"
+        ],
+        a: 0,
+        e: "Disrupted crystal packing lowers solder's melting point so it melts safely without damaging circuit components, while its delocalised electrons maintain electrical conductivity."
+      },
+      {
+        q: "Brass is made by mixing copper (&chi; = 1.9) and zinc (&chi; = 1.6). Does brass still conduct electricity?",
+        o: [
+          "No, because mixing two metals cancels out their delocalised valence electrons.",
+          "No, because &Delta;&chi; = 0.3 places brass inside the non-conducting covalent zone.",
+          "Yes, because delocalised electrons remain free to move through the metallic lattice.",
+          "Only when molten, because solid alloys contain immobile cations and ionic bonds."
+        ],
+        a: 2,
+        e: "Alloys retain a sea of delocalised electrons, so they remain good electrical conductors (though slightly lower than the pure host metal due to extra electron scattering)."
+      },
+      {
+        q: "According to the 2025 IB Chemistry syllabus for S2.4.3, what are students expected to do regarding specific alloy examples?",
+        o: [
+          "Memorise the exact percentage composition by mass of twenty industrial alloys.",
+          "Explain enhanced alloy properties using non-directional bonding; recipes are not memorised.",
+          "Draw three-dimensional crystal unit cells for brass, bronze, and stainless steel.",
+          "Calculate the exact melting point depression of binary alloys using Raoult's law."
+        ],
+        a: 1,
+        e: "The guide states that common examples such as bronze, brass, and stainless steel illustrate the concept, but specific examples of alloys do not have to be memorised."
+      }
+    ], { title: "S2 Quick Check · Alloys & Properties" });
+  </script>
+</body>
+</html>

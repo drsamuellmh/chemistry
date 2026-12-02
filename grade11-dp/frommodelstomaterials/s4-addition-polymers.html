@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · Addition Polymerisation (S2.4.5) · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s">C=C</span>
+          <span class="n">S2.4.5</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core · 4 of 4</span> Structure 2.4.5</p>
+          <h1>Addition Polymerisation &amp; Deducing Repeat Units</h1>
+          <p class="lead">Alkene monomers carry a reactive C=C double bond. When the &pi;-bond opens, thousands of monomers link end-to-end (head-to-tail) into a long polymer chain as the <strong>only product</strong>. Master both forward drawing (monomer &rarr; repeat unit) and reverse deduction (polymer &rarr; monomer).</p>
+          <nav class="toc" aria-label="Lesson steps">
+            <a href="#step-add-mech">1. Opening C=C &amp; Atom Economy</a>
+            <a href="#step-add-lab">2. Interactive Monomer &harr; Repeat Unit Lab</a>
+            <a href="#step-add-rev">3. Reverse Deduction &amp; Exam Traps</a>
+            <a href="#step-qc">4. Quick Check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="step-add-mech">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · S2.4.5 &amp; R2.1.5 Link</p>
+        <h2>How Addition Polymerisation Works</h2>
+        <p style="max-width:var(--read)"><strong>Addition polymerisation</strong> is the reaction in which many unsaturated monomers containing at least one <strong>C=C double bond</strong> join together to form a long-chain polymer as the <strong>only product</strong>. No small molecule is lost.</p>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>What Happens to the Bonds?</h3>
+            <ul style="margin:6px 0 0 18px">
+              <li>The weaker <strong>&pi;-bond</strong> (the second bond in C=C) breaks.</li>
+              <li>The strong &sigma;-bond stays intact, leaving two half-filled bonding positions on the carbons.</li>
+              <li>Adjacent monomers link together via new strong <strong>C&minus;C single bonds</strong>.</li>
+              <li>For monoalkene monomers (one C=C per monomer), the resulting polymer backbone is completely <strong>saturated</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why Is Atom Economy 100%? (R2.1.5 Link)</h3>
+            <p>Atom economy is defined as <code>(molar mass of desired product / total molar mass of all reactants) &times; 100%</code>.</p>
+            <p style="margin-top:8px">Because addition polymerisation produces <strong>only one product</strong> (every atom from every monomer ends up in the polymer chain), its theoretical atom economy is always <strong>100%</strong> with zero chemical by-product waste.</p>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:18px">
+          <strong>The H-Shape Method (Guaranteed Full Marks on Paper 2):</strong>
+          <ol style="margin:8px 0 0 18px">
+            <li>Redraw the alkene monomer in an <strong>H-shape</strong>: put the <code>C=C</code> horizontally in the middle and point all four attached groups strictly <strong>straight up and straight down</strong>.</li>
+            <li>Change <code>C=C</code> to <code>C&minus;C</code>.</li>
+            <li>Draw <strong>trailing continuation bonds</strong> (short bond lines sticking out past the brackets) extending left and right from the two backbone carbons, with a subscript <em>n</em> at the bottom right.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="step-add-lab">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Interactive Polymer Builder</p>
+        <h2>Monomer &harr; Repeat Unit Workbench</h2>
+        <p style="max-width:var(--read)">Pick any of the seven IB-standard monomers below, and toggle between <strong>Forward (Monomer &rarr; Repeat Unit)</strong> and <strong>Reverse (Polymer Section &rarr; Monomer)</strong>. Notice that in every monoalkene addition polymer, the repeat unit has <strong>exactly 2 carbon atoms in the main chain</strong>.</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <h3>Addition Polymerisation Workbench</h3>
+            <span class="badge sl">Forward &amp; Reverse modes</span>
+          </div>
+
+          <div class="btn-row" id="add-dir" role="group" aria-label="Reaction direction" style="margin-bottom:12px">
+            <button class="btn active" type="button" data-dir="fwd" aria-pressed="true">Forward: Monomer &rarr; Repeat Unit</button>
+            <button class="btn" type="button" data-dir="rev" aria-pressed="false">Reverse: Polymer Section &rarr; Monomer</button>
+          </div>
+
+          <div class="btn-row" id="add-mono" role="group" aria-label="Select monomer example" style="margin-bottom:14px">
+            <button class="btn active" type="button" data-mono="ethene" aria-pressed="true">Ethene</button>
+            <button class="btn" type="button" data-mono="chloroethene" aria-pressed="false">Chloroethene (PVC)</button>
+            <button class="btn" type="button" data-mono="propene" aria-pressed="false">Propene</button>
+            <button class="btn" type="button" data-mono="tfe" aria-pressed="false">Tetrafluoroethene (PTFE)</button>
+            <button class="btn" type="button" data-mono="ethenol" aria-pressed="false">Ethenol</button>
+            <button class="btn" type="button" data-mono="propenoic" aria-pressed="false">Prop-2-enoic acid</button>
+            <button class="btn" type="button" data-mono="enediol" aria-pressed="false">Ethene-1,2-diol</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="add-svg" viewBox="0 0 760 270" role="img" aria-label="Displayed structural equation for addition polymerisation or reverse monomer deduction" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto"></svg>
+          </div>
+
+          <div class="ro-grid" style="margin-top:14px">
+            <div class="ro-card"><span class="ro-k">Monomer Name</span><span class="ro-v" id="ad-mname">Ethene</span></div>
+            <div class="ro-card"><span class="ro-k">Polymer Name</span><span class="ro-v" id="ad-pname">Poly(ethene)</span></div>
+            <div class="ro-card"><span class="ro-k">Main-Chain Carbons</span><span class="ro-v" id="ad-cc">2 per repeat unit</span></div>
+            <div class="ro-card"><span class="ro-k">Atom Economy</span><span class="ro-v">100%</span></div>
+          </div>
+
+          <div id="add-detail" class="readout" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="step-add-rev">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · Paper 2 Exam Mastery</p>
+        <h2>Deducing Monomers from Polymer Sections &amp; Common Traps</h2>
+        <p style="max-width:var(--read)">In IB exams, you do not have to memorise monomer structures. Either the monomer is given and you draw the repeat unit, or a <strong>section of the polymer chain</strong> (typically 2 or 3 repeat units long) is given and you deduce the monomer.</p>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="callout warn">
+            <strong>Three Classic Paper 2 Mistakes to Avoid</strong>
+            <ul style="margin:6px 0 0 18px">
+              <li><strong>Trap 1 &middot; Putting side groups in the main chain:</strong> For propene (CH<sub>3</sub>CH=CH<sub>2</sub>), only the two carbons in the C=C double bond open up to link the chain; the &minus;CH<sub>3</sub> carbon is already saturated (four single bonds) and cannot join the next monomer, so it hangs <em>off</em> the side of the 2-carbon repeat unit. Never draw a 3-carbon horizontal backbone.</li>
+              <li><strong>Trap 2 &middot; Forgetting the trailing continuation bonds:</strong> A repeat unit inside square brackets <em>must</em> have single-bond lines extending through both brackets to show the chain continues.</li>
+              <li><strong>Trap 3 &middot; Confusing repeat unit with monomer:</strong> The structure inside square brackets is the <strong>repeat unit</strong> (C&minus;C single bond). The <strong>monomer</strong> has no brackets and restores the <strong>C=C double bond</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>3-Step Reverse Deduction Checklist</h3>
+            <ol style="margin:6px 0 0 18px">
+              <li>Scan along the carbon backbone and bracket the smallest <strong>2-carbon repeating block</strong>.</li>
+              <li>Copy that 2-carbon unit with its four attached side groups exactly as positioned.</li>
+              <li>Remove the trailing continuation bonds and brackets, and restore the <strong>C=C double bond</strong> between the two backbone carbons.</li>
+            </ol>
+          </div>
+        </div>
+
+        <details class="reveal" style="margin-top:16px">
+          <summary>Check Yourself: Three Worked Reverse-Deduction Examples</summary>
+          <div class="reveal-body">
+            <ul style="margin:6px 0 0 18px">
+              <li><strong>Chain section:</strong> <code>&minus;CH(OH)&minus;CH<sub>2</sub>&minus;CH(OH)&minus;CH<sub>2</sub>&minus;</code> &rarr; 2-carbon repeat unit is <code>&minus;[CH(OH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;</code> &rarr; monomer is <strong>ethenol</strong> (<code>CH(OH)=CH<sub>2</sub></code>), giving poly(ethenol). <em>Note: in IB reverse-deduction questions you deduce ethenol directly; industrially, poly(ethenol) is made by hydrolysing poly(ethenyl ethanoate) because free ethenol tautomerises to ethanal.</em></li>
+              <li><strong>Chain section:</strong> <code>&minus;CH(COOH)&minus;CH<sub>2</sub>&minus;CH(COOH)&minus;CH<sub>2</sub>&minus;</code> &rarr; 2-carbon repeat unit is <code>&minus;[CH(COOH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;</code> &rarr; monomer is <strong>prop-2-enoic acid</strong> (<code>CH(COOH)=CH<sub>2</sub></code>, equally written <code>CH<sub>2</sub>=CHCOOH</code>).</li>
+              <li><strong>Chain section:</strong> <code>&minus;CH(OH)&minus;CH(OH)&minus;CH(OH)&minus;CH(OH)&minus;</code> &rarr; 2-carbon repeat unit is <code>&minus;[CH(OH)&minus;CH(OH)]<sub><em>n</em></sub>&minus;</code> &rarr; monomer is <strong>ethene-1,2-diol</strong> (<code>CH(OH)=CH(OH)</code>).</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="callout tip" style="margin-top:18px">
+          <strong>SL Core Complete.</strong> If you are taking <strong>Standard Level (SL)</strong>, finishing the Quick Check in Step 4 completes all of Structure 2.4 (S2.4.1&ndash;S2.4.5). If you are taking <strong>Higher Level (HL)</strong>, continue to <strong>H1: Condensation Polymers (S2.4.6)</strong> next.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="step-qc">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S4 Quick Check</h2>
+        <div id="qc-s4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav class="foot-nav" data-foot aria-label="Lesson navigation"></nav>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-addition-polymers.html");
+
+    const MONOMERS = {
+      ethene: {
+        mname: "Ethene", pname: "Poly(ethene)", tl: "H", bl: "H", tr: "H", br: "H",
+        note: "<strong>Ethene &rarr; Poly(ethene):</strong> All four substituents (attached side groups) are H atoms. Opening the C=C &pi;-bond gives the repeat unit &minus;[CH<sub>2</sub>&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;."
+      },
+      chloroethene: {
+        mname: "Chloroethene", pname: "Poly(chloroethene) (PVC)", tl: "H", bl: "H", tr: "Cl", br: "H",
+        note: "<strong>Chloroethene &rarr; PVC:</strong> One H is replaced by Cl. Keep Cl pointing straight up or down on the H-shape so the repeat unit &minus;[CH<sub>2</sub>&minus;CHCl]<sub><em>n</em></sub>&minus; remains strictly 2 carbons long."
+      },
+      propene: {
+        mname: "Propene", pname: "Poly(propene)", tl: "CH\u2083", bl: "H", tr: "H", br: "H",
+        note: "<strong>Propene &rarr; Poly(propene):</strong> Common exam trap: the &minus;CH<sub>3</sub> group hangs off the side of the 2-carbon repeat unit &minus;[CH(CH<sub>3</sub>)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;; it never enters the main chain."
+      },
+      tfe: {
+        mname: "Tetrafluoroethene", pname: "Poly(tetrafluoroethene) (PTFE)", tl: "F", bl: "F", tr: "F", br: "F",
+        note: "<strong>Tetrafluoroethene &rarr; PTFE (Teflon):</strong> Strong C&minus;F bonds make PTFE exceptionally unreactive and non-stick, with repeat unit &minus;[CF<sub>2</sub>&minus;CF<sub>2</sub>]<sub><em>n</em></sub>&minus;."
+      },
+      ethenol: {
+        mname: "Ethenol", pname: "Poly(ethenol)", tl: "OH", bl: "H", tr: "H", br: "H",
+        note: "<strong>Ethenol &rarr; Poly(ethenol):</strong> Deduce the 2-carbon repeat unit &minus;[CH(OH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus; and restore the C=C bond to get CH(OH)=CH<sub>2</sub> (free ethenol tautomerises in practice, so PVA is made industrially via poly(ethenyl ethanoate))."
+      },
+      propenoic: {
+        mname: "Prop-2-enoic acid", pname: "Poly(prop-2-enoic acid)", tl: "COOH", bl: "H", tr: "H", br: "H",
+        note: "<strong>Prop-2-enoic acid:</strong> Even when a large &minus;COOH group is attached, the main-chain repeat unit is still strictly 2 carbons: &minus;[CH(COOH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;."
+      },
+      enediol: {
+        mname: "Ethene-1,2-diol", pname: "Poly(ethene-1,2-diol)", tl: "OH", bl: "H", tr: "OH", br: "H",
+        note: "<strong>Ethene-1,2-diol:</strong> Each of the two backbone carbons carries one &minus;OH group and one &minus;H atom, giving repeat unit &minus;[CH(OH)&minus;CH(OH)]<sub><em>n</em></sub>&minus;."
+      }
+    };
+
+    let addDir = "fwd";
+    let addMono = "ethene";
+
+    function groupColor(g) {
+      if (g === "Cl") return "#1D7A56";
+      if (g === "F") return "#0E7490";
+      if (g === "OH" || g === "COOH") return "#B83B5E";
+      if (g.indexOf("CH") === 0) return "#9C5B00";
+      return "#44505E";
+    }
+
+    function drawUnit(x1, x2, y, isDouble, m, withBrackets, showN) {
+      let s = "";
+      // Top and bottom vertical bonds
+      s += '<line x1="' + x1 + '" y1="' + (y - 16) + '" x2="' + x1 + '" y2="' + (y - 52) + '" stroke="#1B2430" stroke-width="2.4"/>';
+      s += '<line x1="' + x1 + '" y1="' + (y + 16) + '" x2="' + x1 + '" y2="' + (y + 52) + '" stroke="#1B2430" stroke-width="2.4"/>';
+      s += '<line x1="' + x2 + '" y1="' + (y - 16) + '" x2="' + x2 + '" y2="' + (y - 52) + '" stroke="#1B2430" stroke-width="2.4"/>';
+      s += '<line x1="' + x2 + '" y1="' + (y + 16) + '" x2="' + x2 + '" y2="' + (y + 52) + '" stroke="#1B2430" stroke-width="2.4"/>';
+
+      // C=C or C-C bond
+      if (isDouble) {
+        s += '<line x1="' + (x1 + 14) + '" y1="' + (y - 4) + '" x2="' + (x2 - 14) + '" y2="' + (y - 4) + '" stroke="#B83B5E" stroke-width="3"/>';
+        s += '<line x1="' + (x1 + 14) + '" y1="' + (y + 4) + '" x2="' + (x2 - 14) + '" y2="' + (y + 4) + '" stroke="#1B2430" stroke-width="3"/>';
+      } else {
+        s += '<line x1="' + (x1 + 14) + '" y1="' + y + '" x2="' + (x2 - 14) + '" y2="' + y + '" stroke="#1F5A96" stroke-width="3.2"/>';
+      }
+
+      // Trailing continuation bonds & square brackets
+      if (withBrackets) {
+        s += '<line x1="' + (x1 - 44) + '" y1="' + y + '" x2="' + (x1 - 14) + '" y2="' + y + '" stroke="#1F5A96" stroke-width="3.2"/>';
+        s += '<line x1="' + (x2 + 14) + '" y1="' + y + '" x2="' + (x2 + 44) + '" y2="' + y + '" stroke="#1F5A96" stroke-width="3.2"/>';
+        const bxL = x1 - 30, bxR = x2 + 30;
+        s += '<path d="M ' + (bxL + 10) + ' ' + (y - 76) + ' L ' + bxL + ' ' + (y - 76) + ' L ' + bxL + ' ' + (y + 76) + ' L ' + (bxL + 10) + ' ' + (y + 76) + '" fill="none" stroke="#1B2430" stroke-width="2.6"/>';
+        s += '<path d="M ' + (bxR - 10) + ' ' + (y - 76) + ' L ' + bxR + ' ' + (y - 76) + ' L ' + bxR + ' ' + (y + 76) + ' L ' + (bxR - 10) + ' ' + (y + 76) + '" fill="none" stroke="#1B2430" stroke-width="2.6"/>';
+        if (showN) {
+          s += '<text x="' + (bxR + 10) + '" y="' + (y + 82) + '" font-size="16" font-style="italic" font-weight="700" fill="#1B2430">n</text>';
+        }
+      }
+
+      // Carbon atoms
+      s += '<text x="' + x1 + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#1B2430">C</text>';
+      s += '<text x="' + x2 + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#1B2430">C</text>';
+
+      // Substituents
+      s += '<text x="' + x1 + '" y="' + (y - 59) + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + groupColor(m.tl) + '">' + escHtml(m.tl) + '</text>';
+      s += '<text x="' + x1 + '" y="' + (y + 70) + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + groupColor(m.bl) + '">' + escHtml(m.bl) + '</text>';
+      s += '<text x="' + x2 + '" y="' + (y - 59) + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + groupColor(m.tr) + '">' + escHtml(m.tr) + '</text>';
+      s += '<text x="' + x2 + '" y="' + (y + 70) + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + groupColor(m.br) + '">' + escHtml(m.br) + '</text>';
+      return s;
+    }
+
+    function renderAddition() {
+      const m = MONOMERS[addMono];
+      let svg = '<rect x="0" y="0" width="760" height="270" fill="#FFFFFF" rx="10"/>';
+      svg += '<defs>' +
+        '<marker id="arr-add" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1F5A96"/></marker>' +
+        '<marker id="arr-add-rev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#B83B5E"/></marker>' +
+        '</defs>';
+
+      if (addDir === "fwd") {
+        // Monomer on left -> Repeat unit on right
+        svg += '<text x="190" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B83B5E">Monomer (H-shape)</text>';
+        svg += '<text x="108" y="146" text-anchor="middle" font-size="22" font-style="italic" font-weight="700" fill="#1B2430">n</text>';
+        svg += drawUnit(155, 235, 140, true, m, false, false);
+
+        svg += '<line x1="305" y1="140" x2="425" y2="140" stroke="#1F5A96" stroke-width="3" marker-end="url(#arr-add)"/>';
+        svg += '<text x="365" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1F5A96">Open &pi;-bond</text>';
+        svg += '<text x="365" y="160" text-anchor="middle" font-size="11.5" fill="#5A6573">Addition polymerisation</text>';
+
+        svg += '<text x="560" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F5A96">Repeat Unit (only product)</text>';
+        svg += drawUnit(515, 595, 140, false, m, true, true);
+      } else {
+        // Reverse: 2-unit polymer section on left -> Monomer on right
+        svg += '<text x="200" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F5A96">Polymer Chain Section (2 repeat units)</text>';
+        // Highlight first repeat unit box
+        svg += '<rect x="78" y="58" width="128" height="162" rx="8" fill="#EAF2FB" stroke="#1F5A96" stroke-width="1.6" stroke-dasharray="5 3"/>';
+        svg += '<text x="142" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#1F5A96">1 repeat unit (2 C)</text>';
+        svg += '<line x1="56" y1="140" x2="94" y2="140" stroke="#1F5A96" stroke-width="3"/>';
+        svg += '<line x1="186" y1="140" x2="224" y2="140" stroke="#1F5A96" stroke-width="3"/>';
+        svg += '<line x1="316" y1="140" x2="354" y2="140" stroke="#1F5A96" stroke-width="3"/>';
+        svg += drawUnit(108, 174, 140, false, m, false, false);
+        svg += drawUnit(238, 304, 140, false, m, false, false);
+
+        svg += '<line x1="380" y1="140" x2="498" y2="140" stroke="#B83B5E" stroke-width="3" marker-end="url(#arr-add-rev)"/>';
+        svg += '<text x="439" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#B83B5E">Restore C=C</text>';
+        svg += '<text x="439" y="160" text-anchor="middle" font-size="11.5" fill="#5A6573">2-carbon unit &rarr; monomer</text>';
+
+        svg += '<text x="615" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B83B5E">Deduced Monomer</text>';
+        svg += drawUnit(575, 655, 140, true, m, false, false);
+      }
+
+      svg += '<text x="380" y="252" text-anchor="middle" font-size="12" fill="#5A6573">Notice: all 4 side groups stay attached to the same two backbone carbons</text>';
+      byId("add-svg").innerHTML = svg;
+      byId("ad-mname").textContent = m.mname;
+      byId("ad-pname").textContent = m.pname;
+      byId("ad-cc").textContent = "2 per repeat unit";
+      byId("add-detail").innerHTML = m.note;
+    }
+
+    document.querySelectorAll("#add-dir button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        addDir = b.dataset.dir;
+        document.querySelectorAll("#add-dir button").forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        renderAddition();
+      });
+    });
+
+    document.querySelectorAll("#add-mono button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        addMono = b.dataset.mono;
+        document.querySelectorAll("#add-mono button").forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        renderAddition();
+      });
+    });
+
+    renderAddition();
+
+    quickCheck(byId("qc-s4"), [
+      {
+        q: "Which functional group must a monomer contain in order to undergo addition polymerisation?",
+        o: [
+          "A carbon&ndash;carbon double bond (C=C)",
+          "Two carboxylic acid groups (&minus;COOH)",
+          "An alcohol group (&minus;OH) and an amine (&minus;NH<sub>2</sub>)",
+          "An ester linkage (&minus;COO&minus;) inside the chain"
+        ],
+        a: 0,
+        e: "Addition polymerisation requires an unsaturated monomer with at least one C=C double bond whose &pi;-bond can open to link monomers together."
+      },
+      {
+        q: "Why is the atom economy of any addition polymerisation reaction 100%?",
+        o: [
+          "Water is eliminated in equal moles to the alkene monomer reacted.",
+          "Every monomer molecule reacts completely with zero unreacted alkene left.",
+          "No thermal energy is lost to the surroundings during the exothermic reaction.",
+          "The polymer is the only product, so no atoms are lost as by-products."
+        ],
+        a: 3,
+        e: "With zero chemical by-products formed, the mass of desired product equals the total mass of reactants, giving 100% atom economy."
+      },
+      {
+        q: "How many carbon atoms form the main backbone inside ONE repeat unit of poly(propene), made from CH<sub>3</sub>CH=CH<sub>2</sub>?",
+        o: [
+          "1 carbon atom",
+          "2 carbon atoms",
+          "3 carbon atoms",
+          "6 carbon atoms"
+        ],
+        a: 1,
+        e: "Only the two carbons of the C=C double bond enter the main chain; the methyl (&minus;CH<sub>3</sub>) group hangs off the side as a substituent (attached side group)."
+      },
+      {
+        q: "What happens to the C=C bond of chloroethene when it forms poly(chloroethene) (PVC)?",
+        o: [
+          "Both the &sigma;-bond and the &pi;-bond break completely, leaving isolated carbons.",
+          "The C=C double bond becomes a C&equiv;C triple bond as HCl gas is released.",
+          "The &pi;-bond breaks and monomers link together through new C&minus;C single bonds.",
+          "The C&minus;Cl bond breaks first so chlorine gas is released as a by-product."
+        ],
+        a: 2,
+        e: "In addition polymerisation of alkenes, the &pi;-bond breaks and forms new C&minus;C single bonds between adjacent monomers."
+      },
+      {
+        q: "A section of an addition polymer has the structure &minus;CH(OH)&minus;CH<sub>2</sub>&minus;CH(OH)&minus;CH<sub>2</sub>&minus;. What is its monomer?",
+        o: [
+          "Ethane-1,2-diol, HOCH<sub>2</sub>CH<sub>2</sub>OH",
+          "Ethanol, CH<sub>3</sub>CH<sub>2</sub>OH",
+          "Ethenol, CH(OH)=CH<sub>2</sub>",
+          "Ethene-1,2-diol, CH(OH)=CH(OH)"
+        ],
+        a: 2,
+        e: "Isolating the 2-carbon repeating unit &minus;[CH(OH)&minus;CH<sub>2</sub>]&minus; and restoring the C=C double bond gives CH(OH)=CH<sub>2</sub> (ethenol)."
+      },
+      {
+        q: "A section of an addition polymer has the structure &minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;. What is the formula of its monomer?",
+        o: [
+          "CF<sub>2</sub>=CF<sub>2</sub>",
+          "CF<sub>4</sub>",
+          "CHF=CHF",
+          "CF<sub>3</sub>&minus;CF<sub>3</sub>"
+        ],
+        a: 0,
+        e: "The 2-carbon repeat unit is &minus;[CF<sub>2</sub>&minus;CF<sub>2</sub>]&minus;, so restoring the double bond yields tetrafluoroethene, CF<sub>2</sub>=CF<sub>2</sub>."
+      },
+      {
+        q: "A polymer chain contains the repeating sequence &minus;CH(COOH)&minus;CH<sub>2</sub>&minus;CH(COOH)&minus;CH<sub>2</sub>&minus;. Which monomer produced this addition polymer?",
+        o: [
+          "Ethanoic acid, CH<sub>3</sub>COOH",
+          "Ethanedioic acid, HOOCCOOH",
+          "But-2-ene, CH<sub>3</sub>CH=CHCH<sub>3</sub>",
+          "Prop-2-enoic acid, CH<sub>2</sub>=CHCOOH"
+        ],
+        a: 3,
+        e: "Taking the 2-carbon backbone unit &minus;[CH(COOH)&minus;CH<sub>2</sub>]&minus; and inserting a C=C double bond gives CH<sub>2</sub>=CHCOOH (prop-2-enoic acid)."
+      },
+      {
+        q: "When drawing the repeat unit of an addition polymer on IB Paper 2, which notation error commonly loses a mark?",
+        o: [
+          "Drawing the alkene monomer in an H-shape before opening the double bond.",
+          "Omitting the trailing continuation bonds extending through both square brackets.",
+          "Writing a subscript <em>n</em> outside the bottom-right corner of the square brackets.",
+          "Pointing side groups such as &minus;Cl or &minus;CH<sub>3</sub> straight up or down from the chain."
+        ],
+        a: 1,
+        e: "Without trailing continuation bonds extending out through both square brackets, the drawing does not represent a repeating unit connected to the rest of the polymer chain."
+      }
+    ], { title: "S4 Quick Check · Addition Polymerisation" });
+  </script>
+</body>
+</html>
