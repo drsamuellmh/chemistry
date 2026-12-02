@@ -72,7 +72,10 @@
             <button class="btn" type="button" data-den="hcl" aria-pressed="false">HCl</button>
             <button class="btn" type="button" data-den="co2" aria-pressed="false">CO<sub>2</sub></button>
           </div>
-          <div class="readout" id="den-readout" aria-live="polite" style="margin-top:14px"></div>
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="den-svg" viewBox="0 0 860 118" style="width:100%;min-width:600px;display:block" role="img" aria-label="Bonding continuum scale from delta EN 0 to 4"></svg>
+          </div>
+          <div class="readout" id="den-readout" aria-live="polite" style="margin-top:12px"></div>
         </div>
       </div>
     </section>
@@ -140,7 +143,7 @@
               <text x="639" y="188" text-anchor="middle" font-size="12" fill="#374252">Shared electron pairs hold N and O together (overall 1&minus;)</text>
             </svg>
           </div>
-          <p style="margin:10px 0 0"><strong>Markscheme wording:</strong> <em>Covalent bonds</em> act <strong>within</strong> the polyatomic ion (between N and O atoms), while <em>ionic bonds</em> (electrostatic attractions) act <strong>between</strong> the oppositely charged Na<sup>+</sup> cations and NO<sub>3</sub><sup>&minus;</sup> anions.</p>
+          <p style="margin:10px 0 0"><strong>Markscheme wording:</strong> <em>Covalent bonds</em> act <strong>within</strong> the polyatomic ion (between N and O atoms), while <em>ionic bonds</em> (electrostatic attractions) act <strong>between</strong> the oppositely charged Na<sup>+</sup> cations and NO<sub>3</sub><sup>&minus;</sup> anions. <em>Preview (S2.2):</em> in reality, all three N&ndash;O bonds in NO<sub>3</sub><sup>&minus;</sup> are equal in length and strength due to resonance delocalisation.</p>
         </div>
       </div>
     </section>
@@ -221,14 +224,15 @@
     mountChrome("s2-binary-and-polyatomic-formulas.html");
 
     const DEN_DATA = {
-      nacl: { pair: "Na (0.9) and Cl (3.2)", diff: "2.3", verdict: "Ionic (\u0394EN \u2265 1.8)", note: "Large electronegativity difference leads to electron transfer from Na to Cl, forming Na⁺ and Cl⁻ ions." },
-      mgo:  { pair: "Mg (1.3) and O (3.4)",  diff: "2.1", verdict: "Ionic (\u0394EN \u2265 1.8)", note: "\u0394EN = 2.1 exceeds 1.8, matching MgO's giant ionic lattice and very high melting point (2852 °C)." },
-      mgf2: { pair: "Mg (1.3) and F (4.0)",  diff: "2.7", verdict: "Strongly ionic (\u0394EN \u2265 1.8)", note: "Fluorine has the highest Pauling electronegativity (4.0), giving MgF₂ high ionic character." },
-      al2o3:{ pair: "Al (1.6) and O (3.4)",  diff: "1.8", verdict: "Boundary / ionic with covalent character (\u0394EN = 1.8)", note: "Right on the 1.8 guideline. Al₂O₃ behaves as a high-melting ionic oxide with partial covalent character (explored in S2.4)." },
-      hcl:  { pair: "H (2.2) and Cl (3.2)",  diff: "1.0", verdict: "Polar covalent (\u0394EN < 1.8)", note: "Two non-metals share a pair of electrons unequally; HCl(g) consists of discrete polar molecules, not an ionic lattice." },
-      co2:  { pair: "C (2.6) and O (3.4)",   diff: "0.8", verdict: "Polar covalent bonds (\u0394EN < 1.8)", note: "Well below 1.8. CO₂ is a simple molecular covalent compound (and symmetrical overall, so the molecule is non-polar)." }
+      nacl: { label: "NaCl",   val: 2.3, pair: "Na (0.9) and Cl (3.2)", diff: "2.3", verdict: "Ionic (\u0394EN \u2265 1.8)", note: "Large electronegativity difference leads to electron transfer from Na to Cl, forming Na⁺ and Cl⁻ ions." },
+      mgo:  { label: "MgO",    val: 2.1, pair: "Mg (1.3) and O (3.4)",  diff: "2.1", verdict: "Ionic (\u0394EN \u2265 1.8)", note: "\u0394EN = 2.1 exceeds 1.8, matching MgO's giant ionic lattice and very high melting point (2852 °C)." },
+      mgf2: { label: "MgF\u2082", val: 2.7, pair: "Mg (1.3) and F (4.0)",  diff: "2.7", verdict: "Strongly ionic (\u0394EN \u2265 1.8)", note: "Fluorine has the highest Pauling electronegativity (4.0), giving MgF₂ high ionic character." },
+      al2o3:{ label: "Al\u2082O\u2083", val: 1.8, pair: "Al (1.6) and O (3.4)",  diff: "1.8", verdict: "Boundary / ionic with covalent character (\u0394EN = 1.8)", note: "Right on the 1.8 guideline. Al₂O₃ behaves as a high-melting ionic oxide with partial covalent character (explored in S2.4)." },
+      hcl:  { label: "HCl",    val: 1.0, pair: "H (2.2) and Cl (3.2)",  diff: "1.0", verdict: "Polar covalent (\u0394EN < 1.8)", note: "Two non-metals share a pair of electrons unequally; HCl(g) consists of discrete polar molecules, not an ionic lattice." },
+      co2:  { label: "CO\u2082",  val: 0.8, pair: "C (2.6) and O (3.4)",   diff: "0.8", verdict: "Polar covalent bonds (\u0394EN < 1.8)", note: "Well below 1.8. CO₂ is a simple molecular covalent compound (and symmetrical overall, so the molecule is non-polar)." }
     };
     const denBtns = Array.prototype.slice.call(document.querySelectorAll("#den-btns button"));
+    const denSvg = byId("den-svg");
     const denReadout = byId("den-readout");
     function renderDen(k) {
       const d = DEN_DATA[k];
@@ -237,6 +241,30 @@
         b.classList.toggle("active", isAct);
         b.setAttribute("aria-pressed", isAct ? "true" : "false");
       });
+      const x0 = 40;
+      const w = 780;
+      const x18 = x0 + (1.8 / 4.0) * w;
+      const x04 = x0 + (0.4 / 4.0) * w;
+      const xp = x0 + (d.val / 4.0) * w;
+      const pinColor = d.val >= 1.8 ? "#1f5a96" : "#b33a2b";
+      let svg = '<rect x="8" y="8" width="844" height="102" rx="10" fill="#f8fafc" stroke="#dce2ec" stroke-width="1.4"/>';
+      svg += '<rect x="' + x0 + '" y="48" width="' + (x04 - x0) + '" height="20" rx="4" fill="#e6f4ea"/>';
+      svg += '<rect x="' + x04 + '" y="48" width="' + (x18 - x04) + '" height="20" fill="#fff4d6"/>';
+      svg += '<rect x="' + x18 + '" y="48" width="' + (x0 + w - x18) + '" height="20" rx="4" fill="#eaf2fb"/>';
+      svg += '<rect x="' + x0 + '" y="48" width="' + w + '" height="20" rx="5" fill="none" stroke="#c4cddb" stroke-width="1.4"/>';
+      svg += '<line x1="' + x18 + '" y1="36" x2="' + x18 + '" y2="82" stroke="#1b2430" stroke-width="2" stroke-dasharray="4 3"/>';
+      svg += '<text x="' + (x0 + (x04 - x0) / 2) + '" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166035">Non-polar</text>';
+      svg += '<text x="' + (x04 + (x18 - x04) / 2) + '" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a6200">Polar covalent (0.4 &ndash; 1.7)</text>';
+      svg += '<text x="' + (x18 + (x0 + w - x18) / 2) + '" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">Predominantly ionic (&Delta;EN &ge; 1.8)</text>';
+      svg += '<text x="' + x0 + '" y="102" text-anchor="middle" font-size="10.5" fill="#5a6573">0.0</text>';
+      svg += '<text x="' + x18 + '" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2430">1.8</text>';
+      svg += '<text x="' + (x0 + w) + '" y="102" text-anchor="middle" font-size="10.5" fill="#5a6573">4.0</text>';
+      svg += '<circle cx="' + xp + '" cy="58" r="8" fill="' + pinColor + '" stroke="#ffffff" stroke-width="2"/>';
+      svg += '<rect x="' + (xp - 48) + '" y="14" width="96" height="24" rx="6" fill="' + pinColor + '"/>';
+      svg += '<text x="' + xp + '" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">' + d.label + ' (' + d.diff + ')</text>';
+      denSvg.innerHTML = svg;
+      denSvg.setAttribute("aria-label", d.label + " has electronegativity difference " + d.diff + " on the 0 to 4 bonding continuum: " + d.verdict + ".");
+
       denReadout.innerHTML =
         '<div class="ro-grid">' +
           '<div><span class="ro-k">Section 9 EN values</span><span class="ro-v">' + d.pair + '</span></div>' +

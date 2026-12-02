@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S1 · Periods, Groups, Blocks &amp; Electron Configurations (S3.1.1–2)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pt-grid { display: grid; grid-template-columns: 28px repeat(18, minmax(29px, 1fr)); gap: 3px; min-width: 630px; align-items: stretch; }
+    .pt-hdr { font-size: 10px; font-weight: 700; color: #5A6573; display: flex; align-items: center; justify-content: center; padding: 2px 0; }
+    .pt-cell { border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 4px 2px; text-align: center; cursor: pointer; background: #fff; font: inherit; line-height: 1.15; transition: transform .1s, box-shadow .1s; }
+    .pt-cell:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    .pt-cell.active { outline: 3px solid #1F3A5F; outline-offset: 1px; z-index: 2; }
+    .pt-cell .pt-z { display: block; font-size: 9.5px; color: #5A6573; }
+    .pt-cell .pt-s { display: block; font-size: 13px; font-weight: 700; color: #1B2430; }
+    .pt-sblk { background: #EAF2FB; border-color: #7FA9D9; }
+    .pt-pblk { background: #FFF4D6; border-color: #DFC06C; }
+    .pt-dblk { background: #F4EFFA; border-color: #B494D8; }
+    .pt-met { border-style: dashed; border-width: 2px; border-color: #2E7D32; }
+    .pt-gap { visibility: hidden; }
+    .pt-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .pt-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0 12px; font-size: 13.5px; color: #44505E; }
+    .pt-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S1</span>
+          <span class="s">s p d f</span>
+          <span class="n">S3.1.1&ndash;2</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 1 of 5 · SL + HL</span> Structure 3.1.1 &amp; 3.1.2</p>
+          <h1>Periods, Groups, Blocks &amp; Electron Configurations</h1>
+          <p class="lead">The periodic table is an electron-structure map arranged in order of increasing atomic number (<em>Z</em>). Once you can read an element's period, group, and block, you can write its electron configuration up to krypton (<em>Z</em> = 36) without memorising it.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Periods, Groups &amp; Blocks</a>
+            <a href="#step-2">2. Reading Configurations from Position</a>
+            <a href="#step-3">3. Interactive Z = 1 to 36 Explorer</a>
+            <a href="#step-4">4. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 · Architecture of the Periodic Table (S3.1.1)</p>
+        <h2>Periods, Groups, Element Families &amp; the Four Blocks</h2>
+
+        <p>Elements are arranged in order of increasing <strong>atomic number (<em>Z</em>)</strong> (number of protons). The table is organised into horizontal <strong>periods</strong> (1 to 7) and vertical <strong>groups</strong> (numbered <strong>1 to 18</strong> in the 2025 IB Data Booklet, Section 7).</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Metals, Metalloids &amp; Non-Metals</h3>
+            <ul>
+              <li><strong>Metals</strong> sit on the left and centre (over 75% of all elements): good conductors, malleable (can be hammered into sheets), and tend to lose electrons to form positive ions (<strong>cations</strong>).</li>
+              <li><strong>Metalloids</strong> (semi-metals: <strong>B, Si, Ge, As, Sb, Te</strong>) lie along the diagonal staircase between metals and non-metals, showing intermediate properties (such as semiconductivity in silicon).</li>
+              <li><strong>Non-metals</strong> sit on the upper right (plus hydrogen): poor conductors, brittle (shatter rather than bend) as solids, and tend to gain or share electrons.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Four Named Families to Know (S3.1.2)</h3>
+            <ul>
+              <li><strong>Alkali metals (Group 1, excluding H):</strong> Li, Na, K, Rb, Cs, Fr. Soft, reactive metals with 1 valence (outer-shell) electron (<em>ns</em><sup>1</sup>).</li>
+              <li><strong>Transition elements (d-block, Groups 3&ndash;11; Sc debated, Group 12 excluded):</strong> metals with incomplete d-sublevels (examined in HL Lessons H2&ndash;H4).</li>
+              <li><strong>Halogens (Group 17):</strong> F, Cl, Br, I, At. Diatomic (two-atom) non-metals with 7 valence electrons (<em>ns</em><sup>2</sup><em>np</em><sup>5</sup>).</li>
+              <li><strong>Noble gases (Group 18):</strong> He, Ne, Ar, Kr, Xe, Rn. Unreactive monatomic (single-atom) gases with full outer subshells.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:18px">
+          <table>
+            <thead>
+              <tr>
+                <th>Block</th>
+                <th>Groups / Position</th>
+                <th>Highest-energy sublevel filling</th>
+                <th>Max electrons in that sublevel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>s-block</strong></td><td>Groups 1 &amp; 2 (plus He)</td><td><em>ns</em></td><td>2 (1 orbital)</td></tr>
+              <tr><td><strong>p-block</strong></td><td>Groups 13&ndash;18 (excluding He)</td><td><em>np</em></td><td>6 (3 orbitals)</td></tr>
+              <tr><td><strong>d-block</strong></td><td>Groups 3&ndash;12</td><td>(<em>n</em>&minus;1)<em>d</em></td><td>10 (5 orbitals)</td></tr>
+              <tr><td><strong>f-block</strong></td><td>Lanthanoids &amp; actinoids (bottom two rows)</td><td>(<em>n</em>&minus;2)<em>f</em></td><td>14 (7 orbitals)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-top:16px">
+          <strong>Nature of Science (Mendeleev's Predictions):</strong> When Dmitri Mendeleev organised the known elements in 1869, he left gaps where properties did not match and even swapped a few pairs out of atomic-mass order. His periodic pattern predicted the existence and properties of undiscovered elements such as gallium (<em>eka-aluminium</em>) and germanium (<em>eka-silicon</em>), which were later discovered with matching densities and oxide formulas.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 · Position &harr; Electron Configuration (S3.1.2)</p>
+        <h2>Deducing Electron Configurations up to Z = 36</h2>
+
+        <p>Every element's address on the periodic table directly encodes its electron configuration:</p>
+        <ul>
+          <li><strong>Period number = highest occupied main energy level (<em>n</em>).</strong> For example, chlorine is in Period 3, so its valence electrons are in <em>n</em> = 3 (3s and 3p).</li>
+          <li><strong>Group number gives valence electrons:</strong> Groups 1 and 2 have 1 and 2 valence electrons. For Groups 13 to 18, subtract 10 to get the number of valence electrons (for example, Group 17 &rarr; 17 &minus; 10 = 7 valence electrons: <em>ns</em><sup>2</sup><em>np</em><sup>5</sup>).</li>
+          <li><strong>The d-block lag:</strong> In Period 4, 4s fills before 3d, so the first transition row fills the <strong>3d</strong> sublevel (one principal level behind the period number, (<em>n</em>&minus;1)<em>d</em>).</li>
+        </ul>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>Full vs Condensed Configuration</h3>
+            <p>A <strong>condensed configuration</strong> replaces the inner core electrons with the previous noble gas in square brackets:</p>
+            <p><strong>Chlorine (<em>Z</em> = 17, Period 3, Group 17):</strong><br>
+            Full: <code>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup></code><br>
+            Condensed: <code>[Ne] 3s<sup>2</sup> 3p<sup>5</sup></code></p>
+            <p><strong>Step-by-step Period 4 walkthrough: Arsenic (<em>Z</em> = 33, Period 4, Group 15):</strong></p>
+            <ol style="margin:4px 0 8px;padding-left:20px;font-size:15.5px">
+              <li>Start from the previous noble gas: <code>[Ar]</code> (18 electrons).</li>
+              <li>Cross Period 4 s-block (K, Ca): add <code>4s<sup>2</sup></code> (20 e<sup>&minus;</sup>).</li>
+              <li>Cross the full 3d row (Sc to Zn): add <code>3d<sup>10</sup></code> (30 e<sup>&minus;</sup>).</li>
+              <li>Count 3 steps into the 4p block (Ga, Ge, As): add <code>4p<sup>3</sup></code> (33 e<sup>&minus;</sup>).</li>
+            </ol>
+            <p>Condensed: <code>[Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>3</sup></code></p>
+          </div>
+          <div class="card">
+            <h3>Two Must-Know Exceptions (Z = 24 &amp; Z = 29)</h3>
+            <p>Two Period 4 d-block elements do not follow the simple Aufbau pattern:</p>
+            <ul>
+              <li><strong>Chromium (Cr, <em>Z</em> = 24):</strong> <code>[Ar] 3d<sup>5</sup> 4s<sup>1</sup></code> (not <code>3d<sup>4</sup> 4s<sup>2</sup></code>)</li>
+              <li><strong>Copper (Cu, <em>Z</em> = 29):</strong> <code>[Ar] 3d<sup>10</sup> 4s<sup>1</sup></code> (not <code>3d<sup>9</sup> 4s<sup>2</sup></code>)</li>
+            </ul>
+            <p class="muted" style="font-size:15px">Note: Either <code>3d</code> before <code>4s</code> or <code>4s</code> before <code>3d</code> is accepted in IB exams (for example, <code>[Ar] 4s<sup>1</sup> 3d<sup>5</sup></code> or <code>[Ar] 3d<sup>5</sup> 4s<sup>1</sup></code>). Writing <code>3d</code> before <code>4s</code> reminds you that <code>4s</code> is the outer shell removed first when forming ions.</p>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:16px">
+          <strong>Common Exam Trap (Hydrogen &amp; Helium):</strong> Helium (1s<sup>2</sup>) has 2 valence electrons, so it sits in the <strong>s-block</strong> by configuration, yet it is placed in <strong>Group 18</strong> because its full first shell gives it noble-gas chemical inertness. Hydrogen (1s<sup>1</sup>) is placed above Group 1 by electron configuration, even though it is a non-metal.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 · Interactive Lab</p>
+        <h2>Z = 1 to 36 Periodic Block &amp; Configuration Explorer</h2>
+        <p>Click any element from <strong>H (<em>Z</em> = 1)</strong> to <strong>Kr (<em>Z</em> = 36)</strong> to inspect its period, group, block, classification, full and condensed electron configuration, and outer arrow-in-box orbital diagram. Dashed green borders mark metalloids (B, Si, Ge, As).</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <h3>Interactive Periodic Table (Periods 1&ndash;4)</h3>
+            <span class="badge sl">Click any tile or use preset buttons</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px" role="group" aria-label="Quick element presets">
+            <button class="btn" type="button" data-pick="17">Cl (Z = 17, p-block)</button>
+            <button class="btn" type="button" data-pick="24">Cr (Z = 24, exception)</button>
+            <button class="btn" type="button" data-pick="29">Cu (Z = 29, exception)</button>
+            <button class="btn" type="button" data-pick="33">As (Z = 33, metalloid)</button>
+            <button class="btn" type="button" data-pick="36">Kr (Z = 36, noble gas)</button>
+          </div>
+
+          <div class="pt-legend" aria-label="Periodic table block colour key">
+            <span><span class="pt-swatch pt-sblk" style="border:1.5px solid #7FA9D9"></span>s-block</span>
+            <span><span class="pt-swatch pt-pblk" style="border:1.5px solid #DFC06C"></span>p-block</span>
+            <span><span class="pt-swatch pt-dblk" style="border:1.5px solid #B494D8"></span>d-block</span>
+            <span><span class="pt-swatch pt-pblk pt-met"></span>Metalloid (dashed green)</span>
+          </div>
+
+          <div class="pt-scroll">
+            <div class="pt-grid" id="pt-grid" role="group" aria-label="Elements Z = 1 to 36"></div>
+          </div>
+
+          <div class="ro-grid" style="margin-top:16px">
+            <div class="ro-card"><span class="ro-k">Element</span><span class="ro-v" id="ro-name">Chlorine (Cl, Z = 17)</span></div>
+            <div class="ro-card"><span class="ro-k">Position &amp; Block</span><span class="ro-v" id="ro-pos">Period 3 · Group 17 · p-block</span></div>
+            <div class="ro-card"><span class="ro-k">Classification</span><span class="ro-v" id="ro-cls">Non-metal (Halogen)</span></div>
+            <div class="ro-card"><span class="ro-k">Valence Electrons</span><span class="ro-v" id="ro-val">7 (3s² 3p⁵)</span></div>
+          </div>
+
+          <div class="callout" style="margin-top:14px" id="ro-cfg" aria-live="polite"></div>
+
+          <div style="margin-top:14px">
+            <p class="muted" style="font-size:14.5px;margin-bottom:4px"><strong>Outer sublevel orbital diagram</strong> (Pauli exclusion &amp; Hund's rule: electrons fill orbitals singly with parallel spin before pairing):</p>
+            <div class="orb-row" id="orb-diagram" role="img" aria-label="Outer sublevel orbital box diagram"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 · Check Your Understanding</p>
+        <h2>S1 Quick Check (8 Questions)</h2>
+        <div id="qc-s1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s1-table-blocks-configurations.html");
+
+    const ELS = [
+      { z:1,  s:"H",  n:"Hydrogen",   p:1, g:1,  b:"s", c:"Non-metal",                  full:"1s¹", cond:"1s¹", val:"1 (1s¹)", orbs:[["1s",1,1]] },
+      { z:2,  s:"He", n:"Helium",     p:1, g:18, b:"s", c:"Non-metal (Noble gas)",      full:"1s²", cond:"1s²", val:"2 (1s², full shell)", orbs:[["1s",1,2]] },
+      { z:3,  s:"Li", n:"Lithium",    p:2, g:1,  b:"s", c:"Metal (Alkali metal)",       full:"1s² 2s¹", cond:"[He] 2s¹", val:"1 (2s¹)", orbs:[["2s",1,1]] },
+      { z:4,  s:"Be", n:"Beryllium",  p:2, g:2,  b:"s", c:"Metal (Alkaline earth)",     full:"1s² 2s²", cond:"[He] 2s²", val:"2 (2s²)", orbs:[["2s",1,2]] },
+      { z:5,  s:"B",  n:"Boron",      p:2, g:13, b:"p", c:"Metalloid", met:true,        full:"1s² 2s² 2p¹", cond:"[He] 2s² 2p¹", val:"3 (2s² 2p¹)", orbs:[["2s",1,2],["2p",3,1]] },
+      { z:6,  s:"C",  n:"Carbon",     p:2, g:14, b:"p", c:"Non-metal",                  full:"1s² 2s² 2p²", cond:"[He] 2s² 2p²", val:"4 (2s² 2p²)", orbs:[["2s",1,2],["2p",3,2]] },
+      { z:7,  s:"N",  n:"Nitrogen",   p:2, g:15, b:"p", c:"Non-metal",                  full:"1s² 2s² 2p³", cond:"[He] 2s² 2p³", val:"5 (2s² 2p³)", orbs:[["2s",1,2],["2p",3,3]] },
+      { z:8,  s:"O",  n:"Oxygen",     p:2, g:16, b:"p", c:"Non-metal",                  full:"1s² 2s² 2p⁴", cond:"[He] 2s² 2p⁴", val:"6 (2s² 2p⁴)", orbs:[["2s",1,2],["2p",3,4]] },
+      { z:9,  s:"F",  n:"Fluorine",   p:2, g:17, b:"p", c:"Non-metal (Halogen)",        full:"1s² 2s² 2p⁵", cond:"[He] 2s² 2p⁵", val:"7 (2s² 2p⁵)", orbs:[["2s",1,2],["2p",3,5]] },
+      { z:10, s:"Ne", n:"Neon",       p:2, g:18, b:"p", c:"Non-metal (Noble gas)",      full:"1s² 2s² 2p⁶", cond:"[He] 2s² 2p⁶", val:"8 (2s² 2p⁶)", orbs:[["2s",1,2],["2p",3,6]] },
+      { z:11, s:"Na", n:"Sodium",     p:3, g:1,  b:"s", c:"Metal (Alkali metal)",       full:"1s² 2s² 2p⁶ 3s¹", cond:"[Ne] 3s¹", val:"1 (3s¹)", orbs:[["3s",1,1]] },
+      { z:12, s:"Mg", n:"Magnesium",  p:3, g:2,  b:"s", c:"Metal (Alkaline earth)",     full:"1s² 2s² 2p⁶ 3s²", cond:"[Ne] 3s²", val:"2 (3s²)", orbs:[["3s",1,2]] },
+      { z:13, s:"Al", n:"Aluminium",  p:3, g:13, b:"p", c:"Metal (Post-transition)",    full:"1s² 2s² 2p⁶ 3s² 3p¹", cond:"[Ne] 3s² 3p¹", val:"3 (3s² 3p¹)", orbs:[["3s",1,2],["3p",3,1]] },
+      { z:14, s:"Si", n:"Silicon",    p:3, g:14, b:"p", c:"Metalloid", met:true,        full:"1s² 2s² 2p⁶ 3s² 3p²", cond:"[Ne] 3s² 3p²", val:"4 (3s² 3p²)", orbs:[["3s",1,2],["3p",3,2]] },
+      { z:15, s:"P",  n:"Phosphorus", p:3, g:15, b:"p", c:"Non-metal",                  full:"1s² 2s² 2p⁶ 3s² 3p³", cond:"[Ne] 3s² 3p³", val:"5 (3s² 3p³)", orbs:[["3s",1,2],["3p",3,3]] },
+      { z:16, s:"S",  n:"Sulfur",     p:3, g:16, b:"p", c:"Non-metal",                  full:"1s² 2s² 2p⁶ 3s² 3p⁴", cond:"[Ne] 3s² 3p⁴", val:"6 (3s² 3p⁴)", orbs:[["3s",1,2],["3p",3,4]] },
+      { z:17, s:"Cl", n:"Chlorine",   p:3, g:17, b:"p", c:"Non-metal (Halogen)",        full:"1s² 2s² 2p⁶ 3s² 3p⁵", cond:"[Ne] 3s² 3p⁵", val:"7 (3s² 3p⁵)", orbs:[["3s",1,2],["3p",3,5]] },
+      { z:18, s:"Ar", n:"Argon",      p:3, g:18, b:"p", c:"Non-metal (Noble gas)",      full:"1s² 2s² 2p⁶ 3s² 3p⁶", cond:"[Ne] 3s² 3p⁶", val:"8 (3s² 3p⁶)", orbs:[["3s",1,2],["3p",3,6]] },
+      { z:19, s:"K",  n:"Potassium",  p:4, g:1,  b:"s", c:"Metal (Alkali metal)",       full:"1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹", cond:"[Ar] 4s¹", val:"1 (4s¹)", orbs:[["4s",1,1]] },
+      { z:20, s:"Ca", n:"Calcium",    p:4, g:2,  b:"s", c:"Metal (Alkaline earth)",     full:"1s² 2s² 2p⁶ 3s² 3p⁶ 4s²", cond:"[Ar] 4s²", val:"2 (4s²)", orbs:[["4s",1,2]] },
+      { z:21, s:"Sc", n:"Scandium",   p:4, g:3,  b:"d", c:"Metal (d-block; debated transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹ 4s²", cond:"[Ar] 3d¹ 4s²", val:"3d¹ 4s²", orbs:[["3d",5,1],["4s",1,2]] },
+      { z:22, s:"Ti", n:"Titanium",   p:4, g:4,  b:"d", c:"Metal (Transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d² 4s²", cond:"[Ar] 3d² 4s²", val:"3d² 4s²", orbs:[["3d",5,2],["4s",1,2]] },
+      { z:23, s:"V",  n:"Vanadium",   p:4, g:5,  b:"d", c:"Metal (Transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d³ 4s²", cond:"[Ar] 3d³ 4s²", val:"3d³ 4s²", orbs:[["3d",5,3],["4s",1,2]] },
+      { z:24, s:"Cr", n:"Chromium",   p:4, g:6,  b:"d", c:"Metal (Transition element)", ex:true, full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹", cond:"[Ar] 3d⁵ 4s¹", val:"3d⁵ 4s¹ (exception)", orbs:[["3d",5,5],["4s",1,1]] },
+      { z:25, s:"Mn", n:"Manganese",  p:4, g:7,  b:"d", c:"Metal (Transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s²", cond:"[Ar] 3d⁵ 4s²", val:"3d⁵ 4s²", orbs:[["3d",5,5],["4s",1,2]] },
+      { z:26, s:"Fe", n:"Iron",       p:4, g:8,  b:"d", c:"Metal (Transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²", cond:"[Ar] 3d⁶ 4s²", val:"3d⁶ 4s²", orbs:[["3d",5,6],["4s",1,2]] },
+      { z:27, s:"Co", n:"Cobalt",     p:4, g:9,  b:"d", c:"Metal (Transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁷ 4s²", cond:"[Ar] 3d⁷ 4s²", val:"3d⁷ 4s²", orbs:[["3d",5,7],["4s",1,2]] },
+      { z:28, s:"Ni", n:"Nickel",     p:4, g:10, b:"d", c:"Metal (Transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸ 4s²", cond:"[Ar] 3d⁸ 4s²", val:"3d⁸ 4s²", orbs:[["3d",5,8],["4s",1,2]] },
+      { z:29, s:"Cu", n:"Copper",     p:4, g:11, b:"d", c:"Metal (Transition element)", ex:true, full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹", cond:"[Ar] 3d¹⁰ 4s¹", val:"3d¹⁰ 4s¹ (exception)", orbs:[["3d",5,10],["4s",1,1]] },
+      { z:30, s:"Zn", n:"Zinc",       p:4, g:12, b:"d", c:"Metal (d-block; not a transition element)", full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s²", cond:"[Ar] 3d¹⁰ 4s²", val:"2 outer (4s²; 3d¹⁰ full)", orbs:[["3d",5,10],["4s",1,2]] },
+      { z:31, s:"Ga", n:"Gallium",    p:4, g:13, b:"p", c:"Metal (Post-transition)",    full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p¹", cond:"[Ar] 3d¹⁰ 4s² 4p¹", val:"3 (4s² 4p¹)", orbs:[["4s",1,2],["4p",3,1]] },
+      { z:32, s:"Ge", n:"Germanium",  p:4, g:14, b:"p", c:"Metalloid", met:true,        full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p²", cond:"[Ar] 3d¹⁰ 4s² 4p²", val:"4 (4s² 4p²)", orbs:[["4s",1,2],["4p",3,2]] },
+      { z:33, s:"As", n:"Arsenic",    p:4, g:15, b:"p", c:"Metalloid", met:true,        full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p³", cond:"[Ar] 3d¹⁰ 4s² 4p³", val:"5 (4s² 4p³)", orbs:[["4s",1,2],["4p",3,3]] },
+      { z:34, s:"Se", n:"Selenium",   p:4, g:16, b:"p", c:"Non-metal",                  full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁴", cond:"[Ar] 3d¹⁰ 4s² 4p⁴", val:"6 (4s² 4p⁴)", orbs:[["4s",1,2],["4p",3,4]] },
+      { z:35, s:"Br", n:"Bromine",    p:4, g:17, b:"p", c:"Non-metal (Halogen)",        full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁵", cond:"[Ar] 3d¹⁰ 4s² 4p⁵", val:"7 (4s² 4p⁵)", orbs:[["4s",1,2],["4p",3,5]] },
+      { z:36, s:"Kr", n:"Krypton",    p:4, g:18, b:"p", c:"Non-metal (Noble gas)",      full:"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶", cond:"[Ar] 3d¹⁰ 4s² 4p⁶", val:"8 (4s² 4p⁶)", orbs:[["4s",1,2],["4p",3,6]] }
+    ];
+
+    const grid = byId("pt-grid");
+    const cellMap = {};
+    grid.appendChild(el("div", "pt-hdr", "P\\G"));
+    for (let g = 1; g <= 18; g++) {
+      grid.appendChild(el("div", "pt-hdr", String(g)));
+    }
+    for (let p = 1; p <= 4; p++) {
+      grid.appendChild(el("div", "pt-hdr", "P" + p));
+      for (let g = 1; g <= 18; g++) {
+        const found = ELS.find(function (e) { return e.p === p && e.g === g; });
+        if (!found) {
+          const gap = document.createElement("div");
+          gap.className = "pt-gap";
+          gap.setAttribute("aria-hidden", "true");
+          grid.appendChild(gap);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pt-cell pt-" + found.b + "blk" + (found.met ? " pt-met" : "");
+          btn.dataset.z = String(found.z);
+          btn.setAttribute("aria-label", found.n + ", atomic number " + found.z + ", " + found.b + "-block");
+          btn.innerHTML = '<span class="pt-z">' + found.z + '</span><span class="pt-s">' + found.s + '</span>';
+          btn.addEventListener("click", function () { pickElement(found.z); });
+          grid.appendChild(btn);
+          cellMap[found.z] = btn;
+        }
+      }
+    }
+
+    function renderOrbitals(orbs, elName) {
+      const host = byId("orb-diagram");
+      host.innerHTML = "";
+      const summary = orbs.map(function (spec) { return spec[0] + " has " + spec[2] + " electron(s) in " + spec[1] + " orbital(s)"; }).join("; ");
+      host.setAttribute("aria-label", elName + " outer orbitals: " + summary);
+      orbs.forEach(function (spec) {
+        const name = spec[0], boxes = spec[1], electrons = spec[2];
+        const sub = el("div", "orb-sub");
+        const boxRow = el("div", "orb-boxes");
+        for (let i = 0; i < boxes; i++) {
+          let sym = "";
+          if (electrons > i) sym += "\u2191";
+          if (electrons > boxes + i) sym += "\u2193";
+          boxRow.appendChild(el("div", "orb-box", sym || "&nbsp;"));
+        }
+        sub.appendChild(boxRow);
+        sub.appendChild(el("span", "orb-lbl", name));
+        host.appendChild(sub);
+      });
+    }
+
+    function pickElement(z) {
+      const e = ELS.find(function (x) { return x.z === z; }) || ELS[16];
+      Object.keys(cellMap).forEach(function (k) {
+        const on = Number(k) === e.z;
+        cellMap[k].classList.toggle("active", on);
+        cellMap[k].setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("[data-pick]").forEach(function (b) {
+        const on = Number(b.dataset.pick) === e.z;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      byId("ro-name").textContent = e.n + " (" + e.s + ", Z = " + e.z + ")";
+      byId("ro-pos").textContent = "Period " + e.p + " · Group " + e.g + " · " + e.b + "-block";
+      byId("ro-cls").textContent = e.c;
+      byId("ro-val").textContent = e.val;
+      const exNote = e.ex
+        ? "<p style='margin:6px 0 0;color:#6B3FA0'><strong>Aufbau exception:</strong> One electron shifts from 4s to 3d, giving a lower-energy configuration (" + escHtml(e.cond) + ").</p>"
+        : "";
+      byId("ro-cfg").innerHTML =
+        "<strong>Full configuration:</strong> <code>" + escHtml(e.full) + "</code><br>" +
+        "<strong>Condensed configuration:</strong> <code>" + escHtml(e.cond) + "</code>" + exNote;
+      renderOrbitals(e.orbs, e.n);
+    }
+
+    document.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () { pickElement(Number(b.dataset.pick)); });
+    });
+    pickElement(17);
+
+    quickCheck(byId("qc-s1"), [
+      {
+        q: "An element X is in Period 4 and Group 15 of the periodic table. Which statement is correct?",
+        o: [
+          "X is in the d-block with 5 electrons in its 3d sublevel.",
+          "X is in the s-block with 4 valence electrons in n = 4.",
+          "X is in the p-block with condensed configuration [Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>3</sup>.",
+          "X is in the p-block with condensed configuration [Ar] 4s<sup>2</sup> 4p<sup>5</sup>."
+        ],
+        a: 2,
+        e: "Period 4 gives n = 4 as the outer shell, and Group 15 (15 &minus; 10 = 5 valence electrons) places X in the p-block as arsenic (Z = 33): [Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>3</sup>."
+      },
+      {
+        q: "Which list contains only metalloids (semi-metals)?",
+        o: [
+          "B, Si, Ge",
+          "B, C, N",
+          "Al, Si, P",
+          "Ge, Sn, Pb"
+        ],
+        a: 0,
+        e: "B, Si, Ge, As, Sb, and Te sit on the metalloid staircase. Al, Sn, and Pb are metals; C, N, and P are non-metals."
+      },
+      {
+        q: "What is the condensed electron configuration of a neutral chromium atom (Cr, Z = 24)?",
+        o: [
+          "[Ne] 3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>4</sup> 4s<sup>2</sup>",
+          "[Ar] 3d<sup>4</sup> 4s<sup>2</sup>",
+          "[Ar] 3d<sup>6</sup> 4s<sup>0</sup>",
+          "[Ar] 3d<sup>5</sup> 4s<sup>1</sup>"
+        ],
+        a: 3,
+        e: "Chromium (Z = 24) is one of the two Period 4 Aufbau exceptions: [Ar] 3d<sup>5</sup> 4s<sup>1</sup>."
+      },
+      {
+        q: "Which block of the periodic table does helium (1s<sup>2</sup>) belong to based on its highest-energy occupied sublevel, and which group is it placed in?",
+        o: [
+          "p-block and Group 18",
+          "s-block and Group 18",
+          "p-block and Group 2",
+          "s-block and Group 2"
+        ],
+        a: 1,
+        e: "Helium has only s electrons (1s<sup>2</sup>), so it belongs to the s-block, but its full first shell gives it noble-gas properties, so it sits in Group 18."
+      },
+      {
+        q: "An atom has the condensed electron configuration [Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>5</sup>. Which family does it belong to?",
+        o: [
+          "Halogens (Group 17)",
+          "Transition elements (d-block)",
+          "Noble gases (Group 18)",
+          "Alkali metals (Group 1)"
+        ],
+        a: 0,
+        e: "Its outer shell is 4s<sup>2</sup> 4p<sup>5</sup> (7 valence electrons in n = 4), so it is bromine in Group 17 (halogens)."
+      },
+      {
+        q: "Why did Mendeleev leave empty spaces in his 1869 periodic table?",
+        o: [
+          "Because isotopes of the same element needed separate boxes in each period.",
+          "Because he had not yet measured the atomic numbers (proton counts) of the noble gases.",
+          "To separate radioactive f-block elements from the main d-block metals.",
+          "To keep elements with similar chemical properties in the same vertical group, predicting undiscovered elements."
+        ],
+        a: 3,
+        e: "Mendeleev prioritised repeating chemical properties in groups and left gaps that accurately predicted gallium and germanium."
+      },
+      {
+        q: "How many unpaired electrons are present in a ground-state phosphorus atom (P, Z = 15)?",
+        o: [
+          "1",
+          "5",
+          "3",
+          "2"
+        ],
+        a: 2,
+        e: "Phosphorus is [Ne] 3s<sup>2</sup> 3p<sup>3</sup>. By Hund's rule, the three 3p electrons occupy the three degenerate 3p orbitals singly with parallel spins, giving 3 unpaired electrons."
+      },
+      {
+        q: "Which element has the ground-state electron configuration [Ar] 3d<sup>10</sup> 4s<sup>1</sup>?",
+        o: [
+          "Zinc (Z = 30)",
+          "Copper (Z = 29)",
+          "Gallium (Z = 31)",
+          "Nickel (Z = 28)"
+        ],
+        a: 1,
+        e: "Copper (Z = 29) has 18 + 10 + 1 = 29 electrons and is the second Period 4 Aufbau exception: [Ar] 3d<sup>10</sup> 4s<sup>1</sup>."
+      }
+    ], { title: "S1 Quick Check · Blocks & Electron Configurations" });
+  </script>
+</body>
+</html>

@@ -49,6 +49,43 @@
         <div class="callout warn">
           <strong>Examiner curly-arrow checklist:</strong> Every curly arrow must be double-headed, start at the C=C bond or a lone pair (never from an atom symbol or positive charge), and point cleanly to the &delta;+ electrophile or positive carbocation carbon.
         </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reagent</th>
+                <th>Electrophile in Step 1</th>
+                <th>Dipole / Catalyst</th>
+                <th>Nucleophile in Step 2</th>
+                <th>Product (from Ethene)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HX</strong> (e.g. HBr)</td>
+                <td>&delta;+ H of H&ndash;Br</td>
+                <td>Permanent dipole; room temp</td>
+                <td>:Br<sup>&minus;</sup></td>
+                <td>Bromoethane</td>
+              </tr>
+              <tr>
+                <td><strong>X<sub>2</sub></strong> (e.g. Br<sub>2</sub>)</td>
+                <td>&delta;+ Br of Br&ndash;Br</td>
+                <td>Temporary induced dipole; room temp</td>
+                <td>:Br<sup>&minus;</sup></td>
+                <td>1,2-dibromoethane</td>
+              </tr>
+              <tr>
+                <td><strong>H<sub>2</sub>O / H<sup>+</sup></strong></td>
+                <td>H<sub>3</sub>O<sup>+</sup></td>
+                <td>Strong acid catalyst (regenerated)</td>
+                <td>:OH<sub>2</sub> (then deprotonates)</td>
+                <td>Ethanol</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -94,6 +131,7 @@
             <button class="btn" type="button" data-ea="2" aria-pressed="false">Ethene + H<sub>2</sub>O / H<sub>3</sub>O<sup>+</sup></button>
             <button class="btn" type="button" data-ea="3" aria-pressed="false">Propene + HBr (Markovnikov)</button>
             <button class="btn" type="button" data-ea="4" aria-pressed="false">2-Methylpropene + HBr (3&deg; vs 1&deg;)</button>
+            <button class="btn" type="button" data-ea="5" aria-pressed="false">Propene + H<sub>2</sub>O / H<sup>+</sup> (Hydration)</button>
           </div>
           <div class="scroll-x" style="margin-top:14px">
             <svg id="ea-svg" viewBox="0 0 780 230" style="width:100%;min-width:600px;display:block" role="img" aria-label="Electrophilic addition mechanism diagram"></svg>
@@ -254,6 +292,32 @@
              '<text x="659" y="164" text-anchor="middle" font-size="15" font-weight="700">(CH<tspan baseline-shift="sub" font-size="10">3</tspan>)<tspan baseline-shift="sub" font-size="10">2</tspan>CHCH<tspan baseline-shift="sub" font-size="10">2</tspan>Br</text>' +
              '<text x="659" y="190" text-anchor="middle" font-size="10.5" fill="#5a6573">1-bromo-2-methylpropane (minor)</text>',
         note: "Adding H<sup>+</sup> to CH<sub>2</sub> produces a tertiary carbocation stabilised by three electron-donating methyl groups (+I effect), overwhelmingly favouring 2-bromo-2-methylpropane."
+      },
+      {
+        title: "Unsymmetrical Hydration &middot; Propene + H<sub>2</sub>O / H<sup>+</sup> (2&deg; vs 1&deg; Carbocation)",
+        eq: "Major: propan-2-ol (via 2&deg; C<sup>+</sup>) &nbsp;|&nbsp; Minor: propan-1-ol (via 1&deg; C<sup>+</sup>)",
+        label: "Acid-catalysed hydration of propene showing major pathway via secondary carbocation to propan-2-ol and minor pathway via primary carbocation to propan-1-ol",
+        svg: '<defs><marker id="ear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1b2430"/></marker></defs>' +
+             '<rect x="18" y="76" width="166" height="74" rx="10" fill="#eaf2fb" stroke="#1f5a96" stroke-width="1.8"/>' +
+             '<text x="101" y="110" text-anchor="middle" font-size="15.5" font-weight="700">CH<tspan baseline-shift="sub" font-size="10.5">3</tspan>CH=CH<tspan baseline-shift="sub" font-size="10.5">2</tspan></text>' +
+             '<text x="101" y="136" text-anchor="middle" font-size="12" fill="#1f5a96">+ H<tspan baseline-shift="sub" font-size="9">2</tspan>O / H<tspan baseline-shift="super" font-size="9">+</tspan> cat.</text>' +
+             '<path d="M 190 96 L 254 58" fill="none" stroke="#16794c" stroke-width="2.4" marker-end="url(#ear)"/>' +
+             '<rect x="264" y="18" width="224" height="76" rx="10" fill="#ecfdf3" stroke="#16794c" stroke-width="2"/>' +
+             '<text x="376" y="50" text-anchor="middle" font-size="15.5" font-weight="700">CH<tspan baseline-shift="sub" font-size="10.5">3</tspan>&ndash;<tspan fill="#16794c">C<tspan baseline-shift="super" font-size="10.5">+</tspan>H</tspan>&ndash;CH<tspan baseline-shift="sub" font-size="10.5">3</tspan></text>' +
+             '<text x="376" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#16794c">2&deg; carbocation (MORE STABLE)</text>' +
+             '<line x1="494" y1="56" x2="540" y2="56" stroke="#16794c" stroke-width="2.2" marker-end="url(#ear)"/>' +
+             '<rect x="548" y="18" width="222" height="76" rx="10" fill="#ecfdf3" stroke="#16794c" stroke-width="2"/>' +
+             '<text x="659" y="50" text-anchor="middle" font-size="15.5" font-weight="700">CH<tspan baseline-shift="sub" font-size="10.5">3</tspan>CH(OH)CH<tspan baseline-shift="sub" font-size="10.5">3</tspan></text>' +
+             '<text x="659" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16794c">propan-2-ol (MAJOR)</text>' +
+             '<path d="M 190 132 L 254 168" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#ear)"/>' +
+             '<rect x="264" y="132" width="224" height="76" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>' +
+             '<text x="376" y="164" text-anchor="middle" font-size="15.5" font-weight="700">CH<tspan baseline-shift="sub" font-size="10.5">3</tspan>&ndash;CH<tspan baseline-shift="sub" font-size="10.5">2</tspan>&ndash;<tspan fill="#b45309">C<tspan baseline-shift="super" font-size="10.5">+</tspan>H<tspan baseline-shift="sub" font-size="10.5">2</tspan></tspan></text>' +
+             '<text x="376" y="190" text-anchor="middle" font-size="12" fill="#5a6573">1&deg; carbocation (less stable)</text>' +
+             '<line x1="494" y1="170" x2="540" y2="170" stroke="#94a3b8" stroke-width="2" marker-end="url(#ear)"/>' +
+             '<rect x="548" y="132" width="222" height="76" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>' +
+             '<text x="659" y="164" text-anchor="middle" font-size="15.5" font-weight="700">CH<tspan baseline-shift="sub" font-size="10.5">3</tspan>CH<tspan baseline-shift="sub" font-size="10.5">2</tspan>CH<tspan baseline-shift="sub" font-size="10.5">2</tspan>OH</text>' +
+             '<text x="659" y="190" text-anchor="middle" font-size="11.5" fill="#5a6573">propan-1-ol (minor)</text>',
+        note: "R3.4.12 explicitly includes water as well as HX: H<sup>+</sup> (from H<sub>3</sub>O<sup>+</sup>) adds to C1 so the more stable secondary carbocation forms at C2, then water attacks and deprotonates to give <strong>propan-2-ol</strong> as the major product."
       }
     ];
 
