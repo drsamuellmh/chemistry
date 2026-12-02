@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S2 · The Equilibrium Law &amp; K Expressions · Grade 12 Equilibrium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S2</span>
+          <span class="s">[P]/[R]</span>
+          <span class="n">R2.3.2</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.3.2 · The Equilibrium Law</p>
+          <h1>The Equilibrium Law &amp; Writing <i>K</i> Expressions</h1>
+          <p class="lead">Turn any balanced reversible equation into its equilibrium constant expression. Learn why stoichiometry works here (unlike R2.2 rate equations), why square brackets are mandatory, and which phases are left out.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#law">1. The equilibrium law</a>
+            <a href="#builder">2. K-expression checker</a>
+            <a href="#examples">3. Worked examples &amp; traps</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="law">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · Deducing K (R2.3.2)</p>
+        <h2>From Balanced Equation to the Equilibrium Constant <i>K</i></h2>
+
+        <div class="formula-box">
+          For &nbsp; <i>a</i>A + <i>b</i>B &#8652; <i>c</i>C + <i>d</i>D : &nbsp;&nbsp; <i>K</i> = [C]<sup><i>c</i></sup>[D]<sup><i>d</i></sup> / ([A]<sup><i>a</i></sup>[B]<sup><i>b</i></sup>)
+          <span class="formula-sub">Products in the numerator, reactants in the denominator; stoichiometric coefficients become powers. In the 2025 IB Chemistry syllabus, <i>K</i> is written without units (dimensionless).</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Five Rules for Every IB <i>K</i> Expression</h3>
+            <ul>
+              <li><strong>Square brackets <span class="mono">[ ]</span> only:</strong> square brackets specifically mean <em>equilibrium concentration in mol dm<sup>&minus;3</sup></em>. Round brackets <span class="mono">( )</span> lose the mark.</li>
+              <li><strong>Multiply, never add:</strong> species in the numerator or denominator are multiplied together, never joined by <span class="mono">+</span>.</li>
+              <li><strong>Coefficients become exponents:</strong> a coefficient of 3 becomes a power of 3 (<span class="mono">[H<sub>2</sub>]<sup>3</sup></span>), not <span class="mono">3[H<sub>2</sub>]</span>.</li>
+              <li><strong>Omit pure solids <span class="mono">(s)</span>:</strong> a solid's concentration (density &divide; molar mass) is constant, so it is absorbed into <i>K</i>.</li>
+              <li><strong>Specific to one equation &amp; temperature:</strong> change the balanced coefficients or temperature and <i>K</i> changes.</li>
+            </ul>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Contrast With R2.2 Rate Equations</h3>
+            <p>Students often confuse the two laws from Reactivity 2:</p>
+            <ul>
+              <li><strong>R2.2 Rate law:</strong> <span class="mono">Rate = k[A]<sup>m</sup>[B]<sup>n</sup></span>. Orders <i>m</i> and <i>n</i> come <strong>strictly from experiment</strong>, never from the overall balanced equation.</li>
+              <li><strong>R2.3 Equilibrium law:</strong> <span class="mono">K = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>)</span>. Exponents come <strong>directly from the balanced equation</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:20px">
+          <strong>When is liquid water <span class="mono">[H<sub>2</sub>O(l)]</span> included or omitted?</strong> In a <em>dilute aqueous</em> reaction where water is the bulk solvent, <span class="mono">[H<sub>2</sub>O(l)]</span> is essentially constant and omitted. In a <em>homogeneous liquid</em> mixture such as esterification (<span class="mono">CH<sub>3</sub>COOH(l) + C<sub>2</sub>H<sub>5</sub>OH(l) &#8652; CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>(l) + H<sub>2</sub>O(l)</span>), water is a product whose concentration changes appreciably, so <span class="mono">[H<sub>2</sub>O]</span> <strong>is included</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="builder">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Interactive Checker</p>
+        <h2>Interactive <i>K</i>-Expression Checker</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Notation Lab · Five Classic IB Reactions</span>
+              <h3 id="kb-eq">N₂(g) + 3H₂(g) &#8652; 2NH₃(g)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Choose a reaction below and click the valid IB equilibrium constant expression. Wrong choices diagnose the exact notation error (brackets, powers, inverted ratio, or solid inclusion).
+          </div>
+
+          <div class="btn-row" id="kb-rxns" role="group" aria-label="Choose a reaction">
+            <span class="row-label">Reaction:</span>
+            <button class="btn active" type="button" data-rxn="0" aria-pressed="true">1. Haber (N₂ + 3H₂)</button>
+            <button class="btn" type="button" data-rxn="1" aria-pressed="false">2. Contact (2SO₂ + O₂)</button>
+            <button class="btn" type="button" data-rxn="2" aria-pressed="false">3. Redox + Solid Ag(s)</button>
+            <button class="btn" type="button" data-rxn="3" aria-pressed="false">4. Esterification (all liquid)</button>
+            <button class="btn" type="button" data-rxn="4" aria-pressed="false">5. CaCO₃(s) decomposition</button>
+          </div>
+
+          <div class="card" style="margin:16px 0;background:var(--panel)">
+            <p style="font-size:15.5px;margin-bottom:10px"><strong>Select the valid IB equilibrium constant expression for this equation:</strong></p>
+            <div class="qc-opts" id="kb-choices"></div>
+          </div>
+
+          <div class="callout wide" id="kb-feedback" aria-live="polite">Pick an option above to check your expression against IB markscheme rules.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="examples">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · Worked Examples &amp; Examiner Traps</p>
+        <h2>Three Worked Examples &amp; Four Common Mistakes</h2>
+
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Balanced Equation</th>
+                <th>Equilibrium Expression <i>K</i></th>
+                <th>Key Markscheme Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">Ag<sup>+</sup>(aq) + Fe<sup>2+</sup>(aq) &#8652; Ag(s) + Fe<sup>3+</sup>(aq)</td>
+                <td class="mono">K = [Fe<sup>3+</sup>] / ([Ag<sup>+</sup>][Fe<sup>2+</sup>])</td>
+                <td><span class="badge good">Solid omitted</span> <span class="mono">Ag(s)</span> does not appear; all remaining powers are 1.</td>
+              </tr>
+              <tr>
+                <td class="mono">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</td>
+                <td class="mono">K = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>)</td>
+                <td><span class="badge sl">Homogeneous gas</span> All three gases included; coefficients 2 and 3 become exponents.</td>
+              </tr>
+              <tr>
+                <td class="mono">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</td>
+                <td class="mono">K = [SO<sub>3</sub>]<sup>2</sup> / ([SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>])</td>
+                <td><span class="badge sl">Products over reactants</span> Do not invert numerator and denominator.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:22px">
+          <div class="card top-brick">
+            <span class="badge bad">Mistake 1 &amp; 2</span>
+            <h4 style="margin-top:8px">Round brackets or <span class="mono">+</span> signs</h4>
+            <p style="margin-top:6px">Writing <span class="mono">(NH<sub>3</sub>)<sup>2</sup></span> instead of <span class="mono">[NH<sub>3</sub>]<sup>2</sup></span>, or writing <span class="mono">[N<sub>2</sub>] + [H<sub>2</sub>]<sup>3</sup></span> instead of multiplying, automatically loses the mark.</p>
+          </div>
+          <div class="card top-brick">
+            <span class="badge bad">Mistake 3 &amp; 4</span>
+            <h4 style="margin-top:8px">Multipliers instead of powers, or keeping solids</h4>
+            <p style="margin-top:6px">Writing <span class="mono">3[H<sub>2</sub>]</span> instead of <span class="mono">[H<sub>2</sub>]<sup>3</sup></span>, or including <span class="mono">[Ag(s)]</span> in the numerator, are the two quickest ways to drop a guaranteed exam mark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S2 Quick Check (7 Questions)</h2>
+        <div id="qc-s2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s2-equilibrium-law.html");
+
+    var kbData = [
+      {
+        eq: "N\u2082(g) + 3H\u2082(g) \u21cc 2NH\u2083(g)",
+        opts: [
+          "<i>K</i> = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>)",
+          "<i>K</i> = 2[NH<sub>3</sub>] / ([N<sub>2</sub>] + 3[H<sub>2</sub>])",
+          "<i>K</i> = ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>) / [NH<sub>3</sub>]<sup>2</sup>",
+          "<i>K</i> = (NH<sub>3</sub>)<sup>2</sup> / ((N<sub>2</sub>)(H<sub>2</sub>)<sup>3</sup>)"
+        ],
+        ans: 0,
+        fb: [
+          "All three species are gases, products go on top, reactants on the bottom, coefficients become powers, and square brackets [ ] are mandatory.",
+          "Two errors: coefficients become exponents (not multipliers), and species are multiplied (never added with +).",
+          "Inverted fraction: products ([NH<sub>3</sub>]<sup>2</sup>) must be in the numerator and reactants in the denominator.",
+          "Round brackets ( ) lose the mark: square brackets [ ] are required to denote molar concentration."
+        ]
+      },
+      {
+        eq: "2SO\u2082(g) + O\u2082(g) \u21cc 2SO\u2083(g)",
+        opts: [
+          "<i>K</i> = [SO<sub>3</sub>] / ([SO<sub>2</sub>][O<sub>2</sub>])",
+          "<i>K</i> = [SO<sub>3</sub>]<sup>2</sup> / ([SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>])",
+          "<i>K</i> = [SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>] / [SO<sub>3</sub>]<sup>2</sup>",
+          "<i>K</i> = [2SO<sub>3</sub>] / ([2SO<sub>2</sub>][O<sub>2</sub>])"
+        ],
+        ans: 1,
+        fb: [
+          "Missing exponents: the coefficients of 2 in front of SO<sub>3</sub> and SO<sub>2</sub> must appear as powers of 2.",
+          "Each concentration is raised to its stoichiometric coefficient: [SO<sub>3</sub>]<sup>2</sup> over [SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>].",
+          "Inverted fraction: equilibrium constants always place products over reactants.",
+          "Coefficients go outside the brackets as exponents ([SO<sub>3</sub>]<sup>2</sup>), never inside as [2SO<sub>3</sub>]."
+        ]
+      },
+      {
+        eq: "Ag\u207a(aq) + Fe\u00b2\u207a(aq) \u21cc Ag(s) + Fe\u00b3\u207a(aq)",
+        opts: [
+          "<i>K</i> = ([Ag][Fe<sup>3+</sup>]) / ([Ag<sup>+</sup>][Fe<sup>2+</sup>])",
+          "<i>K</i> = ([Ag<sup>+</sup>][Fe<sup>2+</sup>]) / [Fe<sup>3+</sup>]",
+          "<i>K</i> = [Fe<sup>3+</sup>] / ([Ag<sup>+</sup>][Fe<sup>2+</sup>])",
+          "<i>K</i> = [Fe<sup>3+</sup>] / ([Ag<sup>+</sup>] + [Fe<sup>2+</sup>])"
+        ],
+        ans: 2,
+        fb: [
+          "Solid included by mistake: pure solid Ag(s) has constant concentration and must be omitted.",
+          "Inverted fraction: product [Fe<sup>3+</sup>] goes in the numerator and reactants in the denominator.",
+          "Ag(s) is a pure solid and is omitted; only aqueous ions appear, multiplied together.",
+          "Wrong operator: concentrations in the denominator are multiplied, never added with +."
+        ]
+      },
+      {
+        eq: "CH\u2083COOH(l) + C\u2082H\u2085OH(l) \u21cc CH\u2083COOC\u2082H\u2085(l) + H\u2082O(l)",
+        opts: [
+          "<i>K</i> = [CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>] / ([CH<sub>3</sub>COOH][C<sub>2</sub>H<sub>5</sub>OH])",
+          "<i>K</i> = ([CH<sub>3</sub>COOH][C<sub>2</sub>H<sub>5</sub>OH]) / ([CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>][H<sub>2</sub>O])",
+          "<i>K</i> = ([CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>] + [H<sub>2</sub>O]) / ([CH<sub>3</sub>COOH] + [C<sub>2</sub>H<sub>5</sub>OH])",
+          "<i>K</i> = ([CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>][H<sub>2</sub>O]) / ([CH<sub>3</sub>COOH][C<sub>2</sub>H<sub>5</sub>OH])"
+        ],
+        ans: 3,
+        fb: [
+          "Missing [H<sub>2</sub>O]: this is a homogeneous liquid mixture (not a dilute aqueous solution), so water's concentration changes and must be included.",
+          "Inverted fraction: ester and water are products and belong in the numerator.",
+          "Wrong operator: multiply concentrations in numerator and denominator rather than adding them.",
+          "Correct: in a homogeneous liquid mixture, all four species (including water) vary in concentration and appear in K."
+        ]
+      },
+      {
+        eq: "CaCO\u2083(s) \u21cc CaO(s) + CO\u2082(g)",
+        opts: [
+          "<i>K</i> = [CO<sub>2</sub>]",
+          "<i>K</i> = ([CaO][CO<sub>2</sub>]) / [CaCO<sub>3</sub>]",
+          "<i>K</i> = 1 / [CO<sub>2</sub>]",
+          "<i>K</i> = [CO<sub>2</sub>] / [CaCO<sub>3</sub>]"
+        ],
+        ans: 0,
+        fb: [
+          "Both CaCO<sub>3</sub>(s) and CaO(s) are pure solids and are omitted, leaving simply K = [CO<sub>2</sub>].",
+          "Both CaO(s) and CaCO<sub>3</sub>(s) are pure solids and must be omitted from the expression.",
+          "Inverted: CO<sub>2</sub>(g) is a product, so [CO<sub>2</sub>] belongs in the numerator.",
+          "CaCO<sub>3</sub>(s) is a pure solid and must be omitted from the denominator."
+        ]
+      }
+    ];
+
+    var curRxn = 0;
+
+    function renderKB() {
+      var item = kbData[curRxn];
+      byId("kb-eq").textContent = item.eq;
+      var host = byId("kb-choices");
+      host.innerHTML = "";
+      byId("kb-feedback").innerHTML = "Pick an option above to check your expression against IB markscheme rules.";
+      byId("kb-feedback").className = "callout wide";
+
+      item.opts.forEach(function (optHtml, oi) {
+        var b = el("button", "qc-opt", optHtml);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(host.children, function (c, ci) {
+            c.classList.remove("right", "wrong");
+            if (ci === item.ans) c.classList.add("right");
+          });
+          var isRight = oi === item.ans;
+          if (!isRight) b.classList.add("wrong");
+          byId("kb-feedback").className = "callout wide " + (isRight ? "good" : "warn");
+          byId("kb-feedback").innerHTML = (isRight ? "<strong>Correct!</strong> " : "<strong>Check the rule:</strong> ") + item.fb[oi];
+        });
+        host.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll("[data-rxn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curRxn = Number(b.dataset.rxn);
+        document.querySelectorAll("[data-rxn]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        renderKB();
+      });
+    });
+    renderKB();
+
+    quickCheck(byId("qc-s2"), [
+      {
+        q: "What is the correct equilibrium constant expression for <span class=\"mono\">4NH<sub>3</sub>(g) + 5O<sub>2</sub>(g) &#8652; 4NO(g) + 6H<sub>2</sub>O(g)</span>?",
+        o: [
+          "<span class=\"mono\">([NH<sub>3</sub>]<sup>4</sup>[O<sub>2</sub>]<sup>5</sup>) / ([NO]<sup>4</sup>[H<sub>2</sub>O]<sup>6</sup>)</span>",
+          "<span class=\"mono\">(4[NO] &times; 6[H<sub>2</sub>O]) / (4[NH<sub>3</sub>] &times; 5[O<sub>2</sub>])</span>",
+          "<span class=\"mono\">([NO]<sup>4</sup> + [H<sub>2</sub>O]<sup>6</sup>) / ([NH<sub>3</sub>]<sup>4</sup> + [O<sub>2</sub>]<sup>5</sup>)</span>",
+          "<span class=\"mono\">([NO]<sup>4</sup>[H<sub>2</sub>O]<sup>6</sup>) / ([NH<sub>3</sub>]<sup>4</sup>[O<sub>2</sub>]<sup>5</sup>)</span>"
+        ],
+        a: 3,
+        e: "Products go in the numerator, reactants in the denominator, species are multiplied, and coefficients become exponents."
+      },
+      {
+        q: "Why do IB examiners reject <span class=\"mono\">K = (HI)<sup>2</sup> / ((H<sub>2</sub>)(I<sub>2</sub>))</span> even though the formula and powers are right?",
+        o: [
+          "Square brackets <span class=\"mono\">[ ]</span> specifically denote molar concentration in mol dm<sup>&minus;3</sup>.",
+          "Round brackets <span class=\"mono\">( )</span> are reserved strictly for partial pressures in kPa.",
+          "State symbols <span class=\"mono\">(g)</span> must always be written inside every bracket.",
+          "Round brackets indicate initial concentrations rather than equilibrium amounts."
+        ],
+        a: 0,
+        e: "Square brackets have a defined chemical meaning (molar concentration in mol dm⁻³). Using round brackets loses the mark."
+      },
+      {
+        q: "For <span class=\"mono\">2CO(g) &#8652; C(s) + CO<sub>2</sub>(g)</span>, which species appear in the equilibrium constant expression?",
+        o: [
+          "CO, C, and CO<sub>2</sub>",
+          "CO and CO<sub>2</sub> only",
+          "CO<sub>2</sub> and C only",
+          "CO and C only"
+        ],
+        a: 1,
+        e: "Pure solids such as C(s) have constant concentration and are omitted, giving K = [CO<sub>2</sub>] / [CO]<sup>2</sup>."
+      },
+      {
+        q: "How does finding exponents in an equilibrium constant expression (R2.3) differ from finding orders in a rate equation (R2.2)?",
+        o: [
+          "Both sets of powers come directly from the balanced chemical equation.",
+          "Both sets of powers can only be determined from experimental kinetics data.",
+          "Equilibrium powers come from stoichiometry; rate orders come from experiment.",
+          "Equilibrium powers are always equal to 1; rate orders can be 0, 1, or 2."
+        ],
+        a: 2,
+        e: "The equilibrium law uses stoichiometric coefficients directly as exponents, whereas rate equation orders depend on the reaction mechanism and must be measured experimentally."
+      },
+      {
+        q: "In the 2025 IB Chemistry syllabus, what units are reported for the equilibrium constant <i>K</i>?",
+        o: [
+          "Units depend on the stoichiometric coefficients of the balanced equation.",
+          "Always <span class=\"mono\">mol dm<sup>&minus;3</sup></span> regardless of stoichiometry.",
+          "Always <span class=\"mono\">mol<sup>&minus;1</sup> dm<sup>3</sup></span> for gas-phase equilibria.",
+          "No units: <i>K</i> is reported as a dimensionless number."
+        ],
+        a: 3,
+        e: "In IB DP Chemistry (2025 syllabus), K is formally defined in terms of activities and reported without units."
+      },
+      {
+        q: "Which equation corresponds to <span class=\"mono\">K = [NO<sub>2</sub>]<sup>2</sup> / [N<sub>2</sub>O<sub>4</sub>]</span>?",
+        o: [
+          "<span class=\"mono\">2NO<sub>2</sub>(g) &#8652; N<sub>2</sub>O<sub>4</sub>(g)</span>",
+          "<span class=\"mono\">N<sub>2</sub>O<sub>4</sub>(g) &#8652; 2NO<sub>2</sub>(g)</span>",
+          "<span class=\"mono\">N<sub>2</sub>O<sub>4</sub>(s) &#8652; 2NO<sub>2</sub>(g)</span>",
+          "<span class=\"mono\">2N<sub>2</sub>O<sub>4</sub>(g) &#8652; NO<sub>2</sub>(g)</span>"
+        ],
+        a: 1,
+        e: "[NO<sub>2</sub>]<sup>2</sup> is in the numerator (product, coefficient 2) and [N<sub>2</sub>O<sub>4</sub>] is in the denominator (reactant, coefficient 1, gas/aqueous)."
+      },
+      {
+        q: "Why is <span class=\"mono\">[H<sub>2</sub>O]</span> included in <i>K</i> for <span class=\"mono\">CH<sub>3</sub>COOH(l) + C<sub>2</sub>H<sub>5</sub>OH(l) &#8652; CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>(l) + H<sub>2</sub>O(l)</span>?",
+        o: [
+          "It is a homogeneous liquid mixture where water concentration changes appreciably.",
+          "Pure liquids are always included in every equilibrium constant expression.",
+          "Water acts as a dilute aqueous solvent present in large excess here.",
+          "Organic esterification reactions omit only solid catalysts, never solvents."
+        ],
+        a: 0,
+        e: "Water is only omitted when it is the large-excess solvent in a dilute aqueous solution; in pure liquid esterification, [H<sub>2</sub>O] changes appreciably."
+      }
+    ], { title: "S2 Quick Check · The Equilibrium Law" });
+  </script>
+</body>
+</html>

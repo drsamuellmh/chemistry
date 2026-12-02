@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S3 · Magnitude &amp; Manipulating K · Grade 12 Equilibrium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S3</span>
+          <span class="s">1/<i>K</i></span>
+          <span class="n">R2.3.3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.3.3 · Extent of Reaction &amp; Manipulating K</p>
+          <h1>Magnitude of <i>K</i>, Reverse Reactions &amp; Manipulating <i>K</i></h1>
+          <p class="lead">Read what the size of <i>K</i> tells you about the composition of an equilibrium mixture, calculate <i>K</i> when an equation is reversed, scaled, or combined, and remember why <i>K</i> depends only on temperature.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#magnitude">1. Scale of K</a>
+            <a href="#manipulate">2. Manipulating K bench</a>
+            <a href="#worked">3. Worked examples</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="magnitude">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · Extent of Reaction (R2.3.3)</p>
+        <h2>What the Magnitude of <i>K</i> Tells You</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive K-Scale Visualiser · Model Reaction A &#8652; B (K = [B] / [A])</span>
+              <h3 id="kscale-title">K = 1.00 · Neither side favoured</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Drag the logarithmic <span class="mono">log<sub>10</sub>(K)</span> slider from <span class="mono">&minus;10</span> to <span class="mono">+10</span> to see how the equilibrium mixture shifts from almost all reactants to almost all products.
+          </div>
+
+          <div class="slider-row">
+            <label for="logk-slider">Slide <span class="mono">log<sub>10</sub>(<i>K</i>)</span>:</label>
+            <input id="logk-slider" type="range" min="-10" max="10" step="0.5" value="0">
+            <output id="logk-out"><i>K</i> = 1.00</output>
+          </div>
+
+          <div class="scroll-x">
+            <svg id="svg-kscale" viewBox="0 0 700 175" style="width:100%;min-width:520px;max-width:700px;display:block;margin:0 auto" role="img" aria-label="Equilibrium composition bar showing reactant versus product percentage as K varies"></svg>
+          </div>
+
+          <div class="callout wide" id="kscale-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="scroll-x" style="margin-top:22px">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Magnitude of <i>K</i></th>
+                <th>Position of Equilibrium</th>
+                <th>Composition of Equilibrium Mixture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>K &gg; 1</strong> (e.g. &gt; 10<sup>3</sup>)</td>
+                <td>Far to the right</td>
+                <td>Reaction almost goes to completion; mixture is overwhelmingly products.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>K &gt; 1</strong></td>
+                <td>To the right</td>
+                <td>Products are favoured (numerator dominates the <i>K</i> expression).</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>K = 1</strong> (or &approx; 1)</td>
+                <td>Neither side favoured</td>
+                <td>Significant amounts of both reactants and products are present.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>K &lt; 1</strong></td>
+                <td>To the left</td>
+                <td>Reactants are favoured (denominator dominates the <i>K</i> expression).</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>K &ll; 1</strong> (e.g. &lt; 10<sup>&minus;3</sup>)</td>
+                <td>Far to the left</td>
+                <td>Reaction hardly proceeds; mixture is overwhelmingly reactants.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info" style="margin-top:18px">
+          <strong>Course link (R3.1 Acids &amp; Bases):</strong> Stronger acids dissociate more in water than weaker acids, so their equilibrium lies further to the right and they have a larger acid dissociation constant <i>K</i><sub>a</sub>. Also remember: <strong><i>K</i> is constant at a specified temperature, and depends ONLY on temperature.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="manipulate">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Algebraic Rules for K</p>
+        <h2>Reversing, Scaling &amp; Adding Equilibria (At Constant Temperature)</h2>
+
+        <div class="grid-3" style="margin-bottom:22px">
+          <div class="card top-blue">
+            <h3>1. Reverse the equation</h3>
+            <div class="eq-block"><i>K</i>&prime; = 1 / <i>K</i> = <i>K</i><sup>&minus;1</sup></div>
+            <p>Numerator and denominator swap places, so the new constant is the reciprocal of the original.</p>
+          </div>
+          <div class="card top-purple">
+            <h3>2. Multiply coefficients by <i>n</i></h3>
+            <div class="eq-block"><i>K</i>&prime; = <i>K</i><sup><i>n</i></sup></div>
+            <p>Doubling coefficients squares every term (<i>K</i><sup>2</sup>). Halving coefficients takes the square root (&radic;<i>K</i> = <i>K</i><sup>0.5</sup>).</p>
+          </div>
+          <div class="card top-green">
+            <h3>3. Add two equations</h3>
+            <div class="eq-block"><i>K</i><sub>net</sub> = <i>K</i><sub>1</sub> &times; <i>K</i><sub>2</sub></div>
+            <p>When two equilibria add, their expressions <strong>multiply</strong> (never add!) and the shared intermediate cancels out.</p>
+          </div>
+        </div>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive K-Manipulation Lab · Base Equation: N₂(g) + 3H₂(g) &#8652; 2NH₃(g)</span>
+              <h3>Test how rewriting the equation transforms <i>K</i></h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Pick a starting value of <i>K</i> (at fixed temperature), then click any transformation to see both the algebraic proof and the exact new value of <i>K</i>&prime;.
+          </div>
+
+          <div class="btn-row" id="kbase-btns" role="group" aria-label="Choose starting K value">
+            <span class="row-label">Base <i>K</i>:</span>
+            <button class="btn active" type="button" data-kbase="4.0" aria-pressed="true"><i>K</i> = 4.0</button>
+            <button class="btn" type="button" data-kbase="100" aria-pressed="false"><i>K</i> = 100</button>
+            <button class="btn" type="button" data-kbase="0.25" aria-pressed="false"><i>K</i> = 0.25</button>
+            <button class="btn" type="button" data-kbase="0.01" aria-pressed="false"><i>K</i> = 1.0 &times; 10<sup>&minus;2</sup></button>
+          </div>
+
+          <div class="btn-row" id="kop-btns" role="group" aria-label="Choose algebraic transformation">
+            <span class="row-label">Transform:</span>
+            <button class="btn active" type="button" data-kop="rev" aria-pressed="true">Reverse (1 / <i>K</i>)</button>
+            <button class="btn" type="button" data-kop="double" aria-pressed="false">Double &times;2 (<i>K</i><sup>2</sup>)</button>
+            <button class="btn" type="button" data-kop="half" aria-pressed="false">Halve &times;&frac12; (&radic;<i>K</i>)</button>
+            <button class="btn" type="button" data-kop="revhalf" aria-pressed="false">Reverse &amp; Halve (1 / &radic;<i>K</i>)</button>
+            <button class="btn" type="button" data-kop="add" aria-pressed="false">Add Step 2 (<i>K</i><sub>1</sub> &times; <i>K</i><sub>2</sub>)</button>
+          </div>
+
+          <div class="callout wide" id="kop-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="worked">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · Worked Examples</p>
+        <h2>IB Worked Examples: Interpreting, Reversing, Scaling &amp; Combining <i>K</i></h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Example 1: Mostly reactants or mostly products?</h3>
+            <p>At 298 K, state whether each equilibrium mixture contains mostly reactants or mostly products:</p>
+            <ul>
+              <li><strong>Rxn 1:</strong> <span class="mono">N<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2NO(g)</span>, <span class="mono">K = 4.5 &times; 10<sup>&minus;31</sup></span></li>
+              <li><strong>Rxn 2:</strong> <span class="mono">CH<sub>3</sub>COOH(aq) &#8652; H<sup>+</sup>(aq) + CH<sub>3</sub>COO<sup>&minus;</sup>(aq)</span>, <span class="mono">K = 1.8 &times; 10<sup>&minus;5</sup></span></li>
+              <li><strong>Rxn 3:</strong> <span class="mono">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</span>, <span class="mono">K = 5.0 &times; 10<sup>13</sup></span></li>
+            </ul>
+            <details class="reveal" style="margin-top:12px">
+              <summary>Show worked solution</summary>
+              <div class="reveal-body">
+                <p><strong>Reactions 1 and 2:</strong> <span class="mono">K &ll; 1</span>, so the denominator (reactants) vastly dominates. Equilibrium lies far to the left: <strong>mostly reactants</strong>.</p>
+                <p style="margin-top:8px"><strong>Reaction 3:</strong> <span class="mono">K &gg; 1</span>, so the numerator (products) dominates. Equilibrium lies far to the right: <strong>mostly products</strong>.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Example 2: Reversing &amp; Scaling at the Same <i>T</i></h3>
+            <p>(a) For <span class="mono">2NO<sub>2</sub>(g) + F<sub>2</sub>(g) &#8652; 2NO<sub>2</sub>F(g)</span>, <span class="mono">K = 7.1 &times; 10<sup>32</sup></span>. Find <i>K</i>&prime; for <span class="mono">2NO<sub>2</sub>F(g) &#8652; 2NO<sub>2</sub>(g) + F<sub>2</sub>(g)</span>.</p>
+            <p style="margin-top:8px">(b) Given <span class="mono">N<sub>2</sub> + O<sub>2</sub> &#8652; 2NO</span> (<span class="mono">K<sub>1</sub> = 2.0</span>) and <span class="mono">2NO + O<sub>2</sub> &#8652; 2NO<sub>2</sub></span> (<span class="mono">K<sub>2</sub> = 3.0</span>) at high <i>T</i>, find <i>K</i> for <span class="mono">N<sub>2</sub> + 2O<sub>2</sub> &#8652; 2NO<sub>2</sub></span>.</p>
+            <details class="reveal" style="margin-top:12px">
+              <summary>Show worked solution</summary>
+              <div class="reveal-body">
+                <p><strong>(a) Reverse:</strong> <span class="mono">K&prime; = 1 / (7.1 &times; 10<sup>32</sup>) = <strong>1.4 &times; 10<sup>&minus;33</sup></strong></span> (2 s.f.).</p>
+                <p style="margin-top:8px"><strong>(b) Add equations &rarr; multiply <i>K</i>:</strong> <span class="mono">2NO</span> cancels, so <span class="mono">K<sub>net</sub> = K<sub>1</sub> &times; K<sub>2</sub> = 2.0 &times; 3.0 = <strong>6.0</strong></span>.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S3 Quick Check (7 Questions)</h2>
+        <div id="qc-s3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s3-magnitude-manipulating-k.html");
+
+    function drawKScale(logK) {
+      var K = Math.pow(10, logK);
+      var fracP = K / (1 + K);
+      var fracR = 1 - fracP;
+      var pctP = fracP * 100;
+      var pctR = fracR * 100;
+
+      var label, badge;
+      if (logK >= 3) { label = "K \u226b 1 \u00b7 Far to the right (almost completion)"; badge = "Products overwhelmingly dominate"; }
+      else if (logK > 0) { label = "K > 1 \u00b7 Lies to the right (products favoured)"; badge = "Products favoured"; }
+      else if (logK === 0) { label = "K = 1 \u00b7 Neither side favoured"; badge = "Significant amounts of both"; }
+      else if (logK > -3) { label = "K < 1 \u00b7 Lies to the left (reactants favoured)"; badge = "Reactants favoured"; }
+      else { label = "K \u226a 1 \u00b7 Far to the left (hardly proceeds)"; badge = "Reactants overwhelmingly dominate"; }
+
+      byId("kscale-title").innerHTML = "<i>K</i> = " + fmtSciHTML(K, 3) + " &middot; " + label;
+      byId("logk-out").innerHTML = "<i>K</i> = " + fmtSciHTML(K, 3);
+
+      var barW = 620;
+      var rW = Math.max(2, Math.min(barW - 2, barW * fracR));
+      var pW = barW - rW;
+      var markerX = 40 + ((logK + 10) / 20) * barW;
+
+      var svg =
+        '<rect x="0" y="0" width="700" height="175" rx="10" fill="#ffffff"/>' +
+        '<defs><pattern id="diagP" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#a23b1e"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/></pattern></defs>' +
+        '<text x="40" y="26" font-size="12.5" font-weight="700" fill="#266939">Reactants [A]: ' + (pctR < 0.01 ? "&lt;0.01%" : pctR > 99.99 ? "&gt;99.99%" : pctR.toFixed(1) + "%") + '</text>' +
+        '<text x="660" y="26" text-anchor="end" font-size="12.5" font-weight="700" fill="#a23b1e">Products [B]: ' + (pctP < 0.01 ? "&lt;0.01%" : pctP > 99.99 ? "&gt;99.99%" : pctP.toFixed(1) + "%") + '</text>' +
+        '<rect x="40" y="38" width="' + rW.toFixed(1) + '" height="38" rx="4" fill="#266939"/>' +
+        '<rect x="' + (40 + rW).toFixed(1) + '" y="38" width="' + pW.toFixed(1) + '" height="38" rx="4" fill="url(#diagP)"/>' +
+        '<line x1="' + (40 + rW).toFixed(1) + '" y1="36" x2="' + (40 + rW).toFixed(1) + '" y2="78" stroke="#ffffff" stroke-width="2.5"/>' +
+        '<line x1="40" y1="118" x2="660" y2="118" stroke="#c4cddb" stroke-width="4" stroke-linecap="round"/>' +
+        '<line x1="350" y1="106" x2="350" y2="130" stroke="#1f3a5f" stroke-width="2"/>' +
+        '<circle cx="' + markerX.toFixed(1) + '" cy="118" r="8" fill="#1f5a96" stroke="#ffffff" stroke-width="2.5"/>' +
+        '<text x="40" y="150" font-size="11.5" fill="#5a6573">10&#8315;&#185;&#8304; (K &ll; 1)</text>' +
+        '<text x="350" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f3a5f">K = 1</text>' +
+        '<text x="660" y="150" text-anchor="end" font-size="11.5" fill="#5a6573">10&#185;&#8304; (K &gg; 1)</text>';
+
+      byId("svg-kscale").innerHTML = svg;
+      byId("kscale-readout").innerHTML =
+        "<strong>Verdict (" + badge + "):</strong> For <span class=\"mono\">A &#8652; B</span> with <span class=\"mono\">K = " + fmtSciHTML(K, 3) + "</span>, the equilibrium ratio <span class=\"mono\">[B]/[A] = " + fmtSciHTML(K, 3) + "</span>. " +
+        "Remember: even when <span class=\"mono\">K = 10<sup>&minus;10</sup></span>, <i>K</i> is still positive (<i>K</i> is never negative or zero).";
+    }
+
+    byId("logk-slider").addEventListener("input", function (ev) { drawKScale(Number(ev.target.value)); });
+    drawKScale(0);
+
+    var kBase = 4.0;
+    var kOp = "rev";
+
+    function renderKOp() {
+      var html = "";
+      if (kOp === "rev") {
+        var v = 1 / kBase;
+        html = "<strong>Reversed equation:</strong> <span class=\"mono\">2NH<sub>3</sub>(g) &#8652; N<sub>2</sub>(g) + 3H<sub>2</sub>(g)</span><br>" +
+          "Numerator and denominator flip, so <span class=\"mono\">K&prime; = 1 / K = 1 / " + fmtSciHTML(kBase, 3) + " = <strong>" + fmtSciHTML(v, 3) + "</strong></span>.";
+      } else if (kOp === "double") {
+        var v2 = kBase * kBase;
+        html = "<strong>Doubled equation (&times;2):</strong> <span class=\"mono\">2N<sub>2</sub>(g) + 6H<sub>2</sub>(g) &#8652; 4NH<sub>3</sub>(g)</span><br>" +
+          "Every exponent doubles, so <span class=\"mono\">K&prime; = K<sup>2</sup> = (" + fmtSciHTML(kBase, 3) + ")<sup>2</sup> = <strong>" + fmtSciHTML(v2, 3) + "</strong></span>. Same physical mixture, different written stoichiometry.";
+      } else if (kOp === "half") {
+        var v3 = Math.sqrt(kBase);
+        html = "<strong>Halved equation (&times;&frac12;):</strong> <span class=\"mono\">&frac12;N<sub>2</sub>(g) + <sup>3</sup>&frasl;<sub>2</sub>H<sub>2</sub>(g) &#8652; NH<sub>3</sub>(g)</span><br>" +
+          "Every exponent is halved, so <span class=\"mono\">K&prime; = &radic;K = (" + fmtSciHTML(kBase, 3) + ")<sup>0.5</sup> = <strong>" + fmtSciHTML(v3, 3) + "</strong></span>.";
+      } else if (kOp === "revhalf") {
+        var v4 = 1 / Math.sqrt(kBase);
+        html = "<strong>Reversed &amp; Halved:</strong> <span class=\"mono\">NH<sub>3</sub>(g) &#8652; &frac12;N<sub>2</sub>(g) + <sup>3</sup>&frasl;<sub>2</sub>H<sub>2</sub>(g)</span><br>" +
+          "Take the reciprocal and square root: <span class=\"mono\">K&prime; = 1 / &radic;K = 1 / &radic;(" + fmtSciHTML(kBase, 3) + ") = <strong>" + fmtSciHTML(v4, 3) + "</strong></span>.";
+      } else {
+        var k2 = 2.5;
+        var v5 = kBase * k2;
+        html = "<strong>Adding two equilibria:</strong> Step 1 <span class=\"mono\">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span> (<span class=\"mono\">K<sub>1</sub> = " + fmtSciHTML(kBase, 3) + "</span>) + Step 2 <span class=\"mono\">2NH<sub>3</sub>(g) + 2HCl(g) &#8652; 2NH<sub>4</sub>Cl(s)</span> (<span class=\"mono\">K<sub>2</sub> = 2.50</span>).<br>" +
+          "The shared <span class=\"mono\">[NH<sub>3</sub>]<sup>2</sup></span> cancels when multiplying: <span class=\"mono\">K<sub>net</sub> = K<sub>1</sub> &times; K<sub>2</sub> = " + fmtSciHTML(kBase, 3) + " &times; 2.50 = <strong>" + fmtSciHTML(v5, 3) + "</strong></span> (never add <i>K</i> values!).";
+      }
+      byId("kop-readout").innerHTML = html;
+    }
+
+    document.querySelectorAll("[data-kbase]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        kBase = Number(b.dataset.kbase);
+        document.querySelectorAll("[data-kbase]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        renderKOp();
+      });
+    });
+    document.querySelectorAll("[data-kop]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        kOp = b.dataset.kop;
+        document.querySelectorAll("[data-kop]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        renderKOp();
+      });
+    });
+    renderKOp();
+
+    quickCheck(byId("qc-s3"), [
+      {
+        q: "At 298 K, the equilibrium constant for a reaction is <span class=\"mono\">K = 4.2 &times; 10<sup>&minus;12</sup></span>. Which statement is correct?",
+        o: [
+          "The reaction proceeds nearly to completion with almost all products.",
+          "The equilibrium mixture contains similar amounts of reactants and products.",
+          "The equilibrium lies far left and consists almost entirely of reactants.",
+          "The reaction cannot occur at all because <i>K</i> is a negative number."
+        ],
+        a: 2,
+        e: "4.2 × 10⁻¹² is positive and very much smaller than 1 (K ≪ 1), so the denominator (reactants) overwhelmingly dominates."
+      },
+      {
+        q: "At 500 K, <span class=\"mono\">H<sub>2</sub>(g) + I<sub>2</sub>(g) &#8652; 2HI(g)</span> has <span class=\"mono\">K = 160</span>. What is <i>K</i>&prime; for <span class=\"mono\">2HI(g) &#8652; H<sub>2</sub>(g) + I<sub>2</sub>(g)</span> at 500 K?",
+        o: [
+          "<span class=\"mono\">&minus;160</span>",
+          "<span class=\"mono\">160</span>",
+          "<span class=\"mono\">12.6</span>",
+          "<span class=\"mono\">6.25 &times; 10<sup>&minus;3</sup></span>"
+        ],
+        a: 3,
+        e: "Reversing the equation gives the reciprocal: K' = 1 / 160 = 0.00625 = 6.25 × 10⁻³."
+      },
+      {
+        q: "For <span class=\"mono\">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</span>, <span class=\"mono\">K = 25</span> at temperature <i>T</i>. What is <i>K</i>&prime; for <span class=\"mono\">SO<sub>2</sub>(g) + &frac12;O<sub>2</sub>(g) &#8652; SO<sub>3</sub>(g)</span> at the same temperature?",
+        o: [
+          "<span class=\"mono\">5.0</span>",
+          "<span class=\"mono\">12.5</span>",
+          "<span class=\"mono\">625</span>",
+          "<span class=\"mono\">0.040</span>"
+        ],
+        a: 0,
+        e: "Halving every stoichiometric coefficient raises K to the power 1/2: K' = √25 = 5.0."
+      },
+      {
+        q: "At temperature <i>T</i>, Reaction 1 (<span class=\"mono\">A &#8652; B</span>) has <span class=\"mono\">K<sub>1</sub> = 3.0</span> and Reaction 2 (<span class=\"mono\">B &#8652; C</span>) has <span class=\"mono\">K<sub>2</sub> = 4.0</span>. What is <i>K</i> for the overall reaction <span class=\"mono\">A &#8652; C</span>?",
+        o: [
+          "<span class=\"mono\">7.0</span>",
+          "<span class=\"mono\">12</span>",
+          "<span class=\"mono\">1.33</span>",
+          "<span class=\"mono\">0.75</span>"
+        ],
+        a: 1,
+        e: "Adding equations multiplies their equilibrium constants: K = ([B]/[A]) × ([C]/[B]) = [C]/[A] = K₁ × K₂ = 3.0 × 4.0 = 12."
+      },
+      {
+        q: "At 298 K, Acid X has <span class=\"mono\">K<sub>a</sub> = 1.8 &times; 10<sup>&minus;4</sup></span> and Acid Y has <span class=\"mono\">K<sub>a</sub> = 1.8 &times; 10<sup>&minus;5</sup></span>. Which conclusion is valid?",
+        o: [
+          "Acid Y is stronger than Acid X because the exponent 5 is larger than 4.",
+          "Both acids dissociate completely in dilute aqueous solution at 298 K.",
+          "Acid X dissociates further than Acid Y, making X the stronger weak acid.",
+          "Acid X reacts ten times faster than Acid Y because <i>K</i><sub>a</sub> measures rate."
+        ],
+        a: 2,
+        e: "1.8 × 10⁻⁴ is 10 times larger than 1.8 × 10⁻⁵, so Acid X lies further towards dissociated products. K measures extent, never rate."
+      },
+      {
+        q: "For <span class=\"mono\">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>, <span class=\"mono\">K = 0.040</span> at temperature <i>T</i>. What is <i>K</i>&prime; for <span class=\"mono\">NH<sub>3</sub>(g) &#8652; &frac12;N<sub>2</sub>(g) + <sup>3</sup>&frasl;<sub>2</sub>H<sub>2</sub>(g)</span> at the same temperature?",
+        o: [
+          "<span class=\"mono\">0.20</span>",
+          "<span class=\"mono\">12.5</span>",
+          "<span class=\"mono\">25</span>",
+          "<span class=\"mono\">5.0</span>"
+        ],
+        a: 3,
+        e: "The equation is both reversed (1/K = 25) and halved (√25 = 5.0), so K' = 1 / √0.040 = 5.0."
+      },
+      {
+        q: "Which factor is the <strong>only</strong> variable that changes the numerical value of <i>K</i> for a given balanced equation?",
+        o: [
+          "Total gas pressure",
+          "Temperature",
+          "Adding a catalyst",
+          "Initial concentration"
+        ],
+        a: 1,
+        e: "For a fixed balanced equation, K is a constant at a given temperature; only a change in temperature changes K."
+      }
+    ], { title: "S3 Quick Check · Magnitude & Manipulating K" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H2 · ICE Tables &amp; Small-K Approximation · Grade 12 Equilibrium (HL)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H2</span>
+          <span class="s">ICE</span>
+          <span class="n">R2.3.6</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Extension</span> Reactivity 2.3.6 · Quantitative Equilibrium Law</p>
+          <h1>ICE Tables, Finding <i>K</i> &amp; Small-<i>K</i> Approximation</h1>
+          <p class="lead">Convert equilibrium moles to concentrations, know when volume cancels (and when it does not!), build Initial&ndash;Change&ndash;Equilibrium (ICE) tables, and apply the small-<i>K</i> approximation cleanly without solving quadratics.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#moles-to-k">1. Moles, volume &amp; K</a>
+            <a href="#ice-lab">2. Interactive ICE solver</a>
+            <a href="#small-k">3. Small-K approximation</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="moles-to-k">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · Direct K Calculations (R2.3.6)</p>
+        <h2>From Equilibrium Moles to <i>K</i> (and When Volume Cancels)</h2>
+
+        <div class="formula-box hl">
+          Concentration (<span class="mono">mol dm<sup>&minus;3</sup></span>) = amount of substance (<span class="mono">mol</span>) &divide; total volume (<span class="mono">dm<sup>3</sup></span>)
+          <span class="formula-sub">Always convert <span class="mono">cm<sup>3</sup></span> to <span class="mono">dm<sup>3</sup></span> by dividing by 1000 (<span class="mono">500 cm<sup>3</sup> = 0.500 dm<sup>3</sup></span>).</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Worked Example 1: Esterification</h3>
+            <p><span class="mono">CH<sub>3</sub>COOH(l) + C<sub>2</sub>H<sub>5</sub>OH(l) &#8652; CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>(l) + H<sub>2</sub>O(l)</span></p>
+            <p style="margin-top:8px">At equilibrium, <span class="mono">500 cm<sup>3</sup></span> contains <span class="mono">0.235 mol</span> acid, <span class="mono">0.0350 mol</span> ethanol, <span class="mono">0.182 mol</span> ester, and <span class="mono">0.182 mol</span> water. Calculate <i>K</i>.</p>
+            <details class="reveal" style="margin-top:12px">
+              <summary>Show step-by-step calculation</summary>
+              <div class="reveal-body">
+                <p><strong>1. Convert to concentrations</strong> (<span class="mono">V = 0.500 dm<sup>3</sup></span>):</p>
+                <ul>
+                  <li><span class="mono">[CH<sub>3</sub>COOH] = 0.235 / 0.500 = 0.470 mol dm<sup>&minus;3</sup></span></li>
+                  <li><span class="mono">[C<sub>2</sub>H<sub>5</sub>OH] = 0.0350 / 0.500 = 0.0700 mol dm<sup>&minus;3</sup></span></li>
+                  <li><span class="mono">[CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>] = [H<sub>2</sub>O] = 0.182 / 0.500 = 0.364 mol dm<sup>&minus;3</sup></span></li>
+                </ul>
+                <p style="margin-top:8px"><strong>2. Substitute into <i>K</i>:</strong></p>
+                <p class="mono">K = (0.364 &times; 0.364) / (0.470 &times; 0.0700) = <strong>4.03</strong> (3 s.f.)</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-blue">
+            <h3>The Volume-Cancellation Shortcut (and Trap!)</h3>
+            <ul>
+              <li><strong>When total moles on both sides are equal</strong> (e.g. 2 terms in numerator, 2 in denominator), every <span class="mono">1/V</span> factor cancels:<br><span class="mono">K = (n<sub>C</sub>/V)(n<sub>D</sub>/V) / ((n<sub>A</sub>/V)(n<sub>B</sub>/V)) = (n<sub>C</sub> &times; n<sub>D</sub>) / (n<sub>A</sub> &times; n<sub>B</sub>)</span>.<br>Check Example 1: <span class="mono">(0.182 &times; 0.182) / (0.235 &times; 0.0350) = 4.03</span>!</li>
+              <li><strong>Trap when moles differ!</strong> In <span class="mono">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>, numerator has <span class="mono">V<sup>&minus;2</sup></span> and denominator has <span class="mono">V<sup>&minus;4</sup></span>. Volume does <strong>NOT</strong> cancel, so always divide moles by <span class="mono">V</span> in dm<sup>3</sup> first!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ice-lab">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Interactive ICE Table Lab</p>
+        <h2>Interactive ICE Table Builder &amp; Volume-Cancellation Checker</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker" id="ice-kicker">Ester Hydrolysis · CH₃COOC₂H₅(l) + H₂O(l) &#8652; CH₃COOH(l) + C₂H₅OH(l)</span>
+              <h3 id="ice-title">0.1000 mol ester + 0.1000 mol water in 1.000 dm³ &rarr; 0.0654 mol water at eqm</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between the three ICE scenarios, then change the measured flask volume <i>V</i> (holding the equilibrium moles fixed) to test whether <strong>calculating <i>K</i> from moles</strong> requires knowing <i>V</i>. (Remember: in a real flask at constant <i>T</i>, changing <i>V</i> shifts the equilibrium moles so the physical constant <i>K</i> stays fixed!)
+          </div>
+
+          <div class="btn-row" id="ice-presets" role="group" aria-label="Choose ICE scenario">
+            <span class="row-label">Scenario:</span>
+            <button class="btn hl-btn active" type="button" data-ice="ester" aria-pressed="true">1. Ester hydrolysis (1:1:1:1)</button>
+            <button class="btn hl-btn" type="button" data-ice="hi" aria-pressed="false">2. 2HI &#8652; H₂ + I₂ (2:1:1)</button>
+            <button class="btn hl-btn" type="button" data-ice="haber" aria-pressed="false">3. N₂ + 3H₂ &#8652; 2NH₃ (must divide by V)</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="ice-v">Flask volume <i>V</i> (for given eqm moles):</label>
+            <input id="ice-v" type="range" min="0.50" max="4.00" step="0.25" value="1.00">
+            <output id="ice-v-out">1.00 dm<sup>3</sup></output>
+          </div>
+
+          <div class="scroll-x" id="ice-table-host"></div>
+
+          <div class="callout wide" id="ice-readout" style="margin-top:14px" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="small-k">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Small-K Approximation (No Quadratics)</p>
+        <h2>Finding Equilibrium Concentrations When <i>K</i> Is Very Small</h2>
+
+        <div class="formula-box hl">
+          When <i>K</i> &lt; 10<sup>&minus;3</sup> (or <i>K</i> &ll; 1), very little reactant reacts, so: &nbsp; <strong>[reactant]<sub>eqm</sub> = [reactant]<sub>initial</sub> &minus; <i>ax</i> &approx; [reactant]<sub>initial</sub></strong>
+          <span class="formula-sub">In 2025 IB Chemistry, quadratic equations are <strong>not</strong> required. Always state your approximation explicitly and check that the change is &lt; 5% of the initial concentration.</span>
+        </div>
+
+        <div class="card top-purple" style="margin-bottom:22px">
+          <h3>Worked Example 2: Thermal Decomposition of Nitrosyl Chloride</h3>
+          <p>At 500 K, <span class="mono">2NOCl(g) &#8652; 2NO(g) + Cl<sub>2</sub>(g)</span> has <span class="mono">K = 1.6 &times; 10<sup>&minus;5</sup></span>. A flask initially contains <span class="mono">0.50 mol dm<sup>&minus;3</sup></span> of <span class="mono">NOCl(g)</span>. Calculate the equilibrium concentrations of <span class="mono">NO(g)</span> and <span class="mono">Cl<sub>2</sub>(g)</span>.</p>
+
+          <div class="scroll-x" style="margin-top:12px">
+            <table class="data hl-table">
+              <thead>
+                <tr>
+                  <th>Row / mol dm<sup>&minus;3</sup></th>
+                  <th>2NOCl(g)</th>
+                  <th>2NO(g)</th>
+                  <th>Cl<sub>2</sub>(g)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Initial</strong></td>
+                  <td class="mono">0.50</td>
+                  <td class="mono">0.00</td>
+                  <td class="mono">0.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Change</strong></td>
+                  <td class="mono">&minus;2x</td>
+                  <td class="mono">+2x</td>
+                  <td class="mono">+x</td>
+                </tr>
+                <tr>
+                  <td><strong>Equilibrium</strong></td>
+                  <td class="mono">0.50 &minus; 2x &approx; 0.50</td>
+                  <td class="mono">2x</td>
+                  <td class="mono">x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ol style="margin-top:14px">
+            <li><strong>State the approximation:</strong> Since <span class="mono">K = 1.6 &times; 10<sup>&minus;5</sup> &lt; 10<sup>&minus;3</sup></span>, <span class="mono">2x &ll; 0.50</span>, so <span class="mono">[NOCl]<sub>eqm</sub> &approx; 0.50 mol dm<sup>&minus;3</sup></span>.</li>
+            <li><strong>Substitute into <i>K</i> (careful when expanding powers!):</strong><br>
+              <span class="mono">K = [NO]<sup>2</sup>[Cl<sub>2</sub>] / [NOCl]<sup>2</sup> = (2x)<sup>2</sup>(x) / (0.50)<sup>2</sup> = 4x<sup>3</sup> / 0.25 = 16x<sup>3</sup> = 1.6 &times; 10<sup>&minus;5</sup></span></li>
+            <li><strong>Solve for <i>x</i>:</strong> <span class="mono">x<sup>3</sup> = 1.0 &times; 10<sup>&minus;6</sup> &rarr; x = 1.0 &times; 10<sup>&minus;2</sup> = 0.010 mol dm<sup>&minus;3</sup></span>.</li>
+            <li><strong>State equilibrium concentrations:</strong> <span class="mono">[Cl<sub>2</sub>] = 0.010 mol dm<sup>&minus;3</sup></span>; <span class="mono">[NO] = 2x = 0.020 mol dm<sup>&minus;3</sup></span>.</li>
+            <li><strong>5% validity check:</strong> <span class="mono">(2x / 0.50) &times; 100% = (0.020 / 0.50) &times; 100% = 4.0% &lt; 5%</span> &rarr; approximation is valid!</li>
+          </ol>
+        </div>
+
+        <div class="callout warn">
+          <strong>Watch out for power expansion errors!</strong> When substituting <span class="mono">[NO] = 2x</span> into <span class="mono">[NO]<sup>2</sup></span>, remember to square the coefficient too: <span class="mono">(2x)<sup>2</sup> = 4x<sup>2</sup></span> (not <span class="mono">2x<sup>2</sup></span>). Likewise, <span class="mono">(3x)<sup>3</sup> = 27x<sup>3</sup></span> (not <span class="mono">3x<sup>3</sup></span>).
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>H2 Quick Check (7 Questions)</h2>
+        <div id="qc-h2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h2-ice-tables.html");
+
+    var iceCases = {
+      ester: {
+        kicker: "Ester Hydrolysis · CH₃COOC₂H₅(l) + H₂O(l) \u21cc CH₃COOH(l) + C₂H₅OH(l)",
+        title: "0.1000 mol ester + 0.1000 mol water \u2192 0.0654 mol water at equilibrium",
+        cols: ["CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>(l)", "H<sub>2</sub>O(l)", "CH<sub>3</sub>COOH(l)", "C<sub>2</sub>H<sub>5</sub>OH(l)"],
+        init: [0.1000, 0.1000, 0.0000, 0.0000],
+        chg:  [-0.0346, -0.0346, 0.0346, 0.0346],
+        eq:   [0.0654, 0.0654, 0.0346, 0.0346],
+        calcK: function (c) { return (c[2] * c[3]) / (c[0] * c[1]); },
+        formula: "([CH<sub>3</sub>COOH][C<sub>2</sub>H<sub>5</sub>OH]) / ([CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>][H<sub>2</sub>O])",
+        vNote: "Notice that <i>V</i> cancels completely here because there are 2 terms in the numerator and 2 in the denominator, so moles give the exact same <i>K</i> regardless of <i>V</i>."
+      },
+      hi: {
+        kicker: "HI Decomposition · 2HI(g) \u21cc H₂(g) + I₂(g)",
+        title: "2.00 mol HI initially \u2192 0.200 mol I₂ formed at equilibrium",
+        cols: ["2HI(g)", "H<sub>2</sub>(g)", "I<sub>2</sub>(g)"],
+        init: [2.00, 0.00, 0.00],
+        chg:  [-0.40, 0.20, 0.20],
+        eq:   [1.60, 0.20, 0.20],
+        calcK: function (c) { return (c[1] * c[2]) / (c[0] * c[0]); },
+        formula: "([H<sub>2</sub>][I<sub>2</sub>]) / [HI]<sup>2</sup>",
+        vNote: "Total stoichiometric powers are 2 on top and 2 on the bottom, so volume <i>V</i> cancels out cleanly (<span class=\"mono\">K = 0.0156</span> for any flask volume)."
+      },
+      haber: {
+        kicker: "Haber Synthesis · N₂(g) + 3H₂(g) \u21cc 2NH₃(g)",
+        title: "1.00 mol N₂ + 3.00 mol H₂ initially \u2192 0.400 mol NH₃ formed at equilibrium",
+        cols: ["N<sub>2</sub>(g)", "3H<sub>2</sub>(g)", "2NH<sub>3</sub>(g)"],
+        init: [1.00, 3.00, 0.00],
+        chg:  [-0.20, -0.60, 0.40],
+        eq:   [0.80, 2.40, 0.40],
+        calcK: function (c) { return (c[2] * c[2]) / (c[0] * Math.pow(c[1], 3)); },
+        formula: "[NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>)",
+        vNote: "<strong>Volume does NOT cancel in the calculation!</strong> Because numerator has power 2 while denominator has power 4, forgetting to divide moles by <i>V</i> gives the wrong calculated <i>K</i> (off by a factor of <span class=\"mono\">V<sup>2</sup></span>). In a real flask at constant <i>T</i>, changing <i>V</i> shifts the moles so <i>K</i> stays constant."
+      }
+    };
+
+    var curIce = "ester";
+
+    function renderIce() {
+      var sc = iceCases[curIce];
+      var V = Number(byId("ice-v").value);
+      byId("ice-v-out").innerHTML = V.toFixed(2) + " dm<sup>3</sup>";
+      byId("ice-kicker").textContent = sc.kicker;
+      byId("ice-title").textContent = sc.title + " (V = " + V.toFixed(2) + " dm\u00b3)";
+
+      var concs = sc.eq.map(function (n) { return n / V; });
+      var K = sc.calcK(concs);
+
+      function rowCells(arr, signed) {
+        return arr.map(function (x) {
+          var s = signed ? (x >= 0 ? "+" + x.toFixed(4).replace(/00$/, "") : "&minus;" + Math.abs(x).toFixed(4).replace(/00$/, "")) : x.toFixed(4).replace(/00$/, "");
+          return '<td class="mono">' + s + '</td>';
+        }).join("");
+      }
+
+      var tbl =
+        '<table class="data hl-table">' +
+          '<thead><tr><th>Row</th>' + sc.cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + '</tr></thead>' +
+          '<tbody>' +
+            '<tr><td><strong>Initial (mol)</strong></td>' + rowCells(sc.init, false) + '</tr>' +
+            '<tr><td><strong>Change (mol)</strong></td>' + rowCells(sc.chg, true) + '</tr>' +
+            '<tr><td><strong>Equilibrium (mol)</strong></td>' + rowCells(sc.eq, false) + '</tr>' +
+            '<tr><td><strong>Eqm conc. (mol dm<sup>&minus;3</sup>)</strong></td>' + concs.map(function (c) { return '<td class="mono"><strong>' + c.toFixed(4) + '</strong></td>'; }).join("") + '</tr>' +
+          '</tbody>' +
+        '</table>';
+
+      byId("ice-table-host").innerHTML = tbl;
+      byId("ice-readout").innerHTML =
+        "<strong>Calculated <i>K</i> for these equilibrium moles in " + V.toFixed(2) + " dm<sup>3</sup>:</strong> <span class=\"mono\">K = " + sc.formula + " = <strong>" + fmtSciHTML(K, 3) + "</strong></span>.<br>" + sc.vNote;
+    }
+
+    document.querySelectorAll("[data-ice]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curIce = b.dataset.ice;
+        document.querySelectorAll("[data-ice]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        renderIce();
+      });
+    });
+    byId("ice-v").addEventListener("input", renderIce);
+    renderIce();
+
+    quickCheck(byId("qc-h2"), [
+      {
+        q: "For which reaction can equilibrium <strong>moles</strong> be substituted directly into the <i>K</i> expression without knowing the container volume?",
+        o: [
+          "<span class=\"mono\">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>",
+          "<span class=\"mono\">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</span>",
+          "<span class=\"mono\">H<sub>2</sub>(g) + I<sub>2</sub>(g) &#8652; 2HI(g)</span>",
+          "<span class=\"mono\">N<sub>2</sub>O<sub>4</sub>(g) &#8652; 2NO<sub>2</sub>(g)</span>"
+        ],
+        a: 2,
+        e: "Only H₂ + I₂ ⇌ 2HI has the same total power (2) in numerator and denominator, so the volume factors cancel completely."
+      },
+      {
+        q: "In <span class=\"mono\">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</span>, 0.40 mol of SO<sub>3</sub> is formed from initial SO<sub>2</sub> and O<sub>2</sub>. What is the change in moles of O<sub>2</sub>?",
+        o: [
+          "<span class=\"mono\">&minus;0.40 mol</span>",
+          "<span class=\"mono\">&minus;0.20 mol</span>",
+          "<span class=\"mono\">+0.20 mol</span>",
+          "<span class=\"mono\">&minus;0.80 mol</span>"
+        ],
+        a: 1,
+        e: "The ratio O₂ : SO₃ is 1 : 2, and O₂ is consumed as SO₃ forms, so Δn(O₂) = −(1/2) × 0.40 = −0.20 mol."
+      },
+      {
+        q: "A 2.00 dm<sup>3</sup> flask at equilibrium contains 0.400 mol A and 0.800 mol B for <span class=\"mono\">A(g) &#8652; 2B(g)</span>. What is the value of <i>K</i>?",
+        o: [
+          "<span class=\"mono\">0.800</span>",
+          "<span class=\"mono\">1.60</span>",
+          "<span class=\"mono\">2.00</span>",
+          "<span class=\"mono\">0.400</span>"
+        ],
+        a: 0,
+        e: "[A] = 0.400 / 2.00 = 0.200 mol dm⁻³ and [B] = 0.800 / 2.00 = 0.400 mol dm⁻³. Thus K = [B]² / [A] = (0.400)² / 0.200 = 0.160 / 0.200 = 0.800."
+      },
+      {
+        q: "When is the approximation <span class=\"mono\">[reactant]<sub>initial</sub> &minus; x &approx; [reactant]<sub>initial</sub></span> justified in IB HL equilibrium calculations?",
+        o: [
+          "Whenever &Delta;<i>n</i>(gas) = 0 so volume cancels out of <i>K</i>.",
+          "Whenever initial concentrations of all reactants are equal.",
+          "Whenever <i>K</i> is very large (<span class=\"mono\">K &gt; 10<sup>3</sup></span>).",
+          "Whenever <i>K</i> is very small (<span class=\"mono\">K &lt; 10<sup>&minus;3</sup></span>) and change &lt; 5%."
+        ],
+        a: 3,
+        e: "When K is very small, equilibrium lies far to the left so the amount reacted (x) is negligible compared to the initial concentration."
+      },
+      {
+        q: "For <span class=\"mono\">I<sub>2</sub>(g) &#8652; 2I(g)</span>, <span class=\"mono\">K = 4.0 &times; 10<sup>&minus;6</sup></span>. If initial <span class=\"mono\">[I<sub>2</sub>] = 0.10 mol dm<sup>&minus;3</sup></span>, what is the equilibrium concentration of <span class=\"mono\">I(g)</span> using the small-<i>K</i> approximation?",
+        o: [
+          "<span class=\"mono\">3.2 &times; 10<sup>&minus;4</sup> mol dm<sup>&minus;3</sup></span>",
+          "<span class=\"mono\">6.3 &times; 10<sup>&minus;4</sup> mol dm<sup>&minus;3</sup></span>",
+          "<span class=\"mono\">2.0 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup></span>",
+          "<span class=\"mono\">4.0 &times; 10<sup>&minus;7</sup> mol dm<sup>&minus;3</sup></span>"
+        ],
+        a: 1,
+        e: "Let [I] = 2x, so K = (2x)² / 0.10 = 4x² / 0.10 = 4.0 × 10⁻⁶ → 4x² = 4.0 × 10⁻⁷ → x² = 1.0 × 10⁻⁷ → x = 3.16 × 10⁻⁴, so [I] = 2x = 6.3 × 10⁻⁴ mol dm⁻³."
+      },
+      {
+        q: "In the ICE table for <span class=\"mono\">2NH<sub>3</sub>(g) &#8652; 3H<sub>2</sub>(g) + N<sub>2</sub>(g)</span>, if <span class=\"mono\">[N<sub>2</sub>] = x</span> and <span class=\"mono\">[H<sub>2</sub>] = 3x</span>, what is the correct expansion of <span class=\"mono\">[H<sub>2</sub>]<sup>3</sup>[N<sub>2</sub>]</span>?",
+        o: [
+          "<span class=\"mono\">3x<sup>4</sup></span>",
+          "<span class=\"mono\">9x<sup>4</sup></span>",
+          "<span class=\"mono\">27x<sup>4</sup></span>",
+          "<span class=\"mono\">27x<sup>3</sup></span>"
+        ],
+        a: 2,
+        e: "(3x)³ × x = (27x³) × x = 27x⁴. Always cube the numerical coefficient as well as x."
+      },
+      {
+        q: "In a 500 cm<sup>3</sup> vessel, 0.200 mol of X reaches equilibrium for <span class=\"mono\">2X(g) &#8652; Y(g)</span> with 0.050 mol of Y present. What is <span class=\"mono\">[X]<sub>eqm</sub></span>?",
+        o: [
+          "<span class=\"mono\">0.200 mol dm<sup>&minus;3</sup></span>",
+          "<span class=\"mono\">0.100 mol dm<sup>&minus;3</sup></span>",
+          "<span class=\"mono\">0.300 mol dm<sup>&minus;3</sup></span>",
+          "<span class=\"mono\">0.150 mol dm<sup>&minus;3</sup></span>"
+        ],
+        a: 0,
+        e: "Forming 0.050 mol Y consumes 2 × 0.050 = 0.100 mol X, leaving 0.200 − 0.100 = 0.100 mol X in 0.500 dm³, so [X] = 0.100 / 0.500 = 0.200 mol dm⁻³."
+      }
+    ], { title: "H2 Quick Check · ICE Tables & Small-K Approximation", hl: true });
+  </script>
+</body>
+</html>

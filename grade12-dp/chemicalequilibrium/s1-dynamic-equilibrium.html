@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S1 · Dynamic Equilibrium &amp; Systems · Grade 12 Equilibrium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S1</span>
+          <span class="s">&#8652;</span>
+          <span class="n">R2.3.1</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.3.1 · Dynamic Equilibrium</p>
+          <h1>Dynamic Equilibrium, Physical vs Chemical &amp; Closed Systems</h1>
+          <p class="lead">Why does a reversible reaction appear to stop even though reactants are still left in the flask? Discover what dynamic equilibrium really means, why both directions reach the same final mixture, and when a closed system is essential.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#reversible">1. Reversible reactions</a>
+            <a href="#eqm-sim">2. Approach simulator</a>
+            <a href="#physical-systems">3. Physical &amp; closed systems</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reversible">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · Core Idea (R2.3.1)</p>
+        <h2>Reversible Reactions &amp; Why Colour Stops Changing</h2>
+
+        <div class="callout info" style="margin-bottom:22px">
+          <strong>Classroom hook:</strong> Mix pale-yellow <span class="mono">Fe<sup>3+</sup>(aq)</span> with colourless <span class="mono">SCN<sup>&minus;</sup>(aq)</span> and the solution turns deep blood-red within a second:
+          <div class="eq-block" style="margin-top:10px;margin-bottom:6px">Fe<sup>3+</sup>(aq) + SCN<sup>&minus;</sup>(aq) &#8652; FeSCN<sup>2+</sup>(aq)</div>
+          Then the red colour stops darkening. Has the reaction stopped? <strong>No.</strong> Forward and backward reactions are both still happening at the exact same rate.
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Completion vs Reversible Reactions</h3>
+            <ul>
+              <li><strong>Completion (&#8594;):</strong> reactants are used up until the limiting reagent runs out and the reaction genuinely stops (e.g. burning magnesium in excess oxygen).</li>
+              <li><strong>Reversible (&#8652;):</strong> products react to re-form the original reactants. Two half-arrows (<span class="mono">&#8652;</span>) indicate reversibility.</li>
+              <li><strong>Classic solid example:</strong> heating blue hydrated copper(II) sulfate drives off water vapour to leave white anhydrous powder; adding liquid water turns it blue again:<br><span class="mono">CuSO<sub>4</sub>&middot;5H<sub>2</sub>O(s) &#8652; CuSO<sub>4</sub>(s) + 5H<sub>2</sub>O(g/l)</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-green">
+            <h3>The Three Characteristics of Dynamic Equilibrium</h3>
+            <p>In a <strong>closed system</strong> at constant temperature:</p>
+            <ul>
+              <li><strong>Equal rates:</strong> the rate of the forward reaction equals the rate of the backward reaction (<span class="mono">rate<sub>fwd</sub> = rate<sub>rev</sub> &ne; 0</span>).</li>
+              <li><strong>Constant concentrations:</strong> concentrations of reactants and products stay <strong>constant</strong> (not equal).</li>
+              <li><strong>No macroscopic change:</strong> observable properties such as colour, pressure, and density stay constant because they depend on concentration.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="eqm-sim">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Interactive Simulator</p>
+        <h2>Reaching the Same Equilibrium From Either Side</h2>
+        <div class="prose">
+          <p>Equilibrium is a property of the reaction at a given temperature, not of which substances you put into the flask first. Compare how <strong>concentrations</strong> and <strong>reaction rates</strong> evolve over time.</p>
+        </div>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Equilibrium Simulator · Reactant A &#8652; Product B (equilibrium ratio [B]/[A] = 10 at fixed T)</span>
+              <h3 id="sim-title">Starting from pure reactants (11 mol dm⁻³ A, 0 mol dm⁻³ B)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between <strong>pure reactants</strong>, <strong>pure products</strong>, and an <strong>open flask</strong> (where gaseous product escapes; explored further in Step 3), then drag the time slider to watch the two rates meet while closed-flask concentrations settle at the same 10 : 1 plateaus.
+          </div>
+
+          <div class="btn-row" id="start-btns" role="group" aria-label="Choose starting flask setup">
+            <span class="row-label">Starting flask:</span>
+            <button class="btn active" type="button" data-start="reactants" aria-pressed="true">Start with pure reactants (A)</button>
+            <button class="btn" type="button" data-start="products" aria-pressed="false">Start with pure products (B)</button>
+            <button class="btn" type="button" data-start="open" aria-pressed="false">Open flask (product escapes)</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="eq-t-slider">Inspect time <i>t</i>:</label>
+            <input id="eq-t-slider" type="range" min="0" max="100" step="1" value="75">
+            <output id="eq-t-out"><i>t</i> = 75 s &middot; eqm</output>
+          </div>
+
+          <div class="grid-2" style="gap:16px">
+            <div>
+              <svg id="svg-conc" viewBox="0 0 460 280" style="width:100%;display:block" role="img" aria-label="Concentration against time graph approaching equilibrium"></svg>
+            </div>
+            <div>
+              <svg id="svg-rate" viewBox="0 0 460 280" style="width:100%;display:block" role="img" aria-label="Forward and reverse reaction rates against time meeting at equilibrium"></svg>
+            </div>
+          </div>
+
+          <div class="callout wide" id="sim-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="physical-systems">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · Physical Equilibrium, Systems &amp; Exam Traps</p>
+        <h2>Physical Equilibrium &amp; Closed vs Open Systems</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Physical vs Chemical Equilibrium</h3>
+            <ul>
+              <li><strong>Physical equilibrium:</strong> the <em>same</em> substance exchanging between two phases in a sealed vessel, e.g. a stoppered bottle of ethanol or water:<br><span class="mono">C<sub>2</sub>H<sub>5</sub>OH(l) &#8652; C<sub>2</sub>H<sub>5</sub>OH(g)</span> or <span class="mono">H<sub>2</sub>O(l) &#8652; H<sub>2</sub>O(g)</span>.</li>
+              <li>At equilibrium, <span class="mono">rate of evaporation = rate of condensation</span>. Liquid level and vapour pressure stay constant while individual molecules continuously cross the surface.</li>
+              <li><strong>Chemical equilibrium:</strong> bonds break and form between different substances, e.g. <span class="mono">2HI(g) &#8652; H<sub>2</sub>(g) + I<sub>2</sub>(g)</span>. Both are dynamic and require a closed system.</li>
+            </ul>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Closed System vs Open System</h3>
+            <ul>
+              <li><strong>Closed system:</strong> no matter enters or leaves the reaction mixture (energy can still be exchanged).</li>
+              <li><strong>Gas involved? Must be sealed.</strong> In a sealed vessel, <span class="mono">CaCO<sub>3</sub>(s) &#8652; CaO(s) + CO<sub>2</sub>(g)</span> reaches equilibrium. Remove the lid and <span class="mono">CO<sub>2</sub>(g)</span> escapes continuously, so the decomposition goes to completion.</li>
+              <li><strong>All-aqueous exception:</strong> if every reactant and product is dissolved in solution with no volatile gases escaping (e.g. <span class="mono">Fe<sup>3+</sup>(aq) + SCN<sup>&minus;</sup>(aq) &#8652; FeSCN<sup>2+</sup>(aq)</span>), equilibrium can still be reached in an open flask.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px;margin-bottom:12px">Examiner Myth-Busters (Most Common Mark Losses)</h3>
+        <div class="grid-2">
+          <div class="card top-brick">
+            <span class="badge bad">Trap 1 · Loses the mark</span>
+            <h4 style="margin-top:8px">"At equilibrium, concentrations of reactants and products are equal."</h4>
+            <p style="margin-top:6px"><strong>Fix:</strong> The <strong>rates</strong> are equal; concentrations are <strong>constant</strong> (they stop changing, but are almost never equal to each other).</p>
+          </div>
+          <div class="card top-brick">
+            <span class="badge bad">Trap 2 · Loses the mark</span>
+            <h4 style="margin-top:8px">"Equilibrium means the reaction has stopped."</h4>
+            <p style="margin-top:6px"><strong>Fix:</strong> Equilibrium is <strong>dynamic</strong>. Forward and backward reactions continue at equal, non-zero rates, so net change is zero.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S1 Quick Check (7 Questions)</h2>
+        <div id="qc-s1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s1-dynamic-equilibrium.html");
+
+    var startMode = "reactants";
+    var curTime = 75;
+
+    function getState(mode, t) {
+      // Exact first-order relaxation: k_f = 0.08, k_r = 0.008 -> k_f + k_r = 0.088
+      var kRelax = 0.088;
+      var e = Math.exp(-kRelax * t);
+      if (mode === "reactants") {
+        var a = 1 + 10 * e;
+        var b = 10 * (1 - e);
+        return { a: a, b: b, rf: 0.08 * a, rr: 0.008 * b };
+      } else if (mode === "products") {
+        var a2 = 1 * (1 - e);
+        var b2 = 10 + 1 * e;
+        return { a: a2, b: b2, rf: 0.08 * a2, rr: 0.008 * b2 };
+      } else {
+        var a3 = 11 * Math.exp(-0.045 * t);
+        return { a: a3, b: 0, rf: 0.08 * a3, rr: 0 };
+      }
+    }
+
+    function drawSim() {
+      var svgC = byId("svg-conc");
+      var svgR = byId("svg-rate");
+      var pad = { l: 54, r: 20, t: 28, b: 44 };
+      var W = 460, H = 280;
+      var pw = W - pad.l - pad.r;
+      var ph = H - pad.t - pad.b;
+
+      var maxRate = startMode === "products" ? 0.12 : 0.95;
+      var rateTicks = startMode === "products" ? [0, 0.04, 0.08, 0.12] : [0, 0.3, 0.6, 0.9];
+
+      function xOf(t) { return pad.l + (t / 100) * pw; }
+      function ycOf(c) { return pad.t + ph - (c / 12) * ph; }
+      function yrOf(r) { return pad.t + ph - (r / maxRate) * ph; }
+
+      var ptsA = [], ptsB = [], ptsRf = [], ptsRr = [];
+      for (var t = 0; t <= 100; t += 2) {
+        var st = getState(startMode, t);
+        ptsA.push(xOf(t).toFixed(1) + "," + ycOf(st.a).toFixed(1));
+        ptsB.push(xOf(t).toFixed(1) + "," + ycOf(st.b).toFixed(1));
+        ptsRf.push(xOf(t).toFixed(1) + "," + yrOf(st.rf).toFixed(1));
+        ptsRr.push(xOf(t).toFixed(1) + "," + yrOf(st.rr).toFixed(1));
+      }
+
+      var cur = getState(startMode, curTime);
+      var xCur = xOf(curTime);
+      var endSt = getState(startMode, 100);
+      var yLblB = ycOf(endSt.b) - 8;
+      var yLblA = ycOf(endSt.a) - 8;
+      if (Math.abs(yLblA - yLblB) < 16) {
+        yLblA = Math.min(yLblA, yLblB) - 16;
+      }
+
+      // Concentration SVG
+      var cHtml =
+        '<rect x="0" y="0" width="460" height="280" rx="10" fill="#ffffff"/>' +
+        '<text x="230" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Concentration vs Time</text>';
+
+      [0, 5, 10].forEach(function (v) {
+        var y = ycOf(v);
+        cHtml += '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (W - pad.r) + '" y2="' + y + '" stroke="#e8edf3" stroke-width="1"/>';
+        cHtml += '<text x="' + (pad.l - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11.5" fill="#5a6573">' + v + '</text>';
+      });
+
+      if (startMode !== "open") {
+        cHtml += '<line x1="' + xOf(70) + '" y1="' + pad.t + '" x2="' + xOf(70) + '" y2="' + (H - pad.b) + '" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2"/>';
+        cHtml += '<text x="' + (xOf(70) - 6) + '" y="' + (pad.t + 14) + '" text-anchor="end" font-size="10.5" fill="#5a6573">Equilibrium reached</text>';
+      }
+
+      cHtml +=
+        '<line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (H - pad.b) + '" stroke="#374252" stroke-width="1.8"/>' +
+        '<line x1="' + pad.l + '" y1="' + (H - pad.b) + '" x2="' + (W - pad.r) + '" y2="' + (H - pad.b) + '" stroke="#374252" stroke-width="1.8"/>' +
+        '<text x="16" y="' + (pad.t + ph / 2) + '" text-anchor="middle" font-size="11.5" fill="#374252" transform="rotate(-90 16 ' + (pad.t + ph / 2) + ')">Conc. (mol dm&#8315;&#179;)</text>' +
+        '<text x="' + (pad.l + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11.5" fill="#374252">Time (s)</text>' +
+        '<polyline fill="none" stroke="#266939" stroke-width="2.8" points="' + ptsA.join(" ") + '"/>' +
+        '<polyline fill="none" stroke="#a23b1e" stroke-width="2.8" stroke-dasharray="7 3" points="' + ptsB.join(" ") + '"/>' +
+        '<line x1="' + xCur + '" y1="' + pad.t + '" x2="' + xCur + '" y2="' + (H - pad.b) + '" stroke="#1f5a96" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+        '<circle cx="' + xCur + '" cy="' + ycOf(cur.a) + '" r="5" fill="#266939" stroke="#fff" stroke-width="1.5"/>' +
+        '<circle cx="' + xCur + '" cy="' + ycOf(cur.b) + '" r="5" fill="#a23b1e" stroke="#fff" stroke-width="1.5"/>' +
+        '<text x="' + (W - pad.r - 4) + '" y="' + yLblB.toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#a23b1e">- - Product [B]' + (startMode === "open" ? " (escapes)" : "") + '</text>' +
+        '<text x="' + (W - pad.r - 4) + '" y="' + yLblA.toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#266939">&#9473; Reactant [A]</text>';
+      svgC.innerHTML = cHtml;
+
+      // Rate SVG
+      var rHtml =
+        '<rect x="0" y="0" width="460" height="280" rx="10" fill="#ffffff"/>' +
+        '<text x="230" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Reaction Rate vs Time' + (startMode === "products" ? " (zoomed scale)" : "") + '</text>';
+
+      rateTicks.forEach(function (rv) {
+        var y = yrOf(rv);
+        rHtml += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="#e8edf3" stroke-width="1"/>';
+        rHtml += '<text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5a6573">' + (startMode === "products" ? rv.toFixed(2) : rv.toFixed(1)) + '</text>';
+      });
+
+      if (startMode !== "open") {
+        rHtml += '<line x1="' + xOf(70) + '" y1="' + pad.t + '" x2="' + xOf(70) + '" y2="' + (H - pad.b) + '" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2"/>';
+        rHtml += '<text x="' + (xOf(70) - 6) + '" y="' + (pad.t + 14) + '" text-anchor="end" font-size="10.5" fill="#5a6573">Rate fwd = Rate rev</text>';
+      }
+
+      rHtml +=
+        '<line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (H - pad.b) + '" stroke="#374252" stroke-width="1.8"/>' +
+        '<line x1="' + pad.l + '" y1="' + (H - pad.b) + '" x2="' + (W - pad.r) + '" y2="' + (H - pad.b) + '" stroke="#374252" stroke-width="1.8"/>' +
+        '<text x="16" y="' + (pad.t + ph / 2) + '" text-anchor="middle" font-size="11.5" fill="#374252" transform="rotate(-90 16 ' + (pad.t + ph / 2) + ')">Rate (mol dm&#8315;&#179; s&#8315;&#185;)</text>' +
+        '<text x="' + (pad.l + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11.5" fill="#374252">Time (s)</text>' +
+        '<polyline fill="none" stroke="#1f5a96" stroke-width="2.8" points="' + ptsRf.join(" ") + '"/>' +
+        '<polyline fill="none" stroke="#643899" stroke-width="2.8" stroke-dasharray="6 3" points="' + ptsRr.join(" ") + '"/>' +
+        '<line x1="' + xCur + '" y1="' + pad.t + '" x2="' + xCur + '" y2="' + (H - pad.b) + '" stroke="#1f5a96" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+        '<circle cx="' + xCur + '" cy="' + yrOf(cur.rf) + '" r="5" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>' +
+        '<circle cx="' + xCur + '" cy="' + yrOf(cur.rr) + '" r="5" fill="#643899" stroke="#fff" stroke-width="1.5"/>' +
+        '<text x="' + (W - pad.r - 4) + '" y="' + (pad.t + 34) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#1f5a96">&#9473; Forward rate</text>' +
+        '<text x="' + (W - pad.r - 4) + '" y="' + (pad.t + 50) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#643899">- - Reverse rate</text>';
+      svgR.innerHTML = rHtml;
+
+      var title = byId("sim-title");
+      var out = byId("eq-t-out");
+      var ro = byId("sim-readout");
+      var atEq = startMode !== "open" && curTime >= 70;
+      out.innerHTML = "<i>t</i> = " + curTime + " s &middot; " + (startMode === "open" ? "open" : (atEq ? "eqm" : "approaching"));
+
+      if (startMode === "reactants") {
+        title.textContent = "Starting from pure reactants (11 mol dm\u207b\u00b3 A, 0 mol dm\u207b\u00b3 B)";
+      } else if (startMode === "products") {
+        title.textContent = "Starting from pure products (0 mol dm\u207b\u00b3 A, 11 mol dm\u207b\u00b3 B)";
+      } else {
+        title.textContent = "Open system: gaseous product B escapes continuously";
+      }
+
+      if (startMode === "open") {
+        ro.innerHTML =
+          "<strong>Open system at <i>t</i> = " + curTime + " s:</strong> <span class=\"mono\">[A] = " + cur.a.toFixed(2) + " mol dm<sup>&minus;3</sup></span>, while product B escapes (<span class=\"mono\">[B]<sub>in flask</sub> = 0</span>). " +
+          "Because the reverse rate stays zero, the reaction never reaches equilibrium and reactant A runs down towards completion.";
+      } else if (atEq) {
+        ro.innerHTML =
+          "<strong>Dynamic equilibrium at <i>t</i> = " + curTime + " s:</strong> <span class=\"mono\">[A] = " + cur.a.toFixed(2) + "</span> and <span class=\"mono\">[B] = " + cur.b.toFixed(2) + " mol dm<sup>&minus;3</sup></span> (constant, <strong>not</strong> equal!). " +
+          "Both rates converge at <span class=\"mono\">rate<sub>fwd</sub> = " + cur.rf.toFixed(3) + "</span> and <span class=\"mono\">rate<sub>rev</sub> = " + cur.rr.toFixed(3) + " mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span> (&ne; 0), approaching the exact same 10 : 1 ratio from either side.";
+      } else {
+        var dir = cur.rf > cur.rr ? "Forward rate (" + cur.rf.toFixed(3) + ") exceeds reverse rate (" + cur.rr.toFixed(3) + "), so [B] increases and [A] decreases." : "Reverse rate (" + cur.rr.toFixed(3) + ") exceeds forward rate (" + cur.rf.toFixed(3) + "), so [A] increases and [B] decreases.";
+        ro.innerHTML =
+          "<strong>Not yet at equilibrium (<i>t</i> = " + curTime + " s):</strong> <span class=\"mono\">[A] = " + cur.a.toFixed(2) + "</span>, <span class=\"mono\">[B] = " + cur.b.toFixed(2) + " mol dm<sup>&minus;3</sup></span>. " + dir;
+      }
+    }
+
+    document.querySelectorAll("[data-start]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        startMode = b.dataset.start;
+        document.querySelectorAll("[data-start]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        drawSim();
+      });
+    });
+
+    byId("eq-t-slider").addEventListener("input", function (ev) {
+      curTime = Number(ev.target.value);
+      drawSim();
+    });
+    drawSim();
+
+    quickCheck(byId("qc-s1"), [
+      {
+        q: "Which statement correctly describes a chemical system at dynamic equilibrium?",
+        o: [
+          "Forward and backward rates are equal and concentrations remain constant.",
+          "Reactant and product concentrations are equal and both reactions stop.",
+          "Forward reaction goes to completion so the backward rate drops to zero.",
+          "Reactant mass equals product mass inside an open reaction container."
+        ],
+        a: 0,
+        e: "At dynamic equilibrium in a closed system, forward and reverse rates are equal (and non-zero), so concentrations remain constant (not equal)."
+      },
+      {
+        q: "A sealed flask contains liquid ethanol and ethanol vapour at 25 &deg;C: <span class=\"mono\">C<sub>2</sub>H<sub>5</sub>OH(l) &#8652; C<sub>2</sub>H<sub>5</sub>OH(g)</span>. Which statement is true at equilibrium?",
+        o: [
+          "Evaporation stops completely once the air above the liquid is saturated.",
+          "Evaporation and condensation continue at equal rates with constant liquid level.",
+          "The mass of liquid ethanol equals the mass of ethanol vapour inside the flask.",
+          "This is a chemical equilibrium because covalent bonds break during evaporation."
+        ],
+        a: 1,
+        e: "Phase change between liquid and vapour of the same substance is a physical equilibrium: evaporation and condensation continue at equal rates."
+      },
+      {
+        q: "Calcium carbonate decomposes when heated: <span class=\"mono\">CaCO<sub>3</sub>(s) &#8652; CaO(s) + CO<sub>2</sub>(g)</span>. Why does it fail to reach equilibrium in an open crucible?",
+        o: [
+          "Heat cannot enter an open crucible uniformly enough to sustain a reverse reaction.",
+          "Solid CaO reacts irreversibly with nitrogen and oxygen in the surrounding air.",
+          "Carbon dioxide escapes continuously, so the reverse rate cannot match the forward rate.",
+          "Reversible reactions cannot reach equilibrium when solids are present in the mixture."
+        ],
+        a: 2,
+        e: "When a gas escapes from an open system, the backward reaction cannot balance the forward reaction, so decomposition continues to completion."
+      },
+      {
+        q: "Two sealed vessels of identical volume at the same temperature are set up for <span class=\"mono\">2HI(g) &#8652; H<sub>2</sub>(g) + I<sub>2</sub>(g)</span>. Vessel 1 starts with 2.0 mol HI; Vessel 2 starts with 1.0 mol H<sub>2</sub> and 1.0 mol I<sub>2</sub>. Once both reach equilibrium:",
+        o: [
+          "Vessel 1 contains only H<sub>2</sub> and I<sub>2</sub>, while Vessel 2 contains only HI.",
+          "Vessel 1 retains a higher [HI] than Vessel 2 because it began with pure HI.",
+          "The two vessels settle at different final product-to-reactant ratios.",
+          "Both vessels reach the exact same equilibrium concentrations of all three gases."
+        ],
+        a: 3,
+        e: "Equilibrium can be approached from either pure reactants or equivalent pure products, reaching the exact same composition at constant temperature."
+      },
+      {
+        q: "Which reversible reaction can reach dynamic equilibrium in an <strong>open</strong> beaker at room temperature?",
+        o: [
+          "<span class=\"mono\">Fe<sup>3+</sup>(aq) + SCN<sup>&minus;</sup>(aq) &#8652; FeSCN<sup>2+</sup>(aq)</span>",
+          "<span class=\"mono\">CaCO<sub>3</sub>(s) &#8652; CaO(s) + CO<sub>2</sub>(g)</span>",
+          "<span class=\"mono\">N<sub>2</sub>O<sub>4</sub>(g) &#8652; 2NO<sub>2</sub>(g)</span>",
+          "<span class=\"mono\">H<sub>2</sub>O(l) &#8652; H<sub>2</sub>O(g)</span>"
+        ],
+        a: 0,
+        e: "When all reactants and products are non-volatile dissolved aqueous ions, none escape from the solution, so equilibrium can be established in an open flask."
+      },
+      {
+        q: "On a concentration vs time graph starting from pure reactants, how can you tell a reversible reaction does <em>not</em> go to completion?",
+        o: [
+          "The product concentration curve rises in a straight line without flattening out.",
+          "The reactant curve crosses the product curve at exactly half the starting concentration.",
+          "The reactant curve levels off horizontally above zero rather than reaching zero.",
+          "Both reactant and product curves continue rising steadily without ever plateauing."
+        ],
+        a: 2,
+        e: "In a reversible reaction, some reactant always remains at equilibrium, so the reactant curve flattens to a positive horizontal plateau above zero."
+      },
+      {
+        q: "A student writes: 'At equilibrium, macroscopic properties stop changing because the forward and backward reactions stop.' What is wrong with this?",
+        o: [
+          "Macroscopic properties such as colour continue to oscillate at equilibrium.",
+          "Both reactions continue at equal rates; only the <em>net</em> change is zero.",
+          "Only the forward reaction continues while the backward reaction stops completely.",
+          "Macroscopic properties only remain constant when the vessel is left open."
+        ],
+        a: 1,
+        e: "Equilibrium is dynamic: forward and backward reactions still run at equal, non-zero rates, so there is no net change in concentration or colour."
+      }
+    ], { title: "S1 Quick Check · Dynamic Equilibrium" });
+  </script>
+</body>
+</html>

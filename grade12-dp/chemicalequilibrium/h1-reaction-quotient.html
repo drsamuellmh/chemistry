@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H1 · The Reaction Quotient Q · Grade 12 Equilibrium (HL)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H1</span>
+          <span class="s"><i>Q</i> vs <i>K</i></span>
+          <span class="n">R2.3.5</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Extension</span> Reactivity 2.3.5 · The Reaction Quotient</p>
+          <h1>The Reaction Quotient (<i>Q</i>) &amp; Predicting Direction</h1>
+          <p class="lead">Evaluate the equilibrium expression at <em>any</em> moment during a reaction. Comparing <i>Q</i> against <i>K</i> turns qualitative Le Chatelier predictions from S4 into an exact quantitative test for direction.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#q-vs-k">1. Q vs K logic</a>
+            <a href="#q-compass">2. Interactive Q-vs-K compass</a>
+            <a href="#worked-q">3. Worked example &amp; LCP link</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="q-vs-k">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · Core Concept (R2.3.5)</p>
+        <h2>Same Formula, Different Moment: <i>Q</i> vs <i>K</i></h2>
+        <div class="prose">
+          <p>In S4, Le Chatelier's principle predicted shifts qualitatively. In Higher Level, the <strong>reaction quotient <i>Q</i></strong> proves the exact shift direction mathematically for any mixture of concentrations.</p>
+        </div>
+
+        <div class="formula-box hl">
+          For &nbsp; <i>a</i>A + <i>b</i>B &#8652; <i>c</i>C + <i>d</i>D : &nbsp;&nbsp; <i>Q</i> = [C]<sub>t</sub><sup><i>c</i></sup>[D]<sub>t</sub><sup><i>d</i></sup> / ([A]<sub>t</sub><sup><i>a</i></sup>[B]<sub>t</sub><sup><i>b</i></sup>)
+          <span class="formula-sub"><i>Q</i> can be calculated at <strong>any time <i>t</i></strong> using non-equilibrium concentrations; <i>K</i> is the fixed target value reached <strong>only at equilibrium</strong> (at a given temperature).</span>
+        </div>
+
+        <div class="scroll-x">
+          <table class="data hl-table">
+            <thead>
+              <tr>
+                <th>Comparison</th>
+                <th>What the Ratio Means</th>
+                <th>Direction Reaction Proceeds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>Q &lt; K</strong></td>
+                <td>Too few products / too many reactants compared with equilibrium.</td>
+                <td>Proceeds <strong>right</strong> (forward reaction favoured) until <i>Q</i> rises to equal <i>K</i>.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Q = K</strong></td>
+                <td>Ratio exactly matches the equilibrium constant at that temperature.</td>
+                <td><strong>At equilibrium</strong> (no net change; forward rate = backward rate).</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Q &gt; K</strong></td>
+                <td>Too many products / too few reactants compared with equilibrium.</td>
+                <td>Proceeds <strong>left</strong> (reverse reaction favoured) until <i>Q</i> falls to equal <i>K</i>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info" style="margin-top:18px">
+          <strong>Number-line check (never flip the direction under exam pressure):</strong> Picture <i>Q</i> and <i>K</i> on a number line. When <span class="mono">Q &lt; K</span>, <i>Q</i> sits to the <em>left</em> of <i>K</i>, so <i>Q</i> must slide <strong>right</strong> to reach <i>K</i> (the product numerator is too small, so the reaction makes more products). When <span class="mono">Q &gt; K</span>, <i>Q</i> sits to the <em>right</em> of <i>K</i> and slides <strong>left</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="q-compass">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Interactive Compass</p>
+        <h2>Interactive <i>Q</i>-vs-<i>K</i> Direction Compass</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Q Simulator · COI₂(g) &#8652; CO(g) + I₂(g) · K = 5.1 &times; 10⁻² at 298 K</span>
+              <h3 id="q-verdict-title">Mixture 1 · Q = 0.21 &gt; K (Shifts Left)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Click the three IB worked-example mixtures below, or drag the concentration sliders to watch <i>Q</i> slide across the logarithmic scale relative to the fixed marker <i>K</i> = 0.051.
+          </div>
+
+          <div class="btn-row" id="q-presets" role="group" aria-label="Choose example reaction mixture">
+            <span class="row-label">Presets:</span>
+            <button class="btn hl-btn active" type="button" data-qp="m1" aria-pressed="true">Mixture 1 (Q &gt; K)</button>
+            <button class="btn hl-btn" type="button" data-qp="m2" aria-pressed="false">Mixture 2 (Q = K)</button>
+            <button class="btn hl-btn" type="button" data-qp="m3" aria-pressed="false">Mixture 3 (Q &lt; K)</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="s-coi2">[COI<sub>2</sub>(g)]:</label>
+            <input id="s-coi2" type="range" min="0.005" max="0.200" step="0.001" value="0.012">
+            <output id="o-coi2">0.012 mol dm<sup>&minus;3</sup></output>
+          </div>
+          <div class="slider-row">
+            <label for="s-co">[CO(g)]:</label>
+            <input id="s-co" type="range" min="0.005" max="0.100" step="0.001" value="0.050">
+            <output id="o-co">0.050 mol dm<sup>&minus;3</sup></output>
+          </div>
+          <div class="slider-row">
+            <label for="s-i2">[I<sub>2</sub>(g)]:</label>
+            <input id="s-i2" type="range" min="0.005" max="0.100" step="0.001" value="0.050">
+            <output id="o-i2">0.050 mol dm<sup>&minus;3</sup></output>
+          </div>
+
+          <div class="scroll-x">
+            <svg id="svg-q" viewBox="0 0 700 160" style="width:100%;min-width:520px;max-width:700px;display:block;margin:10px auto" role="img" aria-label="Logarithmic number line comparing Q against K"></svg>
+          </div>
+
+          <div class="callout wide" id="q-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="worked-q">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Worked Example &amp; Quantifying Le Chatelier</p>
+        <h2>Worked Example &amp; Why <i>Q</i> Explains Le Chatelier</h2>
+
+        <div class="card top-purple" style="margin-bottom:22px">
+          <h3>IB Worked Example: Three Mixtures of <span class="mono">COI<sub>2</sub>(g) &#8652; CO(g) + I<sub>2</sub>(g)</span></h3>
+          <p>At 298 K, <span class="mono">K = 5.1 &times; 10<sup>&minus;2</sup></span>. Deduce whether each mixture is at equilibrium and, if not, which direction it proceeds.</p>
+          <div class="scroll-x" style="margin-top:12px">
+            <table class="data hl-table">
+              <thead>
+                <tr>
+                  <th>Mixture</th>
+                  <th>[COI<sub>2</sub>] / mol dm<sup>&minus;3</sup></th>
+                  <th>[CO] / mol dm<sup>&minus;3</sup></th>
+                  <th>[I<sub>2</sub>] / mol dm<sup>&minus;3</sup></th>
+                  <th>Calculated <i>Q</i> = [CO][I<sub>2</sub>] / [COI<sub>2</sub>]</th>
+                  <th>Conclusion</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td class="mono">0.012</td>
+                  <td class="mono">0.050</td>
+                  <td class="mono">0.050</td>
+                  <td class="mono">(0.050 &times; 0.050) / 0.012 = 0.21</td>
+                  <td><span class="badge warn">Q &gt; K &rarr; Shifts left</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td class="mono">0.020</td>
+                  <td class="mono">0.032</td>
+                  <td class="mono">0.032</td>
+                  <td class="mono">(0.032 &times; 0.032) / 0.020 = 0.051</td>
+                  <td><span class="badge good">Q = K &rarr; At equilibrium</span></td>
+                </tr>
+                <tr>
+                  <td><strong>3</strong></td>
+                  <td class="mono">0.150</td>
+                  <td class="mono">0.025</td>
+                  <td class="mono">0.025</td>
+                  <td class="mono">(0.025 &times; 0.025) / 0.150 = 0.0042</td>
+                  <td><span class="badge sl">Q &lt; K &rarr; Shifts right</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>How <i>Q</i> Explains Concentration &amp; Pressure Shifts</h3>
+            <ul>
+              <li><strong>Adding reactant:</strong> increases the denominator of <i>Q</i> immediately, making <span class="mono">Q &lt; K</span>. The system shifts right until <span class="mono">Q = K</span> again.</li>
+              <li><strong>Halving gas volume (doubling pressure):</strong> doubles every gas concentration. In <span class="mono">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>, the numerator scales by <span class="mono">2<sup>2</sup> = 4</span> while the denominator scales by <span class="mono">2<sup>4</sup> = 16</span>, so <span class="mono">Q<sub>new</sub> = K / 4 &lt; K</span> &rarr; shifts right!</li>
+            </ul>
+          </div>
+          <div class="card top-green">
+            <h3>How <i>Q</i> Explains Why Equal-Mole Pressures &amp; Dilutions Don't Shift</h3>
+            <ul>
+              <li>In <span class="mono">2HI(g) &#8652; H<sub>2</sub>(g) + I<sub>2</sub>(g)</span>, halving volume multiplies numerator by <span class="mono">2 &times; 2 = 4</span> and denominator by <span class="mono">2<sup>2</sup> = 4</span>. So <span class="mono">Q<sub>new</sub> = K</span> &rarr; zero shift!</li>
+              <li>In <span class="mono">Ce<sup>4+</sup>(aq) + Fe<sup>2+</sup>(aq) &#8652; Ce<sup>3+</sup>(aq) + Fe<sup>3+</sup>(aq)</span>, diluting by a factor of 2 multiplies both numerator and denominator by <span class="mono">(&frac12;)<sup>2</sup></span>, leaving <span class="mono">Q = K</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>H1 Quick Check (6 Questions)</h2>
+        <div id="qc-h1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h1-reaction-quotient.html");
+
+    var K_VAL = 0.051;
+    var qPresets = {
+      m1: { coi2: 0.012, co: 0.050, i2: 0.050 },
+      m2: { coi2: 0.020, co: 0.032, i2: 0.032 },
+      m3: { coi2: 0.150, co: 0.025, i2: 0.025 }
+    };
+
+    function fmtQSvg(q) {
+      if (q >= 0.01) return q.toFixed(3);
+      var exp = Math.floor(Math.log10(q));
+      var mant = q / Math.pow(10, exp);
+      return mant.toFixed(1) + " &times; 10<tspan baseline-shift=\"super\" font-size=\"9\">&minus;" + Math.abs(exp) + "</tspan>";
+    }
+
+    function drawQ() {
+      var coi2 = Number(byId("s-coi2").value);
+      var co = Number(byId("s-co").value);
+      var i2 = Number(byId("s-i2").value);
+      byId("o-coi2").innerHTML = coi2.toFixed(3) + " mol dm<sup>&minus;3</sup>";
+      byId("o-co").innerHTML = co.toFixed(3) + " mol dm<sup>&minus;3</sup>";
+      byId("o-i2").innerHTML = i2.toFixed(3) + " mol dm<sup>&minus;3</sup>";
+
+      var Q = (co * i2) / coi2;
+      var ratio = Q / K_VAL;
+      var verdict, color, arrowSvg;
+      if (Math.abs(ratio - 1) <= 0.04) {
+        verdict = "At equilibrium (Q = K)";
+        color = "#266939";
+      } else if (Q < K_VAL) {
+        verdict = "Proceeds RIGHT towards products (Q < K)";
+        color = "#1f5a96";
+      } else {
+        verdict = "Proceeds LEFT towards reactants (Q > K)";
+        color = "#a23b1e";
+      }
+
+      byId("q-verdict-title").innerHTML = "<i>Q</i> = " + fmtSciHTML(Q, 2) + " &middot; " + verdict;
+
+      // Exact log10 domain [-3.5, +0.5] mapped onto x in [50, 650]
+      function xLog(val) {
+        var lg = Math.log10(Math.max(3.2e-4, val));
+        var norm = (lg - (-3.5)) / (0.5 - (-3.5));
+        return 50 + Math.max(0, Math.min(1, norm)) * 600;
+      }
+
+      var xK = xLog(K_VAL);
+      var xQ = xLog(Q);
+      var x1e3 = xLog(1e-3);
+      var x1e0 = xLog(1);
+      arrowSvg = "";
+      if (Math.abs(xQ - xK) > 14) {
+        var dir = xQ < xK ? 1 : -1;
+        arrowSvg = '<line x1="' + (xQ + dir * 12).toFixed(1) + '" y1="78" x2="' + (xK - dir * 12).toFixed(1) + '" y2="78" stroke="' + color + '" stroke-width="3" marker-end="url(#qarr)"/>';
+      }
+
+      var svg =
+        '<rect x="0" y="0" width="700" height="160" rx="10" fill="#ffffff"/>' +
+        '<defs><marker id="qarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + color + '"/></marker></defs>' +
+        '<line x1="50" y1="78" x2="650" y2="78" stroke="#c4cddb" stroke-width="4" stroke-linecap="round"/>' +
+        '<line x1="' + x1e3.toFixed(1) + '" y1="72" x2="' + x1e3.toFixed(1) + '" y2="84" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<line x1="' + x1e0.toFixed(1) + '" y1="72" x2="' + x1e0.toFixed(1) + '" y2="84" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<line x1="' + xK.toFixed(1) + '" y1="44" x2="' + xK.toFixed(1) + '" y2="92" stroke="#1f3a5f" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+        '<text x="' + xK.toFixed(1) + '" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">K = 0.051 (fixed at 298 K)</text>' +
+        arrowSvg +
+        '<circle cx="' + xQ.toFixed(1) + '" cy="78" r="9" fill="' + color + '" stroke="#ffffff" stroke-width="2.5"/>' +
+        '<text x="' + Math.max(85, Math.min(615, xQ)).toFixed(1) + '" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="' + color + '">Q = ' + fmtQSvg(Q) + '</text>' +
+        '<text x="' + x1e3.toFixed(1) + '" y="142" text-anchor="middle" font-size="11.5" fill="#5a6573">10&#8315;&#179; (shift right &rarr;)</text>' +
+        '<text x="' + x1e0.toFixed(1) + '" y="142" text-anchor="middle" font-size="11.5" fill="#5a6573">10&#8304; (&larr; shift left)</text>';
+
+      byId("svg-q").innerHTML = svg;
+      byId("q-readout").innerHTML =
+        "<strong>Calculation:</strong> <span class=\"mono\">Q = (" + co.toFixed(3) + " &times; " + i2.toFixed(3) + ") / " + coi2.toFixed(3) + " = " + fmtSciHTML(Q, 2) + "</span> (compared with <span class=\"mono\">K = 5.1 &times; 10<sup>&minus;2</sup></span>). " +
+        "<strong>Verdict:</strong> " + verdict + ".";
+    }
+
+    document.querySelectorAll("[data-qp]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = qPresets[b.dataset.qp];
+        byId("s-coi2").value = p.coi2;
+        byId("s-co").value = p.co;
+        byId("s-i2").value = p.i2;
+        document.querySelectorAll("[data-qp]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        drawQ();
+      });
+    });
+
+    ["s-coi2", "s-co", "s-i2"].forEach(function (id) {
+      byId(id).addEventListener("input", function () {
+        document.querySelectorAll("[data-qp]").forEach(function (x) {
+          x.classList.remove("active");
+          x.setAttribute("aria-pressed", "false");
+        });
+        drawQ();
+      });
+    });
+    drawQ();
+
+    quickCheck(byId("qc-h1"), [
+      {
+        q: "How does the reaction quotient <i>Q</i> differ from the equilibrium constant <i>K</i>?",
+        o: [
+          "<i>Q</i> puts reactants in the numerator while <i>K</i> puts products on top.",
+          "<i>Q</i> uses concentrations at any instant; <i>K</i> uses equilibrium values.",
+          "<i>Q</i> includes pure solids whereas <i>K</i> omits all solids from the ratio.",
+          "<i>Q</i> stays fixed at constant temperature while <i>K</i> varies with time."
+        ],
+        a: 1,
+        e: "Q and K have the exact same mathematical expression, but Q is evaluated at any moment while K is the constant value at equilibrium."
+      },
+      {
+        q: "For a reversible reaction at 298 K, <span class=\"mono\">K = 4.0</span> and a mixture currently has <span class=\"mono\">Q = 0.80</span>. What happens next?",
+        o: [
+          "Reaction shifts right until <i>Q</i> increases to 4.0.",
+          "Reaction shifts left until <i>Q</i> decreases to zero.",
+          "System is already at equilibrium with no net change.",
+          "Value of <i>K</i> decreases until it matches 0.80."
+        ],
+        a: 0,
+        e: "Since Q < K, the ratio of products to reactants is too small, so the reaction proceeds right to form more products until Q = K."
+      },
+      {
+        q: "For <span class=\"mono\">H<sub>2</sub>(g) + I<sub>2</sub>(g) &#8652; 2HI(g)</span>, <span class=\"mono\">K = 50</span> at 720 K. A flask contains <span class=\"mono\">[H<sub>2</sub>] = 0.10</span>, <span class=\"mono\">[I<sub>2</sub>] = 0.10</span>, and <span class=\"mono\">[HI] = 1.0 mol dm<sup>&minus;3</sup></span>. What is <i>Q</i> and which way does the reaction shift?",
+        o: [
+          "<span class=\"mono\">Q = 10</span>; shifts right",
+          "<span class=\"mono\">Q = 50</span>; at equilibrium",
+          "<span class=\"mono\">Q = 100</span>; shifts right",
+          "<span class=\"mono\">Q = 100</span>; shifts left"
+        ],
+        a: 3,
+        e: "Q = [HI]² / ([H₂][I₂]) = 1.0² / (0.10 × 0.10) = 100. Because Q (100) > K (50), the reaction shifts left towards reactants."
+      },
+      {
+        q: "An equilibrium mixture of <span class=\"mono\">N<sub>2</sub>O<sub>4</sub>(g) &#8652; 2NO<sub>2</sub>(g)</span> is compressed to half its original volume at constant temperature (so every concentration instantly doubles). How does <i>Q</i> immediately compare with <i>K</i>?",
+        o: [
+          "<span class=\"mono\">Q = K / 2</span>, so it shifts right.",
+          "<span class=\"mono\">Q = K</span>, so no shift occurs.",
+          "<span class=\"mono\">Q = 2K</span>, so it shifts left.",
+          "<span class=\"mono\">Q = 4K</span>, so it shifts right."
+        ],
+        a: 2,
+        e: "Q = (2[NO₂])² / (2[N₂O₄]) = (4/2) × ([NO₂]²/[N₂O₄]) = 2K. Since Q > K, equilibrium shifts left (fewer gas moles)."
+      },
+      {
+        q: "When a system starts with pure reactants and zero products, what is the initial value of <i>Q</i>?",
+        o: [
+          "<span class=\"mono\">Q = 0</span>, so <span class=\"mono\">Q &lt; K</span> and it proceeds right.",
+          "<span class=\"mono\">Q = 1</span>, so the mixture begins at equilibrium.",
+          "<span class=\"mono\">Q = K</span>, so forward and reverse rates match.",
+          "<span class=\"mono\">Q &lt; 0</span>, so the reaction cannot begin."
+        ],
+        a: 0,
+        e: "With zero product concentration in the numerator, Q = 0. Since K > 0 always, Q < K and the reaction moves right."
+      },
+      {
+        q: "At equilibrium, some product is suddenly removed from a closed flask at constant temperature. Which statement is correct at the instant after removal?",
+        o: [
+          "<i>K</i> decreases immediately to match the lower product concentration.",
+          "<i>Q</i> becomes larger than <i>K</i>, so the reaction shifts left.",
+          "<i>Q</i> remains equal to <i>K</i> because the temperature stays constant.",
+          "<i>Q</i> becomes smaller than <i>K</i>, so the reaction shifts right."
+        ],
+        a: 3,
+        e: "Removing product lowers the numerator of Q while K stays fixed at constant T, so Q < K and the system shifts right to replace product."
+      }
+    ], { title: "H1 Quick Check · Reaction Quotient Q", hl: true });
+  </script>
+</body>
+</html>

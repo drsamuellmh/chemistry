@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · Le Chatelier's Principle &amp; Catalysts · Grade 12 Equilibrium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s">LCP</span>
+          <span class="n">R2.3.4</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 2.3.4 · Le Chatelier's Principle</p>
+          <h1>Le Chatelier's Principle, Stress Graphs &amp; Catalysts</h1>
+          <p class="lead">Predict how a system at equilibrium responds to changes in concentration, pressure, temperature, or a catalyst. Keep one rule clear: concentration and pressure shift the position only, whereas <strong>only temperature changes <i>K</i></strong>.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#rules">1. The golden rules</a>
+            <a href="#stress-lab">2. Interactive stress lab</a>
+            <a href="#applications">3. Traps, heterogeneous &amp; industry</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rules">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · Core Principle (R2.3.4)</p>
+        <h2>Le Chatelier's Principle &amp; What Actually Changes <i>K</i></h2>
+
+        <div class="formula-box">
+          If a change is imposed on a system at dynamic equilibrium, the position of equilibrium shifts to <strong>minimise (partially oppose)</strong> that change.
+          <span class="formula-sub">Never say "cancels completely". The system only partially offsets the disturbance and settles at a new equilibrium composition.</span>
+        </div>
+
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Imposed Change</th>
+                <th>Direction of Shift</th>
+                <th>Effect on Value of <i>K</i></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Increase [reactant]</strong> (or decrease [product])</td>
+                <td>Shifts <strong>right</strong> (consumes added reactant / replaces removed product)</td>
+                <td><span class="badge good">No change</span></td>
+              </tr>
+              <tr>
+                <td><strong>Increase [product]</strong> (or decrease [reactant])</td>
+                <td>Shifts <strong>left</strong> (consumes added product / replaces removed reactant)</td>
+                <td><span class="badge good">No change</span></td>
+              </tr>
+              <tr>
+                <td><strong>Increase pressure</strong> (halve volume, gases only)</td>
+                <td>Shifts to side with <strong>fewer moles of gas</strong> (no shift if equal gas moles)</td>
+                <td><span class="badge good">No change</span></td>
+              </tr>
+              <tr>
+                <td><strong>Decrease pressure</strong> (expand volume, gases only)</td>
+                <td>Shifts to side with <strong>more moles of gas</strong> (no shift if equal gas moles)</td>
+                <td><span class="badge good">No change</span></td>
+              </tr>
+              <tr>
+                <td><strong>Increase temperature</strong></td>
+                <td>Shifts in the <strong>endothermic</strong> direction (absorbs heat)</td>
+                <td><span class="badge bad">Changes K</span> (increases if fwd endo; decreases if fwd exo)</td>
+              </tr>
+              <tr>
+                <td><strong>Decrease temperature</strong></td>
+                <td>Shifts in the <strong>exothermic</strong> direction (releases heat)</td>
+                <td><span class="badge bad">Changes K</span> (decreases if fwd endo; increases if fwd exo)</td>
+              </tr>
+              <tr>
+                <td><strong>Add a catalyst</strong></td>
+                <td><strong>No shift</strong> (speeds forward and backward rates equally; reaches eqm faster)</td>
+                <td><span class="badge good">No change</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="stress-lab">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Interactive Disturbance Lab</p>
+        <h2>Interactive Le Chatelier Stress Lab &amp; Concentration&ndash;Time Graphs</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker" id="lcp-kicker">Haber Synthesis · N₂(g) + 3H₂(g) &#8652; 2NH₃(g) · ΔH = −92 kJ mol⁻¹ (Exothermic; [H₂] omitted for clarity)</span>
+              <h3 id="lcp-title">Stress at t₁: Add N₂(g) reactant</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between the three classic IB reactions and apply each stress at <i>t</i><sub>1</sub>. Watch the <strong>graph signature</strong>: concentration changes give one vertical spike, pressure changes jump <em>all</em> gas lines together, and temperature changes show <em>smooth curves with no vertical spike</em>.
+          </div>
+
+          <div class="btn-row" id="lcp-rxn-btns" role="group" aria-label="Choose equilibrium reaction">
+            <span class="row-label">Reaction:</span>
+            <button class="btn active" type="button" data-lrxn="haber" aria-pressed="true">N₂ + 3H₂ &#8652; 2NH₃ (4&rarr;2 gas, exo)</button>
+            <button class="btn" type="button" data-lrxn="hi" aria-pressed="false">2HI &#8652; H₂ + I₂ (2&rarr;2 gas, endo)</button>
+            <button class="btn" type="button" data-lrxn="no2" aria-pressed="false">N₂O₄ &#8652; 2NO₂ (1&rarr;2 gas, endo)</button>
+          </div>
+
+          <div class="btn-row" id="lcp-stress-btns" role="group" aria-label="Choose imposed stress">
+            <span class="row-label">Stress at <i>t</i><sub>1</sub>:</span>
+            <button class="btn active" type="button" data-stress="addR" aria-pressed="true">+ Reactant</button>
+            <button class="btn" type="button" data-stress="incP" aria-pressed="false">&uarr; Pressure (compress)</button>
+            <button class="btn" type="button" data-stress="incT" aria-pressed="false">&uarr; Temperature (heat)</button>
+            <button class="btn" type="button" data-stress="decT" aria-pressed="false">&darr; Temperature (cool)</button>
+            <button class="btn" type="button" data-stress="cat" aria-pressed="false">+ Catalyst</button>
+          </div>
+
+          <div class="scroll-x">
+            <svg id="svg-lcp" viewBox="0 0 700 285" style="width:100%;min-width:520px;max-width:700px;display:block;margin:0 auto" role="img" aria-label="Concentration against time disturbance graph showing Le Chatelier response"></svg>
+          </div>
+
+          <div class="callout wide" id="lcp-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="applications">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · Exam Traps, Heterogeneous Equilibria &amp; Industry</p>
+        <h2>Four Classic Exam Applications</h2>
+
+        <div class="grid-2">
+          <div class="card top-brick">
+            <h3>1. The Dilution Trap</h3>
+            <p>Consider <span class="mono">Ce<sup>4+</sup>(aq) + Fe<sup>2+</sup>(aq) &#8652; Ce<sup>3+</sup>(aq) + Fe<sup>3+</sup>(aq)</span>. What happens when water is added?</p>
+            <p style="margin-top:8px"><strong>No shift.</strong> Water dilutes all four aqueous ions by the same factor, and because there are 2 aqueous species on each side, the dilution factor cancels in <i>K</i>. (If the ion counts differed, dilution <em>would</em> shift towards the side with more aqueous ions.)</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>2. Reverse-Inference From Heating</h3>
+            <p>Consider <span class="mono">Ag<sub>2</sub>CO<sub>3</sub>(s) &#8652; Ag<sub>2</sub>O(s) + CO<sub>2</sub>(g)</span>. Heating at constant pressure increases the amount of <span class="mono">CO<sub>2</sub>(g)</span>. Is the forward reaction endothermic or exothermic?</p>
+            <p style="margin-top:8px"><strong>Endothermic.</strong> Raising temperature favours the endothermic direction. Because more <span class="mono">CO<sub>2</sub>(g)</span> forms (shift right), the forward reaction must absorb heat (&Delta;<i>H</i> &gt; 0).</p>
+          </div>
+
+          <div class="card top-green">
+            <h3>3. Heterogeneous Equilibria (<span class="mono">X(g) &#8652; X(aq)</span>)</h3>
+            <p>In a sealed fizzy drink bottle, dissolved and gaseous <span class="mono">CO<sub>2</sub></span> are in equilibrium: <span class="mono">CO<sub>2</sub>(g) &#8652; CO<sub>2</sub>(aq)</span>.</p>
+            <p style="margin-top:8px">Open the cap and <span class="mono">CO<sub>2</sub>(g)</span> escapes, lowering its partial pressure. Equilibrium shifts <strong>left</strong> to replace lost <span class="mono">CO<sub>2</sub>(g)</span>, observed as bubbles of gas fizzing out of solution.</p>
+          </div>
+
+          <div class="card top-purple">
+            <h3>4. Industrial Compromise (Links R2.2 &amp; R2.3)</h3>
+            <p>In the exothermic Haber process (<span class="mono">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>, &Delta;<i>H</i> = &minus;92 kJ mol<sup>&minus;1</sup>), Le Chatelier favours a <strong>low temperature</strong> for high equilibrium yield, but R2.2 kinetics requires a <strong>high temperature</strong> for an acceptable rate.</p>
+            <p style="margin-top:8px">Industry chooses a <strong>compromise temperature</strong> (~450 &deg;C) plus an iron <strong>catalyst</strong> (which speeds up reaching equilibrium without altering yield or <i>K</i>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S4 Quick Check (7 Questions)</h2>
+        <div id="qc-s4"></div>
+
+        <div class="callout good" style="margin-top:24px">
+          <strong>SL Students:</strong> You have completed all four Reactivity 2.3 Core lessons (R2.3.1&ndash;R2.3.4). Return to the <a href="index.html">R2.3 Course Map</a> for revision. <strong>HL Students:</strong> continue to <a href="h1-reaction-quotient.html">H1 &middot; The Reaction Quotient (<i>Q</i>)</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-le-chatelier.html");
+
+    var lcpRxns = {
+      haber: {
+        kicker: "Haber Synthesis · N₂(g) + 3H₂(g) \u21cc 2NH₃(g) · \u0394H = \u221292 kJ mol\u207b\u00b9 (Exothermic; [H₂] omitted for clarity)",
+        rLabel: "[N₂]",
+        pLabel: "[NH₃]",
+        rCoef: 1,
+        pCoef: 2,
+        exo: true,
+        dnGas: -2,
+        r0: 3.5,
+        p0: 5.0
+      },
+      hi: {
+        kicker: "HI Decomposition · 2HI(g) \u21cc H₂(g) + I₂(g) · \u0394H > 0 (Endothermic)",
+        rLabel: "[HI]",
+        pLabel: "[H₂] = [I₂]",
+        rCoef: 2,
+        pCoef: 1,
+        exo: false,
+        dnGas: 0,
+        r0: 6.4,
+        p0: 2.2
+      },
+      no2: {
+        kicker: "Dinitrogen Tetroxide · N₂O₄(g) (colourless) \u21cc 2NO₂(g) (brown) · \u0394H = +57 kJ mol\u207b\u00b9 (Endothermic)",
+        rLabel: "[N₂O₄]",
+        pLabel: "[NO₂]",
+        rCoef: 1,
+        pCoef: 2,
+        exo: false,
+        dnGas: 1,
+        r0: 4.5,
+        p0: 2.6
+      }
+    };
+
+    var curLrxn = "haber";
+    var curStress = "addR";
+
+    function drawLCP() {
+      var rx = lcpRxns[curLrxn];
+      byId("lcp-kicker").textContent = rx.kicker;
+
+      var W = 700, H = 285;
+      var pad = { l: 58, r: 122, t: 34, b: 44 };
+      var pw = W - pad.l - pad.r;
+      var ph = H - pad.t - pad.b;
+      var t1 = 35;
+
+      function xOf(t) { return pad.l + (t / 100) * pw; }
+      function yOf(c) { return pad.t + ph - (c / 10) * ph; }
+
+      var rJump = rx.r0, pJump = rx.p0;
+      var rFinal = rx.r0, pFinal = rx.p0;
+      var shiftTxt = "", kTxt = "", story = "", title = "";
+      var dx = 0;
+
+      if (curStress === "addR") {
+        title = "Stress at t₁: Add more " + rx.rLabel + " (reactant)";
+        rJump = Math.min(9.2, rx.r0 + 2.4);
+        pJump = rx.p0;
+        dx = 0.7; // stoichiometric extent right
+        rFinal = rJump - rx.rCoef * dx;
+        pFinal = Math.min(9.4, pJump + rx.pCoef * dx);
+        shiftTxt = "Shifts RIGHT";
+        kTxt = "K UNCHANGED";
+        story = "<strong>Graph signature:</strong> Instant vertical spike in " + rx.rLabel + " at <i>t</i><sub>1</sub>. The system shifts <strong>right</strong> to consume some added reactant in the exact stoichiometric ratio (" + rx.rCoef + " : " + rx.pCoef + "), so " + rx.rLabel + " curves downwards (still ending above its original level) while " + rx.pLabel + " curves upwards. <strong><i>K</i> does not change.</strong>";
+      } else if (curStress === "incP") {
+        title = "Stress at t₁: Increase pressure (compress volume)";
+        rJump = Math.min(9.2, rx.r0 * 1.38);
+        pJump = Math.min(9.2, rx.p0 * 1.38);
+        if (rx.dnGas < 0) {
+          dx = 0.65;
+          rFinal = rJump - rx.rCoef * dx;
+          pFinal = Math.min(9.4, pJump + rx.pCoef * dx);
+          shiftTxt = "Shifts RIGHT (4 \u2192 2 mol gas)";
+          kTxt = "K UNCHANGED";
+          story = "<strong>Graph signature:</strong> Compressing the gas raises <em>all</em> gas concentrations instantly at <i>t</i><sub>1</sub>. Because the product side has fewer gas molecules (2 vs 4), equilibrium shifts <strong>right</strong> in a 1 : 2 ratio to lower pressure. <strong><i>K</i> does not change.</strong>";
+        } else if (rx.dnGas > 0) {
+          dx = 0.6;
+          rFinal = Math.min(9.4, rJump + rx.rCoef * dx);
+          pFinal = pJump - rx.pCoef * dx;
+          shiftTxt = "Shifts LEFT (2 \u2192 1 mol gas)";
+          kTxt = "K UNCHANGED";
+          story = "<strong>Graph signature:</strong> Both gas concentrations spike at <i>t</i><sub>1</sub>. Because the reactant side has fewer gas molecules (1 mol N<sub>2</sub>O<sub>4</sub> vs 2 mol NO<sub>2</sub>), equilibrium shifts <strong>left</strong> (colour lightens after initial darkening). <strong><i>K</i> does not change.</strong>";
+        } else {
+          rFinal = rJump;
+          pFinal = pJump;
+          shiftTxt = "NO SHIFT (2 = 2 mol gas)";
+          kTxt = "K UNCHANGED";
+          story = "<strong>Graph signature:</strong> All gas concentrations jump vertically at <i>t</i><sub>1</sub>, then stay flat immediately! With 2 mol of gas on each side, pressure changes cause <strong>no shift</strong> and <strong><i>K</i> is unchanged</strong>.";
+        }
+      } else if (curStress === "incT") {
+        title = "Stress at t₁: Increase temperature (heat the flask)";
+        rJump = rx.r0;
+        pJump = rx.p0;
+        if (rx.exo) {
+          dx = 0.9;
+          rFinal = rJump + rx.rCoef * dx;
+          pFinal = Math.max(0.8, pJump - rx.pCoef * dx);
+          shiftTxt = "Shifts LEFT (endothermic reverse)";
+          kTxt = "K DECREASES";
+          story = "<strong>Graph signature:</strong> <em>No vertical spike</em> at <i>t</i><sub>1</sub>. Raising temperature favours the endothermic direction. Because the forward reaction is exothermic, equilibrium shifts <strong>left</strong> and <strong><i>K</i> decreases</strong>.";
+        } else {
+          dx = 0.85;
+          rFinal = Math.max(0.8, rJump - rx.rCoef * dx);
+          pFinal = Math.min(9.2, pJump + rx.pCoef * dx);
+          shiftTxt = "Shifts RIGHT (endothermic forward)";
+          kTxt = "K INCREASES";
+          story = "<strong>Graph signature:</strong> <em>No vertical spike</em> at <i>t</i><sub>1</sub>. Raising temperature favours the endothermic forward reaction, so equilibrium shifts <strong>right</strong> and <strong><i>K</i> increases</strong>.";
+        }
+      } else if (curStress === "decT") {
+        title = "Stress at t₁: Decrease temperature (cool the flask)";
+        rJump = rx.r0;
+        pJump = rx.p0;
+        if (rx.exo) {
+          dx = 0.9;
+          rFinal = Math.max(0.8, rJump - rx.rCoef * dx);
+          pFinal = Math.min(9.2, pJump + rx.pCoef * dx);
+          shiftTxt = "Shifts RIGHT (exothermic forward)";
+          kTxt = "K INCREASES";
+          story = "<strong>Graph signature:</strong> <em>No vertical spike</em> at <i>t</i><sub>1</sub>. Cooling favours the exothermic direction. Because the forward reaction is exothermic, equilibrium shifts <strong>right</strong> and <strong><i>K</i> increases</strong>.";
+        } else {
+          dx = 0.75;
+          rFinal = Math.min(9.2, rJump + rx.rCoef * dx);
+          pFinal = Math.max(0.8, pJump - rx.pCoef * dx);
+          shiftTxt = "Shifts LEFT (exothermic reverse)";
+          kTxt = "K DECREASES";
+          story = "<strong>Graph signature:</strong> <em>No vertical spike</em> at <i>t</i><sub>1</sub>. Cooling favours the exothermic reverse direction, so equilibrium shifts <strong>left</strong> and <strong><i>K</i> decreases</strong>.";
+        }
+      } else {
+        title = "Stress at t₁: Add a catalyst";
+        rJump = rx.r0; pJump = rx.p0; rFinal = rx.r0; pFinal = rx.p0;
+        shiftTxt = "NO SHIFT";
+        kTxt = "K UNCHANGED";
+        story = "<strong>Graph signature:</strong> Completely flat lines! A catalyst lowers <i>E</i><sub>a</sub> for both forward and reverse pathways equally, speeding up how fast equilibrium is reached without changing the equilibrium concentrations or <i>K</i>.";
+      }
+
+      byId("lcp-title").textContent = title;
+
+      var ptsR = [], ptsP = [];
+      for (var t = 0; t <= t1; t += 2) {
+        ptsR.push(xOf(t).toFixed(1) + "," + yOf(rx.r0).toFixed(1));
+        ptsP.push(xOf(t).toFixed(1) + "," + yOf(rx.p0).toFixed(1));
+      }
+      ptsR.push(xOf(t1).toFixed(1) + "," + yOf(rJump).toFixed(1));
+      ptsP.push(xOf(t1).toFixed(1) + "," + yOf(pJump).toFixed(1));
+      for (var t2 = t1 + 1; t2 <= 100; t2 += 2) {
+        var frac = 1 - Math.exp(-0.08 * (t2 - t1));
+        var cr = rJump + (rFinal - rJump) * frac;
+        var cp = pJump + (pFinal - pJump) * frac;
+        ptsR.push(xOf(t2).toFixed(1) + "," + yOf(cr).toFixed(1));
+        ptsP.push(xOf(t2).toFixed(1) + "," + yOf(cp).toFixed(1));
+      }
+
+      var yLblR = yOf(rFinal) + 4;
+      var yLblP = yOf(pFinal) + 4;
+      if (Math.abs(yLblR - yLblP) < 16) {
+        var mid = (yLblR + yLblP) / 2;
+        if (yLblR <= yLblP) { yLblR = mid - 9; yLblP = mid + 9; }
+        else { yLblP = mid - 9; yLblR = mid + 9; }
+      }
+
+      var gridHtml = "";
+      [2, 4, 6, 8].forEach(function (v) {
+        var yg = yOf(v);
+        gridHtml += '<line x1="' + pad.l + '" y1="' + yg.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + yg.toFixed(1) + '" stroke="#eef2f6" stroke-width="1"/>';
+        gridHtml += '<text x="' + (pad.l - 8) + '" y="' + (yg + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5a6573">' + v + '</text>';
+      });
+
+      var kColor = kTxt === "K UNCHANGED" ? "#266939" : "#c02626";
+      var svg =
+        '<rect x="0" y="0" width="700" height="285" rx="10" fill="#ffffff"/>' +
+        gridHtml +
+        '<line x1="' + xOf(t1) + '" y1="' + pad.t + '" x2="' + xOf(t1) + '" y2="' + (H - pad.b) + '" stroke="#a23b1e" stroke-dasharray="5 4" stroke-width="1.6"/>' +
+        '<text x="' + xOf(t1) + '" y="' + (H - pad.b + 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">t₁ (stress)</text>' +
+        '<line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (H - pad.b) + '" stroke="#374252" stroke-width="1.8"/>' +
+        '<line x1="' + pad.l + '" y1="' + (H - pad.b) + '" x2="' + (W - pad.r) + '" y2="' + (H - pad.b) + '" stroke="#374252" stroke-width="1.8"/>' +
+        '<text x="18" y="' + (pad.t + ph / 2) + '" text-anchor="middle" font-size="12" fill="#374252" transform="rotate(-90 18 ' + (pad.t + ph / 2) + ')">Concentration (mol dm&#8315;&#179;)</text>' +
+        '<text x="' + (pad.l + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="#374252">Time</text>' +
+        '<polyline fill="none" stroke="#1f5a96" stroke-width="3" points="' + ptsR.join(" ") + '"/>' +
+        '<polyline fill="none" stroke="#a23b1e" stroke-width="3" stroke-dasharray="7 3" points="' + ptsP.join(" ") + '"/>' +
+        '<text x="' + (W - pad.r + 8) + '" y="' + yLblR.toFixed(1) + '" font-size="11.5" font-weight="700" fill="#1f5a96">&#9473; ' + rx.rLabel + '</text>' +
+        '<text x="' + (W - pad.r + 8) + '" y="' + yLblP.toFixed(1) + '" font-size="11.5" font-weight="700" fill="#a23b1e">- - ' + rx.pLabel + '</text>' +
+        '<rect x="' + (pad.l + 10) + '" y="6" width="265" height="22" rx="6" fill="#eaf2fb"/>' +
+        '<text x="' + (pad.l + 142) + '" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">' + shiftTxt + '</text>' +
+        '<rect x="' + (pad.l + 285) + '" y="6" width="130" height="22" rx="6" fill="' + (kTxt === "K UNCHANGED" ? "#eaf5ed" : "#fdeaea") + '"/>' +
+        '<text x="' + (pad.l + 350) + '" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + kColor + '">' + kTxt + '</text>';
+
+      byId("svg-lcp").innerHTML = svg;
+      byId("lcp-readout").innerHTML = story;
+    }
+
+    document.querySelectorAll("[data-lrxn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curLrxn = b.dataset.lrxn;
+        document.querySelectorAll("[data-lrxn]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        drawLCP();
+      });
+    });
+    document.querySelectorAll("[data-stress]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curStress = b.dataset.stress;
+        document.querySelectorAll("[data-stress]").forEach(function (x) {
+          var isAct = x === b;
+          x.classList.toggle("active", isAct);
+          x.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        drawLCP();
+      });
+    });
+    drawLCP();
+
+    quickCheck(byId("qc-s4"), [
+      {
+        q: "For <span class=\"mono\">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</span> (&Delta;<i>H</i> = &minus;198 kJ mol<sup>&minus;1</sup>), what happens when the temperature is <strong>increased</strong>?",
+        o: [
+          "Equilibrium shifts left and <i>K</i> decreases.",
+          "Equilibrium shifts right and <i>K</i> increases.",
+          "Equilibrium shifts left while <i>K</i> stays constant.",
+          "Neither the equilibrium position nor <i>K</i> changes."
+        ],
+        a: 0,
+        e: "Increasing temperature favours the endothermic (reverse) direction, so equilibrium shifts left, [SO₃] decreases, and K decreases."
+      },
+      {
+        q: "In <span class=\"mono\">N<sub>2</sub>O<sub>4</sub>(g) &#8652; 2NO<sub>2</sub>(g)</span>, what is the effect of <strong>increasing the total pressure</strong> at constant temperature?",
+        o: [
+          "Equilibrium shifts right and <i>K</i> increases.",
+          "Equilibrium shifts left and <i>K</i> decreases.",
+          "Equilibrium shifts left and <i>K</i> stays constant.",
+          "No shift occurs because both species are gases."
+        ],
+        a: 2,
+        e: "Higher pressure favours the side with fewer gas molecules (1 mol N₂O₄ vs 2 mol NO₂), shifting left. Pressure never changes K."
+      },
+      {
+        q: "A catalyst is added to <span class=\"mono\">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span> at equilibrium. What changes?",
+        o: [
+          "The equilibrium yield of NH<sub>3</sub> increases while <i>K</i> stays fixed.",
+          "The numerical value of <i>K</i> increases at the same temperature.",
+          "Only the forward reaction rate increases, shifting equilibrium right.",
+          "Position and <i>K</i> stay unchanged; both rates increase equally."
+        ],
+        a: 3,
+        e: "A catalyst lowers activation energy equally for forward and reverse reactions, so equilibrium is reached faster at the exact same position and K."
+      },
+      {
+        q: "For <span class=\"mono\">H<sub>2</sub>(g) + I<sub>2</sub>(g) &#8652; 2HI(g)</span>, the container volume is halved at constant temperature. How does the equilibrium position respond?",
+        o: [
+          "Shifts right because HI has a stoichiometric coefficient of 2.",
+          "No shift occurs because both sides have 2 moles of gas.",
+          "Shifts left to reduce the total concentration of HI gas.",
+          "The equilibrium constant <i>K</i> doubles to offset compression."
+        ],
+        a: 1,
+        e: "With equal moles of gas on both sides (1 + 1 = 2 vs 2), pressure changes have no effect on the equilibrium position or K."
+      },
+      {
+        q: "Why is a <strong>compromise temperature</strong> (~450 &deg;C) used in the exothermic Haber process?",
+        o: [
+          "Balances acceptable reaction rate against lower equilibrium yield.",
+          "Gives both the highest equilibrium yield and the fastest rate.",
+          "Prevents ammonia from decomposing back into nitrogen and hydrogen.",
+          "Keeps the equilibrium constant <i>K</i> fixed at exactly 1.00."
+        ],
+        a: 0,
+        e: "Thermodynamics (Le Chatelier) favours low temperature for an exothermic reaction, while kinetics (R2.2) demands higher temperature for a fast rate."
+      },
+      {
+        q: "When a sealed bottle of sparkling water (<span class=\"mono\">CO<sub>2</sub>(g) &#8652; CO<sub>2</sub>(aq)</span>) is opened, bubbles form because:",
+        o: [
+          "Lower pressure decreases the value of <i>K</i> for dissolved CO<sub>2</sub>.",
+          "Higher atmospheric pressure outside forces dissolved CO<sub>2</sub> out.",
+          "Dissolved CO<sub>2</sub> concentration rises first, pushing the reaction right.",
+          "Escaping CO<sub>2</sub>(g) lowers its pressure, shifting equilibrium left."
+        ],
+        a: 3,
+        e: "Opening the bottle lowers the partial pressure of CO₂(g), so the heterogeneous equilibrium shifts left, releasing dissolved CO₂(aq) as gas bubbles."
+      },
+      {
+        q: "On a concentration vs time graph for a gas equilibrium, a disturbance occurs at <i>t</i><sub>1</sub>. Every gas line stays smooth with <strong>no vertical jump</strong> at <i>t</i><sub>1</sub>, then [product] curves downwards and [reactant] curves upwards. Which stress occurred?",
+        o: [
+          "A reactant was injected into the flask.",
+          "The container volume was suddenly halved.",
+          "The temperature was changed.",
+          "A catalyst was added."
+        ],
+        a: 2,
+        e: "Only a temperature change shifts equilibrium smoothly without an instantaneous vertical concentration jump at t₁."
+      }
+    ], { title: "S4 Quick Check · Le Chatelier's Principle & Catalysts" });
+  </script>
+</body>
+</html>
