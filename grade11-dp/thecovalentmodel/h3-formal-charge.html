@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H3: Formal Charge &amp; Preferred Lewis Formulas · S2.2 HL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H3</span>
+          <span class="s">FC</span>
+          <span class="n">S2.2.14</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL 3 of 4 &middot; AHL Only</span> Structure 2.2.14</p>
+          <h1>Formal Charge &amp; Preferred Lewis Formulas</h1>
+          <p class="lead">Calculate formal charge on every atom in candidate Lewis structures, apply the IB selection rules to pick the preferred formula (SO<sub>2</sub>, SO<sub>4</sub><sup>2&minus;</sup>, OCN<sup>&minus;</sup>, N<sub>2</sub>O), and contrast formal charge with oxidation state.</p>
+          <div class="toc">
+            <a href="#sec-formula">1. Formal Charge Formula</a>
+            <a href="#sec-rules">2. Preferred Structure Rules</a>
+            <a href="#sec-lab">3. Interactive FC Comparator</a>
+            <a href="#sec-qc">4. Quick Check</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-formula">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 &middot; Structure 2.2.14</p>
+        <h2>How to Calculate Formal Charge (FC)</h2>
+        <p>When several valid Lewis formulas can be drawn for the same species, <strong>formal charge</strong> tells us which structure contributes most stably to the bonding description:</p>
+        <p class="formula hl">FC = V &minus; &frac12;B &minus; N</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>V = Valence e<sup>&minus;</sup></h3>
+            <p>Number of valence electrons in the isolated neutral atom (e.g. C = 4, N = 5, O = 6, S = 6, Cl = 7).</p>
+          </div>
+          <div class="card">
+            <h3>&frac12;B = Number of Bonds</h3>
+            <p>Half the total bonding electrons around that atom (each single bond = 1, double = 2, triple = 3).</p>
+          </div>
+          <div class="card">
+            <h3>N = Non-Bonding e<sup>&minus;</sup></h3>
+            <p>Total unshared (lone-pair) electrons sitting on that atom (each lone pair = 2 electrons).</p>
+          </div>
+        </div>
+
+        <div class="callout hl" style="margin-top:16px">
+          <div class="callout-title">Built-In Self-Check &amp; FC vs Oxidation State (2025 IB Guide Link)</div>
+          <p><strong>Check sum:</strong> The sum of formal charges on all atoms <em>must</em> equal the overall charge of the molecule (0) or ion (e.g. &minus;2 for SO<sub>4</sub><sup>2&minus;</sup>).</p>
+          <p style="margin-top:8px"><strong>Formal charge vs oxidation state:</strong> Formal charge assumes <strong>100% covalent equal sharing</strong> (splitting every bond 50:50 regardless of electronegativity). Oxidation state assumes <strong>100% ionic transfer</strong> (assigning all bonding electrons to the more electronegative atom). For example, in preferred SO<sub>4</sub><sup>2&minus;</sup>, FC(S) = <strong>0</strong>, whereas oxidation state(S) = <strong>+6</strong>!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-rules">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 &middot; Structure 2.2.14</p>
+        <h2>Three Rules for Selecting the Preferred Lewis Formula</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Rule 1: Closest to Zero</h3>
+            <p>The preferred structure has formal charges on all atoms <strong>as close to 0 as possible</strong> (smallest magnitudes and smallest &Delta;FC = FC<sub>max</sub> &minus; FC<sub>min</sub>).</p>
+          </div>
+          <div class="card">
+            <h3>Rule 2: Negative FC on Most EN Atom</h3>
+            <p>If non-zero formal charges are unavoidable, any <strong>negative formal charge</strong> must sit on the <strong>most electronegative atom</strong> (e.g. O over N in OCN<sup>&minus;</sup>).</p>
+          </div>
+          <div class="card">
+            <h3>Rule 3: Avoid Adjacent Like Charges</h3>
+            <p>Structures that place two positive or two negative formal charges on neighbouring atoms are electrostatically unfavourable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-lab">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 &middot; Structure 2.2.14</p>
+        <h2>Interactive Formal Charge Comparator</h2>
+
+        <div class="bench hl-bench" id="fc-bench">
+          <div class="try-prompt"><strong>Choose a classic IB species below</strong> to compare its competing Lewis candidates atom-by-atom and see why one is preferred.</div>
+          <div class="btn-row" id="fc-btns" role="group" aria-label="Select species for formal charge comparison"></div>
+          <div id="fc-cards" class="grid-2" style="margin-top:18px"></div>
+          <div class="callout hl" id="fc-verdict" aria-live="polite" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-qc">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 &middot; Check Your Understanding</p>
+        <h2>H3 Quick Check (6 Questions)</h2>
+        <div id="qc-h3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h3-formal-charge.html");
+
+    const FC_CASES = [
+      {
+        btn: "SO₂ (Octet vs Expanded)",
+        verdict: "<strong>Preferred: Candidate B (Expanded octet, O=S=O).</strong> Every atom has FC = 0 (&Delta;FC = 0), beating Candidate A (&Delta;FC = 2). Period 3 sulfur can expand to 10 valence electrons.",
+        cands: [
+          {
+            title: "Candidate A · Octet on S (O=S−O)", preferred: false,
+            rows: [
+              ["O (double bond)", "6 − 2 − 4 = 0"],
+              ["S (3 bonds, 1 LP)", "6 − 3 − 2 = +1"],
+              ["O (single bond)", "6 − 1 − 6 = −1"]
+            ],
+            sum: "Sum = 0 · ΔFC = (+1) − (−1) = 2"
+          },
+          {
+            title: "Candidate B · Expanded Octet (O=S=O)", preferred: true,
+            rows: [
+              ["O (left, double)", "6 − 2 − 4 = 0"],
+              ["S (4 bonds, 1 LP)", "6 − 4 − 2 = 0"],
+              ["O (right, double)", "6 − 2 − 4 = 0"]
+            ],
+            sum: "Sum = 0 · ΔFC = 0 (All zeros → Preferred!)"
+          }
+        ]
+      },
+      {
+        btn: "SO₄²⁻ (Sulfate Ion)",
+        verdict: "<strong>Preferred: Candidate B (Two S=O double + two S&minus;O single bonds).</strong> Reduces sulfur's FC from +2 to 0 and places the required two &minus;1 charges on electronegative oxygen atoms. (6 equivalent resonance structures spread those two double bonds over all four O atoms in the resonance hybrid.)",
+        cands: [
+          {
+            title: "Candidate A · Four S−O Single Bonds (Octet)", preferred: false,
+            rows: [
+              ["S (4 single, 0 LP)", "6 − 4 − 0 = +2"],
+              ["Each of 4 O (single)", "6 − 1 − 6 = −1 (×4)"]
+            ],
+            sum: "Sum = +2 − 4 = −2 · ΔFC = 3 (high charge on S)"
+          },
+          {
+            title: "Candidate B · Two S=O + Two S−O (Expanded)", preferred: true,
+            rows: [
+              ["S (6 bonds, 0 LP)", "6 − 6 − 0 = 0"],
+              ["Two O (=)", "6 − 2 − 4 = 0 (×2)"],
+              ["Two O (−)", "6 − 1 − 6 = −1 (×2)"]
+            ],
+            sum: "Sum = −2 · ΔFC = 1 (Preferred!)"
+          }
+        ]
+      },
+      {
+        btn: "OCN⁻ (Cyanate Ion)",
+        verdict: "<strong>Preferred: Candidate A ([O&minus;C&equiv;N]<sup>&minus;</sup>).</strong> Both A and B have FCs of {0, 0, &minus;1}, so Rule 2 breaks the tie: oxygen (&chi; = 3.4) is more electronegative than nitrogen (&chi; = 3.0) and better stabilises the &minus;1 formal charge.",
+        cands: [
+          {
+            title: "Candidate A · [O−C≡N]⁻", preferred: true,
+            rows: [
+              ["O (1 bond, 3 LP)", "6 − 1 − 6 = −1"],
+              ["C (4 bonds, 0 LP)", "4 − 4 − 0 = 0"],
+              ["N (3 bonds, 1 LP)", "5 − 3 − 2 = 0"]
+            ],
+            sum: "Sum = −1 · −1 sits on O (χ = 3.4, Preferred!)"
+          },
+          {
+            title: "Candidate B · [O=C=N]⁻", preferred: false,
+            rows: [
+              ["O (2 bonds, 2 LP)", "6 − 2 − 4 = 0"],
+              ["C (4 bonds, 0 LP)", "4 − 4 − 0 = 0"],
+              ["N (2 bonds, 2 LP)", "5 − 2 − 4 = −1"]
+            ],
+            sum: "Sum = −1 · −1 sits on less EN N (χ = 3.0)"
+          }
+        ]
+      },
+      {
+        btn: "N₂O (Dinitrogen Monoxide)",
+        verdict: "<strong>Preferred: Candidate A (N&equiv;N&minus;O).</strong> Both candidates obey Period 2 octets (N and O cannot expand!) and have FCs of {0, +1, &minus;1}, but Candidate A puts the &minus;1 formal charge on more electronegative oxygen (&chi; = 3.4 vs N = 3.0).",
+        cands: [
+          {
+            title: "Candidate A · N≡N−O", preferred: true,
+            rows: [
+              ["Terminal N (3 bonds, 1 LP)", "5 − 3 − 2 = 0"],
+              ["Central N (4 bonds, 0 LP)", "5 − 4 − 0 = +1"],
+              ["O (1 bond, 3 LP)", "6 − 1 − 6 = −1"]
+            ],
+            sum: "Sum = 0 · −1 on O (Preferred!)"
+          },
+          {
+            title: "Candidate B · N=N=O", preferred: false,
+            rows: [
+              ["Terminal N (2 bonds, 2 LP)", "5 − 2 − 4 = −1"],
+              ["Central N (4 bonds, 0 LP)", "5 − 4 − 0 = +1"],
+              ["O (2 bonds, 2 LP)", "6 − 2 − 4 = 0"]
+            ],
+            sum: "Sum = 0 · −1 on less EN N"
+          }
+        ]
+      }
+    ];
+
+    const fcBtns = byId("fc-btns");
+    const fcCards = byId("fc-cards");
+    const fcVerd = byId("fc-verdict");
+
+    function renderFC(idx) {
+      const c = FC_CASES[idx];
+      Array.prototype.forEach.call(fcBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+      fcCards.innerHTML = c.cands.map(function (cand) {
+        const badge = cand.preferred ? '<span class="badge good">Preferred</span>' : '<span class="badge warn">Less Preferred</span>';
+        const rows = cand.rows.map(function (r) {
+          return '<div class="kv"><span>' + r[0] + '</span><strong class="mono">' + r[1] + '</strong></div>';
+        }).join("");
+        return '<div class="card" style="' + (cand.preferred ? 'border:2px solid #157347;background:#f4fbf7' : '') + '">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h3 style="margin:0">' + cand.title + '</h3>' + badge + '</div>' +
+          '<div class="kv-list">' + rows + '</div>' +
+          '<p class="muted" style="margin-top:10px;font-weight:600">' + cand.sum + '</p>' +
+        '</div>';
+      }).join("");
+      fcVerd.innerHTML = c.verdict;
+    }
+
+    FC_CASES.forEach(function (c, idx) {
+      const b = el("button", "btn hl-btn" + (idx === 0 ? " active" : ""), c.btn);
+      b.type = "button";
+      b.addEventListener("click", function () { renderFC(idx); });
+      fcBtns.appendChild(b);
+    });
+    renderFC(0);
+
+    /* Quick Check H3: Answer key [3, 2, 0, 1, 3, 2] */
+    quickCheck(byId("qc-h3"), [
+      {
+        q: "What is the formal charge on the nitrogen atom in the ammonium ion, NH<sub>4</sub><sup>+</sup>?",
+        o: ["&minus;1", "0", "+2", "+1"],
+        a: 3,
+        e: "N has V = 5, 4 single bonds (&frac12;B = 4), and 0 lone pairs (N = 0): FC = 5 &minus; 4 &minus; 0 = +1."
+      },
+      {
+        q: "In the preferred expanded-octet Lewis formula of the sulfate ion (SO<sub>4</sub><sup>2&minus;</sup>, with two S=O double bonds and two S&minus;O single bonds), what is the formal charge on sulfur?",
+        o: ["+6", "+2", "0", "&minus;2"],
+        a: 2,
+        e: "S has V = 6, 6 bonds total (&frac12;B = 6), and 0 lone pairs: FC(S) = 6 &minus; 6 &minus; 0 = 0 (much closer to zero than +2 in the all-single-bond structure)."
+      },
+      {
+        q: "Why is <span class='mono'>[O&minus;C&equiv;N]<sup>&minus;</sup></span> preferred over <span class='mono'>[O=C=N]<sup>&minus;</sup></span> for the cyanate ion?",
+        o: [
+          "Both have FCs of {0, 0, &minus;1}, but oxygen is more electronegative than nitrogen and better accommodates the &minus;1 formal charge.",
+          "Carbon has an expanded octet in [O=C=N]<sup>&minus;</sup>.",
+          "[O&minus;C&equiv;N]<sup>&minus;</sup> has a sum of formal charges equal to 0.",
+          "Nitrogen cannot form double bonds."
+        ],
+        a: 0,
+        e: "When two structures have identical formal charge magnitudes, Rule 2 places the negative formal charge on the more electronegative atom (O: 3.4 &gt; N: 3.0)."
+      },
+      {
+        q: "How does the underlying assumption of <em>formal charge</em> differ from that of <em>oxidation state</em>?",
+        o: [
+          "Formal charge assumes 100% ionic bonding; oxidation state assumes 100% covalent equal sharing.",
+          "Formal charge assumes 100% covalent equal sharing; oxidation state assigns all bonding electrons to the more electronegative atom (100% ionic).",
+          "Both ignore lone pairs on the central atom.",
+          "Formal charge applies only to Period 3 elements."
+        ],
+        a: 1,
+        e: "FC splits shared pairs equally (50:50) regardless of &Delta;EN, whereas oxidation state assigns every bonding pair completely to the more electronegative atom."
+      },
+      {
+        q: "In carbon monoxide (<span class='mono'>:C&equiv;O:</span>), what are the formal charges on C and O respectively?",
+        o: ["C = 0, O = 0", "C = +1, O = &minus;1", "C = &minus;2, O = +2", "C = &minus;1, O = +1"],
+        a: 3,
+        e: "FC(C) = 4 &minus; 3 &minus; 2 = &minus;1; FC(O) = 6 &minus; 3 &minus; 2 = +1. Sum = 0."
+      },
+      {
+        q: "Why is <span class='mono'>O=C=O</span> preferred over <span class='mono'>O&equiv;C&minus;O</span> for carbon dioxide?",
+        o: [
+          "Carbon expands its octet in O=C=O.",
+          "O&equiv;C&minus;O has 18 valence electrons instead of 16.",
+          "Every atom in O=C=O has a formal charge of 0, whereas O&equiv;C&minus;O has formal charges of +1 and &minus;1.",
+          "O=C=O is bent while O&equiv;C&minus;O is linear."
+        ],
+        a: 2,
+        e: "In O=C=O, FC(C) = 4 &minus; 4 = 0 and both FC(O) = 6 &minus; 2 &minus; 4 = 0. In O&equiv;C&minus;O, the triple-bonded O has FC = +1 and the single-bonded O has FC = &minus;1."
+      }
+    ], { title: "H3 Quick Check &middot; Formal Charge &amp; Preferred Formulas", hl: true });
+  </script>
+</body>
+</html>

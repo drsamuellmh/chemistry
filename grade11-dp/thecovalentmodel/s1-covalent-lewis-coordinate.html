@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S1: Covalent Bonds, Lewis Formulas &amp; Coordination Bonds · S2.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S1</span>
+          <span class="s">C&equiv;C</span>
+          <span class="n">S2.2.1&ndash;3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 1 of 5 &middot; SL &amp; HL</span> Structure 2.2.1 &ndash; 2.2.3</p>
+          <h1>Covalent Bonds, Lewis Formulas &amp; Coordination Bonds</h1>
+          <p class="lead">Learn how non-metal atoms share electron pairs, draw accurate Lewis formulas (including incomplete octets and polyatomic ions), link bond order to bond length and strength, and identify coordination (dative covalent) bonds.</p>
+          <div class="toc">
+            <a href="#sec-covalent">1. Covalent Bonds &amp; Octet</a>
+            <a href="#sec-lewis">2. Lewis Formula Builder</a>
+            <a href="#sec-multiple">3. Multiple Bonds &amp; Strength</a>
+            <a href="#sec-coord">4. Coordination Bonds</a>
+            <a href="#sec-qc">5. Quick Check</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-covalent">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 &middot; Structure 2.2.1</p>
+        <h2>What Is a Covalent Bond &amp; the Octet Rule?</h2>
+        <p>A <strong>covalent bond</strong> is the <strong>electrostatic attraction between a shared pair of electrons and the positively charged nuclei</strong> of the two bonded atoms. Unlike ionic bonding (which requires transfer of electrons between different elements), covalent bonds can form between atoms of the <em>same</em> element (such as H<sub>2</sub>, Cl<sub>2</sub>, O<sub>2</sub>) or different non-metals (such as H<sub>2</sub>O, CH<sub>4</sub>, CO<sub>2</sub>).</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>The Octet Rule &amp; Duet Rule</h3>
+            <p>Main-group atoms tend to share electrons until their outer (valence) shell holds <strong>8 electrons</strong> (an octet), matching the stable configuration of a noble gas.</p>
+            <ul class="clean">
+              <li><strong>Hydrogen</strong> is complete with <strong>2 electrons</strong> (duet, helium configuration).</li>
+              <li><strong>Lewis formulas</strong> must show <em>all</em> valence electrons: both bonding pairs (lines, dots, or crosses) and non-bonding <strong>lone pairs</strong>.</li>
+              <li>For polyatomic ions (e.g. NH<sub>4</sub><sup>+</sup>, CO<sub>3</sub><sup>2&minus;</sup>), enclose the whole Lewis formula in <strong>square brackets</strong> with the overall charge outside.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Incomplete Octets (Required for SL &amp; HL)</h3>
+            <p>Some small Period 2 and Period 3 atoms form stable molecules with <strong>fewer than 8 valence electrons</strong> around the central atom:</p>
+            <ul class="clean">
+              <li><strong>BeCl<sub>2</sub></strong> (gaseous): Be has <strong>4</strong> valence electrons (2 bonding pairs, 0 lone pairs).</li>
+              <li><strong>BF<sub>3</sub></strong> and <strong>BCl<sub>3</sub></strong>: B has <strong>6</strong> valence electrons (3 bonding pairs, 0 lone pairs).</li>
+              <li><strong>AlCl<sub>3</sub></strong> (gaseous monomer): Al has <strong>6</strong> valence electrons (3 bonding pairs). At lower temperatures, two AlCl<sub>3</sub> molecules dimerise into Al<sub>2</sub>Cl<sub>6</sub> using coordination bonds.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-title">Examiner Warning &middot; Never Omit Lone Pairs</div>
+          <p>In Paper 2, writing <span class="mono">H&minus;O&minus;H</span> without the two lone pairs on oxygen loses the mark for a Lewis formula. Always check that every non-hydrogen atom (except Be, B, Al in incomplete octets) accounts for 8 electrons, and that your total electron count matches the sum of valence electrons.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-lewis">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 &middot; Structure 2.2.1</p>
+        <h2>Interactive Lewis Formula Builder</h2>
+        <p>Follow the same five-step algorithm for every SL molecule or ion:</p>
+        <ol class="clean" style="margin-bottom:14px">
+          <li>Count total valence electrons (add 1 per negative charge, subtract 1 per positive charge).</li>
+          <li>Place the least electronegative non-H atom in the centre and connect outer atoms with single bonds.</li>
+          <li>Complete octets on outer atoms first (duets on H).</li>
+          <li>Place remaining electrons as lone pairs on the central atom.</li>
+          <li>If the central atom still lacks an octet (and is not an incomplete-octet exception like Be, B, Al), share lone pairs from outer atoms to form double or triple bonds.</li>
+        </ol>
+
+        <div class="bench" id="lewis-bench">
+          <div class="try-prompt"><strong>Choose a molecule or ion</strong> to inspect its total valence electron count, lone pairs, bonding pairs, and IB-standard Lewis formula.</div>
+          <div class="btn-row" id="lewis-btns" role="group" aria-label="Select species for Lewis formula"></div>
+
+          <div class="grid-2" style="margin-top:18px;align-items:center">
+            <div class="svg-stage">
+              <svg id="lewis-svg" viewBox="0 0 420 230" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Lewis formula diagram"></svg>
+            </div>
+            <div class="readout" id="lewis-readout" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-multiple">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 &middot; Structure 2.2.2</p>
+        <h2>Single, Double &amp; Triple Bonds: Length vs Strength</h2>
+        <p>Atoms can share <strong>one pair</strong> (single bond, 2 e<sup>&minus;</sup>), <strong>two pairs</strong> (double bond, 4 e<sup>&minus;</sup>), or <strong>three pairs</strong> (triple bond, 6 e<sup>&minus;</sup>). Increasing the number of shared electron pairs increases the electron density between the two positively charged nuclei, pulling them closer together and making the bond harder to break.</p>
+
+        <div class="bench" id="bond-bench">
+          <div class="try-prompt"><strong>Switch between C&ndash;C, N&ndash;N, and O&ndash;O bond families</strong> to compare 2025 IB Data Booklet &sect;11 bond lengths (pm) and &sect;12 average bond enthalpies (kJ mol<sup>&minus;1</sup>).</div>
+          <div class="btn-row" id="bond-btns" role="group" aria-label="Select bond family">
+            <button class="btn active" type="button" data-fam="CC">Carbon&ndash;Carbon (C&minus;C, C=C, C&equiv;C)</button>
+            <button class="btn" type="button" data-fam="NN">Nitrogen&ndash;Nitrogen (N&minus;N, N=N, N&equiv;N)</button>
+            <button class="btn" type="button" data-fam="OO">Oxygen&ndash;Oxygen (O&minus;O, O=O)</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="bond-svg" viewBox="0 0 760 250" style="width:100%;min-width:580px;display:block" role="img" aria-label="Bond length and bond enthalpy comparison chart"></svg>
+          </div>
+          <div class="callout" id="bond-note" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Exact IB Markscheme Trend (S2.2.2)</div>
+          <p><strong>Bond order &uarr; &rArr; more shared electron pairs between nuclei &rArr; stronger electrostatic attraction &rArr; bond length decreases &amp; bond strength (enthalpy) increases.</strong> Note that a C=C double bond (614 kJ mol<sup>&minus;1</sup>) is <em>less</em> than twice a C&minus;C single bond (2 &times; 346 = 692 kJ mol<sup>&minus;1</sup>); HL Lesson H4 explains why using &sigma; and &pi; overlap.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-coord">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 &middot; Structure 2.2.3</p>
+        <h2>Coordination (Dative Covalent) Bonds</h2>
+        <p>A <strong>coordination bond</strong> (also called a dative covalent bond) is a covalent bond in which <strong>both electrons of the shared pair originate from the same atom</strong>. To form one, a donor atom must have a <strong>lone pair</strong>, and an acceptor species must have an <strong>empty valence orbital</strong> (be electron-deficient).</p>
+
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Species</th>
+                <th>Donor (Lone Pair)</th>
+                <th>Acceptor (Vacant Orbital)</th>
+                <th>Key IB Point</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ammonium ion, NH<sub>4</sub><sup>+</sup></strong></td>
+                <td>N in NH<sub>3</sub></td>
+                <td>H<sup>+</sup> ion</td>
+                <td>Once formed, all four N&minus;H bonds are <strong>identical in length and strength</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Hydronium ion, H<sub>3</sub>O<sup>+</sup></strong></td>
+                <td>O in H<sub>2</sub>O</td>
+                <td>H<sup>+</sup> ion</td>
+                <td>All three O&minus;H bonds are identical; O retains 1 lone pair.</td>
+              </tr>
+              <tr>
+                <td><strong>Carbon monoxide, CO</strong></td>
+                <td>O atom</td>
+                <td>C atom</td>
+                <td>Two normal covalent bonds + one coordination bond from O &rarr; C (triple bond, 10 e<sup>&minus;</sup> total).</td>
+              </tr>
+              <tr>
+                <td><strong>NH<sub>3</sub>BF<sub>3</sub> adduct</strong></td>
+                <td>N in NH<sub>3</sub></td>
+                <td>B in BF<sub>3</sub></td>
+                <td>Completes boron's octet; geometry at B changes from trigonal planar (120&deg;) to tetrahedral (109.5&deg;).</td>
+              </tr>
+              <tr>
+                <td><strong>Al<sub>2</sub>Cl<sub>6</sub> dimer</strong></td>
+                <td>Cl lone pairs</td>
+                <td>Al in AlCl<sub>3</sub></td>
+                <td>Two bridging Cl atoms each donate a lone pair to the neighbouring Al atom.</td>
+              </tr>
+              <tr>
+                <td><strong>[Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> <span class="badge hl">AHL</span></strong></td>
+                <td>O in H<sub>2</sub>O ligands</td>
+                <td>Fe<sup>3+</sup> ion</td>
+                <td>Six coordination bonds from six water ligands to vacant d-orbitals on Fe<sup>3+</sup>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">&ldquo;In NH<sub>4</sub><sup>+</sup>, the coordinate N&rarr;H bond is longer or weaker than the other three N&minus;H bonds.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Once formed, a coordination bond is <em>indistinguishable</em> from any other covalent bond. All four N&minus;H bonds in NH<sub>4</sub><sup>+</sup> have the exact same bond length and bond enthalpy.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Notation Tip</span>
+            <p class="m-wrong">&ldquo;An arrow in a Lewis structure means electron transfer like an ionic bond.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> A straight arrow (<span class="mono">N &rarr; H</span>) in a covalent diagram simply tracks the origin of the shared pair (from donor to acceptor). Both atoms still share the pair covalently.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-qc">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 &middot; Check Your Understanding</p>
+        <h2>S1 Quick Check (6 Questions)</h2>
+        <div id="qc-s1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s1-covalent-lewis-coordinate.html");
+
+    const LEWIS_SPECIES = [
+      {
+        id: "H2O", label: "H₂O", valence: "2(1) + 6 = 8 e⁻ (4 pairs)",
+        bp: "2 bonding pairs", lp: "2 lone pairs on O", octet: "O has 8 e⁻; each H has 2 e⁻",
+        note: "Both lone pairs on oxygen must be shown in the Lewis formula. They are also why H₂O is bent rather than linear (see S2).",
+        svg: '<line x1="150" y1="130" x2="210" y2="105" stroke="#1f5a96" stroke-width="4" stroke-linecap="round"/>' +
+             '<line x1="270" y1="130" x2="210" y2="105" stroke="#1f5a96" stroke-width="4" stroke-linecap="round"/>' +
+             '<circle cx="210" cy="105" r="24" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2430">O</text>' +
+             '<circle cx="135" cy="138" r="18" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="135" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">H</text>' +
+             '<circle cx="285" cy="138" r="18" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="285" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">H</text>' +
+             '<circle cx="195" cy="68" r="4.5" fill="#b42318"/><circle cx="207" cy="64" r="4.5" fill="#b42318"/>' +
+             '<circle cx="223" cy="68" r="4.5" fill="#b42318"/><circle cx="235" cy="74" r="4.5" fill="#b42318"/>' +
+             '<text x="210" y="205" text-anchor="middle" font-size="13" fill="#5a6573">2 single bonds + 2 lone pairs on O (red dots)</text>'
+      },
+      {
+        id: "CO2", label: "CO₂", valence: "4 + 2(6) = 16 e⁻ (8 pairs)",
+        bp: "4 bonding pairs (2 double bonds)", lp: "4 lone pairs (2 on each O)", octet: "C and both O atoms have 8 e⁻",
+        note: "Single bonds leave carbon with only 4 electrons, so one lone pair on each oxygen is shared with carbon to form two C=O double bonds.",
+        svg: '<line x1="120" y1="108" x2="185" y2="108" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="120" y1="120" x2="185" y2="120" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="235" y1="108" x2="300" y2="108" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="235" y1="120" x2="300" y2="120" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<circle cx="210" cy="114" r="24" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="121" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2430">C</text>' +
+             '<circle cx="102" cy="114" r="22" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="102" y="121" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">O</text>' +
+             '<circle cx="318" cy="114" r="22" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="318" y="121" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">O</text>' +
+             '<circle cx="95" cy="80" r="4.2" fill="#b42318"/><circle cx="109" cy="80" r="4.2" fill="#b42318"/>' +
+             '<circle cx="95" cy="148" r="4.2" fill="#b42318"/><circle cx="109" cy="148" r="4.2" fill="#b42318"/>' +
+             '<circle cx="311" cy="80" r="4.2" fill="#b42318"/><circle cx="325" cy="80" r="4.2" fill="#b42318"/>' +
+             '<circle cx="311" cy="148" r="4.2" fill="#b42318"/><circle cx="325" cy="148" r="4.2" fill="#b42318"/>' +
+             '<text x="210" y="205" text-anchor="middle" font-size="13" fill="#5a6573">2 C=O double bonds + 2 lone pairs on each O</text>'
+      },
+      {
+        id: "HCN", label: "HCN", valence: "1 + 4 + 5 = 10 e⁻ (5 pairs)",
+        bp: "4 bonding pairs (1 single + 1 triple)", lp: "1 lone pair on N", octet: "C and N have 8 e⁻; H has 2 e⁻",
+        note: "Carbon needs 4 bonds and nitrogen needs 3 bonds; forming a C≡N triple bond satisfies both octets using all 10 valence electrons.",
+        svg: '<line x1="115" y1="114" x2="185" y2="114" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="235" y1="104" x2="300" y2="104" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="235" y1="114" x2="300" y2="114" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="235" y1="124" x2="300" y2="124" stroke="#1f5a96" stroke-width="3"/>' +
+             '<circle cx="98" cy="114" r="18" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="98" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">H</text>' +
+             '<circle cx="210" cy="114" r="24" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="121" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2430">C</text>' +
+             '<circle cx="318" cy="114" r="22" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="318" y="121" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">N</text>' +
+             '<circle cx="352" cy="107" r="4.5" fill="#b42318"/><circle cx="352" cy="121" r="4.5" fill="#b42318"/>' +
+             '<text x="210" y="205" text-anchor="middle" font-size="13" fill="#5a6573">H−C≡N: with 1 lone pair on N</text>'
+      },
+      {
+        id: "BF3", label: "BF₃ (Incomplete)", valence: "3 + 3(7) = 24 e⁻ (12 pairs)",
+        bp: "3 bonding pairs", lp: "9 lone pairs (3 on each F)", octet: "B has only 6 e⁻ (incomplete octet); each F has 8 e⁻",
+        note: "Boron is in Group 13 with 3 valence electrons and stays electron-deficient (6 e⁻). Do NOT form a B=F double bond in SL/HL IB Lewis formulas.",
+        svg: '<line x1="210" y1="115" x2="210" y2="55" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="115" x2="145" y2="155" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="115" x2="275" y2="155" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<circle cx="210" cy="115" r="22" fill="#fff4d6" stroke="#b57600" stroke-width="2.5"/><text x="210" y="122" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">B</text>' +
+             '<circle cx="210" cy="44" r="19" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="210" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2430">F</text>' +
+             '<circle cx="136" cy="160" r="19" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="136" y="166" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2430">F</text>' +
+             '<circle cx="284" cy="160" r="19" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="284" y="166" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2430">F</text>' +
+             '<circle cx="203" cy="16" r="3.5" fill="#b42318"/><circle cx="217" cy="16" r="3.5" fill="#b42318"/>' +
+             '<circle cx="182" cy="38" r="3.5" fill="#b42318"/><circle cx="182" cy="50" r="3.5" fill="#b42318"/>' +
+             '<circle cx="238" cy="38" r="3.5" fill="#b42318"/><circle cx="238" cy="50" r="3.5" fill="#b42318"/>' +
+             '<circle cx="108" cy="153" r="3.5" fill="#b42318"/><circle cx="108" cy="167" r="3.5" fill="#b42318"/>' +
+             '<circle cx="128" cy="187" r="3.5" fill="#b42318"/><circle cx="144" cy="187" r="3.5" fill="#b42318"/>' +
+             '<circle cx="118" cy="134" r="3.5" fill="#b42318"/><circle cx="130" cy="128" r="3.5" fill="#b42318"/>' +
+             '<circle cx="312" cy="153" r="3.5" fill="#b42318"/><circle cx="312" cy="167" r="3.5" fill="#b42318"/>' +
+             '<circle cx="276" cy="187" r="3.5" fill="#b42318"/><circle cx="292" cy="187" r="3.5" fill="#b42318"/>' +
+             '<circle cx="290" cy="128" r="3.5" fill="#b42318"/><circle cx="302" cy="134" r="3.5" fill="#b42318"/>' +
+             '<text x="210" y="216" text-anchor="middle" font-size="13" fill="#5a6573">Central B has 6 e⁻ (incomplete octet); 3 lone pairs on each F</text>'
+      },
+      {
+        id: "NH4+", label: "NH₄⁺ (Ion)", valence: "5 + 4(1) − 1 = 8 e⁻ (4 pairs)",
+        bp: "4 bonding pairs (1 formed by coordination)", lp: "0 lone pairs", octet: "N has 8 e⁻; all H have 2 e⁻",
+        note: "Subtract 1 electron for the +1 charge. Draw square brackets around the entire ion with + outside.",
+        svg: '<path d="M 105 32 L 90 32 L 90 192 L 105 192" fill="none" stroke="#1b2430" stroke-width="2.5"/>' +
+             '<path d="M 315 32 L 330 32 L 330 192 L 315 192" fill="none" stroke="#1b2430" stroke-width="2.5"/>' +
+             '<text x="342" y="48" font-size="22" font-weight="700" fill="#1f5a96">+</text>' +
+             '<line x1="210" y1="112" x2="210" y2="58" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="112" x2="210" y2="166" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="112" x2="145" y2="112" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="112" x2="275" y2="112" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<circle cx="210" cy="112" r="22" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="119" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">N</text>' +
+             '<circle cx="210" cy="52" r="16" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="210" y="58" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<circle cx="210" cy="172" r="16" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="210" y="178" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<circle cx="138" cy="112" r="16" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="138" y="118" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<circle cx="282" cy="112" r="16" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="282" y="118" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<text x="210" y="216" text-anchor="middle" font-size="13" fill="#5a6573">Square brackets + charge required for polyatomic ions</text>'
+      },
+      {
+        id: "CO", label: "CO (Coord)", valence: "4 + 6 = 10 e⁻ (5 pairs)",
+        bp: "3 bonding pairs (1 is O→C coordinate)", lp: "2 lone pairs (1 on C, 1 on O)", octet: "Both C and O have 8 e⁻",
+        note: "Oxygen contributes 2 electrons from a lone pair to form the third bond, giving a very strong triple bond (1077 kJ mol⁻¹).",
+        svg: '<line x1="168" y1="102" x2="252" y2="102" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="168" y1="114" x2="252" y2="114" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="252" y1="126" x2="176" y2="126" stroke="#b42318" stroke-width="3"/>' +
+             '<polygon points="168,126 180,120 180,132" fill="#b42318"/>' +
+             '<circle cx="146" cy="114" r="24" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="146" y="121" text-anchor="middle" font-size="20" font-weight="700">C</text>' +
+             '<circle cx="274" cy="114" r="24" fill="#ffffff" stroke="#1b2430" stroke-width="2.5"/><text x="274" y="121" text-anchor="middle" font-size="20" font-weight="700">O</text>' +
+             '<circle cx="108" cy="107" r="4.5" fill="#b42318"/><circle cx="108" cy="121" r="4.5" fill="#b42318"/>' +
+             '<circle cx="312" cy="107" r="4.5" fill="#b42318"/><circle cx="312" cy="121" r="4.5" fill="#b42318"/>' +
+             '<text x="210" y="205" text-anchor="middle" font-size="13" fill="#5a6573">2 normal bonds + 1 O→C coordination bond (red arrow)</text>'
+      }
+    ];
+
+    const lBtns = byId("lewis-btns");
+    const lSvg = byId("lewis-svg");
+    const lRead = byId("lewis-readout");
+
+    function renderLewis(idx) {
+      const s = LEWIS_SPECIES[idx];
+      Array.prototype.forEach.call(lBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+      lSvg.innerHTML = s.svg;
+      lRead.innerHTML =
+        '<div class="kv-list">' +
+          '<div class="kv"><span>Valence electrons</span><strong>' + s.valence + '</strong></div>' +
+          '<div class="kv"><span>Bonding pairs</span><strong>' + s.bp + '</strong></div>' +
+          '<div class="kv"><span>Lone pairs</span><strong>' + s.lp + '</strong></div>' +
+          '<div class="kv"><span>Octet check</span><strong>' + s.octet + '</strong></div>' +
+        '</div>' +
+        '<p style="margin-top:12px">' + s.note + '</p>';
+    }
+
+    LEWIS_SPECIES.forEach(function (s, idx) {
+      const b = el("button", "btn" + (idx === 0 ? " active" : ""), s.label);
+      b.type = "button";
+      b.addEventListener("click", function () { renderLewis(idx); });
+      lBtns.appendChild(b);
+    });
+    renderLewis(0);
+
+    /* Bond length & enthalpy explorer (2025 IB Data Booklet §11 & §12) */
+    const BOND_DATA = {
+      CC: {
+        note: "<strong>Carbon&ndash;carbon family (Booklet &sect;11 &amp; &sect;12):</strong> Moving from C&minus;C to C=C to C&equiv;C cuts bond length from 154 pm to 120 pm while more than doubling average bond enthalpy from 346 to 839 kJ mol<sup>&minus;1</sup>.",
+        rows: [
+          { name: "C−C (Single)", len: 154, e: 346, col: "#1f5a96" },
+          { name: "C=C (Double)", len: 134, e: 614, col: "#2c7be5" },
+          { name: "C≡C (Triple)", len: 120, e: 839, col: "#643899" }
+        ]
+      },
+      NN: {
+        note: "<strong>Nitrogen&ndash;nitrogen family (Booklet &sect;11 &amp; &sect;12):</strong> The N&equiv;N triple bond in N<sub>2</sub> (110 pm, 945 kJ mol<sup>&minus;1</sup>) is exceptionally strong, explaining why atmospheric N<sub>2</sub> is largely unreactive at room temperature.",
+        rows: [
+          { name: "N−N (Single)", len: 146, e: 158, col: "#1f5a96" },
+          { name: "N=N (Double)", len: 125, e: 470, col: "#2c7be5" },
+          { name: "N≡N (Triple)", len: 110, e: 945, col: "#643899" }
+        ]
+      },
+      OO: {
+        note: "<strong>Oxygen&ndash;oxygen family (Booklet &sect;11 &amp; &sect;12):</strong> The O&minus;O single bond in H<sub>2</sub>O<sub>2</sub> (148 pm, 144 kJ mol<sup>&minus;1</sup>) is much longer and weaker than the O=O double bond in O<sub>2</sub> (121 pm, 498 kJ mol<sup>&minus;1</sup>). In ozone (O<sub>3</sub>, HL H1), delocalisation gives an intermediate length of 128 pm.",
+        rows: [
+          { name: "O−O (Single)", len: 148, e: 144, col: "#1f5a96" },
+          { name: "O=O (Double)", len: 121, e: 498, col: "#643899" }
+        ]
+      }
+    };
+
+    const bondSvg = byId("bond-svg");
+    const bondNote = byId("bond-note");
+    const bondBtns = document.querySelectorAll("#bond-btns .btn");
+
+    function renderBonds(fam) {
+      bondBtns.forEach(function (b) { const on = b.dataset.fam === fam; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      const d = BOND_DATA[fam];
+      let html =
+        '<text x="175" y="24" font-size="13" font-weight="700" fill="#1b2430">Bond Length (pm &middot; shorter = stronger)</text>' +
+        '<text x="475" y="24" font-size="13" font-weight="700" fill="#1b2430">Average Bond Enthalpy (kJ mol⁻¹)</text>';
+      d.rows.forEach(function (r, i) {
+        const y = 55 + i * 62;
+        const lenW = Math.round((r.len / 170) * 230);
+        const eW = Math.round((r.e / 1000) * 230);
+        html +=
+          '<text x="12" y="' + (y + 22) + '" font-size="14" font-weight="700" fill="#1b2430">' + r.name + '</text>' +
+          '<rect x="175" y="' + y + '" width="' + lenW + '" height="32" rx="6" fill="#eaf2fb" stroke="' + r.col + '" stroke-width="2"/>' +
+          '<text x="' + (175 + lenW + 8) + '" y="' + (y + 21) + '" font-size="13.5" font-weight="700" fill="#1b2430">' + r.len + ' pm</text>' +
+          '<rect x="475" y="' + y + '" width="' + eW + '" height="32" rx="6" fill="' + r.col + '"/>' +
+          '<text x="' + (475 + eW + 8) + '" y="' + (y + 21) + '" font-size="13.5" font-weight="700" fill="#1b2430">' + r.e + '</text>';
+      });
+      bondSvg.innerHTML = html;
+      bondNote.innerHTML = d.note;
+    }
+
+    bondBtns.forEach(function (b) {
+      b.addEventListener("click", function () { renderBonds(b.dataset.fam); });
+    });
+    renderBonds("CC");
+
+    /* Quick Check S1: Answer key [0, 2, 1, 3, 0, 2] */
+    quickCheck(byId("qc-s1"), [
+      {
+        q: "Which statement best defines a covalent bond according to the 2025 IB Chemistry Guide?",
+        o: [
+          "The electrostatic attraction between a shared pair of electrons and the positively charged nuclei.",
+          "The electrostatic attraction between oppositely charged ions in a 3D lattice.",
+          "The transfer of valence electrons from a metal atom to a non-metal atom.",
+          "The magnetic attraction between paired electron spins in different shells."
+        ],
+        a: 0,
+        e: "Structure 2.2.1 defines a covalent bond as the electrostatic attraction between a shared pair of electrons and the positively charged nuclei."
+      },
+      {
+        q: "Which molecule contains a central atom with an incomplete octet of valence electrons?",
+        o: ["NH<sub>3</sub>", "CH<sub>4</sub>", "BF<sub>3</sub>", "H<sub>2</sub>O"],
+        a: 2,
+        e: "Boron has 3 valence electrons and forms three single bonds in BF<sub>3</sub>, giving only 6 valence electrons around B (incomplete octet)."
+      },
+      {
+        q: "How many total valence electrons must be shown in the Lewis formula of the carbonate ion, CO<sub>3</sub><sup>2&minus;</sup>?",
+        o: ["22", "24", "26", "32"],
+        a: 1,
+        e: "C contributes 4, three O atoms contribute 3 &times; 6 = 18, and the 2&minus; charge adds 2 electrons: 4 + 18 + 2 = 24 valence electrons."
+      },
+      {
+        q: "Which sequence correctly orders carbon&ndash;carbon bonds from <em>shortest</em> to <em>longest</em>?",
+        o: [
+          "C&minus;C &lt; C=C &lt; C&equiv;C",
+          "C=C &lt; C&minus;C &lt; C&equiv;C",
+          "C&minus;C &lt; C&equiv;C &lt; C=C",
+          "C&equiv;C &lt; C=C &lt; C&minus;C"
+        ],
+        a: 3,
+        e: "More shared electron pairs pull the carbon nuclei closer together: C&equiv;C (120 pm) &lt; C=C (134 pm) &lt; C&minus;C (154 pm)."
+      },
+      {
+        q: "In which species is a coordination (dative covalent) bond present?",
+        o: ["NH<sub>4</sub><sup>+</sup>", "CH<sub>4</sub>", "CO<sub>2</sub>", "C<sub>2</sub>H<sub>4</sub>"],
+        a: 0,
+        e: "NH<sub>4</sub><sup>+</sup> forms when NH<sub>3</sub> donates its lone pair to H<sup>+</sup>. Once formed, all four N&minus;H bonds are identical."
+      },
+      {
+        q: "When gaseous AlCl<sub>3</sub> cools to form the Al<sub>2</sub>Cl<sub>6</sub> dimer, how are the two bridging coordination bonds formed?",
+        o: [
+          "By ionic electron transfer from Al to Cl.",
+          "By hydrogen bonding between adjacent AlCl<sub>3</sub> molecules.",
+          "By lone pairs on Cl atoms donating into vacant orbitals on neighbouring Al atoms.",
+          "By sharing unpaired electrons from Al atoms to form an Al&minus;Al bond."
+        ],
+        a: 2,
+        e: "Each Al in AlCl<sub>3</sub> has only 6 valence electrons (incomplete octet), so a Cl lone pair from the other molecule forms a coordination bond to Al."
+      }
+    ], { title: "S1 Quick Check &middot; Covalent, Multiple &amp; Coordination Bonds" });
+  </script>
+</body>
+</html>

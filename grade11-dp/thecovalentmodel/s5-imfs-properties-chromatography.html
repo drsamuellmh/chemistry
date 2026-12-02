@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S5: Intermolecular Forces, Physical Properties &amp; Chromatography · S2.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S5</span>
+          <span class="s"><i>R</i><sub>f</sub> / IMF</span>
+          <span class="n">S2.2.8&ndash;10</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 5 of 5 &middot; SL &amp; HL</span> Structure 2.2.8 &ndash; 2.2.10</p>
+          <h1>Intermolecular Forces, Physical Properties &amp; Chromatography</h1>
+          <p class="lead">Rank all four intermolecular forces, explain boiling-point trends, volatility, conductivity, and solubility, and separate mixtures by paper or thin-layer chromatography (TLC) using retardation factor (<i>R</i><sub>f</sub>) values.</p>
+          <div class="toc">
+            <a href="#sec-imfs">1. Four Intermolecular Forces</a>
+            <a href="#sec-bp-lab">2. Boiling Point &amp; IMF Lab</a>
+            <a href="#sec-props">3. Physical Properties</a>
+            <a href="#sec-tlc">4. Chromatography &amp; <i>R</i><sub>f</sub> Lab</a>
+            <a href="#sec-qc">5. Quick Check</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-imfs">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 &middot; Structure 2.2.8</p>
+        <h2>The Four Intermolecular Forces</h2>
+        <p><strong>Intermolecular forces (IMFs)</strong> are attractions <em>between</em> separate covalent molecules (much weaker than the intramolecular covalent bonds <em>inside</em> a molecule). For molecules of <strong>comparable molar mass</strong>, relative strength follows:</p>
+        <p class="formula">London (dispersion) &lt; dipole&ndash;induced dipole &lt; dipole&ndash;dipole &lt; hydrogen bonding</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. London (Dispersion) Forces (LDF)</h3>
+            <p>Present between <strong>all</strong> atoms and molecules (and the <em>only</em> IMF between nonpolar molecules). Random electron motion creates an instantaneous temporary dipole, which induces a dipole in a neighbouring molecule.</p>
+            <ul class="clean">
+              <li>Increases with <strong>number of electrons / molar mass (<i>M</i><sub>r</sub>)</strong> (more polarisable electron cloud).</li>
+              <li>Increases with <strong>surface contact area</strong>: unbranched pentane (BP 36 &deg;C) &gt; branched 2,2-dimethylpropane (BP 10 &deg;C).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>2. Dipole&ndash;Induced Dipole &amp; 3. Dipole&ndash;Dipole</h3>
+            <p><strong>Dipole&ndash;induced dipole:</strong> a polar molecule distorts the electron cloud of a nonpolar molecule (e.g. O<sub>2</sub> dissolving slightly in water).</p>
+            <p style="margin-top:8px"><strong>Dipole&ndash;dipole:</strong> electrostatic attraction between permanent &delta;<sup>+</sup> and &delta;<sup>&minus;</sup> ends of neighbouring <strong>polar</strong> molecules (e.g. HCl, propanone, CH<sub>3</sub>OCH<sub>3</sub>).</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:16px">
+          <div class="callout-title">4. Hydrogen Bonding &amp; Exact 2025 IB Terminology</div>
+          <p><strong>Hydrogen bonding</strong> occurs when a hydrogen atom is <strong>covalently bonded to a small, highly electronegative atom (N, O, or F)</strong> and is attracted to a <strong>lone pair</strong> on a neighbouring N, O, or F atom (e.g. H<sub>2</sub>O, NH<sub>3</sub>, HF, alcohols, carboxylic acids, amines).</p>
+          <p style="margin-top:8px"><strong>2025 IB Guide vocabulary rule:</strong> Use <strong>&ldquo;van der Waals forces&rdquo;</strong> as an <em>inclusive term</em> covering London (dispersion), dipole&ndash;induced dipole, and dipole&ndash;dipole forces together. Do not use &ldquo;van der Waals&rdquo; as a synonym for London dispersion alone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-bp-lab">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 &middot; Structure 2.2.8 &amp; 2.2.9</p>
+        <h2>Interactive Boiling Point &amp; IMF Comparator</h2>
+        <p>Remember: boiling a molecular liquid breaks <strong>intermolecular forces</strong>, NOT covalent bonds. Stronger IMFs require more thermal energy to overcome, giving a higher boiling point.</p>
+
+        <div class="bench" id="bp-bench">
+          <div class="try-prompt"><strong>Switch datasets</strong> to see how hydrogen bonding causes the Period 2 hydride anomaly, how IMFs control comparable-mass isomers, and how molar mass / branching control London dispersion forces.</div>
+          <div class="btn-row" id="bp-btns" role="group" aria-label="Select boiling point dataset">
+            <button class="btn active" type="button" data-ds="mass">Comparable Molar Mass (~45 g mol⁻¹)</button>
+            <button class="btn" type="button" data-ds="g16">Group 16 Hydrides (H₂O Anomaly)</button>
+            <button class="btn" type="button" data-ds="branch">Chain Branching (C₅H₁₂ Isomers)</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="bp-svg" viewBox="0 0 740 265" style="width:100%;min-width:560px;display:block" role="img" aria-label="Boiling point comparison bar chart"></svg>
+          </div>
+          <div class="callout" id="bp-note" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-props">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 &middot; Structure 2.2.9</p>
+        <h2>Physical Properties of Simple Molecular Substances</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Volatility &amp; Boiling Point</h3>
+            <p><strong>Volatility</strong> is how easily a liquid evaporates. Weak IMFs (e.g. hexane, propanone) &rarr; low boiling point &amp; <strong>high volatility</strong>. Strong H-bonding (e.g. water, ethanoic acid) &rarr; higher boiling point &amp; lower volatility.</p>
+          </div>
+          <div class="card">
+            <h3>Electrical Conductivity</h3>
+            <p>Simple covalent substances are <strong>non-conductors</strong> in solid, liquid, and gaseous states because they contain <strong>no mobile ions and no delocalised electrons</strong>. (Exception: polar molecules like HCl(g) ionise in water to form mobile H<sup>+</sup>(aq) and Cl<sup>&minus;</sup>(aq) ions.)</p>
+          </div>
+          <div class="card">
+            <h3>Solubility (&ldquo;Like Dissolves Like&rdquo;)</h3>
+            <p>Polar / H-bonding solutes (e.g. ethanol, NH<sub>3</sub>) dissolve in polar water because new solute&ndash;water H-bonds replace broken water&ndash;water H-bonds. Nonpolar solutes (I<sub>2</sub>, hexane) dissolve in nonpolar solvents via LDF. As alcohol chains lengthen (e.g. hexan-1-ol), the nonpolar chain dominates and water solubility drops.</p>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:16px">
+          <div class="callout-title">Why Does H<sub>2</sub>O (100 &deg;C) Boil Higher Than HF (19.5 &deg;C) and NH<sub>3</sub> (&minus;33 &deg;C)?</div>
+          <p>Although the H&minus;F bond is more polar than O&minus;H, each H<sub>2</sub>O molecule has <strong>two &delta;<sup>+</sup> H atoms and two lone pairs on O</strong>, forming an average of up to <strong>4 hydrogen bonds per molecule</strong> (a 3D network). HF has 3 lone pairs but only 1 H atom, and NH<sub>3</sub> has 3 H atoms but only 1 lone pair, limiting both to an average of 2 H-bonds per molecule.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-tlc">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 &middot; Structure 2.2.10</p>
+        <h2>Chromatography &amp; Interactive Retardation Factor (<i>R</i><sub>f</sub>) Lab</h2>
+        <p><strong>Paper chromatography</strong> and <strong>thin-layer chromatography (TLC)</strong> separate mixtures based on each component's relative IMF attractions to a <strong>stationary phase</strong> (polar silica gel SiO<sub>2</sub> on TLC, or water trapped in cellulose paper) and a <strong>mobile phase</strong> (moving solvent). Each spot is identified by its <strong>retardation factor (<i>R</i><sub>f</sub>)</strong>:</p>
+        <p class="formula"><i>R</i><sub>f</sub> = distance travelled by component (spot centre) &divide; distance travelled by solvent front</p>
+
+        <div class="bench" id="tlc-bench">
+          <div class="try-prompt"><strong>Adjust the mobile phase polarity</strong> below to see how a polar dye (A) and a nonpolar dye (B) move on a polar silica TLC plate, and inspect their live <i>R</i><sub>f</sub> values.</div>
+          <div class="slider-row">
+            <label for="solv-slider">Mobile phase polarity</label>
+            <input id="solv-slider" type="range" min="0" max="100" step="5" value="50">
+            <output id="solv-label" class="val" for="solv-slider">50% polar</output>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;align-items:center">
+            <div class="svg-stage">
+              <svg id="tlc-svg" viewBox="0 0 420 280" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Interactive TLC plate diagram"></svg>
+            </div>
+            <div class="readout" id="tlc-readout" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Practical Rule</span>
+            <p class="m-wrong">&ldquo;Draw the starting baseline in pen and submerge the spot below the solvent.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Always draw the baseline in <strong>pencil</strong> (graphite is insoluble) and keep the solvent level <strong>below the baseline</strong> so the sample travels up with the solvent instead of dissolving into the beaker.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Exam Check</span>
+            <p class="m-wrong">&ldquo;A higher <i>R</i><sub>f</sub> value always means a more polar compound.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> On a <em>polar</em> stationary phase (silica/paper) with a less polar solvent, a <strong>more polar</strong> compound sticks more strongly to the stationary phase and has a <strong>lower <i>R</i><sub>f</sub></strong>, whereas a less polar compound travels further (higher <i>R</i><sub>f</sub>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-qc">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 &middot; Check Your Understanding (End of SL Core)</p>
+        <h2>S5 Quick Check (6 Questions)</h2>
+        <div id="qc-s5"></div>
+        <div class="callout" style="margin-top:20px">
+          <div class="callout-title">SL Core Complete (S2.2.1 &ndash; S2.2.10)</div>
+          <p><strong>SL students:</strong> You have completed all Standard Level content for Structure 2.2. Return to the <a href="index.html"><strong>S2.2 Course Map</strong></a> to review any lesson.<br>
+          <strong>HL students:</strong> Continue to <a href="h1-resonance-and-benzene.html"><strong>H1: Resonance, Delocalisation &amp; the Structure of Benzene</strong></a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s5-imfs-properties-chromatography.html");
+
+    const BP_SETS = {
+      mass: {
+        note: "<strong>Comparable molar mass (~45 g mol<sup>&minus;1</sup>):</strong> Propane (LDF only) boils at &minus;42 &deg;C; polar methoxymethane adds dipole&ndash;dipole (&minus;24 &deg;C); ethanol adds hydrogen bonding (+78 &deg;C), a jump of over 100 &deg;C!",
+        min: -80, max: 120,
+        items: [
+          { name: "Propane (M=44)", bp: -42, imf: "LDF only", col: "#5a6573" },
+          { name: "Methoxymethane (M=46)", bp: -24, imf: "LDF + dipole–dipole", col: "#1f5a96" },
+          { name: "Ethanol (M=46)", bp: 78, imf: "LDF + dipole + H-bond", col: "#643899" }
+        ]
+      },
+      g16: {
+        note: "<strong>Group 16 hydrides:</strong> From H<sub>2</sub>S to H<sub>2</sub>Te, boiling point increases steadily because larger molecules have more electrons and stronger London dispersion forces. H<sub>2</sub>O breaks the trend dramatically (+100 &deg;C) due to extensive hydrogen bonding.",
+        min: -80, max: 120,
+        items: [
+          { name: "H₂O (M=18)", bp: 100, imf: "Strong H-bonding", col: "#b42318" },
+          { name: "H₂S (M=34)", bp: -60, imf: "LDF + weak dipole", col: "#1f5a96" },
+          { name: "H₂Se (M=81)", bp: -41, imf: "Stronger LDF", col: "#1f5a96" },
+          { name: "H₂Te (M=130)", bp: -2, imf: "Largest LDF", col: "#1f5a96" }
+        ]
+      },
+      branch: {
+        note: "<strong>Same molar mass (C<sub>5</sub>H<sub>12</sub>, M = 72 g mol<sup>&minus;1</sup>):</strong> Straight-chain pentane has a larger surface area of contact between molecules than spherical 2,2-dimethylpropane, producing stronger London dispersion forces and a 26 &deg;C higher boiling point.",
+        min: 0, max: 45,
+        items: [
+          { name: "Pentane (straight)", bp: 36, imf: "Max surface contact", col: "#1f5a96" },
+          { name: "2-Methylbutane", bp: 28, imf: "Moderate branching", col: "#2c7be5" },
+          { name: "2,2-Dimethylpropane", bp: 10, imf: "Spherical, min contact", col: "#5a6573" }
+        ]
+      }
+    };
+
+    const bpSvg = byId("bp-svg");
+    const bpNote = byId("bp-note");
+    const bpBtns = document.querySelectorAll("#bp-btns .btn");
+
+    function renderBP(key) {
+      bpBtns.forEach(function (b) { const on = b.dataset.ds === key; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      const d = BP_SETS[key];
+      const baseX = 240, maxW = 400;
+      const zeroX = baseX + Math.round(((0 - d.min) / (d.max - d.min)) * maxW);
+      let html = '<line x1="' + zeroX + '" y1="24" x2="' + zeroX + '" y2="236" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+                 '<text x="' + zeroX + '" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#5a6573">0 °C</text>';
+      d.items.forEach(function (it, i) {
+        const y = 38 + i * 50;
+        const valX = baseX + Math.round(((it.bp - d.min) / (d.max - d.min)) * maxW);
+        const rx = Math.min(zeroX, valX);
+        const rw = Math.max(6, Math.abs(valX - zeroX));
+        const txtX = it.bp >= 0 ? valX + 8 : valX - 8;
+        const anchor = it.bp >= 0 ? "start" : "end";
+        html +=
+          '<text x="10" y="' + (y + 20) + '" font-size="13.5" font-weight="700" fill="#1b2430">' + it.name + '</text>' +
+          '<text x="10" y="' + (y + 35) + '" font-size="11.5" fill="#5a6573">' + it.imf + '</text>' +
+          '<rect x="' + rx + '" y="' + (y + 4) + '" width="' + rw + '" height="26" rx="5" fill="' + it.col + '"/>' +
+          '<text x="' + txtX + '" y="' + (y + 22) + '" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="#1b2430">' + (it.bp > 0 ? "+" : "") + it.bp + ' °C</text>';
+      });
+      bpSvg.innerHTML = html;
+      bpNote.innerHTML = d.note;
+    }
+
+    bpBtns.forEach(function (b) { b.addEventListener("click", function () { renderBP(b.dataset.ds); }); });
+    renderBP("mass");
+
+    /* Interactive TLC Rf simulator */
+    const solvSlider = byId("solv-slider");
+    const solvLabel = byId("solv-label");
+    const tlcSvg = byId("tlc-svg");
+    const tlcRead = byId("tlc-readout");
+
+    function renderTLC() {
+      const p = Number(solvSlider.value); // 0 = nonpolar hexane, 100 = polar ethyl ethanoate
+      const desc = p <= 20 ? "Nonpolar (" + p + "%)" : (p >= 80 ? "Polar (" + p + "%)" : p + "% polar");
+      solvLabel.textContent = desc;
+
+      const frontDist = 8.0; // cm
+      const rfA = +(0.12 + 0.62 * (p / 100)).toFixed(2); // Polar dye A moves more as solvent polarity increases
+      const rfB = +(0.78 + 0.14 * (p / 100)).toFixed(2); // Nonpolar dye B stays high
+      const dA = +(rfA * frontDist).toFixed(2);
+      const dB = +(rfB * frontDist).toFixed(2);
+
+      const baseY = 235, frontY = 45, span = baseY - frontY;
+      const yA = Math.round(baseY - rfA * span);
+      const yB = Math.round(baseY - rfB * span);
+
+      tlcSvg.innerHTML =
+        '<rect x="75" y="20" width="230" height="240" rx="8" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>' +
+        '<line x1="75" y1="' + frontY + '" x2="305" y2="' + frontY + '" stroke="#1f5a96" stroke-width="2" stroke-dasharray="6 4"/>' +
+        '<text x="312" y="' + (frontY + 4) + '" font-size="11.5" font-weight="700" fill="#1f5a96">Front (8.0 cm)</text>' +
+        '<line x1="75" y1="' + baseY + '" x2="305" y2="' + baseY + '" stroke="#5a6573" stroke-width="2"/>' +
+        '<text x="312" y="' + (baseY + 4) + '" font-size="11.5" fill="#5a6573">Pencil line</text>' +
+        '<circle cx="145" cy="' + baseY + '" r="3.5" fill="#5a6573"/><circle cx="235" cy="' + baseY + '" r="3.5" fill="#5a6573"/>' +
+        '<line x1="145" y1="' + baseY + '" x2="145" y2="' + yA + '" stroke="#b42318" stroke-width="1.8" stroke-dasharray="3 3"/>' +
+        '<line x1="235" y1="' + baseY + '" x2="235" y2="' + yB + '" stroke="#157347" stroke-width="1.8" stroke-dasharray="3 3"/>' +
+        '<circle cx="145" cy="' + yA + '" r="12" fill="#fde8e8" stroke="#b42318" stroke-width="2.5"/>' +
+        '<text x="145" y="' + (yA + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">A</text>' +
+        '<circle cx="235" cy="' + yB + '" r="12" fill="#e8f7ee" stroke="#157347" stroke-width="2.5"/>' +
+        '<text x="235" y="' + (yB + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#157347">B</text>' +
+        '<text x="145" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">Polar dye A</text>' +
+        '<text x="235" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#157347">Nonpolar dye B</text>';
+
+      tlcRead.innerHTML =
+        '<div class="kv-list">' +
+          '<div class="kv"><span>Solvent front distance</span><strong>8.00 cm</strong></div>' +
+          '<div class="kv"><span>Polar dye A</span><strong>' + dA.toFixed(2) + ' cm &rarr; <i>R</i><sub>f</sub> = ' + rfA.toFixed(2) + '</strong></div>' +
+          '<div class="kv"><span>Nonpolar dye B</span><strong>' + dB.toFixed(2) + ' cm &rarr; <i>R</i><sub>f</sub> = ' + rfB.toFixed(2) + '</strong></div>' +
+        '</div>' +
+        '<p style="margin-top:12px">On a <strong>polar silica stationary phase</strong>, polar dye A adsorbs more strongly and travels slower (lower <i>R</i><sub>f</sub>). Making the mobile phase more polar pulls dye A further up the plate.</p>';
+    }
+
+    solvSlider.addEventListener("input", renderTLC);
+    renderTLC();
+
+    /* Quick Check S5: Answer key [0, 3, 1, 2, 0, 1] */
+    quickCheck(byId("qc-s5"), [
+      {
+        q: "According to the 2025 IB Chemistry Guide, which set of forces is included under the umbrella term <em>van der Waals forces</em>?",
+        o: [
+          "London (dispersion), dipole&ndash;induced dipole, and dipole&ndash;dipole forces.",
+          "Hydrogen bonding and covalent bonding only.",
+          "Ionic bonding and metallic bonding.",
+          "London (dispersion) forces only."
+        ],
+        a: 0,
+        e: "Structure 2.2.8 specifies that &ldquo;van der Waals forces&rdquo; is an inclusive term covering dipole&ndash;dipole, dipole&ndash;induced dipole, and London (dispersion) forces."
+      },
+      {
+        q: "Which pure substance can form hydrogen bonds between its own molecules?",
+        o: ["CH<sub>3</sub>OCH<sub>3</sub> (methoxymethane)", "CH<sub>3</sub>CHO (ethanal)", "CH<sub>4</sub> (methane)", "CH<sub>3</sub>NH<sub>2</sub> (methylamine)"],
+        a: 3,
+        e: "Hydrogen bonding requires H covalently bonded directly to N, O, or F. Methylamine has N&minus;H bonds; in CH<sub>3</sub>OCH<sub>3</sub> and CH<sub>3</sub>CHO, H is bonded only to C."
+      },
+      {
+        q: "Why does pentane (BP 36 &deg;C) have a higher boiling point than its isomer 2,2-dimethylpropane (BP 10 &deg;C)?",
+        o: [
+          "Pentane forms hydrogen bonds whereas 2,2-dimethylpropane does not.",
+          "Pentane has a larger surface area of contact, giving stronger London dispersion forces.",
+          "Pentane has a higher molar mass.",
+          "Pentane is a polar molecule."
+        ],
+        a: 1,
+        e: "Both are nonpolar C<sub>5</sub>H<sub>12</sub> isomers with identical molar mass; straight-chain pentane packs closer with greater surface contact, strengthening London dispersion forces."
+      },
+      {
+        q: "In a TLC experiment, the solvent front travels 8.0 cm from the pencil baseline and a dye spot travels 5.2 cm. What is the <i>R</i><sub>f</sub> value of the dye?",
+        o: ["1.54", "0.52", "0.65", "0.35"],
+        a: 2,
+        e: "<i>R</i><sub>f</sub> = 5.2 cm / 8.0 cm = 0.65 (dimensionless, always between 0 and 1)."
+      },
+      {
+        q: "Why does ethanol (CH<sub>3</sub>CH<sub>2</sub>OH) dissolve readily in water whereas hexan-1-ol (C<sub>6</sub>H<sub>13</sub>OH) is only slightly soluble?",
+        o: [
+          "In hexan-1-ol, the long nonpolar hydrocarbon chain dominates and disrupts water&ndash;water hydrogen bonds.",
+          "Hexan-1-ol cannot form any hydrogen bonds at all.",
+          "Ethanol is an ionic compound.",
+          "Hexan-1-ol is a giant covalent network."
+        ],
+        a: 0,
+        e: "Both have an &minus;OH group, but as the nonpolar alkyl chain lengthens, London dispersion interactions with the hydrophobic tail cannot compensate for breaking water&ndash;water hydrogen bonds."
+      },
+      {
+        q: "On a polar silica TLC plate eluted with a nonpolar solvent, Component X has <i>R</i><sub>f</sub> = 0.22 and Component Y has <i>R</i><sub>f</sub> = 0.81. Which conclusion is valid?",
+        o: [
+          "Component Y is more polar than Component X.",
+          "Component X has stronger intermolecular attractions to the polar stationary phase than Component Y.",
+          "Component X is a mixture of two substances.",
+          "Component Y has a higher molar mass than Component X."
+        ],
+        a: 1,
+        e: "A lower <i>R</i><sub>f</sub> means Component X is retained more strongly by the polar silica stationary phase, whereas Component Y prefers the nonpolar mobile phase."
+      }
+    ], { title: "S5 Quick Check &middot; IMFs, Properties &amp; Chromatography" });
+  </script>
+</body>
+</html>

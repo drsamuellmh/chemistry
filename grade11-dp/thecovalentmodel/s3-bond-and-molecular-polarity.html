@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S3: Bond Polarity &amp; Molecular Polarity · S2.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S3</span>
+          <span class="s">&delta;<sup>+</sup>&rarr;&delta;<sup>&minus;</sup></span>
+          <span class="n">S2.2.5&ndash;6</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 3 of 5 &middot; SL &amp; HL</span> Structure 2.2.5 &ndash; 2.2.6</p>
+          <h1>Bond Polarity &amp; Molecular Polarity</h1>
+          <p class="lead">Use electronegativity values from IB Data Booklet &sect;9 to judge bond polarity, draw dipole vectors, and combine bond polarity with 3D VSEPR geometry to determine whether a molecule has a net dipole moment.</p>
+          <div class="toc">
+            <a href="#sec-bond-pol">1. Electronegativity &amp; Bond Dipoles</a>
+            <a href="#sec-mol-lab">2. Interactive Polarity Lab</a>
+            <a href="#sec-symmetry">3. Symmetry Cancellation Rules</a>
+            <a href="#sec-qc">4. Quick Check</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-bond-pol">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 &middot; Structure 2.2.5</p>
+        <h2>Electronegativity &amp; Bond Polarity</h2>
+        <p><strong>Electronegativity (&chi;)</strong> is a measure of the ability of an atom to attract a bonding pair of electrons towards itself in a covalent bond (Pauling values are given in <strong>2025 IB Data Booklet &sect;9</strong>). Electronegativity increases across a period (left &rarr; right) and decreases down a group, making <strong>fluorine (4.0)</strong> the most electronegative element.</p>
+
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>&Delta;EN = |&chi;<sub>A</sub> &minus; &chi;<sub>B</sub>|</th>
+                <th>Bond Type</th>
+                <th>Electron Distribution</th>
+                <th>Examples (Data Booklet &sect;9)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">&Delta;EN = 0</td>
+                <td><strong>Pure nonpolar covalent</strong></td>
+                <td>Shared equally between identical atoms</td>
+                <td>H&minus;H (0.0), Cl&minus;Cl (0.0), O=O (0.0)</td>
+              </tr>
+              <tr>
+                <td class="mono">0 &lt; &Delta;EN &lt; 1.8</td>
+                <td><strong>Polar covalent</strong></td>
+                <td>Pulled closer to the more electronegative atom (&delta;<sup>&minus;</sup>), leaving the other &delta;<sup>+</sup></td>
+                <td>C&minus;H (0.4, weakly polar/effectively nonpolar), H&minus;Cl (1.0), O&minus;H (1.2), C&minus;F (1.4)</td>
+              </tr>
+              <tr>
+                <td class="mono">&Delta;EN &ge; 1.8</td>
+                <td><strong>Predominantly ionic</strong></td>
+                <td>Electron transfer dominates (guideline, not a rigid wall: HF [&Delta;EN = 1.8] and BF<sub>3</sub> [&Delta;EN = 2.0] are covalent)</td>
+                <td>NaCl (2.3), MgO (2.1), CaF<sub>2</sub> (3.0)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-top:16px">
+          <div class="callout-title">Two Accepted Ways to Show a Bond Dipole (S2.2.5)</div>
+          <p><strong>1. Partial charges:</strong> write <span class="mono">&delta;<sup>+</sup></span> on the less electronegative atom and <span class="mono">&delta;<sup>&minus;</sup></span> on the more electronegative atom (e.g. <span class="mono"><sup>&delta;+</sup>H&minus;Cl<sup>&delta;&minus;</sup></span>).<br>
+          <strong>2. Dipole vector:</strong> draw an arrow with a plus tail pointing from <span class="mono">&delta;<sup>+</sup></span> towards <span class="mono">&delta;<sup>&minus;</sup></span> (<span class="mono">+&rarr;</span>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-mol-lab">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 &middot; Structure 2.2.6</p>
+        <h2>Interactive Bond &amp; Molecular Polarity Lab</h2>
+        <p>A molecule can contain <strong>strongly polar covalent bonds</strong> and still be <strong>nonpolar overall</strong> if its 3D geometry is symmetrical so the individual bond dipole vectors cancel out to zero.</p>
+
+        <div class="bench" id="pol-bench">
+          <div class="try-prompt"><strong>Select a molecule below</strong> to inspect its &Delta;EN bond dipoles (red arrows) and see whether symmetry cancels them or leaves a net molecular dipole (purple arrow).</div>
+          <div class="btn-row" id="pol-btns" role="group" aria-label="Select molecule to test polarity"></div>
+
+          <div class="grid-2" style="margin-top:18px;align-items:center">
+            <div class="svg-stage">
+              <svg id="pol-svg" viewBox="0 0 420 250" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Bond dipoles and net molecular polarity diagram"></svg>
+            </div>
+            <div class="readout" id="pol-readout" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-symmetry">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 &middot; Structure 2.2.6</p>
+        <h2>Symmetry Rules: When Do Bond Dipoles Cancel?</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>When Bond Dipoles Cancel (Nonpolar)</h3>
+            <p>All <strong>three</strong> conditions must hold for symmetrical cancellation:</p>
+            <ol class="clean">
+              <li>Symmetrical molecular geometry (linear, trigonal planar, tetrahedral; HL also trigonal bipyramidal, octahedral, square planar).</li>
+              <li><strong>No</strong> asymmetrical lone pairs on the central atom.</li>
+              <li><strong>All outer atoms are identical</strong> (e.g. CO<sub>2</sub>, BF<sub>3</sub>, CCl<sub>4</sub>, CH<sub>4</sub>).</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>When a Net Dipole Remains (Polar)</h3>
+            <p>A molecule with polar bonds is <strong>polar</strong> whenever symmetry is broken by:</p>
+            <ul class="clean">
+              <li><strong>Lone pairs</strong> creating an asymmetrical shape (H<sub>2</sub>O bent, NH<sub>3</sub> trigonal pyramidal, SO<sub>2</sub> bent).</li>
+              <li><strong>Different outer atoms</strong> even in a tetrahedral/planar frame (CHCl<sub>3</sub>, CH<sub>2</sub>Cl<sub>2</sub>, HCHO, HCN).</li>
+              <li><strong>Geometric isomerism:</strong> <em>cis</em>-1,2-dichloroethene is polar (both C&minus;Cl dipoles on the same side), whereas <em>trans</em>-1,2-dichloroethene is nonpolar (opposing C&minus;Cl dipoles cancel).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Exam Trap</span>
+            <p class="m-wrong">&ldquo;CCl<sub>4</sub> is polar because the C&minus;Cl bond has &Delta;EN = 0.6.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Each C&minus;Cl bond <em>is</em> polar, but the four identical dipoles point symmetrically to the corners of a tetrahedron (109.5&deg;) and cancel completely, giving a net dipole moment of zero.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Lab Evidence</span>
+            <p class="m-wrong">&ldquo;You cannot test molecular polarity in a school lab.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> A thin stream of a <strong>polar liquid</strong> (e.g. water or propanone) deflects towards a statically charged rod regardless of the rod's sign, whereas a <strong>nonpolar liquid</strong> (hexane, CCl<sub>4</sub>) flows straight down.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-qc">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 &middot; Check Your Understanding</p>
+        <h2>S3 Quick Check (6 Questions)</h2>
+        <div id="qc-s3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s3-bond-and-molecular-polarity.html");
+
+    const POL_DATA = [
+      {
+        btn: "CO₂ (Nonpolar)", den: "C=2.6, O=3.4 → ΔEN = 0.8 (polar C=O bonds)",
+        geom: "Linear (180°)", verdict: "NONPOLAR (Net dipole = 0)", isPolar: false,
+        why: "Two equal C=O dipoles point in exactly opposite directions (180°), cancelling completely.",
+        svg: '<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/></marker></defs>' +
+             '<line x1="100" y1="120" x2="188" y2="120" stroke="#1f5a96" stroke-width="3.5"/><line x1="100" y1="130" x2="188" y2="130" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="232" y1="120" x2="320" y2="120" stroke="#1f5a96" stroke-width="3.5"/><line x1="232" y1="130" x2="320" y2="130" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<circle cx="210" cy="125" r="22" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="132" text-anchor="middle" font-size="18" font-weight="700">C</text>' +
+             '<circle cx="86" cy="125" r="20" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="86" y="131" text-anchor="middle" font-size="17" font-weight="700">O</text>' +
+             '<circle cx="334" cy="125" r="20" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="334" y="131" text-anchor="middle" font-size="17" font-weight="700">O</text>' +
+             '<line x1="178" y1="88" x2="108" y2="88" stroke="#b42318" stroke-width="3" marker-end="url(#pa)"/>' +
+             '<line x1="242" y1="88" x2="312" y2="88" stroke="#b42318" stroke-width="3" marker-end="url(#pa)"/>' +
+             '<text x="86" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#b42318">δ−</text>' +
+             '<text x="210" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5a96">δ+</text>' +
+             '<text x="334" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#b42318">δ−</text>' +
+             '<text x="210" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#157347">Equal &amp; opposite vectors cancel → Nonpolar molecule</text>'
+      },
+      {
+        btn: "H₂O (Polar)", den: "H=2.2, O=3.4 → ΔEN = 1.2 (polar O−H bonds)",
+        geom: "Bent (104.5°)", verdict: "POLAR (Net dipole upward)", isPolar: true,
+        why: "Because the molecule is bent (2 lone pairs on O), both O−H dipoles point upward towards O and add together rather than cancelling.",
+        svg: '<defs><marker id="pa2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/></marker>' +
+             '<marker id="net" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#643899"/></marker></defs>' +
+             '<line x1="210" y1="108" x2="138" y2="178" stroke="#1f5a96" stroke-width="4"/>' +
+             '<line x1="210" y1="108" x2="282" y2="178" stroke="#1f5a96" stroke-width="4"/>' +
+             '<circle cx="210" cy="108" r="22" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="115" text-anchor="middle" font-size="18" font-weight="700">O</text>' +
+             '<circle cx="130" cy="184" r="17" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="130" y="190" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<circle cx="290" cy="184" r="17" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="290" y="190" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<line x1="118" y1="158" x2="170" y2="108" stroke="#b42318" stroke-width="2.8" marker-end="url(#pa2)"/>' +
+             '<line x1="302" y1="158" x2="250" y2="108" stroke="#b42318" stroke-width="2.8" marker-end="url(#pa2)"/>' +
+             '<line x1="210" y1="78" x2="210" y2="28" stroke="#643899" stroke-width="4" marker-end="url(#net)"/>' +
+             '<text x="275" y="46" font-size="13" font-weight="700" fill="#643899">Net dipole</text>' +
+             '<text x="102" y="190" font-size="13" font-weight="700" fill="#1f5a96">δ+</text><text x="312" y="190" font-size="13" font-weight="700" fill="#1f5a96">δ+</text>' +
+             '<text x="210" y="226" text-anchor="middle" font-size="13.5" font-weight="700" fill="#643899">Bent geometry → Dipoles reinforce upward → Polar</text>'
+      },
+      {
+        btn: "BF₃ (Nonpolar)", den: "B=2.0, F=4.0 → ΔEN = 2.0 (strongly polar B−F)",
+        geom: "Trigonal planar (120°)", verdict: "NONPOLAR (Net dipole = 0)", isPolar: false,
+        why: "Three identical B−F bond dipoles arranged symmetrically at 120° in one plane cancel out completely.",
+        svg: '<defs><marker id="pa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/></marker></defs>' +
+             '<line x1="210" y1="130" x2="210" y2="52" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="130" x2="132" y2="175" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="130" x2="288" y2="175" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<circle cx="210" cy="130" r="21" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="137" text-anchor="middle" font-size="18" font-weight="700">B</text>' +
+             '<circle cx="210" cy="44" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="210" y="50" text-anchor="middle" font-size="16" font-weight="700">F</text>' +
+             '<circle cx="124" cy="180" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="124" y="186" text-anchor="middle" font-size="16" font-weight="700">F</text>' +
+             '<circle cx="296" cy="180" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="296" y="186" text-anchor="middle" font-size="16" font-weight="700">F</text>' +
+             '<line x1="234" y1="104" x2="234" y2="62" stroke="#b42318" stroke-width="2.5" marker-end="url(#pa3)"/>' +
+             '<line x1="184" y1="158" x2="148" y2="180" stroke="#b42318" stroke-width="2.5" marker-end="url(#pa3)"/>' +
+             '<line x1="236" y1="158" x2="272" y2="180" stroke="#b42318" stroke-width="2.5" marker-end="url(#pa3)"/>' +
+             '<text x="210" y="226" text-anchor="middle" font-size="13.5" font-weight="700" fill="#157347">Symmetrical 120° dipoles cancel → Nonpolar molecule</text>'
+      },
+      {
+        btn: "CCl₄ (Nonpolar)", den: "C=2.6, Cl=3.2 → ΔEN = 0.6 (polar C−Cl)",
+        geom: "Tetrahedral (109.5°)", verdict: "NONPOLAR (Net dipole = 0)", isPolar: false,
+        why: "Four identical C−Cl dipoles point symmetrically to the four vertices of a regular tetrahedron and cancel to zero.",
+        svg: '<defs><marker id="pa4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/></marker></defs>' +
+             '<line x1="210" y1="125" x2="210" y2="48" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="125" x2="132" y2="170" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<polygon points="210,125 282,165 272,179" fill="#1f5a96"/>' +
+             '<line x1="210" y1="125" x2="272" y2="112" stroke="#1f5a96" stroke-width="3" stroke-dasharray="5 4"/>' +
+             '<line x1="230" y1="102" x2="230" y2="62" stroke="#b42318" stroke-width="2.4" marker-end="url(#pa4)"/>' +
+             '<line x1="184" y1="154" x2="146" y2="176" stroke="#b42318" stroke-width="2.4" marker-end="url(#pa4)"/>' +
+             '<line x1="236" y1="154" x2="274" y2="176" stroke="#b42318" stroke-width="2.4" marker-end="url(#pa4)"/>' +
+             '<line x1="234" y1="112" x2="266" y2="104" stroke="#b42318" stroke-width="2.2" marker-end="url(#pa4)"/>' +
+             '<circle cx="210" cy="125" r="21" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="132" text-anchor="middle" font-size="18" font-weight="700">C</text>' +
+             '<circle cx="210" cy="40" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="210" y="46" text-anchor="middle" font-size="14" font-weight="700">Cl</text>' +
+             '<circle cx="122" cy="175" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="122" y="181" text-anchor="middle" font-size="14" font-weight="700">Cl</text>' +
+             '<circle cx="290" cy="177" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="290" y="183" text-anchor="middle" font-size="14" font-weight="700">Cl</text>' +
+             '<circle cx="288" cy="108" r="16" fill="#f2f4f7" stroke="#5a6573" stroke-width="1.8"/><text x="288" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6573">Cl</text>' +
+             '<text x="210" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#157347">4 identical tetrahedral C−Cl dipoles cancel → Nonpolar</text>'
+      },
+      {
+        btn: "CHCl₃ (Polar)", den: "C−Cl (ΔEN = 0.6) vs C−H (ΔEN = 0.4)",
+        geom: "Tetrahedral (asymmetrical)", verdict: "POLAR (Net dipole towards Cl atoms)", isPolar: true,
+        why: "Replacing one Cl in CCl₄ with H breaks symmetry: the three C−Cl dipoles pull electron density downward and are NOT cancelled by the C−H bond.",
+        svg: '<defs><marker id="pa5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/></marker>' +
+             '<marker id="net2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#643899"/></marker></defs>' +
+             '<line x1="210" y1="118" x2="210" y2="48" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<line x1="210" y1="118" x2="132" y2="164" stroke="#1f5a96" stroke-width="3.5"/>' +
+             '<polygon points="210,118 282,158 272,172" fill="#1f5a96"/>' +
+             '<line x1="210" y1="118" x2="272" y2="105" stroke="#1f5a96" stroke-width="3" stroke-dasharray="5 4"/>' +
+             '<line x1="184" y1="147" x2="146" y2="169" stroke="#b42318" stroke-width="2.4" marker-end="url(#pa5)"/>' +
+             '<line x1="236" y1="147" x2="274" y2="169" stroke="#b42318" stroke-width="2.4" marker-end="url(#pa5)"/>' +
+             '<line x1="234" y1="105" x2="266" y2="97" stroke="#b42318" stroke-width="2.2" marker-end="url(#pa5)"/>' +
+             '<circle cx="210" cy="118" r="21" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.5"/><text x="210" y="125" text-anchor="middle" font-size="18" font-weight="700">C</text>' +
+             '<circle cx="210" cy="40" r="16" fill="#fff4d6" stroke="#b57600" stroke-width="2"/><text x="210" y="46" text-anchor="middle" font-size="15" font-weight="700">H</text>' +
+             '<circle cx="122" cy="169" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="122" y="175" text-anchor="middle" font-size="14" font-weight="700">Cl</text>' +
+             '<circle cx="290" cy="170" r="18" fill="#fff" stroke="#1b2430" stroke-width="2"/><text x="290" y="176" text-anchor="middle" font-size="14" font-weight="700">Cl</text>' +
+             '<circle cx="288" cy="101" r="16" fill="#f2f4f7" stroke="#5a6573" stroke-width="1.8"/><text x="288" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6573">Cl</text>' +
+             '<line x1="210" y1="148" x2="210" y2="202" stroke="#643899" stroke-width="4" marker-end="url(#net2)"/>' +
+             '<text x="210" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">Unequal outer atoms → Net downward dipole → Polar</text>'
+      },
+      {
+        btn: "cis vs trans C₂H₂Cl₂", den: "C−Cl ΔEN = 0.6 on rigid C=C double bond",
+        geom: "Trigonal planar at each C", verdict: "cis = POLAR · trans = NONPOLAR", isPolar: true,
+        why: "In the cis isomer both Cl atoms sit on the same side so dipoles add upward; in the trans isomer they sit on opposite sides and cancel.",
+        svg: '<defs><marker id="pa6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/></marker>' +
+             '<marker id="net3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#643899"/></marker></defs>' +
+             '<text x="110" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">cis (POLAR)</text>' +
+             '<line x1="80" y1="115" x2="140" y2="115" stroke="#1f5a96" stroke-width="3"/><line x1="80" y1="123" x2="140" y2="123" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="80" y1="119" x2="55" y2="75" stroke="#1f5a96" stroke-width="3"/><line x1="140" y1="119" x2="165" y2="75" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="80" y1="119" x2="55" y2="163" stroke="#1f5a96" stroke-width="3"/><line x1="140" y1="119" x2="165" y2="163" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="72" y1="108" x2="58" y2="83" stroke="#b42318" stroke-width="2.2" marker-end="url(#pa6)"/>' +
+             '<line x1="148" y1="108" x2="162" y2="83" stroke="#b42318" stroke-width="2.2" marker-end="url(#pa6)"/>' +
+             '<line x1="110" y1="98" x2="110" y2="48" stroke="#643899" stroke-width="3.5" marker-end="url(#net3)"/>' +
+             '<text x="50" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#b42318">Cl</text><text x="170" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#b42318">Cl</text>' +
+             '<text x="50" y="178" text-anchor="middle" font-size="14" font-weight="700">H</text><text x="170" y="178" text-anchor="middle" font-size="14" font-weight="700">H</text>' +
+             '<text x="110" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#643899">Net dipole ↑</text>' +
+             '<line x1="215" y1="24" x2="215" y2="220" stroke="#d5dae1" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+             '<text x="315" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#157347">trans (NONPOLAR)</text>' +
+             '<line x1="285" y1="115" x2="345" y2="115" stroke="#1f5a96" stroke-width="3"/><line x1="285" y1="123" x2="345" y2="123" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="285" y1="119" x2="260" y2="75" stroke="#1f5a96" stroke-width="3"/><line x1="345" y1="119" x2="370" y2="75" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="285" y1="119" x2="260" y2="163" stroke="#1f5a96" stroke-width="3"/><line x1="345" y1="119" x2="370" y2="163" stroke="#1f5a96" stroke-width="3"/>' +
+             '<line x1="277" y1="108" x2="263" y2="83" stroke="#b42318" stroke-width="2.2" marker-end="url(#pa6)"/>' +
+             '<line x1="353" y1="130" x2="367" y2="155" stroke="#b42318" stroke-width="2.2" marker-end="url(#pa6)"/>' +
+             '<text x="255" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#b42318">Cl</text><text x="375" y="68" text-anchor="middle" font-size="14" font-weight="700">H</text>' +
+             '<text x="255" y="178" text-anchor="middle" font-size="14" font-weight="700">H</text><text x="375" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#b42318">Cl</text>' +
+             '<text x="315" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#157347">Dipoles cancel</text>'
+      }
+    ];
+
+    const pBtns = byId("pol-btns");
+    const pSvg = byId("pol-svg");
+    const pRead = byId("pol-readout");
+
+    function renderPol(idx) {
+      const m = POL_DATA[idx];
+      Array.prototype.forEach.call(pBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+      pSvg.innerHTML = m.svg;
+      pRead.innerHTML =
+        '<div class="kv-list">' +
+          '<div class="kv"><span>Bond polarity (&Delta;EN)</span><strong>' + m.den + '</strong></div>' +
+          '<div class="kv"><span>Molecular geometry</span><strong>' + m.geom + '</strong></div>' +
+          '<div class="kv"><span>Overall polarity</span><strong>' + m.verdict + '</strong></div>' +
+        '</div>' +
+        '<p style="margin-top:12px">' + m.why + '</p>';
+    }
+
+    POL_DATA.forEach(function (m, idx) {
+      const b = el("button", "btn" + (idx === 0 ? " active" : ""), m.btn);
+      b.type = "button";
+      b.addEventListener("click", function () { renderPol(idx); });
+      pBtns.appendChild(b);
+    });
+    renderPol(0);
+
+    /* Quick Check S3: Answer key [2, 0, 3, 1, 2, 0] */
+    quickCheck(byId("qc-s3"), [
+      {
+        q: "Using IB Data Booklet &sect;9 values (H = 2.2, C = 2.6, N = 3.0, O = 3.4, F = 4.0), which covalent bond is the <em>most</em> polar?",
+        o: ["C&minus;H", "N&minus;H", "H&minus;F", "O&minus;H"],
+        a: 2,
+        e: "Calculate &Delta;EN: C&minus;H = 0.4, N&minus;H = 0.8, O&minus;H = 1.2, H&minus;F = 1.8. The largest &Delta;EN gives the most polar covalent bond."
+      },
+      {
+        q: "Which molecule contains polar covalent bonds yet is <em>nonpolar</em> overall?",
+        o: ["BF<sub>3</sub>", "NH<sub>3</sub>", "H<sub>2</sub>O", "CH<sub>2</sub>Cl<sub>2</sub>"],
+        a: 0,
+        e: "BF<sub>3</sub> has three polar B&minus;F bonds arranged symmetrically at 120&deg; in a trigonal planar shape, so the bond dipoles cancel completely."
+      },
+      {
+        q: "Why is ammonia (NH<sub>3</sub>) a polar molecule whereas boron trifluoride (BF<sub>3</sub>) is nonpolar?",
+        o: [
+          "N&minus;H bonds have a larger &Delta;EN than B&minus;F bonds.",
+          "NH<sub>3</sub> is ionic while BF<sub>3</sub> is covalent.",
+          "BF<sub>3</sub> contains only nonpolar bonds.",
+          "NH<sub>3</sub> has a lone pair giving a trigonal pyramidal shape where bond dipoles do not cancel."
+        ],
+        a: 3,
+        e: "Even though B&minus;F bonds (&Delta;EN = 2.0) are more polar than N&minus;H bonds (&Delta;EN = 0.8), NH<sub>3</sub> is trigonal pyramidal so its dipoles reinforce rather than cancel."
+      },
+      {
+        q: "Which pair consists of one polar molecule and one nonpolar molecule?",
+        o: ["CO<sub>2</sub> and CCl<sub>4</sub>", "CHCl<sub>3</sub> and CCl<sub>4</sub>", "H<sub>2</sub>O and NH<sub>3</sub>", "CH<sub>4</sub> and BF<sub>3</sub>"],
+        a: 1,
+        e: "CHCl<sub>3</sub> is asymmetrical (polar) while CCl<sub>4</sub> is symmetrically tetrahedral (nonpolar)."
+      },
+      {
+        q: "When a thin stream of liquid runs past a negatively charged plastic rod, which liquid will deflect towards the rod?",
+        o: ["Hexane (C<sub>6</sub>H<sub>14</sub>)", "Tetrachloromethane (CCl<sub>4</sub>)", "Propanone (CH<sub>3</sub>COCH<sub>3</sub>)", "Cyclohexane (C<sub>6</sub>H<sub>12</sub>)"],
+        a: 2,
+        e: "Propanone has a polar C=O carbonyl group with a net dipole moment, so its molecules align and attract towards a charged rod. The other three are nonpolar."
+      },
+      {
+        q: "Why is <em>trans</em>-1,2-dichloroethene nonpolar while <em>cis</em>-1,2-dichloroethene is polar?",
+        o: [
+          "In the trans isomer, the two C&minus;Cl bond dipoles point in opposite directions and cancel.",
+          "In the trans isomer, the C&minus;Cl bonds are nonpolar.",
+          "The cis isomer has a tetrahedral carbon geometry.",
+          "The trans isomer has free rotation around the C=C double bond."
+        ],
+        a: 0,
+        e: "Both isomers have identical polar C&minus;Cl bonds, but in the trans isomer they lie symmetrically on opposite sides of the rigid C=C double bond and cancel out."
+      }
+    ], { title: "S3 Quick Check &middot; Bond Polarity &amp; Molecular Polarity" });
+  </script>
+</body>
+</html>
