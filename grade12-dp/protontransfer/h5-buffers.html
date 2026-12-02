@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H5 · Buffer Solutions &amp; Buffer Calculations · Grade 12 R3.1 (HL)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H5</span>
+          <span class="s">Buf</span>
+          <span class="n">R3.1.16&ndash;17</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Extension 5 of 5</span> Reactivity 3.1.16 &ndash; 3.1.17 · Final Lesson</p>
+          <h1>Buffer Solutions, Buffer Action &amp; Buffer Calculations</h1>
+          <p class="lead">Human blood must stay within pH 7.35&ndash;7.45 to keep enzymes working. See how a weak conjugate pair resists pH change, how to prepare a buffer two ways, and how to calculate buffer pH.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#buffer-action">1. Acidic &amp; basic buffers</a>
+            <a href="#buf-sim">2. Interactive buffer lab</a>
+            <a href="#buf-calc">3. Calculations &amp; dilution</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="buffer-action">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · Composition &amp; Mechanism (R3.1.16)</p>
+        <h2>How Acidic and Basic Buffers Resist pH Change</h2>
+        <div class="prose">
+          <p>A <strong>buffer solution</strong> resists changes in pH when <strong>small amounts</strong> of acid or alkali are added. It requires <strong>large reserves of both members of a weak conjugate acid&ndash;base pair</strong>.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card top-purple">
+            <h3>Acidic Buffer (pH &lt; 7)</h3>
+            <p><strong>Composition:</strong> weak acid + soluble salt of its conjugate base (e.g. <span class="mono">CH<sub>3</sub>COOH(aq)</span> + <span class="mono">CH<sub>3</sub>COONa(aq)</span>).</p>
+            <ul>
+              <li><strong>Small H<sup>+</sup> added:</strong> removed by the large reserve of <span class="mono">CH<sub>3</sub>COO<sup>&minus;</sup></span>:<br><span class="mono">CH<sub>3</sub>COO<sup>&minus;</sup>(aq) + H<sup>+</sup>(aq) &#8652; CH<sub>3</sub>COOH(aq)</span></li>
+              <li><strong>Small OH<sup>&minus;</sup> added:</strong> neutralised by the large reserve of <span class="mono">CH<sub>3</sub>COOH</span>:<br><span class="mono">CH<sub>3</sub>COOH(aq) + OH<sup>&minus;</sup>(aq) &#8652; CH<sub>3</sub>COO<sup>&minus;</sup>(aq) + H<sub>2</sub>O(l)</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Basic Buffer (pH &gt; 7)</h3>
+            <p><strong>Composition:</strong> weak base + soluble salt of its conjugate acid (e.g. <span class="mono">NH<sub>3</sub>(aq)</span> + <span class="mono">NH<sub>4</sub>Cl(aq)</span>).</p>
+            <ul>
+              <li><strong>Small H<sup>+</sup> added:</strong> removed by the large reserve of <span class="mono">NH<sub>3</sub></span>:<br><span class="mono">NH<sub>3</sub>(aq) + H<sup>+</sup>(aq) &#8652; NH<sub>4</sub><sup>+</sup>(aq)</span></li>
+              <li><strong>Small OH<sup>&minus;</sup> added:</strong> removed by the large reserve of <span class="mono">NH<sub>4</sub><sup>+</sup></span>:<br><span class="mono">NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq) &#8652; NH<sub>3</sub>(aq) + H<sub>2</sub>O(l)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout hl" style="margin-top:18px">
+          <strong>Two ways to prepare an acidic buffer (common IB Paper 2 question):</strong><br>
+          1. <strong>Direct mixing:</strong> dissolve solid <span class="mono">CH<sub>3</sub>COONa</span> into <span class="mono">CH<sub>3</sub>COOH(aq)</span>.<br>
+          2. <strong>Partial neutralisation:</strong> react an <strong>excess</strong> of weak acid (e.g. 2 mol <span class="mono">CH<sub>3</sub>COOH</span>) with a limiting amount of strong base (e.g. 1 mol <span class="mono">NaOH</span>). This leaves 1 mol unreacted <span class="mono">CH<sub>3</sub>COOH</span> + 1 mol <span class="mono">CH<sub>3</sub>COO<sup>&minus;</sup></span>: an equimolar buffer.<br>
+          <em>Why can't strong acids make buffers?</em> HCl dissociates 100%, so its conjugate base <span class="mono">Cl<sup>&minus;</sup></span> will not accept H<sup>+</sup> to oppose added acid.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="buf-sim">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Interactive Buffer Shock-Absorber Simulator</p>
+        <h2>Buffer vs Pure Water &amp; Effect of Dilution</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Acidic Buffer Lab · 1.00 dm³ of CH₃COOH / CH₃COO⁻ (pKa = 4.76, 298 K)</span>
+              <h3 id="buf-title">Equimolar buffer: 0.200 mol HA + 0.200 mol A⁻</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Click <strong>+ 0.010 mol H<sup>+</sup></strong> or <strong>+ 0.010 mol OH<sup>&minus;</sup></strong> and compare the tiny buffer pH shift (&plusmn;0.04) against the sharp 5-unit jump in pure water. Then click <strong>Dilute 2&times;</strong> to see why diluting a buffer leaves its pH essentially unchanged.
+          </div>
+
+          <div class="btn-row" id="buf-btns" role="group" aria-label="Compare buffer scenarios from 0.20 mol dm-3 initial state">
+            <span class="row-label">Compare from initial buffer:</span>
+            <button class="btn hl-btn active" type="button" data-act="reset" aria-pressed="true">Initial (0.20 / 0.20 mol dm<sup>&minus;3</sup>)</button>
+            <button class="btn hl-btn" type="button" data-act="addH" aria-pressed="false">+ 0.010 mol H<sup>+</sup> (strong acid)</button>
+            <button class="btn hl-btn" type="button" data-act="addOH" aria-pressed="false">+ 0.010 mol OH<sup>&minus;</sup> (strong base)</button>
+            <button class="btn hl-btn" type="button" data-act="dilute" aria-pressed="false">Dilute 2&times; with pure water</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="buf-svg" viewBox="0 0 820 205" style="width:100%;min-width:600px;display:block" role="img" aria-label="Species concentrations in buffer before and after perturbation"></svg>
+          </div>
+
+          <div class="readout" id="buf-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="buf-calc">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Quantitative Buffer Calculations (R3.1.17)</p>
+        <h2>Using <i>K</i><sub>a</sub> or Henderson&ndash;Hasselbalch &amp; Dilution / Temperature</h2>
+
+        <div class="formula hl">
+          pH = p<i>K</i><sub>a</sub> + log<sub>10</sub>([A<sup>&minus;</sup>] / [HA]) &nbsp;&nbsp;&middot;&nbsp;&nbsp; pOH = p<i>K</i><sub>b</sub> + log<sub>10</sub>([BH<sup>+</sup>] / [B])
+          <span class="formula-sub">Derived directly from <span class="mono">K<sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>]/[HA]</span> by taking <span class="mono">&minus;log<sub>10</sub></span> of both sides: <span class="mono">&minus;log<sub>10</sub>[H<sup>+</sup>] = &minus;log<sub>10</sub>K<sub>a</sub> + log<sub>10</sub>([A<sup>&minus;</sup>]/[HA])</span>.</span>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="card top-purple">
+            <h3>Worked Example · Buffer pH</h3>
+            <p>Calculate the pH of a buffer containing <span class="mono">0.305 mol dm<sup>&minus;3</sup></span> ethanoic acid (<span class="mono">K<sub>a</sub> = 1.74 &times; 10<sup>&minus;5</sup></span>) and <span class="mono">0.520 mol dm<sup>&minus;3</sup></span> sodium ethanoate at 298 K.</p>
+            <ol>
+              <li>Rearrange <span class="mono">K<sub>a</sub></span>: <span class="mono">[H<sup>+</sup>] = K<sub>a</sub> &times; ([HA] / [A<sup>&minus;</sup>])</span>.</li>
+              <li>Substitute: <span class="mono">[H<sup>+</sup>] = 1.74 &times; 10<sup>&minus;5</sup> &times; (0.305 / 0.520) = 1.02 &times; 10<sup>&minus;5</sup> mol dm<sup>&minus;3</sup></span>.</li>
+              <li><span class="mono">pH = &minus;log<sub>10</sub>(1.02 &times; 10<sup>&minus;5</sup>) = <strong>4.99</strong></span>.</li>
+              <li><em>Shortcut check:</em> <span class="mono">pK<sub>a</sub> = 4.76</span>; <span class="mono">4.76 + log<sub>10</sub>(0.520 / 0.305) = 4.76 + 0.23 = <strong>4.99</strong></span>.</li>
+            </ol>
+          </div>
+
+          <div class="card top-green">
+            <h3>Two Factors Affecting Buffers</h3>
+            <ul>
+              <li><strong>Dilution (adding pure water):</strong> <i>K</i><sub>a</sub> is unchanged, and diluting decreases <em>both</em> <span class="mono">[HA]</span> and <span class="mono">[A<sup>&minus;</sup>]</span> by the exact same factor, so the ratio <span class="mono">[A<sup>&minus;</sup>]/[HA]</span> stays <strong>constant</strong>. Therefore <strong>buffer pH does not change on dilution</strong> (though its <em>buffer capacity</em> drops because fewer moles per dm<sup>3</sup> are available to absorb future acid/base).</li>
+              <li><strong>Temperature:</strong> changing temperature alters the equilibrium constant <i>K</i><sub>a</sub> (or <i>K</i><sub>b</sub>), which <strong>does change the buffer pH</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="reveal" style="margin-top:18px">
+          <summary>Worked Example 2 · Basic Buffer pH (NH<sub>3</sub> / NH<sub>4</sub>Cl: remember to convert pOH to pH)</summary>
+          <div class="reveal-body">
+            <p>Calculate the pH of a basic buffer containing <span class="mono">0.200 mol dm<sup>&minus;3</sup> NH<sub>3</sub>(aq)</span> (<span class="mono">pK<sub>b</sub> = 4.75</span>) and <span class="mono">0.300 mol dm<sup>&minus;3</sup> NH<sub>4</sub>Cl(aq)</span> at 298 K.</p>
+            <ol>
+              <li><span class="mono">pOH = pK<sub>b</sub> + log<sub>10</sub>([NH<sub>4</sub><sup>+</sup>] / [NH<sub>3</sub>]) = 4.75 + log<sub>10</sub>(0.300 / 0.200) = 4.75 + 0.176 = 4.93</span>.</li>
+              <li>Convert pOH to pH: <span class="mono">pH = 14.00 &minus; 4.93 = <strong>9.07</strong></span>.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>H5 Quick Check (6 Questions)</h2>
+        <div id="qc-host"></div>
+
+        <div class="callout good" style="margin-top:26px">
+          <strong>All of Reactivity 3.1 Complete (S1&ndash;S4 &amp; H1&ndash;H5)!</strong> You have finished all 17 objectives of Proton Transfer Reactions. Return to the <a href="index.html"><strong>R3.1 Course Map</strong></a> to review any interactive lab or check the 2025 Data Booklet reference table.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h5-buffers.html");
+
+    const PKA = 4.76;
+    let cHA = 0.200, cA = 0.200, vol = 1.00;
+    let lastEvent = "Initial equimolar buffer: [HA] = [A⁻] = 0.200 mol dm⁻³, so pH = pKa = 4.76.";
+    let waterComp = "Pure water starts at pH 7.00 (no perturbation yet).";
+
+    const bufBtns = document.querySelectorAll("#buf-btns button");
+    const bufTitle = byId("buf-title");
+    const bufSvg = byId("buf-svg");
+    const bufReadout = byId("buf-readout");
+
+    function renderBuf() {
+      const ph = PKA + Math.log10(cA / cHA);
+      const ratio = cA / cHA;
+      bufTitle.textContent = "Buffer volume " + vol.toFixed(2) + " dm³ · [HA] = " + cHA.toFixed(3) + " mol dm⁻³, [A⁻] = " + cA.toFixed(3) + " mol dm⁻³";
+
+      const maxC = 0.25;
+      const wHA = Math.min(380, (cHA / maxC) * 380);
+      const wA = Math.min(380, (cA / maxC) * 380);
+
+      bufSvg.innerHTML =
+        '<rect x="210" y="22" width="520" height="142" rx="10" fill="#f8fafc" stroke="#dce2ec"/>' +
+        '<text x="196" y="68" text-anchor="end" font-size="14.5" font-weight="700" fill="#a23b1e">[CH₃COOH]</text>' +
+        '<rect x="210" y="46" width="' + wHA.toFixed(1) + '" height="34" rx="6" fill="#a23b1e" opacity="0.86"/>' +
+        '<text x="' + (220 + wHA).toFixed(1) + '" y="68" font-size="13" font-weight="700" fill="#a23b1e">' + cHA.toFixed(3) + ' mol dm⁻³</text>' +
+
+        '<text x="196" y="132" text-anchor="end" font-size="14.5" font-weight="700" fill="#643899">[CH₃COO⁻]</text>' +
+        '<rect x="210" y="110" width="' + wA.toFixed(1) + '" height="34" rx="6" fill="#643899" opacity="0.86"/>' +
+        '<text x="' + (220 + wA).toFixed(1) + '" y="132" font-size="13" font-weight="700" fill="#643899">' + cA.toFixed(3) + ' mol dm⁻³</text>' +
+
+        '<text x="470" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">Ratio [A⁻]/[HA] = ' + ratio.toFixed(3) + '  →  pH = 4.76 + log(' + ratio.toFixed(3) + ') = ' + ph.toFixed(2) + '</text>';
+
+      bufReadout.innerHTML =
+        '<div class="kv"><span class="k">Buffer pH</span><span class="v mono" style="color:#643899">' + ph.toFixed(2) + '</span></div>' +
+        '<div class="kv"><span class="k">Ratio [A<sup>&minus;</sup>] / [HA]</span><span class="v mono">' + ratio.toFixed(3) + '</span></div>' +
+        '<div class="kv" style="grid-column:1/-1"><span class="k">What happened in the buffer</span><span class="v" style="font-size:15.5px;font-weight:500">' + lastEvent + '</span></div>' +
+        '<div class="kv" style="grid-column:1/-1"><span class="k">Same perturbation in 1.00 dm<sup>3</sup> pure water</span><span class="v" style="font-size:15.5px;font-weight:500;color:#a23b1e">' + waterComp + '</span></div>';
+    }
+
+    bufBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        const act = b.dataset.act;
+        bufBtns.forEach(function (x) {
+          const isA = x === b;
+          x.classList.toggle("active", isA);
+          x.setAttribute("aria-pressed", isA ? "true" : "false");
+        });
+        if (act === "reset") {
+          cHA = 0.200; cA = 0.200; vol = 1.00;
+          lastEvent = "Reset to equimolar buffer: [HA] = [A⁻] = 0.200 mol dm⁻³, pH = 4.76.";
+          waterComp = "Pure water sits at pH 7.00.";
+        } else if (act === "addH") {
+          cHA = 0.210; cA = 0.190; vol = 1.00;
+          lastEvent = "0.010 mol H⁺ reacted with CH₃COO⁻ to form CH₃COOH. Buffer pH dropped by only 0.04 units (4.76 → 4.72)!";
+          waterComp = "In 1.00 dm³ pure water, 0.010 mol H⁺ crashes pH from 7.00 to 2.00 (a 5.00-unit drop!).";
+        } else if (act === "addOH") {
+          cHA = 0.190; cA = 0.210; vol = 1.00;
+          lastEvent = "0.010 mol OH⁻ reacted with CH₃COOH to form CH₃COO⁻. Buffer pH rose by only 0.04 units (4.76 → 4.80)!";
+          waterComp = "In 1.00 dm³ pure water, 0.010 mol OH⁻ spikes pH from 7.00 to 12.00 (a 5.00-unit jump!).";
+        } else if (act === "dilute") {
+          cHA = 0.100; cA = 0.100; vol = 2.00;
+          lastEvent = "Doubling volume to 2.00 dm³ halves BOTH [HA] and [A⁻] to 0.100 mol dm⁻³. The ratio [A⁻]/[HA] stays 1.000 so pH stays 4.76, while buffer capacity per dm³ halves.";
+          waterComp = "Diluting pure water with more pure water leaves pH at 7.00.";
+        }
+        renderBuf();
+      });
+    });
+    renderBuf();
+
+    quickCheck(byId("qc-host"), [
+      {
+        q: "Which mixture produces an <strong>acidic buffer solution</strong>?",
+        o: [
+          "100 cm<sup>3</sup> of 0.20 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COOH(aq) + 100 cm<sup>3</sup> of 0.10 mol dm<sup>&minus;3</sup> NaOH(aq)",
+          "100 cm<sup>3</sup> of 0.20 mol dm<sup>&minus;3</sup> HCl(aq) + 100 cm<sup>3</sup> of 0.10 mol dm<sup>&minus;3</sup> NaOH(aq)",
+          "100 cm<sup>3</sup> of 0.10 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COOH(aq) + 100 cm<sup>3</sup> of 0.20 mol dm<sup>&minus;3</sup> NaOH(aq)",
+          "100 cm<sup>3</sup> of 0.10 mol dm<sup>&minus;3</sup> HCl(aq) + 100 cm<sup>3</sup> of 0.10 mol dm<sup>&minus;3</sup> NaCl(aq)"
+        ],
+        a: 0,
+        e: "Excess weak acid (0.020 mol CH<sub>3</sub>COOH) partially neutralised by limiting strong base (0.010 mol NaOH) leaves 0.010 mol CH<sub>3</sub>COOH + 0.010 mol CH<sub>3</sub>COO<sup>&minus;</sup>: an equimolar acidic buffer."
+      },
+      {
+        q: "When a small amount of NaOH(aq) is added to a basic buffer of NH<sub>3</sub>(aq) and NH<sub>4</sub>Cl(aq), which reaction removes the added OH<sup>&minus;</sup> ions?",
+        o: [
+          "NH<sub>3</sub>(aq) + OH<sup>&minus;</sup>(aq) &#8652; NH<sub>2</sub><sup>&minus;</sup>(aq) + H<sub>2</sub>O(l)",
+          "Cl<sup>&minus;</sup>(aq) + OH<sup>&minus;</sup>(aq) &#8652; HCl(aq) + O<sup>2&minus;</sup>(aq)",
+          "NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq) &#8652; NH<sub>3</sub>(aq) + H<sub>2</sub>O(l)",
+          "NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) &#8652; NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq)"
+        ],
+        a: 2,
+        e: "The large reserve of conjugate acid NH<sub>4</sub><sup>+</sup> donates a proton to added OH<sup>&minus;</sup>, forming NH<sub>3</sub> and H<sub>2</sub>O."
+      },
+      {
+        q: "Calculate the pH of a buffer containing 0.400 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COOH (<i>K</i><sub>a</sub> = 1.74 &times; 10<sup>&minus;5</sup>) and 0.250 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COONa at 298 K.",
+        o: ["4.96", "4.56", "4.76", "4.35"],
+        a: 1,
+        e: "[H<sup>+</sup>] = <i>K</i><sub>a</sub> &times; ([HA]/[A<sup>&minus;</sup>]) = 1.74 &times; 10<sup>&minus;5</sup> &times; (0.400 / 0.250) = 2.78 &times; 10<sup>&minus;5</sup> mol dm<sup>&minus;3</sup>, giving pH = &minus;log<sub>10</sub>(2.78 &times; 10<sup>&minus;5</sup>) = <strong>4.56</strong>."
+      },
+      {
+        q: "What happens to the pH of an ethanoic acid / sodium ethanoate buffer if it is diluted with an equal volume of distilled water at constant temperature?",
+        o: [
+          "The pH rises by 0.30 units because [HA] is halved on dilution.",
+          "The pH falls by 0.30 units because [A<sup>&minus;</sup>] is halved on dilution.",
+          "The pH shifts towards 7.00 because extra water increases [H<sup>+</sup>].",
+          "The pH stays essentially constant because [A<sup>&minus;</sup>]/[HA] is unchanged."
+        ],
+        a: 3,
+        e: "In pH = p<i>K</i><sub>a</sub> + log<sub>10</sub>([A<sup>&minus;</sup>]/[HA]), both concentrations halve so the ratio [A<sup>&minus;</sup>]/[HA] and <i>K</i><sub>a</sub> stay constant; pH does not change (only buffer capacity decreases)."
+      },
+      {
+        q: "A buffer is prepared from a weak acid with p<i>K</i><sub>a</sub> = 4.76. What ratio [A<sup>&minus;</sup>] / [HA] is required to achieve a buffer pH of 5.76?",
+        o: ["1 : 10", "10 : 1", "1 : 1", "2 : 1"],
+        a: 1,
+        e: "pH &minus; p<i>K</i><sub>a</sub> = 5.76 &minus; 4.76 = +1.00 = log<sub>10</sub>([A<sup>&minus;</sup>]/[HA]), so [A<sup>&minus;</sup>]/[HA] = 10<sup>1.00</sup> = <strong>10 : 1</strong>."
+      },
+      {
+        q: "Why does changing the temperature of a buffer solution change its pH?",
+        o: [
+          "<i>K</i><sub>a</sub> (or <i>K</i><sub>b</sub>) is an equilibrium constant whose value varies with temperature.",
+          "The molar ratio [A<sup>&minus;</sup>]/[HA] shifts directly as the solution expands.",
+          "Only <i>K</i><sub>w</sub> changes with temperature, while <i>K</i><sub>a</sub> remains strictly constant.",
+          "Heating drives water out of solution, increasing the buffer's ionic strength."
+        ],
+        a: 0,
+        e: "Equilibrium constants (<i>K</i><sub>a</sub>, <i>K</i><sub>b</sub>, <i>K</i><sub>w</sub>) are temperature-dependent, so changing temperature shifts p<i>K</i><sub>a</sub> and therefore changes the buffer pH."
+      }
+    ], { title: "H5 Quick Check · Buffer Solutions & Calculations", hl: true });
+  </script>
+</body>
+</html>

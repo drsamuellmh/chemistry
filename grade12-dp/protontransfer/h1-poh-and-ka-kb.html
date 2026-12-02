@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H1 · pOH, Ka, Kb &amp; Weak Dissociation · Grade 12 R3.1 (HL)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H1</span>
+          <span class="s"><i>K</i><sub>a</sub></span>
+          <span class="n">R3.1.9&ndash;11</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Extension 1 of 5</span> Reactivity 3.1.9 &ndash; 3.1.11 · Quantitative Acid&ndash;Base Equilibria</p>
+          <h1>The pOH Scale, <i>K</i><sub>a</sub>, <i>K</i><sub>b</sub>, p<i>K</i><sub>a</sub>, p<i>K</i><sub>b</sub> &amp; Weak Dissociation</h1>
+          <p class="lead">Turn qualitative acid and base strength into exact numbers. Interconvert [H<sup>+</sup>], [OH<sup>&minus;</sup>], pH, and pOH directly, link conjugate pairs through <i>K</i><sub>a</sub> &times; <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub>, and solve weak acid/base pH problems without quadratic equations.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#poh-wheel">1. pOH &amp; 4-corner converter</a>
+            <a href="#ka-kb">2. Ka, Kb, pKa &amp; Ka&times;Kb = Kw</a>
+            <a href="#weak-solver">3. Weak acid/base solver</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="poh-wheel">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · The pOH Scale (R3.1.9)</p>
+        <h2>Interconverting [H<sup>+</sup>], [OH<sup>&minus;</sup>], pH &amp; pOH</h2>
+
+        <div class="formula hl">
+          pOH = &minus;log<sub>10</sub>[OH<sup>&minus;</sup>] &nbsp;&middot;&nbsp; [OH<sup>&minus;</sup>] = 10<sup>&minus;pOH</sup> &nbsp;&middot;&nbsp; pH + pOH = p<i>K</i><sub>w</sub> = 14.00 (298 K)
+          <span class="formula-sub">2025 IB Data Booklet Section 1. The relation <span class="mono">pH + pOH = pK<sub>w</sub></span> holds at all temperatures; at 298 K, <span class="mono">pK<sub>w</sub> = 14.00</span>.</span>
+        </div>
+
+        <div class="bench hl-bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive 4-Corner Acid&ndash;Base Converter (298 K, Kw = 1.00 &times; 10⁻¹⁴)</span>
+              <h3>Drag pH or pick a preset to see all four interconversions live</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Select any preset solution below or drag the slider. Notice that <strong>pH + pOH always sums to 14.00</strong> at 298 K, and <strong>[H<sup>+</sup>] &times; [OH<sup>&minus;</sup>] always multiplies to 1.00 &times; 10<sup>&minus;14</sup></strong>.
+          </div>
+
+          <div class="btn-row" id="wheel-btns" role="group" aria-label="Select preset solution">
+            <button class="btn hl-btn active" type="button" data-ph="1.00" aria-pressed="true">0.10 mol dm<sup>&minus;3</sup> HCl (pH 1.00)</button>
+            <button class="btn hl-btn" type="button" data-ph="3.80" aria-pressed="false">Acidic sample (pH 3.80)</button>
+            <button class="btn hl-btn" type="button" data-ph="7.00" aria-pressed="false">Pure water (pH 7.00)</button>
+            <button class="btn hl-btn" type="button" data-ph="10.50" aria-pressed="false">Dilute alkali (pH 10.50)</button>
+            <button class="btn hl-btn" type="button" data-ph="13.18" aria-pressed="false">0.15 mol dm<sup>&minus;3</sup> NaOH (pH 13.18)</button>
+          </div>
+
+          <div class="slider-row" style="margin-top:14px">
+            <label for="w-ph">Solution pH:</label>
+            <input type="range" id="w-ph" min="0" max="14" step="0.02" value="1.00">
+            <span class="val mono" id="w-ph-val">1.00</span>
+          </div>
+
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="wheel-svg" viewBox="0 0 820 210" style="width:100%;min-width:600px;display:block" role="img" aria-label="Four corner diagram linking pH, H plus, OH minus, and pOH"></svg>
+          </div>
+
+          <div class="readout" id="wheel-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ka-kb">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Dissociation Constants &amp; Conjugate Proof (R3.1.10 &ndash; R3.1.11)</p>
+        <h2><i>K</i><sub>a</sub>, <i>K</i><sub>b</sub>, p<i>K</i><sub>a</sub>, p<i>K</i><sub>b</sub> &amp; Deriving <i>K</i><sub>a</sub> &times; <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub></h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Weak Acid: <i>K</i><sub>a</sub> &amp; p<i>K</i><sub>a</sub></h3>
+            <p class="mono">HA(aq) + H<sub>2</sub>O(l) &#8652; H<sub>3</sub>O<sup>+</sup>(aq) + A<sup>&minus;</sup>(aq)</p>
+            <div class="eq-block"><i>K</i><sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>] / [HA] &nbsp;&nbsp;&middot;&nbsp;&nbsp; p<i>K</i><sub>a</sub> = &minus;log<sub>10</sub><i>K</i><sub>a</sub></div>
+            <ul>
+              <li><strong>Larger <i>K</i><sub>a</sub></strong> (smaller p<i>K</i><sub>a</sub>) &rarr; <strong>stronger</strong> weak acid.</li>
+              <li>Example: methanoic acid (<span class="mono">pK<sub>a</sub> = 3.75</span>) is stronger than ethanoic acid (<span class="mono">pK<sub>a</sub> = 4.76</span>) by a factor of ~10 in <i>K</i><sub>a</sub>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Weak Base: <i>K</i><sub>b</sub> &amp; p<i>K</i><sub>b</sub></h3>
+            <p class="mono">B(aq) + H<sub>2</sub>O(l) &#8652; BH<sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq)</p>
+            <div class="eq-block"><i>K</i><sub>b</sub> = [BH<sup>+</sup>][OH<sup>&minus;</sup>] / [B] &nbsp;&nbsp;&middot;&nbsp;&nbsp; p<i>K</i><sub>b</sub> = &minus;log<sub>10</sub><i>K</i><sub>b</sub></div>
+            <ul>
+              <li><strong>Larger <i>K</i><sub>b</sub></strong> (smaller p<i>K</i><sub>b</sub>) &rarr; <strong>stronger</strong> weak base.</li>
+              <li>Example: methylamine (<span class="mono">pK<sub>b</sub> = 3.35</span>) is a stronger weak base than ammonia (<span class="mono">pK<sub>b</sub> = 4.75</span>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout hl" style="margin-top:18px">
+          <strong>Required IB derivation (R3.1.11) for a conjugate pair (e.g. CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>&minus;</sup>):</strong><br>
+          <span class="mono">K<sub>a</sub>(CH<sub>3</sub>COOH) &times; K<sub>b</sub>(CH<sub>3</sub>COO<sup>&minus;</sup>) = ([H<sup>+</sup>][CH<sub>3</sub>COO<sup>&minus;</sup>] / [CH<sub>3</sub>COOH]) &times; ([CH<sub>3</sub>COOH][OH<sup>&minus;</sup>] / [CH<sub>3</sub>COO<sup>&minus;</sup>]) = [H<sup>+</sup>][OH<sup>&minus;</sup>] = <strong>K<sub>w</sub></strong></span><br>
+          Taking <span class="mono">&minus;log<sub>10</sub></span> of both sides gives: <span class="mono"><strong>pK<sub>a</sub> + pK<sub>b</sub> = pK<sub>w</sub> = 14.00</strong></span> (at 298 K).<br>
+          <em>Important:</em> this relationship applies <strong>only</strong> to a conjugate acid&ndash;base pair! Note also that in the 2025 IB Data Booklet, the old organic p<i>K</i><sub>a</sub> table was removed, so exam questions supply the values you need.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="weak-solver">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Solving Weak Acid &amp; Base Problems (No Quadratics)</p>
+        <h2>The Small-Dissociation Approximation &amp; Interactive Solver</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Worked Example 1 · Weak Acid pH</h3>
+            <p>Calculate the pH of <span class="mono">0.20 mol dm<sup>&minus;3</sup></span> ethanoic acid (<span class="mono">K<sub>a</sub> = 1.74 &times; 10<sup>&minus;5</sup></span>) at 298 K.</p>
+            <ol>
+              <li>Assume <span class="mono">[H<sup>+</sup>] = [CH<sub>3</sub>COO<sup>&minus;</sup>]</span> and <span class="mono">[CH<sub>3</sub>COOH]<sub>eqm</sub> &approx; 0.20 mol dm<sup>&minus;3</sup></span> (small dissociation; water ionisation negligible).</li>
+              <li><span class="mono">[H<sup>+</sup>] = &radic;(K<sub>a</sub> &times; c) = &radic;(1.74 &times; 10<sup>&minus;5</sup> &times; 0.20) = 1.87 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup></span>.</li>
+              <li>5% check: <span class="mono">(1.87 &times; 10<sup>&minus;3</sup> / 0.20) &times; 100 = 0.93% &lt; 5%</span> (valid!).</li>
+              <li><span class="mono">pH = &minus;log<sub>10</sub>(1.87 &times; 10<sup>&minus;3</sup>) = <strong>2.73</strong></span>.</li>
+            </ol>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Worked Example 2 · Weak Base pH</h3>
+            <p>Calculate the pH of <span class="mono">0.100 mol dm<sup>&minus;3</sup></span> ammonia, <span class="mono">NH<sub>3</sub>(aq)</span> (<span class="mono">pK<sub>b</sub> = 4.75</span>) at 298 K.</p>
+            <ol>
+              <li><span class="mono">K<sub>b</sub> = 10<sup>&minus;4.75</sup> = 1.78 &times; 10<sup>&minus;5</sup></span>.</li>
+              <li><span class="mono">[OH<sup>&minus;</sup>] = &radic;(K<sub>b</sub> &times; c) = &radic;(1.78 &times; 10<sup>&minus;5</sup> &times; 0.100) = 1.33 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup></span> (1.33% &lt; 5%, valid).</li>
+              <li><span class="mono">pOH = &minus;log<sub>10</sub>(1.33 &times; 10<sup>&minus;3</sup>) = 2.88</span>.</li>
+              <li><span class="mono">pH = 14.00 &minus; 2.88 = <strong>11.12</strong></span>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="bench hl-bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Weak Acid / Weak Base pH Solver (298 K)</span>
+              <h3 id="ws-title">Weak Acid: [H⁺] = &radic;(Ka &times; c)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between <strong>Weak Acid</strong> and <strong>Weak Base</strong>, then adjust concentration and p<i>K</i><sub>a</sub> / p<i>K</i><sub>b</sub> to see the calculated pH (using the IB small-dissociation approximation) and whether the <strong>&lt; 5% validity check</strong> passes.
+          </div>
+
+          <div class="btn-row" id="ws-btns" role="group" aria-label="Choose weak acid or weak base">
+            <button class="btn hl-btn active" type="button" data-kind="acid" aria-pressed="true">Weak Acid (HA)</button>
+            <button class="btn hl-btn" type="button" data-kind="base" aria-pressed="false">Weak Base (B)</button>
+          </div>
+
+          <div class="slider-row" style="margin-top:12px">
+            <label for="ws-c">Initial concentration <i>c</i>:</label>
+            <input type="range" id="ws-c" min="0.01" max="1.00" step="0.01" value="0.20">
+            <span class="val mono" id="ws-c-val">0.20 mol dm⁻³</span>
+          </div>
+          <div class="slider-row">
+            <label for="ws-pk" id="ws-pk-label">p<i>K</i><sub>a</sub> of acid:</label>
+            <input type="range" id="ws-pk" min="2.50" max="9.50" step="0.01" value="4.76">
+            <span class="val mono" id="ws-pk-val">4.76</span>
+          </div>
+
+          <div class="readout" id="ws-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>H1 Quick Check (6 Questions)</h2>
+        <div id="qc-host"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h1-poh-and-ka-kb.html");
+
+    const wPh = byId("w-ph");
+    const wPhVal = byId("w-ph-val");
+    const wSvg = byId("wheel-svg");
+    const wReadout = byId("wheel-readout");
+    const wBtns = document.querySelectorAll("#wheel-btns button");
+
+    function fmtSvgSci(num) {
+      let exp = Math.floor(Math.log10(num));
+      let mant = num / Math.pow(10, exp);
+      if (Number(mant.toFixed(2)) >= 10) { exp += 1; mant /= 10; }
+      return mant.toFixed(2) + '&times;10<tspan baseline-shift="super" font-size="9.5">' + (exp < 0 ? '&minus;' + Math.abs(exp) : exp) + '</tspan>';
+    }
+
+    function renderWheel() {
+      const ph = Number(wPh.value);
+      const poh = 14.00 - ph;
+      const h = Math.pow(10, -ph);
+      const oh = Math.pow(10, -poh);
+      wPhVal.textContent = ph.toFixed(2);
+      wBtns.forEach(function (x) {
+        const act = Math.abs(Number(x.dataset.ph) - ph) < 0.005;
+        x.classList.toggle("active", act);
+        x.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+
+      wSvg.innerHTML =
+        '<defs><marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#643899"/></marker></defs>' +
+        // 4 nodes
+        '<rect x="24" y="64" width="144" height="74" rx="12" fill="#f4effb" stroke="#643899" stroke-width="2.2"/>' +
+        '<text x="96" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#643899">pH</text>' +
+        '<text x="96" y="118" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">' + ph.toFixed(2) + '</text>' +
+
+        '<rect x="234" y="64" width="144" height="74" rx="12" fill="#fdf0ec" stroke="#a23b1e" stroke-width="2.2"/>' +
+        '<text x="306" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#a23b1e">[H⁺] / mol dm⁻³</text>' +
+        '<text x="306" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2430">' + fmtSvgSci(h) + '</text>' +
+
+        '<rect x="444" y="64" width="144" height="74" rx="12" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.2"/>' +
+        '<text x="516" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5a96">[OH⁻] / mol dm⁻³</text>' +
+        '<text x="516" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2430">' + fmtSvgSci(oh) + '</text>' +
+
+        '<rect x="654" y="64" width="144" height="74" rx="12" fill="#eaf5ed" stroke="#266939" stroke-width="2.2"/>' +
+        '<text x="726" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">pOH</text>' +
+        '<text x="726" y="118" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2430">' + poh.toFixed(2) + '</text>' +
+
+        // Top arrows (forward)
+        '<path d="M 168 78 Q 201 46 232 78" fill="none" stroke="#643899" stroke-width="2" marker-end="url(#wa)"/>' +
+        '<text x="201" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">10<tspan baseline-shift="super" font-size="9">&minus;pH</tspan></text>' +
+        '<path d="M 378 78 Q 411 46 442 78" fill="none" stroke="#643899" stroke-width="2" marker-end="url(#wa)"/>' +
+        '<text x="411" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">Kw / [H⁺]</text>' +
+        '<path d="M 588 78 Q 621 46 652 78" fill="none" stroke="#643899" stroke-width="2" marker-end="url(#wa)"/>' +
+        '<text x="621" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">&minus;log[OH⁻]</text>' +
+
+        // Bottom pH + pOH = 14 link
+        '<path d="M 96 142 Q 411 200 726 142" fill="none" stroke="#643899" stroke-width="2.2" stroke-dasharray="5 4"/>' +
+        '<rect x="316" y="166" width="190" height="24" rx="10" fill="#f4effb" stroke="#643899" stroke-width="1.2"/>' +
+        '<text x="411" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">pH + pOH = pKw = 14.00</text>';
+
+      wReadout.innerHTML =
+        '<div class="kv"><span class="k">pH</span><span class="v mono">' + ph.toFixed(2) + '</span></div>' +
+        '<div class="kv"><span class="k">pOH (14.00 &minus; pH)</span><span class="v mono">' + poh.toFixed(2) + '</span></div>' +
+        '<div class="kv"><span class="k">[H<sup>+</sup>]</span><span class="v mono">' + fmtSciHTML(h, 3) + ' mol dm<sup>&minus;3</sup></span></div>' +
+        '<div class="kv"><span class="k">[OH<sup>&minus;</sup>]</span><span class="v mono">' + fmtSciHTML(oh, 3) + ' mol dm<sup>&minus;3</sup></span></div>';
+    }
+
+    wBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        wPh.value = b.dataset.ph;
+        renderWheel();
+      });
+    });
+    wPh.addEventListener("input", renderWheel);
+    renderWheel();
+
+    // Weak Acid/Base Solver
+    let wsKind = "acid";
+    const wsBtns = document.querySelectorAll("#ws-btns button");
+    const wsC = byId("ws-c");
+    const wsPk = byId("ws-pk");
+    const wsCVal = byId("ws-c-val");
+    const wsPkVal = byId("ws-pk-val");
+    const wsPkLabel = byId("ws-pk-label");
+    const wsTitle = byId("ws-title");
+    const wsReadout = byId("ws-readout");
+
+    function renderSolver() {
+      const c = Number(wsC.value);
+      const pk = Number(wsPk.value);
+      const K = Math.pow(10, -pk);
+      const x = Math.sqrt(K * c);
+      const pct = (x / c) * 100;
+      const valid = pct < 5.0;
+
+      wsCVal.textContent = c.toFixed(2) + " mol dm⁻³";
+      wsPkVal.textContent = pk.toFixed(2);
+      wsPkLabel.innerHTML = wsKind === "acid" ? "p<i>K</i><sub>a</sub> of weak acid:" : "p<i>K</i><sub>b</sub> of weak base:";
+      wsTitle.innerHTML = wsKind === "acid"
+        ? "Weak Acid: [H<sup>+</sup>] &approx; &radic;(<i>K</i><sub>a</sub> &times; <i>c</i>)"
+        : "Weak Base: [OH<sup>&minus;</sup>] &approx; &radic;(<i>K</i><sub>b</sub> &times; <i>c</i>)";
+
+      let ph, ionLabel;
+      if (wsKind === "acid") {
+        ph = -Math.log10(x);
+        ionLabel = "[H<sup>+</sup>]";
+      } else {
+        const poh = -Math.log10(x);
+        ph = 14.00 - poh;
+        ionLabel = "[OH<sup>&minus;</sup>]";
+      }
+
+      wsReadout.innerHTML =
+        '<div class="kv"><span class="k">' + (wsKind === "acid" ? "<i>K</i><sub>a</sub>" : "<i>K</i><sub>b</sub>") + '</span><span class="v mono">' + fmtSciHTML(K, 3) + '</span></div>' +
+        '<div class="kv"><span class="k">' + ionLabel + ' (approx.)</span><span class="v mono">' + fmtSciHTML(x, 3) + ' mol dm<sup>&minus;3</sup></span></div>' +
+        '<div class="kv"><span class="k">Calculated pH (298 K)</span><span class="v mono">' + ph.toFixed(2) + '</span></div>' +
+        '<div class="kv"><span class="k">5% Approximation Check</span><span class="v" style="color:' + (valid ? "#266939" : "#c02626") + '">' + pct.toFixed(2) + '% (' + (valid ? "Valid: &lt; 5%" : "Caution: &ge; 5%") + ')</span></div>';
+    }
+
+    wsBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        wsKind = b.dataset.kind;
+        wsBtns.forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        renderSolver();
+      });
+    });
+    wsC.addEventListener("input", renderSolver);
+    wsPk.addEventListener("input", renderSolver);
+    renderSolver();
+
+    quickCheck(byId("qc-host"), [
+      {
+        q: "Calculate the pH of a 0.025 mol dm<sup>&minus;3</sup> solution of NaOH(aq) at 298 K (to 2 decimal places).",
+        o: ["12.40", "1.60", "13.75", "11.60"],
+        a: 0,
+        e: "NaOH is a strong base, so [OH<sup>&minus;</sup>] = 0.025 mol dm<sup>&minus;3</sup>. pOH = &minus;log<sub>10</sub>(0.025) = 1.602, so pH = 14.00 &minus; 1.602 = <strong>12.40</strong>."
+      },
+      {
+        q: "Four weak acids have the following p<i>K</i><sub>a</sub> values at 298 K: Acid W (4.76), Acid X (3.75), Acid Y (6.37), Acid Z (9.21). Which acid is the <strong>strongest</strong>?",
+        o: ["Acid W", "Acid Y", "Acid X", "Acid Z"],
+        a: 2,
+        e: "Because p<i>K</i><sub>a</sub> = &minus;log<sub>10</sub><i>K</i><sub>a</sub>, a <strong>smaller</strong> p<i>K</i><sub>a</sub> means a <strong>larger</strong> <i>K</i><sub>a</sub> and a stronger acid. Acid X (p<i>K</i><sub>a</sub> = 3.75) is the strongest."
+      },
+      {
+        q: "Which expression correctly represents <i>K</i><sub>b</sub> for aqueous ammonia, NH<sub>3</sub>(aq)?",
+        o: [
+          "<i>K</i><sub>b</sub> = [NH<sub>3</sub>][H<sub>2</sub>O] / ([NH<sub>4</sub><sup>+</sup>][OH<sup>&minus;</sup>])",
+          "<i>K</i><sub>b</sub> = [NH<sub>4</sub><sup>+</sup>][H<sup>+</sup>] / [NH<sub>3</sub>]",
+          "<i>K</i><sub>b</sub> = [NH<sub>4</sub><sup>+</sup>][OH<sup>&minus;</sup>] / ([NH<sub>3</sub>][H<sub>2</sub>O])",
+          "<i>K</i><sub>b</sub> = [NH<sub>4</sub><sup>+</sup>][OH<sup>&minus;</sup>] / [NH<sub>3</sub>]"
+        ],
+        a: 3,
+        e: "For NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) &#8652; NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq), liquid water is omitted because its concentration is constant, giving <i>K</i><sub>b</sub> = [NH<sub>4</sub><sup>+</sup>][OH<sup>&minus;</sup>] / [NH<sub>3</sub>]."
+      },
+      {
+        q: "Hydrofluoric acid, HF(aq), has p<i>K</i><sub>a</sub> = 3.17 at 298 K. What is p<i>K</i><sub>b</sub> of its conjugate base, F<sup>&minus;</sup>(aq)?",
+        o: ["3.17", "10.83", "17.17", "6.83"],
+        a: 1,
+        e: "For a conjugate acid&ndash;base pair at 298 K, p<i>K</i><sub>a</sub> + p<i>K</i><sub>b</sub> = 14.00, so p<i>K</i><sub>b</sub>(F<sup>&minus;</sup>) = 14.00 &minus; 3.17 = <strong>10.83</strong>."
+      },
+      {
+        q: "A 0.10 mol dm<sup>&minus;3</sup> solution of a weak monoprotic acid HA(aq) has pH = 3.00 at 298 K. What is the value of <i>K</i><sub>a</sub> for HA?",
+        o: [
+          "1.0 &times; 10<sup>&minus;3</sup>",
+          "1.0 &times; 10<sup>&minus;4</sup>",
+          "1.0 &times; 10<sup>&minus;5</sup>",
+          "1.0 &times; 10<sup>&minus;6</sup>"
+        ],
+        a: 2,
+        e: "[H<sup>+</sup>] = 10<sup>&minus;3.00</sup> = 1.0 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup>. Using <i>K</i><sub>a</sub> &approx; [H<sup>+</sup>]<sup>2</sup> / [HA]<sub>init</sub> = (1.0 &times; 10<sup>&minus;3</sup>)<sup>2</sup> / 0.10 = <strong>1.0 &times; 10<sup>&minus;5</sup></strong>."
+      },
+      {
+        q: "Which assumption is made when writing <i>K</i><sub>a</sub> &approx; [H<sup>+</sup>]<sup>2</sup> / [HA]<sub>initial</sub> to avoid solving a quadratic equation?",
+        o: [
+          "Dissociation is small enough that [HA]<sub>eqm</sub> &approx; [HA]<sub>initial</sub>.",
+          "The weak acid dissociates completely so that [H<sup>+</sup>] = [HA]<sub>initial</sub>.",
+          "Water supplies half the H<sup>+</sup> ions so [H<sup>+</sup>] = 2[A<sup>&minus;</sup>].",
+          "The value of <i>K</i><sub>a</sub> stays constant only when [HA]<sub>initial</sub> = 1.0 mol dm<sup>&minus;3</sup>."
+        ],
+        a: 0,
+        e: "We assume [HA]<sub>eqm</sub> = [HA]<sub>init</sub> &minus; [H<sup>+</sup>] &approx; [HA]<sub>init</sub> (valid when dissociation is &lt; 5%) and that all H<sup>+</sup> comes from HA so [H<sup>+</sup>] = [A<sup>&minus;</sup>]."
+      }
+    ], { title: "H1 Quick Check · pOH, Ka, Kb & Weak Dissociation", hl: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H3 · All Four Titration pH Curves &amp; Half-Equivalence · Grade 12 R3.1 (HL)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H3</span>
+          <span class="s">p<i>K</i><sub>a</sub></span>
+          <span class="n">R3.1.13</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Extension 3 of 5</span> Reactivity 3.1.13 · Interpreting Titration Curves</p>
+          <h1>All Four Titration pH Curves &amp; the Half-Equivalence Point</h1>
+          <p class="lead">Every monoprotic titration curve tells a complete story: initial strength from the y-intercept, buffer action from the flat shoulder, p<i>K</i><sub>a</sub> or p<i>K</i><sub>b</sub> from half-equivalence, and salt hydrolysis from the equivalence point pH.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#four-curves">1. Four combinations table</a>
+            <a href="#curve-lab">2. Interactive 4-curve lab</a>
+            <a href="#half-eq">3. Half-equivalence proof</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="four-curves">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · Comparing All Four Combinations (R3.1.13)</p>
+        <h2>Four Monoprotic Titration Curves Side by Side</h2>
+
+        <div class="prose" style="margin-bottom:14px">
+          <p>The species starting in the <strong>conical flask (analyte)</strong> sets the y-intercept at 0 cm<sup>3</sup> of titrant added.</p>
+        </div>
+
+        <div class="scroll-x">
+          <table class="data hl-table">
+            <thead>
+              <tr>
+                <th>Analyte (in flask, 0.10 mol dm<sup>&minus;3</sup>) + Titrant (burette)</th>
+                <th>Initial pH</th>
+                <th>Buffer Region?</th>
+                <th>Steep Jump Range</th>
+                <th>Equivalence pH (298 K)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strong acid + Strong base</strong><br><span class="mono">HCl + NaOH</span></td>
+                <td class="mono">1.00</td>
+                <td>No</td>
+                <td class="mono">~3 &ndash; 11 (very tall)</td>
+                <td><strong>pH = 7.00</strong> (neutral salt NaCl)</td>
+              </tr>
+              <tr>
+                <td><strong>Weak acid + Strong base</strong><br><span class="mono">CH<sub>3</sub>COOH + NaOH</span></td>
+                <td class="mono">~2.9</td>
+                <td>Yes (around pH = p<i>K</i><sub>a</sub>)</td>
+                <td class="mono">~7 &ndash; 11 (shorter)</td>
+                <td><strong>pH &gt; 7</strong> (~8.7; CH<sub>3</sub>COO<sup>&minus;</sup> hydrolyses)</td>
+              </tr>
+              <tr>
+                <td><strong>Weak base + Strong acid</strong><br><span class="mono">NH<sub>3</sub> + HCl</span></td>
+                <td class="mono">~11.1</td>
+                <td>Yes (around pOH = p<i>K</i><sub>b</sub>)</td>
+                <td class="mono">~3 &ndash; 7 (shorter)</td>
+                <td><strong>pH &lt; 7</strong> (~5.3; NH<sub>4</sub><sup>+</sup> hydrolyses)</td>
+              </tr>
+              <tr>
+                <td><strong>Weak base + Weak acid</strong><br><span class="mono">NH<sub>3</sub> + CH<sub>3</sub>COOH</span></td>
+                <td class="mono">~11.1</td>
+                <td>Gradual throughout</td>
+                <td><strong>None!</strong> (no steep section)</td>
+                <td><strong>pH &approx; 7</strong> (very hard to detect)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout hl" style="margin-top:18px">
+          <strong>Lab technique link (Tool 1):</strong> When collecting data with a pH probe to plot a titration curve, you can add titrant in 2&ndash;5 cm<sup>3</sup> steps at the start and end, but you must switch to <strong>tiny increments (0.1&ndash;0.2 cm<sup>3</sup> or drop by drop)</strong> near the equivalence point where pH changes steeply.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="curve-lab">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Interactive 4-Combination Titration Lab</p>
+        <h2>Explore Exact Charge-Balance pH Curves</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive HL pH Curve Lab · 25.0 cm³ of 0.100 mol dm⁻³ analyte + 0.100 mol dm⁻³ titrant (298 K)</span>
+              <h3 id="hlc-title">Weak Acid (CH₃COOH) + Strong Base (NaOH)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch across all 4 titration combinations below. On the weak-acid and weak-base curves, drag the probe to <strong>12.5 cm<sup>3</sup></strong> (half-equivalence) and <strong>25.0 cm<sup>3</sup></strong> (equivalence) to see how the buffer region and salt hydrolysis control the curve.
+          </div>
+
+          <div class="btn-row" id="hlc-btns" role="group" aria-label="Select titration curve type">
+            <button class="btn hl-btn" type="button" data-type="ss" aria-pressed="false">1. Strong Acid + Strong Base</button>
+            <button class="btn hl-btn active" type="button" data-type="ws" aria-pressed="true">2. Weak Acid + Strong Base</button>
+            <button class="btn hl-btn" type="button" data-type="sw" aria-pressed="false">3. Weak Base + Strong Acid</button>
+            <button class="btn hl-btn" type="button" data-type="ww" aria-pressed="false">4. Weak Base + Weak Acid</button>
+          </div>
+
+          <div class="slider-row" style="margin-top:14px">
+            <label for="hlc-v">Titrant volume added:</label>
+            <input type="range" id="hlc-v" min="0" max="50" step="0.5" value="12.5">
+            <span class="val mono" id="hlc-v-val">12.5 cm³</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="Jump to key titration points" style="margin-top:8px">
+            <span class="row-label">Jump to:</span>
+            <button class="btn hl-btn" type="button" id="jump-half">Half-equivalence (12.5 cm³)</button>
+            <button class="btn hl-btn" type="button" id="jump-eq">Equivalence (25.0 cm³)</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="hlc-svg" viewBox="0 0 820 330" style="width:100%;min-width:600px;display:block" role="img" aria-label="Interactive HL titration pH curve with buffer region and half equivalence point"></svg>
+          </div>
+
+          <div class="readout" id="hlc-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="half-eq">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Finding p<i>K</i><sub>a</sub> and p<i>K</i><sub>b</sub> From a Curve</p>
+        <h2>Why pH = p<i>K</i><sub>a</sub> at the Half-Equivalence Point</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Weak Acid + Strong Base (<span class="mono">V = &frac12;V<sub>eq</sub></span>)</h3>
+            <p>When exactly half of the weak acid <span class="mono">HA</span> has been neutralised by <span class="mono">NaOH</span>:</p>
+            <div class="eq-block">[HA(aq)] = [A<sup>&minus;</sup>(aq)]</div>
+            <p>Substituting into <span class="mono">K<sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>] / [HA]</span> cancels <span class="mono">[A<sup>&minus;</sup>]</span> and <span class="mono">[HA]</span>, leaving:</p>
+            <div class="eq-block"><i>K</i><sub>a</sub> = [H<sup>+</sup>] &nbsp;&rArr;&nbsp; <strong>p<i>K</i><sub>a</sub> = pH</strong></div>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Weak Base + Strong Acid (<span class="mono">V = &frac12;V<sub>eq</sub></span>)</h3>
+            <p>When exactly half of the weak base <span class="mono">B</span> has been protonated to <span class="mono">BH<sup>+</sup></span>:</p>
+            <div class="eq-block">[B(aq)] = [BH<sup>+</sup>(aq)]</div>
+            <p>Substituting into <span class="mono">K<sub>b</sub> = [BH<sup>+</sup>][OH<sup>&minus;</sup>] / [B]</span> gives:</p>
+            <div class="eq-block"><i>K</i><sub>b</sub> = [OH<sup>&minus;</sup>] &nbsp;&rArr;&nbsp; <strong>p<i>K</i><sub>b</sub> = pOH = 14.00 &minus; pH</strong></div>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:18px">
+          <strong>Examiner trap on weak base curves:</strong> If the graph plots <strong>pH</strong> (not pOH) on the y-axis and you read <span class="mono">pH = 9.25</span> at <span class="mono">&frac12;V<sub>eq</sub></span>, that value is <span class="mono">pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>)</span>. To get <span class="mono">pK<sub>b</sub>(NH<sub>3</sub>)</span>, subtract from 14.00: <span class="mono">pK<sub>b</sub> = 14.00 &minus; 9.25 = <strong>4.75</strong></span>.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>H3 Quick Check (6 Questions)</h2>
+        <div id="qc-host"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h3-hl-ph-curves.html");
+
+    const KA_AC = Math.pow(10, -4.76);
+    const KB_NH3 = Math.pow(10, -4.75);
+    const KA_NH4 = KW_298 / KB_NH3; // 10^-9.25
+
+    /* Exact charge-balance solver for 25.0 cm3 of 0.100 M analyte + V cm3 of 0.100 M titrant */
+    function exactPH(type, V) {
+      const cA0 = 0.100, cB0 = 0.100, v0 = 25.0;
+      const vTot = v0 + V;
+      const Ca_init = cA0 * v0 / vTot;
+      const Cb_add = cB0 * V / vTot;
+
+      function f(ph) {
+        const H = Math.pow(10, -ph);
+        const OH = KW_298 / H;
+        if (type === "ss") {
+          // HCl in flask (Ca_init), NaOH added (Cb_add)
+          return (H + Cb_add) - (OH + Ca_init);
+        } else if (type === "ws") {
+          // CH3COOH in flask (Ca_init), NaOH added (Cb_add)
+          const alphaA = KA_AC / (H + KA_AC);
+          return (H + Cb_add) - (OH + Ca_init * alphaA);
+        } else if (type === "sw") {
+          // NH3 in flask (Cb = Ca_init), HCl added (Ca = Cb_add)
+          const Cb = Ca_init, Ca = Cb_add;
+          const alphaBH = H / (H + KA_NH4);
+          return (H + Cb * alphaBH) - (OH + Ca);
+        } else {
+          // NH3 in flask (Cb = Ca_init), CH3COOH added (Ca = Cb_add)
+          const Cb = Ca_init, Ca = Cb_add;
+          const alphaBH = H / (H + KA_NH4);
+          const alphaA = KA_AC / (H + KA_AC);
+          return (H + Cb * alphaBH) - (OH + Ca * alphaA);
+        }
+      }
+      // f(ph) is strictly decreasing in ph (f(0) > 0, f(14) < 0)
+      let lo = 0.0, hi = 14.0;
+      for (let it = 0; it < 44; it++) {
+        const mid = 0.5 * (lo + hi);
+        if (f(mid) > 0) lo = mid; else hi = mid;
+      }
+      return 0.5 * (lo + hi);
+    }
+
+    const META = {
+      ss: {
+        title: "Strong Acid (HCl) + Strong Base (NaOH)",
+        xLabel: "Volume of 0.100 mol dm⁻³ NaOH(aq) added / cm³",
+        hasBuf: false,
+        eqNote: "Equivalence pH = 7.00 (neutral NaCl)",
+        halfNote: "No buffer region (strong acid + strong base)"
+      },
+      ws: {
+        title: "Weak Acid (CH₃COOH, pKa 4.76) + Strong Base (NaOH)",
+        xLabel: "Volume of 0.100 mol dm⁻³ NaOH(aq) added / cm³",
+        hasBuf: true,
+        eqNote: "Equivalence pH = 8.73 > 7 (CH₃COO⁻ hydrolyses to OH⁻)",
+        halfNote: "Half-equivalence (12.5 cm³): pH = pKa = 4.76"
+      },
+      sw: {
+        title: "Weak Base (NH₃, pKb 4.75) + Strong Acid (HCl)",
+        xLabel: "Volume of 0.100 mol dm⁻³ HCl(aq) added / cm³",
+        hasBuf: true,
+        eqNote: "Equivalence pH = 5.28 < 7 (NH₄⁺ hydrolyses to H₃O⁺)",
+        halfNote: "Half-equivalence (12.5 cm³): pH = 9.25 → pOH = pKb = 4.75"
+      },
+      ww: {
+        title: "Weak Base (NH₃) + Weak Acid (CH₃COOH)",
+        xLabel: "Volume of 0.100 mol dm⁻³ CH₃COOH(aq) added / cm³",
+        hasBuf: false,
+        eqNote: "Equivalence pH ≈ 7.00, with no steep vertical jump",
+        halfNote: "Gradual pH change throughout: unsuitable for visual indicator titration"
+      }
+    };
+
+    let curType = "ws";
+    const hlcBtns = document.querySelectorAll("#hlc-btns button");
+    const hlcV = byId("hlc-v");
+    const hlcVVal = byId("hlc-v-val");
+    const hlcTitle = byId("hlc-title");
+    const hlcSvg = byId("hlc-svg");
+    const hlcReadout = byId("hlc-readout");
+
+    function renderHLC() {
+      const m = META[curType];
+      const v = Number(hlcV.value);
+      hlcVVal.textContent = v.toFixed(1) + " cm³";
+      hlcTitle.textContent = m.title;
+
+      const padL = 68, padR = 36, padT = 24, padB = 54;
+      const W = 820 - padL - padR;
+      const H = 330 - padT - padB;
+      function xOf(vol) { return padL + (vol / 50) * W; }
+      function yOf(ph) { return padT + (1 - ph / 14) * H; }
+
+      const samples = [];
+      for (let vv = 0; vv <= 50; vv += 0.5) {
+        samples.push([vv, exactPH(curType, vv)]);
+        if (vv === 24.5) {
+          [24.7, 24.9, 24.98, 25.0, 25.02, 25.1, 25.3].forEach(function (sv) {
+            samples.push([sv, exactPH(curType, sv)]);
+          });
+        }
+      }
+      samples.sort(function (a, b) { return a[0] - b[0]; });
+      const dPath = samples.map(function (pt, idx) {
+        return (idx === 0 ? "M" : "L") + xOf(pt[0]).toFixed(1) + " " + yOf(pt[1]).toFixed(1);
+      }).join(" ");
+
+      let grid = "";
+      [0, 2, 4, 7, 10, 12, 14].forEach(function (t) {
+        const yy = yOf(t);
+        grid += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (padL + W) + '" y2="' + yy.toFixed(1) + '" stroke="' + (t === 7 ? "#c4cddb" : "#edf1f6") + '" stroke-dasharray="' + (t === 7 ? "5 4" : "none") + '"/>';
+        grid += '<text x="' + (padL - 10) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#5a6573">' + t + '</text>';
+      });
+      [0, 12.5, 25, 37.5, 50].forEach(function (vt) {
+        const xx = xOf(vt);
+        grid += '<line x1="' + xx.toFixed(1) + '" y1="' + padT + '" x2="' + xx.toFixed(1) + '" y2="' + (padT + H) + '" stroke="' + (vt === 25 ? "#c4cddb" : "#edf1f6") + '" stroke-dasharray="' + (vt === 25 || vt === 12.5 ? "5 4" : "none") + '"/>';
+        grid += '<text x="' + xx.toFixed(1) + '" y="' + (padT + H + 20) + '" text-anchor="middle" font-size="12" fill="#5a6573">' + vt + '</text>';
+      });
+
+      let overlays = "";
+      if (m.hasBuf) {
+        const bx1 = xOf(5), bx2 = xOf(20);
+        const hPH = exactPH(curType, 12.5);
+        overlays += '<rect x="' + bx1.toFixed(1) + '" y="' + yOf(hPH + 1.0).toFixed(1) + '" width="' + (bx2 - bx1).toFixed(1) + '" height="' + (yOf(hPH - 1.0) - yOf(hPH + 1.0)).toFixed(1) + '" rx="8" fill="#eaf5ed" opacity="0.72" stroke="#266939" stroke-dasharray="4 3"/>';
+        overlays += '<text x="' + ((bx1 + bx2) / 2).toFixed(1) + '" y="' + (yOf(hPH + 1.0) - 6).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#266939">Buffer region</text>';
+        overlays += '<circle cx="' + xOf(12.5).toFixed(1) + '" cy="' + yOf(hPH).toFixed(1) + '" r="5.5" fill="#266939" stroke="#fff" stroke-width="2"/>';
+        const halfLbl = curType === "ws" ? "½ Eq: pH = pKa = 4.76" : "½ Eq: pH 9.25 (pOH = pKb = 4.75)";
+        overlays += '<text x="' + xOf(12.5).toFixed(1) + '" y="' + (yOf(hPH - 1.0) + 16).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#266939">' + halfLbl + '</text>';
+      }
+
+      const eqPH = exactPH(curType, 25.0);
+      const curPH = exactPH(curType, v);
+
+      hlcSvg.innerHTML =
+        grid +
+        overlays +
+        '<rect x="' + padL + '" y="' + padT + '" width="' + W + '" height="' + H + '" fill="none" stroke="#8a96a6" stroke-width="1.4"/>' +
+        '<path d="' + dPath + '" fill="none" stroke="#643899" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<circle cx="' + xOf(25).toFixed(1) + '" cy="' + yOf(eqPH).toFixed(1) + '" r="6" fill="#1f5a96" stroke="#fff" stroke-width="2"/>' +
+        '<text x="' + (xOf(25) + 12).toFixed(1) + '" y="' + (yOf(eqPH) - 6).toFixed(1) + '" font-size="12" font-weight="700" fill="#1f5a96">Eq. point (25.0 cm³, pH ' + eqPH.toFixed(2) + ')</text>' +
+        '<circle cx="' + xOf(v).toFixed(1) + '" cy="' + yOf(curPH).toFixed(1) + '" r="7" fill="#a23b1e" stroke="#fff" stroke-width="2.2"/>' +
+        '<text x="20" y="' + (padT + H / 2) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430" transform="rotate(-90 20 ' + (padT + H / 2) + ')">pH</text>' +
+        '<text x="' + (padL + W / 2) + '" y="318" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">' + m.xLabel + '</text>';
+
+      hlcReadout.innerHTML =
+        '<div class="kv"><span class="k">Probe volume</span><span class="v mono">' + v.toFixed(1) + ' cm<sup>3</sup></span></div>' +
+        '<div class="kv"><span class="k">Exact pH (298 K)</span><span class="v mono">' + curPH.toFixed(2) + '</span></div>' +
+        '<div class="kv"><span class="k">Equivalence point</span><span class="v" style="font-size:15px">' + m.eqNote + '</span></div>' +
+        '<div class="kv"><span class="k">Half-equivalence / buffer</span><span class="v" style="font-size:15px">' + m.halfNote + '</span></div>';
+    }
+
+    hlcBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        curType = b.dataset.type;
+        hlcBtns.forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        renderHLC();
+      });
+    });
+    hlcV.addEventListener("input", renderHLC);
+    byId("jump-half").addEventListener("click", function () { hlcV.value = 12.5; renderHLC(); });
+    byId("jump-eq").addEventListener("click", function () { hlcV.value = 25.0; renderHLC(); });
+    renderHLC();
+
+    quickCheck(byId("qc-host"), [
+      {
+        q: "25.0 cm<sup>3</sup> of a weak monoprotic acid HA(aq) is titrated with NaOH(aq), reaching equivalence at 24.0 cm<sup>3</sup>. At 12.0 cm<sup>3</sup> of NaOH added, the pH is 4.19. What is the p<i>K</i><sub>a</sub> of HA?",
+        o: ["2.10", "9.81", "4.19", "8.38"],
+        a: 2,
+        e: "12.0 cm<sup>3</sup> is the half-equivalence point (&frac12; &times; 24.0 cm<sup>3</sup>), where [HA] = [A<sup>&minus;</sup>], so p<i>K</i><sub>a</sub> = pH = <strong>4.19</strong>."
+      },
+      {
+        q: "Why is the equivalence point of a weak acid &ndash; strong base titration above pH 7 at 298 K?",
+        o: [
+          "The conjugate base anion of the weak acid hydrolyses water to produce OH<sup>&minus;</sup>(aq).",
+          "Excess strong base has already been added before equivalence.",
+          "The weak acid does not react completely with NaOH.",
+          "Water auto-ionises more strongly in the presence of Na<sup>+</sup>."
+        ],
+        a: 0,
+        e: "At equivalence, only the salt (e.g. CH<sub>3</sub>COONa) and water are present. The conjugate base A<sup>&minus;</sup> hydrolyses water (A<sup>&minus;</sup> + H<sub>2</sub>O &#8652; HA + OH<sup>&minus;</sup>), making pH &gt; 7."
+      },
+      {
+        q: "A weak base B(aq) is titrated with strong acid HCl(aq), reaching equivalence at 30.0 cm<sup>3</sup>. At 15.0 cm<sup>3</sup> of HCl added, the pH is 9.25 (at 298 K). What is the p<i>K</i><sub>b</sub> of base B?",
+        o: ["9.25", "4.75", "7.00", "5.25"],
+        a: 1,
+        e: "At half-equivalence (15.0 cm<sup>3</sup>), pOH = p<i>K</i><sub>b</sub>. Since pH = 9.25, pOH = 14.00 &minus; 9.25 = <strong>4.75</strong> = p<i>K</i><sub>b</sub>."
+      },
+      {
+        q: "Which titration curve has an initial pH near 11, a buffer region around pH 9, a steep drop centred at pH 5.3, and finishes near pH 1.5?",
+        o: [
+          "Strong acid added to strong base",
+          "Strong base added to weak acid",
+          "Weak acid added to weak base",
+          "Strong acid added to weak base"
+        ],
+        a: 3,
+        e: "Starting at pH ~11 indicates a weak base in the flask; falling to pH ~1.5 with an equivalence point below 7 (~5.3) confirms strong acid added to weak base."
+      },
+      {
+        q: "Why is a weak acid &ndash; weak base titration rarely performed using a visual acid&ndash;base indicator?",
+        o: [
+          "There is no steep vertical pH jump, so any indicator changes colour gradually.",
+          "The equivalence point always lies outside the pH range of Section 18 indicators.",
+          "Weak acids and weak bases react too slowly for an indicator to reach equilibrium.",
+          "The salt formed hydrolyses completely, preventing the pH from ever crossing 7."
+        ],
+        a: 0,
+        e: "Without a sharp vertical section around equivalence, no indicator can switch colour sharply at the exact stoichiometric volume."
+      },
+      {
+        q: "During a titration of weak acid CH<sub>3</sub>COOH(aq) with NaOH(aq), which species are both present in high concentration throughout the buffer region?",
+        o: [
+          "H<sup>+</sup>(aq) and OH<sup>&minus;</sup>(aq)",
+          "NaOH(aq) and CH<sub>3</sub>COOH(aq)",
+          "CH<sub>3</sub>COOH(aq) and CH<sub>3</sub>COO<sup>&minus;</sup>(aq)",
+          "CH<sub>3</sub>COO<sup>&minus;</sup>(aq) and OH<sup>&minus;</sup>(aq)"
+        ],
+        a: 2,
+        e: "Partial neutralisation converts some CH<sub>3</sub>COOH into its conjugate base CH<sub>3</sub>COO<sup>&minus;</sup> while leaving plenty of unreacted CH<sub>3</sub>COOH, creating an acidic buffer."
+      }
+    ], { title: "H3 Quick Check · All Four Titration pH Curves", hl: true });
+  </script>
+</body>
+</html>

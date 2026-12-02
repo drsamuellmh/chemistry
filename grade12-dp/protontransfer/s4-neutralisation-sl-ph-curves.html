@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · Neutralisation, Parent Salts &amp; Strong-Strong pH Curves · Grade 12 R3.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s">Salt</span>
+          <span class="n">R3.1.7&ndash;8</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 3.1.7 &ndash; 3.1.8 · Final SL Core Lesson</p>
+          <h1>Neutralisation, Parent Salts &amp; Strong&ndash;Strong pH Curves</h1>
+          <p class="lead">Formulate balanced neutralisation equations for every IB base type, trace any salt back to its parent acid and base, and calculate points along a strong acid&ndash;strong base titration curve.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#neutralisation">1. Neutralisation &amp; salts</a>
+            <a href="#sl-curve">2. Interactive SL pH curve</a>
+            <a href="#sketch-rules">3. Sketching rules &amp; traps</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="neutralisation">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 · Neutralisation Equations &amp; Parent Salts (R3.1.7)</p>
+        <h2>Five Neutralisation Patterns (Six Base Types) &amp; Parent Salt Detective</h2>
+
+        <div class="scroll-x">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Reactants</th>
+                <th>Products</th>
+                <th>Balanced IB Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Acid + Metal hydroxide</strong></td>
+                <td>Salt + H<sub>2</sub>O</td>
+                <td class="mono">H<sub>2</sub>SO<sub>4</sub>(aq) + Mg(OH)<sub>2</sub>(s) &#8594; MgSO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)</td>
+              </tr>
+              <tr>
+                <td><strong>Acid + Metal oxide</strong></td>
+                <td>Salt + H<sub>2</sub>O</td>
+                <td class="mono">2HCl(aq) + CaO(s) &#8594; CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</td>
+              </tr>
+              <tr>
+                <td><strong>Acid + Metal carbonate</strong></td>
+                <td>Salt + H<sub>2</sub>O + CO<sub>2</sub></td>
+                <td class="mono">2HNO<sub>3</sub>(aq) + CuCO<sub>3</sub>(s) &#8594; Cu(NO<sub>3</sub>)<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</td>
+              </tr>
+              <tr>
+                <td><strong>Acid + Hydrogencarbonate</strong></td>
+                <td>Salt + H<sub>2</sub>O + CO<sub>2</sub></td>
+                <td class="mono">CH<sub>3</sub>COOH(aq) + NaHCO<sub>3</sub>(s) &#8594; CH<sub>3</sub>COONa(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</td>
+              </tr>
+              <tr>
+                <td><strong>Acid + Ammonia / Amine</strong></td>
+                <td>Ammonium salt (no H<sub>2</sub>O!)</td>
+                <td class="mono">HCl(aq) + NH<sub>3</sub>(aq) &#8594; NH<sub>4</sub>Cl(aq)<br>HCl(aq) + CH<sub>3</sub>NH<sub>2</sub>(aq) &#8594; CH<sub>3</sub>NH<sub>3</sub>Cl(aq)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info" style="margin-top:16px">
+          <strong>Enthalpy of neutralisation (R1.1 link):</strong> All strong acid + strong alkali neutralisations share the exact same net ionic equation: <span class="mono">H<sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq) &#8594; H<sub>2</sub>O(l)</span>, so they all have nearly the same exothermic enthalpy change, <span class="mono">&Delta;H<sub>neut</sub> &approx; &minus;57 kJ mol<sup>&minus;1</sup></span> per mole of water formed.
+        </div>
+
+        <div class="bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Parent Acid &amp; Base Salt Detective</span>
+              <h3 id="salt-title">Select a salt to trace its parent acid and base</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Click any of the 6 salts below. Remember the rule: the <strong>anion</strong> comes from the parent <strong>acid</strong> (add H<sup>+</sup>), and the <strong>cation</strong> comes from the parent <strong>base</strong> (add OH<sup>&minus;</sup>, or remove H<sup>+</sup> for ammonium/alkylammonium ions).
+          </div>
+
+          <div class="btn-row" id="salt-btns" role="group" aria-label="Select salt">
+            <button class="btn active" type="button" data-i="0" aria-pressed="true">Na<sub>2</sub>SO<sub>4</sub></button>
+            <button class="btn" type="button" data-i="1" aria-pressed="false">Cu(NO<sub>3</sub>)<sub>2</sub></button>
+            <button class="btn" type="button" data-i="2" aria-pressed="false">CH<sub>3</sub>COONa</button>
+            <button class="btn" type="button" data-i="3" aria-pressed="false">NH<sub>4</sub>Cl</button>
+            <button class="btn" type="button" data-i="4" aria-pressed="false">CH<sub>3</sub>NH<sub>3</sub>NO<sub>3</sub></button>
+            <button class="btn" type="button" data-i="5" aria-pressed="false">MgCl<sub>2</sub></button>
+          </div>
+
+          <div class="readout" id="salt-readout" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sl-curve">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 · Interactive Strong&ndash;Strong pH Curve (R3.1.8)</p>
+        <h2>Strong Acid &ndash; Strong Base pH Curves</h2>
+        <div class="prose">
+          <p>At SL, you sketch and interpret <strong>monoprotic strong acid &ndash; strong base</strong> titration curves. Watch how the pH changes slowly at first, then rises steeply through <strong>pH 7.00</strong> at the <strong>equivalence (stoichiometric) point</strong>.</p>
+        </div>
+
+        <div class="bench" style="margin-top:16px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Strong&ndash;Strong Titration Bench · 50.0 cm³ of 0.100 mol dm⁻³ analyte + 0.100 mol dm⁻³ titrant (298 K)</span>
+              <h3 id="curve-title">NaOH(aq) added to 50.0 cm³ of 0.100 mol dm⁻³ HCl(aq)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Drag the volume slider across <span class="mono">49.0 &rarr; 50.0 &rarr; 51.0 cm<sup>3</sup></span> to see how just 2 cm<sup>3</sup> of titrant swings the pH from <strong>3.00</strong> to <strong>11.00</strong>. Then click <strong>Acid (HCl) added to Base (NaOH)</strong> to see acid added into base.
+          </div>
+
+          <div class="btn-row" id="dir-btns" role="group" aria-label="Choose titration direction">
+            <span class="row-label">Direction:</span>
+            <button class="btn active" type="button" data-dir="base" aria-pressed="true">Base (NaOH) added to Acid (HCl)</button>
+            <button class="btn" type="button" data-dir="acid" aria-pressed="false">Acid (HCl) added to Base (NaOH)</button>
+          </div>
+          <div class="btn-row" id="jump-btns" role="group" aria-label="Jump to key titration volumes" style="margin-top:8px">
+            <span class="row-label">Jump to:</span>
+            <button class="btn" type="button" data-jump="49">49.0 cm³</button>
+            <button class="btn" type="button" data-jump="50">50.0 cm³ (Equivalence)</button>
+            <button class="btn" type="button" data-jump="51">51.0 cm³</button>
+          </div>
+
+          <div class="slider-row" style="margin-top:14px">
+            <label for="vol-slider">Volume of titrant added:</label>
+            <input type="range" id="vol-slider" min="0" max="100" step="0.5" value="25">
+            <span class="val mono" id="vol-val">25.0 cm³</span>
+          </div>
+
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="curve-svg" viewBox="0 0 820 320" style="width:100%;min-width:600px;display:block" role="img" aria-label="Strong acid strong base titration pH curve"></svg>
+          </div>
+
+          <div class="readout" id="curve-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sketch-rules">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 · Paper 2 Sketching Rules &amp; Traps</p>
+        <h2>Four Features Examiners Check on Strong&ndash;Strong Curves</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Must-Have Sketch Features</h3>
+            <ol>
+              <li><strong>Starting y-intercept:</strong> <span class="mono">pH = 1.0</span> for <span class="mono">0.10 mol dm<sup>&minus;3</sup> HCl</span> (or <span class="mono">pH = 13.0</span> if starting with <span class="mono">0.10 mol dm<sup>&minus;3</sup> NaOH</span>).</li>
+              <li><strong>Gentle initial slope:</strong> pH changes slowly until within ~1 cm<sup>3</sup> of equivalence.</li>
+              <li><strong>Steep vertical section (~pH 3 to 11):</strong> midpoint is the <strong>equivalence point at pH 7.00</strong> (298 K) and exact stoichiometric volume <span class="mono">V<sub>eq</sub></span>.</li>
+              <li><strong>Final plateau (asymptote):</strong> approaches the pH of the pure excess titrant (never exceeds 13.0 for 0.10 mol dm<sup>&minus;3</sup> NaOH, or never drops below 1.0 for 0.10 mol dm<sup>&minus;3</sup> HCl).</li>
+            </ol>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Two Classic SL Traps</h3>
+            <ul>
+              <li><strong>Acid + reactive metal is NOT neutralisation:</strong> <span class="mono">Zn(s) + 2HCl(aq) &#8594; ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</span> produces hydrogen gas (not water) and changes oxidation states (<span class="mono">Zn: 0 &rarr; +2</span>; <span class="mono">H: +1 &rarr; 0</span>). It is a <strong>redox reaction (R3.2)</strong>.</li>
+              <li><strong>Equivalence point = stoichiometric point:</strong> it is the exact volume where <span class="mono">n(acid)</span> and <span class="mono">n(base)</span> have reacted in the exact balanced equation ratio.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:18px">
+          <strong>Worked example (excess-moles pH calculation):</strong> Find the pH when <span class="mono">25.0 cm<sup>3</sup></span> of <span class="mono">0.100 mol dm<sup>&minus;3</sup> NaOH(aq)</span> is added to <span class="mono">50.0 cm<sup>3</sup></span> of <span class="mono">0.100 mol dm<sup>&minus;3</sup> HCl(aq)</span>.<br>
+          <span class="mono">1.</span> Excess moles: <span class="mono">n(HCl) &minus; n(NaOH) = 0.00500 &minus; 0.00250 = 0.00250 mol</span>.<br>
+          <span class="mono">2.</span> Divide by <strong>total volume</strong> (<span class="mono">50.0 + 25.0 = 75.0 cm<sup>3</sup> = 0.0750 dm<sup>3</sup></span>): <span class="mono">[H<sup>+</sup>] = 0.00250 / 0.0750 = 0.0333 mol dm<sup>&minus;3</sup></span>.<br>
+          <span class="mono">3.</span> <span class="mono">pH = &minus;log<sub>10</sub>(0.0333) = <strong>1.48</strong></span>.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>S4 Quick Check (6 Questions)</h2>
+        <div id="qc-host"></div>
+
+        <div class="callout good" style="margin-top:26px">
+          <strong>SL Core Complete (S1 &ndash; S4)!</strong> If you are taking <strong>Standard Level Chemistry</strong>, you have covered all 8 SL objectives of Reactivity 3.1 (R3.1.1 &ndash; R3.1.8). Return to the <a href="index.html"><strong>R3.1 Course Map</strong></a> to revise, or if you take <strong>Higher Level</strong>, continue to <a href="h1-poh-and-ka-kb.html"><strong>H1: The pOH Scale, <i>K</i><sub>a</sub> &amp; <i>K</i><sub>b</sub> &rarr;</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-neutralisation-sl-ph-curves.html");
+
+    const SALTS = [
+      {
+        formula: "Na₂SO₄ (sodium sulfate)",
+        acid: "H₂SO₄ (sulfuric acid, strong)",
+        base: "NaOH (strong base), or Na₂O / Na₂CO₃ / NaHCO₃",
+        eq: "H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(l)"
+      },
+      {
+        formula: "Cu(NO₃)₂ (copper(II) nitrate)",
+        acid: "HNO₃ (nitric acid, strong)",
+        base: "CuO(s), Cu(OH)₂(s), or CuCO₃(s) (insoluble base)",
+        eq: "2HNO₃(aq) + CuCO₃(s) → Cu(NO₃)₂(aq) + H₂O(l) + CO₂(g)"
+      },
+      {
+        formula: "CH₃COONa (sodium ethanoate)",
+        acid: "CH₃COOH (ethanoic acid, weak organic acid)",
+        base: "NaOH(aq) (strong base)",
+        eq: "CH₃COOH(aq) + NaOH(aq) → CH₃COONa(aq) + H₂O(l)"
+      },
+      {
+        formula: "NH₄Cl (ammonium chloride)",
+        acid: "HCl (hydrochloric acid, strong)",
+        base: "NH₃(aq) (ammonia, weak base)",
+        eq: "HCl(aq) + NH₃(aq) → NH₄Cl(aq)  (no H₂O product!)"
+      },
+      {
+        formula: "CH₃NH₃NO₃ (methylammonium nitrate)",
+        acid: "HNO₃ (nitric acid, strong)",
+        base: "CH₃NH₂(aq) (methylamine, weak organic base)",
+        eq: "HNO₃(aq) + CH₃NH₂(aq) → CH₃NH₃NO₃(aq)"
+      },
+      {
+        formula: "MgCl₂ (magnesium chloride)",
+        acid: "HCl (hydrochloric acid, strong)",
+        base: "MgO(s), Mg(OH)₂(s), or MgCO₃(s)",
+        eq: "2HCl(aq) + Mg(OH)₂(s) → MgCl₂(aq) + 2H₂O(l)"
+      }
+    ];
+
+    const saltBtns = document.querySelectorAll("#salt-btns button");
+    const saltTitle = byId("salt-title");
+    const saltReadout = byId("salt-readout");
+
+    function renderSalt(i) {
+      const s = SALTS[i];
+      saltTitle.textContent = s.formula;
+      saltBtns.forEach(function (b, bi) {
+        const act = bi === i;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      saltReadout.innerHTML =
+        '<div class="kv"><span class="k">Parent acid</span><span class="v">' + s.acid + '</span></div>' +
+        '<div class="kv"><span class="k">Parent base</span><span class="v">' + s.base + '</span></div>' +
+        '<div class="kv" style="grid-column:1/-1"><span class="k">Example neutralisation equation</span><span class="v mono" style="font-size:15.5px">' + s.eq + '</span></div>';
+    }
+    saltBtns.forEach(function (b) {
+      b.addEventListener("click", function () { renderSalt(Number(b.dataset.i)); });
+    });
+    renderSalt(0);
+
+    // Interactive Strong-Strong pH curve (50.0 cm3 of 0.100 M analyte + 0.100 M titrant)
+    let curDir = "base"; // "base" = NaOH into HCl; "acid" = HCl into NaOH
+    const volSlider = byId("vol-slider");
+    const volVal = byId("vol-val");
+    const curveTitle = byId("curve-title");
+    const curveSvg = byId("curve-svg");
+    const curveReadout = byId("curve-readout");
+    const dirBtns = document.querySelectorAll("#dir-btns button[data-dir]");
+    const jumpBtns = document.querySelectorAll("#jump-btns button[data-jump]");
+
+    function calcStrongPH(vAdded, dir) {
+      const nInit = 0.100 * 0.050; // 0.00500 mol
+      const nAdd = 0.100 * (vAdded / 1000);
+      const vTot = (50 + vAdded) / 1000;
+      const diff = nInit - nAdd; // positive = initial analyte in excess
+      if (Math.abs(diff) < 1e-12) return 7.00;
+      if (dir === "base") {
+        // HCl in flask, NaOH added
+        if (diff > 0) {
+          const h = diff / vTot;
+          return -Math.log10(h);
+        } else {
+          const oh = (-diff) / vTot;
+          return 14.00 + Math.log10(oh);
+        }
+      } else {
+        // NaOH in flask, HCl added
+        if (diff > 0) {
+          const oh = diff / vTot;
+          return 14.00 + Math.log10(oh);
+        } else {
+          const h = (-diff) / vTot;
+          return -Math.log10(h);
+        }
+      }
+    }
+
+    function renderCurve() {
+      const v = Number(volSlider.value);
+      volVal.textContent = v.toFixed(1) + " cm³";
+      curveTitle.textContent = curDir === "base"
+        ? "NaOH(aq) added to 50.0 cm³ of 0.100 mol dm⁻³ HCl(aq)"
+        : "HCl(aq) added to 50.0 cm³ of 0.100 mol dm⁻³ NaOH(aq)";
+
+      const padL = 70, padR = 40, padT = 24, padB = 52;
+      const W = 820 - padL - padR;
+      const H = 320 - padT - padB;
+      function xOf(vol) { return padL + (vol / 100) * W; }
+      function yOf(ph) { return padT + (1 - ph / 14) * H; }
+
+      // Sample curve densely near equivalence (48..52)
+      const pts = [];
+      for (let vv = 0; vv <= 100; vv += 1) {
+        if (vv === 49) {
+          [49, 49.5, 49.8, 49.95, 50, 50.05, 50.2, 50.5].forEach(function (sv) {
+            pts.push([sv, calcStrongPH(sv, curDir)]);
+          });
+        } else if (vv !== 50) {
+          pts.push([vv, calcStrongPH(vv, curDir)]);
+        }
+      }
+      const dPath = pts.map(function (pt, idx) {
+        return (idx === 0 ? "M" : "L") + xOf(pt[0]).toFixed(1) + " " + yOf(pt[1]).toFixed(1);
+      }).join(" ");
+
+      const curPH = calcStrongPH(v, curDir);
+      const cx = xOf(v), cy = yOf(curPH);
+      const eqX = xOf(50), eqY = yOf(7);
+
+      let grid = "";
+      [0, 2, 4, 7, 10, 12, 14].forEach(function (phTick) {
+        const yy = yOf(phTick);
+        grid += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (padL + W) + '" y2="' + yy.toFixed(1) + '" stroke="' + (phTick === 7 ? "#c4cddb" : "#edf1f6") + '" stroke-dasharray="' + (phTick === 7 ? "5 4" : "none") + '"/>';
+        grid += '<text x="' + (padL - 10) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#5a6573">' + phTick + '</text>';
+      });
+      [0, 25, 50, 75, 100].forEach(function (vTick) {
+        const xx = xOf(vTick);
+        grid += '<line x1="' + xx.toFixed(1) + '" y1="' + padT + '" x2="' + xx.toFixed(1) + '" y2="' + (padT + H) + '" stroke="' + (vTick === 50 ? "#c4cddb" : "#edf1f6") + '" stroke-dasharray="' + (vTick === 50 ? "5 4" : "none") + '"/>';
+        grid += '<text x="' + xx.toFixed(1) + '" y="' + (padT + H + 20) + '" text-anchor="middle" font-size="12" fill="#5a6573">' + vTick + '</text>';
+      });
+
+      const xLabel = curDir === "base" ? "Volume of 0.100 mol dm⁻³ NaOH(aq) added / cm³" : "Volume of 0.100 mol dm⁻³ HCl(aq) added / cm³";
+
+      curveSvg.innerHTML =
+        grid +
+        '<rect x="' + padL + '" y="' + padT + '" width="' + W + '" height="' + H + '" fill="none" stroke="#8a96a6" stroke-width="1.4"/>' +
+        '<path d="' + dPath + '" fill="none" stroke="#1f5a96" stroke-width="3.2" stroke-linejoin="round"/>' +
+        // Equivalence point marker
+        '<circle cx="' + eqX.toFixed(1) + '" cy="' + eqY.toFixed(1) + '" r="5.5" fill="#266939" stroke="#ffffff" stroke-width="2"/>' +
+        '<text x="' + (eqX + 12).toFixed(1) + '" y="' + (eqY - 8).toFixed(1) + '" font-size="12.5" font-weight="700" fill="#266939">Equivalence point (50.0 cm³, pH 7.00)</text>' +
+        // Current probe marker
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#a23b1e" stroke="#ffffff" stroke-width="2.2"/>' +
+        '<text x="22" y="' + (padT + H / 2) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430" transform="rotate(-90 22 ' + (padT + H / 2) + ')">pH</text>' +
+        '<text x="' + (padL + W / 2) + '" y="308" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">' + xLabel + '</text>';
+
+      const nInit = 0.00500;
+      const nAdd = 0.100 * (v / 1000);
+      const vTot = (50 + v) / 1000;
+      const excess = Math.abs(nInit - nAdd);
+      let status = "Equivalence point: only NaCl(aq) and H₂O(l) present";
+      if (Math.abs(nInit - nAdd) >= 1e-12) {
+        const excessSp = (curDir === "base")
+          ? (nInit > nAdd ? "HCl (excess H⁺)" : "NaOH (excess OH⁻)")
+          : (nInit > nAdd ? "NaOH (excess OH⁻)" : "HCl (excess H⁺)");
+        status = "Excess " + excessSp + ": " + fmtSciHTML(excess, 3) + " mol in " + (vTot * 1000).toFixed(1) + " cm³ (c = " + fmtSciHTML(excess / vTot, 3) + " mol dm⁻³)";
+      }
+
+      curveReadout.innerHTML =
+        '<div class="kv"><span class="k">Total volume</span><span class="v mono">' + (50 + v).toFixed(1) + ' cm<sup>3</sup></span></div>' +
+        '<div class="kv"><span class="k">Calculated pH</span><span class="v mono">' + curPH.toFixed(2) + '</span></div>' +
+        '<div class="kv" style="grid-column:1/-1"><span class="k">Flask composition</span><span class="v" style="font-size:15.5px;font-weight:500">' + status + '</span></div>';
+    }
+
+    dirBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        curDir = b.dataset.dir;
+        dirBtns.forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        renderCurve();
+      });
+    });
+    jumpBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        volSlider.value = b.dataset.jump;
+        renderCurve();
+      });
+    });
+    volSlider.addEventListener("input", renderCurve);
+    renderCurve();
+
+    quickCheck(byId("qc-host"), [
+      {
+        q: "What are the products when solid zinc oxide, ZnO(s), reacts with dilute hydrochloric acid, HCl(aq)?",
+        o: [
+          "Zinc chloride and carbon dioxide",
+          "Zinc chloride, hydrogen gas, and water",
+          "Zinc, hydrogen gas, and water",
+          "Zinc chloride and water"
+        ],
+        a: 3,
+        e: "Metal oxide + acid &rarr; salt + water: <span class=\"mono\">ZnO(s) + 2HCl(aq) &#8594; ZnCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</span>."
+      },
+      {
+        q: "Which parent acid and parent base react to form the salt methylammonium chloride, CH<sub>3</sub>NH<sub>3</sub>Cl(aq)?",
+        o: [
+          "CH<sub>3</sub>COOH and NH<sub>4</sub>Cl",
+          "HCl and CH<sub>3</sub>NH<sub>2</sub>",
+          "HCl and CH<sub>3</sub>OH",
+          "HNO<sub>3</sub> and CH<sub>3</sub>NH<sub>2</sub>"
+        ],
+        a: 1,
+        e: "The anion Cl<sup>&minus;</sup> comes from HCl, and the cation CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> comes from protonating the weak organic base methylamine, CH<sub>3</sub>NH<sub>2</sub>."
+      },
+      {
+        q: "50.0 cm<sup>3</sup> of 0.100 mol dm<sup>&minus;3</sup> HCl(aq) is titrated with 0.100 mol dm<sup>&minus;3</sup> NaOH(aq) at 298 K. What is the pH after <strong>49.0 cm<sup>3</sup></strong> of NaOH(aq) has been added?",
+        o: ["1.00", "2.00", "3.00", "7.00"],
+        a: 2,
+        e: "Excess HCl = 0.00500 &minus; 0.00490 = 0.00010 mol in 0.0990 dm<sup>3</sup>, so [H<sup>+</sup>] = 0.00010 / 0.0990 = 1.01 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup>, giving pH = <strong>3.00</strong>."
+      },
+      {
+        q: "Why does the reaction <span class=\"mono\">Zn(s) + 2HCl(aq) &#8594; ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</span> count as a redox reaction rather than a Br&oslash;nsted&ndash;Lowry neutralisation?",
+        o: [
+          "Electrons are transferred between Zn and H<sup>+</sup>, changing oxidation states.",
+          "Protons are transferred from HCl to Zn(s) to form a conjugate acid.",
+          "Hydrochloric acid acts as a weak acid whenever it reacts with metals.",
+          "Water is formed as a product but immediately decomposes into H<sub>2</sub>(g)."
+        ],
+        a: 0,
+        e: "Zinc metal donates electrons to H<sup>+</sup> ions to form Zn<sup>2+</sup> and H<sub>2</sub>(g). Oxidation states change, making it a redox reaction (R3.2), not a proton-transfer neutralisation."
+      },
+      {
+        q: "What is the balanced equation for the reaction between ethanoic acid and sodium carbonate?",
+        o: [
+          "CH<sub>3</sub>COOH(aq) + Na<sub>2</sub>CO<sub>3</sub>(s) &#8594; CH<sub>3</sub>COONa(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)",
+          "2CH<sub>3</sub>COOH(aq) + Na<sub>2</sub>CO<sub>3</sub>(s) &#8594; 2CH<sub>3</sub>COONa(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)",
+          "2CH<sub>3</sub>COOH(aq) + Na<sub>2</sub>CO<sub>3</sub>(s) &#8594; 2CH<sub>3</sub>COONa(aq) + H<sub>2</sub>(g) + CO<sub>2</sub>(g)",
+          "CH<sub>3</sub>COOH(aq) + Na<sub>2</sub>CO<sub>3</sub>(s) &#8594; CH<sub>3</sub>COONa(aq) + NaHCO<sub>3</sub>(aq) + H<sub>2</sub>O(l)"
+        ],
+        a: 1,
+        e: "Each CO<sub>3</sub><sup>2&minus;</sup> ion requires 2 H<sup>+</sup> ions to form H<sub>2</sub>O + CO<sub>2</sub>, so 2 mol of monoprotic CH<sub>3</sub>COOH react with 1 mol of Na<sub>2</sub>CO<sub>3</sub>."
+      },
+      {
+        q: "In a titration of 25.0 cm<sup>3</sup> of 0.100 mol dm<sup>&minus;3</sup> KOH(aq) with 0.100 mol dm<sup>&minus;3</sup> HNO<sub>3</sub>(aq) added from a burette at 298 K, what are the y-intercept and equivalence point?",
+        o: [
+          "Starts at pH 1.00; equivalence point at 25.0 cm<sup>3</sup>, pH 7.00",
+          "Starts at pH 13.00; equivalence point at 50.0 cm<sup>3</sup>, pH 7.00",
+          "Starts at pH 13.00; equivalence point at 25.0 cm<sup>3</sup>, pH 7.00",
+          "Starts at pH 11.00; equivalence point at 25.0 cm<sup>3</sup>, pH 5.30"
+        ],
+        a: 2,
+        e: "The flask starts with strong base 0.100 mol dm<sup>&minus;3</sup> KOH (pH = 13.00). Adding equimolar strong acid HNO<sub>3</sub> reaches equivalence at 25.0 cm<sup>3</sup> with neutral KNO<sub>3</sub>(aq) at pH 7.00."
+      }
+    ], { title: "S4 Quick Check · Neutralisation & Strong-Strong pH Curves" });
+  </script>
+</body>
+</html>
