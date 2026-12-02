@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H2 · Standard Cell Potential, Spontaneity &amp; Gibbs Energy · Grade 12 R3.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H2</span>
+          <span class="s">&Delta;<i>G</i><sup>&theta;</sup></span>
+          <span class="n">R3.2.13&ndash;14</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Only</span> Reactivity 3.2.13 &ndash; 3.2.14 · Predicting Spontaneity Quantitatively</p>
+          <h1>Standard Cell Potential, Spontaneity &amp; Gibbs Energy (&Delta;<i>G</i><sup>&theta;</sup>)</h1>
+          <p class="lead">Calculate <span class="mono"><i>E</i><sup>&theta;</sup><sub>cell</sub></span> for any pair of Section 19 half-cells, predict whether a redox reaction is spontaneous in the forward or reverse direction, and convert cell potentials into standard Gibbs energy change using <span class="mono">&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub></span>.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#ecell-rules">1. Calculating E°cell &amp; spontaneity</a>
+            <a href="#cell-builder">2. Live cell &amp; ΔG° calculator</a>
+            <a href="#gibbs-link">3. ΔG° = −nFE°cell &amp; kinetics caveat</a>
+            <a href="#check">4. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ecell-rules">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · Standard Cell Potential (R3.2.13)</p>
+        <h2>Calculating <i>E</i><sup>&theta;</sup><sub>cell</sub> and Predicting Spontaneity</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>The Core Formula (Use Section 19 Reduction Values Directly)</h3>
+            <div class="formula hl"><i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode (reduction)</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode (oxidation)</sub></div>
+            <ul>
+              <li>Equivalently, in IUPAC cell diagrams: <span class="mono"><i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>RHS</sub> &minus; <i>E</i><sup>&theta;</sup><sub>LHS</sub></span>.</li>
+              <li><strong>If <i>E</i><sup>&theta;</sup><sub>cell</sub> &gt; 0:</strong> the reaction is <strong>spontaneous</strong> in the forward direction under standard conditions.</li>
+              <li><strong>If <i>E</i><sup>&theta;</sup><sub>cell</sub> &lt; 0:</strong> the forward reaction is <strong>non-spontaneous</strong>; the <em>reverse</em> reaction is spontaneous.</li>
+              <li><strong>If <i>E</i><sup>&theta;</sup><sub>cell</sub> = 0:</strong> the cell is at <strong>equilibrium</strong> (flat battery).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Never Multiply <i>E</i><sup>&theta;</sup> by Stoichiometric Coefficients</h3>
+            <p>Consider <span class="mono">Cu(s) + 2Ag<sup>+</sup>(aq) &rarr; Cu<sup>2+</sup>(aq) + 2Ag(s)</span>:</p>
+            <ul>
+              <li>Reduction (cathode): <span class="mono">2Ag<sup>+</sup> + 2e<sup>&minus;</sup> &rarr; 2Ag</span> &nbsp; <span class="mono"><i>E</i><sup>&theta;</sup> = +0.80 V</span> (<strong>NOT</strong> <span class="mono">+1.60 V</span>)</li>
+              <li>Oxidation (anode): <span class="mono">Cu &rarr; Cu<sup>2+</sup> + 2e<sup>&minus;</sup></span> &nbsp; <span class="mono"><i>E</i><sup>&theta;</sup><sub>red</sub> = +0.34 V</span></li>
+              <li><span class="mono"><i>E</i><sup>&theta;</sup><sub>cell</sub> = (+0.80) &minus; (+0.34) = +0.46 V</span> (spontaneous).</li>
+            </ul>
+            <div class="callout warn" style="margin-top:12px">
+              <strong>Why?</strong> Electrode potential is an <strong>intensive</strong> property (energy per coulomb of charge, <span class="mono">J C<sup>&minus;1</sup></span>). Doubling the equation doubles both energy and charge, so their ratio (voltage) stays unchanged.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cell-builder">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Interactive Cell &amp; &Delta;<i>G</i><sup>&theta;</sup> Calculator (R3.2.13 &ndash; R3.2.14)</p>
+        <h2>Build Any Voltaic Cell and Compute <i>E</i><sup>&theta;</sup><sub>cell</sub> &amp; &Delta;<i>G</i><sup>&theta;</sup></h2>
+        <div class="prose">
+          <p>Choose an <strong>Anode (LHS, oxidation)</strong> and a <strong>Cathode (RHS, reduction)</strong> from Section 19 below. The simulator balances electrons (<span class="mono"><i>n</i></span>), computes <span class="mono"><i>E</i><sup>&theta;</sup><sub>cell</sub></span> without scaling voltages, and converts to <span class="mono">&Delta;<i>G</i><sup>&theta;</sup></span> using <span class="mono"><i>F</i> = 9.65 &times; 10<sup>4</sup> C mol<sup>&minus;1</sup></span>.</p>
+        </div>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Section 19 Cell &amp; Gibbs Energy Calculator</span>
+              <h3 id="cb-title">Zn(s) + Cu<sup>2+</sup>(aq) &rarr; Zn<sup>2+</sup>(aq) + Cu(s)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Test <strong>Sn (anode) + Mn<sup>2+</sup> (cathode)</strong> to see a negative <i>E</i><sup>&theta;</sup><sub>cell</sub> (&minus;1.04 V, non-spontaneous forward), then swap them to make it spontaneous. Also test <strong>Cu (anode) + Ag<sup>+</sup> (cathode)</strong> to verify that <span class="mono"><i>n</i> = 2</span> enters &Delta;<i>G</i><sup>&theta;</sup> but never multiplies <span class="mono">+0.80 V</span>.
+          </div>
+
+          <div class="grid-2" style="gap:14px;margin-top:12px">
+            <div>
+              <p class="muted" style="margin:0 0 8px;font-size:14px"><strong>1. Anode (LHS · oxidised species):</strong></p>
+              <div class="btn-row" id="an-btns" role="group" aria-label="Select anode half-cell"></div>
+            </div>
+            <div>
+              <p class="muted" style="margin:0 0 8px;font-size:14px"><strong>2. Cathode (RHS · reduced species):</strong></p>
+              <div class="btn-row" id="ca-btns" role="group" aria-label="Select cathode half-cell"></div>
+            </div>
+          </div>
+
+          <div class="readout" id="cb-readout" style="margin-top:18px" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="gibbs-link">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Linking &Delta;<i>G</i><sup>&theta;</sup> and <i>E</i><sup>&theta;</sup><sub>cell</sub> (R3.2.14)</p>
+        <h2>Thermodynamics (&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub>) vs Kinetics</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Formula, Units &amp; Sign Table (Booklet §1 &amp; §2)</h3>
+            <div class="formula hl">&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub></div>
+            <ul>
+              <li><span class="mono"><i>n</i></span> = moles of electrons transferred in the balanced overall equation.</li>
+              <li><span class="mono"><i>F</i> = 9.65 &times; 10<sup>4</sup> C mol<sup>&minus;1</sup></span> (<span class="mono">96 500 C mol<sup>&minus;1</sup></span>, Faraday constant, Booklet §2).</li>
+              <li><strong>Unit conversion trap:</strong> Since <span class="mono">1 V = 1 J C<sup>&minus;1</sup></span>, the product <span class="mono">&minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub></span> comes out in <strong><span class="mono">J mol<sup>&minus;1</sup></span></strong>. Always divide by <span class="mono">1000</span> to report in <strong><span class="mono">kJ mol<sup>&minus;1</sup></span></strong>.</li>
+            </ul>
+            <div class="scroll-x" style="margin-top:12px">
+              <table class="data hl-table compact-table">
+                <thead><tr><th><i>E</i><sup>&theta;</sup><sub>cell</sub></th><th>&Delta;<i>G</i><sup>&theta;</sup></th><th>Spontaneity</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Positive (+)</strong></td><td><strong>Negative (&minus;)</strong></td><td>Spontaneous (forward)</td></tr>
+                  <tr><td><strong>Zero (0)</strong></td><td><strong>Zero (0)</strong></td><td>At equilibrium</td></tr>
+                  <tr><td><strong>Negative (&minus;)</strong></td><td><strong>Positive (+)</strong></td><td>Non-spontaneous (reverse spontaneous)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Worked Example &amp; Kinetics Caveat</h3>
+            <p><strong>Calculate &Delta;<i>G</i><sup>&theta;</sup> for <span class="mono">Zn(s) + Cu<sup>2+</sup>(aq) &rarr; Zn<sup>2+</sup>(aq) + Cu(s)</span>:</strong></p>
+            <ol>
+              <li><span class="mono"><i>E</i><sup>&theta;</sup><sub>cell</sub> = (+0.34) &minus; (&minus;0.76) = +1.10 V</span>; <span class="mono"><i>n</i> = 2</span>.</li>
+              <li><span class="mono">&Delta;<i>G</i><sup>&theta;</sup> = &minus;2 &times; 96 500 C mol<sup>&minus;1</sup> &times; 1.10 V = &minus;212 300 J mol<sup>&minus;1</sup></span>.</li>
+              <li>Convert to kJ: <span class="mono">&Delta;<i>G</i><sup>&theta;</sup> = &minus;212 kJ mol<sup>&minus;1</sup></span> (3 s.f.).</li>
+            </ol>
+            <div class="callout warn" style="margin-top:14px">
+              <strong>Thermodynamics predicts; kinetics controls:</strong> A positive <i>E</i><sup>&theta;</sup><sub>cell</sub> (negative &Delta;<i>G</i><sup>&theta;</sup>) only means a reaction is <em>energetically feasible</em>. If its activation energy (<i>E</i><sub>a</sub>) is very high, the rate at 298 K can be immeasurably slow. Also, non-standard concentrations or temperatures shift <i>E</i> away from <i>E</i><sup>&theta;</sup>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding</p>
+        <h2>H2 Quick Check</h2>
+        <div id="qc-h2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h2-cell-potentials-and-gibbs.html");
+
+    const HALVES = [
+      { sym: "Mg", ox: "Mg²⁺(aq)", red: "Mg(s)", n: 2, e: -2.37 },
+      { sym: "Mn", ox: "Mn²⁺(aq)", red: "Mn(s)", n: 2, e: -1.18 },
+      { sym: "Zn", ox: "Zn²⁺(aq)", red: "Zn(s)", n: 2, e: -0.76 },
+      { sym: "Sn", ox: "Sn²⁺(aq)", red: "Sn(s)", n: 2, e: -0.14 },
+      { sym: "Cu", ox: "Cu²⁺(aq)", red: "Cu(s)", n: 2, e: +0.34 },
+      { sym: "Ag", ox: "Ag⁺(aq)",  red: "Ag(s)", n: 1, e: +0.80 }
+    ];
+
+    let anIdx = 2, caIdx = 4;
+
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+    function buildBtns() {
+      const anWrap = byId("an-btns"), caWrap = byId("ca-btns");
+      HALVES.forEach(function (h, i) {
+        const b1 = el("button", "btn hl-btn", h.sym + " (" + (h.e >= 0 ? "+" : "&minus;") + Math.abs(h.e).toFixed(2) + " V)");
+        b1.type = "button";
+        b1.addEventListener("click", function () { anIdx = i; renderCalc(); });
+        anWrap.appendChild(b1);
+
+        const b2 = el("button", "btn hl-btn", h.ox + " (" + (h.e >= 0 ? "+" : "&minus;") + Math.abs(h.e).toFixed(2) + " V)");
+        b2.type = "button";
+        b2.addEventListener("click", function () { caIdx = i; renderCalc(); });
+        caWrap.appendChild(b2);
+      });
+    }
+
+    function renderCalc() {
+      const an = HALVES[anIdx], ca = HALVES[caIdx];
+      Array.prototype.forEach.call(byId("an-btns").children, function (b, i) {
+        b.classList.toggle("active", i === anIdx);
+        b.setAttribute("aria-pressed", i === anIdx ? "true" : "false");
+      });
+      Array.prototype.forEach.call(byId("ca-btns").children, function (b, i) {
+        b.classList.toggle("active", i === caIdx);
+        b.setAttribute("aria-pressed", i === caIdx ? "true" : "false");
+      });
+
+      const isSame = anIdx === caIdx;
+      const nTot = isSame ? 0 : (an.n * ca.n) / gcd(an.n, ca.n);
+      const mAn = isSame ? 1 : nTot / an.n;
+      const mCa = isSame ? 1 : nTot / ca.n;
+      const pAn = mAn === 1 ? "" : String(mAn);
+      const pCa = mCa === 1 ? "" : String(mCa);
+      const eq = isSame
+        ? "Identical half-cells (" + an.sym + " / " + an.ox + ") · No net reaction"
+        : pAn + an.red + " + " + pCa + ca.ox + " → " + pAn + an.ox + " + " + pCa + ca.red;
+      const eCell = Number((ca.e - an.e).toFixed(2));
+      const dGJ = -nTot * FARADAY * eCell;
+      const dGkJ = dGJ / 1000;
+
+      const verdict = eCell > 0
+        ? "Spontaneous in the forward direction (E°cell &gt; 0, ΔG° &lt; 0)"
+        : (eCell < 0 ? "Non-spontaneous forward (reverse reaction is spontaneous)" : "At equilibrium (identical half-cells, E°cell = 0.00 V)");
+
+      byId("cb-title").textContent = eq;
+      byId("cb-readout").innerHTML =
+        '<div class="kv"><span class="k"><i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub></span><span class="v mono">' +
+          fmtSignedV(ca.e) + ' &minus; (' + fmtSignedV(an.e) + ') = <strong>' + fmtSignedV(eCell) + '</strong></span></div>' +
+        '<div class="kv"><span class="k">Electrons transferred (<i>n</i>)</span><span class="v mono">' + (isSame ? 'No net electron transfer' : '<i>n</i> = ' + nTot + ' mol e<sup>&minus;</sup>') + '</span></div>' +
+        '<div class="kv"><span class="k">&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub> (J mol<sup>&minus;1</sup>)</span><span class="v mono">' +
+          (eCell === 0 ? "0 J mol<sup>&minus;1</sup>" : fmtSciHTML(dGJ, 3) + ' J mol<sup>&minus;1</sup>') + '</span></div>' +
+        '<div class="kv"><span class="k">&Delta;<i>G</i><sup>&theta;</sup> (kJ mol<sup>&minus;1</sup>)</span><span class="v mono"><strong>' +
+          (eCell === 0 ? "0 kJ mol<sup>&minus;1</sup>" : (dGkJ < 0 ? "&minus;" : "+") + Math.abs(dGkJ).toFixed(1) + ' kJ mol<sup>&minus;1</sup>') + '</strong></span></div>' +
+        '<div class="kv" style="grid-column:1/-1"><span class="k">Spontaneity verdict</span><span class="v">' + verdict + '</span></div>';
+    }
+
+    buildBtns();
+    renderCalc();
+
+    quickCheck(byId("qc-h2"), [
+      {
+        q: "Given Cu<sup>2+</sup>/Cu (+0.34 V) and Ag<sup>+</sup>/Ag (+0.80 V), what is <i>E</i><sup>&theta;</sup><sub>cell</sub> for the spontaneous reaction Cu(s) + 2Ag<sup>+</sup>(aq) &rarr; Cu<sup>2+</sup>(aq) + 2Ag(s)?",
+        o: ["+0.46 V", "+1.26 V", "+1.14 V", "&minus;0.46 V"],
+        a: 0,
+        e: "<i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub> = (+0.80) &minus; (+0.34) = +0.46 V. Never multiply +0.80 V by 2."
+      },
+      {
+        q: "Given Sn<sup>2+</sup>/Sn (&minus;0.14 V) and Mn<sup>2+</sup>/Mn (&minus;1.18 V), is the reaction Sn(s) + Mn<sup>2+</sup>(aq) &rarr; Sn<sup>2+</sup>(aq) + Mn(s) spontaneous as written?",
+        o: ["Yes, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = +1.04 V", "No, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = &minus;1.04 V", "Yes, because both <i>E</i><sup>&theta;</sup> values are negative", "No, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = &minus;1.32 V"],
+        a: 1,
+        e: "As written, Mn<sup>2+</sup> is reduced (&minus;1.18 V) and Sn is oxidised (&minus;0.14 V), giving <i>E</i><sup>&theta;</sup><sub>cell</sub> = (&minus;1.18) &minus; (&minus;0.14) = &minus;1.04 V (&lt; 0, non-spontaneous forward; reverse is spontaneous)."
+      },
+      {
+        q: "For the cell Mg(s) + Zn<sup>2+</sup>(aq) &rarr; Mg<sup>2+</sup>(aq) + Zn(s) with <i>E</i><sup>&theta;</sup><sub>cell</sub> = +1.61 V and <i>F</i> = 9.65 &times; 10<sup>4</sup> C mol<sup>&minus;1</sup>, what is &Delta;<i>G</i><sup>&theta;</sup> in kJ mol<sup>&minus;1</sup>?",
+        o: ["&minus;155 kJ mol<sup>&minus;1</sup>", "+311 kJ mol<sup>&minus;1</sup>", "&minus;311 kJ mol<sup>&minus;1</sup>", "&minus;310 730 kJ mol<sup>&minus;1</sup>"],
+        a: 2,
+        e: "With <i>n</i> = 2: &Delta;<i>G</i><sup>&theta;</sup> = &minus;2 &times; 96 500 &times; 1.61 = &minus;310 730 J mol<sup>&minus;1</sup> = &minus;311 kJ mol<sup>&minus;1</sup> (3 s.f.)."
+      },
+      {
+        q: "A redox cell operates until its reactants reach dynamic equilibrium. What are the values of <i>E</i><sub>cell</sub> and &Delta;<i>G</i> at equilibrium?",
+        o: ["<i>E</i><sub>cell</sub> &gt; 0 and &Delta;<i>G</i> &lt; 0", "<i>E</i><sub>cell</sub> &lt; 0 and &Delta;<i>G</i> &gt; 0", "<i>E</i><sub>cell</sub> = +1.00 V and &Delta;<i>G</i> = 0", "<i>E</i><sub>cell</sub> = 0 and &Delta;<i>G</i> = 0"],
+        a: 3,
+        e: "At equilibrium no net work can be extracted, so &Delta;<i>G</i> = 0 kJ mol<sup>&minus;1</sup> and therefore <i>E</i><sub>cell</sub> = 0 V."
+      },
+      {
+        q: "Why might a redox reaction with <i>E</i><sup>&theta;</sup><sub>cell</sub> = +0.85 V still show no visible change at 298 K?",
+        o: ["Its activation energy is very high, making the rate negligibly slow", "Positive <i>E</i><sup>&theta;</sup><sub>cell</sub> values correspond to positive &Delta;<i>G</i><sup>&theta;</sup> values", "Standard electrode potentials apply only to molten salt electrolytes", "A catalyst is required before <i>E</i><sup>&theta;</sup><sub>cell</sub> becomes negative"],
+        a: 0,
+        e: "<i>E</i><sup>&theta;</sup><sub>cell</sub> measures thermodynamic feasibility, not kinetics. A high activation energy can make a thermodynamically spontaneous reaction immeasurably slow."
+      },
+      {
+        q: "When an unknown half-cell X<sup>2+</sup>/X is placed on the right and a standard Fe<sup>2+</sup>/Fe (&minus;0.45 V) half-cell is on the left, the voltmeter reads +0.31 V. What is <i>E</i><sup>&theta;</sup>(X<sup>2+</sup>/X)?",
+        o: ["&minus;0.76 V", "&minus;0.14 V", "+0.14 V", "+0.76 V"],
+        a: 1,
+        e: "From <i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>RHS</sub> &minus; <i>E</i><sup>&theta;</sup><sub>LHS</sub>: +0.31 = <i>E</i><sup>&theta;</sup>(X) &minus; (&minus;0.45), so <i>E</i><sup>&theta;</sup>(X) = +0.31 &minus; 0.45 = &minus;0.14 V."
+      }
+    ], { title: "H2 Quick Check · Cell Potentials & Gibbs Energy", hl: true });
+  </script>
+</body>
+</html>

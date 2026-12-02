@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H4 · Electroplating &amp; Electrolytic Metal Coating · Grade 12 R3.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H4</span>
+          <span class="s">Ag</span>
+          <span class="n">R3.2.16</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL Only</span> Reactivity 3.2.16 · Applied Active-Anode Electrolysis</p>
+          <h1>Electroplating &amp; Electrolytic Metal Coating</h1>
+          <p class="lead">Electroplating coats an object with a thin, even layer of metal for corrosion protection or appearance. Learn the exact electrode setup, write anode and cathode half-equations, and control deposit thickness.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#setup">1. Electroplating cell design</a>
+            <a href="#plating-lab">2. Electroplating simulator</a>
+            <a href="#equations-control">3. Half-equations &amp; controlling thickness</a>
+            <a href="#check">4. Quick check &amp; R3.2 complete</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="setup">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 4 · Setting Up an Electroplating Cell (R3.2.16)</p>
+        <h2>Three Rules for Every Electroplating Setup</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Mandatory Electrode &amp; Electrolyte Roles</h3>
+            <ul>
+              <li><strong>Cathode (&minus;, reduction):</strong> the <strong>object to be plated</strong> (e.g. a steel spoon, iron nail, or brass key). Metal cations gain electrons here and deposit as a thin solid coat.</li>
+              <li><strong>Anode (+, oxidation):</strong> a strip or bar of the <strong>plating metal</strong> (active electrode, e.g. silver, copper, nickel, or zinc). It oxidises and dissolves to replenish the ions removed at the cathode.</li>
+              <li><strong>Electrolyte:</strong> an aqueous solution containing <strong>ions of the plating metal</strong> (e.g. <span class="mono">CuSO<sub>4</sub>(aq)</span> for copper plating, <span class="mono">AgNO<sub>3</sub>(aq)</span> or <span class="mono">Na[Ag(CN)<sub>2</sub>](aq)</span> for silver plating).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Why Electroplate?</h3>
+            <ul>
+              <li><strong>Corrosion prevention:</strong> zinc plating (galvanising) protects iron/steel from rusting; chromium and nickel protect car parts and tools.</li>
+              <li><strong>Decoration &amp; cost reduction:</strong> gold-plated or silver-plated jewellery and cutlery look attractive at a fraction of the cost of solid precious metal.</li>
+              <li><strong>Plating plastics:</strong> non-conducting plastics can be electroplated after chemically pitting their surface and embedding a thin conducting metallic seed layer.</li>
+            </ul>
+            <div class="callout warn" style="margin-top:12px">
+              <strong>Constant electrolyte concentration:</strong> Because one mole of metal dissolves at the active anode for every mole deposited at the cathode, the concentration of plating-metal ions in solution stays constant.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="plating-lab">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 4 · Interactive Electroplating Cell Simulator (R3.2.16)</p>
+        <h2>Coat a Metal Spoon: Choose Metal, Current &amp; Time</h2>
+        <div class="prose">
+          <p>Select a plating metal below and adjust the DC current (<span class="mono"><i>I</i></span>) and time (<span class="mono"><i>t</i></span>) to see the active anode shrink, the cathode spoon build a thin uniform layer, and the exact anode/cathode half-equations.</p>
+        </div>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Electroplating Bench</span>
+              <h3 id="pl-title">Silver Plating a Metal Spoon</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between <strong>Silver (Ag)</strong>, <strong>Copper (Cu)</strong>, <strong>Nickel (Ni)</strong>, and <strong>Zinc (Zn)</strong>, then slide current and time up to observe how charge (<span class="mono"><i>Q = It</i></span>) increases the deposited mass while the ion concentration stays constant.
+          </div>
+
+          <div class="btn-row" id="pl-btns" role="group" aria-label="Select plating metal">
+            <button class="btn hl-btn active" type="button" data-idx="0" aria-pressed="true">Silver (Ag)</button>
+            <button class="btn hl-btn" type="button" data-idx="1" aria-pressed="false">Copper (Cu)</button>
+            <button class="btn hl-btn" type="button" data-idx="2" aria-pressed="false">Nickel (Ni)</button>
+            <button class="btn hl-btn" type="button" data-idx="3" aria-pressed="false">Zinc (Zn)</button>
+          </div>
+
+          <div class="slider-row" style="margin-top:14px">
+            <label for="pl-curr">Current <i>I</i> (A)</label>
+            <input id="pl-curr" type="range" min="0.2" max="2.0" step="0.1" value="0.5">
+            <span class="val" id="pl-curr-val">0.5 A</span>
+          </div>
+          <div class="slider-row">
+            <label for="pl-time">Time <i>t</i> (min)</label>
+            <input id="pl-time" type="range" min="5" max="60" step="5" value="20">
+            <span class="val" id="pl-time-val">20 min</span>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="pl-svg" viewBox="0 0 860 235" style="width:100%;min-width:640px;display:block" role="img" aria-label="Electroplating cell diagram showing active anode dissolving and cathode spoon being coated"></svg>
+          </div>
+
+          <div class="readout" id="pl-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="equations-control">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 4 · Electrode Equations &amp; Deposit Quality (R3.2.16)</p>
+        <h2>Writing Electroplating Equations &amp; Controlling Thickness</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Standard &amp; Industrial Silver-Plating Equations</h3>
+            <ul>
+              <li><strong>Simple metal-ion electrolyte (e.g. CuSO<sub>4</sub> or AgNO<sub>3</sub>):</strong><br>Anode (+): <span class="mono">Cu(s) &rarr; Cu<sup>2+</sup>(aq) + 2e<sup>&minus;</sup></span><br>Cathode (&minus;): <span class="mono">Cu<sup>2+</sup>(aq) + 2e<sup>&minus;</sup> &rarr; Cu(s)</span></li>
+              <li><strong>Industrial silver plating with <span class="mono">Na[Ag(CN)<sub>2</sub>](aq)</span></strong> (sodium dicyanoargentate(I), gives a smoother coat because free <span class="mono">[Ag<sup>+</sup>]</span> is kept very low):<br>Anode (+): <span class="mono">Ag(s) + 2CN<sup>&minus;</sup>(aq) &rarr; [Ag(CN)<sub>2</sub>]<sup>&minus;</sup>(aq) + e<sup>&minus;</sup></span><br>Cathode (&minus;): <span class="mono">[Ag(CN)<sub>2</sub>]<sup>&minus;</sup>(aq) + e<sup>&minus;</sup> &rarr; Ag(s) + 2CN<sup>&minus;</sup>(aq)</span></li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Controlling Thickness &amp; Smoothness</h3>
+            <ul>
+              <li><strong>Total mass plated</strong> increases with <strong>current (<i>I</i>)</strong> and <strong>time (<i>t</i>)</strong> because total charge <span class="mono"><i>Q = It</i></span> determines moles of electrons (<span class="mono"><i>n</i>(e<sup>&minus;</sup>) = <i>Q/F</i></span>; qualitative trend assessed in IB R3.2.16, formula shown for illustration).</li>
+              <li><strong>Smooth, even coat:</strong> use a <strong>low, steady current</strong> (rapid deposition at high current creates a rough, flaky layer) and clean the object's surface thoroughly beforehand.</li>
+              <li><strong>Electrolyte concentration:</strong> kept steady by the active anode so deposition stays uniform across the entire object.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 4 · Check Your Understanding &amp; Topic Complete</p>
+        <h2>H4 Quick Check</h2>
+        <div id="qc-h4"></div>
+
+        <div class="callout hl" style="margin-top:24px">
+          <strong>All Reactivity 3.2 Complete (R3.2.1 &ndash; R3.2.16):</strong> You have finished both the SL Core (S1&ndash;S5) and the HL Electrochemistry Extension (H1&ndash;H4). Return to the <a href="index.html">R3.2 Course Map</a> to review the 6-stage logic map and 2025 IB Data Booklet reference table.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-foot"><div class="wrap" data-foot></div></footer>
+  <div class="site-credit" data-credit></div>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h4-electroplating.html");
+
+    const METALS_PL = [
+      {
+        name: "Silver (Ag)", sym: "Ag", ion: "Ag⁺", z: 1, mr: 107.87,
+        col: "#cbd5e1", solCol: "#eef5fc",
+        electrolyte: "AgNO₃(aq) or Na[Ag(CN)₂](aq)",
+        anEq: "Ag(s) → Ag⁺(aq) + e⁻  (or Ag + 2CN⁻ → [Ag(CN)₂]⁻ + e⁻)",
+        caEq: "Ag⁺(aq) + e⁻ → Ag(s)  (or [Ag(CN)₂]⁻ + e⁻ → Ag + 2CN⁻)",
+        use: "Cutlery, decorative finishes, high-conductivity electrical contacts."
+      },
+      {
+        name: "Copper (Cu)", sym: "Cu", ion: "Cu²⁺", z: 2, mr: 63.55,
+        col: "#c87533", solCol: "#cfe8fa",
+        electrolyte: "CuSO₄(aq)",
+        anEq: "Cu(s) → Cu²⁺(aq) + 2e⁻",
+        caEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+        use: "Printed circuit boards, conductive undercoat before nickel/chrome plating."
+      },
+      {
+        name: "Nickel (Ni)", sym: "Ni", ion: "Ni²⁺", z: 2, mr: 58.69,
+        col: "#94a3b8", solCol: "#dcfce7",
+        electrolyte: "NiSO₄(aq)",
+        anEq: "Ni(s) → Ni²⁺(aq) + 2e⁻",
+        caEq: "Ni²⁺(aq) + 2e⁻ → Ni(s)",
+        use: "Hard, corrosion-resistant bright finish on steel hardware and coins."
+      },
+      {
+        name: "Zinc (Zn)", sym: "Zn", ion: "Zn²⁺", z: 2, mr: 65.38,
+        col: "#a1a1aa", solCol: "#f1f5f9",
+        electrolyte: "ZnSO₄(aq)",
+        anEq: "Zn(s) → Zn²⁺(aq) + 2e⁻",
+        caEq: "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+        use: "Electro-galvanising iron bolts and car body panels to prevent rusting."
+      }
+    ];
+
+    let plIdx = 0;
+
+    function renderPlating() {
+      const m = METALS_PL[plIdx];
+      const currEl = byId("pl-curr"), timeEl = byId("pl-time");
+      const I = parseFloat(currEl.value);
+      const tMin = parseFloat(timeEl.value);
+      const currTxt = I.toFixed(1) + " A";
+      const timeTxt = tMin.toFixed(0) + " min";
+      byId("pl-curr-val").textContent = currTxt;
+      byId("pl-time-val").textContent = timeTxt;
+      currEl.setAttribute("aria-valuetext", currTxt);
+      timeEl.setAttribute("aria-valuetext", timeTxt);
+      byId("pl-title").textContent = m.name + " Plating a Metal Spoon";
+
+      document.querySelectorAll("#pl-btns button").forEach(function (b, bi) {
+        b.classList.toggle("active", bi === plIdx);
+        b.setAttribute("aria-pressed", bi === plIdx ? "true" : "false");
+      });
+
+      const Q = I * tMin * 60;
+      const nE = Q / FARADAY;
+      const nM = nE / m.z;
+      const massG = nM * m.mr;
+      const coatStroke = Math.min(7, 1.5 + (Q / 7200) * 5.5).toFixed(1);
+      const anodeWNum = Math.max(12, 28 - (Q / 7200) * 14);
+      const anodeW = anodeWNum.toFixed(1);
+
+      byId("pl-svg").innerHTML =
+        '<defs><marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#643899"/></marker></defs>' +
+        '<rect x="14" y="10" width="832" height="215" rx="12" fill="#fbfcfe" stroke="#d5dae1" stroke-width="1.5"/>' +
+        '<polyline points="295,100 295,44 565,44 565,100" fill="none" stroke="#1b2430" stroke-width="2.2"/>' +
+        '<rect x="372" y="26" width="116" height="36" rx="8" fill="#f4effb" stroke="#643899" stroke-width="2"/>' +
+        '<text x="430" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="#643899">+  DC Supply  −</text>' +
+        '<line x1="312" y1="44" x2="362" y2="44" stroke="#643899" stroke-width="2.2" marker-end="url(#arr-p)"/>' +
+        '<line x1="498" y1="44" x2="548" y2="44" stroke="#643899" stroke-width="2.2" marker-end="url(#arr-p)"/>' +
+        '<text x="336" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">e⁻</text>' +
+        '<text x="524" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">e⁻</text>' +
+
+        '<path d="M 225 104 L 225 198 Q 225 208 237 208 L 623 208 Q 635 208 635 198 L 635 104" fill="' + m.solCol + '" stroke="#5a6573" stroke-width="2.2"/>' +
+        '<rect x="' + (295 - anodeWNum / 2).toFixed(1) + '" y="94" width="' + anodeW + '" height="92" rx="3" fill="' + m.col + '" stroke="#1b2430" stroke-width="1.4"/>' +
+
+        '<line x1="565" y1="94" x2="565" y2="146" stroke="#4b5563" stroke-width="5" stroke-linecap="round"/>' +
+        '<ellipse cx="565" cy="166" rx="16" ry="24" fill="#6b7280" stroke="' + m.col + '" stroke-width="' + coatStroke + '"/>' +
+
+        '<circle cx="430" cy="154" r="20" fill="#ffffff" stroke="#643899" stroke-width="1.6"/>' +
+        '<text x="430" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">' + m.ion + '</text>' +
+        '<line x1="454" y1="154" x2="532" y2="154" stroke="#643899" stroke-width="2" marker-end="url(#arr-p)"/>' +
+
+        '<text x="118" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a23b1e">ACTIVE ANODE (+)</text>' +
+        '<text x="118" y="150" text-anchor="middle" font-size="12" fill="#1b2430">Pure ' + m.sym + '(s) strip</text>' +
+        '<text x="118" y="170" text-anchor="middle" font-size="11.5" fill="#5a6573">Oxidises &amp; shrinks</text>' +
+
+        '<text x="742" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5a96">CATHODE (−)</text>' +
+        '<text x="742" y="150" text-anchor="middle" font-size="12" fill="#1b2430">Spoon to be plated</text>' +
+        '<text x="742" y="170" text-anchor="middle" font-size="11.5" fill="#5a6573">Coated with ' + m.sym + '(s)</text>';
+
+      byId("pl-readout").innerHTML =
+        '<div class="kv"><span class="k">Anode (+, oxidation)</span><span class="v mono">' + m.anEq + '</span></div>' +
+        '<div class="kv"><span class="k">Cathode (&minus;, reduction)</span><span class="v mono">' + m.caEq + '</span></div>' +
+        '<div class="kv"><span class="k">Electrolyte (constant [' + m.ion + '])</span><span class="v">' + m.electrolyte + '</span></div>' +
+        '<div class="kv"><span class="k">Illustrative mass plated (<i>Q = It</i>)</span><span class="v mono">' + Q.toFixed(0) + ' C &rarr; <strong>' + massG.toFixed(3) + ' g ' + m.sym + '</strong></span></div>' +
+        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">Typical use: ' + m.use + '</p>';
+    }
+
+    document.querySelectorAll("#pl-btns button").forEach(function (b) {
+      b.addEventListener("click", function () { plIdx = Number(b.dataset.idx); renderPlating(); });
+    });
+    byId("pl-curr").addEventListener("input", renderPlating);
+    byId("pl-time").addEventListener("input", renderPlating);
+    renderPlating();
+
+    quickCheck(byId("qc-h4"), [
+      {
+        q: "To electroplate a steel key with copper, which electrode setup is required?",
+        o: ["Steel key as positive anode, pure copper as negative cathode, CuSO<sub>4</sub>(aq) electrolyte", "Steel key as negative cathode, pure copper as positive anode, CuSO<sub>4</sub>(aq) electrolyte", "Steel key as negative cathode, graphite as positive anode, NaCl(aq) electrolyte", "Steel key as positive anode, graphite as negative cathode, CuSO<sub>4</sub>(aq) electrolyte"],
+        a: 1,
+        e: "Reduction (metal deposition) occurs at the negative cathode (the steel key), while the copper anode oxidises to replenish Cu<sup>2+</sup>(aq)."
+      },
+      {
+        q: "What happens to the mass of the active metal anode and the concentration of metal ions in the electrolyte during electroplating?",
+        o: ["Anode mass decreases; electrolyte metal-ion concentration stays constant", "Anode mass increases; electrolyte metal-ion concentration decreases", "Anode mass stays constant; electrolyte metal-ion concentration decreases", "Anode mass decreases; electrolyte metal-ion concentration increases"],
+        a: 0,
+        e: "Each mole of metal oxidised from the anode replaces one mole of metal reduced onto the cathode, so [M<sup>n+</sup>] stays constant while the anode loses mass."
+      },
+      {
+        q: "In industrial silver electroplating using Na[Ag(CN)<sub>2</sub>](aq), which half-equation occurs at the cathode (&minus;)?",
+        o: ["Ag(s) + 2CN<sup>&minus;</sup>(aq) &rarr; [Ag(CN)<sub>2</sub>]<sup>&minus;</sup>(aq) + e<sup>&minus;</sup>", "2H<sub>2</sub>O(l) + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub>(g) + 2OH<sup>&minus;</sup>(aq)", "2CN<sup>&minus;</sup>(aq) &rarr; (CN)<sub>2</sub>(g) + 2e<sup>&minus;</sup>", "[Ag(CN)<sub>2</sub>]<sup>&minus;</sup>(aq) + e<sup>&minus;</sup> &rarr; Ag(s) + 2CN<sup>&minus;</sup>(aq)"],
+        a: 3,
+        e: "At the cathode, the complex ion [Ag(CN)<sub>2</sub>]<sup>&minus;</sup> is reduced (gains 1e<sup>&minus;</sup>) to deposit solid Ag(s) and release 2CN<sup>&minus;</sup>(aq)."
+      },
+      {
+        q: "Why is a low, steady current preferred over a very high current during electroplating?",
+        o: ["High current causes the electrolyte to evaporate rapidly", "High current stops the active metal anode from dissolving", "Low current deposits metal slowly to form a smooth, even coat", "Low current increases the electrode potential of the plating metal"],
+        a: 2,
+        e: "Slow, controlled deposition allows metal atoms to pack smoothly onto the cathode surface rather than forming rough, branching, or flaky deposits."
+      },
+      {
+        q: "Which change will double the thickness of the nickel layer plated onto a metal spoon (assuming 100% current efficiency)?",
+        o: ["Doubling the time of electrolysis at the same current", "Halving the current while keeping the time unchanged", "Replacing the nickel anode with a graphite anode", "Doubling the volume of NiSO<sub>4</sub>(aq) at the same current and time"],
+        a: 0,
+        e: "Total charge Q = It doubles when time doubles at constant current, doubling the moles of electrons and the mass (and thickness) of Ni deposited."
+      },
+      {
+        q: "Which two purposes are the primary industrial reasons for electroplating steel objects with zinc or gold?",
+        o: ["Lowering thermal conductivity and reducing surface mass", "Preventing corrosion and improving decorative appearance", "Increasing tensile strength and raising melting point", "Converting steel into an alloy with lower reactivity"],
+        a: 1,
+        e: "Zinc plating protects iron/steel against rusting (galvanising), while thin gold plating provides an attractive decorative finish at much lower cost than solid gold."
+      }
+    ], { title: "H4 Quick Check · Electroplating", hl: true });
+  </script>
+</body>
+</html>
