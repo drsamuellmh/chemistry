@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H3 · Mass Spectrometry (MS) Fragmentation Patterns (HL · S3.2.8)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H3</span>
+          <span class="s">MS m/z</span>
+          <span class="n">S3.2.8</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL 3 of 7 &middot; HL Only</span> Structure 3.2.8</p>
+          <h1>Mass Spectrometry (MS): Molecular Ions &amp; Fragmentation Patterns</h1>
+          <p class="lead">A mass spectrometer weighs an organic molecule and breaks it into characteristic positively charged pieces. By reading the <strong>molecular ion peak (M<sup>+&bull;</sup>)</strong> for molar mass and analysing <strong>fragmentation patterns</strong> with <strong>2025 IB Data Booklet Section 22</strong>, you can distinguish structural isomers that share the exact same molecular formula.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Ionisation, M<sup>+&bull;</sup>, Base Peak &amp; [M+1]<sup>+</sup></a>
+            <a href="#step-2">2. Fragmentation &amp; Data Booklet Section 22</a>
+            <a href="#step-3">3. Alcohols, Isomers &amp; Worked Examples</a>
+            <a href="#step-4">4. Interactive Mass Spectrum Workbench</a>
+            <a href="#step-5">5. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 &middot; Generating a Molecular Fingerprint (S3.2.8)</p>
+        <h2>How Electron Impact Produces M<sup>+&bull;</sup>, Base Peaks &amp; [M+1]<sup>+</sup></h2>
+
+        <div class="prose">
+          <p>Inside an electron-impact mass spectrometer, vaporised organic molecules are bombarded with a beam of <strong>high-speed electrons</strong>. A high-energy electron knocks one electron off a neutral molecule to form a positively charged <strong>molecular ion</strong> (a radical cation, M<sup>+&bull;</sup>):</p>
+        </div>
+
+        <div class="formula hl">
+          M(g) + e<sup>&minus;</sup> &rarr; M<sup>+&bull;</sup>(g) + 2e<sup>&minus;</sup>
+          <span class="formula-sub">Only positively charged ions are accelerated, deflected, and detected. Neutral molecules and neutral free radicals are not detected.</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card top-purple">
+            <h3>Molecular Ion Peak (M<sup>+&bull;</sup>)</h3>
+            <p>The peak at the <strong>highest significant <em>m/z</em> value</strong> (ignoring tiny isotope peaks) is the molecular ion peak, M<sup>+&bull;</sup>. Because the ion carries a +1 charge (<em>z</em> = 1), its <em>m/z</em> value equals the <strong>relative molecular mass (<em>M</em><sub>r</sub>)</strong> of the compound.</p>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Base Peak (100%)</h3>
+            <p>The <strong>tallest peak</strong> in the spectrum is assigned a relative abundance of <strong>100%</strong> and is called the <strong>base peak</strong>. It represents the <strong>most stable and most abundant fragment ion</strong> formed during ionisation (it is often NOT the molecular ion).</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>The [M+1]<sup>+</sup> Peak (<sup>13</sup>C)</h3>
+            <p>A small peak 1 mass unit above M<sup>+&bull;</sup> arises from the ~1.1% natural abundance of the <strong>carbon-13 (<sup>13</sup>C)</strong> isotope. The more carbon atoms in a molecule, the taller its [M+1]<sup>+</sup> peak: for example, <strong>hexane</strong> (C<sub>6</sub>H<sub>14</sub>) shows a noticeably larger [M+1]<sup>+</sup> peak relative to M<sup>+&bull;</sup> than <strong>ethane</strong> (C<sub>2</sub>H<sub>6</sub>).</p>
+          </div>
+        </div>
+
+        <details class="reveal hl" open>
+          <summary>Worked Example 1: Using M<sup>+&bull;</sup> to Distinguish Propanal and Butanal</summary>
+          <div class="reveal-body">
+            <p><strong>Question:</strong> A mass spectrum of an unknown aldehyde displays its molecular ion peak at <em>m/z</em> = 58. Determine whether the spectrum belongs to <strong>propanal</strong> or <strong>butanal</strong>.</p>
+            <div class="eq-block">Propanal: CH<sub>3</sub>CH<sub>2</sub>CHO  &rarr;  M<sub>r</sub> = (3 &times; 12) + (6 &times; 1) + 16 = 58<br>Butanal:  CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO  &rarr;  M<sub>r</sub> = (4 &times; 12) + (8 &times; 1) + 16 = 72</div>
+            <p><strong>Answer:</strong> The spectrum belongs to <strong>propanal</strong>, because its molecular ion [CH<sub>3</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup> has <em>m/z</em> = 58 (whereas [CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup> would appear at <em>m/z</em> = 72).</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 &middot; Reading Fragment Ions &amp; Neutral Losses</p>
+        <h2>Fragmentation Mechanism &amp; Data Booklet Section 22</h2>
+
+        <div class="prose">
+          <p>Different compounds (especially structural isomers) can share the exact same <em>M</em><sub>r</sub> and therefore the same M<sup>+&bull;</sup> peak. To identify the exact structure, we analyse how the unstable molecular ion <strong>fragments</strong> by breaking covalent bonds into a <strong>positively charged fragment ion (detected)</strong> and a <strong>neutral free radical (NOT detected)</strong>:</p>
+        </div>
+
+        <div class="formula hl">
+          M<sup>+&bull;</sup> &rarr; X<sup>+</sup> (detected at m/z) + Y<sup>&bull;</sup> (neutral radical, NOT detected)
+          <span class="formula-sub">Always inspect BOTH the direct fragment m/z (X<sup>+</sup>) AND the mass lost (M<sub>r</sub> &minus; m/z = mass of Y<sup>&bull;</sup> or neutral molecule lost).</span>
+        </div>
+
+        <div class="callout warn">
+          <strong>2025 IB Chemistry Data Booklet Reference:</strong> Mass spectral fragments are listed in <strong>Section 22</strong> of the 2025 IB Chemistry Data Booklet. Always quote the positive charge on any detected fragment ion (for example, write <strong>CH<sub>3</sub><sup>+</sup></strong> or <strong>[CH<sub>3</sub>CO]<sup>+</sup></strong>, never neutral CH<sub>3</sub>).
+        </div>
+
+        <div class="table-wrap hl-table">
+          <table>
+            <thead>
+              <tr>
+                <th class="num"><em>m/z</em> or Mass Lost</th>
+                <th>Fragment Ion Detected (or Neutral Lost)</th>
+                <th>Typical Structural Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num"><strong>15</strong></td>
+                <td><strong>CH<sub>3</sub><sup>+</sup></strong> (or loss of &bull;CH<sub>3</sub>)</td>
+                <td>Methyl group at end of a chain or branch</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>17</strong></td>
+                <td><strong>OH<sup>+</sup></strong> (or loss of &bull;OH)</td>
+                <td>Alcohols (&minus;OH) and carboxylic acids (&minus;COOH)</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>18</strong></td>
+                <td>Loss of neutral <strong>H<sub>2</sub>O</strong> ([M &minus; 18]<sup>+</sup>)</td>
+                <td>Dehydration of alcohols inside the mass spectrometer</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>28</strong></td>
+                <td><strong>CO<sup>+</sup></strong> or <strong>C<sub>2</sub>H<sub>4</sub><sup>+</sup></strong> (or loss of CO / C<sub>2</sub>H<sub>4</sub>)</td>
+                <td>Carbonyl compounds, esters, or ethene loss from alkyl chains</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>29</strong></td>
+                <td><strong>C<sub>2</sub>H<sub>5</sub><sup>+</sup></strong> or <strong>CHO<sup>+</sup></strong></td>
+                <td>Ethyl group (&minus;CH<sub>2</sub>CH<sub>3</sub>) or aldehyde group (&minus;CHO)</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>31</strong></td>
+                <td><strong>CH<sub>3</sub>O<sup>+</sup></strong> or <strong>CH<sub>2</sub>OH<sup>+</sup></strong></td>
+                <td>Primary alcohols (&minus;CH<sub>2</sub>OH) and methyl ethers/esters (&minus;OCH<sub>3</sub>)</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>43</strong></td>
+                <td><strong>C<sub>3</sub>H<sub>7</sub><sup>+</sup></strong> or <strong>CH<sub>3</sub>CO<sup>+</sup></strong></td>
+                <td>Propyl/isopropyl group, or acylium ion from methyl ketones &amp; ethanoates</td>
+              </tr>
+              <tr>
+                <td class="num"><strong>44</strong></td>
+                <td>Loss of neutral <strong>CO<sub>2</sub></strong> ([M &minus; 44]<sup>+</sup>)</td>
+                <td>Carboxylic acids and esters losing CO<sub>2</sub></td>
+              </tr>
+              <tr>
+                <td class="num"><strong>45</strong></td>
+                <td><strong>COOH<sup>+</sup></strong> or <strong>C<sub>2</sub>H<sub>5</sub>O<sup>+</sup></strong> / <strong>CH<sub>3</sub>CH(OH)<sup>+</sup></strong></td>
+                <td>Carboxylic acids (&minus;COOH) or secondary/ethyl alcohols</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Homologous Alkane Fragment Ladder (C&ndash;C Bond Cleavage)</h3>
+          <p>Simple alkanes fragment by cleaving C&ndash;C single bonds along the chain, producing a characteristic ladder of carbocations separated by <strong>14 mass units</strong> (one &minus;CH<sub>2</sub>&minus; unit per step):</p>
+          <div class="table-wrap" style="margin:6px 0 0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Alkane Fragment Cation</th>
+                  <th class="num">CH<sub>3</sub><sup>+</sup></th>
+                  <th class="num">C<sub>2</sub>H<sub>5</sub><sup>+</sup></th>
+                  <th class="num">C<sub>3</sub>H<sub>7</sub><sup>+</sup></th>
+                  <th class="num">C<sub>4</sub>H<sub>9</sub><sup>+</sup></th>
+                  <th class="num">C<sub>5</sub>H<sub>11</sub><sup>+</sup></th>
+                  <th class="num">C<sub>6</sub>H<sub>13</sub><sup>+</sup></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><em>m/z</em> value</strong></td>
+                  <td class="num">15</td>
+                  <td class="num">29</td>
+                  <td class="num">43</td>
+                  <td class="num">57</td>
+                  <td class="num">71</td>
+                  <td class="num">85</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 &middot; Applying MS to Alcohols &amp; Structural Isomers</p>
+        <h2>Alcohol Fragmentation &amp; Distinguishing Isomers</h2>
+
+        <div class="card top-purple">
+          <h3>Four Fragmentation Pathways of Propan-1-ol (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH, <em>M</em><sub>r</sub> = 60)</h3>
+          <p>Alcohols show two hallmark features in mass spectrometry: <strong>dehydration (loss of H<sub>2</sub>O, giving [M &minus; 18]<sup>+</sup>)</strong> and cleavage next to the C&ndash;OH bond (for primary alcohols, giving a strong <strong>CH<sub>2</sub>OH<sup>+</sup> peak at <em>m/z</em> = 31</strong>). Propan-1-ol fragments in four main ways:</p>
+          <div class="grid-2" style="margin-top:4px">
+            <div class="kv">
+              <span>1. Loss of H&bull; (M &minus; 1)</span>
+              <strong>[C<sub>3</sub>H<sub>7</sub>O]<sup>+</sup> at <em>m/z</em> = 59</strong>
+            </div>
+            <div class="kv">
+              <span>2. Loss of H<sub>2</sub>O (M &minus; 18, dehydration)</span>
+              <strong>[C<sub>3</sub>H<sub>6</sub>]<sup>+&bull;</sup> at <em>m/z</em> = 42</strong>
+            </div>
+            <div class="kv">
+              <span>3. Loss of &bull;C<sub>2</sub>H<sub>5</sub> (M &minus; 29)</span>
+              <strong>[CH<sub>2</sub>OH]<sup>+</sup> at <em>m/z</em> = 31 (base peak)</strong>
+            </div>
+            <div class="kv">
+              <span>4. Loss of &bull;CH<sub>2</sub>OH (M &minus; 31)</span>
+              <strong>[C<sub>2</sub>H<sub>5</sub>]<sup>+</sup> at <em>m/z</em> = 29</strong>
+            </div>
+          </div>
+        </div>
+
+        <details class="reveal hl" open>
+          <summary>Worked Example 2: Which Alcohol Does NOT Give a Peak at m/z = 43?</summary>
+          <div class="reveal-body">
+            <p><strong>Question:</strong> Which alcohol is NOT likely to produce a fragment ion at <em>m/z</em> = 43 in its mass spectrum?</p>
+            <ul>
+              <li><strong>A:</strong> (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH (2-methylpropan-1-ol)</li>
+              <li><strong>B:</strong> CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> (pentan-2-ol)</li>
+              <li><strong>C:</strong> CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH (butan-1-ol)</li>
+              <li><strong>D:</strong> CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub> (butan-2-ol)</li>
+            </ul>
+            <p><strong>Solution:</strong> A peak at <em>m/z</em> = 43 in an alcohol arises from a propyl carbocation: either <strong>[CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>]<sup>+</sup></strong> or <strong>[(CH<sub>3</sub>)<sub>2</sub>CH]<sup>+</sup></strong>. Options A, B, and C each contain a continuous C<sub>3</sub>H<sub>7</sub> unit bonded to the C&ndash;OH carbon, so a single C&ndash;C bond cleavage yields <em>m/z</em> = 43. <strong>Option D (butan-2-ol)</strong> has &minus;OH on C2 flanked by an ethyl group (29) and a methyl group (15), so it does not contain an intact C<sub>3</sub>H<sub>7</sub> unit and is not likely to form <em>m/z</em> = 43 (instead, it cleaves to give <em>m/z</em> = 59 and <em>m/z</em> = 45).</p>
+          </div>
+        </details>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Isomer Pair A: Propanal vs Propanone (<em>M</em><sub>r</sub> = 58)</h3>
+            <p>Both compounds have formula C<sub>3</sub>H<sub>6</sub>O and M<sup>+&bull;</sup> at <em>m/z</em> = 58, but their cleavage next to C=O is completely different:</p>
+            <ul>
+              <li><strong>Propanal (CH<sub>3</sub>CH<sub>2</sub>CHO):</strong> Strong base peak at <strong><em>m/z</em> = 29</strong> (both C<sub>2</sub>H<sub>5</sub><sup>+</sup> and CHO<sup>+</sup>) plus <em>m/z</em> = 57 ([M &minus; H]<sup>+</sup>). No peak at 43.</li>
+              <li><strong>Propanone (CH<sub>3</sub>COCH<sub>3</sub>):</strong> Strong base peak at <strong><em>m/z</em> = 43</strong> (CH<sub>3</sub>CO<sup>+</sup>, loss of 15 &bull;CH<sub>3</sub>) plus <em>m/z</em> = 15 (CH<sub>3</sub><sup>+</sup>). No peak at 29.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Isomer Pair B: Pentan-2-one vs Pentan-3-one (<em>M</em><sub>r</sub> = 86)</h3>
+            <p>Both ketones have formula C<sub>5</sub>H<sub>10</sub>O and M<sup>+&bull;</sup> at <em>m/z</em> = 86, distinguished by cleavage on either side of C=O:</p>
+            <ul>
+              <li><strong>Pentan-2-one (CH<sub>3</sub>COCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>):</strong> Cleavage gives <strong><em>m/z</em> = 43</strong> (CH<sub>3</sub>CO<sup>+</sup> and C<sub>3</sub>H<sub>7</sub><sup>+</sup>) and <strong><em>m/z</em> = 71</strong> ([M &minus; 15]<sup>+</sup>, loss of &bull;CH<sub>3</sub>).</li>
+              <li><strong>Pentan-3-one (CH<sub>3</sub>CH<sub>2</sub>COCH<sub>2</sub>CH<sub>3</sub>):</strong> Symmetrical cleavage gives <strong><em>m/z</em> = 57</strong> (CH<sub>3</sub>CH<sub>2</sub>CO<sup>+</sup>, loss of 29 &bull;C<sub>2</sub>H<sub>5</sub>) and <strong><em>m/z</em> = 29</strong> (C<sub>2</sub>H<sub>5</sub><sup>+</sup>), with no peak at 43 or 71.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 &middot; Interactive Mass Spectrum Analyser</p>
+        <h2>Mass Spectrum Fragmentation Workbench</h2>
+        <p>Select one of the four organic compounds below, then click any vertical stick peak on the spectrum (or any <em>m/z</em> chip below the graph) to inspect the molecular ion, base peak, detected fragment cation, neutral radical lost, and <strong>Data Booklet Section 22</strong> assignment.</p>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Workbench &middot; S3.2.8</span>
+              <h3>Clickable Organic Mass Spectrum Inspector</h3>
+            </div>
+            <span class="badge hl">Data Booklet Section 22</span>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="row-label">Compound:</span>
+            <div class="btn-row" role="group" aria-label="Choose compound spectrum" id="ms-btns">
+              <button class="btn hl-btn active" type="button" data-ms="propanal" aria-pressed="true">Propanal (M<sub>r</sub> = 58)</button>
+              <button class="btn hl-btn" type="button" data-ms="propanone" aria-pressed="false">Propanone (M<sub>r</sub> = 58)</button>
+              <button class="btn hl-btn" type="button" data-ms="ethanol" aria-pressed="false">Ethanol (M<sub>r</sub> = 46)</button>
+              <button class="btn hl-btn" type="button" data-ms="ethanoic" aria-pressed="false">Ethanoic acid (M<sub>r</sub> = 60)</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="ms-svg" viewBox="0 0 860 315" role="group" aria-label="Interactive mass spectrum with clickable m/z peaks" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="row-label">Select Peak:</span>
+            <div class="btn-row" id="peak-chips"></div>
+          </div>
+
+          <div class="ro-grid">
+            <div class="ro-card"><span class="ro-k">Selected Peak</span><span class="ro-v" id="ro-mz">m/z = 29 (100% · Base Peak)</span></div>
+            <div class="ro-card"><span class="ro-k">Fragment Cation Detected</span><span class="ro-v" id="ro-ion">C<sub>2</sub>H<sub>5</sub><sup>+</sup> / CHO<sup>+</sup></span></div>
+            <div class="ro-card"><span class="ro-k">Mass &amp; Radical Lost</span><span class="ro-v" id="ro-loss">29 (&bull;CHO or &bull;C<sub>2</sub>H<sub>5</sub>)</span></div>
+            <div class="ro-card"><span class="ro-k">Data Booklet §22 Role</span><span class="ro-v" id="ro-role">Confirms ethyl + aldehyde</span></div>
+          </div>
+
+          <div id="ms-note" class="callout hl-note" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 &middot; Check Your Understanding</p>
+        <h2>H3 Quick Check (8 Questions)</h2>
+        <div id="qc-h3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h3-mass-spectrometry-hl.html");
+
+    const SPECTRA = {
+      propanal: {
+        name: "Propanal",
+        formula: "CH₃CH₂CHO",
+        mr: 58,
+        maxX: 65,
+        defaultPeak: 29,
+        peaks: [
+          { mz: 15, rel: 14, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "43 (&bull;CH<sub>2</sub>CHO)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Cleavage of the terminal C&ndash;C bond releases a methyl cation (Data Booklet Section 22: 15 = CH<sub>3</sub><sup>+</sup>)." },
+          { mz: 28, rel: 68, kind: "frag", ion: "CO<sup>+</sup> / C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>", loss: "30 (C<sub>2</sub>H<sub>6</sub> or CH<sub>2</sub>O)", role: "Section 22: CO<sup>+</sup> or C<sub>2</sub>H<sub>4</sub><sup>+</sup>", note: "<strong>m/z = 28:</strong> Characteristic carbonyl/ethene fragment (Data Booklet Section 22: 28 = CO<sup>+</sup> or C<sub>2</sub>H<sub>4</sub><sup>+</sup>)." },
+          { mz: 29, rel: 100, kind: "base", ion: "C<sub>2</sub>H<sub>5</sub><sup>+</sup> and CHO<sup>+</sup>", loss: "29 (&bull;CHO or &bull;C<sub>2</sub>H<sub>5</sub>)", role: "Base peak &middot; distinguishes from propanone", note: "<strong>Base peak at m/z = 29 (100%):</strong> Cleaving the bond between CH<sub>3</sub>CH<sub>2</sub>&minus; and &minus;CHO produces both C<sub>2</sub>H<sub>5</sub><sup>+</sup> and CHO<sup>+</sup> (both <em>m/z</em> = 29 in Data Booklet Section 22). Propanone has NO peak at 29." },
+          { mz: 57, rel: 24, kind: "frag", ion: "[CH<sub>3</sub>CH<sub>2</sub>CO]<sup>+</sup>", loss: "1 (&bull;H)", role: "[M &minus; 1]<sup>+</sup> &middot; aldehyde H loss", note: "<strong>m/z = 57 ([M &minus; 1]<sup>+</sup>):</strong> Aldehydes readily lose the hydrogen radical (&bull;H) attached to the carbonyl carbon, forming the acylium ion [CH<sub>3</sub>CH<sub>2</sub>CO]<sup>+</sup>." },
+          { mz: 58, rel: 52, kind: "mol", ion: "[CH<sub>3</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 58)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 58:</strong> Gives the relative molecular mass <em>M</em><sub>r</sub> = 58. Matches both propanal and propanone, so fragmentation (<em>m/z</em> = 29 vs 43) is required to distinguish them." },
+          { mz: 59, rel: 2, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>C<sub>2</sub>H<sub>6</sub>O]<sup>+&bull;</sup>", loss: "Isotope peak", role: "[M+1]<sup>+</sup> peak (~3.3% of M<sup>+&bull;</sup>)", note: "<strong>[M+1]<sup>+</sup> peak at m/z = 59:</strong> Caused by propanal molecules containing one <sup>13</sup>C atom (3 carbons &times; 1.1% &approx; 3.3% of the M<sup>+&bull;</sup> peak height)." }
+        ]
+      },
+      propanone: {
+        name: "Propanone",
+        formula: "CH₃COCH₃",
+        mr: 58,
+        maxX: 65,
+        defaultPeak: 43,
+        peaks: [
+          { mz: 15, rel: 32, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "43 (&bull;COCH<sub>3</sub>)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Breaking either C&ndash;C bond next to the carbonyl produces a methyl cation while the neutral &bull;COCH<sub>3</sub> radical goes undetected." },
+          { mz: 43, rel: 100, kind: "base", ion: "[CH<sub>3</sub>CO]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", role: "Base peak &middot; confirms methyl ketone", note: "<strong>Base peak at m/z = 43 (100%):</strong> Loss of a neutral methyl radical (&bull;CH<sub>3</sub>, mass 15) gives the highly stable acylium cation [CH<sub>3</sub>CO]<sup>+</sup> (Data Booklet Section 22). Propanal cannot form <em>m/z</em> = 43." },
+          { mz: 58, rel: 38, kind: "mol", ion: "[CH<sub>3</sub>COCH<sub>3</sub>]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 58)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 58:</strong> Confirms <em>M</em><sub>r</sub> = 58. The absence of <em>m/z</em> = 29 and dominance of <em>m/z</em> = 43 proves the isomer is propanone rather than propanal." },
+          { mz: 59, rel: 1.5, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>C<sub>2</sub>H<sub>6</sub>O]<sup>+&bull;</sup>", loss: "Isotope peak", role: "[M+1]<sup>+</sup> peak (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> peak at m/z = 59:</strong> Tiny isotope peak from the 1.1% natural abundance of <sup>13</sup>C across three carbon atoms." }
+        ]
+      },
+      ethanol: {
+        name: "Ethanol",
+        formula: "CH₃CH₂OH",
+        mr: 46,
+        maxX: 55,
+        defaultPeak: 31,
+        peaks: [
+          { mz: 15, rel: 12, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "31 (&bull;CH<sub>2</sub>OH)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> C&ndash;C bond cleavage leaves the positive charge on the methyl fragment while neutral &bull;CH<sub>2</sub>OH is lost." },
+          { mz: 28, rel: 18, kind: "frag", ion: "C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>", loss: "18 (H<sub>2</sub>O dehydration)", role: "[M &minus; 18]<sup>+</sup> &middot; alcohol dehydration", note: "<strong>m/z = 28 ([M &minus; 18]<sup>+</sup>):</strong> Alcohols frequently dehydrate inside the mass spectrometer, losing a neutral H<sub>2</sub>O molecule (mass 18) to leave C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>." },
+          { mz: 29, rel: 24, kind: "frag", ion: "C<sub>2</sub>H<sub>5</sub><sup>+</sup>", loss: "17 (&bull;OH)", role: "Section 22: ethyl cation (loss of 17)", note: "<strong>m/z = 29 (C<sub>2</sub>H<sub>5</sub><sup>+</sup>):</strong> Breaking the C&ndash;O bond loses a neutral &bull;OH radical (mass 17, Data Booklet Section 22) and leaves the ethyl cation." },
+          { mz: 31, rel: 100, kind: "base", ion: "[CH<sub>2</sub>OH]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", role: "Base peak &middot; primary alcohol marker", note: "<strong>Base peak at m/z = 31 (100%):</strong> Cleaving the C&ndash;C bond loses a methyl radical (&bull;CH<sub>3</sub>, mass 15) and produces the resonance-stabilised [CH<sub>2</sub>OH]<sup>+</sup> ion, a hallmark of primary alcohols in Data Booklet Section 22." },
+          { mz: 45, rel: 42, kind: "frag", ion: "[CH<sub>3</sub>CHOH]<sup>+</sup>", loss: "1 (&bull;H)", role: "[M &minus; 1]<sup>+</sup> &middot; &alpha;-H loss", note: "<strong>m/z = 45 ([M &minus; 1]<sup>+</sup>):</strong> Loss of an &alpha;-hydrogen radical (&bull;H) produces the stable [CH<sub>3</sub>CHOH]<sup>+</sup> cation." },
+          { mz: 46, rel: 20, kind: "mol", ion: "[CH<sub>3</sub>CH<sub>2</sub>OH]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 46)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 46:</strong> Gives <em>M</em><sub>r</sub> = 46. Alcohol molecular ions are often modest in height because they fragment easily to <em>m/z</em> = 31 and <em>m/z</em> = 45." }
+        ]
+      },
+      ethanoic: {
+        name: "Ethanoic acid",
+        formula: "CH₃COOH",
+        mr: 60,
+        maxX: 68,
+        defaultPeak: 43,
+        peaks: [
+          { mz: 15, rel: 26, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "45 (&bull;COOH)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Breaking the C&ndash;C bond with the positive charge on the methyl group loses a neutral &bull;COOH radical (mass 45)." },
+          { mz: 43, rel: 100, kind: "base", ion: "[CH<sub>3</sub>CO]<sup>+</sup>", loss: "17 (&bull;OH)", role: "Base peak &middot; M &minus; 17 (&bull;OH loss)", note: "<strong>Base peak at m/z = 43 (100%):</strong> Cleaving the C&ndash;OH bond loses a neutral &bull;OH radical (mass 17) and forms the very stable acylium ion [CH<sub>3</sub>CO]<sup>+</sup> (Data Booklet Section 22)." },
+          { mz: 45, rel: 88, kind: "frag", ion: "[COOH]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", role: "Section 22: carboxyl cation (M &minus; 15)", note: "<strong>Strong peak at m/z = 45 ([COOH]<sup>+</sup>):</strong> Cleaving the C&ndash;C bond loses a neutral &bull;CH<sub>3</sub> radical (mass 15) and detects [COOH]<sup>+</sup>, directly confirming a carboxylic acid group (Data Booklet Section 22)." },
+          { mz: 60, rel: 64, kind: "mol", ion: "[CH<sub>3</sub>COOH]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 60)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 60:</strong> Gives <em>M</em><sub>r</sub> = 60. Unlike propan-1-ol (also <em>M</em><sub>r</sub> = 60, base peak 31), ethanoic acid is immediately identified by strong peaks at <em>m/z</em> = 43 and <em>m/z</em> = 45." },
+          { mz: 61, rel: 1.5, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>CH<sub>4</sub>O<sub>2</sub>]<sup>+&bull;</sup>", loss: "Isotope peak", role: "[M+1]<sup>+</sup> peak (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> peak at m/z = 61:</strong> Small isotope peak due to ~2.2% probability that one of the two carbon atoms is <sup>13</sup>C." }
+        ]
+      }
+    };
+
+    let curMS = "propanal";
+    let curMZ = 29;
+
+    function peakColor(kind) {
+      if (kind === "mol") return "#643899";
+      if (kind === "base") return "#C02626";
+      if (kind === "iso") return "#64748B";
+      return "#1F5A96";
+    }
+
+    function renderMS(restoreFocus) {
+      const sp = SPECTRA[curMS];
+      const svg = byId("ms-svg");
+      const W = 860, H = 315, padL = 66, padR = 32, padT = 54, padB = 52;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      function xPos(mz) { return padL + (mz / sp.maxX) * plotW; }
+      function yPos(rel) { return padT + ((100 - rel) / 100) * plotH; }
+
+      let out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#FAFBFD"/>';
+      out += '<text x="' + padL + '" y="24" font-size="14" font-weight="700" fill="#643899">' + sp.name + '  (' + sp.formula + ', Mᵣ = ' + sp.mr + ')</text>';
+
+      // Legend
+      out += '<rect x="430" y="13" width="11" height="11" rx="2" fill="#C02626"/><text x="445" y="22.5" font-size="11" font-weight="600" fill="#B91C1C">Base (100%)</text>';
+      out += '<rect x="528" y="13" width="11" height="11" rx="2" fill="#643899"/><text x="543" y="22.5" font-size="11" font-weight="600" fill="#643899">Molecular M⁺•</text>';
+      out += '<rect x="640" y="13" width="11" height="11" rx="2" fill="#1F5A96"/><text x="655" y="22.5" font-size="11" font-weight="600" fill="#1F5A96">Fragment</text>';
+      out += '<rect x="722" y="13" width="11" height="11" rx="2" fill="#64748B"/><text x="737" y="22.5" font-size="11" font-weight="600" fill="#475569">[M+1]⁺ isotope</text>';
+
+      // Horizontal gridlines
+      [0, 25, 50, 75, 100].forEach(function (v) {
+        const gy = yPos(v);
+        out += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#E2E8F0" stroke-width="1"/>';
+        out += '<text x="' + (padL - 10) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" fill="#5A6573">' + v + '%</text>';
+      });
+
+      // X ticks every 10 m/z
+      for (let m = 0; m <= sp.maxX; m += 10) {
+        const gx = xPos(m);
+        out += '<line x1="' + gx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + gx.toFixed(1) + '" y2="' + (H - padB + 6) + '" stroke="#5A6573" stroke-width="1.4"/>';
+        out += '<text x="' + gx.toFixed(1) + '" y="' + (H - padB + 21) + '" text-anchor="middle" font-size="11.5" fill="#5A6573">' + m + '</text>';
+      }
+
+      // Axes
+      out += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="#5A6573" stroke-width="1.8"/>';
+      out += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#5A6573" stroke-width="1.8"/>';
+      out += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3A5F">Mass-to-charge ratio (m/z)</text>';
+      out += '<text x="18" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3A5F" transform="rotate(-90 18 ' + (padT + plotH / 2) + ')">Relative abundance (%)</text>';
+
+      // Draw peaks
+      const placedLabels = [];
+      sp.peaks.forEach(function (pk) {
+        const px = xPos(pk.mz);
+        const py = yPos(pk.rel);
+        const sel = pk.mz === curMZ;
+        const col = peakColor(pk.kind);
+        const barW = sel ? 9 : 6;
+        out += '<g class="ms-bar" data-mz="' + pk.mz + '" tabindex="0" role="button" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="m/z ' + pk.mz + ', relative abundance ' + pk.rel + ' percent" style="cursor:pointer">';
+        // Wide invisible hit area
+        out += '<rect x="' + (px - 14).toFixed(1) + '" y="' + padT + '" width="28" height="' + plotH + '" fill="transparent"/>';
+        if (sel) {
+          out += '<rect x="' + (px - 10).toFixed(1) + '" y="' + (py - 6).toFixed(1) + '" width="20" height="' + (H - padB - py + 6).toFixed(1) + '" rx="4" fill="' + col + '" opacity="0.15"/>';
+        }
+        out += '<rect x="' + (px - barW / 2).toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + barW + '" height="' + Math.max(4, H - padB - py).toFixed(1) + '" rx="2" fill="' + col + '"/>';
+        let lblX = px;
+        let lblY = py - 8;
+        const isWide = pk.kind === "mol" || pk.kind === "base";
+        placedLabels.forEach(function (prev) {
+          const dx = Math.abs(lblX - prev.x);
+          const dy = Math.abs(lblY - prev.y);
+          if (dx < 38 && dy < 18) {
+            if (lblY >= prev.y) {
+              lblX += 10;
+            } else {
+              lblY -= 12;
+            }
+          } else if (prev.isWide && dx < 38 && dy < 28) {
+            lblX += 8;
+          }
+        });
+        placedLabels.push({ x: lblX, y: lblY, isWide: isWide });
+        const tag = pk.kind === "mol" ? (pk.mz + " (M⁺•)") : (pk.kind === "base" ? (pk.mz + " (base)") : String(pk.mz));
+        out += '<text x="' + lblX.toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" font-size="' + (sel ? 12.5 : 11) + '" font-weight="700" fill="' + col + '">' + tag + '</text>';
+        out += '</g>';
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".ms-bar").forEach(function (g) {
+        g.addEventListener("click", function () { curMZ = Number(g.dataset.mz); renderMS(false); });
+        g.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); curMZ = Number(g.dataset.mz); renderMS(true); }
+        });
+      });
+      if (restoreFocus) {
+        const elF = svg.querySelector('.ms-bar[data-mz="' + curMZ + '"]');
+        if (elF) elF.focus();
+      }
+
+      // Peak quick chips
+      const chipHost = byId("peak-chips");
+      chipHost.innerHTML = "";
+      sp.peaks.forEach(function (pk) {
+        const b = el("button", "chip-btn", "m/z " + pk.mz + (pk.kind === "mol" ? " (M⁺•)" : (pk.kind === "base" ? " (Base)" : "")));
+        b.type = "button";
+        b.setAttribute("aria-pressed", pk.mz === curMZ ? "true" : "false");
+        if (pk.mz === curMZ) {
+          b.style.background = "#643899";
+          b.style.color = "#FFFFFF";
+          b.style.borderColor = "#643899";
+        }
+        b.addEventListener("click", function () { curMZ = pk.mz; renderMS(false); });
+        chipHost.appendChild(b);
+      });
+
+      const chosen = sp.peaks.find(function (p) { return p.mz === curMZ; }) || sp.peaks[0];
+      const badgeTxt = chosen.kind === "base" ? " · Base Peak" : (chosen.kind === "mol" ? " · Molecular Ion" : "");
+      byId("ro-mz").textContent = "m/z = " + chosen.mz + " (" + chosen.rel + "%" + badgeTxt + ")";
+      byId("ro-ion").innerHTML = chosen.ion;
+      byId("ro-loss").innerHTML = chosen.loss;
+      byId("ro-role").innerHTML = chosen.role;
+      byId("ms-note").innerHTML = chosen.note;
+    }
+
+    document.querySelectorAll("#ms-btns [data-ms]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        curMS = btn.dataset.ms;
+        curMZ = SPECTRA[curMS].defaultPeak;
+        document.querySelectorAll("#ms-btns [data-ms]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        renderMS(false);
+      });
+    });
+
+    renderMS(false);
+
+    quickCheck(byId("qc-h3"), [
+      {
+        q: "What information does the molecular ion peak (M<sup>+&bull;</sup>) directly provide in the mass spectrum of an organic compound?",
+        o: [
+          "The number of double bonds in the molecule.",
+          "The most stable fragment ion formed during cleavage.",
+          "The exact boiling point of the compound.",
+          "The relative molecular mass (M<sub>r</sub>) of the compound."
+        ],
+        a: 3,
+        e: "The M<sup>+&bull;</sup> ion has lost only a single electron (negligible mass) and carries a +1 charge, so its m/z value equals the relative molecular mass M<sub>r</sub>."
+      },
+      {
+        q: "In a mass spectrum, what does the base peak represent?",
+        o: [
+          "Always the peak with the highest m/z value.",
+          "The tallest peak (100% relative abundance), corresponding to the most stable and abundant fragment ion.",
+          "The peak caused by neutral free radicals hitting the detector.",
+          "The isotope peak at [M+1]<sup>+</sup> caused by carbon-13."
+        ],
+        a: 1,
+        e: "The base peak is defined as the most intense peak in the spectrum (set to 100% relative abundance) and represents the most stable/abundant ion detected."
+      },
+      {
+        q: "When a molecular ion M<sup>+&bull;</sup> breaks into a fragment cation X<sup>+</sup> and a free radical Y<sup>&bull;</sup>, what is detected by the mass spectrometer?",
+        o: [
+          "Both X<sup>+</sup> and Y<sup>&bull;</sup> are accelerated equally and reach the detector.",
+          "Only the neutral free radical Y<sup>&bull;</sup> is deflected toward the detector.",
+          "Only the cation X<sup>+</sup> is accelerated and detected; neutral Y<sup>&bull;</sup> is not.",
+          "Neither species is detected until an extra electron neutralises X<sup>+</sup>."
+        ],
+        a: 2,
+        e: "Electric and magnetic fields only accelerate and deflect charged ions; neutral free radicals and neutral molecules are pumped out and never reach the detector."
+      },
+      {
+        q: "Why does hexane (C<sub>6</sub>H<sub>14</sub>) show a noticeably taller [M+1]<sup>+</sup> peak relative to M<sup>+&bull;</sup> than ethane (C<sub>2</sub>H<sub>6</sub>)?",
+        o: [
+          "Hexane has more carbon atoms, so each molecule is more likely to contain a <sup>13</sup>C atom.",
+          "Hexane has stronger London dispersion forces, producing a larger [M+1]<sup>+</sup> cluster.",
+          "Hexane has a higher boiling point, so more molecules survive without fragmenting.",
+          "Hexane contains more hydrogen atoms, increasing the natural abundance of <sup>13</sup>C per atom."
+        ],
+        a: 0,
+        e: "Each carbon atom has ~1.1% natural abundance of <sup>13</sup>C, so a molecule with 6 carbons has roughly three times the [M+1]<sup>+</sup>/M<sup>+&bull;</sup> ratio of a molecule with 2 carbons."
+      },
+      {
+        q: "An unknown compound has M<sup>+&bull;</sup> at m/z = 58, a strong base peak at m/z = 43, a peak at m/z = 15, and NO peak at m/z = 29. Using 2025 IB Data Booklet Section 22, which compound is it?",
+        o: [
+          "Propanal (CH<sub>3</sub>CH<sub>2</sub>CHO)",
+          "Propanone (CH<sub>3</sub>COCH<sub>3</sub>)",
+          "Butanal (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO)",
+          "Ethanoic acid (CH<sub>3</sub>COOH)"
+        ],
+        a: 1,
+        e: "M<sub>r</sub> = 58 narrows it to propanal or propanone. Loss of &bull;CH<sub>3</sub> (15) to give [CH<sub>3</sub>CO]<sup>+</sup> (43) with no peak at 29 confirms propanone."
+      },
+      {
+        q: "Which peak in the mass spectrum of propan-1-ol (M<sub>r</sub> = 60) corresponds to dehydration (loss of a neutral H<sub>2</sub>O molecule)?",
+        o: [
+          "m/z = 59",
+          "m/z = 31",
+          "m/z = 42",
+          "m/z = 29"
+        ],
+        a: 2,
+        e: "Dehydration removes H<sub>2</sub>O (mass 18): [M &minus; 18]<sup>+</sup> = 60 &minus; 18 = 42 ([C<sub>3</sub>H<sub>6</sub>]<sup>+&bull;</sup>)."
+      },
+      {
+        q: "Which alcohol is NOT likely to produce a fragment ion at m/z = 43 in its mass spectrum?",
+        o: [
+          "Butan-2-ol, CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>",
+          "Butan-1-ol, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH",
+          "2-Methylpropan-1-ol, (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH",
+          "Pentan-2-ol, CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>"
+        ],
+        a: 0,
+        e: "A peak at m/z = 43 requires an intact C<sub>3</sub>H<sub>7</sub><sup>+</sup> fragment (propyl or isopropyl). Butan-2-ol has &minus;OH on C2 between methyl and ethyl groups, so single cleavage gives 59 or 45 rather than 43."
+      },
+      {
+        q: "Which pair of fragment peaks in 2025 IB Data Booklet Section 22 distinguishes ethanoic acid (M<sub>r</sub> = 60) from propan-1-ol (M<sub>r</sub> = 60)?",
+        o: [
+          "Ethanoic acid gives a strong peak at m/z = 31, whereas propan-1-ol gives strong peaks at m/z = 43 and 45.",
+          "Ethanoic acid gives a strong peak at m/z = 29 ([CHO]<sup>+</sup>), whereas propan-1-ol gives m/z = 45 ([COOH]<sup>+</sup>).",
+          "Ethanoic acid gives only m/z = 15 and 29, whereas propan-1-ol gives only m/z = 43 and 59.",
+          "Ethanoic acid gives strong peaks at m/z = 43 and 45, whereas propan-1-ol gives a strong peak at m/z = 31."
+        ],
+        a: 3,
+        e: "Ethanoic acid loses &bull;CH<sub>3</sub> (15) to give [COOH]<sup>+</sup> (45) and loses &bull;OH (17) to give [CH<sub>3</sub>CO]<sup>+</sup> (43), whereas propan-1-ol cleaves to give [CH<sub>2</sub>OH]<sup>+</sup> at m/z = 31."
+      }
+    ], { title: "H3 Quick Check · Mass Spectrometry (HL)", hl: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · Heating Curves, Kelvin Temperature &amp; Average Kinetic Energy · Structure 1.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s"><i>T</i> / K</span>
+          <span class="n">S1.1.3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 4 of 4</span> Structure 1.1.3 &middot; SL &amp; HL Core</p>
+          <h1>Heating Curves, Kelvin Temperature &amp; Average Kinetic Energy</h1>
+          <p class="lead">Why does temperature stop rising while ice melts or water boils, even though the Bunsen burner stays on? In this final S1.1 lesson you will decode heating and cooling curves, convert smoothly between Celsius and Kelvin, prove why average kinetic energy depends only on Kelvin temperature, and relate particle speed to mass via <i>E</i><sub>k</sub> = &frac12;<i>mv</i><sup>2</sup>.</p>
+          <nav class="toc" aria-label="Lesson steps">
+            <a href="#s4-step1">1. Heating &amp; cooling curves</a>
+            <a href="#s4-step2">2. Kelvin, Celsius &amp; heat vs temperature</a>
+            <a href="#s4-step3">3. Average KE, speed &amp; mass</a>
+            <a href="#s4-step4">4. Quick check (6 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="s4-step1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 &middot; S1.1.3</p>
+        <h2>Interpreting Heating &amp; Cooling Curves (Slopes vs Plateaus)</h2>
+        <p>When a pure solid is heated steadily at a constant rate, its temperature-against-time (or energy-added) graph shows alternating <strong>sloped segments</strong> and <strong>flat plateaus</strong>. Every segment tells you whether thermal energy is changing <strong>average kinetic energy</strong> (particle motion) or <strong>potential energy</strong> (stored energy from particle positions and interparticle attractions).</p>
+
+        <div class="bench">
+          <div class="try-prompt"><strong>Interactive Heating &amp; Cooling Curve Simulator:</strong> Toggle between Heating and Cooling, switch between Water and Ethanol (y-axis updates automatically), and click any segment button or directly on a numbered segment of the curve.</div>
+
+          <div class="btn-row" id="hc-mode-btns" role="group" aria-label="Choose heating or cooling curve">
+            <button class="btn active" type="button" data-dir="heat" aria-pressed="true">Heating Curve (1 &rarr; 6)</button>
+            <button class="btn" type="button" data-dir="cool" aria-pressed="false">Cooling Curve (6 &rarr; 1)</button>
+          </div>
+          <div class="btn-row" id="hc-sub-btns" style="margin-top:8px" role="group" aria-label="Choose substance for curve">
+            <button class="btn active" type="button" data-sub="water" aria-pressed="true">Water (m.p. 0 &deg;C, b.p. 100 &deg;C)</button>
+            <button class="btn" type="button" data-sub="ethanol" aria-pressed="false">Ethanol (m.p. &minus;114 &deg;C, b.p. 78 &deg;C)</button>
+          </div>
+          <div class="btn-row" id="hc-seg-btns" style="margin-top:8px" role="group" aria-label="Select a segment on the curve">
+            <button class="btn active" type="button" data-seg="0" aria-pressed="true">1&ndash;2 Solid</button>
+            <button class="btn" type="button" data-seg="1" aria-pressed="false">2&ndash;3 Melting / Freezing</button>
+            <button class="btn" type="button" data-seg="2" aria-pressed="false">3&ndash;4 Liquid</button>
+            <button class="btn" type="button" data-seg="3" aria-pressed="false">4&ndash;5 Boiling / Condensing</button>
+            <button class="btn" type="button" data-seg="4" aria-pressed="false">5&ndash;6 Gas</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="hc-svg" viewBox="0 0 720 290" style="width:100%;min-width:560px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="group" aria-label="Interactive heating and cooling curve"></svg>
+          </div>
+          <div class="ro-grid" id="hc-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="callout">
+            <strong>Why is the boiling plateau (4&ndash;5) longer than the melting plateau (2&ndash;3)?</strong>
+            <p style="margin:6px 0 0">Melting only loosens the rigid solid lattice so particles can slide past each other while staying close together. Boiling must <strong>completely overcome</strong> all remaining interparticle attractions so particles separate into a gas, which requires far more energy (enthalpy of vaporisation &Delta;<i>H</i><sub>vap</sub> &gt; enthalpy of fusion/melting &Delta;<i>H</i><sub>fus</sub>).</p>
+          </div>
+          <div class="callout warn">
+            <strong>Impure Substance (Mixture) Check:</strong>
+            <p style="margin:6px 0 0">A pure substance melts and boils at fixed temperatures, giving sharp, flat plateaus. An <strong>impure substance</strong> (mixture) melts and boils over a temperature range, so its plateaus appear slanted rather than flat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="s4-step2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 &middot; Absolute Temperature Scale &amp; R1.1 Link</p>
+        <h2>Converting Between Celsius (&deg;C) and Kelvin (K), and Heat vs Temperature</h2>
+        <p>The <strong>kelvin (K)</strong> is the SI unit of temperature (written <span class="mono">K</span>, with no degree symbol). It is an <strong>absolute scale</strong> starting at <strong>absolute zero (0 K = &minus;273.15 &deg;C)</strong>, the lowest theoretically possible temperature, where particle thermal motion reaches its minimum.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Conversion Equations (IB Standard)</h3>
+            <p class="mono" style="font-size:16px;margin:8px 0"><strong><i>T</i> / K = &theta; / &deg;C + 273.15</strong> &nbsp;(commonly + 273)</p>
+            <p class="mono" style="font-size:16px;margin:8px 0"><strong>&theta; / &deg;C = <i>T</i> / K &minus; 273.15</strong> &nbsp;(commonly &minus; 273)</p>
+            <p class="muted" style="margin-top:10px"><strong>Same increment (step size):</strong> A change of <strong>1 K</strong> is exactly equal to a change of <strong>1 &deg;C</strong> (<span class="mono">&Delta;<i>T</i> of 1 K = &Delta;<i>T</i> of 1 &deg;C</span>). That is why <span class="mono">&Delta;<i>T</i></span> in <span class="mono"><i>Q</i> = <i>mc</i>&Delta;<i>T</i></span> (R1.1) gives the exact same number in &deg;C or K, whereas absolute <i>T</i> in gas laws (S1.5) and Arrhenius equations (R2.2) <strong>must</strong> be in Kelvin.</p>
+          </div>
+          <div class="card">
+            <h3>Worked Example</h3>
+            <p>In many ideal gas problems, room temperature is taken as <strong>300 K</strong>. Convert 300 K to degrees Celsius.</p>
+            <p class="mono" style="margin:8px 0">Step 1: &theta; / &deg;C = <i>T</i> / K &minus; 273</p>
+            <p class="mono" style="margin:8px 0">Step 2: 300 &minus; 273 = <strong>27 &deg;C</strong></p>
+            <p class="muted">Using 273.15 gives 26.85 &deg;C; IB Chemistry accepts both 273 and 273.15 unless a question specifies decimal places.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="callout">
+            <strong>2025 IB Link (R1.1.1) &middot; Heat vs Temperature</strong>
+            <p style="margin:6px 0 0"><strong>Temperature</strong> measures the <em>average</em> kinetic energy per particle (an intensive property that does not depend on sample size). <strong>Heat (thermal energy)</strong> is the <em>total</em> energy transferred due to a temperature difference (depends on both temperature and total number of particles). A teacup of boiling water (100 &deg;C) has a higher temperature than a warm bathtub (40 &deg;C), yet the bathtub contains far more total thermal energy because it has vastly more water molecules.</p>
+          </div>
+          <div class="callout">
+            <strong>2025 IB Link (R1.4.1) &middot; Why is the Entropy of a Perfect Crystal Zero at 0 K?</strong>
+            <p style="margin:6px 0 0">Entropy (<i>S</i>) measures how many ways matter and energy can be distributed among particles. At 0 K in a perfectly ordered crystal, all particles sit in fixed lattice positions in their lowest energy state, leaving <strong>only one possible arrangement (microstate)</strong> and zero ways to redistribute energy, so <i>S</i> = 0.</p>
+          </div>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="try-prompt"><strong>Interactive Celsius &harr; Kelvin Converter:</strong> Drag the slider or click a landmark preset below to convert temperatures and see why <span class="mono">&Delta;<i>T</i></span> has the same size on both scales.</div>
+
+          <div class="btn-row" id="tk-presets" role="group" aria-label="Temperature landmark presets">
+            <button class="btn" type="button" data-c="-273.15" aria-pressed="false">Absolute zero (0 K)</button>
+            <button class="btn" type="button" data-c="0" aria-pressed="false">Ice melts (0 &deg;C)</button>
+            <button class="btn active" type="button" data-c="25" aria-pressed="true">Standard temp (25 &deg;C / 298 K)</button>
+            <button class="btn" type="button" data-c="27" aria-pressed="false">300 K room temp</button>
+            <button class="btn" type="button" data-c="78" aria-pressed="false">Ethanol boils (78 &deg;C)</button>
+            <button class="btn" type="button" data-c="100" aria-pressed="false">Water boils (100 &deg;C)</button>
+          </div>
+
+          <div class="no-print" style="margin-top:16px">
+            <label for="tk-slider" style="font-weight:600;display:block;margin-bottom:6px">Adjust temperature: <span id="tk-slider-val" class="mono">25 &deg;C</span></label>
+            <input id="tk-slider" type="range" min="-273.15" max="350" step="0.05" value="25" aria-valuetext="25 degrees Celsius" style="width:100%">
+          </div>
+
+          <div class="ro-grid" id="tk-out" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="s4-step3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 &middot; Average Kinetic Energy, Speed &amp; Mass</p>
+        <h2>Average Kinetic Energy (<i>E</i><sub>k</sub> &prop; <i>T</i>) &amp; Particle Speed (<i>E</i><sub>k</sub> = &frac12;<i>mv</i><sup>2</sup>)</h2>
+        <p>The absolute temperature <strong><i>T</i> in Kelvin</strong> is directly proportional to the <strong>average kinetic energy</strong> (<span class="mono"><i>E</i><sub>k</sub></span>) of the particles in a sample. This single law underpins three classic IB exam questions:</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Average <i>E</i><sub>k</sub> Depends Only on Temperature (in K)</h3>
+            <p><strong>Worked Example:</strong> Which gas has the highest average kinetic energy?</p>
+            <ul>
+              <li>N<sub>2</sub> at 150 &deg;C (423 K)</li>
+              <li>H<sub>2</sub> at 250 &deg;C (523 K)</li>
+              <li><strong>Ar at 350 &deg;C (623 K) &larr; Highest</strong></li>
+              <li>Cl<sub>2</sub> at 250 &deg;C (523 K)</li>
+            </ul>
+            <p class="muted">Mass does not affect average <i>E</i><sub>k</sub>: argon is at the highest temperature (623 K), so its particles have the highest average <i>E</i><sub>k</sub>. Meanwhile, H<sub>2</sub> and Cl<sub>2</sub> at 250 &deg;C have the <strong>exact same</strong> average <i>E</i><sub>k</sub>.</p>
+          </div>
+          <div class="card">
+            <h3>2. Same Average <i>E</i><sub>k</sub> Does Not Mean Same Speed</h3>
+            <p>At a fixed temperature, particles in a sample have a <strong>distribution of kinetic energies</strong> (some move faster and some slower than the average).</p>
+            <p style="margin-top:8px">For different gases at the <strong>same temperature</strong>, average <span class="mono"><i>E</i><sub>k</sub> = &frac12;<i>mv</i><sup>2</sup></span> is equal, so <strong>lighter particles (smaller <i>m</i>) move and diffuse (spread out) faster</strong> than heavier particles (<span class="mono"><i>v</i> &prop; 1 / &radic;<i>m</i></span>). Thus H<sub>2</sub> (<i>M</i> = 2.02) diffuses much faster than Cl<sub>2</sub> (<i>M</i> = 70.90) at 250 &deg;C.</p>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:18px">
+          <strong>3. Worked Example &middot; Why Doubling &deg;C Does <em>Not</em> Double Average <i>E</i><sub>k</sub>:</strong>
+          <ol style="margin:6px 0 0 20px">
+            <li>Convert the starting temperature to Kelvin: <span class="mono">27 &deg;C + 273 = 300 K</span>.</li>
+            <li>If you heat to 54 &deg;C (<span class="mono">327 K</span>), average <i>E</i><sub>k</sub> rises by only <span class="mono">327 / 300 = 1.09</span> (a 9% increase, not double).</li>
+            <li>To <strong>double</strong> average <i>E</i><sub>k</sub>, double the Kelvin temperature: <span class="mono">2 &times; 300 K = 600 K</span>, then convert back: <span class="mono">600 &minus; 273 = <strong>327 &deg;C</strong></span>.</li>
+          </ol>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="try-prompt"><strong>Interactive Gas Average <i>E</i><sub>k</sub> vs Root-Mean-Square Speed Comparator:</strong> Pick two gases and adjust their temperatures (0&ndash;400 &deg;C, where all five gases remain gaseous) to compare <strong>average kinetic energy</strong> against <strong>RMS particle speed</strong> (calculated from <i>E</i><sub>k</sub> = &frac12;<i>mv</i><sup>2</sup>).</div>
+
+          <div class="grid-2 no-print" style="margin-top:12px">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <label for="gas-a" style="font-weight:600">Gas A:</label>
+                <select id="gas-a">
+                  <option value="H2" selected>H₂ (M = 2.02 g mol⁻¹)</option>
+                  <option value="He">He (M = 4.00 g mol⁻¹)</option>
+                  <option value="N2">N₂ (M = 28.02 g mol⁻¹)</option>
+                  <option value="Ar">Ar (M = 39.95 g mol⁻¹)</option>
+                  <option value="Cl2">Cl₂ (M = 70.90 g mol⁻¹)</option>
+                </select>
+              </div>
+              <div style="margin-top:8px">
+                <label for="ta-sl">Temp A: <span id="ta-lbl" class="mono">250 &deg;C (523 K)</span></label>
+                <input id="ta-sl" type="range" min="0" max="400" step="10" value="250" aria-valuetext="250 degrees Celsius" style="width:100%">
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <label for="gas-b" style="font-weight:600">Gas B:</label>
+                <select id="gas-b">
+                  <option value="H2">H₂ (M = 2.02 g mol⁻¹)</option>
+                  <option value="He">He (M = 4.00 g mol⁻¹)</option>
+                  <option value="N2">N₂ (M = 28.02 g mol⁻¹)</option>
+                  <option value="Ar">Ar (M = 39.95 g mol⁻¹)</option>
+                  <option value="Cl2" selected>Cl₂ (M = 70.90 g mol⁻¹)</option>
+                </select>
+              </div>
+              <div style="margin-top:8px">
+                <label for="tb-sl">Temp B: <span id="tb-lbl" class="mono">250 &deg;C (523 K)</span></label>
+                <input id="tb-sl" type="range" min="0" max="400" step="10" value="250" aria-valuetext="250 degrees Celsius" style="width:100%">
+              </div>
+            </div>
+          </div>
+
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="ke-svg" viewBox="0 0 680 185" style="width:100%;min-width:500px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Comparison bar chart of average kinetic energy and RMS particle speed"></svg>
+          </div>
+          <div class="callout" id="ke-note" style="margin-top:12px"></div>
+          <p class="muted" style="font-size:14px;margin:8px 0 0">Note: The right chart plots root-mean-square speed (<i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>)) to show realistic m s<sup>&minus;1</sup> values. For IB S1.1 you only need the qualitative link <i>E</i><sub>k</sub> = &frac12;<i>mv</i><sup>2</sup> (lighter particles move faster at the same temperature).</p>
+        </div>
+
+        <div class="callout" style="margin-top:20px">
+          <strong>2025 IB Link (R2.2) &middot; Maxwell&ndash;Boltzmann Distribution &amp; Collision Theory:</strong>
+          <ul style="margin:6px 0 0 18px">
+            <li><strong>Kinetic energy distribution:</strong> At a fixed temperature, particles do not share one speed; their kinetic energies follow an asymmetric <strong>Maxwell&ndash;Boltzmann curve</strong> starting at the origin (0, 0), peaking at the most probable energy, and tailing off towards high energies. Heating shifts the peak right and flattens the curve so more particles have high energy.</li>
+            <li><strong>From KMT to Collision Theory:</strong> KMT explains <em>how</em> particles move and collide; Collision Theory (R2.2.2) adds what is required for a <strong>chemical reaction</strong>: particles must collide with energy <strong><i>E</i> &ge; <i>E</i><sub>a</sub></strong> (activation energy) and with <strong>proper orientation</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="s4-step4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 &middot; Self-Check &amp; Unit Completion</p>
+        <h2>Quick Check: Heating Curves, Kelvin &amp; Average Kinetic Energy</h2>
+        <div id="qc-s4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="Lesson navigation" data-foot></nav>
+      <p class="site-credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-temperature-kelvin-heating-curves.html");
+
+    const SUBS = {
+      water:   { name: "Water",   mpShort: "0 °C",    bpShort: "100 °C", mp: "0 &deg;C (273 K)",          bp: "100 &deg;C (373 K)" },
+      ethanol: { name: "Ethanol", mpShort: "−114 °C", bpShort: "78 °C",  mp: "&minus;114 &deg;C (159 K)", bp: "78 &deg;C (351 K)" }
+    };
+
+    const HEAT_SEGS = [
+      { label: "1&ndash;2: Solid Warming",    state: "Solid (s) only",                 ke: "Increases (particles vibrate faster)",            pe: "Approximately constant",                                          temp: "Rises steadily", coords: [85, 240, 175, 190] },
+      { label: "2&ndash;3: Melting Plateau",  state: "Solid (s) + Liquid (l) coexist", ke: "Constant (no temperature rise)",                  pe: "Increases (energy overcomes rigid lattice attractions)",           temp: "Constant at melting point", coords: [175, 190, 280, 190] },
+      { label: "3&ndash;4: Liquid Warming",   state: "Liquid (l) only",                ke: "Increases (particles slide past faster)",         pe: "Approximately constant",                                          temp: "Rises steadily", coords: [280, 190, 400, 105] },
+      { label: "4&ndash;5: Boiling Plateau",  state: "Liquid (l) + Gas (g) coexist",   ke: "Constant (no temperature rise)",                  pe: "Increases strongly (overcomes remaining interparticle forces)",   temp: "Constant at boiling point (longer than 2&ndash;3)", coords: [400, 105, 575, 105] },
+      { label: "5&ndash;6: Gas Warming",      state: "Gas (g) only",                   ke: "Increases (gas particles move faster)",           pe: "Approximately constant",                                          temp: "Rises steadily", coords: [575, 105, 665, 45] }
+    ];
+
+    const COOL_SEGS = [
+      { label: "1&ndash;2: Solid Cooling",       state: "Solid (s) only",                 ke: "Decreases (vibrations slow down)",                pe: "Approximately constant",                                          temp: "Falls steadily", coords: [575, 190, 665, 240] },
+      { label: "2&ndash;3: Freezing Plateau",    state: "Liquid (l) + Solid (s) coexist", ke: "Constant (no temperature drop)",                  pe: "Decreases (exothermic: energy released as lattice forms)",        temp: "Constant at freezing point", coords: [470, 190, 575, 190] },
+      { label: "3&ndash;4: Liquid Cooling",      state: "Liquid (l) only",                ke: "Decreases (particles slide more slowly)",         pe: "Approximately constant",                                          temp: "Falls steadily", coords: [350, 105, 470, 190] },
+      { label: "4&ndash;5: Condensing Plateau",  state: "Gas (g) + Liquid (l) coexist",   ke: "Constant (no temperature drop)",                  pe: "Decreases strongly (exothermic: attractions form)",               temp: "Constant at condensation point (longer than 2&ndash;3)", coords: [175, 105, 350, 105] },
+      { label: "5&ndash;6: Gas Cooling",         state: "Gas (g) only",                   ke: "Decreases (gas particles slow down)",             pe: "Approximately constant",                                          temp: "Falls steadily", coords: [85, 45, 175, 105] }
+    ];
+
+    let curDir = "heat";
+    let curSub = "water";
+    let curSeg = 0;
+    const hcSvg = byId("hc-svg");
+    const hcOut = byId("hc-out");
+    const dirBtns = Array.prototype.slice.call(document.querySelectorAll("#hc-mode-btns button"));
+    const subBtns = Array.prototype.slice.call(document.querySelectorAll("#hc-sub-btns button"));
+    const segBtns = Array.prototype.slice.call(document.querySelectorAll("#hc-seg-btns button"));
+
+    function renderHC() {
+      dirBtns.forEach(function (b) {
+        const act = b.dataset.dir === curDir;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      subBtns.forEach(function (b) {
+        const act = b.dataset.sub === curSub;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      segBtns.forEach(function (b) {
+        const act = Number(b.dataset.seg) === curSeg;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+
+      const sub = SUBS[curSub];
+      const segs = curDir === "heat" ? HEAT_SEGS : COOL_SEGS;
+      const seg = segs[curSeg];
+      const pts = curDir === "heat"
+        ? [[85,240,"1"],[175,190,"2"],[280,190,"3"],[400,105,"4"],[575,105,"5"],[665,45,"6"]]
+        : [[85,45,"6"],[175,105,"5"],[350,105,"4"],[470,190,"3"],[575,190,"2"],[665,240,"1"]];
+
+      let svg =
+        '<line x1="78" y1="260" x2="690" y2="260" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="78" y1="25" x2="78" y2="260" stroke="#334155" stroke-width="2"/>' +
+        '<text x="385" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f">' +
+          (curDir === "heat" ? "Heat energy added / time (schematic, not to scale) &rarr;" : "Heat energy removed / cooling time (schematic, not to scale) &rarr;") +
+        '</text>' +
+        '<text x="16" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f" transform="rotate(-90 16 145)">Temp</text>' +
+        '<line x1="78" y1="190" x2="575" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+        '<line x1="78" y1="105" x2="575" y2="105" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+        '<text x="72" y="194" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f3a5f">' + sub.mpShort + '</text>' +
+        '<text x="72" y="109" text-anchor="end" font-size="10.5" font-weight="700" fill="#1f3a5f">' + sub.bpShort + '</text>';
+
+      segs.forEach(function (s, idx) {
+        const active = idx === curSeg;
+        const c = s.coords;
+        svg += '<g class="hc-seg" data-seg="' + idx + '" tabindex="0" role="button" aria-pressed="' + (active ? "true" : "false") + '" aria-label="Select segment ' + (idx + 1) + '" style="cursor:pointer">' +
+               '<line x1="' + c[0] + '" y1="' + c[1] + '" x2="' + c[2] + '" y2="' + c[3] + '" stroke="transparent" stroke-width="18"/>' +
+               '<line x1="' + c[0] + '" y1="' + c[1] + '" x2="' + c[2] + '" y2="' + c[3] + '" stroke="' + (active ? "#dc2626" : "#1f5a96") + '" stroke-width="' + (active ? "6" : "3.2") + '" stroke-linecap="round"/>' +
+               '</g>';
+      });
+
+      pts.forEach(function (p) {
+        svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#1f3a5f"/>' +
+               '<text x="' + p[0] + '" y="' + (p[1] - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f">' + p[2] + '</text>';
+      });
+
+      if (curDir === "heat") {
+        svg += '<text x="227" y="210" text-anchor="middle" font-size="11" fill="#475569">Melting</text>' +
+               '<text x="487" y="125" text-anchor="middle" font-size="11" fill="#475569">Boiling (longer)</text>';
+      } else {
+        svg += '<text x="262" y="125" text-anchor="middle" font-size="11" fill="#475569">Condensing (longer)</text>' +
+               '<text x="522" y="210" text-anchor="middle" font-size="11" fill="#475569">Freezing</text>';
+      }
+
+      hcSvg.innerHTML = svg;
+      Array.prototype.slice.call(hcSvg.querySelectorAll(".hc-seg")).forEach(function (g) {
+        g.addEventListener("click", function () { curSeg = Number(g.dataset.seg); renderHC(); });
+        g.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); curSeg = Number(g.dataset.seg); renderHC(); }
+        });
+      });
+
+      hcOut.innerHTML =
+        '<div class="ro-card"><span class="ro-k">Selected Region (' + sub.name + ')</span><span class="ro-v">' + seg.label + '</span></div>' +
+        '<div class="ro-card"><span class="ro-k">Physical State(s)</span><span class="ro-v">' + seg.state + '</span></div>' +
+        '<div class="ro-card"><span class="ro-k">Average Kinetic Energy (<i>E</i><sub>k</sub>)</span><span class="ro-v">' + seg.ke + '</span></div>' +
+        '<div class="ro-card"><span class="ro-k">Potential Energy &amp; Temp</span><span class="ro-v">' + seg.pe + ' &middot; ' + seg.temp + ' (m.p. ' + sub.mp + ', b.p. ' + sub.bp + ')</span></div>';
+    }
+    dirBtns.forEach(function (b) { b.addEventListener("click", function () { curDir = b.dataset.dir; renderHC(); }); });
+    subBtns.forEach(function (b) { b.addEventListener("click", function () { curSub = b.dataset.sub; renderHC(); }); });
+    segBtns.forEach(function (b) { b.addEventListener("click", function () { curSeg = Number(b.dataset.seg); renderHC(); }); });
+    renderHC();
+
+    /* Celsius <-> Kelvin converter */
+    const tkSlider = byId("tk-slider");
+    const tkVal = byId("tk-slider-val");
+    const tkOut = byId("tk-out");
+    const tkPresets = Array.prototype.slice.call(document.querySelectorAll("#tk-presets button"));
+
+    function fmtNum(n) {
+      return Number(n).toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    function renderTK(cVal) {
+      const c = Number(cVal);
+      const kExact = Math.max(0, c + 273.15);
+      const kIb = Math.max(0, c + 273);
+      const cStr = fmtNum(c);
+      tkVal.innerHTML = cStr + " &deg;C";
+      tkSlider.setAttribute("aria-valuetext", cStr + " degrees Celsius, " + kExact.toFixed(2) + " kelvin");
+      tkPresets.forEach(function (b) {
+        const act = Math.abs(Number(b.dataset.c) - c) < 0.03;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      const ratio298 = kExact / 298.15;
+      tkOut.innerHTML =
+        '<div class="ro-card"><span class="ro-k">Celsius (&theta;)</span><span class="ro-v mono">' + cStr + ' &deg;C</span></div>' +
+        '<div class="ro-card"><span class="ro-k">Kelvin (Exact: + 273.15)</span><span class="ro-v mono">' + kExact.toFixed(2) + ' K</span></div>' +
+        '<div class="ro-card"><span class="ro-k">Kelvin (IB + 273)</span><span class="ro-v mono">' + fmtNum(kIb) + ' K</span></div>' +
+        '<div class="ro-card"><span class="ro-k">Relative Avg <i>E</i><sub>k</sub> vs 298 K</span><span class="ro-v mono">' + ratio298.toFixed(2) + '&times; (&Delta;1 &deg;C = &Delta;1 K)</span></div>';
+    }
+    tkSlider.addEventListener("input", function () { renderTK(tkSlider.value); });
+    tkPresets.forEach(function (b) {
+      b.addEventListener("click", function () {
+        tkSlider.value = b.dataset.c;
+        renderTK(b.dataset.c);
+      });
+    });
+    renderTK(25);
+
+    /* Gas KE vs RMS Speed comparator */
+    const GASES = {
+      H2:  { name: "H₂",  M: 2.02 },
+      He:  { name: "He",  M: 4.00 },
+      N2:  { name: "N₂",  M: 28.02 },
+      Ar:  { name: "Ar",  M: 39.95 },
+      Cl2: { name: "Cl₂", M: 70.90 }
+    };
+    const gasASel = byId("gas-a");
+    const gasBSel = byId("gas-b");
+    const taSl = byId("ta-sl");
+    const tbSl = byId("tb-sl");
+    const taLbl = byId("ta-lbl");
+    const tbLbl = byId("tb-lbl");
+    const keSvg = byId("ke-svg");
+    const keNote = byId("ke-note");
+
+    function renderKE() {
+      const gA = GASES[gasASel.value];
+      const gB = GASES[gasBSel.value];
+      const cA = Number(taSl.value);
+      const cB = Number(tbSl.value);
+      const kA = Math.max(1, cA + 273);
+      const kB = Math.max(1, cB + 273);
+      taLbl.innerHTML = cA + " &deg;C (" + kA + " K)";
+      tbLbl.innerHTML = cB + " &deg;C (" + kB + " K)";
+      taSl.setAttribute("aria-valuetext", cA + " degrees Celsius, " + kA + " kelvin");
+      tbSl.setAttribute("aria-valuetext", cB + " degrees Celsius, " + kB + " kelvin");
+
+      const keMax = 673;
+      const wKeA = Math.max(8, (kA / keMax) * 195);
+      const wKeB = Math.max(8, (kB / keMax) * 195);
+
+      const R = 8.314;
+      const vA = Math.sqrt((3 * R * kA) / (gA.M / 1000));
+      const vB = Math.sqrt((3 * R * kB) / (gB.M / 1000));
+      const vMax = 3000;
+      const wVA = Math.min(195, Math.max(8, (vA / vMax) * 195));
+      const wVB = Math.min(195, Math.max(8, (vB / vMax) * 195));
+
+      keSvg.innerHTML =
+        '<text x="168" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Average Kinetic Energy (&prop; T / K)</text>' +
+        '<text x="510" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">RMS Particle Speed (from E<tspan baseline-shift="sub" font-size="9">k</tspan> = &frac12;mv&sup2;)</text>' +
+        '<line x1="336" y1="14" x2="336" y2="170" stroke="#cbd5e1" stroke-width="1.5"/>' +
+
+        '<text x="14" y="68" font-size="12" font-weight="700" fill="#1d4ed8">' + gA.name + '</text>' +
+        '<rect x="52" y="50" width="' + wKeA.toFixed(1) + '" height="28" rx="5" fill="#2563eb"/>' +
+        '<text x="' + (60 + wKeA).toFixed(1) + '" y="68" font-size="11.5" font-weight="700" fill="#1e3a8a">' + kA + ' K</text>' +
+
+        '<text x="14" y="128" font-size="12" font-weight="700" fill="#b45309">' + gB.name + '</text>' +
+        '<rect x="52" y="110" width="' + wKeB.toFixed(1) + '" height="28" rx="5" fill="#d97706"/>' +
+        '<text x="' + (60 + wKeB).toFixed(1) + '" y="128" font-size="11.5" font-weight="700" fill="#92400e">' + kB + ' K</text>' +
+
+        '<text x="352" y="68" font-size="12" font-weight="700" fill="#1d4ed8">' + gA.name + '</text>' +
+        '<rect x="390" y="50" width="' + wVA.toFixed(1) + '" height="28" rx="5" fill="#0d9488"/>' +
+        '<text x="' + (398 + wVA).toFixed(1) + '" y="68" font-size="11" font-weight="700" fill="#115e59">' + Math.round(vA) + ' m s<tspan baseline-shift="super" font-size="8">&minus;1</tspan></text>' +
+
+        '<text x="352" y="128" font-size="12" font-weight="700" fill="#b45309">' + gB.name + '</text>' +
+        '<rect x="390" y="110" width="' + wVB.toFixed(1) + '" height="28" rx="5" fill="#7c3aed"/>' +
+        '<text x="' + (398 + wVB).toFixed(1) + '" y="128" font-size="11" font-weight="700" fill="#5b21b6">' + Math.round(vB) + ' m s<tspan baseline-shift="super" font-size="8">&minus;1</tspan></text>';
+
+      let msg = "";
+      if (kA === kB) {
+        msg = "<strong>Same temperature (" + kA + " K) &rarr; Same average <i>E</i><sub>k</sub>.</strong> ";
+      } else if (kA > kB) {
+        msg = "<strong>" + gA.name + " (" + kA + " K) has higher average <i>E</i><sub>k</sub></strong> than " + gB.name + " (" + kB + " K) because <i>T</i> is higher. ";
+      } else {
+        msg = "<strong>" + gB.name + " (" + kB + " K) has higher average <i>E</i><sub>k</sub></strong> than " + gA.name + " (" + kA + " K) because <i>T</i> is higher. ";
+      }
+      const speedRatio = vA / vB;
+      msg += "From <i>E</i><sub>k</sub> = &frac12;<i>mv</i><sup>2</sup>, " + gA.name + " has an RMS speed of ~" + Math.round(vA) + " m s<sup>&minus;1</sup> vs " + gB.name + " at ~" + Math.round(vB) + " m s<sup>&minus;1</sup> (speed ratio " + speedRatio.toFixed(2) + " : 1).";
+      keNote.innerHTML = msg;
+    }
+    gasASel.addEventListener("change", renderKE);
+    gasBSel.addEventListener("change", renderKE);
+    taSl.addEventListener("input", renderKE);
+    tbSl.addEventListener("input", renderKE);
+    renderKE();
+
+    /* Quick Check S4: 6 Qs, answer key [3, 1, 0, 2, 3, 1] -> {0:1, 1:2, 2:1, 3:2} */
+    quickCheck(byId("qc-s4"), [
+      {
+        q: "During the flat boiling plateau (segment 4&ndash;5) of a pure liquid&rsquo;s heating curve, why does the temperature remain constant while heat is supplied?",
+        o: [
+          "Absorbed thermal energy breaks intramolecular covalent bonds inside each molecule",
+          "Heat is transferred straight to the surrounding air once the liquid reaches boiling",
+          "Average kinetic energy falls as liquid particles expand to occupy a larger gas volume",
+          "Absorbed energy increases potential energy to overcome interparticle forces, keeping average <i>E</i><sub>k</sub> constant"
+        ],
+        a: 3,
+        e: "Temperature measures average kinetic energy. During boiling, absorbed energy increases potential energy by overcoming interparticle attractions, so average kinetic energy and temperature stay constant."
+      },
+      {
+        q: "Which gas sample has the <strong>highest</strong> average kinetic energy per particle?",
+        o: [
+          "He(g) at 120 &deg;C",
+          "CO<sub>2</sub>(g) at 280 &deg;C",
+          "CH<sub>4</sub>(g) at 200 &deg;C",
+          "Ne(g) at 200 &deg;C"
+        ],
+        a: 1,
+        e: "Average kinetic energy depends solely on absolute temperature T in Kelvin. CO<sub>2</sub> at 280 &deg;C (553 K) has the highest temperature, so it has the highest average kinetic energy regardless of molar mass."
+      },
+      {
+        q: "A sample of helium gas is heated from 27 &deg;C to 327 &deg;C. What happens to the average kinetic energy of the helium atoms?",
+        o: [
+          "It doubles, because Kelvin temperature doubles from 300 K to 600 K",
+          "It increases by a factor of 12, because 327 &deg;C divided by 27 &deg;C is 12.1",
+          "It stays constant, because helium is an unreactive monatomic noble gas",
+          "It increases by 50%, because 300 K is added to the starting temperature"
+        ],
+        a: 0,
+        e: "Convert to Kelvin first: 27 + 273 = 300 K and 327 + 273 = 600 K. Since E<sub>k(avg)</sub> &prop; T(K), doubling T(K) exactly doubles average kinetic energy."
+      },
+      {
+        q: "Two sealed flasks at 298 K contain H<sub>2</sub>(g) (<i>M</i> = 2.02 g mol<sup>&minus;1</sup>) and Cl<sub>2</sub>(g) (<i>M</i> = 70.90 g mol<sup>&minus;1</sup>). Which comparison is correct?",
+        o: [
+          "Cl<sub>2</sub> molecules have higher average kinetic energy and diffuse faster than H<sub>2</sub>",
+          "H<sub>2</sub> molecules have higher average kinetic energy because their molar mass is smaller",
+          "Both gases have equal average kinetic energy, but H<sub>2</sub> molecules move and diffuse faster",
+          "Both gases have equal average speed because they are held at the exact same temperature"
+        ],
+        a: 2,
+        e: "Same temperature means equal average kinetic energy. From E<sub>k</sub> = &frac12;mv<sup>2</sup>, the much lighter H<sub>2</sub> molecules must move and diffuse significantly faster than Cl<sub>2</sub>."
+      },
+      {
+        q: "In a calorimetry (heat-measurement) experiment, water warms from 21.5 &deg;C to 36.5 &deg;C. What is this temperature change, &Delta;<i>T</i>, in Kelvin?",
+        o: [
+          "288.0 K",
+          "258.0 K",
+          "309.5 K",
+          "15.0 K"
+        ],
+        a: 3,
+        e: "The kelvin has the same increment size as the Celsius degree: &Delta;T = 36.5 &minus; 21.5 = 15.0 &deg;C = 15.0 K. Never add 273 to a temperature difference &Delta;T."
+      },
+      {
+        q: "A sample of nitrogen gas is cooled to 220 K. What is this temperature in degrees Celsius (using the IB standard conversion)?",
+        o: [
+          "493 &deg;C",
+          "&minus;53 &deg;C",
+          "53 &deg;C",
+          "&minus;220 &deg;C"
+        ],
+        a: 1,
+        e: "&theta; / &deg;C = T / K &minus; 273 = 220 &minus; 273 = &minus;53 &deg;C (or &minus;53.15 &deg;C using 273.15)."
+      }
+    ], { title: "Lesson S4 Quick Check (6 Questions)" });
+  </script>
+</body>
+</html>

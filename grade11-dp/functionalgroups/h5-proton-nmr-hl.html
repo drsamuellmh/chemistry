@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H5 · Proton NMR (¹H NMR): Chemical Environments, Shift &amp; Integration (HL · S3.2.10)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H5</span>
+          <span class="s"><sup>1</sup>H NMR</span>
+          <span class="n">S3.2.10</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL 5 of 7 · HL Only</span> Structure 3.2.10</p>
+          <h1>Proton NMR (<sup>1</sup>H NMR): Chemical Environments, Shift &amp; Integration</h1>
+          <p class="lead">Low-resolution <sup>1</sup>H NMR uses radiofrequency energy in a strong magnetic field to map the hydrogen atoms of an organic molecule. Peak count reveals the number of chemical environments, chemical shift (&delta;, <strong>Section 21</strong>) indicates nearby electronegative groups, and the integration trace gives the relative ratio of protons.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Nuclear Spin, RF Resonance &amp; TMS</a>
+            <a href="#step-2">2. Chemical Environments, Deshielding &amp; Section 21</a>
+            <a href="#step-3">3. Integration Trace &amp; Worked Examples</a>
+            <a href="#step-4">4. Interactive ¹H NMR Environment Bench</a>
+            <a href="#step-5">5. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 · Physical Principle &amp; Reference Standard (S3.2.10)</p>
+        <h2>Nuclear Spin, Radiofrequency Resonance &amp; Tetramethylsilane (TMS)</h2>
+
+        <div class="prose">
+          <p><strong>Nuclear Magnetic Resonance (NMR) spectroscopy</strong> analyses organic compounds by probing the magnetic behaviour of atomic nuclei. Only nuclei with an <strong>odd mass number</strong> (or odd proton/neutron count, such as <sup>1</sup>H, <sup>13</sup>C, <sup>19</sup>F, and <sup>31</sup>P) possess the property of <strong>nuclear spin</strong> and behave like tiny bar magnets. Nuclei with even numbers of both protons and neutrons (such as <sup>12</sup>C and <sup>16</sup>O) have zero nuclear spin and produce no NMR signal.</p>
+          <p>When a sample is placed inside a strong external magnetic field, <sup>1</sup>H nuclei (protons) can align either <strong>with the magnetic field</strong> (lower energy state) or <strong>against the magnetic field</strong> (higher energy state). Irradiating the sample with low-energy <strong>radiofrequency (RF) radiation</strong> supplies the exact energy gap needed to flip nuclei from the lower state to the higher state. This absorption and re-emission of radiofrequency energy is called <strong>resonance</strong>. Because RF waves are very low in energy, NMR does not break chemical bonds or destroy the sample.</p>
+          <p>Protons located in different parts of a molecule (different <strong>chemical environments</strong>) are surrounded by different densities of orbiting electrons. These electrons shield the nucleus to varying degrees from the applied magnetic field, so protons in different environments resonate at slightly different radio frequencies.</p>
+        </div>
+
+        <div class="card top-purple">
+          <h3>Tetramethylsilane (TMS, Si(CH<sub>3</sub>)<sub>4</sub>): The Universal Reference at &delta; = 0 ppm</h3>
+          <p>All <sup>1</sup>H NMR signals are measured as a <strong>chemical shift (&delta;)</strong> in <strong>parts per million (ppm)</strong> relative to a reference compound called <strong>tetramethylsilane (TMS)</strong>, whose signal is defined as exactly <strong>&delta; = 0.0 ppm</strong>. On every <sup>1</sup>H NMR spectrum, the horizontal chemical shift axis runs <strong>decreasing left to right</strong> (e.g. from 12 ppm on the left down to 0 ppm on the right).</p>
+          <div class="grid-2">
+            <div>
+              <h4>Four Reasons Why TMS Is Used as the Standard</h4>
+              <ul>
+                <li><strong>12 chemically equivalent protons:</strong> All four &minus;CH<sub>3</sub> groups are identical by symmetry, producing a single, strong, sharp peak even when only a trace amount is added.</li>
+                <li><strong>Strongly shielded protons:</strong> Silicon is less electronegative than carbon, so electron density is pushed towards the methyl groups. TMS protons are more shielded than almost all organic protons, placing the reference peak at the far right (&delta; = 0 ppm) clear of sample signals.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Practical Laboratory Advantages</h4>
+              <ul>
+                <li><strong>Chemically inert:</strong> TMS does not react with the organic sample or the deuterated solvent (a solvent using <sup>2</sup>H instead of <sup>1</sup>H so it produces no <sup>1</sup>H NMR peaks).</li>
+                <li><strong>Volatile (low boiling point, ~27 &deg;C):</strong> After recording the spectrum, TMS evaporates easily so the pure sample can be recovered if needed.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 · Chemical Environments &amp; Data Booklet Section 21</p>
+        <h2>Equivalent Protons, Deshielding &amp; Chemical Shift Ranges</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Counting Chemical Environments by Symmetry</h3>
+            <p>Hydrogen atoms in the exact same structural and electronic surroundings are <strong>chemically equivalent</strong> and produce <strong>one combined signal</strong> on a low-resolution <sup>1</sup>H NMR spectrum. To count environments, check whether replacing one H with a test atom (say Cl) gives the exact same molecule as replacing another H:</p>
+            <ul>
+              <li><strong>Methanol (CH<sub>3</sub>OH):</strong> 2 environments (&minus;CH<sub>3</sub> and &minus;OH) &rarr; <strong>2 peaks</strong> (ratio 3 : 1).</li>
+              <li><strong>Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH):</strong> 3 environments (&minus;CH<sub>3</sub> at ~1.2 ppm, &minus;CH<sub>2</sub>&minus; at ~3.7 ppm, &minus;OH at ~5.4 ppm) &rarr; <strong>3 peaks</strong> (ratio 3 : 2 : 1).</li>
+              <li><strong>Propanone (CH<sub>3</sub>COCH<sub>3</sub>):</strong> 1 environment (all 6 H are equivalent by symmetry) &rarr; <strong>1 peak</strong>.</li>
+              <li><strong>Methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>):</strong> 2 environments (one &minus;CH<sub>3</sub> bonded to C=O, the other bonded to &minus;O&minus;) &rarr; <strong>2 peaks</strong> (ratio 3 : 3 = 1 : 1).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Shielding vs Deshielding</h3>
+            <p>Electron density around a proton creates a tiny opposing magnetic field that <strong>shields</strong> the nucleus from the external magnet:</p>
+            <ul>
+              <li><strong>Shielded protons (upfield, low &delta;, right side):</strong> Alkyl protons (&minus;CH<sub>3</sub>, &minus;CH<sub>2</sub>&minus;) far from electronegative atoms retain high electron density and resonate near <strong>0.9&ndash;1.4 ppm</strong>.</li>
+              <li><strong>Deshielded protons (downfield, high &delta;, left side):</strong> Nearby electronegative atoms (O, N, F, Cl, Br) or electron-withdrawing C=O groups pull electron density away from the proton. With less shielding, the proton experiences a stronger local magnetic field and resonates at a <strong>higher &delta; value</strong> (e.g. 3.3&ndash;4.4 ppm for &minus;CH<sub>2</sub>&minus;O&minus;, 9.3&ndash;10.5 ppm for aldehyde &minus;CHO, 9.0&ndash;13.0 ppm for &minus;COOH).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap hl-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Functional Group / Environment</th>
+                <th>Type of Proton (in bold)</th>
+                <th>Chemical Shift &delta; / ppm (Section 21)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alkane (methyl)</td>
+                <td class="mono">R&minus;<strong>CH<sub>3</sub></strong></td>
+                <td class="mono">0.9&ndash;1.0</td>
+              </tr>
+              <tr>
+                <td>Alkane (methylene, &minus;CH<sub>2</sub>&minus;)</td>
+                <td class="mono">R&minus;<strong>CH<sub>2</sub></strong>&minus;R</td>
+                <td class="mono">1.3&ndash;1.4</td>
+              </tr>
+              <tr>
+                <td>Next to carbonyl (ketone / ester / acid)</td>
+                <td class="mono"><strong>CH<sub>3</sub></strong>&minus;CO&minus;R or R&minus;<strong>CH<sub>2</sub></strong>&minus;CO&minus;R</td>
+                <td class="mono">2.0&ndash;2.7</td>
+              </tr>
+              <tr>
+                <td>Halogenoalkane / Alcohol / Ether / Ester (&alpha;-C&ndash;H)</td>
+                <td class="mono">R&minus;<strong>CH<sub>2</sub></strong>&minus;Hal or R&minus;<strong>CH<sub>2</sub></strong>&minus;O&minus;</td>
+                <td class="mono">3.3&ndash;4.4</td>
+              </tr>
+              <tr>
+                <td>Alcohol (hydroxyl)</td>
+                <td class="mono">R&minus;O<strong>H</strong></td>
+                <td class="mono">0.5&ndash;6.0 (variable, H-bonding)</td>
+              </tr>
+              <tr>
+                <td>Alkyl amine</td>
+                <td class="mono">R&minus;N<strong>H</strong>&minus; / R&minus;N<strong>H<sub>2</sub></strong></td>
+                <td class="mono">1.0&ndash;5.0</td>
+              </tr>
+              <tr>
+                <td>Aryl (aromatic benzene-ring) amine</td>
+                <td class="mono">Ar&minus;N<strong>H<sub>2</sub></strong></td>
+                <td class="mono">3.0&ndash;6.0</td>
+              </tr>
+              <tr>
+                <td>Phenol</td>
+                <td class="mono">Ar&minus;O<strong>H</strong></td>
+                <td class="mono">4.5&ndash;7.0</td>
+              </tr>
+              <tr>
+                <td>Amide</td>
+                <td class="mono">RCON<strong>H</strong>R</td>
+                <td class="mono">5.0&ndash;12.0</td>
+              </tr>
+              <tr>
+                <td>Benzene / Aromatic ring</td>
+                <td class="mono">Ar&minus;<strong>H</strong></td>
+                <td class="mono">6.9&ndash;9.0</td>
+              </tr>
+              <tr>
+                <td>Aldehyde</td>
+                <td class="mono">R&minus;C(=O)<strong>H</strong></td>
+                <td class="mono">9.3&ndash;10.5</td>
+              </tr>
+              <tr>
+                <td>Carboxylic acid</td>
+                <td class="mono">R&minus;COO<strong>H</strong></td>
+                <td class="mono">9.0&ndash;13.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Examiner Tip (2025 IB Data Booklet Section 21):</strong> Typical proton chemical shift ranges are printed in <strong>Section 21</strong> of the 2025 IB Chemistry Data Booklet. Because several ranges overlap (for example, alcohol &minus;OH from 0.5&ndash;6.0 ppm can overlap alkyl or &alpha;-oxygen signals), chemical shift alone rarely proves a structure. Always combine &delta; values with <strong>integration ratios</strong>, <strong>splitting patterns (Lesson H6)</strong>, and <strong>IR / MS data</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 · Integration Trace &amp; Worked Examples</p>
+        <h2>Measuring Relative Proton Numbers from Peak Area</h2>
+
+        <div class="card top-purple">
+          <h3>Area Under Each Peak &amp; the Integration Trace</h3>
+          <p>In a <sup>1</sup>H NMR spectrum, the <strong>area under each peak</strong> (not merely its vertical height, because peaks can have different widths) is directly proportional to the <strong>relative number of protons</strong> in that chemical environment.</p>
+          <p>Modern spectrometers calculate these areas automatically and overlay a stepped curve called an <strong>integration trace</strong>. Each vertical step up in the integration trace corresponds to the area of the peak directly beneath it. Measuring the step heights with a ruler (or reading the printed ratio) gives the simplest whole-number ratio of protons in each environment: for example, steps of 1.5 cm, 3.0 cm, and 4.5 cm simplify to a <strong>1 : 2 : 3</strong> ratio (matching the &minus;OH, &minus;CH<sub>2</sub>&minus;, and &minus;CH<sub>3</sub> protons of ethanol).</p>
+        </div>
+
+        <details class="reveal hl" open>
+          <summary>Worked Example 1 (Concept Check): What Information Does a ¹H NMR Spectrum Provide?</summary>
+          <div class="reveal-body">
+            <p><strong>Question:</strong> Which of the following features can be determined directly from a low-resolution <sup>1</sup>H NMR spectrum?</p>
+            <ul>
+              <li>A. The total mass of hydrogen atoms present in the sample</li>
+              <li>B. The number of different hydrogen chemical environments</li>
+              <li>C. The vibration frequency of C&ndash;O bonds</li>
+              <li>D. The first ionisation energy of hydrogen</li>
+            </ul>
+            <p><strong>Answer: B.</strong> A low-resolution <sup>1</sup>H NMR spectrum reveals three things: (1) the <strong>number of different proton environments</strong> (from the number of peaks), (2) the <strong>types of proton environment</strong> (from chemical shift &delta; via Section 21), and (3) the <strong>relative proportion of protons</strong> in each environment (from the peak areas / integration trace). Note that integration gives a <em>relative ratio</em>, not the absolute mass of hydrogen.</p>
+          </div>
+        </details>
+
+        <details class="reveal hl">
+          <summary>Worked Example 2: Distinguishing Functional-Group Isomers of C<sub>2</sub>H<sub>6</sub>O</summary>
+          <div class="reveal-body">
+            <p><strong>Question:</strong> Two structural isomers share the molecular formula C<sub>2</sub>H<sub>6</sub>O: <strong>ethanol</strong> (CH<sub>3</sub>CH<sub>2</sub>OH) and <strong>methoxymethane</strong> (CH<sub>3</sub>OCH<sub>3</sub>). Predict the number of peaks and integration ratio in the low-resolution <sup>1</sup>H NMR spectrum of each isomer.</p>
+            <ol>
+              <li><strong>Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH):</strong> Has <strong>3 distinct proton environments</strong> (&minus;CH<sub>3</sub> at ~1.2 ppm, &minus;CH<sub>2</sub>&minus;O at ~3.7 ppm, and &minus;OH at ~5.4 ppm). Its low-resolution spectrum displays <strong>3 peaks</strong> with an integration ratio of <strong>3 : 2 : 1</strong>.</li>
+              <li><strong>Methoxymethane (CH<sub>3</sub>OCH<sub>3</sub>):</strong> Is completely symmetrical about the central oxygen atom, so all 6 hydrogen atoms lie in <strong>1 single chemical environment</strong>. Its spectrum displays only <strong>1 peak</strong> (at ~3.3 ppm, deshielded by oxygen).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 · Interactive ¹H NMR Environment &amp; Integration Bench</p>
+        <h2>Explore Chemical Environments, Shifts &amp; Stepped Integration Traces</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab · Low-Resolution ¹H NMR</span>
+              <h3>Chemical Environment Colour-Mapper &amp; Integration Trace</h3>
+            </div>
+            <span class="badge hl">Data Booklet Section 21</span>
+          </div>
+
+          <p class="try-prompt">Select a molecule to see its colour-coded proton environments, then click any peak on the low-resolution spectrum or toggle the <strong>Integration Trace</strong> overlay.</p>
+
+          <div class="ctrl-row">
+            <div class="btn-row" role="group" aria-label="Select molecule">
+              <button class="btn hl-btn active" type="button" data-nmr="ethanol" aria-pressed="true">Ethanol</button>
+              <button class="btn hl-btn" type="button" data-nmr="propanone" aria-pressed="false">Propanone</button>
+              <button class="btn hl-btn" type="button" data-nmr="methyleth" aria-pressed="false">Methyl ethanoate</button>
+              <button class="btn hl-btn" type="button" data-nmr="ethyleth" aria-pressed="false">Ethyl ethanoate</button>
+              <button class="btn hl-btn" type="button" data-nmr="chloroprop" aria-pressed="false">1-Chloropropane</button>
+            </div>
+            <button class="btn toggle-green active" type="button" id="btn-integ" aria-pressed="true">Integration Trace: ON</button>
+          </div>
+
+          <div id="nmr-struct" class="formula-box hl" style="padding:16px 20px;font-size:1.3rem"></div>
+
+          <div class="svg-stage">
+            <svg id="nmr-svg" viewBox="0 0 860 310" role="group" aria-label="Low-resolution proton NMR spectrum with chemical shift axis and TMS peak" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
+          </div>
+
+          <div class="ro-grid">
+            <div class="ro-card"><span class="ro-k">Chemical Environments</span><span class="ro-v" id="nmr-envs">3 environments</span></div>
+            <div class="ro-card"><span class="ro-k">Integration Ratio</span><span class="ro-v" id="nmr-ratio">3 : 2 : 1</span></div>
+            <div class="ro-card"><span class="ro-k">Selected Peak &delta;</span><span class="ro-v" id="nmr-sel-d">3.7 ppm</span></div>
+            <div class="ro-card"><span class="ro-k">Environment &amp; Section 21</span><span class="ro-v" id="nmr-sel-env">–CH₂–O (3.3–4.4 ppm)</span></div>
+          </div>
+
+          <div id="nmr-note" class="callout hl-note" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 · Check Your Understanding</p>
+        <h2>H5 Quick Check (8 Questions)</h2>
+        <div id="qc-h5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h5-proton-nmr-hl.html");
+
+    const NMR_MOLS = {
+      ethanol: {
+        name: "Ethanol (CH₃CH₂OH)",
+        ratio: "3 : 2 : 1",
+        structHtml: '<span style="color:#1F5A96">CH<sub>3</sub></span>&ndash;<span style="color:#643899">CH<sub>2</sub></span>&ndash;<span style="color:#A23B1E">OH</span>',
+        summary: "Three non-equivalent proton environments give 3 peaks. The –CH₂– protons are closer to electronegative oxygen than the –CH₃ protons, so they are more deshielded (3.7 ppm vs 1.2 ppm).",
+        peaks: [
+          { d: 5.4, h: 1, col: "#A23B1E", lbl: "H(c): –OH (1H)", sec21: "R–OH (0.5–6.0 ppm)", note: "Hydroxyl proton (1H). Strongly affected by hydrogen bonding, so its shift varies widely across 0.5–6.0 ppm." },
+          { d: 3.7, h: 2, col: "#643899", lbl: "H(b): –CH₂–O (2H)", sec21: "R–CH₂–O– (3.3–4.4 ppm)", note: "Methylene protons (2H) directly attached to the carbon bearing electronegative oxygen, causing strong deshielding." },
+          { d: 1.2, h: 3, col: "#1F5A96", lbl: "H(a): –CH₃ (3H)", sec21: "R–CH₃ (0.9–1.0 ppm)", note: "Terminal methyl protons (3H) further from oxygen, so they remain relatively shielded near 1.2 ppm." }
+        ]
+      },
+      propanone: {
+        name: "Propanone (CH₃COCH₃)",
+        ratio: "6 (single environment)",
+        structHtml: '<span style="color:#643899">CH<sub>3</sub></span>&ndash;CO&ndash;<span style="color:#643899">CH<sub>3</sub></span>',
+        summary: "Symmetry makes both –CH₃ groups completely equivalent, so propanone produces only ONE signal (6H) at 2.1 ppm, deshielded moderately by the adjacent carbonyl group.",
+        peaks: [
+          { d: 2.1, h: 6, col: "#643899", lbl: "H(a): both –CH₃ (6H)", sec21: "CH₃–CO–R (2.0–2.7 ppm)", note: "All 6 protons are chemically identical by molecular symmetry. The adjacent C=O group deshields them from ~0.9 ppm up to 2.1 ppm." }
+        ]
+      },
+      methyleth: {
+        name: "Methyl ethanoate (CH₃COOCH₃)",
+        ratio: "3 : 3 (simplifies to 1 : 1)",
+        structHtml: '<span style="color:#1F5A96">CH<sub>3</sub></span>&ndash;COO&ndash;<span style="color:#A23B1E">CH<sub>3</sub></span>',
+        summary: "Although both groups are –CH₃, they are NOT equivalent: one is bonded to C=O (2.0 ppm) and the other is bonded directly to the single-bonded oxygen atom (3.7 ppm).",
+        peaks: [
+          { d: 3.7, h: 3, col: "#A23B1E", lbl: "H(b): –O–CH₃ (3H)", sec21: "R–COO–CH₃ (3.7–4.1 ppm)", note: "Methyl protons attached directly to the electronegative ester oxygen are strongly deshielded to ~3.7 ppm." },
+          { d: 2.0, h: 3, col: "#1F5A96", lbl: "H(a): CH₃–CO– (3H)", sec21: "CH₃–COOR (2.0–2.5 ppm)", note: "Methyl protons adjacent to the carbonyl carbon resonate at ~2.0 ppm, less deshielded than –O–CH₃." }
+        ]
+      },
+      ethyleth: {
+        name: "Ethyl ethanoate (CH₃COOCH₂CH₃)",
+        ratio: "3 : 2 : 3",
+        structHtml: '<span style="color:#266939">CH<sub>3</sub></span>&ndash;COO&ndash;<span style="color:#A23B1E">CH<sub>2</sub></span>&ndash;<span style="color:#1F5A96">CH<sub>3</sub></span>',
+        summary: "Three distinct environments: the –CH₂– bonded to oxygen is most deshielded (4.1 ppm), the CH₃–CO– sits at 2.0 ppm, and the terminal –CH₃ of the ethyl group sits at 1.3 ppm.",
+        peaks: [
+          { d: 4.1, h: 2, col: "#A23B1E", lbl: "H(c): –O–CH₂– (2H)", sec21: "R–COO–CH₂–R (3.7–4.4 ppm)", note: "Directly bonded to the ester oxygen atom, producing the highest chemical shift (4.1 ppm) with area 2H." },
+          { d: 2.0, h: 3, col: "#266939", lbl: "H(b): CH₃–CO– (3H)", sec21: "CH₃–COOR (2.0–2.5 ppm)", note: "Methyl protons next to the carbonyl group resonate at 2.0 ppm with area 3H." },
+          { d: 1.3, h: 3, col: "#1F5A96", lbl: "H(a): –CH₂–CH₃ (3H)", sec21: "R–CH₃ (0.9–1.3 ppm)", note: "Terminal ethyl methyl protons are furthest from oxygen, resonating upfield at 1.3 ppm with area 3H." }
+        ]
+      },
+      chloroprop: {
+        name: "1-Chloropropane (CH₃CH₂CH₂Cl)",
+        ratio: "3 : 2 : 2",
+        structHtml: '<span style="color:#1F5A96">CH<sub>3</sub></span>&ndash;<span style="color:#643899">CH<sub>2</sub></span>&ndash;<span style="color:#A23B1E">CH<sub>2</sub></span>Cl',
+        summary: "Three environments show the distance-dependent deshielding effect of chlorine: C1 protons (–CH₂Cl) are shifted furthest downfield (3.5 ppm), C2 protons moderately (1.8 ppm), and C3 protons least (1.0 ppm).",
+        peaks: [
+          { d: 3.5, h: 2, col: "#A23B1E", lbl: "H(c): –CH₂Cl (2H)", sec21: "R–CH₂–Hal (3.3–4.4 ppm)", note: "Closest to electronegative chlorine, so strongly deshielded to 3.5 ppm." },
+          { d: 1.8, h: 2, col: "#643899", lbl: "H(b): –CH₂– (2H)", sec21: "R–CH₂–R (1.3–1.8 ppm)", note: "One carbon further from chlorine, experiencing moderate inductive deshielding (electron-pulling through σ bonds) to 1.8 ppm." },
+          { d: 1.0, h: 3, col: "#1F5A96", lbl: "H(a): –CH₃ (3H)", sec21: "R–CH₃ (0.9–1.0 ppm)", note: "Two carbons away from chlorine; inductive effect has largely faded, leaving these protons shielded at 1.0 ppm." }
+        ]
+      }
+    };
+
+    let curNmr = "ethanol";
+    let curNmrPeak = 0;
+    let showInteg = true;
+
+    function renderNMR(restoreFocus) {
+      const m = NMR_MOLS[curNmr];
+      byId("nmr-struct").innerHTML = m.structHtml;
+      const svg = byId("nmr-svg");
+      const W = 860, H = 310, padL = 56, padR = 34, padT = 36, padB = 54;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxD = 8.0;
+
+      function xOf(d) { return padL + ((maxD - d) / maxD) * plotW; }
+      const baseY = H - padB;
+
+      let out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#FAFBFD"/>';
+      out += '<text x="' + padL + '" y="22" font-size="13.5" font-weight="700" fill="#1F3A5F">Low-Resolution ¹H NMR · ' + escHtml(m.name) + '</text>';
+      out += '<text x="' + (W - padR) + '" y="22" text-anchor="end" font-size="11.5" font-weight="600" fill="#5A6573">← Downfield (deshielded)  |  Upfield (shielded) →</text>';
+
+      // Vertical gridlines
+      for (let d = 0; d <= maxD; d += 1) {
+        const x = xOf(d);
+        out += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + baseY + '" stroke="#E2E8F0" stroke-width="1"/>';
+        out += '<text x="' + x.toFixed(1) + '" y="' + (baseY + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374252">' + d + '</text>';
+      }
+      out += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '" stroke="#374252" stroke-width="1.8"/>';
+      out += '<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3A5F">Chemical shift, δ / ppm (decreasing left → right)</text>';
+
+      // TMS peak at 0 ppm
+      const tmsX = xOf(0);
+      out += '<line x1="' + tmsX.toFixed(1) + '" y1="' + baseY + '" x2="' + tmsX.toFixed(1) + '" y2="' + (baseY - 62) + '" stroke="#5A6573" stroke-width="3"/>';
+      out += '<text x="' + (tmsX - 6).toFixed(1) + '" y="' + (baseY - 68) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#5A6573">TMS (0.0 ppm)</text>';
+
+      // Sample peaks (clickable)
+      const totalH = m.peaks.reduce(function (acc, p) { return acc + p.h; }, 0);
+      const maxPeakH = Math.max.apply(null, m.peaks.map(function (p) { return p.h; }));
+      const placedLabels = [];
+      m.peaks.forEach(function (p, idx) {
+        const px = xOf(p.d);
+        const ph = 42 + (p.h / maxPeakH) * 120;
+        const sel = idx === curNmrPeak;
+        let ly = baseY - ph - 16;
+        let staggered = false;
+        placedLabels.forEach(function (prev) {
+          if (Math.abs(px - prev.x) < 78 && Math.abs(ly - prev.y) < 18) {
+            ly -= 18;
+            staggered = true;
+          }
+        });
+        placedLabels.push({ x: px, y: ly });
+        out += '<g class="nmr-hit" data-pid="' + idx + '" tabindex="0" role="button" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="Peak at ' + p.d + ' ppm, ' + escHtml(p.lbl) + '" style="cursor:pointer">';
+        if (sel) {
+          out += '<rect x="' + (px - 18).toFixed(1) + '" y="' + (baseY - ph - 12).toFixed(1) + '" width="36" height="' + (ph + 12).toFixed(1) + '" rx="6" fill="' + p.col + '" opacity="0.14"/>';
+        }
+        out += '<line x1="' + px.toFixed(1) + '" y1="' + baseY + '" x2="' + px.toFixed(1) + '" y2="' + (baseY - ph).toFixed(1) + '" stroke="' + p.col + '" stroke-width="' + (sel ? "5.5" : "4") + '" stroke-linecap="round"/>';
+        out += '<circle cx="' + px.toFixed(1) + '" cy="' + (baseY - ph).toFixed(1) + '" r="' + (sel ? 6 : 4.5) + '" fill="' + p.col + '" stroke="#fff" stroke-width="1.8"/>';
+        if (staggered) {
+          out += '<line x1="' + px.toFixed(1) + '" y1="' + (baseY - ph - 8).toFixed(1) + '" x2="' + px.toFixed(1) + '" y2="' + (ly + 4).toFixed(1) + '" stroke="' + p.col + '" stroke-width="1.2" stroke-dasharray="2 2"/>';
+        }
+        out += '<text x="' + px.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + p.col + '">' + p.d + ' ppm (' + p.h + 'H)</text>';
+        out += '</g>';
+      });
+
+      // Stepped integration trace overlay (from left/high delta to right/low delta)
+      if (showInteg) {
+        const sorted = m.peaks.slice().sort(function (a, b) { return b.d - a.d; });
+        let cum = 0;
+        let yCur = baseY - 12;
+        const maxStepSpan = plotH - 36;
+        let pathPts = [padL + "," + yCur.toFixed(1)];
+        sorted.forEach(function (p) {
+          const px = xOf(p.d);
+          pathPts.push((px - 14).toFixed(1) + "," + yCur.toFixed(1));
+          cum += p.h;
+          const yNext = (baseY - 12) - (cum / totalH) * maxStepSpan;
+          pathPts.push((px + 14).toFixed(1) + "," + yNext.toFixed(1));
+          out += '<text x="' + (px + 18).toFixed(1) + '" y="' + ((yCur + yNext) / 2 + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#256F2A">+' + p.h + 'H</text>';
+          yCur = yNext;
+        });
+        pathPts.push((tmsX - 18).toFixed(1) + "," + yCur.toFixed(1));
+        out += '<polyline points="' + pathPts.join(" ") + '" fill="none" stroke="#256F2A" stroke-width="2.4" stroke-dasharray="6 3"/>';
+      }
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".nmr-hit").forEach(function (g) {
+        g.addEventListener("click", function () { curNmrPeak = Number(g.dataset.pid); renderNMR(false); });
+        g.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); curNmrPeak = Number(g.dataset.pid); renderNMR(true); }
+        });
+      });
+      if (restoreFocus) {
+        const activeHit = svg.querySelector('.nmr-hit[data-pid="' + curNmrPeak + '"]');
+        if (activeHit) activeHit.focus();
+      }
+
+      const pk = m.peaks[curNmrPeak] || m.peaks[0];
+      byId("nmr-envs").textContent = m.peaks.length + (m.peaks.length === 1 ? " environment" : " environments");
+      byId("nmr-ratio").textContent = m.ratio;
+      byId("nmr-sel-d").textContent = pk.d + " ppm (" + pk.h + "H)";
+      byId("nmr-sel-env").textContent = pk.sec21;
+      byId("nmr-note").innerHTML = "<strong>" + escHtml(pk.lbl) + ":</strong> " + escHtml(pk.note) + "<br><span class=\"muted\">" + escHtml(m.summary) + "</span>";
+    }
+
+    document.querySelectorAll("[data-nmr]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curNmr = b.dataset.nmr;
+        curNmrPeak = 0;
+        document.querySelectorAll("[data-nmr]").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderNMR();
+      });
+    });
+
+    byId("btn-integ").addEventListener("click", function () {
+      showInteg = !showInteg;
+      this.classList.toggle("active", showInteg);
+      this.setAttribute("aria-pressed", showInteg ? "true" : "false");
+      this.textContent = showInteg ? "Integration Trace: ON" : "Integration Trace: OFF";
+      renderNMR();
+    });
+    renderNMR();
+
+    /* ---------------- Quick Check (8 Questions, keys: 1, 3, 0, 2, 2, 0, 3, 1) ---------------- */
+    quickCheck(byId("qc-h5"), [
+      {
+        q: "Which region of the electromagnetic spectrum is used to excite nuclear spin transitions in <sup>1</sup>H NMR spectroscopy?",
+        o: [
+          "Infrared radiation",
+          "Radiofrequency (radio waves)",
+          "Ultraviolet radiation",
+          "X-rays"
+        ],
+        a: 1,
+        e: "NMR spectroscopy uses low-energy radiofrequency (RF) radiation inside a strong magnetic field to flip nuclear spins between lower and higher energy alignments."
+      },
+      {
+        q: "Which statement is NOT a valid reason for using tetramethylsilane (TMS, Si(CH<sub>3</sub>)<sub>4</sub>) as the 0 ppm reference standard in <sup>1</sup>H NMR?",
+        o: [
+          "Its 12 chemically equivalent protons produce a single strong, sharp peak.",
+          "It is chemically inert and volatile, so it does not react with the sample and is easily removed.",
+          "Its protons are more shielded than almost all organic protons, placing its signal clear of sample peaks.",
+          "It contains electronegative silicon atoms that strongly deshield its protons to 12 ppm."
+        ],
+        a: 3,
+        e: "Silicon is less electronegative than carbon, so TMS protons are strongly <em>shielded</em> and appear at the far right (&delta; = 0.0 ppm), not deshielded at 12 ppm."
+      },
+      {
+        q: "How many peaks appear in the low-resolution <sup>1</sup>H NMR spectrum of propanone (CH<sub>3</sub>COCH<sub>3</sub>)?",
+        o: [
+          "1 peak",
+          "2 peaks",
+          "3 peaks",
+          "6 peaks"
+        ],
+        a: 0,
+        e: "By symmetry, all six hydrogen atoms in propanone occupy the exact same chemical environment, giving a single peak around 2.1 ppm."
+      },
+      {
+        q: "What does the vertical step height of an integration trace on a <sup>1</sup>H NMR spectrum represent?",
+        o: [
+          "The wavenumber of the C&ndash;H bond vibration",
+          "The relative molecular mass of the fragment",
+          "The relative number of protons in that chemical environment",
+          "The number of neighbouring protons on adjacent carbon atoms"
+        ],
+        a: 2,
+        e: "Each step height on the integration trace is proportional to the area under the corresponding peak, which is directly proportional to the relative number of H atoms in that environment."
+      },
+      {
+        q: "In which section of the 2025 IB Chemistry Data Booklet are <sup>1</sup>H NMR chemical shift (&delta;) ranges located?",
+        o: [
+          "Section 20",
+          "Section 22",
+          "Section 21",
+          "Section 19"
+        ],
+        a: 2,
+        e: "In the 2025 IB Chemistry Data Booklet, Section 21 provides <sup>1</sup>H NMR chemical shifts (Section 20 is IR and Section 22 is MS fragments)."
+      },
+      {
+        q: "How many signals and what integration ratio are expected in the low-resolution <sup>1</sup>H NMR spectrum of methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>)?",
+        o: [
+          "2 signals in a 1 : 1 ratio (3H : 3H)",
+          "1 signal representing all 6 protons",
+          "3 signals in a 3 : 2 : 1 ratio",
+          "2 signals in a 3 : 1 ratio"
+        ],
+        a: 0,
+        e: "The two &minus;CH<sub>3</sub> groups are in different environments (CH<sub>3</sub>&minus;CO&minus; at ~2.0 ppm and &minus;O&minus;CH<sub>3</sub> at ~3.7 ppm), giving 2 signals of equal area (3 : 3 = 1 : 1)."
+      },
+      {
+        q: "A proton signal appears far downfield at &delta; = 9.8 ppm. Using Section 21, which functional group is most consistent with this chemical shift?",
+        o: [
+          "Alkane methyl group (R&minus;CH<sub>3</sub>)",
+          "Ketone methyl group (CH<sub>3</sub>&minus;CO&minus;R)",
+          "Alkyl amine (R&minus;NH<sub>2</sub>)",
+          "Aldehyde proton (R&minus;CHO)"
+        ],
+        a: 3,
+        e: "Section 21 lists aldehyde protons (R&minus;CHO) at 9.3&ndash;10.5 ppm because the electronegative carbonyl oxygen strongly deshields the directly attached proton."
+      },
+      {
+        q: "Why does the &minus;CH<sub>2</sub>&minus; signal of ethanol (3.7 ppm) appear at a higher chemical shift than its &minus;CH<sub>3</sub> signal (1.2 ppm)?",
+        o: [
+          "The &minus;CH<sub>2</sub>&minus; protons experience stronger spin&ndash;spin splitting, which shifts their signal further downfield.",
+          "The electronegative oxygen atom withdraws electron density from the adjacent &minus;CH<sub>2</sub>&minus; group, deshielding those protons.",
+          "The &minus;CH<sub>3</sub> group is closer to the electronegative oxygen atom, increasing electron shielding around its protons.",
+          "Hydrogen bonding with the solvent selectively shields the terminal &minus;CH<sub>3</sub> protons relative to TMS."
+        ],
+        a: 1,
+        e: "Oxygen's high electronegativity pulls electron density away from the neighbouring &minus;CH<sub>2</sub>&minus; protons, reducing shielding and shifting their resonance downfield to 3.7 ppm."
+      }
+    ], { title: "H5 Quick Check · Proton NMR Basics (HL)", hl: true });
+  </script>
+</body>
+</html>

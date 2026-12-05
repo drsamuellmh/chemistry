@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H1 · Interpreting Mass Spectra (AHL) · Grade 11 S1.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H1</span>
+          <span class="s"><i>m/z</i></span>
+          <span class="n">S1.2.3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">Additional Higher Level (AHL)</span> Structure 1.2.3 &middot; HL 1 of 1 (1 hour)</p>
+          <h1>Interpreting Mass Spectra (AHL)</h1>
+          <p class="lead">Mass spectra measure the exact isotopic composition of an element and allow us to calculate <i>A</i><sub>r</sub> directly from experimental peaks. Learn how to read <i>m/z</i> (or <i>m/e</i>) axes, handle both % abundance and base-peak-100 relative intensity scales, and spot 2+ ions and diatomic molecular peaks.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#axes-context">1. Mass spec &amp; axes</a>
+            <a href="#pct-spectra">2. % abundance spectra</a>
+            <a href="#rel-intensity">3. Base-peak-100 trap</a>
+            <a href="#spectrum-lab">4. Interactive spectrum lab</a>
+            <a href="#hl-stretches">5. 2+ ions, Cl<sub>2</sub> &amp; S3.2</a>
+            <a href="#check">6. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="axes-context">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 6 &middot; Structure 1.2.3</p>
+        <h2>How a Mass Spectrum Is Produced &amp; How to Read Its Axes</h2>
+
+        <div class="callout purple">
+          <strong>2025 IB Scope Boundary:</strong> The IB Chemistry Guide explicitly states: <em>"The operational details of the mass spectrometer will not be assessed."</em> You will <strong>not</strong> be asked to describe magnetic deflection, drift tubes, or electron-gun engineering. You <strong>will</strong> be assessed on interpreting the output mass spectrum (identifying isotopes, reading relative abundances, and calculating <i>A</i><sub>r</sub>).
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card top-purple">
+            <h3>Four Basic Stages (Context Only)</h3>
+            <p>To understand why peaks are positive ions detected by mass-to-charge ratio, keep the 4-stage pipeline in mind:</p>
+            <ol>
+              <li><strong>Vapourised:</strong> the sample is turned into a gas so individual atoms or molecules can move freely.</li>
+              <li><strong>Ionised:</strong> atoms are ionised to form <strong>positive ions</strong> (mostly 1+ ions, e.g. X(g) &rarr; X<sup>+</sup>(g) + e<sup>&minus;</sup>).</li>
+              <li><strong>Accelerated:</strong> an electric field accelerates the positive ions.</li>
+              <li><strong>Detected:</strong> each ion hits the detector and produces a signal plotted by its <strong>mass-to-charge ratio</strong>, written <span class="mono"><i>m/z</i></span> (or <span class="mono"><i>m/e</i></span> in some notes).</li>
+            </ol>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Reading the Two Axes of a Mass Spectrum</h3>
+            <ul>
+              <li><strong>x-axis (<span class="mono"><i>m/z</i></span> or <span class="mono"><i>m/e</i></span>):</strong> mass-to-charge ratio of the detected ion. For singly charged <strong>+1 ions</strong> (<span class="mono"><i>z</i> = 1</span>), <span class="mono"><i>m/z</i></span> equals the isotopic mass directly.</li>
+              <li><strong>Number of peaks:</strong> for an atomic element spectrum (only +1 ions), each peak represents <strong>one isotope</strong>.</li>
+              <li><strong>y-axis (Peak height):</strong> gives how common each isotope is. Always check the y-axis label:
+                <ul>
+                  <li><strong>Percentage abundance (%):</strong> peak heights sum to 100.</li>
+                  <li><strong>Relative abundance / Relative intensity:</strong> the tallest peak (the <strong>base peak</strong>) is often set to 100, so the heights sum to <strong>more than 100</strong>!</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="pct-spectra">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 6 &middot; Percentage Abundance Spectra</p>
+        <h2>Worked Example: Calculating <i>A</i><sub>r</sub> of Boron from Its Mass Spectrum</h2>
+
+        <div class="grid-2" style="align-items:center">
+          <div class="card top-purple">
+            <h3>Mass Spectrum of Boron (% Abundance)</h3>
+            <svg viewBox="0 0 380 230" style="width:100%;height:auto;display:block" role="img" aria-label="Mass spectrum of boron showing peak at m/z 10 with 19.9 percent abundance and peak at m/z 11 with 80.1 percent abundance">
+              <rect x="0" y="0" width="380" height="230" rx="10" fill="#f7f9fc"/>
+              <!-- Axes -->
+              <line x1="62" y1="185" x2="340" y2="185" stroke="#1b2430" stroke-width="2"/>
+              <line x1="62" y1="185" x2="62" y2="24" stroke="#1b2430" stroke-width="2"/>
+              <!-- Gridlines (100% = 160px, from y=185 up to y=25) -->
+              <line x1="62" y1="145" x2="335" y2="145" stroke="#e2e7ee" stroke-width="1"/>
+              <line x1="62" y1="105" x2="335" y2="105" stroke="#e2e7ee" stroke-width="1"/>
+              <line x1="62" y1="65" x2="335" y2="65" stroke="#e2e7ee" stroke-width="1"/>
+              <line x1="62" y1="25" x2="335" y2="25" stroke="#e2e7ee" stroke-width="1"/>
+              <text x="54" y="189" text-anchor="end" font-size="11" fill="#4f5b6b">0</text>
+              <text x="54" y="149" text-anchor="end" font-size="11" fill="#4f5b6b">25</text>
+              <text x="54" y="109" text-anchor="end" font-size="11" fill="#4f5b6b">50</text>
+              <text x="54" y="69" text-anchor="end" font-size="11" fill="#4f5b6b">75</text>
+              <text x="54" y="29" text-anchor="end" font-size="11" fill="#4f5b6b">100</text>
+              <!-- Axis labels -->
+              <text x="18" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430" transform="rotate(-90 18 110)">% Abundance</text>
+              <text x="200" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">Mass-to-charge ratio (m/z or m/e)</text>
+              <!-- Peaks: scale 100% = 160px -->
+              <rect x="148" y="153.2" width="14" height="31.8" rx="2" fill="#643899"/>
+              <text x="155" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">19.9%</text>
+              <text x="155" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">10</text>
+
+              <rect x="228" y="56.8" width="14" height="128.2" rx="2" fill="#643899"/>
+              <text x="235" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">80.1%</text>
+              <text x="235" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">11</text>
+            </svg>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Step-by-Step Solution (to 2 d.p.)</h3>
+            <p><strong>Step 1 &middot; Identify the isotopes from the x-axis:</strong><br>
+            Two peaks at <span class="mono"><i>m/z</i> = 10</span> (<sup>10</sup>B<sup>+</sup>) and <span class="mono"><i>m/z</i> = 11</span> (<sup>11</sup>B<sup>+</sup>).</p>
+            <p><strong>Step 2 &middot; Check the y-axis sum:</strong><br>
+            19.9 + 80.1 = <strong>100.0%</strong> (so we divide by 100).</p>
+            <div class="eq-block">
+              Total mass of 100 atoms = (19.9 &times; 10) + (80.1 &times; 11)<br>
+              = 199.0 + 881.1 = 1080.1<br>
+              <i>A</i><sub>r</sub>(B) = 1080.1 / 100 = 10.801 &approx; <strong>10.80</strong> (2 d.p.)
+            </div>
+            <p class="muted" style="margin-top:10px;margin-bottom:0"><strong>Sanity check:</strong> 80.1% is <sup>11</sup>B, so <i>A</i><sub>r</sub> sits very close to 11 (IB Periodic Table lists 10.81 using exact isotopic masses).</p>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:20px">
+          <strong>Examiner Tips &middot; Reading Real IB Mass Spectra:</strong>
+          <ul style="margin-bottom:0">
+            <li><strong>Unlabelled bars:</strong> Real IB exam papers often omit numbers above the bars; use a ruler to read each bar height carefully off the y-axis and always check whether the heights sum to 100.</li>
+            <li><strong>No-calculator Paper 1A estimation:</strong> You can eliminate wrong MCQ options instantly because <i>A</i><sub>r</sub> is always pulled toward the tallest peak (e.g. a 4:1 ratio of <sup>11</sup>B to <sup>10</sup>B puts <i>A</i><sub>r</sub> about four-fifths of the way from 10 to 11, near 10.8).</li>
+            <li><strong>Identifying an unknown element:</strong> Once you calculate <i>A</i><sub>r</sub> from an unlabelled spectrum, match your value against the Periodic Table in <strong>Data Booklet &sect;7</strong> to identify the element.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="rel-intensity">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 6 &middot; High-Yield HL Exam Trap</p>
+        <h2>The Base-Peak-100 Trap: Normalising Relative Intensity Spectra</h2>
+
+        <div class="callout amber">
+          <strong>Number-One HL Mistake in S1.2.3:</strong> Real mass spectrometers often scale the <strong>tallest peak (base peak) to 100</strong> rather than making all peaks sum to 100. If you blindly divide by 100 when the heights sum to 126.6, your answer will be 30.79 for magnesium (heavier than the heaviest isotope <sup>26</sup>Mg)! Always divide by <strong>&Sigma;(all peak heights)</strong>.
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card top-purple">
+            <h3>Worked Example &middot; Magnesium (Relative Intensity)</h3>
+            <p>A mass spectrum of magnesium shows three peaks measured as <strong>relative intensity</strong> (base peak = 100):</p>
+            <ul>
+              <li><i>m/z</i> = 24 (<sup>24</sup>Mg<sup>+</sup>): height = <strong>100.0</strong></li>
+              <li><i>m/z</i> = 25 (<sup>25</sup>Mg<sup>+</sup>): height = <strong>12.7</strong></li>
+              <li><i>m/z</i> = 26 (<sup>26</sup>Mg<sup>+</sup>): height = <strong>13.9</strong></li>
+            </ul>
+            <p><strong>Step 1 &middot; Sum all peak heights:</strong><br>
+            <span class="mono">&Sigma; heights = 100.0 + 12.7 + 13.9 = <strong>126.6</strong></span></p>
+            <p><strong>Step 2 &middot; Divide weighted sum by 126.6 (NOT 100):</strong></p>
+            <div class="eq-block">
+              <i>A</i><sub>r</sub>(Mg) = [(100.0 &times; 24) + (12.7 &times; 25) + (13.9 &times; 26)] / 126.6<br>
+              = (2400 + 317.5 + 361.4) / 126.6<br>
+              = 3078.9 / 126.6 = 24.3199 &approx; <strong>24.32</strong> (2 d.p.)
+            </div>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Converting Relative Intensity to % Abundance</h3>
+            <p>If an exam question also asks for the <strong>percentage abundance</strong> of each isotope from a base-peak-100 spectrum, divide each height by the total sum and multiply by 100:</p>
+            <ul>
+              <li>% <sup>24</sup>Mg = (100.0 / 126.6) &times; 100 = <strong>79.0%</strong></li>
+              <li>% <sup>25</sup>Mg = (12.7 / 126.6) &times; 100 = <strong>10.0%</strong></li>
+              <li>% <sup>26</sup>Mg = (13.9 / 126.6) &times; 100 = <strong>11.0%</strong></li>
+            </ul>
+            <p class="muted" style="margin-bottom:0">Check: 79.0 + 10.0 + 11.0 = 100.0%. Both methods give the exact same <i>A</i><sub>r</sub> = 24.32.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="spectrum-lab">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 6 &middot; Interactive HL Lab</p>
+        <h2>Interactive Mass Spectrum Explorer (6 Real IB Spectra)</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Click Any Peak to Inspect Its Ion, Subatomic Particles &amp; Contribution to <i>A</i><sub>r</sub></span>
+              <h3>Explore Atomic, Base-Peak-100, 2+ Ion, and Diatomic Mass Spectra</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Switch between the 6 spectra below, then <strong>click any vertical peak bar</strong> on the graph to see the exact ion species, proton/neutron/electron count, and full <i>A</i><sub>r</sub> working.
+          </div>
+
+          <div class="btn-row" id="ms-presets" role="group" aria-label="Select mass spectrum preset">
+            <button class="btn hl-btn active" type="button" data-ms="b" aria-pressed="true">Boron (% abundance)</button>
+            <button class="btn hl-btn" type="button" data-ms="mgBase" aria-pressed="false">Magnesium (Base peak = 100)</button>
+            <button class="btn hl-btn" type="button" data-ms="mg2p" aria-pressed="false">Magnesium (+ <sup>24</sup>Mg<sup>2+</sup> peak)</button>
+            <button class="btn hl-btn" type="button" data-ms="pb" aria-pressed="false">Lead (4 isotopes)</button>
+            <button class="btn hl-btn" type="button" data-ms="cl2" aria-pressed="false">Chlorine Cl<sub>2</sub> (3:1 &amp; 9:6:1)</button>
+            <button class="btn hl-btn" type="button" data-ms="br2" aria-pressed="false">Bromine Br<sub>2</sub> (1:1 &amp; 1:2:1)</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="ms-svg" viewBox="0 0 740 260" style="width:100%;min-width:580px;display:block" role="group" aria-label="Interactive mass spectrum explorer"></svg>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px">
+            <div class="callout purple" id="ms-peak-info" aria-live="polite" style="margin:0"></div>
+            <div class="eq-block" id="ms-ar-calc" aria-live="polite" style="margin:0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="hl-stretches">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 6 &middot; HL Exam Stretches &amp; S3.2 Link</p>
+        <h2>Doubly Charged Ions (2+), Diatomic Molecules &amp; Bridge to S3.2</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>1. Doubly Charged Ions (<i>z</i> = 2)</h3>
+            <p>Occasionally an atom loses <strong>two electrons</strong> during ionisation, forming a <strong>2+ ion</strong>. Because the x-axis plots <span class="mono"><i>m/z</i></span>:</p>
+            <ul>
+              <li><sup>24</sup>Mg<sup>+</sup> appears at <span class="mono">24 / 1 = <strong>24</strong></span></li>
+              <li><sup>24</sup>Mg<sup>2+</sup> appears at <span class="mono">24 / 2 = <strong>12</strong></span> (half the mass!)</li>
+              <li><sup>25</sup>Mg<sup>2+</sup> appears at <span class="mono">25 / 2 = <strong>12.5</strong></span> (a half-integer <i>m/z</i> peak!)</li>
+            </ul>
+            <p class="muted" style="margin-bottom:0"><strong>Exam rule:</strong> Small peaks at exactly half the mass of the main peaks are 2+ ions, NOT lighter impurity isotopes. Exclude them when computing <i>A</i><sub>r</sub> from the +1 isotope cluster.</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>2. Diatomic Molecular Peaks (Cl<sub>2</sub><sup>+</sup> &amp; Br<sub>2</sub><sup>+</sup>)</h3>
+            <p>When diatomic gases enter a mass spectrometer, some molecules stay intact when ionised (forming <strong>molecular ions</strong>, X<sub>2</sub><sup>+</sup>), while others break apart into single atoms (forming <strong>atomic fragment ions</strong>, X<sup>+</sup>):</p>
+            <ul>
+              <li><strong>Chlorine (75% <sup>35</sup>Cl, 25% <sup>37</sup>Cl):</strong>
+                <br>Atomic peaks: <i>m/z</i> 35 and 37 in a <strong>3 : 1</strong> ratio.
+                <br>Molecular peaks: <i>m/z</i> 70 (<sup>35</sup>Cl<sub>2</sub><sup>+</sup>), 72 (two distinct combinations: <sup>35</sup>Cl&ndash;<sup>37</sup>Cl<sup>+</sup> and <sup>37</sup>Cl&ndash;<sup>35</sup>Cl<sup>+</sup>, which is why the middle term has a factor of <strong>2&times;</strong>), and 74 (<sup>37</sup>Cl<sub>2</sub><sup>+</sup>) in a <strong>9 : 6 : 1</strong> ratio (0.75<sup>2</sup> : 2&times;0.75&times;0.25 : 0.25<sup>2</sup>).</li>
+              <li><strong>Bromine (50% <sup>79</sup>Br, 50% <sup>81</sup>Br):</strong>
+                <br>Atomic peaks: <i>m/z</i> 79 and 81 in a <strong>1 : 1</strong> ratio.
+                <br>Molecular peaks: <i>m/z</i> 158, 160 (two combinations: <sup>79</sup>Br&ndash;<sup>81</sup>Br<sup>+</sup> and <sup>81</sup>Br&ndash;<sup>79</sup>Br<sup>+</sup>), and 162 in a <strong>1 : 2 : 1</strong> ratio.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout teal" style="margin-top:20px">
+          <strong>Bridge to Structure 3.2 (Organic Mass Spectrometry):</strong> The IB Chemistry Guide asks: <em>"How does the fragmentation pattern of a compound in the mass spectrometer help in the determination of its structure?"</em> In S3.2, you will apply the exact same <i>m/z</i> axis to whole organic molecules: the highest major peak (molecular ion, M<sup>+</sup>) gives the relative molecular mass <i>M</i><sub>r</sub>, while smaller peaks show specific fragments lost (e.g. &minus;15 for CH<sub>3</sub>, &minus;17 for OH, &minus;29 for C<sub>2</sub>H<sub>5</sub> or CHO, listed in Data Booklet &sect;22).
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 6 of 6 &middot; Check Yourself</p>
+        <h2>H1 Quick Check (8 HL IB-Style Questions)</h2>
+        <div id="qc-h1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h1-mass-spectra.html");
+
+    const SPECTRA = {
+      b: {
+        title: "Boron (B, Z = 5) · Percentage Abundance Spectrum",
+        ylabel: "% Abundance",
+        xmin: 8, xmax: 13, ymax: 100,
+        peaks: [
+          { mz: 10, h: 19.9, ion: "<sup>10</sup>B<sup>+</sup>", label: "B-10+", p: 5, n: 5, e: 4, note: "Lighter boron isotope (19.9% abundance)." },
+          { mz: 11, h: 80.1, ion: "<sup>11</sup>B<sup>+</sup>", label: "B-11+", p: 5, n: 6, e: 4, note: "Dominant boron isotope (80.1% abundance)." }
+        ],
+        calc: "<strong>% Abundance sum = 100.0%:</strong><br><i>A</i><sub>r</sub>(B) = [(10 &times; 19.9) + (11 &times; 80.1)] / 100 = 1080.1 / 100 = <strong>10.80</strong> (2 d.p.)"
+      },
+      mgBase: {
+        title: "Magnesium (Mg, Z = 12) · Base-Peak-100 Relative Intensity",
+        ylabel: "Relative Intensity",
+        xmin: 22, xmax: 28, ymax: 120,
+        peaks: [
+          { mz: 24, h: 100.0, ion: "<sup>24</sup>Mg<sup>+</sup>", label: "Mg-24+", p: 12, n: 12, e: 11, note: "Base peak scaled to 100.0 (79.0% of total)." },
+          { mz: 25, h: 12.7, ion: "<sup>25</sup>Mg<sup>+</sup>", label: "Mg-25+", p: 12, n: 13, e: 11, note: "12.7 / 126.6 = 10.0% abundance." },
+          { mz: 26, h: 13.9, ion: "<sup>26</sup>Mg<sup>+</sup>", label: "Mg-26+", p: 12, n: 14, e: 11, note: "13.9 / 126.6 = 11.0% abundance." }
+        ],
+        calc: "<strong>Sum of heights = 100.0 + 12.7 + 13.9 = 126.6 (&ne; 100!):</strong><br><i>A</i><sub>r</sub>(Mg) = [(24&times;100.0) + (25&times;12.7) + (26&times;13.9)] / 126.6 = 3078.9 / 126.6 = <strong>24.32</strong>"
+      },
+      mg2p: {
+        title: "Magnesium with Doubly Charged ²⁴Mg²⁺ Peak at m/z = 12",
+        ylabel: "Relative Intensity",
+        xmin: 10, xmax: 28, ymax: 120,
+        peaks: [
+          { mz: 12, h: 8.0, ion: "<sup>24</sup>Mg<sup>2+</sup>", label: "Mg-24 2+", p: 12, n: 12, e: 10, note: "Doubly charged ion! m/z = 24 / 2 = 12. Exclude from +1 cluster Ar calculation.", special: true },
+          { mz: 24, h: 100.0, ion: "<sup>24</sup>Mg<sup>+</sup>", label: "Mg-24+", p: 12, n: 12, e: 11, note: "Main +1 peak for <sup>24</sup>Mg." },
+          { mz: 25, h: 12.7, ion: "<sup>25</sup>Mg<sup>+</sup>", label: "Mg-25+", p: 12, n: 13, e: 11, note: "Main +1 peak for <sup>25</sup>Mg." },
+          { mz: 26, h: 13.9, ion: "<sup>26</sup>Mg<sup>+</sup>", label: "Mg-26+", p: 12, n: 14, e: 11, note: "Main +1 peak for <sup>26</sup>Mg." }
+        ],
+        calc: "<strong>Ignore the 2+ peak at <i>m/z</i> = 12 when finding <i>A</i><sub>r</sub>:</strong><br>Use only the +1 isotope peaks (24, 25, 26): <i>A</i><sub>r</sub>(Mg) = 3078.9 / 126.6 = <strong>24.32</strong>"
+      },
+      pb: {
+        title: "Lead (Pb, Z = 82) · Four-Isotope Percentage Abundance",
+        ylabel: "% Abundance",
+        xmin: 202, xmax: 210, ymax: 60,
+        peaks: [
+          { mz: 204, h: 2.0, ion: "<sup>204</sup>Pb<sup>+</sup>", label: "Pb-204+", p: 82, n: 122, e: 81, note: "Minor isotope (2%)." },
+          { mz: 206, h: 24.0, ion: "<sup>206</sup>Pb<sup>+</sup>", label: "Pb-206+", p: 82, n: 124, e: 81, note: "24% abundance." },
+          { mz: 207, h: 22.0, ion: "<sup>207</sup>Pb<sup>+</sup>", label: "Pb-207+", p: 82, n: 125, e: 81, note: "22% abundance." },
+          { mz: 208, h: 52.0, ion: "<sup>208</sup>Pb<sup>+</sup>", label: "Pb-208+", p: 82, n: 126, e: 81, note: "Most abundant isotope (52%)." }
+        ],
+        calc: "<strong>% Abundance sum = 2 + 24 + 22 + 52 = 100%:</strong><br><i>A</i><sub>r</sub>(Pb) = [(204&times;2)+(206&times;24)+(207&times;22)+(208&times;52)] / 100 = 20722 / 100 = <strong>207.22</strong>"
+      },
+      cl2: {
+        title: "Chlorine Gas (Cl₂, Z = 17) · Atomic 3:1 & Molecular 9:6:1 Peaks",
+        ylabel: "Relative Intensity",
+        ymax: 100,
+        split: { leftMin: 32, leftMax: 40, rightMin: 67, rightMax: 77, cut: 50 },
+        peaks: [
+          { mz: 35, h: 75, ion: "<sup>35</sup>Cl<sup>+</sup>", label: "Cl-35+", p: 17, n: 18, e: 16, note: "Atomic fragment ion (75% of Cl atoms)." },
+          { mz: 37, h: 25, ion: "<sup>37</sup>Cl<sup>+</sup>", label: "Cl-37+", p: 17, n: 20, e: 16, note: "Atomic fragment ion (25% of Cl atoms) &rarr; 3:1 atomic ratio." },
+          { mz: 70, h: 56.25, ion: "<sup>35</sup>Cl&ndash;<sup>35</sup>Cl<sup>+</sup>", label: "Cl2-70+", p: 34, n: 36, e: 33, note: "Probability 0.75 &times; 0.75 = 9/16 (56.25%).", special: true },
+          { mz: 72, h: 37.5, ion: "<sup>35</sup>Cl&ndash;<sup>37</sup>Cl<sup>+</sup>", label: "Cl2-72+", p: 34, n: 38, e: 33, note: "Two combinations (35-37 and 37-35): 2 &times; 0.75 &times; 0.25 = 6/16 (37.5%).", special: true },
+          { mz: 74, h: 6.25, ion: "<sup>37</sup>Cl&ndash;<sup>37</sup>Cl<sup>+</sup>", label: "Cl2-74+", p: 34, n: 40, e: 33, note: "Probability 0.25 &times; 0.25 = 1/16 (6.25%) &rarr; 9:6:1 molecular ratio.", special: true }
+        ],
+        calc: "<strong>Atomic cluster (35, 37):</strong> <i>A</i><sub>r</sub>(Cl) = (35&times;75 + 37&times;25)/100 = <strong>35.50</strong> (using 75/25 approximation).<br><strong>Molecular cluster (70, 72, 74):</strong> ratio 56.25 : 37.5 : 6.25 = <strong>9 : 6 : 1</strong>."
+      },
+      br2: {
+        title: "Bromine Gas (Br₂, Z = 35) · Atomic 1:1 & Molecular 1:2:1 Peaks",
+        ylabel: "Relative Intensity",
+        ymax: 100,
+        split: { leftMin: 76, leftMax: 84, rightMin: 155, rightMax: 165, cut: 100 },
+        peaks: [
+          { mz: 79, h: 50, ion: "<sup>79</sup>Br<sup>+</sup>", label: "Br-79+", p: 35, n: 44, e: 34, note: "Atomic fragment ion (~50% abundance)." },
+          { mz: 81, h: 50, ion: "<sup>81</sup>Br<sup>+</sup>", label: "Br-81+", p: 35, n: 46, e: 34, note: "Atomic fragment ion (~50% abundance) &rarr; 1:1 atomic ratio." },
+          { mz: 158, h: 25, ion: "<sup>79</sup>Br&ndash;<sup>79</sup>Br<sup>+</sup>", label: "Br2-158+", p: 70, n: 88, e: 69, note: "0.50 &times; 0.50 = 1/4 (25%).", special: true },
+          { mz: 160, h: 50, ion: "<sup>79</sup>Br&ndash;<sup>81</sup>Br<sup>+</sup>", label: "Br2-160+", p: 70, n: 90, e: 69, note: "Two combinations (79-81 and 81-79): 2 &times; 0.50 &times; 0.50 = 2/4 (50%).", special: true },
+          { mz: 162, h: 25, ion: "<sup>81</sup>Br&ndash;<sup>81</sup>Br<sup>+</sup>", label: "Br2-162+", p: 70, n: 92, e: 69, note: "0.50 &times; 0.50 = 1/4 (25%) &rarr; 1:2:1 molecular ratio.", special: true }
+        ],
+        calc: "<strong>Atomic cluster (79, 81):</strong> <i>A</i><sub>r</sub>(Br) = (79&times;50 + 81&times;50)/100 = <strong>80.00</strong> (approx).<br><strong>Molecular cluster (158, 160, 162):</strong> ratio 25 : 50 : 25 = <strong>1 : 2 : 1</strong>."
+      }
+    };
+
+    let curSpecKey = "b";
+    let selPeakIdx = 0;
+
+    function mapPeakX(sp, mz, L, R) {
+      if (sp.split) {
+        const spInfo = sp.split;
+        if (mz < spInfo.cut) {
+          return L + ((mz - spInfo.leftMin) / (spInfo.leftMax - spInfo.leftMin)) * (314 - L);
+        }
+        return 394 + ((mz - spInfo.rightMin) / (spInfo.rightMax - spInfo.rightMin)) * (R - 394);
+      }
+      return L + ((mz - sp.xmin) / (sp.xmax - sp.xmin)) * (R - L);
+    }
+
+    function renderSpectrum(restoreFocus) {
+      const sp = SPECTRA[curSpecKey];
+      const svg = byId("ms-svg");
+      const L = 74, R = 708, T = 36, B = 205;
+      const H = B - T;
+
+      let s = '<rect x="0" y="0" width="740" height="260" rx="10" fill="#f7f9fc"/>';
+      s += '<text x="390" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">' + sp.title + '</text>';
+      /* Horizontal gridlines */
+      for (let g = 0; g <= 4; g++) {
+        const yv = (sp.ymax * g) / 4;
+        const yp = B - (g / 4) * H;
+        s += '<line x1="' + L + '" y1="' + yp.toFixed(1) + '" x2="' + R + '" y2="' + yp.toFixed(1) + '" stroke="#e2e7ee" stroke-width="1"/>';
+        s += '<text x="' + (L - 8) + '" y="' + (yp + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#4f5b6b">' + Math.round(yv) + '</text>';
+      }
+      /* Axes (with clean // break for split diatomic spectra) */
+      if (sp.split) {
+        s += '<line x1="' + L + '" y1="' + B + '" x2="342" y2="' + B + '" stroke="#1b2430" stroke-width="2"/>';
+        s += '<line x1="366" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="#1b2430" stroke-width="2"/>';
+        s += '<line x1="340" y1="' + (B + 7) + '" x2="349" y2="' + (B - 7) + '" stroke="#1b2430" stroke-width="2"/>';
+        s += '<line x1="359" y1="' + (B + 7) + '" x2="368" y2="' + (B - 7) + '" stroke="#1b2430" stroke-width="2"/>';
+      } else {
+        s += '<line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="#1b2430" stroke-width="2"/>';
+      }
+      s += '<line x1="' + L + '" y1="' + B + '" x2="' + L + '" y2="' + T + '" stroke="#1b2430" stroke-width="2"/>';
+      s += '<text x="20" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430" transform="rotate(-90 20 122)">' + sp.ylabel + '</text>';
+      s += '<text x="390" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">Mass-to-charge ratio (m/z or m/e) &middot; click any peak bar</text>';
+
+      sp.peaks.forEach(function (pk, idx) {
+        const xp = mapPeakX(sp, pk.mz, L, R);
+        const ph = (pk.h / sp.ymax) * H;
+        const yp = B - ph;
+        const isSel = idx === selPeakIdx;
+        const barFill = pk.special ? (isSel ? "#c0392b" : "#d96b59") : (isSel ? "#643899" : "#1f5a96");
+        const txtFill = pk.special ? "#a23b1e" : (isSel ? "#643899" : "#1f5a96");
+        const bw = isSel ? 18 : 14;
+        s += '<g class="ms-peak" data-pidx="' + idx + '" tabindex="0" role="button" aria-pressed="' + (isSel ? "true" : "false") + '" aria-label="Peak at m/z ' + pk.mz + ', ' + pk.label + ', height ' + pk.h + '" style="cursor:pointer">';
+        s += '<rect x="' + (xp - bw / 2).toFixed(1) + '" y="' + yp.toFixed(1) + '" width="' + bw + '" height="' + ph.toFixed(1) + '" rx="3" fill="' + barFill + '"' + (isSel ? ' stroke="#1b2430" stroke-width="2"' : '') + '/>';
+        s += '<text x="' + xp.toFixed(1) + '" y="' + (yp - 7).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + txtFill + '">' + pk.h + '</text>';
+        s += '<text x="' + xp.toFixed(1) + '" y="' + (B + 16) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">' + pk.mz + '</text>';
+        s += '</g>';
+      });
+
+      svg.innerHTML = s;
+      const pk = sp.peaks[selPeakIdx] || sp.peaks[0];
+      byId("ms-peak-info").innerHTML =
+        "<strong>Selected peak: <i>m/z</i> = " + pk.mz + " (" + pk.ion + ")</strong><br>" +
+        "Height: <strong>" + pk.h + "</strong> &middot; Particles: <strong>" + pk.p + "p<sup>+</sup>, " + pk.n + "n<sup>0</sup>, " + pk.e + "e<sup>&minus;</sup></strong><br>" +
+        pk.note;
+      byId("ms-ar-calc").innerHTML = sp.calc;
+
+      svg.querySelectorAll(".ms-peak").forEach(function (g) {
+        g.addEventListener("click", function () {
+          selPeakIdx = Number(g.dataset.pidx);
+          renderSpectrum(false);
+        });
+        g.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            selPeakIdx = Number(g.dataset.pidx);
+            renderSpectrum(true);
+          }
+        });
+      });
+
+      if (restoreFocus) {
+        const activeG = svg.querySelector('.ms-peak[data-pidx="' + selPeakIdx + '"]');
+        if (activeG) activeG.focus();
+      }
+    }
+
+    document.querySelectorAll("#ms-presets .btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("#ms-presets .btn").forEach(function (x) {
+          x.classList.remove("active");
+          x.setAttribute("aria-pressed", "false");
+        });
+        b.classList.add("active");
+        b.setAttribute("aria-pressed", "true");
+        curSpecKey = b.dataset.ms;
+        selPeakIdx = 0;
+        renderSpectrum(false);
+      });
+    });
+    renderSpectrum(false);
+
+    /* Quick Check (8 Qs, non-cyclic answer keys: 2, 0, 3, 1, 0, 2, 1, 3) */
+    quickCheck(byId("qc-h1"), [
+      {
+        q: "In a mass spectrum of an element, what does the horizontal axis (<span class='mono'><i>m/z</i></span> or <span class='mono'><i>m/e</i></span>) represent?",
+        o: [
+          "The atomic number Z of each isotope",
+          "The percentage abundance of each isotope",
+          "The mass-to-charge ratio of each detected positive ion",
+          "The number of neutrons in each isotope"
+        ],
+        a: 2,
+        e: "m/z (or m/e) is the mass-to-charge ratio of the positive ions detected. For +1 ions (z = 1), it equals the isotopic mass."
+      },
+      {
+        q: "A lithium mass spectrum shows peaks at <i>m/z</i> = 6 (7.6%) and <i>m/z</i> = 7 (92.4%). What is <i>A</i><sub>r</sub>(Li) to 2 decimal places?",
+        o: [
+          "6.92",
+          "6.50",
+          "6.08",
+          "6.76"
+        ],
+        a: 0,
+        e: "[(6 &times; 7.6) + (7 &times; 92.4)] / 100 = (45.6 + 646.8) / 100 = 692.4 / 100 = 6.924 &approx; 6.92 (2 d.p.)."
+      },
+      {
+        q: "A rubidium mass spectrum plotted by <strong>relative intensity</strong> (base peak = 100) has peaks at <i>m/z</i> = 85 (height 100) and <i>m/z</i> = 87 (height 40). What is <i>A</i><sub>r</sub>(Rb) to 2 decimal places?",
+        o: [
+          "119.80",
+          "86.00",
+          "85.40",
+          "85.57"
+        ],
+        a: 3,
+        e: "Heights sum to 100 + 40 = 140 (NOT 100!). Ar = [(85 &times; 100) + (87 &times; 40)] / 140 = 11980 / 140 = 85.57."
+      },
+      {
+        q: "In the mass spectrum of magnesium, a small peak is observed at <i>m/z</i> = 12 alongside the main peak at <i>m/z</i> = 24. Which species produces the peak at <i>m/z</i> = 12?",
+        o: [
+          "<sup>12</sup>Mg<sup>+</sup>",
+          "<sup>24</sup>Mg<sup>2+</sup>",
+          "<sup>24</sup>Mg<sup>2&minus;</sup>",
+          "<sup>12</sup>Mg<sup>2+</sup>"
+        ],
+        a: 1,
+        e: "When <sup>24</sup>Mg loses two electrons to form <sup>24</sup>Mg<sup>2+</sup>, its mass-to-charge ratio is 24 / 2 = 12."
+      },
+      {
+        q: "Chlorine has two isotopes, <sup>35</sup>Cl (75%) and <sup>37</sup>Cl (25%). What is the expected height ratio of the three molecular ion peaks (Cl<sub>2</sub><sup>+</sup>) at <i>m/z</i> = 70, 72, and 74?",
+        o: [
+          "9 : 6 : 1",
+          "3 : 2 : 1",
+          "1 : 2 : 1",
+          "3 : 1 : 1"
+        ],
+        a: 0,
+        e: "P(35-35) = 0.75<sup>2</sup> = 9/16; P(35-37 or 37-35) = 2 &times; 0.75 &times; 0.25 = 6/16; P(37-37) = 0.25<sup>2</sup> = 1/16 &rarr; 9 : 6 : 1."
+      },
+      {
+        q: "Bromine consists of roughly 50% <sup>79</sup>Br and 50% <sup>81</sup>Br. Which set of molecular ion peaks (Br<sub>2</sub><sup>+</sup>) and relative heights appears in the mass spectrum of Br<sub>2</sub>(g)?",
+        o: [
+          "<i>m/z</i> = 79 and 81 in a 3 : 1 ratio",
+          "<i>m/z</i> = 158 and 162 in a 1 : 1 ratio only",
+          "<i>m/z</i> = 158, 160, 162 in a 1 : 2 : 1 ratio",
+          "<i>m/z</i> = 158, 160, 162 in a 9 : 6 : 1 ratio"
+        ],
+        a: 2,
+        e: "With 50:50 isotopes, <sup>79</sup>Br<sub>2</sub><sup>+</sup> (158) = 1/4, <sup>79</sup>Br<sup>81</sup>Br<sup>+</sup> (160, two ways) = 2/4, and <sup>81</sup>Br<sub>2</sub><sup>+</sup> (162) = 1/4 &rarr; 1 : 2 : 1."
+      },
+      {
+        q: "Which statement correctly reflects the 2025 IB Chemistry AHL syllabus scope for Structure 1.2.3?",
+        o: [
+          "You must memorise the exact voltage and magnetic field equations of a sector mass spectrometer",
+          "You must interpret mass spectra to identify isotopes, read relative abundances, and calculate <i>A</i><sub>r</sub>; operational instrument details are not assessed",
+          "Mass spectrometry is only assessed in SL and never in HL",
+          "Mass spectra only ever display percentage abundances summing to 100"
+        ],
+        a: 1,
+        e: "The 2025 IB Chemistry Guide states explicitly that operational details of the mass spectrometer are not assessed, while interpreting spectra and calculating Ar are required at AHL."
+      },
+      {
+        q: "A neon mass spectrum shows three peaks: <i>m/z</i> = 20 (90.5%), <i>m/z</i> = 21 (0.3%), and <i>m/z</i> = 22 (9.2%). Which value is <i>A</i><sub>r</sub>(Ne) to 2 decimal places?",
+        o: [
+          "21.00",
+          "20.50",
+          "20.92",
+          "20.19"
+        ],
+        a: 3,
+        e: "[(20 &times; 90.5) + (21 &times; 0.3) + (22 &times; 9.2)] / 100 = (1810 + 6.3 + 202.4) / 100 = 2018.7 / 100 = 20.187 &approx; 20.19."
+      }
+    ], { title: "H1 Quick Check · Interpreting Mass Spectra (AHL)", hl: true });
+  </script>
+</body>
+</html>

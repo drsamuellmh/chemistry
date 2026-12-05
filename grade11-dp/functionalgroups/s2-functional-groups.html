@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S2 · Functional Groups &amp; Classes of Organic Compounds (S3.2.2)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .fg-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .fg-chip {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .fg-chip small {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .fg-chip:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .fg-chip.active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .fg-chip.active small { color: #d6e2f0; }
+    .fg-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .fg-stage-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .fg-svg-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      text-align: center;
+    }
+    .poly-svg-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 215px;
+    }
+    .spot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .spot-tag .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .spot-tag.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .chem-code {
+      font-family: var(--f-mono);
+      background: var(--panel);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.93em;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S2</span>
+          <span class="s">&ndash;OH</span>
+          <span class="n">S3.2.2</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 2 of 5 · SL + HL</span> Structure 3.2.2</p>
+          <h1>Functional Groups &amp; Classes of Organic Compounds</h1>
+          <p class="lead">Functional groups are the reactive centres of organic molecules. Learning to separate the name of a functional group from the name of its compound class is essential for IUPAC naming, spectroscopy, and reaction pathways across IB DP Chemistry.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Functional Groups vs Classes</a>
+            <a href="#step-2">2. Complete IB Reference Table</a>
+            <a href="#step-3">3. Saturation &amp; Polyfunctional Molecules</a>
+            <a href="#step-4">4. Interactive Group &amp; Molecule Spotter</a>
+            <a href="#step-5">5. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 · Core Definitions (S3.2.2)</p>
+        <h2>What Is a Functional Group, and How Does a Class Differ from a Homologous Series?</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Functional Group</h3>
+            <p>A <strong>functional group</strong> is a specific atom or group of atoms in an organic compound that gives the compound its <strong>characteristic physical and chemical properties</strong>.</p>
+            <p>Because the carbon-hydrogen backbone is relatively unreactive, almost all organic reactions occur at or adjacent to the functional group.</p>
+          </div>
+          <div class="card top-green">
+            <h3>Class of Organic Compounds</h3>
+            <p>Organic compounds that contain the same functional group belong to the same <strong>class</strong>.</p>
+            <ul>
+              <li>All compounds in the <strong>alkene</strong> class contain the carbon-carbon double bond (<span class="chem-code">&ndash;C=C&ndash;</span>) functional group.</li>
+              <li>All compounds in the <strong>aldehyde</strong> class contain the terminal carbonyl (<span class="chem-code">&ndash;CHO</span>) functional group.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-title">Key IB Distinction · Class vs Homologous Series</span>
+          <p>Belonging to the same <strong>class</strong> is not identical to belonging to the same <strong>homologous series</strong>. Two molecules with the same functional group belong to the same class, even if one is cyclic and the other is straight-chain (such as cyclohexene and hex-1-ene), or if one contains additional functional groups. Members of a homologous series must share the same functional group <strong>and</strong> the same general formula, differing only by &ndash;CH<sub>2</sub>&ndash; units.</p>
+        </div>
+
+        <div class="callout trap">
+          <span class="callout-title">Exam Trap · Functional Group Name vs Class Name</span>
+          <p>IB mark schemes strictly separate the name of the <strong>functional group</strong> from the name of the <strong>class</strong>. If an exam question asks you to identify the <em>functional group</em> in CH<sub>3</sub>CH<sub>2</sub>OH, write <strong>hydroxyl</strong> (not "alcohol"). Likewise, write <strong>carboxyl</strong> (not "carboxylic acid"), <strong>alkoxy</strong> (not "ether"), <strong>amino</strong> (not "amine"), <strong>amido</strong> (not "amide"), and <strong>halogeno</strong> (not "halogenoalkane").</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 · Complete IB Syllabus Table (S3.2.2)</p>
+        <h2>Classes of Organic Compounds &amp; Their Functional Groups</h2>
+
+        <p>You must be able to recognise all nine named IB functional groups (<strong>halogeno, hydroxyl, carbonyl, carboxyl, alkoxy, amino, amido, ester, phenyl</strong>) together with the hydrocarbon bonding classes (alkanes, alkenes, alkynes).</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Functional group name</th>
+                <th>Functional group formula</th>
+                <th>IUPAC prefix&ndash; or &ndash;suffix</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alkane</strong></td>
+                <td>alkyl (no heteroatom group)</td>
+                <td>&ndash; (C&ndash;C single bonds only)</td>
+                <td>&ndash;ane</td>
+                <td>ethane (CH<sub>3</sub>CH<sub>3</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Alkene</strong></td>
+                <td>alkenyl</td>
+                <td>&ndash;C=C&ndash;</td>
+                <td>&ndash;ene</td>
+                <td>ethene (CH<sub>2</sub>=CH<sub>2</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Alkyne</strong></td>
+                <td>alkynyl</td>
+                <td>&ndash;C&equiv;C&ndash;</td>
+                <td>&ndash;yne</td>
+                <td>ethyne (HC&equiv;CH)</td>
+              </tr>
+              <tr>
+                <td><strong>Halogenoalkane</strong></td>
+                <td><strong>halogeno</strong></td>
+                <td>&ndash;F, &ndash;Cl, &ndash;Br, &ndash;I (&ndash;X)</td>
+                <td>fluoro&ndash;, chloro&ndash;, bromo&ndash;, iodo&ndash;</td>
+                <td>fluoroethane (CH<sub>3</sub>CH<sub>2</sub>F)</td>
+              </tr>
+              <tr>
+                <td><strong>Alcohol</strong></td>
+                <td><strong>hydroxyl</strong></td>
+                <td>&ndash;OH</td>
+                <td>&ndash;ol (prefix: hydroxy&ndash;)</td>
+                <td>ethanol (CH<sub>3</sub>CH<sub>2</sub>OH)</td>
+              </tr>
+              <tr>
+                <td><strong>Aldehyde</strong></td>
+                <td><strong>carbonyl</strong> (terminal)</td>
+                <td>&ndash;CHO (R&ndash;CH=O)</td>
+                <td>&ndash;al</td>
+                <td>ethanal (CH<sub>3</sub>CHO)</td>
+              </tr>
+              <tr>
+                <td><strong>Ketone</strong></td>
+                <td><strong>carbonyl</strong> (internal)</td>
+                <td>R&ndash;CO&ndash;R' (C=O between two C)</td>
+                <td>&ndash;one</td>
+                <td>propanone (CH<sub>3</sub>COCH<sub>3</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Carboxylic acid</strong></td>
+                <td><strong>carboxyl</strong></td>
+                <td>&ndash;COOH</td>
+                <td>&ndash;oic acid</td>
+                <td>ethanoic acid (CH<sub>3</sub>COOH)</td>
+              </tr>
+              <tr>
+                <td><strong>Ether</strong></td>
+                <td><strong>alkoxy</strong></td>
+                <td>R&ndash;O&ndash;R'</td>
+                <td>alkoxy&ndash; (e.g. ethoxy&ndash;)</td>
+                <td>ethoxyethane (CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Amine</strong></td>
+                <td><strong>amino</strong></td>
+                <td>&ndash;NH<sub>2</sub> (or &ndash;NHR, &ndash;NR<sub>2</sub>)</td>
+                <td>&ndash;amine (prefix: amino&ndash;)</td>
+                <td>ethanamine (CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Amide</strong></td>
+                <td><strong>amido</strong> (carboxamide)</td>
+                <td>&ndash;CONH<sub>2</sub> (or &ndash;CONHR)</td>
+                <td>&ndash;amide</td>
+                <td>ethanamide (CH<sub>3</sub>CONH<sub>2</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Ester</strong></td>
+                <td><strong>ester</strong></td>
+                <td>R&ndash;COO&ndash;R'</td>
+                <td>&ndash;oate</td>
+                <td>methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>Aromatics / Arenes*</strong></td>
+                <td><strong>phenyl</strong></td>
+                <td>&ndash;C<sub>6</sub>H<sub>5</sub> (benzene ring)</td>
+                <td>phenyl&ndash; / &ndash;benzene</td>
+                <td>phenylethene, ethylbenzene</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="muted" style="font-size:15px">*Note on aromatics: The IB SL specification requires you to recognise the <strong>phenyl</strong> functional group (&ndash;C<sub>6</sub>H<sub>5</sub>) in structures, even though specific reactions of aromatics/arenes as a separate class are not assessed at SL.</p>
+
+        <div class="callout info">
+          <span class="callout-title">Do Not Split Composite C=O Groups</span>
+          <p>A <strong>carboxyl</strong> group (&ndash;COOH) is <strong>one single functional group</strong>, not "a carbonyl plus a hydroxyl". Similarly, an <strong>ester</strong> (&ndash;COO&ndash;) is not "a ketone plus an ether", and an <strong>amido</strong> group (&ndash;CONH&ndash;) is not "a ketone plus an amine". Because the oxygen or nitrogen lone pair delocalises into the adjacent C=O bond, each composite group behaves with its own distinct chemistry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 · Classification &amp; Real Molecules (S3.2.2)</p>
+        <h2>Saturated vs Unsaturated Compounds &amp; Polyfunctional Molecules</h2>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Saturated vs Unsaturated</h3>
+            <ul>
+              <li><strong>Saturated organic compounds</strong> contain <strong>only carbon-carbon single bonds (C&ndash;C)</strong> along their carbon skeleton (for example, alkanes, halogenoalkanes, and simple alcohols).</li>
+              <li><strong>Unsaturated organic compounds</strong> contain at least one <strong>carbon-carbon double bond (C=C)</strong> or <strong>carbon-carbon triple bond (C&equiv;C)</strong>, or an aromatic benzene ring.</li>
+            </ul>
+            <p class="muted">Remember: a C=O double bond in a ketone or carboxylic acid does not make the carbon chain an unsaturated hydrocarbon. Unsaturation in IB organic chemistry refers specifically to multiple bonds between carbon atoms.</p>
+          </div>
+          <div class="card">
+            <h3>Polyfunctional Molecules</h3>
+            <p>Biomolecules and pharmaceuticals frequently contain <strong>two or more functional groups</strong> on the same carbon framework:</p>
+            <ul>
+              <li><strong>Alanine (amino acid):</strong> amino (&ndash;NH<sub>2</sub>) + carboxyl (&ndash;COOH)</li>
+              <li><strong>Aspirin:</strong> phenyl (&ndash;C<sub>6</sub>H<sub>5</sub> ring) + carboxyl (&ndash;COOH) + ester (&ndash;OCOCH<sub>3</sub>)</li>
+              <li><strong>Paracetamol:</strong> phenyl + hydroxyl (&ndash;OH) + amido (&ndash;NHCOCH<sub>3</sub>)</li>
+              <li><strong>4-Hydroxybutanoic acid:</strong> hydroxyl (&ndash;OH) + carboxyl (&ndash;COOH)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 · Interactive Lab</p>
+        <h2>Functional Group Explorer &amp; Polyfunctional Molecule Spotter</h2>
+        <p>Use the two modes below: first explore all 12 functional group fragments with their IUPAC naming rules and intermolecular force profiles, then switch to the Polyfunctional Spotter to locate and highlight functional groups inside four real IB molecules.</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Workbench · S3.2.2</span>
+              <h3>Functional Group &amp; Class Spotter Lab</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Workbench mode">
+              <button class="btn active" type="button" id="mode-fg" aria-pressed="true">Mode A: Group Explorer</button>
+              <button class="btn" type="button" id="mode-poly" aria-pressed="false">Mode B: Polyfunctional Spotter</button>
+            </div>
+          </div>
+
+          <div id="panel-fg">
+            <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Filter functional groups">
+              <span class="row-label">Filter:</span>
+              <button class="btn active" type="button" data-filter="all" aria-pressed="true">All (12)</button>
+              <button class="btn" type="button" data-filter="oxygen" aria-pressed="false">Oxygen-containing</button>
+              <button class="btn" type="button" data-filter="nitrogen" aria-pressed="false">Nitrogen-containing</button>
+              <button class="btn" type="button" data-filter="hc" aria-pressed="false">Hydrocarbon &amp; Halogen</button>
+              <button class="btn" type="button" data-filter="aromatic" aria-pressed="false">Aromatic</button>
+            </div>
+
+            <div class="fg-chip-grid" id="fg-grid" role="group" aria-label="Functional group selector"></div>
+
+            <div class="fg-stage-grid" style="margin-top:18px">
+              <div class="fg-svg-box">
+                <div id="fg-svg"></div>
+                <p class="muted" style="font-size:13.5px;margin-top:8px" id="fg-svg-cap"></p>
+              </div>
+              <div>
+                <div class="ro-grid">
+                  <div class="ro-card"><span class="ro-k">Functional Group Name</span><span class="ro-v" id="fg-name"></span></div>
+                  <div class="ro-card"><span class="ro-k">Compound Class</span><span class="ro-v" id="fg-cls"></span></div>
+                  <div class="ro-card"><span class="ro-k">Prefix / Suffix</span><span class="ro-v" id="fg-affix"></span></div>
+                  <div class="ro-card"><span class="ro-k">Example Molecule</span><span class="ro-v" id="fg-ex"></span></div>
+                </div>
+                <div class="callout info" style="margin-top:14px" id="fg-imf" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-poly" hidden>
+            <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Choose a polyfunctional molecule" id="poly-picker">
+              <button class="btn active" type="button" data-poly="alanine" aria-pressed="true">Alanine</button>
+              <button class="btn" type="button" data-poly="aspirin" aria-pressed="false">Aspirin</button>
+              <button class="btn" type="button" data-poly="paracetamol" aria-pressed="false">Paracetamol</button>
+              <button class="btn" type="button" data-poly="ghb" aria-pressed="false">4-Hydroxybutanoic acid</button>
+            </div>
+
+            <div class="poly-svg-box" id="poly-svg"></div>
+
+            <div style="margin-top:14px">
+              <p class="muted" style="font-size:14.5px;margin-bottom:8px"><strong>Click a functional group badge to highlight it on the structure:</strong></p>
+              <div class="btn-row" id="poly-tags" role="group" aria-label="Highlight functional groups"></div>
+            </div>
+
+            <div class="callout info" style="margin-top:14px" id="poly-note" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 · Check Your Understanding</p>
+        <h2>S2 Quick Check (8 Questions)</h2>
+        <div id="qc-s2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s2-functional-groups.html");
+
+    var GROUPS = [
+      {
+        id: "alkene", cat: "hc", name: "Alkenyl (C=C)", cls: "Alkene", formula: "&ndash;C=C&ndash;",
+        affix: "&ndash;ene", ex: "Ethene (CH<sub>2</sub>=CH<sub>2</sub>)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Non-polar hydrocarbon bond; intermolecular forces are London dispersion forces only. Unsaturated carbon-carbon double bond is electron-rich and undergoes addition reactions.",
+        cap: "Planar C=C double bond (120&deg;)",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Alkenyl functional group">' +
+          '<line x1="72" y1="51" x2="138" y2="51" stroke="#a23b1e" stroke-width="3.2"/>' +
+          '<line x1="72" y1="59" x2="138" y2="59" stroke="#a23b1e" stroke-width="3.2"/>' +
+          '<line x1="72" y1="55" x2="40" y2="26" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="72" y1="55" x2="40" y2="84" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="138" y1="55" x2="170" y2="26" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="138" y1="55" x2="170" y2="84" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<circle cx="72" cy="55" r="11" fill="#ffffff"/><circle cx="138" cy="55" r="11" fill="#ffffff"/>' +
+          '<text x="72" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="138" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="28" y="25" font-size="12" fill="#5a6573">R</text><text x="28" y="92" font-size="12" fill="#5a6573">R</text>' +
+          '<text x="176" y="25" font-size="12" fill="#5a6573">R</text><text x="176" y="92" font-size="12" fill="#5a6573">R</text></svg>'
+      },
+      {
+        id: "alkyne", cat: "hc", name: "Alkynyl (C&equiv;C)", cls: "Alkyne", formula: "&ndash;C&equiv;C&ndash;",
+        affix: "&ndash;yne", ex: "Ethyne (HC&equiv;CH)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Linear, non-polar triple bond; London dispersion forces only. Highly unsaturated (two &pi; bonds).",
+        cap: "Linear C&equiv;C triple bond (180&deg;)",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Alkynyl functional group">' +
+          '<line x1="72" y1="47" x2="138" y2="47" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="72" y1="55" x2="138" y2="55" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="72" y1="63" x2="138" y2="63" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="30" y1="55" x2="72" y2="55" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="138" y1="55" x2="180" y2="55" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<circle cx="72" cy="55" r="11" fill="#ffffff"/><circle cx="138" cy="55" r="11" fill="#ffffff"/>' +
+          '<text x="72" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="138" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="20" y="60" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="190" y="60" text-anchor="middle" font-size="13" fill="#5a6573">R</text></svg>'
+      },
+      {
+        id: "halogeno", cat: "hc", name: "Halogeno", cls: "Halogenoalkane", formula: "&ndash;F, &ndash;Cl, &ndash;Br, &ndash;I",
+        affix: "fluoro&ndash;, chloro&ndash;, bromo&ndash;, iodo&ndash;", ex: "Fluoroethane (CH<sub>3</sub>CH<sub>2</sub>F)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Polar C<sup>&delta;+</sup>&ndash;X<sup>&delta;&minus;</sup> bond gives permanent dipole-dipole attractions plus London dispersion forces (no hydrogen bonding). Saturated.",
+        cap: "Polar carbon-halogen single bond",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Halogeno functional group">' +
+          '<line x1="42" y1="55" x2="94" y2="55" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="94" y1="55" x2="152" y2="55" stroke="#266939" stroke-width="3.2"/>' +
+          '<circle cx="94" cy="55" r="11" fill="#ffffff"/>' +
+          '<text x="30" y="60" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="94" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="166" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#266939">X</text>' +
+          '<text x="94" y="34" text-anchor="middle" font-size="11" fill="#1f5a96">&delta;+</text>' +
+          '<text x="166" y="34" text-anchor="middle" font-size="11" fill="#266939">&delta;&minus; (F,Cl,Br,I)</text></svg>'
+      },
+      {
+        id: "hydroxyl", cat: "oxygen", name: "Hydroxyl", cls: "Alcohol", formula: "&ndash;OH",
+        affix: "&ndash;ol (prefix: hydroxy&ndash;)", ex: "Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Strongly polar &ndash;OH group acts as both a hydrogen-bond donor and acceptor, giving much higher boiling points and good water solubility for short chains.",
+        cap: "Hydroxyl (&ndash;OH) bonded to saturated carbon",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Hydroxyl functional group">' +
+          '<line x1="45" y1="62" x2="100" y2="62" stroke="#1f3a5f" stroke-width="2.8"/>' +
+          '<line x1="100" y1="62" x2="148" y2="40" stroke="#266939" stroke-width="3.2"/>' +
+          '<circle cx="100" cy="62" r="12" fill="#eaf5ed" stroke="#266939" stroke-width="1.6"/>' +
+          '<text x="32" y="67" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="100" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#266939">O</text>' +
+          '<text x="160" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#266939">H</text></svg>'
+      },
+      {
+        id: "aldehyde", cat: "oxygen", name: "Carbonyl (aldehyde)", cls: "Aldehyde", formula: "&ndash;CHO",
+        affix: "&ndash;al", ex: "Ethanal (CH<sub>3</sub>CHO)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Polar C=O bond provides permanent dipole-dipole forces. Cannot hydrogen-bond with itself (no O&ndash;H), but can accept H-bonds from water.",
+        cap: "Terminal C=O always at C1 with a bonded H",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Aldehyde carbonyl functional group">' +
+          '<line x1="42" y1="68" x2="98" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="95" y1="68" x2="95" y2="28" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<line x1="101" y1="68" x2="101" y2="28" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<line x1="98" y1="68" x2="152" y2="68" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<circle cx="98" cy="68" r="11" fill="#fdf0ec" stroke="#a23b1e" stroke-width="1.5"/>' +
+          '<text x="30" y="73" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="98" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="98" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="164" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">H</text></svg>'
+      },
+      {
+        id: "ketone", cat: "oxygen", name: "Carbonyl (ketone)", cls: "Ketone", formula: "R&ndash;CO&ndash;R'",
+        affix: "&ndash;one", ex: "Propanone (CH<sub>3</sub>COCH<sub>3</sub>)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Polar internal C=O gives permanent dipole-dipole attractions. Smallest possible ketone has 3 carbons (propanone).",
+        cap: "Internal C=O flanked by two carbon chains",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Ketone carbonyl functional group">' +
+          '<line x1="42" y1="68" x2="104" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="104" y1="68" x2="166" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="101" y1="68" x2="101" y2="28" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<line x1="107" y1="68" x2="107" y2="28" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<circle cx="104" cy="68" r="11" fill="#fdf0ec" stroke="#a23b1e" stroke-width="1.5"/>' +
+          '<text x="30" y="73" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="104" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="104" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="178" y="73" text-anchor="middle" font-size="13" fill="#5a6573">R\'</text></svg>'
+      },
+      {
+        id: "carboxyl", cat: "oxygen", name: "Carboxyl", cls: "Carboxylic acid", formula: "&ndash;COOH",
+        affix: "&ndash;oic acid", ex: "Ethanoic acid (CH<sub>3</sub>COOH)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Forms strong hydrogen-bonded dimers (two H-bonds per pair), giving the highest boiling points of comparable organic classes. Weak Bronsted-Lowry acid.",
+        cap: "Single composite carboxyl group (&ndash;COOH)",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Carboxyl functional group">' +
+          '<line x1="36" y1="68" x2="88" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="85" y1="68" x2="85" y2="28" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<line x1="91" y1="68" x2="91" y2="28" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<line x1="88" y1="68" x2="140" y2="68" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<line x1="140" y1="68" x2="176" y2="48" stroke="#a23b1e" stroke-width="2.8"/>' +
+          '<circle cx="88" cy="68" r="11" fill="#fdf0ec" stroke="#a23b1e" stroke-width="1.5"/>' +
+          '<circle cx="140" cy="68" r="11" fill="#fdf0ec" stroke="#a23b1e" stroke-width="1.5"/>' +
+          '<text x="24" y="73" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="88" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">C</text>' +
+          '<text x="88" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="140" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="186" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">H</text></svg>'
+      },
+      {
+        id: "alkoxy", cat: "oxygen", name: "Alkoxy", cls: "Ether", formula: "R&ndash;O&ndash;R'",
+        affix: "alkoxy&ndash; (e.g. ethoxy&ndash;)", ex: "Ethoxyethane (CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Weakly polar C&ndash;O&ndash;C bent bridge (dipole-dipole + London dispersion). Cannot hydrogen-bond with itself, so boiling point is far lower than isomeric alcohols.",
+        cap: "Oxygen bridge joining two alkyl groups",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Alkoxy ether functional group">' +
+          '<line x1="42" y1="74" x2="105" y2="46" stroke="#1f5a96" stroke-width="3"/>' +
+          '<line x1="105" y1="46" x2="168" y2="74" stroke="#1f5a96" stroke-width="3"/>' +
+          '<circle cx="105" cy="46" r="13" fill="#eaf2fb" stroke="#1f5a96" stroke-width="1.6"/>' +
+          '<text x="105" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5a96">O</text>' +
+          '<text x="30" y="80" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="180" y="80" text-anchor="middle" font-size="13" fill="#5a6573">R\'</text></svg>'
+      },
+      {
+        id: "ester", cat: "oxygen", name: "Ester", cls: "Ester", formula: "R&ndash;COO&ndash;R'",
+        affix: "&ndash;oate", ex: "Methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Polar &ndash;COO&ndash; link (dipole-dipole + London dispersion; no O&ndash;H so no self H-bonding). Volatile with characteristic fruity odours.",
+        cap: "Ester link (&ndash;COO&ndash;) between acyl (R&ndash;C=O) and alkyl groups",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Ester functional group">' +
+          '<line x1="34" y1="68" x2="84" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="81" y1="68" x2="81" y2="28" stroke="#7c5100" stroke-width="2.8"/>' +
+          '<line x1="87" y1="68" x2="87" y2="28" stroke="#7c5100" stroke-width="2.8"/>' +
+          '<line x1="84" y1="68" x2="136" y2="68" stroke="#7c5100" stroke-width="2.8"/>' +
+          '<line x1="136" y1="68" x2="176" y2="50" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<circle cx="84" cy="68" r="11" fill="#fff6de" stroke="#7c5100" stroke-width="1.5"/>' +
+          '<circle cx="136" cy="68" r="11" fill="#fff6de" stroke="#7c5100" stroke-width="1.5"/>' +
+          '<text x="22" y="73" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="84" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#7c5100">C</text>' +
+          '<text x="84" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#7c5100">O</text>' +
+          '<text x="136" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#7c5100">O</text>' +
+          '<text x="188" y="52" text-anchor="middle" font-size="13" fill="#5a6573">R\'</text></svg>'
+      },
+      {
+        id: "amino", cat: "nitrogen", name: "Amino", cls: "Amine", formula: "&ndash;NH<sub>2</sub>",
+        affix: "&ndash;amine (prefix: amino&ndash;)", ex: "Ethanamine (CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Primary and secondary amines form N&ndash;H&middot;&middot;&middot;N hydrogen bonds (weaker than O&ndash;H because N is less electronegative than O). Basic due to the N lone pair.",
+        cap: "Nitrogen atom with lone pair and H atoms",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Amino functional group">' +
+          '<line x1="46" y1="62" x2="104" y2="62" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="104" y1="62" x2="152" y2="36" stroke="#643899" stroke-width="3"/>' +
+          '<line x1="104" y1="62" x2="152" y2="88" stroke="#643899" stroke-width="3"/>' +
+          '<circle cx="104" cy="62" r="12" fill="#f4effb" stroke="#643899" stroke-width="1.6"/>' +
+          '<text x="34" y="67" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="104" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">N</text>' +
+          '<text x="164" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">H</text>' +
+          '<text x="164" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">H</text></svg>'
+      },
+      {
+        id: "amido", cat: "nitrogen", name: "Amido (carboxamide)", cls: "Amide", formula: "&ndash;CONH<sub>2</sub> / &ndash;CONHR",
+        affix: "&ndash;amide", ex: "Ethanamide (CH<sub>3</sub>CONH<sub>2</sub>)",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Strong hydrogen bonding between N&ndash;H and C=O gives very high melting and boiling points (most simple amides are solids at room temperature).",
+        cap: "Carbonyl directly bonded to nitrogen (&ndash;CONH<sub>2</sub>)",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Amido functional group">' +
+          '<line x1="34" y1="66" x2="84" y2="66" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="81" y1="66" x2="81" y2="26" stroke="#643899" stroke-width="2.8"/>' +
+          '<line x1="87" y1="66" x2="87" y2="26" stroke="#643899" stroke-width="2.8"/>' +
+          '<line x1="84" y1="66" x2="136" y2="66" stroke="#643899" stroke-width="2.8"/>' +
+          '<line x1="136" y1="66" x2="174" y2="42" stroke="#643899" stroke-width="2.6"/>' +
+          '<line x1="136" y1="66" x2="174" y2="90" stroke="#643899" stroke-width="2.6"/>' +
+          '<circle cx="84" cy="66" r="11" fill="#f4effb" stroke="#643899" stroke-width="1.5"/>' +
+          '<circle cx="136" cy="66" r="11" fill="#f4effb" stroke="#643899" stroke-width="1.5"/>' +
+          '<text x="22" y="71" text-anchor="middle" font-size="13" fill="#5a6573">R</text>' +
+          '<text x="84" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">C</text>' +
+          '<text x="84" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">O</text>' +
+          '<text x="136" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">N</text>' +
+          '<text x="184" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#643899">H</text>' +
+          '<text x="184" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#643899">H</text></svg>'
+      },
+      {
+        id: "phenyl", cat: "aromatic", name: "Phenyl", cls: "Aromatic / Arene*", formula: "&ndash;C<sub>6</sub>H<sub>5</sub>",
+        affix: "phenyl&ndash; / &ndash;benzene", ex: "Phenylethene, ethylbenzene",
+        imf: "<strong>Polarity &amp; IMFs:</strong> Non-polar planar 6-carbon ring with delocalised &pi; electrons (London dispersion forces). Very stable ring system.",
+        cap: "Six-carbon aromatic ring with delocalised &pi; system",
+        svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Phenyl functional group">' +
+          '<polygon points="95,20 128,39 128,75 95,94 62,75 62,39" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.8"/>' +
+          '<circle cx="95" cy="57" r="20" fill="none" stroke="#1f5a96" stroke-width="2.2" stroke-dasharray="5,3"/>' +
+          '<line x1="128" y1="57" x2="168" y2="57" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<text x="180" y="62" text-anchor="middle" font-size="13" fill="#5a6573">R</text></svg>'
+      }
+    ];
+
+    var activeFilter = "all";
+    var activeGroupId = "hydroxyl";
+
+    function renderGroupGrid() {
+      var host = byId("fg-grid");
+      host.innerHTML = "";
+      var list = GROUPS.filter(function (g) {
+        return activeFilter === "all" || g.cat === activeFilter;
+      });
+      if (!list.some(function (g) { return g.id === activeGroupId; }) && list.length) {
+        activeGroupId = list[0].id;
+      }
+      list.forEach(function (g) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fg-chip" + (g.id === activeGroupId ? " active" : "");
+        btn.setAttribute("aria-pressed", g.id === activeGroupId ? "true" : "false");
+        btn.innerHTML = g.name + "<small>" + g.cls + "</small>";
+        btn.addEventListener("click", function () {
+          activeGroupId = g.id;
+          renderGroupGrid();
+          renderGroupDetail();
+        });
+        host.appendChild(btn);
+      });
+    }
+
+    function renderGroupDetail() {
+      var g = GROUPS.find(function (x) { return x.id === activeGroupId; }) || GROUPS[0];
+      byId("fg-svg").innerHTML = g.svg;
+      byId("fg-svg-cap").innerHTML = g.cap;
+      byId("fg-name").innerHTML = g.name;
+      byId("fg-cls").textContent = g.cls;
+      byId("fg-affix").innerHTML = g.affix;
+      byId("fg-ex").innerHTML = g.ex;
+      byId("fg-imf").innerHTML = g.imf;
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(function (b) {
+          var on = b.dataset.filter === activeFilter;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderGroupGrid();
+        renderGroupDetail();
+      });
+    });
+
+    /* Mode B: Polyfunctional Molecule Spotter */
+    var POLYS = {
+      alanine: {
+        name: "Alanine (2-aminopropanoic acid)",
+        summary: "An alpha-amino acid containing both an <strong>amino</strong> group (&ndash;NH<sub>2</sub>) and a <strong>carboxyl</strong> group (&ndash;COOH) on adjacent carbons.",
+        groups: [
+          { id: "amino", label: "Amino (&ndash;NH₂)", color: "#643899", note: "<strong>Amino group (&ndash;NH<sub>2</sub>):</strong> Basic site on C2. Because alanine has both an amino group and a carboxyl group, it acts as a zwitterion (an electrically neutral ion carrying both a positive and a negative charge) in aqueous solution." },
+          { id: "carboxyl", label: "Carboxyl (&ndash;COOH)", color: "#a23b1e", note: "<strong>Carboxyl group (&ndash;COOH):</strong> Acidic site at C1. Remember: count this as one carboxyl functional group, not carbonyl + hydroxyl." }
+        ],
+        renderSvg: function (hi) {
+          var cAm = hi === "amino" ? "#643899" : "#1f3a5f";
+          var bgAm = hi === "amino" ? "#f4effb" : "none";
+          var cCx = hi === "carboxyl" ? "#a23b1e" : "#1f3a5f";
+          var bgCx = hi === "carboxyl" ? "#fdf0ec" : "none";
+          return '<svg viewBox="0 0 360 155" width="350" height="150" role="img" aria-label="Structure of alanine">' +
+            '<rect x="78" y="88" width="94" height="50" rx="10" fill="' + bgAm + '" stroke="' + (hi === "amino" ? "#643899" : "transparent") + '" stroke-width="2"/>' +
+            '<rect x="190" y="18" width="136" height="92" rx="10" fill="' + bgCx + '" stroke="' + (hi === "carboxyl" ? "#a23b1e" : "transparent") + '" stroke-width="2"/>' +
+            '<line x1="48" y1="68" x2="124" y2="68" stroke="#1f3a5f" stroke-width="2.8"/>' +
+            '<line x1="124" y1="68" x2="214" y2="68" stroke="#1f3a5f" stroke-width="2.8"/>' +
+            '<line x1="124" y1="68" x2="124" y2="112" stroke="' + cAm + '" stroke-width="3"/>' +
+            '<line x1="211" y1="68" x2="211" y2="34" stroke="' + cCx + '" stroke-width="2.8"/>' +
+            '<line x1="217" y1="68" x2="217" y2="34" stroke="' + cCx + '" stroke-width="2.8"/>' +
+            '<line x1="214" y1="68" x2="274" y2="88" stroke="' + cCx + '" stroke-width="2.8"/>' +
+            '<text x="34" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2430">H₃C</text>' +
+            '<text x="124" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">CH</text>' +
+            '<text x="124" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="' + cAm + '">NH₂</text>' +
+            '<text x="214" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="' + cCx + '">O</text>' +
+            '<text x="294" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="' + cCx + '">OH</text>' +
+            '</svg>';
+        }
+      },
+      aspirin: {
+        name: "Aspirin (acetylsalicylic acid)",
+        summary: "A classic IB exam molecule containing three distinct functional groups: <strong>phenyl</strong>, <strong>carboxyl</strong>, and <strong>ester</strong>.",
+        groups: [
+          { id: "phenyl", label: "Phenyl (benzene ring)", color: "#1f5a96", note: "<strong>Phenyl group (benzene ring):</strong> Planar 6-carbon aromatic ring with delocalised &pi; electrons forming the rigid core of aspirin." },
+          { id: "carboxyl", label: "Carboxyl (&ndash;COOH)", color: "#a23b1e", note: "<strong>Carboxyl group (&ndash;COOH):</strong> Attached directly to C1 of the ring. Responsible for aspirin's weak acidity." },
+          { id: "ester", label: "Ester (&ndash;OCOCH₃)", color: "#7c5100", note: "<strong>Ester group (&ndash;O&ndash;CO&ndash;CH<sub>3</sub>):</strong> Attached at C2 of the ring. Common exam trap: do not label this as a ketone + ether." }
+        ],
+        renderSvg: function (hi) {
+          var cPh = hi === "phenyl" ? "#1f5a96" : "#1f3a5f";
+          var fPh = hi === "phenyl" ? "#eaf2fb" : "#ffffff";
+          var cCx = hi === "carboxyl" ? "#a23b1e" : "#1f3a5f";
+          var bgCx = hi === "carboxyl" ? "#fdf0ec" : "none";
+          var cEs = hi === "ester" ? "#7c5100" : "#1f3a5f";
+          var bgEs = hi === "ester" ? "#fff6de" : "none";
+          return '<svg viewBox="0 0 380 185" width="370" height="180" role="img" aria-label="Structure of aspirin">' +
+            '<rect x="190" y="10" width="142" height="62" rx="10" fill="' + bgCx + '" stroke="' + (hi === "carboxyl" ? "#a23b1e" : "transparent") + '" stroke-width="2"/>' +
+            '<rect x="190" y="100" width="166" height="72" rx="10" fill="' + bgEs + '" stroke="' + (hi === "ester" ? "#7c5100" : "transparent") + '" stroke-width="2"/>' +
+            '<polygon points="112,38 156,63 156,115 112,140 68,115 68,63" fill="' + fPh + '" stroke="' + cPh + '" stroke-width="3"/>' +
+            '<circle cx="112" cy="89" r="24" fill="none" stroke="' + cPh + '" stroke-width="2.2" stroke-dasharray="5,3"/>' +
+            '<!-- Carboxyl at upper right -->' +
+            '<line x1="156" y1="63" x2="218" y2="46" stroke="' + cCx + '" stroke-width="2.8"/>' +
+            '<line x1="215" y1="46" x2="215" y2="20" stroke="' + cCx + '" stroke-width="2.4"/>' +
+            '<line x1="221" y1="46" x2="221" y2="20" stroke="' + cCx + '" stroke-width="2.4"/>' +
+            '<line x1="218" y1="46" x2="274" y2="56" stroke="' + cCx + '" stroke-width="2.8"/>' +
+            '<text x="218" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + cCx + '">O</text>' +
+            '<text x="296" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="' + cCx + '">OH</text>' +
+            '<!-- Ester at lower right -->' +
+            '<line x1="156" y1="115" x2="212" y2="128" stroke="' + cEs + '" stroke-width="2.8"/>' +
+            '<line x1="226" y1="130" x2="268" y2="128" stroke="' + cEs + '" stroke-width="2.8"/>' +
+            '<line x1="265" y1="128" x2="265" y2="156" stroke="' + cEs + '" stroke-width="2.4"/>' +
+            '<line x1="271" y1="128" x2="271" y2="156" stroke="' + cEs + '" stroke-width="2.4"/>' +
+            '<line x1="268" y1="128" x2="316" y2="116" stroke="' + cEs + '" stroke-width="2.8"/>' +
+            '<text x="218" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="' + cEs + '">O</text>' +
+            '<text x="268" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + cEs + '">O</text>' +
+            '<text x="334" y="120" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">CH₃</text>' +
+            '</svg>';
+        }
+      },
+      paracetamol: {
+        name: "Paracetamol (acetaminophen)",
+        summary: "An analgesic (painkiller) containing three functional groups: <strong>phenyl</strong>, <strong>hydroxyl</strong> (phenolic &ndash;OH, attached directly to a benzene ring), and <strong>amido</strong> (&ndash;NHCOCH<sub>3</sub>).",
+        groups: [
+          { id: "hydroxyl", label: "Hydroxyl (&ndash;OH)", color: "#266939", note: "<strong>Hydroxyl group (&ndash;OH):</strong> A phenolic (attached directly to a benzene ring) hydroxyl group, enabling hydrogen bonding." },
+          { id: "phenyl", label: "Phenyl (benzene ring)", color: "#1f5a96", note: "<strong>Phenyl group (benzene ring):</strong> Central aromatic ring linking the hydroxyl and amido groups in opposite (1,4) positions." },
+          { id: "amido", label: "Amido (&ndash;NHCOCH₃)", color: "#643899", note: "<strong>Amido group (&ndash;NH&ndash;CO&ndash;):</strong> A secondary amide link. Do not split this into an amino group plus a carbonyl group." }
+        ],
+        renderSvg: function (hi) {
+          var cOh = hi === "hydroxyl" ? "#266939" : "#1f3a5f";
+          var bgOh = hi === "hydroxyl" ? "#eaf5ed" : "none";
+          var cPh = hi === "phenyl" ? "#1f5a96" : "#1f3a5f";
+          var fPh = hi === "phenyl" ? "#eaf2fb" : "#ffffff";
+          var cAm = hi === "amido" ? "#643899" : "#1f3a5f";
+          var bgAm = hi === "amido" ? "#f4effb" : "none";
+          return '<svg viewBox="0 0 400 155" width="385" height="150" role="img" aria-label="Structure of paracetamol">' +
+            '<rect x="16" y="54" width="66" height="44" rx="10" fill="' + bgOh + '" stroke="' + (hi === "hydroxyl" ? "#266939" : "transparent") + '" stroke-width="2"/>' +
+            '<rect x="218" y="20" width="152" height="90" rx="10" fill="' + bgAm + '" stroke="' + (hi === "amido" ? "#643899" : "transparent") + '" stroke-width="2"/>' +
+            '<line x1="68" y1="76" x2="108" y2="76" stroke="' + cOh + '" stroke-width="2.8"/>' +
+            '<text x="44" y="81" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + cOh + '">HO</text>' +
+            '<polygon points="108,76 132,36 178,36 202,76 178,116 132,116" fill="' + fPh + '" stroke="' + cPh + '" stroke-width="3"/>' +
+            '<circle cx="155" cy="76" r="23" fill="none" stroke="' + cPh + '" stroke-width="2.2" stroke-dasharray="5,3"/>' +
+            '<line x1="202" y1="76" x2="236" y2="76" stroke="' + cAm + '" stroke-width="2.8"/>' +
+            '<line x1="258" y1="76" x2="296" y2="76" stroke="' + cAm + '" stroke-width="2.8"/>' +
+            '<line x1="293" y1="76" x2="293" y2="42" stroke="' + cAm + '" stroke-width="2.4"/>' +
+            '<line x1="299" y1="76" x2="299" y2="42" stroke="' + cAm + '" stroke-width="2.4"/>' +
+            '<line x1="296" y1="76" x2="342" y2="92" stroke="' + cAm + '" stroke-width="2.8"/>' +
+            '<text x="247" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + cAm + '">HN</text>' +
+            '<text x="296" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="' + cAm + '">O</text>' +
+            '<text x="362" y="99" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">CH₃</text>' +
+            '</svg>';
+        }
+      },
+      ghb: {
+        name: "4-Hydroxybutanoic acid",
+        summary: "A four-carbon chain carrying two distinct oxygen-containing groups at opposite ends: <strong>hydroxyl</strong> (&ndash;OH) and <strong>carboxyl</strong> (&ndash;COOH).",
+        groups: [
+          { id: "hydroxyl", label: "Hydroxyl (&ndash;OH)", color: "#266939", note: "<strong>Hydroxyl group (&ndash;OH):</strong> Attached at C4 (named with the prefix <em>4-hydroxy&ndash;</em> because carboxyl takes naming priority)." },
+          { id: "carboxyl", label: "Carboxyl (&ndash;COOH)", color: "#a23b1e", note: "<strong>Carboxyl group (&ndash;COOH):</strong> Positioned at C1, giving the parent suffix <em>&ndash;oic acid</em>." }
+        ],
+        renderSvg: function (hi) {
+          var cOh = hi === "hydroxyl" ? "#266939" : "#1f3a5f";
+          var bgOh = hi === "hydroxyl" ? "#eaf5ed" : "none";
+          var cCx = hi === "carboxyl" ? "#a23b1e" : "#1f3a5f";
+          var bgCx = hi === "carboxyl" ? "#fdf0ec" : "none";
+          return '<svg viewBox="0 0 380 140" width="370" height="136" role="img" aria-label="Structure of 4-hydroxybutanoic acid">' +
+            '<rect x="18" y="64" width="66" height="44" rx="10" fill="' + bgOh + '" stroke="' + (hi === "hydroxyl" ? "#266939" : "transparent") + '" stroke-width="2"/>' +
+            '<rect x="242" y="16" width="122" height="94" rx="10" fill="' + bgCx + '" stroke="' + (hi === "carboxyl" ? "#a23b1e" : "transparent") + '" stroke-width="2"/>' +
+            '<polyline points="72,88 118,58 164,88 210,58 256,88" fill="none" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<line x1="72" y1="88" x2="118" y2="58" stroke="' + cOh + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="253" y1="88" x2="253" y2="42" stroke="' + cCx + '" stroke-width="2.6"/>' +
+            '<line x1="259" y1="88" x2="259" y2="42" stroke="' + cCx + '" stroke-width="2.6"/>' +
+            '<line x1="256" y1="88" x2="314" y2="66" stroke="' + cCx + '" stroke-width="3"/>' +
+            '<text x="48" y="92" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + cOh + '">HO</text>' +
+            '<text x="256" y="34" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + cCx + '">O</text>' +
+            '<text x="334" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="' + cCx + '">OH</text>' +
+            '<text x="118" y="46" text-anchor="middle" font-size="11" fill="#5a6573">C4</text>' +
+            '<text x="164" y="106" text-anchor="middle" font-size="11" fill="#5a6573">C3</text>' +
+            '<text x="210" y="46" text-anchor="middle" font-size="11" fill="#5a6573">C2</text>' +
+            '<text x="256" y="106" text-anchor="middle" font-size="11" fill="#5a6573">C1</text>' +
+            '</svg>';
+        }
+      }
+    };
+
+    var activePolyKey = "alanine";
+    var activePolyHi = "amino";
+
+    function renderPoly() {
+      var p = POLYS[activePolyKey] || POLYS.alanine;
+      document.querySelectorAll("#poly-picker [data-poly]").forEach(function (b) {
+        var on = b.dataset.poly === activePolyKey;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!p.groups.some(function (g) { return g.id === activePolyHi; })) {
+        activePolyHi = p.groups[0].id;
+      }
+      byId("poly-svg").innerHTML = p.renderSvg(activePolyHi);
+      var tagHost = byId("poly-tags");
+      tagHost.innerHTML = "";
+      p.groups.forEach(function (g) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "spot-tag" + (g.id === activePolyHi ? " active" : "");
+        b.setAttribute("aria-pressed", g.id === activePolyHi ? "true" : "false");
+        b.innerHTML = '<span class="dot" style="background:' + g.color + '"></span>' + g.label;
+        b.addEventListener("click", function () {
+          activePolyHi = g.id;
+          renderPoly();
+        });
+        tagHost.appendChild(b);
+      });
+      var sel = p.groups.find(function (g) { return g.id === activePolyHi; }) || p.groups[0];
+      byId("poly-note").innerHTML = "<p><strong>" + escHtml(p.name) + ":</strong> " + p.summary + "</p><p>" + sel.note + "</p>";
+    }
+
+    document.querySelectorAll("#poly-picker [data-poly]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activePolyKey = b.dataset.poly;
+        activePolyHi = POLYS[activePolyKey].groups[0].id;
+        renderPoly();
+      });
+    });
+
+    function setMode(mode) {
+      var isFg = mode === "fg";
+      byId("panel-fg").hidden = !isFg;
+      byId("panel-poly").hidden = isFg;
+      byId("mode-fg").classList.toggle("active", isFg);
+      byId("mode-fg").setAttribute("aria-pressed", isFg ? "true" : "false");
+      byId("mode-poly").classList.toggle("active", !isFg);
+      byId("mode-poly").setAttribute("aria-pressed", !isFg ? "true" : "false");
+    }
+
+    byId("mode-fg").addEventListener("click", function () { setMode("fg"); });
+    byId("mode-poly").addEventListener("click", function () { setMode("poly"); });
+
+    renderGroupGrid();
+    renderGroupDetail();
+    renderPoly();
+
+    quickCheck(byId("qc-s2"), [
+      {
+        q: "An IB exam question asks you to name the functional group present in propan-1-ol (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH). Which answer is strictly correct?",
+        o: [
+          "Alcohol",
+          "Hydroxyl",
+          "Carboxyl",
+          "Alkoxy"
+        ],
+        a: 1,
+        e: "Alcohol is the class of compound; the functional group (&ndash;OH) is called the hydroxyl group."
+      },
+      {
+        q: "Which three functional groups are present in a molecule of aspirin?",
+        o: [
+          "Phenyl, ketone, and ether",
+          "Phenyl, hydroxyl, and amido",
+          "Alkene, carboxyl, and alkoxy",
+          "Phenyl, carboxyl, and ester"
+        ],
+        a: 3,
+        e: "Aspirin (acetylsalicylic acid) contains a benzene ring (phenyl), a &ndash;COOH group (carboxyl), and an &ndash;OCOCH<sub>3</sub> group (ester)."
+      },
+      {
+        q: "Which statement accurately distinguishes a ketone from an aldehyde?",
+        o: [
+          "A ketone has a carbonyl (C=O) bonded to two carbon atoms, whereas an aldehyde has a terminal &ndash;CHO group.",
+          "A ketone contains a carboxyl (&ndash;COOH) group, whereas an aldehyde contains a hydroxyl (&ndash;OH) group.",
+          "A ketone is always saturated, whereas an aldehyde always contains a C=C double bond.",
+          "A ketone forms hydrogen bonds with itself, whereas an aldehyde only forms London dispersion forces."
+        ],
+        a: 0,
+        e: "Both aldehydes and ketones contain the carbonyl (C=O) functional group: in aldehydes it sits at the end of a chain (&ndash;CHO), while in ketones it sits between two carbons (R&ndash;CO&ndash;R')."
+      },
+      {
+        q: "What is the name of the functional group in ethoxyethane (CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>)?",
+        o: [
+          "Ester",
+          "Hydroxyl",
+          "Alkoxy",
+          "Carbonyl"
+        ],
+        a: 2,
+        e: "Ethoxyethane belongs to the ether class, whose R&ndash;O&ndash;R' functional group is named the alkoxy group."
+      },
+      {
+        q: "Which functional groups are present in paracetamol (HO&ndash;C<sub>6</sub>H<sub>4</sub>&ndash;NHCOCH<sub>3</sub>)?",
+        o: [
+          "Phenyl, hydroxyl, and amido",
+          "Phenyl, carboxyl, and amino",
+          "Phenyl, alkoxy, and amido",
+          "Phenyl, hydroxyl, ketone, and amino"
+        ],
+        a: 0,
+        e: "Paracetamol contains a phenyl ring, a phenolic hydroxyl (&ndash;OH) group, and a single composite amido (&ndash;NHCO&ndash;) group."
+      },
+      {
+        q: "Why does ethanoic acid (CH<sub>3</sub>COOH) NOT count as having both a carbonyl group and a hydroxyl group in IB Chemistry?",
+        o: [
+          "Because the C=O bond is ionic rather than covalent in carboxylic acids",
+          "Because carbonyl and hydroxyl groups cannot coexist in any single molecule",
+          "Because the &ndash;OH group ionises permanently to leave only a carbonyl group",
+          "Because &ndash;COOH behaves as one composite carboxyl group with distinct properties"
+        ],
+        a: 3,
+        e: "The &ndash;COOH unit behaves as a single carboxyl functional group (for instance, it is acidic, unlike alcohols or ketones) and must never be split into carbonyl + hydroxyl."
+      },
+      {
+        q: "Which compound is classified as unsaturated?",
+        o: [
+          "Propanone (CH<sub>3</sub>COCH<sub>3</sub>)",
+          "Chloroethane (CH<sub>3</sub>CH<sub>2</sub>Cl)",
+          "But-2-ene (CH<sub>3</sub>CH=CHCH<sub>3</sub>)",
+          "Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH)"
+        ],
+        a: 2,
+        e: "Unsaturated organic compounds contain at least one carbon-carbon double (C=C) or triple (C&equiv;C) bond. But-2-ene contains a C=C double bond."
+      },
+      {
+        q: "Which pair correctly matches a compound class with its IUPAC suffix?",
+        o: [
+          "Amine &rarr; &ndash;amide",
+          "Ester &rarr; &ndash;oate",
+          "Aldehyde &rarr; &ndash;one",
+          "Carboxylic acid &rarr; &ndash;al"
+        ],
+        a: 1,
+        e: "Esters take the suffix &ndash;oate (such as methyl ethanoate). Amines end in &ndash;amine, aldehydes in &ndash;al, ketones in &ndash;one, and carboxylic acids in &ndash;oic acid."
+      }
+    ], { title: "S2 Quick Check · Functional Groups & Classes" });
+  </script>
+</body>
+</html>

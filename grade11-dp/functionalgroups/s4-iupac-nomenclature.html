@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · IUPAC Nomenclature: Naming &amp; Drawing Organic Compounds (S3.2.5)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .iupac-parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; align-items: stretch; }
+    .iupac-chip { flex: 1 1 155px; border-radius: 10px; padding: 10px 12px; border: 1.5px solid var(--line-strong); background: var(--surface); }
+    .iupac-chip strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .iupac-chip.c-pre { border-color: #d9a15b; background: #fff8ec; }
+    .iupac-chip.c-pre strong { color: #8c5200; }
+    .iupac-chip.c-stem { border-color: #7fa9d9; background: var(--blue-soft); }
+    .iupac-chip.c-stem strong { color: var(--blue); }
+    .iupac-chip.c-inf { border-color: #8bc39b; background: var(--green-soft); }
+    .iupac-chip.c-inf strong { color: var(--green); }
+    .iupac-chip.c-suf { border-color: #d99b8c; background: var(--brick-soft); }
+    .iupac-chip.c-suf strong { color: var(--brick); }
+
+    .svg-stage { background: #ffffff; border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 14px; margin: 14px 0; overflow-x: auto; text-align: center; }
+    .svg-stage svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+    .dir-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0; }
+    .hl-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-toggle { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+    .pill-toggle.on-parent { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .pill-toggle.on-sub { background: var(--amber-soft); border-color: #c98a00; color: var(--amber); }
+    .pill-toggle.on-fg { background: var(--brick-soft); border-color: var(--brick); color: var(--brick); }
+
+    .locant-banner { border-radius: 10px; padding: 12px 15px; margin: 12px 0; font-size: 15.5px; border: 1.5px solid var(--line); }
+    .locant-banner.valid { background: var(--good-soft); border-color: #8cc992; color: #1a4d1e; }
+    .locant-banner.invalid { background: var(--bad-soft); border-color: #e6a1a1; color: #7f1d1d; }
+
+    .breakdown-box { border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--panel); padding: 14px 16px; margin-top: 12px; }
+    .breakdown-box h4 { color: var(--navy); margin-bottom: 8px; }
+    .breakdown-list { margin: 6px 0 0; padding-left: 20px; font-size: 15.5px; }
+    .breakdown-list li { margin-bottom: 5px; }
+    .final-name-pill { display: inline-block; font-family: var(--f-mono); font-size: 18px; font-weight: 700; color: var(--navy); background: #ffffff; border: 2px solid var(--blue); border-radius: 8px; padding: 6px 14px; margin-top: 8px; }
+    .mol-btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .mol-btn { font: inherit; font-size: 14px; font-weight: 600; text-align: left; padding: 9px 11px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; line-height: 1.3; }
+    .mol-btn small { display: block; font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+    .mol-btn.active { border-color: var(--blue); background: var(--blue-soft); color: var(--navy); }
+    .step-worked { border-left: 4px solid var(--blue); background: var(--panel); border-radius: 0 10px 10px 0; padding: 12px 15px; margin-top: 12px; }
+    .step-worked h4 { color: var(--navy); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s">IUPAC</span>
+          <span class="n">S3.2.5</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 4 of 5 · SL + HL</span> Structure 3.2.5</p>
+          <h1>IUPAC Nomenclature: Naming &amp; Drawing Organic Compounds</h1>
+          <p class="lead">Systematic IUPAC nomenclature gives every organic molecule a single, unambiguous name built from its longest carbon chain, bond types, and functional groups. Once you master the numbering and punctuation rules, you can convert any structure up to C<sub>6</sub> into its exact name and draw the structure directly from a name.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. IUPAC Rule System &amp; Alkanes</a>
+            <a href="#step-2">2. Alkenes, Alkynes &amp; Arenes</a>
+            <a href="#step-3">3. Halogenoalkanes, Alcohols, Carbonyls &amp; Acids</a>
+            <a href="#step-4">4. Extended Classes &amp; Drawing from Names</a>
+            <a href="#step-5">5. Interactive IUPAC Decoder Lab</a>
+            <a href="#step-6">6. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 · Foundations of Systematic Naming (S3.2.5)</p>
+        <h2>The IUPAC Rule System &amp; Naming Alkanes</h2>
+
+        <p><strong>Hydrocarbons</strong> are compounds containing carbon and hydrogen atoms only. In IB Chemistry, there are four hydrocarbon families you need to recognise: <strong>alkanes</strong>, <strong>alkenes</strong>, <strong>alkynes</strong>, and <strong>arenes</strong>. The alkanes form the backbone of the entire IUPAC naming system.</p>
+
+        <div class="iupac-parts" aria-label="Four parts of an IUPAC name">
+          <div class="iupac-chip c-pre">
+            <strong>1. Prefix(es) + Locants (position numbers)</strong>
+            Side chains (methyl-, ethyl-) and halogen substituents (side groups attached to the main chain, e.g. bromo-, chloro-, iodo-) with position numbers, listed alphabetically.
+          </div>
+          <div class="iupac-chip c-stem">
+            <strong>2. Carbon Stem (Root)</strong>
+            Number of carbon atoms in the longest continuous chain containing the principal functional group (meth- to hex-).
+          </div>
+          <div class="iupac-chip c-inf">
+            <strong>3. Saturation Infix (middle part of the name)</strong>
+            <code>-an-</code> for all C&ndash;C single bonds, <code>-en-</code> for a C=C double bond, or <code>-yn-</code> for a C&equiv;C triple bond.
+          </div>
+          <div class="iupac-chip c-suf">
+            <strong>4. Principal Suffix</strong>
+            Identifies the main functional group: <code>-e</code> (hydrocarbon), <code>-ol</code> (alcohol), <code>-al</code> (aldehyde), <code>-one</code> (ketone), <code>-oic acid</code> (carboxylic acid).
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px">Alkanes: Saturated Hydrocarbons (C<sub><em>n</em></sub>H<sub>2<em>n</em>+2</sub>)</h3>
+        <p style="margin-top:6px">Alkanes contain only carbon&ndash;carbon and carbon&ndash;hydrogen single bonds, so they are described as <strong>saturated</strong>. Straight-chain alkanes follow the pattern <strong>stem + -ane</strong>. The stem indicates how many carbon atoms make up the longest continuous carbon chain in one molecule.</p>
+
+        <div class="tbl-wrap" style="margin-top:14px">
+          <table>
+            <thead>
+              <tr>
+                <th>Carbon atoms (<em>n</em>)</th>
+                <th>Molecular formula of straight-chain alkane</th>
+                <th>IUPAC name of alkane</th>
+                <th>Stem used in naming</th>
+                <th>Alkyl side-chain name (-yl)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>CH<sub>4</sub></td><td>methane</td><td><code>meth-</code></td><td>methyl (&ndash;CH<sub>3</sub>)</td></tr>
+              <tr><td><strong>2</strong></td><td>C<sub>2</sub>H<sub>6</sub></td><td>ethane</td><td><code>eth-</code></td><td>ethyl (&ndash;CH<sub>2</sub>CH<sub>3</sub>)</td></tr>
+              <tr><td><strong>3</strong></td><td>C<sub>3</sub>H<sub>8</sub></td><td>propane</td><td><code>prop-</code></td><td>propyl (&ndash;CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>)</td></tr>
+              <tr><td><strong>4</strong></td><td>C<sub>4</sub>H<sub>10</sub></td><td>butane</td><td><code>but-</code></td><td>butyl (&ndash;C<sub>4</sub>H<sub>9</sub>)</td></tr>
+              <tr><td><strong>5</strong></td><td>C<sub>5</sub>H<sub>12</sub></td><td>pentane</td><td><code>pent-</code></td><td>pentyl (&ndash;C<sub>5</sub>H<sub>11</sub>)</td></tr>
+              <tr><td><strong>6</strong></td><td>C<sub>6</sub>H<sub>14</sub></td><td>hexane</td><td><code>hex-</code></td><td>hexyl (&ndash;C<sub>6</sub>H<sub>13</sub>)</td></tr>
+              <tr><td>7 <span class="muted">(ref)</span></td><td>C<sub>7</sub>H<sub>16</sub></td><td>heptane</td><td><code>hept-</code></td><td>heptyl</td></tr>
+              <tr><td>8 <span class="muted">(ref)</span></td><td>C<sub>8</sub>H<sub>18</sub></td><td>octane</td><td><code>oct-</code></td><td>octyl</td></tr>
+              <tr><td>9 <span class="muted">(ref)</span></td><td>C<sub>9</sub>H<sub>20</sub></td><td>nonane</td><td><code>non-</code></td><td>nonyl</td></tr>
+              <tr><td>10 <span class="muted">(ref)</span></td><td>C<sub>10</sub>H<sub>22</sub></td><td>decane</td><td><code>dec-</code></td><td>decyl</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn" style="margin-top:14px">
+          <div class="callout-title">Examiner Tip: IB Carbon-Chain Scope (C<sub>1</sub> to C<sub>6</sub>)</div>
+          <p>Although the reference table above lists chains up to 10 carbons, in IB DP Chemistry exams (S3.2.5) you are only required to apply IUPAC nomenclature to molecules with a parent chain of up to <strong>6 carbon atoms</strong> (<code>meth-</code> through <code>hex-</code>).</p>
+        </div>
+
+        <h3 style="margin-top:22px">The Six Golden Rules for Branched Chains &amp; Substituents</h3>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-blue">
+            <h3>Chain Selection &amp; Lowest Locants</h3>
+            <ol>
+              <li><strong>Find the longest continuous carbon chain:</strong> It does not have to be drawn horizontally. Always trace around corners to check if a longer path exists, and make sure the chain includes any double/triple bond or principal functional group.</li>
+              <li><strong>Name alkyl side chains with <code>-yl</code>:</strong> In a condensed structural formula, a hydrocarbon side chain is written in brackets, for example <code>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></code> has a methyl branch on C-2 of a 4-carbon chain (<strong>2-methylbutane</strong>).</li>
+              <li><strong>Number for the lowest locant set:</strong> Number the parent chain from the end that gives the lowest possible position number (locant) to the principal functional group, or if none is present, to the first substituent. If both directions give the same first number, compare the next locant at the first point of difference.</li>
+            </ol>
+          </div>
+          <div class="card top-brick">
+            <h3>Punctuation, Multipliers &amp; Alphabetical Order</h3>
+            <ol start="4">
+              <li><strong>Use exact punctuation:</strong> Separate adjacent numbers with a <strong>comma</strong> (<code>2,2-</code>, <code>1,1,2-</code>). Separate numbers from letters with a <strong>hyphen</strong> (<code>2-methylbutane</code>, <code>but-1-ene</code>). Do not leave spaces between prefixes and the parent name.</li>
+              <li><strong>Group identical substituents with multipliers:</strong> Use <code>di-</code> (2), <code>tri-</code> (3), or <code>tetra-</code> (4) when identical groups repeat, giving a locant for every single group (even when two sit on the same carbon, e.g. <code>2,2-dimethylpropane</code>).</li>
+              <li><strong>List different substituents alphabetically:</strong> Order by the first letter of the substituent name (<code>bromo</code> before <code>chloro</code> before <code>ethyl</code> before <code>iodo</code> before <code>methyl</code>). <strong>Ignore</strong> multiplicative prefixes (<code>di-</code>, <code>tri-</code>, <code>tetra-</code>) when alphabetising.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:16px">
+          <div class="card">
+            <h4>One Alkyl Side Chain</h4>
+            <p class="mono">CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></p>
+            <p style="margin-top:6px">Longest chain = 4 carbons (<code>butane</code>). Methyl branch on C-2 (from left) rather than C-3 (from right). Name: <strong>2-methylbutane</strong>.</p>
+          </div>
+          <div class="card">
+            <h4>Multiple Identical Side Chains</h4>
+            <p class="mono">CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>3</sub></p>
+            <p style="margin-top:6px">Longest chain = 3 carbons (<code>propane</code>). Two methyl groups on C-2 require both locants and <code>di-</code>. Name: <strong>2,2-dimethylpropane</strong>.</p>
+          </div>
+          <div class="card">
+            <h4>Multiple Different Side Chains</h4>
+            <p class="mono">CH<sub>3</sub>CH(CH<sub>3</sub>)CH(C<sub>2</sub>H<sub>5</sub>)CH<sub>2</sub>CH<sub>3</sub></p>
+            <p style="margin-top:6px">Longest chain = 5 carbons (<code>pentane</code>). Methyl at C-2, ethyl at C-3 (locants 2,3 beat 3,4). Alphabetical order puts <code>ethyl</code> before <code>methyl</code>: <strong>3-ethyl-2-methylpentane</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout trap" style="margin-top:14px">
+          <div class="callout-title">Common Alphabetical Trap: Ignoring di- and tri-</div>
+          <p>In <code>3-ethyl-2,2-dimethylpentane</code>, the substituents are <strong>e</strong>thyl and di<strong>m</strong>ethyl. Because <code>di-</code> is ignored when alphabetising, <strong>e</strong>thyl still comes before di<strong>m</strong>ethyl (never write <code>2,2-dimethyl-3-ethylpentane</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 · Unsaturated &amp; Aromatic Hydrocarbons (S3.2.5)</p>
+        <h2>Naming Alkenes, Alkynes &amp; Arenes</h2>
+
+        <p>When a hydrocarbon contains a carbon&ndash;carbon double bond (C=C), a triple bond (C&equiv;C), or a delocalised benzene ring, the parent suffix or root changes to show unsaturation.</p>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card top-blue">
+            <h3>Alkenes (C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>)</h3>
+            <ul>
+              <li>Unsaturated hydrocarbons containing at least one <strong>C=C</strong> double bond.</li>
+              <li>Named using <strong>stem + -ene</strong>.</li>
+              <li>For straight chains with <strong>4 or more carbons</strong>, the position of the C=C bond must be specified by placing the <strong>lower-numbered carbon</strong> of the double bond directly before <code>-ene</code> (for example, <code>but-1-ene</code>, not <code>but-2-ene</code> when C=C is between C-1 and C-2).</li>
+              <li>Always number from the end closest to the C=C double bond (the double bond takes priority over alkyl branches and halogens).</li>
+              <li><strong>Terminology distinction:</strong> the family name is <strong>alkene</strong>; the functional group name is <strong>alkenyl</strong>.</li>
+            </ul>
+          </div>
+          <div class="card top-green">
+            <h3>Alkynes (C<sub><em>n</em></sub>H<sub>2<em>n</em>&minus;2</sub>)</h3>
+            <ul>
+              <li>Unsaturated hydrocarbons containing at least one <strong>C&equiv;C</strong> triple bond.</li>
+              <li>Named using <strong>stem + -yne</strong>.</li>
+              <li>Just like alkenes, straight chains with <strong>4 or more carbons</strong> require a locant directly before <code>-yne</code> showing the lower-numbered carbon of the triple bond.</li>
+              <li>Number from the end closest to the C&equiv;C triple bond.</li>
+              <li><strong>Terminology distinction:</strong> the family name is <strong>alkyne</strong>; the functional group name is <strong>alkynyl</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr>
+                <th>Carbons (<em>n</em>)</th>
+                <th>Alkene formula (C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>)</th>
+                <th>Alkene IUPAC example</th>
+                <th>Alkyne formula (C<sub><em>n</em></sub>H<sub>2<em>n</em>&minus;2</sub>)</th>
+                <th>Alkyne IUPAC example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>&ndash;</td><td>No C<sub>1</sub> alkene (needs 2 carbons)</td><td>&ndash;</td><td>No C<sub>1</sub> alkyne (needs 2 carbons)</td></tr>
+              <tr><td>2</td><td>C<sub>2</sub>H<sub>4</sub></td><td><strong>ethene</strong> (CH<sub>2</sub>=CH<sub>2</sub>)</td><td>C<sub>2</sub>H<sub>2</sub></td><td><strong>ethyne</strong> (HC&equiv;CH)</td></tr>
+              <tr><td>3</td><td>C<sub>3</sub>H<sub>6</sub></td><td><strong>propene</strong> (CH<sub>2</sub>=CHCH<sub>3</sub>)</td><td>C<sub>3</sub>H<sub>4</sub></td><td><strong>propyne</strong> (HC&equiv;CCH<sub>3</sub>)</td></tr>
+              <tr><td>4</td><td>C<sub>4</sub>H<sub>8</sub></td><td><strong>but-1-ene</strong> (CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>)</td><td>C<sub>4</sub>H<sub>6</sub></td><td><strong>but-1-yne</strong> (HC&equiv;CCH<sub>2</sub>CH<sub>3</sub>)</td></tr>
+              <tr><td>5</td><td>C<sub>5</sub>H<sub>10</sub></td><td><strong>pent-2-ene</strong> (CH<sub>3</sub>CH=CHCH<sub>2</sub>CH<sub>3</sub>)</td><td>C<sub>5</sub>H<sub>8</sub></td><td><strong>pent-2-yne</strong> (CH<sub>3</sub>C&equiv;CCH<sub>2</sub>CH<sub>3</sub>)</td></tr>
+              <tr><td>6</td><td>C<sub>6</sub>H<sub>12</sub></td><td><strong>hex-3-ene</strong> (CH<sub>3</sub>CH<sub>2</sub>CH=CHCH<sub>2</sub>CH<sub>3</sub>)</td><td>C<sub>6</sub>H<sub>10</sub></td><td><strong>hex-3-yne</strong> (CH<sub>3</sub>CH<sub>2</sub>C&equiv;CCH<sub>2</sub>CH<sub>3</sub>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:22px">Arenes (Aromatic Hydrocarbons)</h3>
+        <p style="margin-top:6px"><strong>Arenes</strong> are aromatic compounds containing one or more rings with <strong>pi (&pi;) electrons delocalised</strong> throughout the ring. <strong>Benzene (C<sub>6</sub>H<sub>6</sub>)</strong> is the only aromatic hydrocarbon examined in IB Chemistry. Naming depends on whether the benzene ring is treated as the parent structure or as a substituent group.</p>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card">
+            <h3>Benzene as the Main Structure</h3>
+            <ul>
+              <li>Named as <strong>alkyl group + benzene</strong>.</li>
+              <li><strong>One alkyl substituent:</strong> no locant number is needed, because all six ring positions are equivalent. Example: <strong>methylbenzene</strong> (C<sub>6</sub>H<sub>5</sub>CH<sub>3</sub>, commonly called <em>toluene</em>).</li>
+              <li><strong>Two or more alkyl substituents:</strong> use relative ring numbering to give the lowest locants. Following the textbook convention, assign carbon-1 to the longest alkyl chain (or alphabetically first when tied) and number around the ring in the direction giving the next substituent the lowest number, listing prefixes alphabetically. Example: <strong>1-ethyl-2-methylbenzene</strong> (ethyl at C-1, methyl at C-2).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Benzene as a Substituent (Phenyl Group)</h3>
+            <ul>
+              <li>When a benzene ring is attached to a chain with a higher-priority functional group (such as an amine, alcohol, or long chain), the C<sub>6</sub>H<sub>5</sub>&ndash; ring is named as a <strong>phenyl</strong> functional group.</li>
+              <li>Example: a benzene ring bonded directly to an &ndash;NH<sub>2</sub> group is named <strong>phenylamine</strong> (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>, commonly known as <em>aniline</em>).</li>
+              <li>Avoid confusing <code>phenyl</code> (C<sub>6</sub>H<sub>5</sub>&ndash;) with <code>phenol</code> (C<sub>6</sub>H<sub>5</sub>OH, an aromatic alcohol).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 · Core IB Functional Groups (S3.2.5)</p>
+        <h2>Halogenoalkanes, Alcohols, Carbonyls &amp; Carboxylic Acids</h2>
+
+        <p>Core IB S3.2.5 focuses on naming saturated and mono-unsaturated organic compounds up to C<sub>6</sub> containing one type of functional group: halogeno, hydroxyl, carbonyl (aldehyde or ketone), or carboxyl.</p>
+
+        <div class="card top-blue" style="margin-top:14px">
+          <h3>1. Halogenoalkanes (C<sub><em>n</em></sub>H<sub>2<em>n</em>+1</sub>X)</h3>
+          <p style="margin-top:6px">Halogen substituents (X = F, Cl, Br, I) are always named as <strong>prefixes</strong>: <code>fluoro-</code>, <code>chloro-</code>, <code>bromo-</code>, or <code>iodo-</code> attached to the alkane name. For straight chains of <strong>3 or more carbons</strong>, the carbon position must be given, numbering from the end closest to the halogen atom.</p>
+          <div class="tbl-wrap" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Molecular formula</th>
+                  <th>Condensed structural formula</th>
+                  <th>IUPAC name</th>
+                  <th>Key naming rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>C<sub>2</sub>H<sub>5</sub>Cl</td><td><code>CH<sub>3</sub>CH<sub>2</sub>Cl</code></td><td><strong>chloroethane</strong></td><td>Only 2 carbons: both ends are C-1, so no locant needed.</td></tr>
+                <tr><td>C<sub>3</sub>H<sub>7</sub>Br</td><td><code>CH<sub>3</sub>CHBrCH<sub>3</sub></code></td><td><strong>2-bromopropane</strong></td><td>3+ carbons: locant distinguishes 1-bromo from 2-bromo.</td></tr>
+                <tr><td>C<sub>5</sub>H<sub>11</sub>I</td><td><code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>I</code></td><td><strong>1-iodopentane</strong></td><td>Number from the end closest to iodine (C-1, not C-5).</td></tr>
+                <tr><td>C<sub>5</sub>H<sub>11</sub>Cl</td><td><code>CH<sub>3</sub>CH<sub>2</sub>CHClCH<sub>2</sub>CH<sub>3</sub></code></td><td><strong>3-chloropentane</strong></td><td>Chlorine sits on the middle carbon (C-3 from either end).</td></tr>
+                <tr><td>C<sub>2</sub>H<sub>3</sub>Cl<sub>3</sub></td><td><code>CHCl<sub>2</sub>CH<sub>2</sub>Cl</code></td><td><strong>1,1,2-trichloroethane</strong></td><td>Multiple halogens: locant set 1,1,2 is lower than 1,2,2.</td></tr>
+                <tr><td>C<sub>3</sub>H<sub>6</sub>BrCl</td><td><code>CH<sub>2</sub>ClCHBrCH<sub>3</sub></code></td><td><strong>2-bromo-1-chloropropane</strong></td><td>Lowest locant set is 1,2 (from Cl end); list <code>bromo</code> before <code>chloro</code> alphabetically.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card top-green" style="margin-top:16px">
+          <h3>2. Alcohols (C<sub><em>n</em></sub>H<sub>2<em>n</em>+1</sub>OH)</h3>
+          <p style="margin-top:6px">Alcohols contain the <strong>hydroxyl</strong> functional group (<strong>&ndash;OH</strong>) and follow the pattern <strong>alkan + -ol</strong> (drop the final <code>-e</code> of the alkane). From 3 carbons onwards, place the locant directly before <code>-ol</code>, numbering from the end closest to the &ndash;OH group. When two &ndash;OH groups are present, keep the <code>-e</code> and add <strong>-diol</strong> (for example, <code>ethane-1,2-diol</code>).</p>
+          <div class="tbl-wrap" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condensed structural formula</th>
+                  <th>IUPAC name</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>CH<sub>3</sub>OH</code></td><td><strong>methanol</strong></td><td>1 carbon; no locant needed.</td></tr>
+                <tr><td><code>CH<sub>3</sub>CH<sub>2</sub>OH</code></td><td><strong>ethanol</strong></td><td>2 carbons; &ndash;OH is always on C-1, so no locant needed.</td></tr>
+                <tr><td><code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH</code></td><td><strong>propan-1-ol</strong></td><td>Locant required because <code>propan-2-ol</code> (<code>CH<sub>3</sub>CH(OH)CH<sub>3</sub></code>) also exists.</td></tr>
+                <tr><td><code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH</code></td><td><strong>butan-1-ol</strong></td><td>Locant required because <code>butan-2-ol</code> (<code>CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub></code>) also exists.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card top-brick" style="margin-top:16px">
+          <h3>3. Carbonyls: Aldehydes &amp; Ketones (C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O)</h3>
+          <p style="margin-top:6px"><strong>Carbonyl</strong> is the collective name for compounds containing the <strong>C=O</strong> functional group. Its two sub-families are <strong>aldehydes</strong> (sometimes called alkanals) and <strong>ketones</strong> (sometimes called alkanones). Aldehydes and ketones with the same number of carbons are <strong>functional group isomers</strong>.</p>
+
+          <div class="grid-2" style="margin-top:12px">
+            <div>
+              <h4>Aldehydes (<code>RCHO</code>, <code>alkan + -al</code>)</h4>
+              <ul>
+                <li>The C=O group sits at the <strong>end of the carbon chain</strong>.</li>
+                <li>Write <code>&ndash;CHO</code> with H before O so it is never confused with an alcohol (<code>&ndash;OH</code>).</li>
+                <li><strong>No locant number is needed</strong> because the aldehyde carbon is always carbon-1.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Ketones (<code>RCOR'</code>, <code>alkan + -one</code>)</h4>
+              <ul>
+                <li>The C=O group sits on an <strong>interior carbon</strong> (bonded to two other carbons), so ketones require a <strong>minimum of 3 carbons</strong>.</li>
+                <li><code>propanone</code> (C<sub>3</sub>) and <code>butanone</code> (C<sub>4</sub>) need no locant because only one interior position is possible.</li>
+                <li>From <strong>5 carbons onwards</strong>, positional isomers exist so numbering is required: <strong>pentan-2-one</strong> vs <strong>pentan-3-one</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tbl-wrap" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Family</th>
+                  <th>Structural formula</th>
+                  <th>IUPAC name</th>
+                  <th>Common name / Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Aldehyde</td><td><code>HCHO</code> (CH<sub>2</sub>O)</td><td><strong>methanal</strong></td><td>Also known as formaldehyde</td></tr>
+                <tr><td>Aldehyde</td><td><code>CH<sub>3</sub>CHO</code></td><td><strong>ethanal</strong></td><td>Always C-1; no locant needed</td></tr>
+                <tr><td>Ketone</td><td><code>CH<sub>3</sub>COCH<sub>3</sub></code></td><td><strong>propanone</strong></td><td>Also known as acetone (smallest ketone)</td></tr>
+                <tr><td>Ketone</td><td><code>CH<sub>3</sub>CH<sub>2</sub>COCH<sub>3</sub></code></td><td><strong>butanone</strong></td><td>C-2 from either side; no locant required</td></tr>
+                <tr><td>Ketone</td><td><code>CH<sub>3</sub>COCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></code></td><td><strong>pentan-2-one</strong></td><td>Positional isomer of <code>pentan-3-one</code> (<code>CH<sub>3</sub>CH<sub>2</sub>COCH<sub>2</sub>CH<sub>3</sub></code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout" style="margin-top:12px">
+            <div class="callout-title">Polarity &amp; Properties of Carbonyls</div>
+            <p>Because oxygen is significantly more electronegative than carbon, the <strong>C=O</strong> bond is polar. Dipole&ndash;dipole attractions between carbonyl molecules give small aldehydes and ketones higher boiling points than alkanes of similar molar mass, and make the lower members soluble in water (via hydrogen bonding with water). Aldehydes and ketones share many reactions, with key chemical differences arising from the H atom attached directly to the aldehyde carbonyl carbon or from the nature of the R groups.</p>
+          </div>
+        </div>
+
+        <div class="card top-purple" style="margin-top:16px">
+          <h3>4. Carboxylic Acids (C<sub><em>n</em></sub>H<sub>2<em>n</em>+1</sub>COOH or RCOOH)</h3>
+          <p style="margin-top:6px">Carboxylic acids contain the <strong>carboxyl</strong> functional group (<strong>&ndash;COOH</strong>) and follow the pattern <strong>alkan + -oic acid</strong> (sometimes called alkanoic acids). Just like aldehydes, the carboxyl carbon is always carbon-1 at the end of the chain, so <strong>no locant number is ever needed</strong> for the acid group itself.</p>
+          <div class="tbl-wrap" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condensed structural formula</th>
+                  <th>IUPAC name</th>
+                  <th>Common name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>HCOOH</code> (HCO<sub>2</sub>H)</td><td><strong>methanoic acid</strong></td><td>Formic acid</td></tr>
+                <tr><td><code>CH<sub>3</sub>COOH</code> (CH<sub>3</sub>CO<sub>2</sub>H)</td><td><strong>ethanoic acid</strong></td><td>Acetic acid</td></tr>
+                <tr><td><code>CH<sub>3</sub>CH<sub>2</sub>COOH</code> (CH<sub>3</sub>CH<sub>2</sub>CO<sub>2</sub>H)</td><td><strong>propanoic acid</strong></td><td>Propionic acid</td></tr>
+                <tr><td><code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</code></td><td><strong>butanoic acid</strong></td><td>Butyric acid</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 · Extended Reference &amp; Reverse Method (S3.2.5)</p>
+        <h2>Extended Classes Reference &amp; Drawing from IUPAC Names</h2>
+
+        <div class="callout" style="margin-bottom:16px">
+          <div class="callout-title">IB S3.2.5 Exam Scope vs Extended Recognition</div>
+          <p>For IB S3.2.5 naming questions, you are directly examined on saturated and mono-unsaturated compounds up to C<sub>6</sub> with <strong>one type of functional group</strong>: alkanes, alkenes, alkynes, halogenoalkanes, alcohols, aldehydes, ketones, and carboxylic acids (straight-chain and branched). You will also encounter <strong>esters, ethers, amines, and amides</strong> in structural isomerism (S5), spectroscopy (HL H3&ndash;H7), and organic reactivity, so keep this reference table handy.</p>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Functional group</th>
+                <th>IUPAC naming pattern</th>
+                <th>Worked example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ester</strong></td>
+                <td><code>&ndash;COO&ndash;</code> (ester link)</td>
+                <td><code>alkyl alkanoate</code> (alkyl from alcohol + alkanoate from acid)</td>
+                <td><code>CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub></code> = <strong>ethyl ethanoate</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Ether</strong></td>
+                <td><code>&ndash;O&ndash;</code> (alkoxy link)</td>
+                <td><code>alkoxyalkane</code> (shorter chain + <code>-oxy</code> + longer alkane)</td>
+                <td><code>CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub></code> = <strong>methoxyethane</strong><br><code>CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub></code> = <strong>ethoxyethane</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Amine</strong></td>
+                <td><code>&ndash;NH<sub>2</sub></code> / <code>&ndash;NH&ndash;</code> / <code>&ndash;N&lt;</code></td>
+                <td><code>alkanamine</code> (with locant; <code>N-alkyl</code> for 2&deg;/3&deg; amines)</td>
+                <td><code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub></code> = <strong>propan-1-amine</strong><br><code>CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub></code> = <strong><em>N</em>-methylethanamine</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Amide</strong></td>
+                <td><code>&ndash;CONH<sub>2</sub></code> (carboxamide)</td>
+                <td><code>alkanamide</code> (carbonyl carbon is C-1)</td>
+                <td><code>CH<sub>3</sub>CONH<sub>2</sub></code> = <strong>ethanamide</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px">How to Draw a Structure from an IUPAC Name (Read Backwards)</h3>
+        <p style="margin-top:6px">To draw any organic molecule accurately from its IUPAC name without missing atoms or violating carbon's four bonds, always work from right to left:</p>
+        <ol style="margin-top:8px;padding-left:22px">
+          <li><strong>Draw the carbon backbone</strong> from the stem (<code>meth</code> = 1 through <code>hex</code> = 6) and number it 1 to <em>n</em>.</li>
+          <li><strong>Add the bond infix and principal suffix</strong> (C=C double bond, C&equiv;C triple bond, &ndash;OH, =O, or &ndash;COOH) at the stated locant (or C-1 for <code>-al</code> and <code>-oic acid</code>).</li>
+          <li><strong>Attach all prefixes</strong> (alkyl branches and halogens) at their specified carbon numbers.</li>
+          <li><strong>Fill remaining bonds with hydrogen atoms</strong> so that every carbon forms exactly <strong>4 covalent bonds</strong> (oxygen forms 2, nitrogen forms 3, halogens and hydrogen form 1).</li>
+        </ol>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="step-worked">
+            <h4>Example A: 2-methylpentan-3-ol</h4>
+            <p>1. Draw 5 carbons (<code>pent</code>) numbered 1 to 5.<br>
+            2. Place <code>&ndash;OH</code> on C-3 (<code>-3-ol</code>).<br>
+            3. Place <code>&ndash;CH<sub>3</sub></code> on C-2 (<code>2-methyl</code>).<br>
+            4. Add hydrogens: <code>CH<sub>3</sub>CH(CH<sub>3</sub>)CH(OH)CH<sub>2</sub>CH<sub>3</sub></code>.</p>
+          </div>
+          <div class="step-worked">
+            <h4>Example B: 3-bromo-2-methylbut-1-ene</h4>
+            <p>1. Draw 4 carbons (<code>but</code>) numbered 1 to 4.<br>
+            2. Place <code>C=C</code> between C-1 and C-2 (<code>-1-ene</code>).<br>
+            3. Place <code>&ndash;CH<sub>3</sub></code> on C-2 and <code>&ndash;Br</code> on C-3.<br>
+            4. Add hydrogens (check C-2 has 4 bonds already): <code>CH<sub>2</sub>=C(CH<sub>3</sub>)CHBrCH<sub>3</sub></code>.</p>
+          </div>
+          <div class="step-worked">
+            <h4>Example C: 2,2-dimethylbutanoic acid</h4>
+            <p>1. Draw 4 carbons (<code>but</code>), setting C-1 as <code>&ndash;COOH</code>.<br>
+            2. Attach two <code>&ndash;CH<sub>3</sub></code> groups to C-2 (adjacent to the carboxyl carbon).<br>
+            3. C-2 now has 4 carbon&ndash;carbon bonds (zero H atoms on C-2).<br>
+            4. Formula: <code>CH<sub>3</sub>CH<sub>2</sub>C(CH<sub>3</sub>)<sub>2</sub>COOH</code>.</p>
+          </div>
+          <div class="step-worked">
+            <h4>Example D: 3-chloropentan-2-one</h4>
+            <p>1. Draw 5 carbons (<code>pent</code>) numbered 1 to 5.<br>
+            2. Place carbonyl <code>=O</code> on C-2 (<code>-2-one</code>).<br>
+            3. Place <code>&ndash;Cl</code> on C-3.<br>
+            4. Add hydrogens: <code>CH<sub>3</sub>COCHClCH<sub>2</sub>CH<sub>3</sub></code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 · Interactive Lab</p>
+        <h2>Interactive IUPAC Name Decoder &amp; Chain-Numbering Lab</h2>
+        <p>Select one of the 8 organic molecules below. Switch between <strong>Left-to-Right</strong> and <strong>Right-to-Left</strong> chain numbering to test the lowest locant rule live, toggle colour highlights for the parent chain, substituents, and principal functional group, then reveal the full rule-by-rule IUPAC breakdown.</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <h3>IUPAC Numbering &amp; Naming Workbench</h3>
+            <span class="badge sl">8 Molecules · Live Locant Validator</span>
+          </div>
+
+          <div class="mol-btn-grid" id="mol-selector" role="group" aria-label="Select an organic molecule"></div>
+
+          <div class="dir-row">
+            <div class="btn-row" role="group" aria-label="Chain numbering direction">
+              <button class="btn active" type="button" id="btn-ltr" aria-pressed="true">Number Left &rarr; Right</button>
+              <button class="btn" type="button" id="btn-rtl" aria-pressed="false">Number Right &rarr; Left</button>
+            </div>
+            <div class="hl-toggles" role="group" aria-label="Structure highlight layers">
+              <button class="pill-toggle on-parent" type="button" id="tog-parent" aria-pressed="true">Parent chain</button>
+              <button class="pill-toggle on-sub" type="button" id="tog-sub" aria-pressed="true">Substituents</button>
+              <button class="pill-toggle on-fg" type="button" id="tog-fg" aria-pressed="true">Principal group</button>
+            </div>
+          </div>
+
+          <div class="svg-stage" id="svg-host" role="img" aria-label="Organic molecule structure diagram"></div>
+
+          <div class="locant-banner valid" id="locant-status" aria-live="polite"></div>
+
+          <div class="ro-grid">
+            <div class="ro-card"><span class="ro-k">Condensed Formula</span><span class="ro-v mono" id="ro-cond"></span></div>
+            <div class="ro-card"><span class="ro-k">Parent Chain Stem</span><span class="ro-v" id="ro-stem"></span></div>
+            <div class="ro-card"><span class="ro-k">Principal Group / Suffix</span><span class="ro-v" id="ro-fg"></span></div>
+            <div class="ro-card"><span class="ro-k">Current Locant Set</span><span class="ro-v mono" id="ro-loc"></span></div>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="btn" type="button" id="btn-reveal" aria-expanded="false" aria-controls="breakdown-panel">Reveal rule-by-rule IUPAC name</button>
+          </div>
+
+          <div class="breakdown-box" id="breakdown-panel" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-6">
+      <div class="wrap">
+        <p class="sec-label sl">Step 6 · Check Your Understanding</p>
+        <h2>S4 Quick Check (8 Questions)</h2>
+        <div id="qc-s4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-iupac-nomenclature.html");
+
+    const MOLS = [
+      {
+        id: "m1",
+        label: "Branched Alkane",
+        formula: "C<sub>5</sub>H<sub>12</sub>",
+        cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>",
+        stem: "4 carbons (but-)",
+        fg: "Alkane (-ane)",
+        name: "2-methylbutane",
+        bestDir: "ltr",
+        ltrLoc: "2-methyl",
+        rtlLoc: "3-methyl",
+        ltrMsg: "Valid (Lowest Locant): Numbering left to right puts the methyl branch on C-2, which is lower than C-3.",
+        rtlMsg: "Invalid (Higher Locant): Numbering right to left puts the methyl branch on C-3 instead of C-2.",
+        steps: [
+          "Longest continuous carbon chain contains 4 carbons: stem is <code>but-</code>.",
+          "All carbon-carbon bonds are single bonds: suffix is <code>-ane</code>.",
+          "One methyl branch sits on C-2 when numbered left to right (2 beats 3).",
+          "Insert a hyphen between the number and word: <strong>2-methylbutane</strong>."
+        ],
+        nodes: [
+          { x: 110, y: 120, txt: "CH3", role: "parent" },
+          { x: 215, y: 120, txt: "CH",  role: "parent" },
+          { x: 320, y: 120, txt: "CH2", role: "parent" },
+          { x: 425, y: 120, txt: "CH3", role: "parent" }
+        ],
+        bonds: [[0,1,1],[1,2,1],[2,3,1]],
+        extras: [
+          { from: 1, x: 215, y: 45, txt: "CH3", role: "sub", order: 1 }
+        ]
+      },
+      {
+        id: "m2",
+        label: "Two Different Branches",
+        formula: "C<sub>8</sub>H<sub>18</sub>",
+        cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH(C<sub>2</sub>H<sub>5</sub>)CH<sub>2</sub>CH<sub>3</sub>",
+        stem: "5 carbons (pent-)",
+        fg: "Alkane (-ane)",
+        name: "3-ethyl-2-methylpentane",
+        bestDir: "ltr",
+        ltrLoc: "2, 3 (methyl at 2, ethyl at 3)",
+        rtlLoc: "3, 4 (ethyl at 3, methyl at 4)",
+        ltrMsg: "Valid (Lowest Locant Set): Locants {2, 3} beat {3, 4} at the first point of difference. Then alphabetise ethyl before methyl.",
+        rtlMsg: "Invalid (Higher Locant Set): Right to left gives locants {3, 4}, which is higher than {2, 3}.",
+        steps: [
+          "Longest continuous chain has 5 carbons: stem is <code>pent-</code>, suffix <code>-ane</code>.",
+          "Substituents are a methyl group and an ethyl group.",
+          "Numbering left to right gives locants 2 and 3 (lower than 3 and 4).",
+          "List substituents in alphabetical order (ethyl before methyl): <strong>3-ethyl-2-methylpentane</strong>."
+        ],
+        nodes: [
+          { x: 75,  y: 125, txt: "CH3", role: "parent" },
+          { x: 170, y: 125, txt: "CH",  role: "parent" },
+          { x: 265, y: 125, txt: "CH",  role: "parent" },
+          { x: 360, y: 125, txt: "CH2", role: "parent" },
+          { x: 455, y: 125, txt: "CH3", role: "parent" }
+        ],
+        bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1]],
+        extras: [
+          { from: 1, x: 170, y: 50, txt: "CH3",  role: "sub", order: 1 },
+          { from: 2, x: 265, y: 50, txt: "C2H5", role: "sub", order: 1 }
+        ]
+      },
+      {
+        id: "m3",
+        label: "Unsaturated Alkene",
+        formula: "C<sub>4</sub>H<sub>8</sub>",
+        cond: "CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub>",
+        stem: "4 carbons (but-)",
+        fg: "Alkene (-1-ene)",
+        name: "but-1-ene",
+        bestDir: "rtl",
+        ltrLoc: "C=C between C-3 and C-4 (but-3-ene)",
+        rtlLoc: "C=C between C-1 and C-2 (but-1-ene)",
+        ltrMsg: "Invalid (Wrong End): Numbering left to right puts the C=C double bond at C-3 instead of C-1.",
+        rtlMsg: "Valid (Lowest Locant): Numbering right to left starts closest to the C=C bond, giving locant 1.",
+        steps: [
+          "Longest chain containing the C=C double bond has 4 carbons: stem <code>but-</code>.",
+          "Number from the end closest to the double bond (right to left here).",
+          "Use the lower-numbered carbon of the double bond (C-1) directly before <code>-ene</code>.",
+          "Final name: <strong>but-1-ene</strong>."
+        ],
+        nodes: [
+          { x: 110, y: 115, txt: "CH3", role: "parent" },
+          { x: 215, y: 115, txt: "CH2", role: "parent" },
+          { x: 320, y: 115, txt: "CH",  role: "fg" },
+          { x: 425, y: 115, txt: "CH2", role: "fg" }
+        ],
+        bonds: [[0,1,1],[1,2,1],[2,3,2]],
+        extras: []
+      },
+      {
+        id: "m4",
+        label: "Mixed Halogenoalkane",
+        formula: "C<sub>4</sub>H<sub>8</sub>BrCl",
+        cond: "CH<sub>3</sub>CHBrCHClCH<sub>3</sub>",
+        stem: "4 carbons (but-)",
+        fg: "Halogenoalkane (prefixes)",
+        name: "2-bromo-3-chlorobutane",
+        bestDir: "ltr",
+        ltrLoc: "2-bromo, 3-chloro",
+        rtlLoc: "2-chloro, 3-bromo",
+        ltrMsg: "Valid (Alphabetical Tie-Break): Both directions give locant set {2, 3}. In a tie, the alphabetically first substituent (bromo) gets the lower number (2).",
+        rtlMsg: "Invalid (Tie-Break Rule): Both directions give {2, 3}, so bromo must receive 2 rather than chloro.",
+        steps: [
+          "Parent chain is 4 carbons with single bonds: <code>butane</code>.",
+          "Both left-to-right and right-to-left give the same locant set {2, 3}.",
+          "Break the tie alphabetically: <code>bromo</code> comes before <code>chloro</code>, so bromine gets C-2.",
+          "Final name: <strong>2-bromo-3-chlorobutane</strong>."
+        ],
+        nodes: [
+          { x: 110, y: 125, txt: "CH3", role: "parent" },
+          { x: 215, y: 125, txt: "CH",  role: "parent" },
+          { x: 320, y: 125, txt: "CH",  role: "parent" },
+          { x: 425, y: 125, txt: "CH3", role: "parent" }
+        ],
+        bonds: [[0,1,1],[1,2,1],[2,3,1]],
+        extras: [
+          { from: 1, x: 215, y: 48, txt: "Br", role: "fg", order: 1 },
+          { from: 2, x: 320, y: 48, txt: "Cl", role: "fg", order: 1 }
+        ]
+      },
+      {
+        id: "m5",
+        label: "Secondary Alcohol",
+        formula: "C<sub>5</sub>H<sub>12</sub>O",
+        cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>",
+        stem: "5 carbons (pent-)",
+        fg: "Alcohol (-2-ol)",
+        name: "pentan-2-ol",
+        bestDir: "rtl",
+        ltrLoc: "-OH at C-4 (pentan-4-ol)",
+        rtlLoc: "-OH at C-2 (pentan-2-ol)",
+        ltrMsg: "Invalid (Wrong End): Numbering left to right places the hydroxyl group at C-4 instead of C-2.",
+        rtlMsg: "Valid (Lowest Locant): Numbering right to left starts nearest the -OH group, giving C-2.",
+        steps: [
+          "Longest chain bearing the &ndash;OH group has 5 carbons: <code>pentan-</code>.",
+          "Number from the end closest to the hydroxyl group (right to left gives C-2, beating C-4).",
+          "Place the locant directly before the suffix <code>-ol</code>.",
+          "Final name: <strong>pentan-2-ol</strong>."
+        ],
+        nodes: [
+          { x: 75,  y: 125, txt: "CH3", role: "parent" },
+          { x: 170, y: 125, txt: "CH2", role: "parent" },
+          { x: 265, y: 125, txt: "CH2", role: "parent" },
+          { x: 360, y: 125, txt: "CH",  role: "parent" },
+          { x: 455, y: 125, txt: "CH3", role: "parent" }
+        ],
+        bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1]],
+        extras: [
+          { from: 3, x: 360, y: 48, txt: "OH", role: "fg", order: 1 }
+        ]
+      },
+      {
+        id: "m6",
+        label: "Branched Ketone",
+        formula: "C<sub>6</sub>H<sub>12</sub>O",
+        cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>COCH<sub>3</sub>",
+        stem: "5 carbons (pent-)",
+        fg: "Ketone (-2-one)",
+        name: "4-methylpentan-2-one",
+        bestDir: "rtl",
+        ltrLoc: "2-methyl, -4-one",
+        rtlLoc: "4-methyl, -2-one",
+        ltrMsg: "Invalid (Priority Error): The principal functional group (ketone C=O) must receive the lowest locant, ahead of the methyl branch.",
+        rtlMsg: "Valid (Principal Group Priority): Numbering right to left gives the ketone C=O locant 2 (beating 4), placing methyl on C-4.",
+        steps: [
+          "Longest chain containing C=O has 5 carbons: <code>pentan-</code> with suffix <code>-one</code>.",
+          "Principal functional group priority: C=O takes priority over the methyl side chain.",
+          "Number right to left so C=O is at C-2; the methyl group is then on C-4.",
+          "Final name: <strong>4-methylpentan-2-one</strong>."
+        ],
+        nodes: [
+          { x: 75,  y: 125, txt: "CH3", role: "parent" },
+          { x: 170, y: 125, txt: "CH",  role: "parent" },
+          { x: 265, y: 125, txt: "CH2", role: "parent" },
+          { x: 360, y: 125, txt: "C",   role: "fg" },
+          { x: 455, y: 125, txt: "CH3", role: "parent" }
+        ],
+        bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1]],
+        extras: [
+          { from: 1, x: 170, y: 48, txt: "CH3", role: "sub", order: 1 },
+          { from: 3, x: 360, y: 48, txt: "O",   role: "fg",  order: 2 }
+        ]
+      },
+      {
+        id: "m7",
+        label: "Branched Carboxylic Acid",
+        formula: "C<sub>5</sub>H<sub>10</sub>O<sub>2</sub>",
+        cond: "CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>COOH",
+        stem: "3 carbons (prop-)",
+        fg: "Carboxylic acid (-oic acid)",
+        name: "2,2-dimethylpropanoic acid",
+        bestDir: "rtl",
+        ltrLoc: "-COOH at C-3 (invalid)",
+        rtlLoc: "-COOH at C-1, methyls at 2,2",
+        ltrMsg: "Invalid (C-1 Anchor Rule): A carboxylic acid carbon (-COOH) must always be numbered C-1.",
+        rtlMsg: "Valid (C-1 Anchor Rule): Setting -COOH as C-1 places both methyl branches on C-2.",
+        steps: [
+          "The carboxyl carbon (<code>&ndash;COOH</code>) is always C-1, so no locant is written before <code>-oic acid</code>.",
+          "Longest chain starting at <code>&ndash;COOH</code> has 3 carbons: <code>propanoic acid</code>.",
+          "Two methyl groups sit on C-2, written with a comma and multiplier: <code>2,2-dimethyl</code>.",
+          "Final name: <strong>2,2-dimethylpropanoic acid</strong>."
+        ],
+        nodes: [
+          { x: 145, y: 125, txt: "CH3",  role: "parent" },
+          { x: 265, y: 125, txt: "C",    role: "parent" },
+          { x: 390, y: 125, txt: "COOH", role: "fg" }
+        ],
+        bonds: [[0,1,1],[1,2,1]],
+        extras: [
+          { from: 1, x: 265, y: 48,  txt: "CH3", role: "sub", order: 1 },
+          { from: 1, x: 265, y: 195, txt: "CH3", role: "sub", order: 1 }
+        ]
+      },
+      {
+        id: "m8",
+        label: "Polyhalogenoalkane",
+        formula: "C<sub>2</sub>H<sub>3</sub>Cl<sub>3</sub>",
+        cond: "CHCl<sub>2</sub>CH<sub>2</sub>Cl",
+        stem: "2 carbons (eth-)",
+        fg: "Halogenoalkane (trichloro-)",
+        name: "1,1,2-trichloroethane",
+        bestDir: "ltr",
+        ltrLoc: "1,1,2-trichloro",
+        rtlLoc: "1,2,2-trichloro",
+        ltrMsg: "Valid (First Point of Difference): Comparing {1, 1, 2} against {1, 2, 2}, the second locant 1 is lower than 2.",
+        rtlMsg: "Invalid (Higher Locant Set): Right to left gives {1, 2, 2}, which loses to {1, 1, 2} at the second locant.",
+        steps: [
+          "Parent chain is 2 carbons with a single bond: <code>ethane</code>.",
+          "Three identical chlorine atoms require the multiplier <code>tri-</code> and three locants.",
+          "Compare {1, 1, 2} vs {1, 2, 2}: at the second digit, 1 is lower than 2.",
+          "Separate numbers with commas and numbers from words with a hyphen: <strong>1,1,2-trichloroethane</strong>."
+        ],
+        nodes: [
+          { x: 195, y: 120, txt: "CH",  role: "parent" },
+          { x: 345, y: 120, txt: "CH2", role: "parent" }
+        ],
+        bonds: [[0,1,1]],
+        extras: [
+          { from: 0, x: 195, y: 44,  txt: "Cl", role: "fg", order: 1 },
+          { from: 0, x: 115, y: 120, txt: "Cl", role: "fg", order: 1 },
+          { from: 1, x: 345, y: 44,  txt: "Cl", role: "fg", order: 1 }
+        ]
+      }
+    ];
+
+    let curMolIdx = 0;
+    let curDir = "ltr";
+    let showParent = true;
+    let showSub = true;
+    let showFg = true;
+    let revealed = false;
+
+    const selHost = byId("mol-selector");
+    MOLS.forEach(function (m, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mol-btn" + (idx === 0 ? " active" : "");
+      b.innerHTML = escHtml(m.label) + "<small>" + m.formula + "</small>";
+      b.addEventListener("click", function () {
+        curMolIdx = idx;
+        curDir = "ltr";
+        revealed = false;
+        renderBench();
+      });
+      selHost.appendChild(b);
+    });
+
+    function drawBond(x1, y1, x2, y2, order, stroke) {
+      if (order === 1) {
+        return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round"/>';
+      }
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ox = (-dy / len) * 4.2, oy = (dx / len) * 4.2;
+      return '<line x1="' + (x1 + ox) + '" y1="' + (y1 + oy) + '" x2="' + (x2 + ox) + '" y2="' + (y2 + oy) + '" stroke="' + stroke + '" stroke-width="2.6" stroke-linecap="round"/>' +
+             '<line x1="' + (x1 - ox) + '" y1="' + (y1 - oy) + '" x2="' + (x2 - ox) + '" y2="' + (y2 - oy) + '" stroke="' + stroke + '" stroke-width="2.6" stroke-linecap="round"/>';
+    }
+
+    function renderSvg(m) {
+      const hasBottom = m.extras.some(function (e) { return e.y > 160; });
+      const H = hasBottom ? 235 : 185;
+      let s = '<svg aria-hidden="true" viewBox="0 0 540 ' + H + '" width="540" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+
+      const parentStroke = showParent ? "#1f5a96" : "#64748b";
+      const subStroke = showSub ? "#c98a00" : "#64748b";
+      const fgStroke = showFg ? "#a23b1e" : "#64748b";
+
+      m.bonds.forEach(function (b) {
+        const n1 = m.nodes[b[0]], n2 = m.nodes[b[1]];
+        const st = (b[2] === 2 && showFg) ? fgStroke : parentStroke;
+        s += drawBond(n1.x, n1.y, n2.x, n2.y, b[2], st);
+      });
+
+      m.extras.forEach(function (ex) {
+        const n = m.nodes[ex.from];
+        const st = ex.role === "fg" ? fgStroke : subStroke;
+        s += drawBond(n.x, n.y, ex.x, ex.y, ex.order, st);
+      });
+
+      const nCount = m.nodes.length;
+      m.nodes.forEach(function (n, i) {
+        const num = curDir === "ltr" ? (i + 1) : (nCount - i);
+        const isFgNode = n.role === "fg" && showFg;
+        const fill = isFgNode ? "#fdf0ec" : (showParent ? "#eaf2fb" : "#f8fafc");
+        const border = isFgNode ? "#a23b1e" : (showParent ? "#1f5a96" : "#94a3b8");
+        const textC = isFgNode ? "#7c220c" : "#1b2430";
+        const rw = n.txt.length > 3 ? 64 : (n.txt.length > 2 ? 50 : 40);
+        s += '<rect x="' + (n.x - rw / 2) + '" y="' + (n.y - 17) + '" width="' + rw + '" height="34" rx="8" fill="' + fill + '" stroke="' + border + '" stroke-width="2"/>';
+        s += '<text x="' + n.x + '" y="' + (n.y + 6) + '" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="' + textC + '">' + escHtml(n.txt) + '</text>';
+
+        const badgeY = (hasBottom && m.extras.some(function (e) { return e.from === i && e.y > 160; })) ? (n.y + 30) : (n.y + 34);
+        const badgeX = (hasBottom && m.extras.some(function (e) { return e.from === i && e.y > 160; })) ? (n.x + 32) : n.x;
+        const isValid = curDir === m.bestDir;
+        const badgeFill = isValid ? "#1f5a96" : "#c02626";
+        s += '<circle cx="' + badgeX + '" cy="' + badgeY + '" r="12" fill="' + badgeFill + '"/>';
+        s += '<text x="' + badgeX + '" y="' + (badgeY + 4.5) + '" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">' + num + '</text>';
+      });
+
+      m.extras.forEach(function (ex) {
+        const isFg = ex.role === "fg";
+        const active = isFg ? showFg : showSub;
+        const fill = !active ? "#f8fafc" : (isFg ? "#fdf0ec" : "#fff6de");
+        const border = !active ? "#94a3b8" : (isFg ? "#a23b1e" : "#c98a00");
+        const textC = !active ? "#334155" : (isFg ? "#7c220c" : "#7c5100");
+        const rw = ex.txt.length > 3 ? 56 : (ex.txt.length > 2 ? 48 : 38);
+        s += '<rect x="' + (ex.x - rw / 2) + '" y="' + (ex.y - 16) + '" width="' + rw + '" height="32" rx="8" fill="' + fill + '" stroke="' + border + '" stroke-width="2"/>';
+        s += '<text x="' + ex.x + '" y="' + (ex.y + 5.5) + '" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14.5" font-weight="700" fill="' + textC + '">' + escHtml(ex.txt) + '</text>';
+      });
+
+      s += '</svg>';
+      return s;
+    }
+
+    function renderBench() {
+      const m = MOLS[curMolIdx];
+      Array.prototype.forEach.call(selHost.children, function (btn, idx) {
+        btn.classList.toggle("active", idx === curMolIdx);
+        btn.setAttribute("aria-pressed", idx === curMolIdx ? "true" : "false");
+      });
+
+      byId("btn-ltr").classList.toggle("active", curDir === "ltr");
+      byId("btn-ltr").setAttribute("aria-pressed", curDir === "ltr" ? "true" : "false");
+      byId("btn-rtl").classList.toggle("active", curDir === "rtl");
+      byId("btn-rtl").setAttribute("aria-pressed", curDir === "rtl" ? "true" : "false");
+
+      byId("tog-parent").classList.toggle("on-parent", showParent);
+      byId("tog-parent").setAttribute("aria-pressed", showParent ? "true" : "false");
+      byId("tog-sub").classList.toggle("on-sub", showSub);
+      byId("tog-sub").setAttribute("aria-pressed", showSub ? "true" : "false");
+      byId("tog-fg").classList.toggle("on-fg", showFg);
+      byId("tog-fg").setAttribute("aria-pressed", showFg ? "true" : "false");
+
+      byId("svg-host").innerHTML = renderSvg(m);
+      byId("svg-host").setAttribute("aria-label", "Structural diagram of " + m.label + " numbered " + (curDir === "ltr" ? "left to right" : "right to left"));
+
+      const isValid = curDir === m.bestDir;
+      const banner = byId("locant-status");
+      banner.className = "locant-banner " + (isValid ? "valid" : "invalid");
+      banner.innerHTML = "<strong>" + (isValid ? "Correct numbering direction: " : "Check numbering direction: ") + "</strong>" + escHtml(curDir === "ltr" ? m.ltrMsg : m.rtlMsg);
+
+      byId("ro-cond").innerHTML = m.cond;
+      byId("ro-stem").textContent = m.stem;
+      byId("ro-fg").textContent = m.fg;
+      byId("ro-loc").textContent = curDir === "ltr" ? m.ltrLoc : m.rtlLoc;
+
+      const revBtn = byId("btn-reveal");
+      const panel = byId("breakdown-panel");
+      revBtn.textContent = revealed ? "Hide rule-by-rule IUPAC name" : "Reveal rule-by-rule IUPAC name";
+      revBtn.setAttribute("aria-expanded", revealed ? "true" : "false");
+      panel.hidden = !revealed;
+      if (revealed) {
+        panel.innerHTML =
+          '<h4>Rule-by-Rule Breakdown</h4>' +
+          '<ol class="breakdown-list">' + m.steps.map(function (st) { return '<li>' + st + '</li>'; }).join("") + '</ol>' +
+          '<div class="final-name-pill">' + escHtml(m.name) + '</div>';
+      }
+    }
+
+    byId("btn-ltr").addEventListener("click", function () { curDir = "ltr"; renderBench(); });
+    byId("btn-rtl").addEventListener("click", function () { curDir = "rtl"; renderBench(); });
+    byId("tog-parent").addEventListener("click", function () { showParent = !showParent; renderBench(); });
+    byId("tog-sub").addEventListener("click", function () { showSub = !showSub; renderBench(); });
+    byId("tog-fg").addEventListener("click", function () { showFg = !showFg; renderBench(); });
+    byId("btn-reveal").addEventListener("click", function () { revealed = !revealed; renderBench(); });
+    renderBench();
+
+    /* Quick Check: 8 questions, balanced keys [2, 0, 3, 1, 3, 2, 0, 1] */
+    quickCheck(byId("qc-s4"), [
+      {
+        q: "What is the correct IUPAC name for the branched alkane <code>CH<sub>3</sub>CH(CH<sub>3</sub>)CH(C<sub>2</sub>H<sub>5</sub>)CH<sub>2</sub>CH<sub>3</sub></code>?",
+        o: [
+          "2-methyl-3-ethylpentane",
+          "3-ethyl-4-methylpentane",
+          "3-ethyl-2-methylpentane",
+          "2-ethyl-3-methylpentane"
+        ],
+        a: 2,
+        e: "The longest chain has 5 carbons (pentane). Numbering from the left gives the lower locant set {2, 3} rather than {3, 4}, and substituents are listed alphabetically (ethyl before methyl): 3-ethyl-2-methylpentane."
+      },
+      {
+        q: "Which IUPAC name correctly follows the alphabetical ordering rule for multiplicative prefixes?",
+        o: [
+          "3-ethyl-2,2-dimethylpentane",
+          "2,2-dimethyl-3-ethylpentane",
+          "3-ethyl-4,4-dimethylpentane",
+          "2,2-methyl-3-ethylpentane"
+        ],
+        a: 0,
+        e: "Multiplicative prefixes such as di- and tri- are ignored when alphabetising, so ethyl (e) comes before dimethyl (m). Locants {2, 2, 3} are lower than {3, 4, 4}."
+      },
+      {
+        q: "What is the IUPAC name of <code>CHCl<sub>2</sub>CH<sub>2</sub>Cl</code>?",
+        o: [
+          "1,2,2-trichloroethane",
+          "1,2-trichloroethane",
+          "2,2,1-trichloroethane",
+          "1,1,2-trichloroethane"
+        ],
+        a: 3,
+        e: "Every substituent requires a locant, and comparing {1, 1, 2} with {1, 2, 2} at the first point of difference gives 1,1,2-trichloroethane."
+      },
+      {
+        q: "Why does <code>ethanal</code> (<code>CH<sub>3</sub>CHO</code>) not require a position number such as <code>ethan-1-al</code>?",
+        o: [
+          "Because aldehydes can only exist with 2 carbon atoms.",
+          "Because the aldehyde carbonyl group is always at the end of the carbon chain (carbon-1).",
+          "Because carbonyl groups never use locants in any organic family.",
+          "Because the hydrogen atom is written after oxygen in the condensed formula."
+        ],
+        a: 1,
+        e: "An aldehyde group (-CHO) must always sit on a terminal carbon, which is automatically assigned C-1. Ketones with 5 or more carbons (such as pentan-2-one and pentan-3-one) do require locants."
+      },
+      {
+        q: "What is the IUPAC name of <code>CH<sub>3</sub>CH<sub>2</sub>CH=CHCH<sub>3</sub></code>?",
+        o: [
+          "pent-3-ene",
+          "2-pentene-1",
+          "pent-2-yne",
+          "pent-2-ene"
+        ],
+        a: 3,
+        e: "The chain has 5 carbons with a C=C double bond. Numbering from the right places the double bond between C-2 and C-3, so the lower number (2) is placed directly before -ene: pent-2-ene."
+      },
+      {
+        q: "What is the IUPAC name of <code>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>COCH<sub>3</sub></code>?",
+        o: [
+          "2-methylpentan-4-one",
+          "4-methylpentanal",
+          "4-methylpentan-2-one",
+          "2-methylpentanone"
+        ],
+        a: 2,
+        e: "The principal functional group is a ketone (-one) on a 5-carbon chain. Numbering from the right gives the carbonyl carbon the lowest locant (C-2), putting the methyl branch on C-4: 4-methylpentan-2-one."
+      },
+      {
+        q: "What is the condensed structural formula of <code>2-methylpropan-2-ol</code>?",
+        o: [
+          "<code>(CH<sub>3</sub>)<sub>3</sub>COH</code>",
+          "<code>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>OH</code>",
+          "<code>CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub></code>",
+          "<code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH</code>"
+        ],
+        a: 0,
+        e: "Draw a 3-carbon propane backbone, attach both -OH and -CH<sub>3</sub> to C-2, and fill remaining bonds with H: CH<sub>3</sub>C(CH<sub>3</sub>)(OH)CH<sub>3</sub>, condensed as (CH<sub>3</sub>)<sub>3</sub>COH."
+      },
+      {
+        q: "When a benzene ring (C<sub>6</sub>H<sub>5</sub>&ndash;) is attached to an &ndash;NH<sub>2</sub> group, what is the IUPAC name of the compound?",
+        o: [
+          "aminobenzene-1",
+          "phenylamine",
+          "benzylamine",
+          "phenolamine"
+        ],
+        a: 1,
+        e: "When benzene acts as a substituent group, it is named phenyl (C<sub>6</sub>H<sub>5</sub>&ndash;). Combined with the amine group, C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> is named phenylamine."
+      }
+    ], { title: "S4 Quick Check · IUPAC Nomenclature" });
+  </script>
+</body>
+</html>

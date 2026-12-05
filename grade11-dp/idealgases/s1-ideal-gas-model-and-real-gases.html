@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S1 · Ideal Gas Model, Kinetic Theory &amp; Real Gas Deviations · Structure 1.5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S1</span>
+          <span class="s">KMT</span>
+          <span class="n">S1.5.1&ndash;2</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 1 of 4</span> Structure 1.5.1 &amp; 1.5.2 &middot; SL &amp; HL Core</p>
+          <h1>Ideal Gas Model, Kinetic Theory &amp; Real Gas Deviations</h1>
+          <p class="lead">An <strong>ideal gas</strong> is a simplified theoretical model built on the kinetic theory of gases. Start by learning all five ideal gas assumptions and contrasting elastic with inelastic collisions, then examine why real gases break the model at <strong>low temperature</strong> and <strong>high pressure</strong>, interpret <i>PV</i>/<i>RT</i> vs pressure curves, and predict which real gases deviate most using intermolecular forces.</p>
+          <nav class="toc" aria-label="Lesson steps">
+            <a href="#s1-step1">1. Ideal gas assumptions</a>
+            <a href="#s1-step2">2. Why real gases deviate</a>
+            <a href="#s1-step3">3. Deviation graphs &amp; IMFs</a>
+            <a href="#s1-step4">4. Quick check (6 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="s1-step1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 &middot; S1.5.1</p>
+        <h2>The Kinetic Theory of Gases &amp; Five Ideal Gas Assumptions</h2>
+        <p>The <strong>kinetic theory of gases</strong> states that gas particles are in constant, rapid, random motion. A gas that obeys every assumption of this model exactly under all conditions is called an <strong>ideal gas</strong>. Real gases never fit this description perfectly, although they come very close at <strong>high temperature</strong> and <strong>low pressure</strong>. Note also that the volume a gas occupies depends on both its <strong>pressure</strong> and its <strong>temperature</strong> (as well as the amount of gas, <i>n</i>).</p>
+
+        <div class="scroll-x" style="margin-top:16px">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ideal Gas Assumption (Kinetic Theory)</th>
+                <th>What It Means for the Model</th>
+                <th>Does It Hold for Real Gases?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>1</strong></td>
+                <td><strong>Fast, random, straight-line motion</strong></td>
+                <td>Gas particles move rapidly in all directions, colliding with each other and with container walls (which creates pressure).</td>
+                <td>Mostly valid, though particle paths curve slightly when intermolecular forces pull passing molecules together.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>2</strong></td>
+                <td><strong>Negligible particle volume</strong></td>
+                <td>The volume of the gas particles themselves is tiny compared to the total volume of the container, so available space &approx; container volume <i>V</i>.</td>
+                <td><strong>Fails at high pressure / low temperature:</strong> particles are packed close together so their own volume becomes a substantial fraction of the container.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>3</strong></td>
+                <td><strong>No intermolecular forces</strong></td>
+                <td>Particles exert neither attractive nor repulsive forces on one another between collisions.</td>
+                <td><strong>Fails at low temperature / high pressure:</strong> slow, closely spaced particles experience real attractions (London dispersion, dipole&ndash;dipole, or H-bonds).</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>4</strong></td>
+                <td><strong>Elastic collisions</strong></td>
+                <td>No total kinetic energy is lost when particles collide with each other or the container walls; kinetic energy is conserved.</td>
+                <td>Valid for single-atom (monatomic) and simple gas collisions at steady temperature, provided no chemical reaction or condensation occurs.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>5</strong></td>
+                <td><strong><i>T</i>(K) &prop; average kinetic energy</strong></td>
+                <td>The absolute temperature in Kelvin is directly proportional to the average kinetic energy (<i>E</i><sub>k</sub>) of the gas molecules.</td>
+                <td>Holds well for straight-line (translational) kinetic energy of gases (links directly to S1.1.3).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="try-prompt"><strong>Interactive Collision Inspector:</strong> Toggle between an <strong>Elastic Collision</strong> (ideal gas model) and an <strong>Inelastic Collision</strong> to compare particle rebound motion and kinetic energy conservation.</div>
+
+          <div class="btn-row" id="col-btns" role="group" aria-label="Choose collision type">
+            <button class="btn active" type="button" data-col="elastic" aria-pressed="true">Elastic collision (ideal gas)</button>
+            <button class="btn" type="button" data-col="inelastic" aria-pressed="false">Inelastic collision (non-ideal / sticking)</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="col-svg" viewBox="0 0 720 220" style="width:100%;min-width:560px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Diagram comparing elastic and inelastic particle collisions"></svg>
+          </div>
+          <div class="ro-grid" id="col-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+
+        <div class="callout" style="margin-top:18px">
+          <strong>IB Exam Tip (S1.5.1):</strong> When a Paper 2 question asks you to <em>"State two assumptions of the ideal gas model"</em>, always give the two assumptions that explain real-gas deviation: <strong>(1) gas particles have negligible volume compared to the volume of the container</strong>, and <strong>(2) there are no intermolecular forces (no attractions or repulsions) between gas particles</strong>. Adding <strong>(3) all collisions are elastic (no kinetic energy lost)</strong> is a strong third point.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="s1-step2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 &middot; S1.5.2</p>
+        <h2>Real Gases: Why &amp; When the Ideal Gas Model Breaks Down</h2>
+        <p>In Lesson S4 you will use the ideal gas equation, <span class="mono"><strong><i>PV</i> = <i>nRT</i></strong></span>, which links pressure (<i>P</i>), volume (<i>V</i>), moles of gas (<i>n</i>), the gas constant (<i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>), and Kelvin temperature (<i>T</i>). Rearranging gives <span class="mono"><strong><i>PV</i> / (<i>nRT</i>) = 1</strong></span> for any ideal gas under any conditions. When a real gas deviates from ideal behaviour, its measured ratio <span class="mono"><i>PV</i> / (<i>nRT</i>)</span> shifts <strong>above 1</strong> or <strong>below 1</strong>.</p>
+        <p>Real gases show the greatest deviation from ideal behaviour at <strong>very low temperature</strong> and <strong>very high pressure</strong>. Conversely, real gases behave <em>most like an ideal gas</em> at <strong>high temperature</strong> and <strong>low pressure</strong>.</p>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>1. Breakdown of Negligible Volume (High Pressure)</h3>
+            <p>At low pressures, gas molecules are far apart so their own physical volume is a tiny, negligible fraction of the container. At <strong>very high pressure</strong> (and low temperature), molecules are compressed very close together so their own volume becomes a <strong>substantial fraction</strong> of the total container volume.</p>
+            <p style="margin-top:8px">Because total measured volume equals (empty space needed for motion) + (volume of the particles themselves), the real volume <i>V</i> is <strong>greater than</strong> the ideal prediction (and in a fixed box, shorter free paths cause more frequent wall hits, raising <i>P</i>). Both push <span class="mono"><i>PV</i>/(<i>nRT</i>) &gt; 1</span>.</p>
+          </div>
+          <div class="card">
+            <h3>2. Breakdown of Zero Intermolecular Forces (Low Temperature)</h3>
+            <p>At high temperatures, particles move so fast that weak intermolecular attractions are easily overcome. At <strong>low temperature</strong> (and moderately high pressure), molecules move more slowly and spend more time close to each other.</p>
+            <p style="margin-top:8px"><strong>Intermolecular attractions</strong> pull molecules approaching the container wall slightly inward towards neighbouring particles. This <strong>reduces the force and frequency of collisions</strong> with the container walls, making the measured pressure <strong>less than</strong> predicted by <span class="mono"><i>PV</i> = <i>nRT</i></span>, pulling <span class="mono"><i>PV</i>/(<i>nRT</i>) &lt; 1</span>.</p>
+          </div>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="try-prompt"><strong>Interactive Real-Gas Container Simulator:</strong> Switch between four temperature and pressure regimes for the <em>same</em> 6 gas molecules (same particle size and moles <i>n</i>) to see how container crowding and inward intermolecular attractions change deviation from ideal behaviour.</div>
+
+          <div class="btn-row" id="reg-btns" role="group" aria-label="Choose pressure and temperature conditions">
+            <button class="btn active" type="button" data-reg="0" aria-pressed="true">High T, Low P (Most ideal)</button>
+            <button class="btn" type="button" data-reg="1" aria-pressed="false">Low T, Moderate P (IMFs dominate)</button>
+            <button class="btn" type="button" data-reg="2" aria-pressed="false">High P, Low T (Volume dominates)</button>
+            <button class="btn" type="button" data-reg="3" aria-pressed="false">Very Low T (Liquefaction)</button>
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="reg-svg" viewBox="0 0 720 230" style="width:100%;min-width:560px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Particle model of real gas volume and intermolecular attractions under different pressures and temperatures"></svg>
+          </div>
+          <div class="ro-grid" id="reg-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+
+        <div class="callout warn" style="margin-top:18px">
+          <strong>2025 IB Syllabus Scope Note (S1.5.2):</strong> <em>"No mathematical coverage is required."</em> You do <strong>not</strong> need to memorise or calculate with the van der Waals equation. You <strong>do</strong> need to explain qualitatively why finite particle volume and intermolecular attractions cause deviations at low temperature and high pressure, and interpret <span class="mono"><i>PV</i>/(<i>nRT</i>)</span> vs <span class="mono"><i>P</i></span> graphs.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="s1-step3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 &middot; S1.5.2 &amp; S2.2 Linking Question</p>
+        <h2>Interpreting <i>PV</i>/<i>RT</i> vs Pressure Graphs &amp; Comparing Different Gases</h2>
+        <p>For <strong>1 mole</strong> of an ideal gas (<span class="mono"><i>n</i> = 1 mol</span>), <span class="mono"><i>PV</i> / <i>RT</i> = 1</span> at every pressure and temperature. On a graph of <span class="mono"><i>PV</i> / <i>RT</i></span> (also called the compressibility factor, <i>Z</i>) against pressure, an ideal gas is a <strong>flat horizontal dashed line at 1.0</strong>. Any curve above or below that dashed line shows a real gas deviating from ideal behaviour.</p>
+
+        <div class="bench" style="margin-top:18px">
+          <div class="try-prompt"><strong>Interactive Real-Gas Deviation Graph Explorer:</strong> Switch between <strong>Temperature Mode</strong> (one gas at 200 K, 500 K, and 1000 K) and <strong>Gas Identity Mode</strong> (comparing He, N<sub>2</sub>, CO<sub>2</sub>, and NH<sub>3</sub> at 300 K). Drag the pressure slider to inspect which factor dominates at each pressure.</div>
+
+          <div class="btn-row" id="dev-mode-btns" role="group" aria-label="Select graph comparison mode">
+            <button class="btn active" type="button" data-mode="temp" aria-pressed="true">Compare Temperatures (200 K, 500 K, 1000 K)</button>
+            <button class="btn" type="button" data-mode="gas" aria-pressed="false">Compare Gases at 300 K (He, N<sub>2</sub>, CO<sub>2</sub>, NH<sub>3</sub>)</button>
+          </div>
+
+          <div class="no-print" style="margin-top:14px">
+            <label for="dev-p-slider" style="font-weight:600;display:block;margin-bottom:6px">Inspect pressure zone: <span id="dev-p-label" class="mono">Moderate pressure</span></label>
+            <input id="dev-p-slider" type="range" min="0" max="100" step="1" value="25" style="width:100%">
+          </div>
+
+          <div class="scroll-x" style="margin-top:16px">
+            <svg id="dev-svg" viewBox="0 0 720 300" style="width:100%;min-width:560px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Graph of PV over RT versus pressure showing real gas deviations"></svg>
+          </div>
+          <div class="ro-grid" id="dev-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card">
+            <h3>IB Linking Questions (Structure 2.2 &amp; S2.2.8)</h3>
+            <p><strong>1. "Under comparable conditions, why do some gases deviate more from ideal behaviour than others?"</strong></p>
+            <ul style="margin:6px 0 8px 18px">
+              <li><strong>Stronger intermolecular forces (IMFs):</strong> Polar molecules with dipole&ndash;dipole forces (e.g. HCl), dipole-induced dipole interactions, or <strong>hydrogen bonding</strong> (e.g. NH<sub>3</sub>, H<sub>2</sub>O) attract strongly, causing a deep dip below <span class="mono"><i>PV</i>/<i>RT</i> = 1</span>.</li>
+              <li><strong>Larger molecular size / more electrons:</strong> Larger electron clouds create stronger <strong>London dispersion forces</strong> (temporary dipole attractions) AND occupy more physical volume (e.g. CO<sub>2</sub> and Cl<sub>2</sub> deviate far more than He or H<sub>2</sub>).</li>
+            </ul>
+            <p><strong>2. "To what extent can IMFs explain real-gas deviation?" (S2.2.8)</strong></p>
+            <p class="muted" style="margin-top:4px">IMFs explain <strong>negative deviation</strong> (<span class="mono"><i>PV</i>/<i>RT</i> &lt; 1</span>) at moderate pressure and low temperature, but IMFs <em>cannot</em> explain <strong>positive deviation</strong> (<span class="mono"><i>PV</i>/<i>RT</i> &gt; 1</span>) at very high pressure, where finite particle volume dominates.</p>
+          </div>
+          <div class="card">
+            <h3>Which Real Gases Are Most Ideal?</h3>
+            <p><strong>Helium (He)</strong> and <strong>hydrogen (H<sub>2</sub>)</strong> behave most like ideal gases because:</p>
+            <ul style="margin:8px 0 0 18px">
+              <li>They are <strong>tiny</strong> (very small atomic or molecular volume).</li>
+              <li>They are <strong>non-polar</strong> with only 2 electrons, so their <strong>London dispersion forces</strong> (temporary dipole attractions) are extremely weak.</li>
+            </ul>
+            <p style="margin-top:10px" class="muted"><strong>Syllabus Link (S1.4.6):</strong> Avogadro&rsquo;s law (equal volumes contain equal numbers of molecules at the same <i>T</i> and <i>P</i>) assumes ideal gas behaviour, so it is least accurate for polar, large-molecule gases like NH<sub>3</sub> or SO<sub>2</sub> at low <i>T</i> and high <i>P</i>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="s1-step4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 &middot; Self-Check</p>
+        <h2>Quick Check: Ideal Gas Model &amp; Real Gas Deviations</h2>
+        <div id="qc-s1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="Lesson navigation" data-foot></nav>
+      <p class="site-credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s1-ideal-gas-model-and-real-gases.html");
+
+    /* 1. Elastic vs Inelastic Collision Inspector */
+    (function () {
+      const svg = byId("col-svg");
+      const out = byId("col-out");
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#col-btns button"));
+
+      function render(mode) {
+        btns.forEach(function (b) {
+          const act = b.dataset.col === mode;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+
+        if (mode === "elastic") {
+          svg.innerHTML =
+            '<defs><marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#1F5A96"/></marker>' +
+            '<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#2E6B3F"/></marker></defs>' +
+            '<rect x="20" y="24" width="200" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<text x="120" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F5A96">1. Before Collision</text>' +
+            '<circle cx="62" cy="112" r="16" fill="#1F5A96"/><text x="62" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">A</text>' +
+            '<line x1="82" y1="112" x2="110" y2="112" stroke="#1F5A96" stroke-width="3" marker-end="url(#aB)"/>' +
+            '<circle cx="178" cy="112" r="16" fill="#2E6B3F"/><text x="178" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">B</text>' +
+            '<line x1="158" y1="112" x2="130" y2="112" stroke="#2E6B3F" stroke-width="3" marker-end="url(#aG)"/>' +
+            '<text x="120" y="168" text-anchor="middle" font-size="12" fill="#5A6573">Fast random approach</text>' +
+
+            '<rect x="260" y="24" width="200" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<text x="360" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F5A96">2. Instant of Impact</text>' +
+            '<circle cx="344" cy="112" r="16" fill="#1F5A96"/><text x="344" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">A</text>' +
+            '<circle cx="376" cy="112" r="16" fill="#2E6B3F"/><text x="376" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">B</text>' +
+            '<path d="M360 80 L360 66 M346 86 L336 76 M374 86 L384 76" stroke="#A23B1E" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<text x="360" y="168" text-anchor="middle" font-size="12" fill="#5A6573">No sticking, no IMFs</text>' +
+
+            '<rect x="500" y="24" width="200" height="168" rx="10" fill="#eaf2fb" stroke="#1F5A96" stroke-width="2"/>' +
+            '<text x="600" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1F5A96">3. After Elastic Bounce</text>' +
+            '<circle cx="556" cy="112" r="16" fill="#1F5A96"/><text x="556" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">A</text>' +
+            '<line x1="536" y1="112" x2="508" y2="112" stroke="#1F5A96" stroke-width="3" marker-end="url(#aB)"/>' +
+            '<circle cx="644" cy="112" r="16" fill="#2E6B3F"/><text x="644" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">B</text>' +
+            '<line x1="664" y1="112" x2="692" y2="112" stroke="#2E6B3F" stroke-width="3" marker-end="url(#aG)"/>' +
+            '<text x="600" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1F5A96">Total <tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="9">k</tspan> conserved</text>';
+
+          out.innerHTML =
+            '<div class="ro"><span class="k">Total Kinetic Energy</span><span class="v">Conserved (0% lost)</span></div>' +
+            '<div class="ro"><span class="k">After Collision</span><span class="v">Particles rebound in opposite directions</span></div>' +
+            '<div class="ro"><span class="k">Model Role</span><span class="v">Core assumption of ideal gases (S1.5.1)</span></div>';
+        } else {
+          svg.innerHTML =
+            '<defs><marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#A23B1E"/></marker></defs>' +
+            '<rect x="20" y="24" width="200" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<text x="120" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#A23B1E">1. Before Collision</text>' +
+            '<circle cx="62" cy="112" r="16" fill="#1F5A96"/><text x="62" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">A</text>' +
+            '<line x1="82" y1="112" x2="110" y2="112" stroke="#A23B1E" stroke-width="3" marker-end="url(#aR)"/>' +
+            '<circle cx="178" cy="112" r="16" fill="#2E6B3F"/><text x="178" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">B</text>' +
+            '<line x1="158" y1="112" x2="130" y2="112" stroke="#A23B1E" stroke-width="3" marker-end="url(#aR)"/>' +
+            '<text x="120" y="168" text-anchor="middle" font-size="12" fill="#5A6573">Particles approach</text>' +
+
+            '<rect x="260" y="24" width="200" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+            '<text x="360" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#A23B1E">2. Impact + Energy Loss</text>' +
+            '<circle cx="344" cy="112" r="16" fill="#1F5A96"/><text x="344" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">A</text>' +
+            '<circle cx="376" cy="112" r="16" fill="#2E6B3F"/><text x="376" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">B</text>' +
+            '<text x="360" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#A23B1E"><tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="8.5">k</tspan> lost as heat / distortion</text>' +
+            '<text x="360" y="168" text-anchor="middle" font-size="12" fill="#5A6573">Attractions / deformation</text>' +
+
+            '<rect x="500" y="24" width="200" height="168" rx="10" fill="#fdeceb" stroke="#A23B1E" stroke-width="2"/>' +
+            '<text x="600" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#A23B1E">3. Stick Together</text>' +
+            '<rect x="562" y="92" width="76" height="40" rx="20" fill="#fff" stroke="#A23B1E" stroke-dasharray="4 3"/>' +
+            '<circle cx="584" cy="112" r="16" fill="#1F5A96"/><text x="584" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">A</text>' +
+            '<circle cx="616" cy="112" r="16" fill="#2E6B3F"/><text x="616" y="117" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">B</text>' +
+            '<text x="600" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#A23B1E">Total <tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="9">k</tspan> NOT conserved</text>';
+
+          out.innerHTML =
+            '<div class="ro"><span class="k">Total Kinetic Energy</span><span class="v">Not conserved (kinetic energy lost)</span></div>' +
+            '<div class="ro"><span class="k">After Collision</span><span class="v">Particles typically strike and stick together</span></div>' +
+            '<div class="ro"><span class="k">Model Role</span><span class="v">NOT ideal gas behaviour (can lead to clustering/condensation)</span></div>';
+        }
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () { render(b.dataset.col); });
+      });
+      render("elastic");
+    })();
+
+    /* 2. Real-Gas Container Simulator (Fixed n = 6, Fixed particle radius r = 9) */
+    (function () {
+      const svg = byId("reg-svg");
+      const out = byId("reg-out");
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#reg-btns button"));
+
+      const REGIMES = [
+        {
+          title: "High T, Low P (Most Ideal)",
+          boxW: 260,
+          pts: [[40, 62], [122, 92], [218, 60], [72, 152], [176, 150], [234, 120]],
+          imf: false,
+          condense: false,
+          volNote: "Empty space dominates (~99.9%).",
+          imfNote: "Too fast &amp; far apart to attract.",
+          volFrac: "Tiny (&lt; 0.1% of container)",
+          imfState: "Negligible (fast, far apart)",
+          zVal: "<i>PV</i> / (<i>nRT</i>) &approx; 1.00 (Ideal)"
+        },
+        {
+          title: "Low T, Moderate P (IMFs Dominate)",
+          boxW: 195,
+          pts: [[38, 64], [96, 82], [178, 86], [56, 140], [120, 146], [156, 118]],
+          imf: true,
+          condense: false,
+          volNote: "Still mostly empty space.",
+          imfNote: "Inward pull slows wall hits &rarr; lower P.",
+          volFrac: "Small (~2&ndash;5% of container)",
+          imfState: "Significant: inward pull slows wall hits &rarr; lower <i>P</i>",
+          zVal: "<i>PV</i> / (<i>nRT</i>) &lt; 1 (Negative deviation)"
+        },
+        {
+          title: "High P, Low T (Volume Dominates)",
+          boxW: 92,
+          pts: [[24, 62], [62, 66], [30, 108], [66, 110], [28, 152], [64, 154]],
+          imf: false,
+          condense: false,
+          volNote: "Same 6 particles fill much of box!",
+          imfNote: "Crowding &amp; finite size overwhelm IMFs.",
+          volFrac: "Substantial fraction of compressed container",
+          imfState: "Present, but finite volume &amp; repulsions overwhelm it",
+          zVal: "<i>PV</i> / (<i>nRT</i>) &gt; 1 (Positive deviation)"
+        },
+        {
+          title: "Very Low T (Liquefaction)",
+          boxW: 195,
+          pts: [[56, 166], [76, 166], [96, 166], [116, 166], [66, 148], [86, 148]],
+          imf: true,
+          condense: true,
+          volNote: "Liquid pool forms at container floor.",
+          imfNote: "Attractions lock particles together.",
+          volFrac: "Particles touch in a liquid pool at the bottom",
+          imfState: "IMFs overcome E_k completely; gas condenses to liquid",
+          zVal: "Ideal gas law completely invalid (not a gas)"
+        }
+      ];
+
+      function render(idx) {
+        btns.forEach(function (b, i) {
+          const act = i === idx;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        const rg = REGIMES[idx];
+        const x0 = 32;
+        const y0 = 38;
+        const h = 148;
+        const r = 9;
+        let parts = "";
+
+        if (rg.imf && !rg.condense) {
+          // Show inward pull arrow on the particle approaching the right piston wall (pts[2])
+          const wx = x0 + rg.pts[2][0];
+          const wy = rg.pts[2][1];
+          const nx = x0 + rg.pts[1][0];
+          const ny = rg.pts[1][1];
+          parts +=
+            '<defs><marker id="pullArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#A23B1E"/></marker></defs>' +
+            '<line x1="' + (wx - 11) + '" y1="' + wy + '" x2="' + (nx + 14) + '" y2="' + ny + '" stroke="#A23B1E" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#pullArr)"/>' +
+            '<text x="' + (x0 + rg.boxW / 2) + '" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#A23B1E">Inward IMF pull reduces wall impact</text>';
+        }
+        rg.pts.forEach(function (p) {
+          parts += '<circle cx="' + (x0 + p[0]) + '" cy="' + p[1] + '" r="' + r + '" fill="' + (rg.condense ? "#6B3FA0" : "#1F5A96") + '" stroke="#ffffff" stroke-width="1.5"/>';
+        });
+
+        const explainX = 374;
+        const explain =
+          '<text x="' + explainX + '" y="60" font-size="14" font-weight="700" fill="#1B2430">' + rg.title + '</text>' +
+          '<text x="' + explainX + '" y="84" font-size="11.5" fill="#5A6573">Fixed sample: 6 particles of constant size</text>' +
+          '<text x="' + explainX + '" y="114" font-size="12.5" fill="#1F5A96" font-weight="700">Volume assumption:</text>' +
+          '<text x="' + explainX + '" y="134" font-size="12.5" fill="#1B2430">' + rg.volNote + '</text>' +
+          '<text x="' + explainX + '" y="164" font-size="12.5" fill="#A23B1E" font-weight="700">IMF assumption:</text>' +
+          '<text x="' + explainX + '" y="184" font-size="12.5" fill="#1B2430">' + rg.imfNote + '</text>';
+
+        svg.innerHTML =
+          '<rect x="' + x0 + '" y="' + y0 + '" width="' + rg.boxW + '" height="' + h + '" rx="6" fill="#ffffff" stroke="#1B2430" stroke-width="2.5"/>' +
+          '<rect x="' + (x0 + rg.boxW) + '" y="' + y0 + '" width="14" height="' + h + '" fill="#64748b" stroke="#1B2430" stroke-width="1.5"/>' +
+          '<line x1="' + (x0 + rg.boxW + 14) + '" y1="' + (y0 + h / 2) + '" x2="' + (x0 + rg.boxW + 36) + '" y2="' + (y0 + h / 2) + '" stroke="#64748b" stroke-width="5"/>' +
+          '<text x="' + (x0 + rg.boxW / 2) + '" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#5A6573">Container Volume (V)</text>' +
+          parts +
+          explain;
+
+        out.innerHTML =
+          '<div class="ro"><span class="k">Particle Volume Fraction</span><span class="v">' + rg.volFrac + '</span></div>' +
+          '<div class="ro"><span class="k">Intermolecular Forces</span><span class="v">' + rg.imfState.replace("E_k", "<i>E</i><sub>k</sub>") + '</span></div>' +
+          '<div class="ro"><span class="k">Deviation Result</span><span class="v">' + rg.zVal + '</span></div>';
+      }
+
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () { render(i); });
+      });
+      render(0);
+    })();
+
+    /* 3. PV/RT vs Pressure Deviation Graph Explorer (aligned idealY = mapY(1.0), unclamped ceiling, non-overlapping legend) */
+    (function () {
+      const svg = byId("dev-svg");
+      const out = byId("dev-out");
+      const slider = byId("dev-p-slider");
+      const pLabel = byId("dev-p-label");
+      const modeBtns = Array.prototype.slice.call(document.querySelectorAll("#dev-mode-btns button"));
+      let mode = "temp";
+
+      function zVal(x, dip, slope) {
+        return 1 - dip * x * Math.exp(-3.2 * x) + slope * x * x;
+      }
+
+      function render() {
+        modeBtns.forEach(function (b) {
+          const act = b.dataset.mode === mode;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+
+        const pNorm = Number(slider.value) / 100;
+        const x0 = 84, y0 = 250, w = 446, h = 216;
+        const zMin = 0.25, zMax = 2.60;
+
+        function mapX(t) { return x0 + t * w; }
+        function mapY(z) {
+          const clamped = Math.max(zMin, Math.min(zMax, z));
+          return y0 - ((clamped - zMin) / (zMax - zMin)) * h;
+        }
+        const idealY = mapY(1.0);
+
+        const curves = mode === "temp"
+          ? [
+              { label: "200 K (Low T)", color: "#1F5A96", dip: 2.05, slope: 1.55 },
+              { label: "500 K (Mid T)", color: "#A23B1E", dip: 0.95, slope: 0.85 },
+              { label: "1000 K (High T)", color: "#2E6B3F", dip: 0.12, slope: 0.42 }
+            ]
+          : [
+              { label: "NH\u2083 (H-bonding)", color: "#6B3FA0", dip: 2.45, slope: 1.48 },
+              { label: "CO\u2082 (strong LDF)", color: "#A23B1E", dip: 1.75, slope: 1.15 },
+              { label: "N\u2082 (weak LDF)", color: "#1F5A96", dip: 0.45, slope: 0.72 },
+              { label: "He (tiny, minimal LDF)", color: "#2E6B3F", dip: 0.0, slope: 0.25 }
+            ];
+
+        let paths = "";
+        let dots = "";
+        const markerX = mapX(pNorm);
+
+        // Compute raw legend Y positions then enforce >= 18px vertical spacing
+        const legendItems = curves.map(function (c) {
+          return { label: c.label, color: c.color, y: mapY(zVal(1, c.dip, c.slope)) + 4 };
+        });
+        legendItems.sort(function (a, b) { return a.y - b.y; });
+        for (let k = 1; k < legendItems.length; k++) {
+          if (legendItems[k].y - legendItems[k - 1].y < 18) {
+            legendItems[k].y = legendItems[k - 1].y + 18;
+          }
+        }
+
+        curves.forEach(function (c) {
+          let d = "";
+          for (let s = 0; s <= 50; s++) {
+            const t = s / 50;
+            const px = mapX(t);
+            const py = mapY(zVal(t, c.dip, c.slope));
+            d += (s === 0 ? "M" : "L") + px.toFixed(1) + " " + py.toFixed(1) + " ";
+          }
+          paths += '<path d="' + d + '" fill="none" stroke="' + c.color + '" stroke-width="2.8"/>';
+          const curZ = zVal(pNorm, c.dip, c.slope);
+          const cy = mapY(curZ);
+          dots += '<circle cx="' + markerX.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5" fill="' + c.color + '" stroke="#fff" stroke-width="1.5"/>';
+        });
+
+        let legend = "";
+        legendItems.forEach(function (li) {
+          legend += '<text x="' + (x0 + w + 10) + '" y="' + li.y.toFixed(1) + '" font-size="11.5" font-weight="700" fill="' + li.color + '">' + li.label + '</text>';
+        });
+
+        svg.innerHTML =
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="#1B2430" stroke-width="2"/>' +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 - h) + '" stroke="#1B2430" stroke-width="2"/>' +
+          '<line x1="' + x0 + '" y1="' + idealY.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + idealY.toFixed(1) + '" stroke="#5A6573" stroke-width="2" stroke-dasharray="7 5"/>' +
+          '<text x="' + (x0 - 10) + '" y="' + (idealY + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="700" fill="#1B2430">1.0</text>' +
+          '<text x="' + (x0 + w + 10) + '" y="' + (idealY + 4).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#5A6573">IDEAL GAS (1.0)</text>' +
+          '<line x1="' + markerX.toFixed(1) + '" y1="' + (y0 - h) + '" x2="' + markerX.toFixed(1) + '" y2="' + y0 + '" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>' +
+          paths + dots + legend +
+          '<text x="' + (x0 + w / 2) + '" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2430">Pressure (P) &rarr;</text>' +
+          '<text x="34" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2430">PV</text>' +
+          '<line x1="20" y1="145" x2="48" y2="145" stroke="#1B2430" stroke-width="1.5"/>' +
+          '<text x="34" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2430">RT</text>' +
+          '<text x="34" y="177" text-anchor="middle" font-size="10.5" fill="#5A6573">(for 1 mol)</text>';
+
+        let zoneTitle, reason, summary;
+        if (pNorm < 0.08) {
+          zoneTitle = "Very low pressure (P &rarr; 0)";
+          reason = "All curves converge on PV/RT = 1.0. Particles are far apart, so both particle volume and intermolecular attractions are negligible.";
+          summary = "Real gases approach ideal behaviour.";
+        } else if (pNorm < 0.45) {
+          zoneTitle = "Moderate pressure (IMF dip region)";
+          reason = mode === "temp"
+            ? "At 200 K and 500 K, slower molecules feel intermolecular attractions that pull them away from walls (PV/RT &lt; 1). At 1000 K, high E<sub>k</sub> overcomes attractions so the curve stays near or just above 1."
+            : "NH<sub>3</sub> (hydrogen bonding) and CO<sub>2</sub> (larger, stronger London forces) dip deeply below 1, while He stays slightly above 1 because its IMFs are almost zero.";
+          summary = "IMFs dominate for low-T / polar gases (PV/RT &lt; 1); He and 1000 K stay near or slightly above 1.";
+        } else {
+          zoneTitle = "High pressure (steep rise above 1.0)";
+          reason = "Particles are forced close together; their finite physical volume is now a significant fraction of the container, making V (and PV/RT) larger than ideal.";
+          summary = "Finite molecular volume dominates (PV/RT &gt; 1).";
+        }
+        pLabel.innerHTML = zoneTitle;
+        out.innerHTML =
+          '<div class="ro"><span class="k">Pressure Zone</span><span class="v">' + zoneTitle + '</span></div>' +
+          '<div class="ro"><span class="k">Dominant Effect</span><span class="v">' + summary + '</span></div>' +
+          '<div class="ro"><span class="k">Particle Explanation</span><span class="v">' + reason + '</span></div>';
+      }
+
+      modeBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          mode = b.dataset.mode;
+          render();
+        });
+      });
+      slider.addEventListener("input", render);
+      render();
+    })();
+
+    /* 4. Quick Check (6 Qs, answer keys: 2, 0, 3, 1, 0, 2 -> counts {0:2, 1:1, 2:2, 3:1}) */
+    quickCheck(byId("qc-s1"), [
+      {
+        q: "Which pair of assumptions belongs to the ideal gas model (S1.5.1)?",
+        o: [
+          "Particles occupy significant container volume and collide inelastically.",
+          "Particles attract weakly at all pressures and move at identical speeds.",
+          "Particles have negligible volume and exert no intermolecular forces.",
+          "Particles lose kinetic energy on wall impacts and form weak dipoles."
+        ],
+        a: 2,
+        e: "The ideal gas model assumes fast random motion, negligible particle volume, zero intermolecular forces, elastic collisions (zero E<sub>k</sub> loss), and average E<sub>k</sub> directly proportional to Kelvin temperature."
+      },
+      {
+        q: "Under which conditions does a real gas behave MOST like an ideal gas?",
+        o: [
+          "High temperature and low pressure",
+          "Low temperature and high pressure",
+          "Low temperature and low pressure",
+          "High temperature and high pressure"
+        ],
+        a: 0,
+        e: "At high temperature particles have high kinetic energy to overcome intermolecular attractions, and at low pressure particles are far apart so their own volume is negligible."
+      },
+      {
+        q: "At low temperature and moderate pressure, a real gas often has a measured pressure LOWER than predicted by <i>PV</i> = <i>nRT</i>. Why?",
+        o: [
+          "The finite volume of gas molecules leaves less empty space for movement.",
+          "Collisions between gas molecules become completely inelastic and stop.",
+          "The average kinetic energy of molecules exceeds the Kelvin temperature.",
+          "Intermolecular attractions pull molecules inward, weakening wall collisions."
+        ],
+        a: 3,
+        e: "When molecules move slowly and get close together, intermolecular attractions pull approaching molecules back from the walls, lowering the measured pressure so <i>PV</i>/(<i>nRT</i>) dips below 1."
+      },
+      {
+        q: "At very high pressures, the <i>PV</i>/<i>RT</i> curve for 1 mol of a real gas rises steeply ABOVE 1. Which ideal gas assumption has broken down?",
+        o: [
+          "Temperature in Kelvin is proportional to average kinetic energy.",
+          "Particle volume is negligible compared to the container volume.",
+          "Collisions between particles and walls conserve kinetic energy.",
+          "Intermolecular attractions between nearby molecules are zero."
+        ],
+        a: 1,
+        e: "At very high pressure, molecules are compressed close together so their own physical volume becomes a substantial fraction of the container, pushing <i>PV</i>/(<i>nRT</i>) above 1."
+      },
+      {
+        q: "At the same temperature and pressure, which gas deviates MOST from ideal gas behaviour? (S2.2 link)",
+        o: [
+          "NH<sub>3</sub>(g)",
+          "He(g)",
+          "H<sub>2</sub>(g)",
+          "Ne(g)"
+        ],
+        a: 0,
+        e: "Ammonia (NH<sub>3</sub>) is polar and forms strong hydrogen bonds between molecules, whereas He, H<sub>2</sub>, and Ne are tiny non-polar species with very weak London dispersion forces."
+      },
+      {
+        q: "What distinguishes an elastic collision from an inelastic collision in the kinetic theory of gases?",
+        o: [
+          "In an elastic collision, particles stick together and lose kinetic energy.",
+          "In an inelastic collision, particles bounce apart with extra kinetic energy.",
+          "In an elastic collision, total kinetic energy is conserved as particles rebound.",
+          "In an inelastic collision, intermolecular attractions vanish during impact."
+        ],
+        a: 2,
+        e: "In an elastic collision, kinetic energy is conserved and particles rebound cleanly. In an inelastic collision, kinetic energy is not conserved and particles tend to stick together."
+      }
+    ], { title: "Lesson S1 Quick Check (6 Questions)" });
+  </script>
+</body>
+</html>

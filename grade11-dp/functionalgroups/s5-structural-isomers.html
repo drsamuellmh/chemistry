@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S5 · Structural Isomers &amp; Primary, Secondary, Tertiary Classes (S3.2.6)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; border-bottom: 1.5px solid var(--line); padding-bottom: 12px; }
+    .mode-btn { font: inherit; font-size: 15px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+    .mode-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .iso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .iso-card { border: 1.5px solid var(--line-strong); border-radius: 12px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .iso-card h4 { color: var(--navy); font-size: 16px; }
+    .iso-card .iso-svg { background: var(--panel); border-radius: 8px; padding: 8px; text-align: center; }
+    .iso-card .iso-svg svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+    .iso-meta { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+    .pair-list { margin: 14px 0 0; padding: 12px 15px; border-radius: 10px; background: var(--panel); border: 1.5px solid var(--line); }
+    .pair-list h4 { color: var(--navy); margin-bottom: 6px; }
+    .pair-list ul { margin: 4px 0 0; padding-left: 20px; font-size: 15px; }
+    .pair-list li { margin-bottom: 4px; }
+
+    .cls-stage { background: #ffffff; border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 16px; margin: 12px 0; text-align: center; }
+    .cls-stage svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+    .cls-choices { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; }
+    .cls-btn { font: inherit; font-size: 15.5px; font-weight: 700; padding: 10px 20px; border-radius: 10px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; min-width: 150px; }
+    .cls-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+    .cls-btn.right { background: var(--good-soft); border-color: var(--good); color: #164b1a; }
+    .cls-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: #7f1d1d; }
+    .cls-fb { border-radius: 10px; padding: 12px 15px; font-size: 15.5px; margin-top: 10px; border: 1.5px solid var(--line); background: var(--panel); }
+    .cls-fb.right { background: var(--good-soft); border-color: #8cc992; color: #164b1a; }
+    .cls-fb.wrong { background: var(--bad-soft); border-color: #e6a1a1; color: #7f1d1d; }
+    .deg-tag { display: inline-block; font-family: var(--f-mono); font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .deg-1 { background: var(--blue-soft); color: var(--blue); border: 1px solid #bcd3ec; }
+    .deg-2 { background: var(--amber-soft); color: var(--amber); border: 1px solid #edd89c; }
+    .deg-3 { background: var(--purple-soft); color: var(--purple); border: 1px solid #d3c0eb; }
+    .step-worked { border-left: 4px solid var(--blue); background: var(--panel); border-radius: 0 10px 10px 0; padding: 12px 15px; margin-top: 12px; }
+    .step-worked h4 { color: var(--navy); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S5</span>
+          <span class="s">1&deg; 2&deg; 3&deg;</span>
+          <span class="n">S3.2.6</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 5 of 5 · SL + HL</span> Structure 3.2.6</p>
+          <h1>Structural Isomers &amp; Primary, Secondary, Tertiary Classes</h1>
+          <p class="lead">Structural isomers share the exact same molecular formula yet differ in how their atoms are bonded together, giving distinct physical and chemical properties. Mastering the three classes of structural isomerism and the 1&deg;, 2&deg;, and 3&deg; rules for alcohols, halogenoalkanes, and amines completes the SL Core of Structure 3.2.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Structural Isomers &amp; Chain Isomerism</a>
+            <a href="#step-2">2. Position &amp; Functional Group Isomerism</a>
+            <a href="#step-3">3. Primary (1°), Secondary (2°) &amp; Tertiary (3°) Classes</a>
+            <a href="#step-4">4. Systematic Deduction &amp; Worked Examples</a>
+            <a href="#step-5">5. Interactive Isomer &amp; 1°/2°/3° Workbench</a>
+            <a href="#step-6">6. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 · Connectivity &amp; Branching (S3.2.6)</p>
+        <h2>What Are Structural Isomers? Branched-Chain Isomerism</h2>
+
+        <p><strong>Isomers</strong> are compounds that have the <strong>same molecular formula</strong> but a <strong>different arrangement of atoms</strong>. The two broad divisions of isomerism are:</p>
+        <ul>
+          <li><strong>Structural isomers (SL + HL, this lesson):</strong> same molecular formula, <strong>different structural formulae</strong> (different atom-to-atom connectivity).</li>
+          <li><strong>Stereoisomers (HL only, Lessons H1 &amp; H2):</strong> same molecular formula and same connectivity, but different 3D spatial arrangement of atoms.</li>
+        </ul>
+
+        <p style="margin-top:10px">There are <strong>three types of structural isomerism</strong>: (1) <strong>branched-chain (chain) isomerism</strong>, (2) <strong>positional isomerism</strong>, and (3) <strong>functional group isomerism</strong>.</p>
+
+        <h3 style="margin-top:20px">Type 1: Branched-Chain (Chain) Isomerism</h3>
+        <p style="margin-top:6px">Branched-chain isomerism occurs when compounds share the same molecular formula, yet their <strong>longest continuous hydrocarbon chain</strong> differs in length. Breaking a straight chain into shorter pieces and attaching them as side-chain branches produces distinct chain isomers with different boiling points (more branching lowers surface contact area and weakens London dispersion forces).</p>
+
+        <div class="tbl-wrap" style="margin-top:14px">
+          <table>
+            <thead>
+              <tr>
+                <th>Alkane formula</th>
+                <th>Number of structural isomers</th>
+                <th>All chain isomers (IUPAC names &amp; longest chain)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>3</sub>H<sub>8</sub></td>
+                <td><strong>1 each</strong></td>
+                <td>No chain isomerism possible (fewer than 4 carbons cannot branch).</td>
+              </tr>
+              <tr>
+                <td><strong>C<sub>4</sub>H<sub>10</sub></strong></td>
+                <td><strong>2</strong></td>
+                <td><strong>butane</strong> (4-carbon chain) · <strong>2-methylpropane</strong> (3-carbon chain + one methyl branch). C<sub>4</sub> is the smallest alkane that exhibits branched-chain isomerism.</td>
+              </tr>
+              <tr>
+                <td><strong>C<sub>5</sub>H<sub>12</sub></strong></td>
+                <td><strong>3</strong></td>
+                <td><strong>pentane</strong> (5-carbon chain) · <strong>2-methylbutane</strong> (4-carbon chain + one methyl) · <strong>2,2-dimethylpropane</strong> (3-carbon chain + two methyl branches).</td>
+              </tr>
+              <tr>
+                <td><strong>C<sub>6</sub>H<sub>14</sub></strong></td>
+                <td><strong>5</strong></td>
+                <td><strong>hexane</strong> · <strong>2-methylpentane</strong> · <strong>3-methylpentane</strong> · <strong>2,2-dimethylbutane</strong> · <strong>2,3-dimethylbutane</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap" style="margin-top:16px">
+          <div class="callout-title">Examiner Tip: Bent Chains Are NOT Isomers</div>
+          <p>Do not be fooled by structures drawn with 90&deg; bends or rotated around C&ndash;C single bonds. Twisting or bending a straight chain does not change atom connectivity and does <strong>not</strong> create a new isomer. The most reliable test is to write the <strong>IUPAC name</strong> of each structure: true structural isomers always have <strong>different IUPAC names</strong>. For example, drawing butane in an L-shape or a U-shape still has a longest continuous chain of 4 carbons (still <code>butane</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 · Moving Groups &amp; Changing Families (S3.2.6)</p>
+        <h2>Positional Isomerism &amp; Functional Group Isomerism</h2>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-blue">
+            <h3>Type 2: Positional Isomerism</h3>
+            <p style="margin-top:6px">Positional isomers have the <strong>same carbon skeleton</strong> and the <strong>same functional group</strong>, located on <strong>different carbon atoms</strong> of the chain.</p>
+            <ul>
+              <li><strong>Alcohols (C<sub>3</sub>H<sub>7</sub>OH):</strong> <code>propan-1-ol</code> (1&deg;) and <code>propan-2-ol</code> (2&deg;).</li>
+              <li><strong>Alcohols (C<sub>4</sub>H<sub>9</sub>OH):</strong> <code>butan-1-ol</code> (1&deg;) and <code>butan-2-ol</code> (2&deg;).</li>
+              <li><strong>Alkenes (C<sub>4</sub>H<sub>8</sub>):</strong> <code>but-1-ene</code> and <code>but-2-ene</code>.</li>
+              <li><strong>Halogenoalkanes (C<sub>4</sub>H<sub>9</sub>Cl / C<sub>4</sub>H<sub>9</sub>Br):</strong> <code>1-chlorobutane</code> vs <code>2-chlorobutane</code>; <code>1-bromobutane</code> vs <code>2-bromobutane</code>.</li>
+              <li><strong>Ketones (C<sub>5</sub>H<sub>10</sub>O):</strong> <code>pentan-2-one</code> and <code>pentan-3-one</code>.</li>
+            </ul>
+          </div>
+          <div class="card top-brick">
+            <h3>Type 3: Functional Group Isomerism</h3>
+            <p style="margin-top:6px">Functional group isomers share the same molecular formula but contain <strong>different functional groups</strong>. Because chemical reactions depend on functional groups, functional group isomers have <strong>very different chemical and physical properties</strong>.</p>
+            <ul>
+              <li><strong>Alkenes &amp; Cycloalkanes (C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>):</strong> e.g. C<sub>3</sub>H<sub>6</sub> gives <code>propene</code> and <code>cyclopropane</code>.</li>
+              <li><strong>Alcohols &amp; Ethers (C<sub><em>n</em></sub>H<sub>2<em>n</em>+2</sub>O):</strong> e.g. C<sub>4</sub>H<sub>10</sub>O gives <code>butan-1-ol</code> and <code>ethoxyethane</code>; C<sub>3</sub>H<sub>8</sub>O gives <code>propan-1-ol</code> and <code>methoxyethane</code>.</li>
+              <li><strong>Aldehydes &amp; Ketones (C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O):</strong> e.g. C<sub>3</sub>H<sub>6</sub>O gives <code>propanal</code> and <code>propanone</code>.</li>
+              <li><strong>Carboxylic acids &amp; Esters (C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub>):</strong> e.g. C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> gives <code>propanoic acid</code> and <code>methyl ethanoate</code> (or <code>ethyl methanoate</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:16px">
+          <div class="callout-title">Two Essential Position-Isomerism Warnings</div>
+          <p><strong>1. End-for-end flipping:</strong> In a drawn diagram of <code>butan-1-ol</code>, the &ndash;OH group might appear on the right-hand carbon (looking like C-4). Always number from the closer end: C-4 from the left is identical to C-1 from the right, and C-3 from the left is identical to C-2 from the right (<code>butan-2-ol</code>).</p>
+          <p><strong>2. Position vs branched-chain isomerism:</strong> Comparing <code>butan-1-ol</code> (1&deg;) and <code>butan-2-ol</code> (2&deg;) is <strong>positional isomerism</strong> because both share the same 4-carbon chain. Comparing <code>butan-1-ol</code> with the tertiary alcohol <code>2-methylpropan-2-ol</code> (or <code>1-bromobutane</code> with <code>2-bromo-2-methylpropane</code>) is <strong>branched-chain isomerism</strong>, because the carbon chain itself has shortened and branched.</p>
+        </div>
+
+        <div class="callout" style="margin-top:14px">
+          <div class="callout-title">Nature of Science: Dibromobenzene Isomers &amp; Benzene's Delocalised Structure</div>
+          <p>If benzene (C<sub>6</sub>H<sub>6</sub>) had Kekul&eacute;'s fixed alternating single and double bonds (cyclohexa-1,3,5-triene), then <strong>1,2-dibromobenzene</strong> would exist as two distinct isomers: one with the two bromine atoms across a C&ndash;C single bond and another across a C=C double bond, giving <strong>4</strong> isomers of C<sub>6</sub>H<sub>4</sub>Br<sub>2</sub> in total. Experimentally, however, only <strong>3</strong> structural isomers of dibromobenzene exist (<strong>1,2-</strong>, <strong>1,3-</strong>, and <strong>1,4-dibromobenzene</strong>). This isomer count provided key evidence that all six carbon&ndash;carbon bonds in benzene are identical and delocalised.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 · Degree of Substitution (S3.2.6)</p>
+        <h2>Primary (1&deg;), Secondary (2&deg;) &amp; Tertiary (3&deg;) Classes</h2>
+
+        <p>Alcohols, halogenoalkanes, and amines are classified as <strong>primary (1&deg;)</strong>, <strong>secondary (2&deg;)</strong>, or <strong>tertiary (3&deg;)</strong>. Pay close attention to which atom you inspect: <strong>alcohols and halogenoalkanes use one rule (count carbons on the functional-group carbon), whereas amines use a different rule (count carbons directly on nitrogen)</strong>.</p>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card top-blue">
+            <h3>Alcohols &amp; Halogenoalkanes: Count Carbons on the Functional-Group Carbon</h3>
+            <p style="margin-top:6px">Locate the carbon atom bonded directly to the <code>&ndash;OH</code> or halogen (<code>&ndash;X</code>) group, then count how many <strong>other carbon atoms (alkyl groups)</strong> are bonded to that carbon:</p>
+            <ul>
+              <li><span class="deg-tag deg-1">Primary (1&deg;)</span> <strong>0 or 1 carbon</strong> attached to the C&ndash;OH / C&ndash;X carbon (at least 2 H atoms on that carbon). Examples: <code>methanol</code>, <code>ethanol</code>, <code>propan-1-ol</code>, <code>butan-1-ol</code>, <code>1-bromobutane</code>, <code>1-chloropropane</code>.</li>
+              <li><span class="deg-tag deg-2">Secondary (2&deg;)</span> <strong>2 carbons</strong> attached to the C&ndash;OH / C&ndash;X carbon (1 H atom on that carbon). Examples: <code>propan-2-ol</code>, <code>butan-2-ol</code>, <code>2-bromobutane</code>, <code>2-chloropropane</code>.</li>
+              <li><span class="deg-tag deg-3">Tertiary (3&deg;)</span> <strong>3 carbons</strong> attached to the C&ndash;OH / C&ndash;X carbon (0 H atoms on that carbon). Examples: <code>2-methylpropan-2-ol</code>, <code>2-bromo-2-methylpropane</code>.</li>
+            </ul>
+            <p class="muted" style="margin-top:8px;font-size:14.5px">Note: Polyols with more than one &ndash;OH group classify each hydroxyl carbon individually (for example, <code>propane-1,2-diol</code> has one 1&deg; hydroxyl at C-1 and one 2&deg; hydroxyl at C-2).</p>
+          </div>
+          <div class="card top-purple">
+            <h3>Amines: Count Carbons Directly Attached to Nitrogen (N)</h3>
+            <p style="margin-top:6px">Amines follow a different rule. Ignore how branched the carbon atom is, and simply count how many <strong>carbon atoms (alkyl groups)</strong> are bonded directly to the <strong>nitrogen atom</strong>:</p>
+            <ul>
+              <li><span class="deg-tag deg-1">Primary (1&deg;) amine</span> <strong>1 carbon</strong> attached to N (<code>R&ndash;NH<sub>2</sub></code>). Examples: <code>ethanamine</code> (CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>), <code>propan-1-amine</code>, and <code>propan-2-amine</code> ((CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub>).</li>
+              <li><span class="deg-tag deg-2">Secondary (2&deg;) amine</span> <strong>2 carbons</strong> attached to N (<code>R<sub>2</sub>NH</code>). Examples: <code><em>N</em>-methylmethanamine</code> (CH<sub>3</sub>NHCH<sub>3</sub>), <code><em>N</em>-methylethanamine</code> (CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub>).</li>
+              <li><span class="deg-tag deg-3">Tertiary (3&deg;) amine</span> <strong>3 carbons</strong> attached to N (<code>R<sub>3</sub>N</code>). Example: <code><em>N</em>,<em>N</em>-dimethylmethanamine</code> / trimethylamine ((CH<sub>3</sub>)<sub>3</sub>N).</li>
+            </ul>
+            <p class="muted" style="margin-top:8px;font-size:14.5px">Note on amine isomerism: Isomers such as <code>propan-1-amine</code> (1&deg;), <code><em>N</em>-methylethanamine</code> (2&deg;), and <code><em>N</em>,<em>N</em>-dimethylmethanamine</code> (3&deg;) all share C<sub>3</sub>H<sub>9</sub>N. Because N interrupts the carbon chain, classifying their relationship as positional vs branched-chain is ambiguous.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Atom inspected</th>
+                <th>Primary (1&deg;)</th>
+                <th>Secondary (2&deg;)</th>
+                <th>Tertiary (3&deg;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alcohols</strong></td>
+                <td>Carbon bonded to <code>&ndash;OH</code></td>
+                <td><code>RCH<sub>2</sub>OH</code><br>(<code>butan-1-ol</code>)</td>
+                <td><code>R<sub>2</sub>CHOH</code><br>(<code>butan-2-ol</code>)</td>
+                <td><code>R<sub>3</sub>COH</code><br>(<code>2-methylpropan-2-ol</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Halogenoalkanes</strong></td>
+                <td>Carbon bonded to <code>&ndash;X</code></td>
+                <td><code>RCH<sub>2</sub>X</code><br>(<code>1-bromobutane</code>)</td>
+                <td><code>R<sub>2</sub>CHX</code><br>(<code>2-bromobutane</code>)</td>
+                <td><code>R<sub>3</sub>CX</code><br>(<code>2-bromo-2-methylpropane</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Amines</strong></td>
+                <td>Nitrogen atom (<code>N</code>)</td>
+                <td><code>RNH<sub>2</sub></code><br>(<code>propan-2-amine</code>)</td>
+                <td><code>R<sub>2</sub>NH</code><br>(<code>CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub></code>)</td>
+                <td><code>R<sub>3</sub>N</code><br>(<code>(CH<sub>3</sub>)<sub>3</sub>N</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap" style="margin-top:16px">
+          <div class="callout-title">Classic IB Exam Trap: propan-2-ol vs propan-2-amine</div>
+          <p><code>propan-2-ol</code> (<code>(CH<sub>3</sub>)<sub>2</sub>CHOH</code>) is a <strong>secondary (2&deg;) alcohol</strong> because the carbon bearing &ndash;OH is bonded to 2 carbons. By contrast, <code>propan-2-amine</code> (<code>(CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub></code>) is a <strong>primary (1&deg;) amine</strong> because the nitrogen atom itself is bonded to only <strong>1 carbon</strong> (and 2 hydrogens). Always check whether the question asks about an alcohol/halogenoalkane or an amine before counting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 · Exam Method &amp; Worked Examples (S3.2.6)</p>
+        <h2>Deducing All Structural Isomers from a Molecular Formula</h2>
+
+        <p>When an IB question asks you to deduce all structural isomers of a given molecular formula, follow a disciplined four-step checklist so you neither miss an isomer nor draw duplicates:</p>
+        <ol style="margin-top:8px;padding-left:22px">
+          <li><strong>Draw the straight-chain structure first</strong> and check the molecular formula matches.</li>
+          <li><strong>Test functional group isomerism:</strong> Could the formula form another family (alkene/cycloalkane, alcohol/ether, aldehyde/ketone, carboxylic acid/ester)?</li>
+          <li><strong>Test positional isomerism:</strong> Move any functional group or multiple bond to every non-equivalent position along the straight chain.</li>
+          <li><strong>Test branched-chain isomerism:</strong> Shorten the parent chain by 1 carbon at a time, attach methyl/ethyl branches to interior carbons, and re-test positions. <strong>Name every candidate with IUPAC rules</strong> and cross out duplicates.</li>
+        </ol>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="step-worked">
+            <h4>Worked Example 1: Structural Isomers of C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub></h4>
+            <p><strong>Step 1:</strong> Draw one displayed formula: <code>CH<sub>2</sub>BrCH<sub>2</sub>CH<sub>2</sub>Br</code>.<br>
+            <strong>Step 2 (Checklist):</strong><br>
+            &bull; <em>Functional group?</em> No, bromine is the only functional group present.<br>
+            &bull; <em>Branched chain?</em> No, a 3-carbon chain cannot branch.<br>
+            &bull; <em>Positional?</em> Yes, two bromine atoms can sit on different carbon combinations.<br>
+            <strong>Result (4 isomers):</strong> <code>1,1-dibromopropane</code>, <code>1,2-dibromopropane</code>, <code>1,3-dibromopropane</code>, and <code>2,2-dibromopropane</code>.</p>
+          </div>
+          <div class="step-worked">
+            <h4>Worked Example 2: Structural Isomers of C<sub>4</sub>H<sub>10</sub></h4>
+            <p><strong>Step 1:</strong> Draw straight-chain butane: <code>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></code>.<br>
+            <strong>Step 2 (Checklist):</strong><br>
+            &bull; <em>Functional group?</em> No, saturated alkane (no functional groups).<br>
+            &bull; <em>Positional?</em> No functional groups to relocate.<br>
+            &bull; <em>Branched chain?</em> Yes, 4 carbons is the smallest chain that can branch into a 3-carbon chain with one methyl branch on C-2.<br>
+            <strong>Result (2 isomers):</strong> <code>butane</code> and <code>2-methylpropane</code>.</p>
+          </div>
+        </div>
+
+        <div class="step-worked" style="margin-top:14px">
+          <h4>Worked Example 3: All Structural Isomers of C<sub>4</sub>H<sub>10</sub>O (Alcohols &amp; Ethers)</h4>
+          <p><strong>Alcohol isomers (4):</strong> Start with the 4-carbon chain: <code>butan-1-ol</code> (1&deg;) and <code>butan-2-ol</code> (2&deg;). Shorten to a 3-carbon chain with a methyl branch at C-2: <code>2-methylpropan-1-ol</code> (1&deg;) and <code>2-methylpropan-2-ol</code> (3&deg;).<br>
+          <strong>Ether functional group isomers (3):</strong> Split the 4 carbons across <code>&ndash;O&ndash;</code> as 2+2 (<code>ethoxyethane</code>) or 1+3 (<code>1-methoxypropane</code> and <code>2-methoxypropane</code>). Total structural isomers of C<sub>4</sub>H<sub>10</sub>O = <strong>7</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 · Interactive Workbench</p>
+        <h2>Structural Isomer Explorer &amp; 1&deg; / 2&deg; / 3&deg; Classifier</h2>
+        <p>Use <strong>Mode A</strong> to inspect complete structural isomer families for 7 key IB molecular formulae and see how pairs relate by chain, position, or functional group isomerism. Switch to <strong>Mode B</strong> to practise classifying alcohols, halogenoalkanes, and amines as primary (1&deg;), secondary (2&deg;), or tertiary (3&deg;).</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <h3>S5 Two-Mode Isomer &amp; Classification Workbench</h3>
+            <span class="badge sl">Mode A: 7 Formulae · Mode B: 8 Classifier Cards</span>
+          </div>
+
+          <div class="mode-bar" role="tablist" aria-label="Workbench mode">
+            <button class="mode-btn active" type="button" id="tab-mode-a" role="tab" aria-selected="true" aria-controls="panel-mode-a">Mode A · Isomer Family Explorer</button>
+            <button class="mode-btn" type="button" id="tab-mode-b" role="tab" aria-selected="false" aria-controls="panel-mode-b">Mode B · 1&deg; / 2&deg; / 3&deg; Classifier Quiz</button>
+          </div>
+
+          <div id="panel-mode-a" role="tabpanel" aria-labelledby="tab-mode-a">
+            <div class="btn-row" id="formula-btns" role="group" aria-label="Choose a molecular formula"></div>
+            <div class="callout" style="margin-top:12px" id="fam-summary" aria-live="polite"></div>
+            <div class="iso-grid" id="iso-cards"></div>
+            <div class="pair-list" id="pair-notes"></div>
+          </div>
+
+          <div id="panel-mode-b" role="tabpanel" aria-labelledby="tab-mode-b" hidden>
+            <div class="dir-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+              <div class="btn-row" id="cls-nav" role="group" aria-label="Select compound to classify"></div>
+              <span class="badge sl" id="cls-score" aria-live="polite">Score: 0 / 8</span>
+            </div>
+            <div class="ro-grid">
+              <div class="ro-card"><span class="ro-k">Compound Name</span><span class="ro-v" id="cls-name"></span></div>
+              <div class="ro-card"><span class="ro-k">Class / Family</span><span class="ro-v" id="cls-fam"></span></div>
+              <div class="ro-card"><span class="ro-k">Condensed Formula</span><span class="ro-v mono" id="cls-cond"></span></div>
+              <div class="ro-card"><span class="ro-k">Rule to Apply</span><span class="ro-v" id="cls-rule"></span></div>
+            </div>
+            <div class="cls-stage" id="cls-svg" role="img" aria-label="Compound diagram with highlighted central atom"></div>
+            <div class="cls-choices" role="group" aria-label="Classify as primary, secondary, or tertiary">
+              <button class="cls-btn" type="button" data-deg="1">Primary (1&deg;)</button>
+              <button class="cls-btn" type="button" data-deg="2">Secondary (2&deg;)</button>
+              <button class="cls-btn" type="button" data-deg="3">Tertiary (3&deg;)</button>
+            </div>
+            <div class="cls-fb" id="cls-fb" aria-live="polite">Select Primary (1&deg;), Secondary (2&deg;), or Tertiary (3&deg;) to check your classification.</div>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" type="button" id="cls-next">Next compound &rarr;</button>
+              <button class="btn" type="button" id="cls-reset">Reset classifier score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-6">
+      <div class="wrap">
+        <p class="sec-label sl">Step 6 · Check Your Understanding</p>
+        <h2>S5 Quick Check (8 Questions)</h2>
+        <div id="qc-s5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s5-structural-isomers.html");
+
+    /* ---------- SVG Helper for clean structural diagrams ---------- */
+    function buildMolSvg(spec, w, h, ariaLabel) {
+      const a11y = ariaLabel ? ' role="img" aria-label="' + escHtml(ariaLabel) + '"' : ' aria-hidden="true"';
+      let s = '<svg' + a11y + ' viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" xmlns="http://www.w3.org/2000/svg">';
+      (spec.bonds || []).forEach(function (b) {
+        const x1 = b[0], y1 = b[1], x2 = b[2], y2 = b[3], ord = b[4] || 1, col = b[5] || "#475569";
+        if (ord === 1) {
+          s += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+        } else {
+          const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+          const ox = (-dy / len) * 3.6, oy = (dx / len) * 3.6;
+          s += '<line x1="' + (x1 + ox) + '" y1="' + (y1 + oy) + '" x2="' + (x2 + ox) + '" y2="' + (y2 + oy) + '" stroke="' + col + '" stroke-width="2.3" stroke-linecap="round"/>';
+          s += '<line x1="' + (x1 - ox) + '" y1="' + (y1 - oy) + '" x2="' + (x2 - ox) + '" y2="' + (y2 - oy) + '" stroke="' + col + '" stroke-width="2.3" stroke-linecap="round"/>';
+        }
+      });
+      (spec.atoms || []).forEach(function (a) {
+        const x = a[0], y = a[1], t = a[2], kind = a[3] || "c";
+        const fills = { c: "#eaf2fb", fg: "#fdf0ec", hi: "#fff6de", n: "#f4effb", h: "#f8fafc" };
+        const strokes = { c: "#1f5a96", fg: "#a23b1e", hi: "#c98a00", n: "#643899", h: "#94a3b8" };
+        const texts = { c: "#1b2430", fg: "#7c220c", hi: "#7c5100", n: "#4c1d95", h: "#334155" };
+        const rw = t.length > 3 ? 52 : (t.length > 2 ? 42 : (t.length > 1 ? 34 : 28));
+        const rh = 26;
+        s += '<rect x="' + (x - rw / 2) + '" y="' + (y - rh / 2) + '" width="' + rw + '" height="' + rh + '" rx="7" fill="' + (fills[kind] || "#ffffff") + '" stroke="' + (strokes[kind] || "#64748b") + '" stroke-width="' + (kind === "hi" ? "2.6" : "1.8") + '"/>';
+        s += '<text x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="' + (texts[kind] || "#1b2430") + '">' + escHtml(t) + '</text>';
+      });
+      if (spec.note) {
+        s += '<text x="' + (w / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#5a6573">' + escHtml(spec.note) + '</text>';
+      }
+      s += '</svg>';
+      return s;
+    }
+
+    /* ---------- Mode A: Isomer Family Explorer (7 Formulae) ---------- */
+    const FAMILIES = [
+      {
+        key: "C4H10",
+        label: "C<sub>4</sub>H<sub>10</sub>",
+        summary: "<strong>C<sub>4</sub>H<sub>10</sub> (2 structural isomers):</strong> The smallest alkane capable of <strong>branched-chain isomerism</strong>. No functional groups exist, so neither positional nor functional group isomerism occurs.",
+        pairs: [
+          "<strong>butane</strong> vs <strong>2-methylpropane</strong>: <span class='badge sl'>Chain isomers</span> (longest chain 4 carbons vs 3 carbons)."
+        ],
+        items: [
+          {
+            name: "butane",
+            cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>",
+            tag: "Straight chain (C4)",
+            svg: { bonds: [[35,50,95,50,1],[95,50,155,50,1],[155,50,215,50,1]], atoms: [[35,50,"CH3","c"],[95,50,"CH2","c"],[155,50,"CH2","c"],[215,50,"CH3","c"]] }
+          },
+          {
+            name: "2-methylpropane",
+            cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>",
+            tag: "Branched chain (C3 + methyl)",
+            svg: { bonds: [[55,72,125,72,1],[125,72,195,72,1],[125,72,125,24,1,"#c98a00"]], atoms: [[55,72,"CH3","c"],[125,72,"CH","c"],[195,72,"CH3","c"],[125,24,"CH3","hi"]] }
+          }
+        ]
+      },
+      {
+        key: "C5H12",
+        label: "C<sub>5</sub>H<sub>12</sub>",
+        summary: "<strong>C<sub>5</sub>H<sub>12</sub> (3 structural isomers):</strong> Classic alkane series illustrating progressive branching (longest chains of 5, 4, and 3 carbons). Boiling point drops as branching increases.",
+        pairs: [
+          "<strong>pentane</strong> vs <strong>2-methylbutane</strong> vs <strong>2,2-dimethylpropane</strong>: <span class='badge sl'>Chain isomers</span> (longest chain 5 vs 4 vs 3)."
+        ],
+        items: [
+          {
+            name: "pentane",
+            cond: "CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>CH<sub>3</sub>",
+            tag: "Straight chain (C5)",
+            svg: { bonds: [[25,52,75,52,1],[75,52,125,52,1],[125,52,175,52,1],[175,52,225,52,1]], atoms: [[25,52,"CH3","c"],[75,52,"CH2","c"],[125,52,"CH2","c"],[175,52,"CH2","c"],[225,52,"CH3","c"]] }
+          },
+          {
+            name: "2-methylbutane",
+            cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>",
+            tag: "Single branch (C4 + methyl)",
+            svg: { bonds: [[35,72,95,72,1],[95,72,155,72,1],[155,72,215,72,1],[95,72,95,24,1,"#c98a00"]], atoms: [[35,72,"CH3","c"],[95,72,"CH","c"],[155,72,"CH2","c"],[215,72,"CH3","c"],[95,24,"CH3","hi"]] }
+          },
+          {
+            name: "2,2-dimethylpropane",
+            cond: "C(CH<sub>3</sub>)<sub>4</sub>",
+            tag: "Double branch (C3 + 2 methyls)",
+            svg: { bonds: [[55,54,125,54,1],[125,54,195,54,1],[125,54,125,18,1,"#c98a00"],[125,54,125,90,1,"#c98a00"]], atoms: [[55,54,"CH3","c"],[125,54,"C","c"],[195,54,"CH3","c"],[125,18,"CH3","hi"],[125,90,"CH3","hi"]] }
+          }
+        ]
+      },
+      {
+        key: "C4H8",
+        label: "C<sub>4</sub>H<sub>8</sub>",
+        summary: "<strong>C<sub>4</sub>H<sub>8</sub> (5 structural isomers; 4 key types shown):</strong> Displays all three structural isomer types: positional (but-1-ene vs but-2-ene), branched-chain (methylpropene), and functional group (cyclobutane / methylcyclopropane).",
+        pairs: [
+          "<strong>but-1-ene</strong> vs <strong>but-2-ene</strong>: <span class='badge good'>Position isomers</span> (C=C moves from C-1 to C-2).",
+          "<strong>but-1-ene</strong> vs <strong>methylpropene</strong>: <span class='badge sl'>Chain isomers</span> (C4 alkene vs branched C3 alkene).",
+          "<strong>but-1-ene</strong> vs <strong>cyclobutane</strong>: <span class='badge rxn'>Functional group isomers</span> (alkene vs cycloalkane)."
+        ],
+        items: [
+          {
+            name: "but-1-ene",
+            cond: "CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>",
+            tag: "Alkene (C=C at C-1)",
+            svg: { bonds: [[35,54,95,54,2,"#a23b1e"],[95,54,155,54,1],[155,54,215,54,1]], atoms: [[35,54,"CH2","fg"],[95,54,"CH","fg"],[155,54,"CH2","c"],[215,54,"CH3","c"]] }
+          },
+          {
+            name: "but-2-ene",
+            cond: "CH<sub>3</sub>CH=CHCH<sub>3</sub>",
+            tag: "Alkene (C=C at C-2)",
+            svg: { bonds: [[35,54,95,54,1],[95,54,155,54,2,"#a23b1e"],[155,54,215,54,1]], atoms: [[35,54,"CH3","c"],[95,54,"CH","fg"],[155,54,"CH","fg"],[215,54,"CH3","c"]] }
+          },
+          {
+            name: "methylpropene",
+            cond: "CH<sub>2</sub>=C(CH<sub>3</sub>)<sub>2</sub>",
+            tag: "Branched alkene",
+            svg: { bonds: [[50,72,125,72,2,"#a23b1e"],[125,72,200,72,1],[125,72,125,24,1,"#c98a00"]], atoms: [[50,72,"CH2","fg"],[125,72,"C","fg"],[200,72,"CH3","c"],[125,24,"CH3","hi"]] }
+          },
+          {
+            name: "cyclobutane",
+            cond: "(CH<sub>2</sub>)<sub>4</sub> ring",
+            tag: "Cycloalkane (also methylcyclopropane)",
+            svg: { bonds: [[80,26,170,26,1],[170,26,170,82,1],[170,82,80,82,1],[80,82,80,26,1]], atoms: [[80,26,"CH2","c"],[170,26,"CH2","c"],[170,82,"CH2","c"],[80,82,"CH2","c"]] }
+          }
+        ]
+      },
+      {
+        key: "C3H8O",
+        label: "C<sub>3</sub>H<sub>8</sub>O",
+        summary: "<strong>C<sub>3</sub>H<sub>8</sub>O (3 structural isomers):</strong> Shows both positional isomerism within alcohols (1&deg; vs 2&deg;) and functional group isomerism between alcohols and ethers.",
+        pairs: [
+          "<strong>propan-1-ol</strong> vs <strong>propan-2-ol</strong>: <span class='badge good'>Position isomers</span> (-OH on C-1 vs C-2).",
+          "<strong>propan-1-ol</strong> vs <strong>methoxyethane</strong>: <span class='badge rxn'>Functional group isomers</span> (alcohol vs ether)."
+        ],
+        items: [
+          {
+            name: "propan-1-ol",
+            cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH",
+            tag: "Primary (1°) alcohol",
+            svg: { bonds: [[35,54,95,54,1],[95,54,155,54,1],[155,54,215,54,1,"#a23b1e"]], atoms: [[35,54,"CH3","c"],[95,54,"CH2","c"],[155,54,"CH2","c"],[215,54,"OH","fg"]] }
+          },
+          {
+            name: "propan-2-ol",
+            cond: "CH<sub>3</sub>CH(OH)CH<sub>3</sub>",
+            tag: "Secondary (2°) alcohol",
+            svg: { bonds: [[55,74,125,74,1],[125,74,195,74,1],[125,74,125,24,1,"#a23b1e"]], atoms: [[55,74,"CH3","c"],[125,74,"CH","c"],[195,74,"CH3","c"],[125,24,"OH","fg"]] }
+          },
+          {
+            name: "methoxyethane",
+            cond: "CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub>",
+            tag: "Ether (functional group isomer)",
+            svg: { bonds: [[35,54,95,54,1,"#a23b1e"],[95,54,155,54,1,"#a23b1e"],[155,54,215,54,1]], atoms: [[35,54,"CH3","c"],[95,54,"O","fg"],[155,54,"CH2","c"],[215,54,"CH3","c"]] }
+          }
+        ]
+      },
+      {
+        key: "C3H6O",
+        label: "C<sub>3</sub>H<sub>6</sub>O",
+        summary: "<strong>C<sub>3</sub>H<sub>6</sub>O (carbonyl functional group isomers):</strong> The classic IB aldehyde/ketone pair. Both share a C=O carbonyl group, placed terminally in propanal and internally in propanone.",
+        pairs: [
+          "<strong>propanal</strong> vs <strong>propanone</strong>: <span class='badge rxn'>Functional group isomers</span> (aldehyde vs ketone)."
+        ],
+        items: [
+          {
+            name: "propanal",
+            cond: "CH<sub>3</sub>CH<sub>2</sub>CHO",
+            tag: "Aldehyde (terminal C=O)",
+            svg: { bonds: [[45,74,115,74,1],[115,74,185,74,1],[185,74,185,24,2,"#a23b1e"]], atoms: [[45,74,"CH3","c"],[115,74,"CH2","c"],[185,74,"CH","fg"],[185,24,"O","fg"]] }
+          },
+          {
+            name: "propanone",
+            cond: "CH<sub>3</sub>COCH<sub>3</sub>",
+            tag: "Ketone (interior C=O)",
+            svg: { bonds: [[55,74,125,74,1],[125,74,195,74,1],[125,74,125,24,2,"#a23b1e"]], atoms: [[55,74,"CH3","c"],[125,74,"C","fg"],[195,74,"CH3","c"],[125,24,"O","fg"]] }
+          }
+        ]
+      },
+      {
+        key: "C3H6O2",
+        label: "C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>",
+        summary: "<strong>C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> (carboxylic acid &amp; ester functional group isomers):</strong> Carboxylic acids hydrogen-bond strongly (high boiling point, acidic), whereas their ester isomers lack O&ndash;H bonds (volatile, fruity odour).",
+        pairs: [
+          "<strong>propanoic acid</strong> vs <strong>methyl ethanoate</strong> / <strong>ethyl methanoate</strong>: <span class='badge rxn'>Functional group isomers</span> (carboxylic acid vs ester).",
+          "<strong>methyl ethanoate</strong> vs <strong>ethyl methanoate</strong>: <span class='badge good'>Ester structural isomers</span> (different alkyl/acid split across -COO-)."
+        ],
+        items: [
+          {
+            name: "propanoic acid",
+            cond: "CH<sub>3</sub>CH<sub>2</sub>COOH",
+            tag: "Carboxylic acid",
+            svg: { bonds: [[45,68,110,68,1],[110,68,185,68,1,"#a23b1e"]], atoms: [[45,68,"CH3","c"],[110,68,"CH2","c"],[185,68,"COOH","fg"]] }
+          },
+          {
+            name: "methyl ethanoate",
+            cond: "CH<sub>3</sub>COOCH<sub>3</sub>",
+            tag: "Ester (from ethanoic acid + methanol)",
+            svg: { bonds: [[40,68,115,68,1,"#a23b1e"],[115,68,195,68,1,"#a23b1e"]], atoms: [[40,68,"CH3","c"],[115,68,"COO","fg"],[195,68,"CH3","c"]] }
+          },
+          {
+            name: "ethyl methanoate",
+            cond: "HCOOCH<sub>2</sub>CH<sub>3</sub>",
+            tag: "Ester (from methanoic acid + ethanol)",
+            svg: { bonds: [[45,68,125,68,1,"#a23b1e"],[125,68,195,68,1]], atoms: [[45,68,"HCOO","fg"],[125,68,"CH2","c"],[195,68,"CH3","c"]] }
+          }
+        ]
+      },
+      {
+        key: "C4H9OH",
+        label: "C<sub>4</sub>H<sub>9</sub>OH (Alcohols)",
+        summary: "<strong>C<sub>4</sub>H<sub>9</sub>OH (4 alcohol isomers):</strong> Demonstrates 1&deg;, 2&deg;, and 3&deg; alcohols alongside the key distinction between positional and branched-chain isomerism.",
+        pairs: [
+          "<strong>butan-1-ol</strong> vs <strong>butan-2-ol</strong>: <span class='badge good'>Position isomers</span> (same C4 chain; -OH moves C-1 to C-2).",
+          "<strong>butan-1-ol</strong> vs <strong>2-methylpropan-1-ol</strong> or <strong>2-methylpropan-2-ol</strong>: <span class='badge sl'>Chain isomers</span> (C4 chain shortened to branched C3 chain).",
+          "<strong>2-methylpropan-1-ol</strong> vs <strong>2-methylpropan-2-ol</strong>: <span class='badge good'>Position isomers</span> (same branched C3 skeleton; -OH moves C-1 to C-2)."
+        ],
+        items: [
+          {
+            name: "butan-1-ol",
+            cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH",
+            tag: "Primary (1°) alcohol",
+            svg: { bonds: [[25,54,75,54,1],[75,54,125,54,1],[125,54,175,54,1],[175,54,225,54,1,"#a23b1e"]], atoms: [[25,54,"CH3","c"],[75,54,"CH2","c"],[125,54,"CH2","c"],[175,54,"CH2","c"],[225,54,"OH","fg"]] }
+          },
+          {
+            name: "butan-2-ol",
+            cond: "CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>",
+            tag: "Secondary (2°) alcohol",
+            svg: { bonds: [[35,74,95,74,1],[95,74,155,74,1],[155,74,215,74,1],[155,74,155,24,1,"#a23b1e"]], atoms: [[35,74,"CH3","c"],[95,74,"CH2","c"],[155,74,"CH","c"],[215,74,"CH3","c"],[155,24,"OH","fg"]] }
+          },
+          {
+            name: "2-methylpropan-1-ol",
+            cond: "(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH",
+            tag: "Primary (1°) alcohol · branched",
+            svg: { bonds: [[35,74,95,74,1],[95,74,155,74,1],[155,74,215,74,1,"#a23b1e"],[95,74,95,24,1,"#c98a00"]], atoms: [[35,74,"CH3","c"],[95,74,"CH","c"],[155,74,"CH2","c"],[215,74,"OH","fg"],[95,24,"CH3","hi"]] }
+          },
+          {
+            name: "2-methylpropan-2-ol",
+            cond: "(CH<sub>3</sub>)<sub>3</sub>COH",
+            tag: "Tertiary (3°) alcohol · branched",
+            svg: { bonds: [[55,54,125,54,1],[125,54,195,54,1],[125,54,125,18,1,"#c98a00"],[125,54,125,90,1,"#a23b1e"]], atoms: [[55,54,"CH3","c"],[125,54,"C","c"],[195,54,"CH3","c"],[125,18,"CH3","hi"],[125,90,"OH","fg"]] }
+          }
+        ]
+      }
+    ];
+
+    let curFam = 0;
+    const fBtnHost = byId("formula-btns");
+    FAMILIES.forEach(function (f, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (idx === 0 ? " active" : "");
+      b.innerHTML = f.label;
+      b.addEventListener("click", function () { curFam = idx; renderModeA(); });
+      fBtnHost.appendChild(b);
+    });
+
+    function renderModeA() {
+      const f = FAMILIES[curFam];
+      Array.prototype.forEach.call(fBtnHost.children, function (b, i) {
+        b.classList.toggle("active", i === curFam);
+        b.setAttribute("aria-pressed", i === curFam ? "true" : "false");
+      });
+      byId("fam-summary").innerHTML = f.summary;
+      const host = byId("iso-cards");
+      host.innerHTML = "";
+      f.items.forEach(function (it) {
+        const card = el("div", "iso-card");
+        card.innerHTML =
+          '<h4>' + escHtml(it.name) + '</h4>' +
+          '<div class="iso-svg">' + buildMolSvg(it.svg, 250, 108, "Structural diagram of " + it.name) + '</div>' +
+          '<div class="iso-meta"><span class="mono">' + it.cond + '</span><br>' + escHtml(it.tag) + '</div>';
+        host.appendChild(card);
+      });
+      byId("pair-notes").innerHTML =
+        '<h4>Isomer Pair Relationships</h4><ul>' +
+        f.pairs.map(function (p) { return '<li>' + p + '</li>'; }).join("") +
+        '</ul>';
+    }
+    renderModeA();
+
+    /* ---------- Mode B: 1° / 2° / 3° Classifier Quiz (8 Compounds) ---------- */
+    const CLS_ITEMS = [
+      {
+        name: "butan-1-ol",
+        fam: "Alcohol",
+        cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH",
+        rule: "Count C atoms attached to the C-OH carbon (highlighted amber)",
+        deg: 1,
+        why: "The amber C-OH carbon is bonded to only 1 other carbon (and 2 H atoms), so butan-1-ol is a primary (1°) alcohol.",
+        svg: { bonds: [[80,82,150,82,1],[150,82,220,82,1],[220,82,290,82,1],[290,82,360,82,1,"#a23b1e"]], atoms: [[80,82,"CH3","c"],[150,82,"CH2","c"],[220,82,"CH2","c"],[290,82,"CH2","hi"],[360,82,"OH","fg"]], note: "Inspect the highlighted C bonded to -OH" }
+      },
+      {
+        name: "2-bromobutane",
+        fam: "Halogenoalkane",
+        cond: "CH<sub>3</sub>CHBrCH<sub>2</sub>CH<sub>3</sub>",
+        rule: "Count C atoms attached to the C-Br carbon (highlighted amber)",
+        deg: 2,
+        why: "The amber C-Br carbon is bonded directly to 2 other carbons (CH₃ on left, CH₂CH₃ on right), so 2-bromobutane is a secondary (2°) halogenoalkane.",
+        svg: { bonds: [[100,98,180,98,1],[180,98,260,98,1],[260,98,340,98,1],[180,98,180,36,1,"#a23b1e"]], atoms: [[100,98,"CH3","c"],[180,98,"CH","hi"],[260,98,"CH2","c"],[340,98,"CH3","c"],[180,36,"Br","fg"]], note: "Inspect the highlighted C bonded to -Br" }
+      },
+      {
+        name: "2-methylpropan-2-ol",
+        fam: "Alcohol",
+        cond: "(CH<sub>3</sub>)<sub>3</sub>COH",
+        rule: "Count C atoms attached to the C-OH carbon (highlighted amber)",
+        deg: 3,
+        why: "The amber C-OH carbon is bonded to 3 methyl carbons (and zero H atoms), so 2-methylpropan-2-ol is a tertiary (3°) alcohol.",
+        svg: { bonds: [[130,80,220,80,1],[220,80,310,80,1],[220,80,220,26,1],[220,80,220,134,1,"#a23b1e"]], atoms: [[130,80,"CH3","c"],[220,80,"C","hi"],[310,80,"CH3","c"],[220,26,"CH3","c"],[220,134,"OH","fg"]], note: "Inspect the highlighted C bonded to -OH" }
+      },
+      {
+        name: "propan-2-amine",
+        fam: "Amine (Exam Trap)",
+        cond: "(CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub>",
+        rule: "Count C atoms directly attached to N (highlighted purple)",
+        deg: 1,
+        why: "For amines, count carbons attached directly to nitrogen. Even though the CH carbon is secondary, the nitrogen atom is bonded to only 1 carbon, so propan-2-amine is a primary (1°) amine.",
+        svg: { bonds: [[110,98,195,98,1],[195,98,195,36,1],[195,98,295,98,1,"#643899"]], atoms: [[110,98,"CH3","c"],[195,98,"CH","c"],[195,36,"CH3","c"],[295,98,"NH2","n"]], note: "Inspect the highlighted N atom" }
+      },
+      {
+        name: "N-methylethanamine",
+        fam: "Amine",
+        cond: "CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub>",
+        rule: "Count C atoms directly attached to N (highlighted purple)",
+        deg: 2,
+        why: "The purple nitrogen atom is bonded directly to 2 carbon atoms (one methyl and one ethyl group), making it a secondary (2°) amine.",
+        svg: { bonds: [[110,82,200,82,1,"#643899"],[200,82,285,82,1,"#643899"],[285,82,360,82,1]], atoms: [[110,82,"CH3","c"],[200,82,"NH","n"],[285,82,"CH2","c"],[360,82,"CH3","c"]], note: "Inspect the highlighted N atom" }
+      },
+      {
+        name: "N,N-dimethylmethanamine",
+        fam: "Amine (Trimethylamine)",
+        cond: "(CH<sub>3</sub>)<sub>3</sub>N",
+        rule: "Count C atoms directly attached to N (highlighted purple)",
+        deg: 3,
+        why: "The purple nitrogen atom is bonded directly to 3 methyl carbon atoms (zero N-H bonds), so it is a tertiary (3°) amine.",
+        svg: { bonds: [[130,96,220,96,1,"#643899"],[220,96,310,96,1,"#643899"],[220,96,220,34,1,"#643899"]], atoms: [[130,96,"CH3","c"],[220,96,"N","n"],[310,96,"CH3","c"],[220,34,"CH3","c"]], note: "Inspect the highlighted N atom" }
+      },
+      {
+        name: "2-bromo-2-methylpropane",
+        fam: "Halogenoalkane",
+        cond: "(CH<sub>3</sub>)<sub>3</sub>CBr",
+        rule: "Count C atoms attached to the C-Br carbon (highlighted amber)",
+        deg: 3,
+        why: "The amber carbon bonded to Br is attached to 3 methyl carbons, so 2-bromo-2-methylpropane is a tertiary (3°) halogenoalkane.",
+        svg: { bonds: [[130,80,220,80,1],[220,80,310,80,1],[220,80,220,26,1],[220,80,220,134,1,"#a23b1e"]], atoms: [[130,80,"CH3","c"],[220,80,"C","hi"],[310,80,"CH3","c"],[220,26,"CH3","c"],[220,134,"Br","fg"]], note: "Inspect the highlighted C bonded to -Br" }
+      },
+      {
+        name: "2-methylpropan-1-ol",
+        fam: "Alcohol (Branched)",
+        cond: "(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH",
+        rule: "Count C atoms attached to the C-OH carbon (highlighted amber)",
+        deg: 1,
+        why: "Even though the molecule is branched at C-2, the amber C-OH carbon (C-1) is bonded to only 1 other carbon, so 2-methylpropan-1-ol is a primary (1°) alcohol.",
+        svg: { bonds: [[85,98,165,98,1],[165,98,165,36,1],[165,98,255,98,1],[255,98,340,98,1,"#a23b1e"]], atoms: [[85,98,"CH3","c"],[165,98,"CH","c"],[165,36,"CH3","c"],[255,98,"CH2","hi"],[340,98,"OH","fg"]], note: "Inspect the highlighted C bonded to -OH" }
+      }
+    ];
+
+    let curCls = 0;
+    const clsAnswered = {};
+    const clsNavHost = byId("cls-nav");
+    CLS_ITEMS.forEach(function (it, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (idx === 0 ? " active" : "");
+      b.textContent = "#" + (idx + 1);
+      b.setAttribute("aria-label", "Compound " + (idx + 1) + ": " + it.name);
+      b.addEventListener("click", function () { curCls = idx; renderModeB(); });
+      clsNavHost.appendChild(b);
+    });
+
+    function updateClsScore() {
+      let right = 0;
+      Object.keys(clsAnswered).forEach(function (k) {
+        if (clsAnswered[k] === CLS_ITEMS[Number(k)].deg) right += 1;
+      });
+      byId("cls-score").textContent = "Score: " + right + " / " + CLS_ITEMS.length;
+    }
+
+    function renderModeB() {
+      const it = CLS_ITEMS[curCls];
+      Array.prototype.forEach.call(clsNavHost.children, function (b, i) {
+        b.classList.toggle("active", i === curCls);
+        b.setAttribute("aria-pressed", i === curCls ? "true" : "false");
+      });
+      byId("cls-name").textContent = it.name;
+      byId("cls-fam").textContent = it.fam;
+      byId("cls-cond").innerHTML = it.cond;
+      byId("cls-rule").textContent = it.rule;
+      byId("cls-svg").innerHTML = buildMolSvg(it.svg, 440, 165);
+      byId("cls-svg").setAttribute("aria-label", "Structural diagram of " + it.name);
+
+      const picked = clsAnswered[curCls];
+      const btns = document.querySelectorAll(".cls-btn");
+      btns.forEach(function (b) {
+        const d = Number(b.dataset.deg);
+        b.classList.remove("right", "wrong");
+        b.disabled = picked !== undefined;
+        if (picked !== undefined) {
+          if (d === it.deg) b.classList.add("right");
+          else if (d === picked) b.classList.add("wrong");
+        }
+      });
+
+      const fb = byId("cls-fb");
+      if (picked === undefined) {
+        fb.className = "cls-fb";
+        fb.innerHTML = "Select Primary (1&deg;), Secondary (2&deg;), or Tertiary (3&deg;) to check your classification.";
+      } else if (picked === it.deg) {
+        fb.className = "cls-fb right";
+        fb.innerHTML = "<strong>Correct.</strong> " + escHtml(it.why);
+      } else {
+        fb.className = "cls-fb wrong";
+        fb.innerHTML = "<strong>Check the rule:</strong> " + escHtml(it.why);
+      }
+      updateClsScore();
+    }
+
+    document.querySelectorAll(".cls-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (clsAnswered[curCls] !== undefined) return;
+        clsAnswered[curCls] = Number(b.dataset.deg);
+        renderModeB();
+      });
+    });
+
+    byId("cls-next").addEventListener("click", function () {
+      curCls = (curCls + 1) % CLS_ITEMS.length;
+      renderModeB();
+    });
+    byId("cls-reset").addEventListener("click", function () {
+      Object.keys(clsAnswered).forEach(function (k) { delete clsAnswered[k]; });
+      curCls = 0;
+      renderModeB();
+    });
+    renderModeB();
+
+    /* Mode switcher */
+    const tabA = byId("tab-mode-a"), tabB = byId("tab-mode-b");
+    const panA = byId("panel-mode-a"), panB = byId("panel-mode-b");
+    function setMode(mode) {
+      const isA = mode === "a";
+      tabA.classList.toggle("active", isA);
+      tabA.setAttribute("aria-selected", isA ? "true" : "false");
+      tabB.classList.toggle("active", !isA);
+      tabB.setAttribute("aria-selected", !isA ? "true" : "false");
+      panA.hidden = !isA;
+      panB.hidden = isA;
+    }
+    tabA.addEventListener("click", function () { setMode("a"); });
+    tabB.addEventListener("click", function () { setMode("b"); });
+    [tabA, tabB].forEach(function (tab, idx, tabs) {
+      tab.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          setMode(next === tabA ? "a" : "b");
+          next.focus();
+        }
+      });
+    });
+
+    /* Quick Check: 8 questions, balanced keys [1, 3, 0, 2, 0, 1, 3, 2] */
+    quickCheck(byId("qc-s5"), [
+      {
+        q: "How many structural isomers exist for the molecular formula C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>?",
+        o: [
+          "3",
+          "4",
+          "5",
+          "2"
+        ],
+        a: 1,
+        e: "A 3-carbon chain cannot branch, so only positional isomers exist: 1,1-dibromopropane, 1,2-dibromopropane, 1,3-dibromopropane, and 2,2-dibromopropane (4 isomers total)."
+      },
+      {
+        q: "Which pair of compounds are <strong>functional group isomers</strong> of each other?",
+        o: [
+          "butan-1-ol and butan-2-ol",
+          "pentane and 2,2-dimethylpropane",
+          "1-bromobutane and 2-bromo-2-methylpropane",
+          "butan-1-ol and ethoxyethane"
+        ],
+        a: 3,
+        e: "Both butan-1-ol (alcohol) and ethoxyethane (ether) have molecular formula C<sub>4</sub>H<sub>10</sub>O but contain different functional groups."
+      },
+      {
+        q: "How is <code>propan-2-amine</code>, <code>(CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub></code>, classified?",
+        o: [
+          "Primary (1°) amine",
+          "Secondary (2°) amine",
+          "Tertiary (3°) amine",
+          "Quaternary ammonium ion"
+        ],
+        a: 0,
+        e: "Amines are classified by the number of carbon atoms bonded directly to the nitrogen atom. In propan-2-amine, N is bonded to only 1 carbon (and 2 hydrogens), so it is a primary (1°) amine."
+      },
+      {
+        q: "What type of structural isomerism relates <code>butan-1-ol</code> and <code>2-methylpropan-2-ol</code>?",
+        o: [
+          "Functional group isomerism",
+          "Positional isomerism only",
+          "Branched-chain isomerism",
+          "They are not isomers because they have different boiling points"
+        ],
+        a: 2,
+        e: "Both are alcohols with formula C<sub>4</sub>H<sub>10</sub>O, but the longest carbon chain changes from 4 carbons (butane) to 3 carbons (methylpropane), so they are branched-chain isomers rather than simple position isomers."
+      },
+      {
+        q: "How many structural isomers exist for the alkane C<sub>6</sub>H<sub>14</sub>?",
+        o: [
+          "5",
+          "3",
+          "4",
+          "6"
+        ],
+        a: 0,
+        e: "C<sub>6</sub>H<sub>14</sub> has 5 structural isomers: hexane, 2-methylpentane, 3-methylpentane, 2,2-dimethylbutane, and 2,3-dimethylbutane."
+      },
+      {
+        q: "Which compound is a <strong>tertiary (3&deg;) halogenoalkane</strong>?",
+        o: [
+          "1-bromo-2-methylpropane",
+          "2-bromo-2-methylpropane",
+          "2-bromobutane",
+          "1-bromobutane"
+        ],
+        a: 1,
+        e: "In 2-bromo-2-methylpropane, (CH<sub>3</sub>)<sub>3</sub>CBr, the carbon atom bonded to bromine is attached to 3 methyl carbons, making it tertiary (3°)."
+      },
+      {
+        q: "Why did the existence of only <strong>3</strong> structural isomers of dibromobenzene (C<sub>6</sub>H<sub>4</sub>Br<sub>2</sub>) support the delocalised model of benzene?",
+        o: [
+          "Because benzene cannot undergo substitution at adjacent carbons due to steric hindrance.",
+          "Because bromine atoms can only bond to alternating carbons around a six-membered ring.",
+          "Because any six-carbon ring compound with two substituents always has exactly 3 isomers.",
+          "Because alternating single and double bonds would give two 1,2-isomers (4 total), not 3."
+        ],
+        a: 3,
+        e: "A Kekulé structure with localised C-C and C=C bonds predicts two different 1,2-isomers (4 total). Observing only 3 isomers (1,2-, 1,3-, and 1,4-) confirmed that all six ring bonds are equivalent."
+      },
+      {
+        q: "Which pair consists of a <strong>secondary (2&deg;) alcohol</strong> and a <strong>secondary (2&deg;) amine</strong>?",
+        o: [
+          "<code>propan-1-ol</code> and <code>propan-2-amine</code>",
+          "<code>2-methylpropan-2-ol</code> and <code>(CH<sub>3</sub>)<sub>3</sub>N</code>",
+          "<code>butan-2-ol</code> and <code>CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub></code>",
+          "<code>butan-2-ol</code> and <code>(CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub></code>"
+        ],
+        a: 2,
+        e: "In butan-2-ol, the C-OH carbon is bonded to 2 carbons (2° alcohol). In N-methylethanamine (CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub>), the N atom is bonded to 2 carbons (2° amine)."
+      }
+    ], { title: "S5 Quick Check · Structural Isomers & 1°/2°/3° Classes" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · The Ideal Gas Equation (PV = nRT) &amp; Experimental Molar Mass · Structure 1.5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s"><i>nRT</i></span>
+          <span class="n">S1.5.4</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 4 of 4</span> Structure 1.5.4 (Part 2) &amp; Lab Skills (Tool 1 / Inquiry 2) &middot; SL &amp; HL Core</p>
+          <h1>The Ideal Gas Equation (<i>PV</i> = <i>nRT</i>) &amp; Experimental Molar Mass</h1>
+          <p class="lead">The ideal gas equation connects pressure, volume, amount in moles, and Kelvin temperature in one compact formula. Finish Structure 1.5 by solving <i>PV</i> = <i>nRT</i> for all four variables in strict SI units, deriving molar mass <i>M</i> = <i>mRT</i>/(<i>PV</i>) and gas density, and diagnosing systematic errors in volatile-liquid molar mass labs.</p>
+          <nav class="toc" aria-label="Lesson steps">
+            <a href="#s4-step1">1. Anatomy of PV = nRT</a>
+            <a href="#s4-step2">2. Worked examples &amp; solver</a>
+            <a href="#s4-step3">3. Molar mass &amp; lab errors</a>
+            <a href="#s4-step4">4. Quick check (6 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="s4-step1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 &middot; S1.5.4</p>
+        <h2>Anatomy of <i>PV</i> = <i>nRT</i> &amp; Strict SI Unit Consistency</h2>
+        <p>The <strong>ideal gas equation</strong> and the gas constant <i>R</i> are both provided in the <strong>2025 IB Chemistry Data Booklet</strong> (Sections 1 and 2). The syllabus states clearly: <em>"Units of volume and pressure should be SI only."</em></p>
+
+        <div class="callout" style="margin-top:16px">
+          <p class="mono" style="font-size:22px;margin:4px 0 8px;text-align:center"><strong><i>PV</i> = <i>nRT</i></strong></p>
+          <div class="scroll-x">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Quantity</th>
+                  <th>Mandatory SI Unit</th>
+                  <th>Common Non-SI Trap &rarr; Fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong><i>P</i></strong></td>
+                  <td>Pressure</td>
+                  <td class="mono"><strong>Pa</strong> (pascals = N m<sup>&minus;2</sup>)</td>
+                  <td>Given in kPa? Multiply by <strong>10<sup>3</sup></strong> (1000).</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong><i>V</i></strong></td>
+                  <td>Volume</td>
+                  <td class="mono"><strong>m<sup>3</sup></strong> (cubic metres)</td>
+                  <td>Given in dm<sup>3</sup>? &times; <strong>10<sup>&minus;3</sup></strong>. Given in cm<sup>3</sup>? &times; <strong>10<sup>&minus;6</sup></strong>.</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong><i>n</i></strong></td>
+                  <td>Amount of gas</td>
+                  <td class="mono"><strong>mol</strong></td>
+                  <td>Given mass <i>m</i>? Keep <i>m</i> in <strong>grams (g), NOT kg</strong>, because <i>M</i> is in g mol<sup>&minus;1</sup> (<span class="mono"><i>n</i> = <i>m</i> / <i>M</i></span>).</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong><i>R</i></strong></td>
+                  <td>Gas constant</td>
+                  <td class="mono"><strong>8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong></td>
+                  <td>Given in IB Data Booklet &sect;2 (do not use 0.0821 L atm).</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong><i>T</i></strong></td>
+                  <td>Absolute temperature</td>
+                  <td class="mono"><strong>K</strong> (kelvin)</td>
+                  <td>Given in &deg;C? Add <strong>273</strong> (or 273.15).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin:10px 0 0"><strong>Why SI units work together:</strong> <span class="mono">Pa &times; m<sup>3</sup> = (N m<sup>&minus;2</sup>) &times; m<sup>3</sup> = N m = J</span>, which matches <span class="mono">mol &times; (J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>) &times; K = J</span> on the right-hand side.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="card">
+            <h3>All Four Rearrangements</h3>
+            <ul style="margin:8px 0 0 18px" class="mono">
+              <li>Volume: &nbsp;<strong><i>V</i> = <i>nRT</i> / <i>P</i></strong></li>
+              <li>Pressure: &nbsp;<strong><i>P</i> = <i>nRT</i> / <i>V</i></strong></li>
+              <li>Moles: &nbsp;<strong><i>n</i> = <i>PV</i> / (<i>RT</i>)</strong></li>
+              <li>Temperature: &nbsp;<strong><i>T</i> = <i>PV</i> / (<i>nR</i>)</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Mental-Check Insight (kPa &middot; dm<sup>3</sup> Only!)</h3>
+            <p>Notice that <span class="mono">1 kPa &times; 1 dm<sup>3</sup> = (10<sup>3</sup> Pa) &times; (10<sup>&minus;3</sup> m<sup>3</sup>) = 1 Pa m<sup>3</sup> = 1 J</span>. This ONLY works when <strong>both</strong> kPa and dm<sup>3</sup> are paired together (never kPa with cm<sup>3</sup>!). In IB written exams, <strong>always show the full SI conversion to Pa and m<sup>3</sup></strong> to secure method marks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="s4-step2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 &middot; Worked Examples &amp; Live Solver</p>
+        <h2>Three Core <i>PV</i> = <i>nRT</i> Worked Examples (Finding <i>V</i>, <i>P</i>, and <i>T</i>)</h2>
+
+        <div class="grid-3" style="margin-top:16px">
+          <div class="card">
+            <h3>Example 1: Find Volume</h3>
+            <p>Calculate the volume, in <strong>dm<sup>3</sup></strong>, occupied by <strong>0.781 mol</strong> of O<sub>2</sub> at <strong>220 kPa</strong> and <strong>21 &deg;C</strong>.</p>
+            <p class="mono" style="margin:8px 0 4px"><i>P</i> = 220 000 Pa; <i>T</i> = 21 + 273 = 294 K</p>
+            <p class="mono" style="margin:4px 0"><i>V</i> = (0.781 &times; 8.31 &times; 294) / 220 000</p>
+            <p class="mono" style="margin:4px 0"><i>V</i> = 0.00867 m<sup>3</sup> = <strong>8.67 dm<sup>3</sup></strong> (3 s.f.)</p>
+          </div>
+          <div class="card">
+            <h3>Example 2: Find Pressure</h3>
+            <p>Calculate the pressure, in <strong>kPa</strong>, when <strong>0.20 mol</strong> of gas occupies <strong>10.1 dm<sup>3</sup></strong> at <strong>25 &deg;C</strong>.</p>
+            <p class="mono" style="margin:8px 0 4px"><i>V</i> = 0.0101 m<sup>3</sup>; <i>T</i> = 25 + 273 = 298 K</p>
+            <p class="mono" style="margin:4px 0"><i>P</i> = (0.20 &times; 8.31 &times; 298) / 0.0101</p>
+            <p class="mono" style="margin:4px 0"><i>P</i> = 49 037 Pa = <strong>49 kPa</strong> (2 s.f.)</p>
+          </div>
+          <div class="card">
+            <h3>Example 3: Find Temperature</h3>
+            <p>Calculate the temperature, in <strong>&deg;C</strong>, if <strong>0.047 mol</strong> occupies <strong>1.2 dm<sup>3</sup></strong> at <strong>100 kPa</strong>.</p>
+            <p class="mono" style="margin:8px 0 4px"><i>P</i> = 100 000 Pa; <i>V</i> = 0.0012 m<sup>3</sup></p>
+            <p class="mono" style="margin:4px 0"><i>T</i> = (100 000 &times; 0.0012) / (0.047 &times; 8.31)</p>
+            <p class="mono" style="margin:4px 0"><i>T</i> = 307.2 K = 34.2 &deg;C &rarr; <strong>34 &deg;C</strong> (2 s.f.)</p>
+          </div>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="try-prompt"><strong>Interactive <i>PV</i> = <i>nRT</i> &amp; Molar Mass Calculator:</strong> Load any worked example or enter your own values with any units. The bench converts every input to strict SI (Pa, m<sup>3</sup>, K) automatically and displays the full substitution. (Example 4 previews Step 3&rsquo;s molar mass formula.)</div>
+
+          <div class="btn-row" id="ig-presets" role="group" aria-label="Load ideal gas worked examples">
+            <button class="btn active" type="button" data-pre="v" aria-pressed="true">Example 1 (Find V)</button>
+            <button class="btn" type="button" data-pre="p" aria-pressed="false">Example 2 (Find P)</button>
+            <button class="btn" type="button" data-pre="t" aria-pressed="false">Example 3 (Find T)</button>
+            <button class="btn" type="button" data-pre="m" aria-pressed="false">Example 4 (Find M &middot; Step 3 preview)</button>
+          </div>
+
+          <div class="grid-3 no-print" style="margin-top:14px">
+            <div class="card">
+              <label for="ig-solve" style="font-weight:700;display:block;margin-bottom:6px">Solve for:</label>
+              <select id="ig-solve" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <option value="V" selected>Volume (V)</option>
+                <option value="P">Pressure (P)</option>
+                <option value="T">Temperature (T)</option>
+                <option value="n">Moles (n)</option>
+                <option value="M">Molar Mass (M)</option>
+              </select>
+              <label for="ig-p" style="font-weight:600;display:block;margin:10px 0 4px">Pressure</label>
+              <div style="display:flex;gap:6px">
+                <input id="ig-p" type="number" step="any" value="220" style="flex:1;min-width:0;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <select id="ig-pu" aria-label="Pressure unit" style="padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                  <option value="kPa" selected>kPa</option>
+                  <option value="Pa">Pa</option>
+                </select>
+              </div>
+            </div>
+            <div class="card">
+              <label for="ig-v" style="font-weight:600;display:block;margin-bottom:4px">Volume</label>
+              <div style="display:flex;gap:6px">
+                <input id="ig-v" type="number" step="any" value="8.67" style="flex:1;min-width:0;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <select id="ig-vu" aria-label="Volume unit" style="padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                  <option value="dm3" selected>dm&sup3;</option>
+                  <option value="cm3">cm&sup3;</option>
+                  <option value="m3">m&sup3;</option>
+                </select>
+              </div>
+              <label for="ig-t" style="font-weight:600;display:block;margin:10px 0 4px">Temperature</label>
+              <div style="display:flex;gap:6px">
+                <input id="ig-t" type="number" step="any" value="21" style="flex:1;min-width:0;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <select id="ig-tu" aria-label="Temperature unit" style="padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                  <option value="C" selected>&deg;C</option>
+                  <option value="K">K</option>
+                </select>
+              </div>
+            </div>
+            <div class="card">
+              <label for="ig-n" style="font-weight:600;display:block;margin-bottom:4px">Amount <i>n</i> (mol)</label>
+              <input id="ig-n" type="number" step="any" value="0.781" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+              <label for="ig-mass" style="font-weight:600;display:block;margin:10px 0 4px">Mass <i>m</i> (g, for Molar Mass <i>M</i>)</label>
+              <input id="ig-mass" type="number" step="any" value="6.39" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+            </div>
+          </div>
+
+          <div class="ro-grid" id="ig-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="s4-step3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 &middot; Lab Skills (Tool 1 &amp; Inquiry 2)</p>
+        <h2>Determining Molar Mass (<i>M</i>) &amp; Gas Density from Experimental Data</h2>
+        <p>The 2025 IB Chemistry Guide links S1.5.4 directly to experimental lab work: <em>"How can the ideal gas law be used to calculate the molar mass of a gas from experimental data?"</em></p>
+        <p>Substituting <span class="mono"><i>n</i> = <i>m</i> / <i>M</i></span> into <span class="mono"><i>PV</i> = <i>nRT</i></span> gives <span class="mono"><i>PV</i> = (<i>m</i> / <i>M</i>)<i>RT</i></span>. Rearranging gives two useful forms:</p>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card">
+            <h3>Molar Mass Equation</h3>
+            <p class="mono" style="font-size:18px;margin:8px 0"><strong><i>M</i> = <i>mRT</i> / (<i>PV</i>)</strong></p>
+            <p class="muted">Measure mass <i>m</i> in <strong>grams (g, NOT kg!)</strong>, volume <i>V</i> (m<sup>3</sup>), pressure <i>P</i> (Pa), and temperature <i>T</i> (K) to obtain <i>M</i> directly in <strong>g mol<sup>&minus;1</sup></strong>.</p>
+          </div>
+          <div class="card">
+            <h3>Gas Density Equation</h3>
+            <p class="mono" style="font-size:18px;margin:8px 0"><strong>&rho; = <i>m</i> / <i>V</i> = <i>PM</i> / (<i>RT</i>)</strong></p>
+            <p class="muted">At fixed <i>T</i> and <i>P</i>, denser gases have higher molar mass (<i>M</i>). With <i>M</i> in g mol<sup>&minus;1</sup> and <i>V</i> in m<sup>3</sup>, &rho; is in g m<sup>&minus;3</sup> (divide by 1000 for g dm<sup>&minus;3</sup>).</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Worked Example 4: Molar Mass of an Unknown Gas</h3>
+          <p>A flask of volume <strong>1000 cm<sup>3</sup></strong> contains <strong>6.39 g</strong> of a gas at <strong>300 kPa</strong> and <strong>23 &deg;C</strong>. Calculate the molar mass of the gas.</p>
+          <p class="mono" style="margin:8px 0 4px"><strong>Step 1 (SI units):</strong> <i>P</i> = 300 000 Pa; &nbsp;<i>V</i> = 1000 &times; 10<sup>&minus;6</sup> = 0.00100 m<sup>3</sup>; &nbsp;<i>T</i> = 23 + 273 = 296 K</p>
+          <p class="mono" style="margin:4px 0"><strong>Step 2 (Find <i>n</i>, keep full calculator precision):</strong> <i>n</i> = (300 000 &times; 0.00100) / (8.31 &times; 296) = <strong>0.12196 mol</strong></p>
+          <p class="mono" style="margin:4px 0"><strong>Step 3 (Find <i>M</i>):</strong> <i>M</i> = <i>m</i> / <i>n</i> = 6.39 g / 0.12196 mol = <strong>52.4 g mol<sup>&minus;1</sup></strong> (3 s.f.)</p>
+          <p class="muted" style="margin:8px 0 0"><strong>Examiner Rounding Warning:</strong> Never round intermediate steps! If you prematurely round <i>n</i> to 0.12 mol before dividing, you get 6.39 / 0.12 = 53 g mol<sup>&minus;1</sup> (an avoidable rounding drift of nearly 1 g mol<sup>&minus;1</sup>). Keep full precision on your calculator and round only at the final line.</p>
+        </div>
+
+        <div class="callout" style="margin-top:18px">
+          <strong>How the Volatile-Liquid Gas Syringe Lab Works (3 Quick Steps):</strong>
+          <ul style="margin:6px 0 0 18px">
+            <li><strong>1. Heat above the boiling point:</strong> Place a clean, empty gas syringe inside a steam jacket or oven (e.g. 100 &deg;C) well above the boiling point of the <strong>volatile liquid</strong> (a liquid that evaporates easily, such as hexane or propanone).</li>
+            <li><strong>2. Inject &amp; weigh by difference:</strong> Weigh a small hypodermic syringe containing the liquid, inject a drop through the rubber seal (septum) into the hot gas syringe, and re-weigh the hypodermic syringe to find the exact injected mass <strong><i>m</i></strong> (in g).</li>
+            <li><strong>3. Record <i>V</i>, <i>T</i>, and <i>P</i>:</strong> The liquid instantly vaporises and pushes out the plunger. Read the gas volume <strong><i>V</i></strong>, oven temperature <strong><i>T</i></strong>, and room atmospheric pressure <strong><i>P</i></strong>, then calculate <span class="mono"><i>M</i> = <i>mRT</i>/(<i>PV</i>)</span>.</li>
+          </ul>
+        </div>
+
+        <div class="bench" style="margin-top:18px">
+          <div class="try-prompt"><strong>Lab Apparatus &amp; Systematic Error Simulator:</strong> Click any experimental error below to see how it shifts the measured quantities (<i>m</i>, <i>V</i>, <i>T</i>, <i>P</i>) and whether your calculated molar mass <span class="mono"><i>M</i> = <i>mRT</i> / (<i>PV</i>)</span> turns out <strong>too high</strong> or <strong>too low</strong>.</div>
+
+          <div class="scroll-x">
+            <svg viewBox="0 0 720 195" style="width:100%;min-width:560px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Heated gas syringe apparatus for determining the molar mass of a volatile liquid">
+              <rect x="92" y="28" width="298" height="126" rx="10" fill="#fff4d6" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="241" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Steam Jacket / Oven (T &gt; boiling point, e.g. 100 &deg;C)</text>
+              <rect x="128" y="72" width="194" height="46" rx="4" fill="#ffffff" stroke="#1F5A96" stroke-width="2.2"/>
+              <rect x="282" y="74" width="16" height="42" fill="#64748b"/>
+              <line x1="298" y1="95" x2="372" y2="95" stroke="#64748b" stroke-width="5"/>
+              <line x1="372" y1="80" x2="372" y2="110" stroke="#64748b" stroke-width="4"/>
+              <rect x="112" y="86" width="16" height="18" rx="3" fill="#A23B1E"/>
+              <line x1="48" y1="95" x2="112" y2="95" stroke="#1B2430" stroke-width="2.5"/>
+              <text x="84" y="76" text-anchor="end" font-size="11" font-weight="700" fill="#A23B1E">Inject</text>
+              <text x="84" y="89" text-anchor="end" font-size="11" font-weight="700" fill="#A23B1E">mass m</text>
+              <circle cx="154" cy="88" r="3.5" fill="#1F5A96"/><circle cx="180" cy="102" r="3.5" fill="#1F5A96"/><circle cx="206" cy="86" r="3.5" fill="#1F5A96"/>
+              <circle cx="232" cy="104" r="3.5" fill="#1F5A96"/><circle cx="256" cy="90" r="3.5" fill="#1F5A96"/><circle cx="270" cy="103" r="3.5" fill="#1F5A96"/>
+              <text x="225" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F5A96">Graduated Gas Syringe (read V)</text>
+
+              <rect x="415" y="34" width="280" height="120" rx="10" fill="#ffffff" stroke="#1F5A96" stroke-width="1.8"/>
+              <text x="555" y="60" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F5A96">How Measurements Enter M</text>
+              <text x="555" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1B2430">M = (m &times; R &times; T) / (P &times; V)</text>
+              <text x="555" y="114" text-anchor="middle" font-size="11.5" fill="#2E6B3F">m or T too high &rarr; M too HIGH</text>
+              <text x="555" y="134" text-anchor="middle" font-size="11.5" fill="#A23B1E">V too low (or P too low) &rarr; M too HIGH</text>
+            </svg>
+          </div>
+
+          <div class="btn-row" id="err-btns" style="margin-top:14px" role="group" aria-label="Inspect systematic experimental errors">
+            <button class="btn active" type="button" data-e="0" aria-pressed="true">Liquid did not fully vaporise</button>
+            <button class="btn" type="button" data-e="1" aria-pressed="false">Vapour leaked past plunger</button>
+            <button class="btn" type="button" data-e="2" aria-pressed="false">Air trapped in syringe before injection</button>
+            <button class="btn" type="button" data-e="3" aria-pressed="false">Oven temperature recorded too low</button>
+            <button class="btn" type="button" data-e="4" aria-pressed="false">Non-ideal vapour (IMFs near b.p.)</button>
+          </div>
+          <div class="ro-grid" id="err-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="s4-step4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 &middot; Self-Check</p>
+        <h2>Quick Check: Ideal Gas Equation &amp; Experimental Molar Mass</h2>
+        <div id="qc-s4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="Lesson navigation" data-foot></nav>
+      <p class="site-credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-ideal-gas-equation-and-molar-mass.html");
+
+    function fmtNum(val, sig) {
+      if (!Number.isFinite(val)) return "overflow";
+      const a = Math.abs(val);
+      if (a === 0) return "0";
+      if (a >= 0.01 && a < 10000) return Number(val.toPrecision(sig || 3)).toString();
+      const parts = val.toExponential((sig || 3) - 1).split("e");
+      const exp = parseInt(parts[1], 10);
+      const signExp = exp < 0 ? "&minus;" + Math.abs(exp) : String(exp);
+      return parts[0] + " &times; 10<sup>" + signExp + "</sup>";
+    }
+
+    /* 1. Interactive PV = nRT & Molar Mass Calculator */
+    (function () {
+      const solveEl = byId("ig-solve");
+      const pEl = byId("ig-p"), puEl = byId("ig-pu");
+      const vEl = byId("ig-v"), vuEl = byId("ig-vu");
+      const tEl = byId("ig-t"), tuEl = byId("ig-tu");
+      const nEl = byId("ig-n"), mEl = byId("ig-mass");
+      const out = byId("ig-out");
+      const preBtns = Array.prototype.slice.call(document.querySelectorAll("#ig-presets button"));
+      const R = 8.31;
+
+      const PRESETS = {
+        v: { solve: "V", p: 220, pu: "kPa", v: 8.67, vu: "dm3", t: 21, tu: "C", n: 0.781, m: 25.0 },
+        p: { solve: "P", p: 49,  pu: "kPa", v: 10.1, vu: "dm3", t: 25, tu: "C", n: 0.20,  m: 6.40 },
+        t: { solve: "T", p: 100, pu: "kPa", v: 1.2,  vu: "dm3", t: 34.2, tu: "C", n: 0.047, m: 1.50 },
+        m: { solve: "M", p: 300, pu: "kPa", v: 1000, vu: "cm3", t: 23, tu: "C", n: 0.122, m: 6.39 }
+      };
+
+      function clearPresets() {
+        preBtns.forEach(function (x) {
+          x.classList.remove("active");
+          x.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      function calc() {
+        const target = solveEl.value;
+        pEl.disabled = target === "P";
+        puEl.disabled = target === "P";
+        vEl.disabled = target === "V";
+        vuEl.disabled = target === "V";
+        tEl.disabled = target === "T";
+        tuEl.disabled = target === "T";
+        nEl.disabled = (target === "n" || target === "M");
+        mEl.disabled = target !== "M";
+
+        const P = parseFloat(pEl.value) * (puEl.value === "kPa" ? 1000 : 1);
+        const V = parseFloat(vEl.value) * (vuEl.value === "cm3" ? 1e-6 : (vuEl.value === "dm3" ? 1e-3 : 1));
+        const T = parseFloat(tEl.value) + (tuEl.value === "C" ? 273 : 0);
+        const n = parseFloat(nEl.value);
+        const m = parseFloat(mEl.value);
+
+        let siLine = "", formula = "", ans = "";
+        if (target === "V") {
+          if (!Number.isFinite(P) || !Number.isFinite(T) || !Number.isFinite(n) || P <= 0 || T <= 0 || n <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Enter positive P, T (&gt; &minus;273 &deg;C), and n.</span></div>';
+            return;
+          }
+          const resV = (n * R * T) / P;
+          if (!Number.isFinite(resV)) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          vEl.value = Number((vuEl.value === "cm3" ? resV * 1e6 : (vuEl.value === "dm3" ? resV * 1e3 : resV)).toPrecision(3));
+          siLine = "P = " + fmtNum(P, 4) + " Pa &middot; T = " + T.toFixed(1) + " K &middot; n = " + fmtNum(n, 4) + " mol";
+          formula = "<i>V</i> = <i>nRT</i> / <i>P</i> = (" + fmtNum(n, 4) + " &times; 8.31 &times; " + T.toFixed(1) + ") / " + fmtNum(P, 4);
+          ans = "<strong>" + fmtNum(resV, 3) + " m&sup3;</strong> = <strong>" + fmtNum(resV * 1000, 3) + " dm&sup3;</strong>";
+        } else if (target === "P") {
+          if (!Number.isFinite(V) || !Number.isFinite(T) || !Number.isFinite(n) || V <= 0 || T <= 0 || n <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Enter positive V, T (&gt; &minus;273 &deg;C), and n.</span></div>';
+            return;
+          }
+          const resP = (n * R * T) / V;
+          if (!Number.isFinite(resP)) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          pEl.value = Number((puEl.value === "kPa" ? resP / 1000 : resP).toPrecision(3));
+          siLine = "V = " + fmtNum(V, 3) + " m&sup3; &middot; T = " + T.toFixed(1) + " K &middot; n = " + fmtNum(n, 4) + " mol";
+          formula = "<i>P</i> = <i>nRT</i> / <i>V</i> = (" + fmtNum(n, 4) + " &times; 8.31 &times; " + T.toFixed(1) + ") / " + fmtNum(V, 3);
+          ans = "<strong>" + fmtNum(resP, 4) + " Pa</strong> = <strong>" + fmtNum(resP / 1000, 3) + " kPa</strong>";
+        } else if (target === "T") {
+          if (!Number.isFinite(P) || !Number.isFinite(V) || !Number.isFinite(n) || P <= 0 || V <= 0 || n <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Enter positive P, V, and n.</span></div>';
+            return;
+          }
+          const resT = (P * V) / (n * R);
+          if (!Number.isFinite(resT)) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          tEl.value = Number((tuEl.value === "C" ? resT - 273 : resT).toFixed(1));
+          siLine = "P = " + fmtNum(P, 4) + " Pa &middot; V = " + fmtNum(V, 3) + " m&sup3; &middot; n = " + fmtNum(n, 4) + " mol";
+          formula = "<i>T</i> = <i>PV</i> / (<i>nR</i>) = (" + fmtNum(P, 4) + " &times; " + fmtNum(V, 3) + ") / (" + fmtNum(n, 4) + " &times; 8.31)";
+          ans = "<strong>" + fmtNum(resT, 4) + " K</strong> = <strong>" + (resT - 273).toFixed(1) + " &deg;C</strong>";
+        } else if (target === "n") {
+          if (!Number.isFinite(P) || !Number.isFinite(V) || !Number.isFinite(T) || P <= 0 || V <= 0 || T <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Enter positive P, V, and T (&gt; &minus;273 &deg;C).</span></div>';
+            return;
+          }
+          const resN = (P * V) / (R * T);
+          if (!Number.isFinite(resN)) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          nEl.value = Number(resN.toPrecision(3));
+          siLine = "P = " + fmtNum(P, 4) + " Pa &middot; V = " + fmtNum(V, 3) + " m&sup3; &middot; T = " + T.toFixed(1) + " K";
+          formula = "<i>n</i> = <i>PV</i> / (<i>RT</i>) = (" + fmtNum(P, 4) + " &times; " + fmtNum(V, 3) + ") / (8.31 &times; " + T.toFixed(1) + ")";
+          ans = "<strong>" + fmtNum(resN, 3) + " mol</strong>";
+        } else {
+          if (!Number.isFinite(P) || !Number.isFinite(V) || !Number.isFinite(T) || !Number.isFinite(m) || P <= 0 || V <= 0 || T <= 0 || m <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Enter positive P, V, T (&gt; &minus;273 &deg;C), and mass m (in g).</span></div>';
+            return;
+          }
+          const resN = (P * V) / (R * T);
+          const resM = (m * R * T) / (P * V);
+          if (!Number.isFinite(resN) || !Number.isFinite(resM)) {
+            out.innerHTML = '<div class="ro"><span class="k">Check inputs</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          nEl.value = Number(resN.toPrecision(3));
+          siLine = "P = " + fmtNum(P, 4) + " Pa &middot; V = " + fmtNum(V, 3) + " m&sup3; &middot; T = " + T.toFixed(1) + " K &middot; n = " + fmtNum(resN, 4) + " mol";
+          formula = "<i>M</i> = <i>mRT</i> / (<i>PV</i>) = (" + fmtNum(m, 4) + " &times; 8.31 &times; " + T.toFixed(1) + ") / (" + fmtNum(P, 4) + " &times; " + fmtNum(V, 3) + ")";
+          ans = "<strong>" + fmtNum(resM, 3) + " g mol<sup>&minus;1</sup></strong>";
+        }
+
+        out.innerHTML =
+          '<div class="ro"><span class="k">Converted SI Inputs</span><span class="v mono">' + siLine + '</span></div>' +
+          '<div class="ro"><span class="k">Substitution (R = 8.31)</span><span class="v mono">' + formula + '</span></div>' +
+          '<div class="ro"><span class="k">Calculated Answer</span><span class="v">' + ans + '</span></div>';
+      }
+
+      preBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          preBtns.forEach(function (x) {
+            const act = x === b;
+            x.classList.toggle("active", act);
+            x.setAttribute("aria-pressed", act ? "true" : "false");
+          });
+          const p = PRESETS[b.dataset.pre];
+          solveEl.value = p.solve;
+          pEl.value = p.p; puEl.value = p.pu;
+          vEl.value = p.v; vuEl.value = p.vu;
+          tEl.value = p.t; tuEl.value = p.tu;
+          nEl.value = p.n; mEl.value = p.m;
+          calc();
+        });
+      });
+
+      [solveEl, pEl, puEl, vEl, vuEl, tEl, tuEl, nEl, mEl].forEach(function (el) {
+        el.addEventListener("input", function () { clearPresets(); calc(); });
+        el.addEventListener("change", function () { clearPresets(); calc(); });
+      });
+      calc();
+    })();
+
+    /* 2. Lab Error Simulator (5 errors including both TOO HIGH and TOO LOW) */
+    (function () {
+      const out = byId("err-out");
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#err-btns button"));
+      const ERRORS = [
+        {
+          shift: "Measured vapour volume <i>V</i> is <strong>smaller</strong> than expected for mass <i>m</i>.",
+          effect: "Calculated <i>M</i> is <strong>TOO HIGH</strong>.",
+          why: "Since <i>M</i> = <i>mRT</i> / (<i>PV</i>), dividing by a smaller measured <i>V</i> makes the calculated molar mass artificially larger."
+        },
+        {
+          shift: "Gas escapes so measured volume <i>V</i> is <strong>too small</strong> for the recorded mass <i>m</i>.",
+          effect: "Calculated <i>M</i> is <strong>TOO HIGH</strong>.",
+          why: "The syringe reads a lower volume <i>V</i> while you still divide into the full injected mass <i>m</i>, inflating <i>M</i>."
+        },
+        {
+          shift: "Extra air pushes the plunger further out, so measured <i>V</i> is <strong>too large</strong>.",
+          effect: "Calculated <i>M</i> is <strong>TOO LOW</strong>.",
+          why: "Dividing by an artificially large volume <i>V</i> in <i>M</i> = <i>mRT</i> / (<i>PV</i>) gives a calculated molar mass lower than the true value."
+        },
+        {
+          shift: "Recorded temperature <i>T</i> (numerator) is <strong>smaller</strong> than the actual vapour temperature.",
+          effect: "Calculated <i>M</i> is <strong>TOO LOW</strong>.",
+          why: "Because <i>T</i> sits in the numerator of <i>M</i> = <i>mRT</i> / (<i>PV</i>), substituting a smaller <i>T</i> reduces the calculated molar mass."
+        },
+        {
+          shift: "Intermolecular attractions just above the boiling point pull molecules closer, making actual <i>V</i> <strong>smaller than ideal</strong>.",
+          effect: "Calculated <i>M</i> is <strong>TOO HIGH</strong>.",
+          why: "Near its boiling point, a volatile organic vapour behaves non-ideally (<i>PV</i>/<i>nRT</i> &lt; 1). Smaller observed <i>V</i> inflates calculated <i>M</i>."
+        }
+      ];
+
+      function render(i) {
+        btns.forEach(function (b, idx) {
+          const act = idx === i;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        const e = ERRORS[i];
+        out.innerHTML =
+          '<div class="ro"><span class="k">Measurement Shift</span><span class="v">' + e.shift + '</span></div>' +
+          '<div class="ro"><span class="k">Impact on Calculated M</span><span class="v">' + e.effect + '</span></div>' +
+          '<div class="ro"><span class="k">Equation Reasoning</span><span class="v">' + e.why + '</span></div>';
+      }
+
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () { render(i); });
+      });
+      render(0);
+    })();
+
+    /* 3. Quick Check (6 Qs, fresh transfer numbers identical under +273 & +273.15! keys: 2, 0, 3, 1, 2, 3 -> counts {0:1, 1:1, 2:2, 3:2}) */
+    quickCheck(byId("qc-s4"), [
+      {
+        q: "Calculate the volume, in dm<sup>3</sup> (to 3 s.f.), occupied by 0.500 mol of CO<sub>2</sub>(g) at 250 kPa and 27 &deg;C. (<i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>)",
+        o: [
+          "0.449 dm<sup>3</sup>",
+          "0.00499 dm<sup>3</sup>",
+          "4.99 dm<sup>3</sup>",
+          "49.9 dm<sup>3</sup>"
+        ],
+        a: 2,
+        e: "<i>P</i> = 250 000 Pa, <i>T</i> = 300 K. <i>V</i> = (0.500 &times; 8.31 &times; 300) / 250 000 = 0.004986 m<sup>3</sup> = <strong>4.99 dm<sup>3</sup></strong>."
+      },
+      {
+        q: "Calculate the pressure, in kPa (to 3 s.f.), exerted by 0.300 mol of an ideal gas in a 4.00 dm<sup>3</sup> vessel at 27 &deg;C.",
+        o: [
+          "187 kPa",
+          "16.8 kPa",
+          "1870 kPa",
+          "0.187 kPa"
+        ],
+        a: 0,
+        e: "<i>V</i> = 0.00400 m<sup>3</sup>, <i>T</i> = 300 K. <i>P</i> = (0.300 &times; 8.31 &times; 300) / 0.00400 = 186 975 Pa = <strong>187 kPa</strong>."
+      },
+      {
+        q: "What is the temperature, in &deg;C (to 3 s.f.), of 0.0500 mol of an ideal gas occupying 1.50 dm<sup>3</sup> at 110 kPa?",
+        o: [
+          "397 &deg;C",
+          "670 &deg;C",
+          "&minus;149 &deg;C",
+          "124 &deg;C"
+        ],
+        a: 3,
+        e: "<i>P</i> = 110 000 Pa, <i>V</i> = 0.00150 m<sup>3</sup>. <i>T</i> = (110 000 &times; 0.00150) / (0.0500 &times; 8.31) = 397.1 K. Subtracting 273 gives <strong>124 &deg;C</strong>."
+      },
+      {
+        q: "A 500 cm<sup>3</sup> flask contains 2.25 g of an unknown gas at 200 kPa and 27 &deg;C. Keeping full intermediate precision, what is the molar mass of the gas (to 3 s.f.)?",
+        o: [
+          "0.0561 g mol<sup>&minus;1</sup>",
+          "56.1 g mol<sup>&minus;1</sup>",
+          "28.0 g mol<sup>&minus;1</sup>",
+          "112 g mol<sup>&minus;1</sup>"
+        ],
+        a: 1,
+        e: "<i>V</i> = 0.000500 m<sup>3</sup>, <i>P</i> = 200 000 Pa, <i>T</i> = 300 K. <i>n</i> = (200 000 &times; 0.000500) / (8.31 &times; 300) = 0.04011 mol. <i>M</i> = 2.25 / 0.04011 = <strong>56.1 g mol<sup>&minus;1</sup></strong>."
+      },
+      {
+        q: "In a heated gas-syringe experiment to find the molar mass of a volatile liquid using <i>M</i> = <i>mRT</i> / (<i>PV</i>), some of the injected liquid fails to vaporise completely. How does this affect the calculated molar mass?",
+        o: [
+          "Calculated <i>M</i> is too low because the measured volume <i>V</i> is too large.",
+          "Calculated <i>M</i> is too low because the recorded oven temperature <i>T</i> drops.",
+          "Calculated <i>M</i> is too high because the measured volume <i>V</i> is too small.",
+          "Calculated <i>M</i> is unaffected because unvaporised mass cancels out."
+        ],
+        a: 2,
+        e: "Incomplete vaporisation means fewer moles enter the gas phase, producing a smaller measured volume <i>V</i>. Dividing by a smaller <i>V</i> in <i>M</i> = <i>mRT</i>/(<i>PV</i>) gives an artificially HIGH molar mass."
+      },
+      {
+        q: "Which expression correctly gives the density (&rho; = <i>m</i>/<i>V</i>) of an ideal gas of molar mass <i>M</i> at pressure <i>P</i> and Kelvin temperature <i>T</i>?",
+        o: [
+          "&rho; = <i>RT</i> / (<i>PM</i>)",
+          "&rho; = <i>PRM</i> / <i>T</i>",
+          "&rho; = <i>PV</i> / (<i>nRT</i>)",
+          "&rho; = <i>PM</i> / (<i>RT</i>)"
+        ],
+        a: 3,
+        e: "Starting from <i>PV</i> = (<i>m</i>/<i>M</i>)<i>RT</i>, rearrange to <i>m</i>/<i>V</i> = <i>PM</i>/(<i>RT</i>). Thus at constant <i>T</i> and <i>P</i>, gas density is directly proportional to molar mass <i>M</i>."
+      }
+    ], { title: "Lesson S4 Quick Check (6 Questions)" });
+  </script>
+</body>
+</html>

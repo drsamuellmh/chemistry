@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S3 · Combined Gas Law &amp; SI Unit Conversions · Structure 1.5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S3</span>
+          <span class="s"><i>P</i><sub>1</sub><i>V</i><sub>1</sub></span>
+          <span class="n">S1.5.4</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 3 of 4</span> Structure 1.5.4 (Part 1) &middot; SL &amp; HL Core</p>
+          <h1>Combined Gas Law &amp; SI Unit Conversions</h1>
+          <p class="lead">When a fixed amount of gas changes from one set of conditions to another, you do not even need to know the number of moles. Derive the <strong>combined gas law</strong>, eliminate the #1 exam mistake (converting between Pa, kPa, cm<sup>3</sup>, dm<sup>3</sup>, m<sup>3</sup>, and K), and practise full worked examples with an interactive solver.</p>
+          <nav class="toc" aria-label="Lesson steps">
+            <a href="#s3-step1">1. Deriving combined law</a>
+            <a href="#s3-step2">2. SI unit conversion lab</a>
+            <a href="#s3-step3">3. Worked examples &amp; solver</a>
+            <a href="#s3-step4">4. Quick check (6 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="s3-step1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 4 &middot; S1.5.4</p>
+        <h2>Combining the Three Relationships into One Equation</h2>
+        <p>In Lesson S2 you saw three proportionalities for a fixed mass (fixed moles, <i>n</i>) of an ideal gas:</p>
+        <div class="grid-3" style="margin-top:14px">
+          <div class="card">
+            <h3>Constant <i>T</i> &amp; <i>n</i></h3>
+            <p class="mono" style="font-size:17px;margin:6px 0"><i>PV</i> = constant</p>
+            <p class="muted">Pressure &times; Volume stays fixed.</p>
+          </div>
+          <div class="card">
+            <h3>Constant <i>P</i> &amp; <i>n</i></h3>
+            <p class="mono" style="font-size:17px;margin:6px 0"><i>V</i> / <i>T</i> = constant</p>
+            <p class="muted">Volume / Kelvin temp stays fixed.</p>
+          </div>
+          <div class="card">
+            <h3>Constant <i>V</i> &amp; <i>n</i></h3>
+            <p class="mono" style="font-size:17px;margin:6px 0"><i>P</i> / <i>T</i> = constant</p>
+            <p class="muted">Pressure / Kelvin temp stays fixed.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:18px">
+          <strong>Constructing the Combined Gas Law &amp; Ideal Gas Equation:</strong>
+          <p style="margin:6px 0">Combining all three relationships gives <span class="mono"><strong><i>PV</i> / <i>T</i> = a constant</strong></span> (or <span class="mono"><i>PV</i> = constant &times; <i>T</i></span>). That constant is made from two parts: the number of moles (<span class="mono"><i>n</i></span>) and the universal gas constant (<span class="mono"><i>R</i></span>), giving <span class="mono"><strong><i>PV</i> = <i>nRT</i></strong></span>.</p>
+          <p style="margin:6px 0 0">For a <strong>fixed amount of gas</strong>, both <span class="mono"><i>n</i></span> and <span class="mono"><i>R</i></span> stay constant, so <span class="mono"><i>PV</i> / <i>T</i></span> at the initial conditions (state 1) equals <span class="mono"><i>PV</i> / <i>T</i></span> at the final conditions (state 2):</p>
+          <p class="mono" style="font-size:20px;margin:10px 0 4px;text-align:center"><strong><i>P</i><sub>1</sub><i>V</i><sub>1</sub> / <i>T</i><sub>1</sub> = <i>P</i><sub>2</sub><i>V</i><sub>2</sub> / <i>T</i><sub>2</sub></strong></p>
+          <p class="muted" style="text-align:center;margin:0">Given in Section 1 of the 2025 IB Chemistry Data Booklet. If any variable (<i>P</i>, <i>V</i>, or <i>T</i>) stays constant, simply cancel it from both sides.</p>
+        </div>
+
+        <div class="scroll-x" style="margin-top:18px">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>If This Variable Is Constant</th>
+                <th>Cancel It Out</th>
+                <th>Simplified Formula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Temperature (<i>T</i><sub>1</sub> = <i>T</i><sub>2</sub>)</strong></td>
+                <td class="mono">Cancel <i>T</i></td>
+                <td class="mono"><i>P</i><sub>1</sub><i>V</i><sub>1</sub> = <i>P</i><sub>2</sub><i>V</i><sub>2</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Pressure (<i>P</i><sub>1</sub> = <i>P</i><sub>2</sub>)</strong></td>
+                <td class="mono">Cancel <i>P</i></td>
+                <td class="mono"><i>V</i><sub>1</sub> / <i>T</i><sub>1</sub> = <i>V</i><sub>2</sub> / <i>T</i><sub>2</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Volume (<i>V</i><sub>1</sub> = <i>V</i><sub>2</sub>)</strong></td>
+                <td class="mono">Cancel <i>V</i></td>
+                <td class="mono"><i>P</i><sub>1</sub> / <i>T</i><sub>1</sub> = <i>P</i><sub>2</sub> / <i>T</i><sub>2</sub></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="s3-step2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 4 &middot; SI Unit Mastery (Examiner Tip)</p>
+        <h2>Mastering SI Units: Why 1 m<sup>3</sup> = 10<sup>6</sup> cm<sup>3</sup> &amp; Why <i>T</i> Must Be Kelvin</h2>
+        <p>More marks are lost on gas calculations from <strong>wrong unit conversions</strong> (especially <span class="mono">cm<sup>3</sup> &rarr; m<sup>3</sup></span> and forgetting to convert <span class="mono">&deg;C &rarr; K</span>) than from algebra. Think physically about what 1 cubic metre actually is: a cube with sides <strong>1 m = 100 cm = 10 dm</strong> long. Its volume is <span class="mono">100 cm &times; 100 cm &times; 100 cm = 1 000 000 cm<sup>3</sup> = 10<sup>6</sup> cm<sup>3</sup></span>, and <span class="mono">10 dm &times; 10 dm &times; 10 dm = 1000 dm<sup>3</sup> = 10<sup>3</sup> dm<sup>3</sup></span>.</p>
+
+        <div class="bench" style="margin-top:18px">
+          <div class="try-prompt"><strong>Interactive SI Unit Converter &amp; 1 m<sup>3</sup> Cube Visualiser:</strong> Enter any pressure, volume, or temperature below and choose its unit to see the exact SI conversion step and whether it can be used directly in the combined gas law vs <span class="mono"><i>PV</i> = <i>nRT</i></span>.</div>
+
+          <div class="scroll-x">
+            <svg viewBox="0 0 720 190" style="width:100%;min-width:560px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="1 cubic metre cube showing 100 cm by 100 cm by 100 cm equals 10 to the 6 cubic centimetres">
+              <polygon points="85,55 175,55 175,145 85,145" fill="#eaf2fb" stroke="#1F5A96" stroke-width="2.2"/>
+              <polygon points="85,55 120,28 210,28 175,55" fill="#d4e6f8" stroke="#1F5A96" stroke-width="2.2"/>
+              <polygon points="175,55 210,28 210,118 175,145" fill="#c1dcf5" stroke="#1F5A96" stroke-width="2.2"/>
+              <text x="130" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1F5A96">1 m&sup3;</text>
+              <text x="130" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">1 m = 10 dm = 100 cm</text>
+              <text x="52" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B2430">100 cm</text>
+              <text x="228" y="80" text-anchor="start" font-size="11.5" font-weight="700" fill="#1B2430">100 cm</text>
+
+              <rect x="305" y="22" width="390" height="44" rx="8" fill="#ffffff" stroke="#1F5A96" stroke-width="1.6"/>
+              <text x="320" y="40" font-size="12.5" font-weight="700" fill="#1F5A96">Volume (SI: m&sup3;)</text>
+              <text x="320" y="57" font-size="11.5" fill="#1B2430">cm&sup3; &rarr; m&sup3;: &divide; 10&#8310; (&times; 10&#8315;&#8310;)  |  dm&sup3; &rarr; m&sup3;: &divide; 10&sup3; (&times; 10&#8315;&sup3;)</text>
+
+              <rect x="305" y="74" width="390" height="44" rx="8" fill="#ffffff" stroke="#2E6B3F" stroke-width="1.6"/>
+              <text x="320" y="92" font-size="12.5" font-weight="700" fill="#2E6B3F">Pressure (SI: Pa)</text>
+              <text x="320" y="109" font-size="11.5" fill="#1B2430">kPa &rarr; Pa: &times; 1000 (&times; 10&sup3;)  |  100 kPa = 100 000 Pa</text>
+
+              <rect x="305" y="126" width="390" height="44" rx="8" fill="#fdeceb" stroke="#A23B1E" stroke-width="1.6"/>
+              <text x="320" y="144" font-size="12.5" font-weight="700" fill="#A23B1E">Temperature (SI: K, NEVER &deg;C!)</text>
+              <text x="320" y="161" font-size="11.5" fill="#1B2430">T(K) = &theta;(&deg;C) + 273.15 (or + 273)  |  100 &deg;C = 373 K</text>
+            </svg>
+          </div>
+
+          <div class="grid-3 no-print" style="margin-top:16px">
+            <div class="card">
+              <label for="u-p-val" style="font-weight:700;display:block;margin-bottom:6px">Pressure</label>
+              <div style="display:flex;gap:8px">
+                <input id="u-p-val" type="number" step="any" value="220" style="flex:1;min-width:0;padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <select id="u-p-unit" aria-label="Pressure unit" style="padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                  <option value="kPa" selected>kPa</option>
+                  <option value="Pa">Pa</option>
+                  <option value="MPa">MPa</option>
+                </select>
+              </div>
+              <p id="u-p-out" class="mono" aria-live="polite" style="margin:10px 0 0;font-size:13.5px;color:#1F5A96"></p>
+            </div>
+            <div class="card">
+              <label for="u-v-val" style="font-weight:700;display:block;margin-bottom:6px">Volume</label>
+              <div style="display:flex;gap:8px">
+                <input id="u-v-val" type="number" step="any" value="1000" style="flex:1;min-width:0;padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <select id="u-v-unit" aria-label="Volume unit" style="padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                  <option value="cm3" selected>cm&sup3;</option>
+                  <option value="dm3">dm&sup3;</option>
+                  <option value="m3">m&sup3;</option>
+                </select>
+              </div>
+              <p id="u-v-out" class="mono" aria-live="polite" style="margin:10px 0 0;font-size:13.5px;color:#1F5A96"></p>
+            </div>
+            <div class="card">
+              <label for="u-t-val" style="font-weight:700;display:block;margin-bottom:6px">Temperature</label>
+              <div style="display:flex;gap:8px">
+                <input id="u-t-val" type="number" step="any" value="25" style="flex:1;min-width:0;padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <select id="u-t-unit" aria-label="Temperature unit" style="padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                  <option value="C" selected>&deg;C</option>
+                  <option value="K">K</option>
+                </select>
+              </div>
+              <p id="u-t-out" class="mono" aria-live="polite" style="margin:10px 0 0;font-size:13.5px;color:#A23B1E"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:18px">
+          <strong>Why kPa &amp; dm<sup>3</sup> Cancel in the Combined Law, Why &deg;C Never Does, &amp; When to Use +273 vs +273.15:</strong>
+          <ul style="margin:6px 0 0 18px">
+            <li><strong>Multiplication cancels across = :</strong> In <span class="mono"><i>P</i><sub>1</sub><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub><i>V</i><sub>2</sub>/<i>T</i><sub>2</sub></span>, multiplying both <i>P</i><sub>1</sub> and <i>P</i><sub>2</sub> by 1000 (kPa &rarr; Pa) cancels out on both sides. So any matching units of <i>P</i> and <i>V</i> work in the combined law.</li>
+            <li><strong>Addition does NOT cancel:</strong> Celsius is shifted by +273 (<span class="mono">20 &deg;C &rarr; 40 &deg;C</span> looks like 2&times;, but <span class="mono">293 K &rarr; 313 K</span> is only 1.07&times;). Temperature MUST ALWAYS be in Kelvin.</li>
+            <li><strong>Strict SI in <i>PV</i> = <i>nRT</i>:</strong> Because <span class="mono"><i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span> has <span class="mono">Pa &times; m<sup>3</sup> = J</span> built in, Lesson S4 requires strict SI (Pa, m<sup>3</sup>, K, mol).</li>
+            <li><strong>+273 vs +273.15:</strong> IB Chemistry accepts <span class="mono">+ 273</span> when temperatures are given to whole degrees (e.g. 25 &deg;C &rarr; 298 K) and <span class="mono">+ 273.15</span> when temperatures are given to decimal places.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="s3-step3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 4 &middot; Worked Examples &amp; Interactive Solver</p>
+        <h2>Solving Combined Gas Law Problems Step by Step</h2>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>Worked Example 1 (Constant Pressure)</h3>
+            <p>At <strong>25 &deg;C</strong> and <strong>100 kPa</strong> a gas occupies a volume of <strong>20 dm<sup>3</sup></strong>. Calculate the new temperature, in <strong>&deg;C</strong>, if the volume is decreased to <strong>10 dm<sup>3</sup></strong> at constant pressure.</p>
+            <p class="mono" style="margin:10px 0 4px"><strong>Step 1 (Rearrange, cancel <i>P</i>):</strong> <i>T</i><sub>2</sub> = (<i>V</i><sub>2</sub> &times; <i>T</i><sub>1</sub>) / <i>V</i><sub>1</sub></p>
+            <p class="mono" style="margin:4px 0"><strong>Step 2 (Convert <i>T</i> to K):</strong> <i>T</i><sub>1</sub> = 25 + 273 = 298 K (<i>V</i> ratio cancels dm<sup>3</sup>)</p>
+            <p class="mono" style="margin:4px 0"><strong>Step 3 (Calculate):</strong> <i>T</i><sub>2</sub> = (10 dm<sup>3</sup> &times; 298 K) / 20 dm<sup>3</sup> = <strong>149 K</strong></p>
+            <p class="mono" style="margin:4px 0"><strong>Step 4 (Convert back to &deg;C):</strong> 149 &minus; 273 = <strong>&minus;124 &deg;C</strong></p>
+          </div>
+          <div class="card">
+            <h3>Worked Example 2 (All Three Variables Change)</h3>
+            <p>A <strong>2.00 dm<sup>3</sup></strong> container of oxygen at <strong>80 kPa</strong> was heated from <strong>20 &deg;C</strong> to <strong>70 &deg;C</strong>. The volume expanded to <strong>2.25 dm<sup>3</sup></strong>. What was the final pressure of the gas?</p>
+            <p class="mono" style="margin:10px 0 4px"><strong>Step 1 (Rearrange):</strong> <i>P</i><sub>2</sub> = (<i>P</i><sub>1</sub><i>V</i><sub>1</sub><i>T</i><sub>2</sub>) / (<i>V</i><sub>2</sub><i>T</i><sub>1</sub>)</p>
+            <p class="mono" style="margin:4px 0"><strong>Step 2 (Convert <i>T</i> to K):</strong> <i>T</i><sub>1</sub> = 20 + 273 = 293 K; <i>T</i><sub>2</sub> = 70 + 273 = 343 K</p>
+            <p class="mono" style="margin:4px 0"><strong>Step 3 (Substitute):</strong> <i>P</i><sub>2</sub> = (80 kPa &times; 2.00 dm<sup>3</sup> &times; 343 K) / (2.25 dm<sup>3</sup> &times; 293 K)</p>
+            <p class="mono" style="margin:4px 0"><strong>Answer:</strong> <i>P</i><sub>2</sub> = 83.25 kPa &rarr; <strong>83 kPa</strong> (2 s.f.)</p>
+          </div>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="try-prompt"><strong>Interactive Combined Gas Law Solver:</strong> Load any preset below or enter your own state 1 &rarr; state 2 numbers. Choose whether to solve for <strong><i>P</i><sub>2</sub></strong>, <strong><i>V</i><sub>2</sub></strong>, or <strong><i>T</i><sub>2</sub></strong> and inspect the rearranged formula and Kelvin substitution.</div>
+
+          <div class="btn-row" id="cgl-presets" role="group" aria-label="Load worked example presets">
+            <button class="btn active" type="button" data-pre="ex1" aria-pressed="true">Load Example 1 (Solve T2)</button>
+            <button class="btn" type="button" data-pre="ex2" aria-pressed="false">Load Example 2 (Solve P2)</button>
+            <button class="btn" type="button" data-pre="balloon" aria-pressed="false">Weather Balloon (Solve V2)</button>
+          </div>
+          <p id="cgl-context" class="muted" style="margin:8px 0 0;font-size:14.5px">Example 1: 20 dm&sup3; at 25 &deg;C and 100 kPa compressed to 10 dm&sup3; at constant pressure.</p>
+
+          <div class="grid-3 no-print" style="margin-top:14px">
+            <div class="card">
+              <label for="cgl-solve" style="font-weight:700;display:block;margin-bottom:6px">Solve for:</label>
+              <select id="cgl-solve" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+                <option value="T2" selected>Final Temperature (T2)</option>
+                <option value="P2">Final Pressure (P2)</option>
+                <option value="V2">Final Volume (V2)</option>
+              </select>
+              <label for="cgl-p1" style="font-weight:600;display:block;margin:10px 0 4px"><i>P</i><sub>1</sub> (kPa)</label>
+              <input id="cgl-p1" type="number" step="any" value="100" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+              <label for="cgl-v1" style="font-weight:600;display:block;margin:10px 0 4px"><i>V</i><sub>1</sub> (dm<sup>3</sup>)</label>
+              <input id="cgl-v1" type="number" step="any" value="20" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+            </div>
+            <div class="card">
+              <label for="cgl-t1" style="font-weight:600;display:block;margin-bottom:4px"><i>T</i><sub>1</sub> (&deg;C)</label>
+              <input id="cgl-t1" type="number" step="any" value="25" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+              <label for="cgl-p2" style="font-weight:600;display:block;margin:10px 0 4px"><i>P</i><sub>2</sub> (kPa)</label>
+              <input id="cgl-p2" type="number" step="any" value="100" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+              <label for="cgl-v2" style="font-weight:600;display:block;margin:10px 0 4px"><i>V</i><sub>2</sub> (dm<sup>3</sup>)</label>
+              <input id="cgl-v2" type="number" step="any" value="10" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+            </div>
+            <div class="card">
+              <label for="cgl-t2" style="font-weight:600;display:block;margin-bottom:4px"><i>T</i><sub>2</sub> (&deg;C)</label>
+              <input id="cgl-t2" type="number" step="any" value="-124" style="width:100%;padding:7px;border:1.5px solid #cbd5e1;border-radius:6px;font:inherit">
+              <p class="muted" style="margin-top:12px;font-size:14px">The greyed-out box is the variable being solved; edit any active box to run your own scenario.</p>
+            </div>
+          </div>
+
+          <div class="ro-grid" id="cgl-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="s3-step4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 4 &middot; Self-Check</p>
+        <h2>Quick Check: Combined Gas Law &amp; SI Unit Conversions</h2>
+        <div id="qc-s3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="Lesson navigation" data-foot></nav>
+      <p class="site-credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s3-combined-gas-law-and-unit-mastery.html");
+
+    function fmtNum(val, sig) {
+      if (!Number.isFinite(val)) return "overflow";
+      const a = Math.abs(val);
+      if (a === 0) return "0";
+      if (a >= 0.01 && a < 10000) return Number(val.toPrecision(sig || 3)).toString();
+      const parts = val.toExponential((sig || 3) - 1).split("e");
+      const exp = parseInt(parts[1], 10);
+      const signExp = exp < 0 ? "&minus;" + Math.abs(exp) : String(exp);
+      return parts[0] + " &times; 10<sup>" + signExp + "</sup>";
+    }
+
+    /* 1. Interactive SI Unit Converter */
+    (function () {
+      const pVal = byId("u-p-val"), pUnit = byId("u-p-unit"), pOut = byId("u-p-out");
+      const vVal = byId("u-v-val"), vUnit = byId("u-v-unit"), vOut = byId("u-v-out");
+      const tVal = byId("u-t-val"), tUnit = byId("u-t-unit"), tOut = byId("u-t-out");
+
+      function update() {
+        const pv = parseFloat(pVal.value);
+        if (!Number.isFinite(pv) || pv <= 0) {
+          pOut.innerHTML = "Enter a positive pressure (&gt; 0).";
+        } else {
+          const factor = pUnit.value === "kPa" ? 1e3 : (pUnit.value === "MPa" ? 1e6 : 1);
+          const stepTxt = pUnit.value === "kPa" ? "&times; 10<sup>3</sup>" : (pUnit.value === "MPa" ? "&times; 10<sup>6</sup>" : "already SI");
+          const pa = pv * factor;
+          if (!Number.isFinite(pa)) {
+            pOut.innerHTML = "Value too large.";
+          } else {
+            const safeNote = pUnit.value === "Pa" ? "Direct in both laws" : "OK in Combined (matching units); convert for PV = nRT";
+            pOut.innerHTML = "Step (" + stepTxt + "): <strong>" + fmtNum(pa, 4) + " Pa</strong><br><span style=\"color:#5A6573;font-size:12px\">" + safeNote + "</span>";
+          }
+        }
+
+        const vv = parseFloat(vVal.value);
+        if (!Number.isFinite(vv) || vv <= 0) {
+          vOut.innerHTML = "Enter a positive volume (&gt; 0).";
+        } else {
+          const factor = vUnit.value === "cm3" ? 1e-6 : (vUnit.value === "dm3" ? 1e-3 : 1);
+          const stepTxt = vUnit.value === "cm3" ? "&times; 10<sup>&minus;6</sup>" : (vUnit.value === "dm3" ? "&times; 10<sup>&minus;3</sup>" : "already SI");
+          const m3 = vv * factor;
+          if (!Number.isFinite(m3)) {
+            vOut.innerHTML = "Value too large.";
+          } else {
+            const safeNote = vUnit.value === "m3" ? "Direct in both laws" : "OK in Combined (matching units); convert for PV = nRT";
+            vOut.innerHTML = "Step (" + stepTxt + "): <strong>" + fmtNum(m3, 3) + " m&sup3;</strong><br><span style=\"color:#5A6573;font-size:12px\">" + safeNote + "</span>";
+          }
+        }
+
+        const tv = parseFloat(tVal.value);
+        if (!Number.isFinite(tv)) {
+          tOut.innerHTML = "Enter a valid temperature.";
+        } else if (tUnit.value === "C") {
+          const kExact = tv + 273.15;
+          tOut.innerHTML = kExact <= 0
+            ? "Below absolute zero (&minus;273.15 &deg;C)!"
+            : "Step (+ 273): <strong>" + (tv + 273).toFixed(1) + " K</strong> (exact: " + kExact.toFixed(2) + " K)<br><span style=\"color:#A23B1E;font-size:12px\">MUST convert to K in BOTH laws</span>";
+        } else {
+          tOut.innerHTML = tv <= 0
+            ? "Kelvin must be &gt; 0 K!"
+            : "Already SI: <strong>" + tv.toFixed(1) + " K</strong> (" + (tv - 273).toFixed(1) + " &deg;C)<br><span style=\"color:#2E6B3F;font-size:12px\">Direct in both laws</span>";
+        }
+      }
+
+      [pVal, pUnit, vVal, vUnit, tVal, tUnit].forEach(function (el) {
+        el.addEventListener("input", update);
+        el.addEventListener("change", update);
+      });
+      update();
+    })();
+
+    /* 2. Interactive Combined Gas Law Solver */
+    (function () {
+      const solveEl = byId("cgl-solve");
+      const p1El = byId("cgl-p1"), v1El = byId("cgl-v1"), t1El = byId("cgl-t1");
+      const p2El = byId("cgl-p2"), v2El = byId("cgl-v2"), t2El = byId("cgl-t2");
+      const out = byId("cgl-out");
+      const ctxEl = byId("cgl-context");
+      const preBtns = Array.prototype.slice.call(document.querySelectorAll("#cgl-presets button"));
+
+      const PRESETS = {
+        ex1:     { solve: "T2", p1: 100, v1: 20,   t1: 25, p2: 100, v2: 10,   t2: -124, text: "Example 1: 20 dm\u00B3 at 25 \u00B0C and 100 kPa compressed to 10 dm\u00B3 at constant pressure." },
+        ex2:     { solve: "P2", p1: 80,  v1: 2.00, t1: 20, p2: 83.2, v2: 2.25, t2: 70,  text: "Example 2: 2.00 dm\u00B3 O\u2082 at 80 kPa heated from 20 \u00B0C to 70 \u00B0C while expanding to 2.25 dm\u00B3." },
+        balloon: { solve: "V2", p1: 100, v1: 15.0, t1: 27, p2: 40,  v2: 30.0, t2: -33,  text: "Weather balloon: 15.0 dm\u00B3 launched at 100 kPa and 27 \u00B0C rises to 40 kPa and \u221233 \u00B0C. Find V\u2082." }
+      };
+
+      function clearPresets() {
+        preBtns.forEach(function (x) {
+          x.classList.remove("active");
+          x.setAttribute("aria-pressed", "false");
+        });
+        ctxEl.textContent = "Custom values active.";
+      }
+
+      function calc() {
+        const target = solveEl.value;
+        p2El.disabled = target === "P2";
+        v2El.disabled = target === "V2";
+        t2El.disabled = target === "T2";
+
+        const P1 = parseFloat(p1El.value), V1 = parseFloat(v1El.value), T1c = parseFloat(t1El.value);
+        const P2 = parseFloat(p2El.value), V2 = parseFloat(v2El.value), T2c = parseFloat(t2El.value);
+        const T1 = T1c + 273;
+        const T2 = T2c + 273;
+
+        if (!Number.isFinite(P1) || !Number.isFinite(V1) || !Number.isFinite(T1) || P1 <= 0 || V1 <= 0 || T1 <= 0) {
+          out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Enter positive P<sub>1</sub>, V<sub>1</sub> and T<sub>1</sub> above &minus;273 &deg;C.</span></div>';
+          return;
+        }
+
+        let formula = "", sub = "", ans = "";
+        if (target === "T2") {
+          if (!Number.isFinite(P2) || !Number.isFinite(V2) || P2 <= 0 || V2 <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Enter positive P<sub>2</sub> and V<sub>2</sub>.</span></div>';
+            return;
+          }
+          const resK = (P2 * V2 * T1) / (P1 * V1);
+          if (!Number.isFinite(resK)) {
+            out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          const resC = resK - 273;
+          t2El.value = Number(resC.toFixed(1));
+          formula = "<i>T</i><sub>2</sub> = (<i>P</i><sub>2</sub><i>V</i><sub>2</sub><i>T</i><sub>1</sub>) / (<i>P</i><sub>1</sub><i>V</i><sub>1</sub>)";
+          sub = "(" + fmtNum(P2, 4) + " &times; " + fmtNum(V2, 4) + " &times; " + T1.toFixed(1) + " K) / (" + fmtNum(P1, 4) + " &times; " + fmtNum(V1, 4) + ")";
+          ans = "<strong>" + fmtNum(resK, 3) + " K</strong> (" + resC.toFixed(1) + " &deg;C)";
+        } else if (target === "P2") {
+          if (!Number.isFinite(V2) || !Number.isFinite(T2) || V2 <= 0 || T2 <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Enter positive V<sub>2</sub> and T<sub>2</sub> above &minus;273 &deg;C.</span></div>';
+            return;
+          }
+          const resP = (P1 * V1 * T2) / (V2 * T1);
+          if (!Number.isFinite(resP)) {
+            out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          p2El.value = Number(resP.toPrecision(3));
+          formula = "<i>P</i><sub>2</sub> = (<i>P</i><sub>1</sub><i>V</i><sub>1</sub><i>T</i><sub>2</sub>) / (<i>V</i><sub>2</sub><i>T</i><sub>1</sub>)";
+          sub = "(" + fmtNum(P1, 4) + " &times; " + fmtNum(V1, 4) + " &times; " + T2.toFixed(1) + " K) / (" + fmtNum(V2, 4) + " &times; " + T1.toFixed(1) + " K)";
+          ans = "<strong>" + fmtNum(resP, 3) + " kPa</strong> (" + fmtNum(resP * 1000, 3) + " Pa)";
+        } else {
+          if (!Number.isFinite(P2) || !Number.isFinite(T2) || P2 <= 0 || T2 <= 0) {
+            out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Enter positive P<sub>2</sub> and T<sub>2</sub> above &minus;273 &deg;C.</span></div>';
+            return;
+          }
+          const resV = (P1 * V1 * T2) / (P2 * T1);
+          if (!Number.isFinite(resV)) {
+            out.innerHTML = '<div class="ro"><span class="k">Input check</span><span class="v">Result out of numeric range.</span></div>';
+            return;
+          }
+          v2El.value = Number(resV.toPrecision(3));
+          formula = "<i>V</i><sub>2</sub> = (<i>P</i><sub>1</sub><i>V</i><sub>1</sub><i>T</i><sub>2</sub>) / (<i>P</i><sub>2</sub><i>T</i><sub>1</sub>)";
+          sub = "(" + fmtNum(P1, 4) + " &times; " + fmtNum(V1, 4) + " &times; " + T2.toFixed(1) + " K) / (" + fmtNum(P2, 4) + " &times; " + T1.toFixed(1) + " K)";
+          ans = "<strong>" + fmtNum(resV, 3) + " dm&sup3;</strong> (" + fmtNum(resV * 1000, 3) + " cm&sup3;)";
+        }
+
+        out.innerHTML =
+          '<div class="ro"><span class="k">Rearranged Formula</span><span class="v">' + formula + '</span></div>' +
+          '<div class="ro"><span class="k">Kelvin Substitution</span><span class="v mono">' + sub + '</span></div>' +
+          '<div class="ro"><span class="k">Calculated Answer</span><span class="v">' + ans + '</span></div>';
+      }
+
+      preBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          preBtns.forEach(function (x) {
+            const act = x === b;
+            x.classList.toggle("active", act);
+            x.setAttribute("aria-pressed", act ? "true" : "false");
+          });
+          const p = PRESETS[b.dataset.pre];
+          solveEl.value = p.solve;
+          p1El.value = p.p1; v1El.value = p.v1; t1El.value = p.t1;
+          p2El.value = p.p2; v2El.value = p.v2; t2El.value = p.t2;
+          ctxEl.textContent = p.text;
+          calc();
+        });
+      });
+
+      [solveEl, p1El, v1El, t1El, p2El, v2El, t2El].forEach(function (el) {
+        el.addEventListener("input", function () { clearPresets(); calc(); });
+        el.addEventListener("change", function () { clearPresets(); calc(); });
+      });
+      calc();
+    })();
+
+    /* 3. Quick Check (6 Qs, fresh transfer numbers! keys: 1, 3, 0, 2, 1, 0 -> counts {0:2, 1:2, 2:1, 3:1}) */
+    quickCheck(byId("qc-s3"), [
+      {
+        q: "Convert 250 cm<sup>3</sup> into the SI unit of volume (m<sup>3</sup>).",
+        o: [
+          "2.50 &times; 10<sup>&minus;1</sup> m<sup>3</sup>",
+          "2.50 &times; 10<sup>&minus;4</sup> m<sup>3</sup>",
+          "2.50 &times; 10<sup>&minus;2</sup> m<sup>3</sup>",
+          "2.50 &times; 10<sup>8</sup> m<sup>3</sup>"
+        ],
+        a: 1,
+        e: "1 m<sup>3</sup> = 10<sup>6</sup> cm<sup>3</sup>, so divide by 10<sup>6</sup>: 250 &times; 10<sup>&minus;6</sup> = <strong>2.50 &times; 10<sup>&minus;4</sup> m<sup>3</sup></strong>."
+      },
+      {
+        q: "A fixed sample of ideal gas occupies 12.0 dm<sup>3</sup> at 27 &deg;C and 100 kPa. What is its new temperature in &deg;C when compressed to 4.00 dm<sup>3</sup> at constant pressure?",
+        o: [
+          "9.0 &deg;C",
+          "100 &deg;C",
+          "&minus;100 &deg;C",
+          "&minus;173 &deg;C"
+        ],
+        a: 3,
+        e: "Convert 27 &deg;C to 300 K first. <i>T</i><sub>2</sub> = (4.00 &times; 300) / 12.0 = 100 K. Converting back: 100 &minus; 273 = <strong>&minus;173 &deg;C</strong> (never divide Celsius directly)."
+      },
+      {
+        q: "A 3.00 dm<sup>3</sup> sample of neon at 120 kPa is heated from 27 &deg;C to 127 &deg;C while its volume expands to 4.00 dm<sup>3</sup>. What is the final pressure?",
+        o: [
+          "120 kPa",
+          "423 kPa",
+          "67.5 kPa",
+          "160 kPa"
+        ],
+        a: 0,
+        e: "<i>T</i><sub>1</sub> = 300 K, <i>T</i><sub>2</sub> = 400 K. <i>P</i><sub>2</sub> = (120 &times; 3.00 &times; 400) / (4.00 &times; 300) = <strong>120 kPa</strong> (the 4/3 increase in <i>T</i> exactly balances the 4/3 expansion in <i>V</i>)."
+      },
+      {
+        q: "Why can you leave pressure in kPa and volume in dm<sup>3</sup> in <i>P</i><sub>1</sub><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub><i>V</i><sub>2</sub>/<i>T</i><sub>2</sub>, yet you must always convert &deg;C to K?",
+        o: [
+          "Because kPa and dm<sup>3</sup> are already the official SI base units for gases.",
+          "Because pressure and volume cancel out whenever the gas is ideal.",
+          "Because &times;1000 unit factors cancel across =, whereas +273 for &deg;C does not cancel.",
+          "Because temperature is only ever measured in Kelvin in school laboratories."
+        ],
+        a: 2,
+        e: "Multiplying both sides of the equation by 1000 (kPa &rarr; Pa) cancels cleanly, whereas adding 273 shifts the zero point and does not cancel in a ratio."
+      },
+      {
+        q: "A sealed rigid steel cylinder contains helium at 27 &deg;C and 150 kPa. The cylinder is heated until the pressure reaches 300 kPa. What is the new temperature in &deg;C?",
+        o: [
+          "54 &deg;C",
+          "327 &deg;C",
+          "600 &deg;C",
+          "150 &deg;C"
+        ],
+        a: 1,
+        e: "Constant <i>V</i>: <i>T</i><sub>1</sub> = 27 + 273 = 300 K. Doubling <i>P</i> doubles <i>T</i>(K) to 600 K. In &deg;C: 600 &minus; 273 = <strong>327 &deg;C</strong>."
+      },
+      {
+        q: "Which conversion pair is completely correct for substituting into <i>PV</i> = <i>nRT</i>?",
+        o: [
+          "10.1 dm<sup>3</sup> = 0.0101 m<sup>3</sup> and 220 kPa = 220 000 Pa",
+          "10.1 dm<sup>3</sup> = 10 100 m<sup>3</sup> and 220 kPa = 0.220 Pa",
+          "10.1 dm<sup>3</sup> = 1.01 &times; 10<sup>&minus;5</sup> m<sup>3</sup> and 220 kPa = 22 000 Pa",
+          "10.1 dm<sup>3</sup> = 0.101 m<sup>3</sup> and 220 kPa = 2200 Pa"
+        ],
+        a: 0,
+        e: "Divide dm<sup>3</sup> by 1000 to get m<sup>3</sup> (10.1 &divide; 1000 = 0.0101 m<sup>3</sup>), and multiply kPa by 1000 to get Pa (220 &times; 1000 = 220 000 Pa)."
+      }
+    ], { title: "Lesson S3 Quick Check (6 Questions)" });
+  </script>
+</body>
+</html>

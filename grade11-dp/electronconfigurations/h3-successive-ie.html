@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H3 · Successive Ionisation Energies, Log Plots &amp; Group Deduction (AHL) · Grade 11 S1.3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H3</span>
+          <span class="s">log IE</span>
+          <span class="n">S1.3.7</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">AHL &middot; HL Only</span> Structure 1.3.7 &middot; HL 3 of 3</p>
+          <h1>Successive Ionisation Energies, Log Plots &amp; Group Deduction</h1>
+          <p class="lead">Successive ionisation energy data provide direct experimental proof of shells and subshells inside an atom. Deduce the group number and electron configuration of unknown elements from big jumps, understand why log<sub>10</sub> scales are used, and connect gradual 4s/3d rises to transition-metal variable oxidation states.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#why-increase">1. Why successive IEs increase</a>
+            <a href="#deducing-group">2. Big jumps &amp; worked examples</a>
+            <a href="#log-plotter">3. Interactive successive IE &amp; log plotter</a>
+            <a href="#transition-bridge">4. AHL S3.1: transition-metal link</a>
+            <a href="#check">5. Quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="why-increase">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 5 &middot; Structure 1.3.7 (AHL)</p>
+        <h2>Why Successive Ionisation Energies Always Increase</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Three Reasons IE<sub>1</sub> &lt; IE<sub>2</sub> &lt; IE<sub>3</sub> &lt; ...</h3>
+            <ul>
+              <li><strong>Increasingly positive ion:</strong> Removing an electron from a positive ion (e.g. X<sup>+</sup>(g) &rarr; X<sup>2+</sup>(g) + e<sup>&minus;</sup>) requires more energy than removing one from a neutral atom.</li>
+              <li><strong>Higher proton-to-electron ratio:</strong> Nuclear charge stays constant while fewer electrons remain, so each remaining electron experiences stronger net electrostatic attraction and is pulled closer to the nucleus.</li>
+              <li><strong>Decreasing electron-electron repulsion &amp; shielding:</strong> Fewer remaining electrons mean less repulsion and (once a shell is emptied) less shielding.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Reading the Pattern: Big Jumps vs Small Jumps</h3>
+            <ul>
+              <li><strong>Big jump (huge ratio, typically &times;3 to &times;10):</strong> marks a <strong>change of main energy level (shell)</strong>, moving into an inner shell much closer to the nucleus with less shielding.</li>
+              <li><strong>Small jump:</strong> marks a <strong>change of subshell</strong> within the same main shell (e.g. 3p &rarr; 3s) or loss of spin-pair repulsion (e.g. second 4s electron in Ca).</li>
+              <li><strong>Why log<sub>10</sub>(IE) plots are used (NOS / Tool 3 / R3.1):</strong> Successive IEs span several orders of magnitude (from ~500 to &gt;100 000 kJ mol<sup>&minus;1</sup>). Taking <span class="mono">log<sub>10</sub>(IE)</span> compresses the vertical axis so both early valence steps and huge inner-shell jumps are visible on one graph, just as pH = &minus;log<sub>10</sub>[H<sup>+</sup>] compresses [H<sup>+</sup>] in acid-base chemistry!</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Case Study: Calcium (Ca, <i>Z</i> = 20)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ionisation</th>
+                <th>Species Ionised</th>
+                <th>Electron Removed From</th>
+                <th>IE (kJ mol<sup>&minus;1</sup>)</th>
+                <th>Explanation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1st (IE<sub>1</sub>)</strong></td>
+                <td class="mono">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup></td>
+                <td>4s (paired)</td>
+                <td><strong>590</strong></td>
+                <td>Low IE<sub>1</sub>; outer 4s electron experiences spin-pair repulsion</td>
+              </tr>
+              <tr>
+                <td><strong>2nd (IE<sub>2</sub>)</strong></td>
+                <td class="mono">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>1</sup></td>
+                <td>4s (unpaired)</td>
+                <td><strong>1150</strong></td>
+                <td>Harder than IE<sub>1</sub>: removed from Ca<sup>+</sup> ion, no spin-pair repulsion</td>
+              </tr>
+              <tr style="background:#fdf2f2">
+                <td><strong>3rd (IE<sub>3</sub>) &larr; BIG JUMP!</strong></td>
+                <td class="mono">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup></td>
+                <td><strong>3p (inner shell!)</strong></td>
+                <td><strong>4940</strong></td>
+                <td><strong>&times;4.3 jump!</strong> Removed from inner <i>n</i> = 3 shell closer to nucleus with less shielding &rarr; confirms 2 valence e<sup>&minus;</sup> (Group 2)</td>
+              </tr>
+              <tr>
+                <td><strong>4th (IE<sub>4</sub>)</strong></td>
+                <td class="mono">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup></td>
+                <td>3p</td>
+                <td><strong>6480</strong></td>
+                <td>Gradual rise within same 3p subshell as positive charge increases</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="deducing-group">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 5 &middot; Group Deduction &amp; Worked Examples</p>
+        <h2>Deducing Group Number: Na, Mg, Al &amp; Worked Examples</h2>
+
+        <p>Count how many electrons are removed <strong>before</strong> the first huge jump: that number equals the <strong>number of valence electrons</strong>, which gives the element's group (1 &rarr; Group 1, 2 &rarr; Group 2, 3 &rarr; Group 13, ..., 6 &rarr; Group 16, 7 &rarr; Group 17):</p>
+
+        <div class="callout amber" style="margin-top:12px">
+          <strong>Examiner Tip &middot; IUPAC Group Numbering (1 to 18):</strong> IB exams use IUPAC group numbers <strong>1 to 18</strong>. If you find 3 valence electrons before the big jump, write <strong>Group 13</strong> (not "Group 3", which is the scandium d-block column!). Similarly, 4 valence electrons &rarr; <strong>Group 14</strong>, 5 &rarr; <strong>Group 15</strong>, 6 &rarr; <strong>Group 16</strong>, 7 &rarr; <strong>Group 17</strong>.
+        </div>
+
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead>
+              <tr>
+                <th>Element (<i>Z</i>)</th>
+                <th>IE<sub>1</sub></th>
+                <th>IE<sub>2</sub></th>
+                <th>IE<sub>3</sub></th>
+                <th>IE<sub>4</sub></th>
+                <th>Where Big Jump Occurs &amp; Deduction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Na (11)</strong></td>
+                <td>496</td>
+                <td style="background:#fdf2f2;font-weight:700;color:#991b1b">4560</td>
+                <td>6910</td>
+                <td>9540</td>
+                <td>Between IE<sub>1</sub> &amp; IE<sub>2</sub> (3s &rarr; 2p) &rarr; 1 valence e<sup>&minus;</sup> &rarr; <strong>Group 1</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Mg (12)</strong></td>
+                <td>738</td>
+                <td>1451</td>
+                <td style="background:#fdf2f2;font-weight:700;color:#991b1b">7733</td>
+                <td>10 543</td>
+                <td>Between IE<sub>2</sub> &amp; IE<sub>3</sub> (3s &rarr; 2p) &rarr; 2 valence e<sup>&minus;</sup> &rarr; <strong>Group 2</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Al (13)</strong></td>
+                <td>578</td>
+                <td>1817</td>
+                <td>2745</td>
+                <td style="background:#fdf2f2;font-weight:700;color:#991b1b">11 577</td>
+                <td>Between IE<sub>3</sub> &amp; IE<sub>4</sub> (3s &rarr; 2p) &rarr; 3 valence e<sup>&minus;</sup> &rarr; <strong>Group 13</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="card top-purple">
+            <h3>Worked Example 1: Unknown Element</h3>
+            <p><strong>Data (kJ mol<sup>&minus;1</sup>):</strong> IE<sub>1</sub> = 899, IE<sub>2</sub> = 1757, IE<sub>3</sub> = 14 850, IE<sub>4</sub> = 21 005. Deduce which group this element belongs to.</p>
+            <details class="reveal hl">
+              <summary>Show deduction</summary>
+              <p style="margin-top:8px">The largest jump occurs between <strong>IE<sub>2</sub> (1757) and IE<sub>3</sub> (14 850)</strong> (an &times;8.5 jump!), showing the 3rd electron is removed from an inner main energy level. Therefore, the element has <strong>2 valence electrons</strong> and belongs to <strong>Group 2</strong> (in fact, beryllium).</p>
+            </details>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Worked Example 2: Unknown Period 2 Element X</h3>
+            <p><strong>Data (kJ mol<sup>&minus;1</sup>):</strong> IE<sub>1</sub> = 1314, IE<sub>2</sub> = 3388, IE<sub>3</sub> = 5301, IE<sub>4</sub> = 7469, IE<sub>5</sub> = 10 989, IE<sub>6</sub> = 13 327, IE<sub>7</sub> = 71 337, IE<sub>8</sub> = 84 080. Identify element X.</p>
+            <details class="reveal hl">
+              <summary>Show deduction</summary>
+              <p style="margin-top:8px">The largest jump is between <strong>IE<sub>6</sub> (13 327) and IE<sub>7</sub> (71 337)</strong> (a &times;5.4 jump into the inner 1s<sup>2</sup> shell). Therefore, element X has <strong>6 valence electrons &rarr; Group 16</strong>. In Period 2, Group 16 is <strong>oxygen (O)</strong>. (Note: total 8 ionisations also confirms <i>Z</i> = 8!)</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="log-plotter">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 5 &middot; Interactive Bench</p>
+        <h2>Interactive Successive IE &amp; Log<sub>10</sub>(IE) Plotter</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Linear vs Log Scale Explorer</span>
+              <h3>Select an Element &amp; Toggle Linear / Log<sub>10</sub>(IE)</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Toggle Y-axis scale">
+              <button class="btn active hl-btn" type="button" data-scale="log">log<sub>10</sub>(IE) Scale (Recommended)</button>
+              <button class="btn hl-btn" type="button" data-scale="lin">Linear Scale (kJ mol<sup>&minus;1</sup>)</button>
+            </div>
+          </div>
+
+          <div class="btn-row" id="succ-el-btns" style="margin-top:12px" role="group" aria-label="Choose element to plot"></div>
+
+          <div class="scroll-x" style="margin-top:12px">
+            <svg id="succ-svg" viewBox="0 0 760 305" style="width:100%;min-width:600px;display:block;border-radius:10px;background:#ffffff;border:1px solid #d7e0ea" role="img" aria-label="Successive ionisation energies plot with shell jump highlighted"></svg>
+          </div>
+
+          <div class="stat-strip" id="succ-stats"></div>
+          <div class="callout hl" id="succ-note" style="margin-top:10px"></div>
+          <div class="callout" style="margin-top:12px">
+            <strong>Using Scientific Databases (S1.3.7 Guidance):</strong> Chemists compile graphs of first and successive ionisation energy trends from verified reference databases (such as the NIST Atomic Spectra Database and the IB Data Booklet). Plotting database values on a log<sub>10</sub> scale reveals shell boundaries and subshell steps across the whole periodic table.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="transition-bridge">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 5 &middot; AHL Structure 3.1 Bridge</p>
+        <h2>Transition Elements: Why 4s &amp; 3d Produce Variable Oxidation States</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Main-Group Metal: Calcium (Ca, [Ar] 4s<sup>2</sup>)</h3>
+            <p>Look at the jump after removing 2 electrons from calcium:</p>
+            <ul>
+              <li>IE<sub>1</sub> = 590, IE<sub>2</sub> = 1150 &rarr; <strong>IE<sub>3</sub> = 4940 kJ mol<sup>&minus;1</sup></strong> (&times;4.3 jump into inner 3p<sup>6</sup>!).</li>
+              <li>The energy cost to form Ca<sup>3+</sup> is far too high to be repaid when forming ionic bonds or dissolving in water (lattice or hydration enthalpy).</li>
+              <li>Result: Calcium has only <strong>one fixed oxidation state (+2)</strong> in its compounds.</li>
+            </ul>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Transition Metal: Titanium (Ti) &amp; Iron (Fe)</h3>
+            <p>Compare Titanium ([Ar] 3d<sup>2</sup> 4s<sup>2</sup>) and Iron ([Ar] 3d<sup>6</sup> 4s<sup>2</sup>):</p>
+            <ul>
+              <li><strong>Ti:</strong> IE<sub>1</sub> = 659, IE<sub>2</sub> = 1310, IE<sub>3</sub> = 2653, IE<sub>4</sub> = 4175 &rarr; <strong>IE<sub>5</sub> = 9581</strong> (jump only after 4 e<sup>&minus;</sup>!).</li>
+              <li><strong>Fe:</strong> IE<sub>1</sub> = 762, IE<sub>2</sub> = 1562, IE<sub>3</sub> = 2957, IE<sub>4</sub> = 5290 (no sudden cliff between 4s and 3d!).</li>
+              <li><strong>Why:</strong> The <strong>4s and 3d sublevels are very close in energy</strong>, so successive IEs rise gradually when removing 4s and then 3d electrons. This explains why transition elements exhibit <strong>variable oxidation states</strong> (e.g. Fe<sup>2+</sup>, Fe<sup>3+</sup>; Ti<sup>2+</sup>, Ti<sup>3+</sup>, Ti<sup>4+</sup>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout teal" style="margin-top:18px">
+          <strong>Try it in Step 3 above!</strong> Click <strong>Ca (Group 2)</strong> and then click <strong>Ti (d-block)</strong> or <strong>Fe (d-block)</strong> on the plotter to see the clear visual contrast between a sudden Group 2 shell cliff and a smooth transition-metal 4s/3d staircase.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 5 &middot; Practice</p>
+        <h2>Quick Check: Successive Ionisation Energies (S1.3 Complete!)</h2>
+        <div id="qc-h3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="foot-credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h3-successive-ie.html");
+
+    const SUCC_DATA = {
+      Na: { name:"Sodium (Na, Z = 11)",   grp:"Group 1",  jumpAfter:1, cfg:"1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>", ies:[496, 4560, 6910, 9540, 13400, 16600, 20100, 25500], subs:["3s","2p","2p","2p","2p","2p","2p","2s"], note:"Massive &times;9.2 jump between IE<sub>1</sub> and IE<sub>2</sub> (3s &rarr; 2p) proves 1 valence electron (Group 1)." },
+      Mg: { name:"Magnesium (Mg, Z = 12)",grp:"Group 2",  jumpAfter:2, cfg:"1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup>", ies:[738, 1451, 7733, 10543, 13630, 18020, 21711, 25661], subs:["3s","3s","2p","2p","2p","2p","2p","2p"], note:"Huge &times;5.3 jump between IE<sub>2</sub> and IE<sub>3</sub> (3s &rarr; 2p) proves 2 valence electrons (Group 2)." },
+      Al: { name:"Aluminium (Al, Z = 13)",grp:"Group 13", jumpAfter:3, cfg:"1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup>", ies:[578, 1817, 2745, 11577, 14842, 18379, 23326, 27465], subs:["3p","3s","3s","2p","2p","2p","2p","2p"], note:"Notice the smaller subshell step from IE<sub>1</sub> (3p) to IE<sub>2</sub> (3s), followed by the massive &times;4.2 shell jump between IE<sub>3</sub> and IE<sub>4</sub> (3s &rarr; 2p) &rarr; Group 13." },
+      Si: { name:"Silicon (Si, Z = 14)",  grp:"Group 14", jumpAfter:4, cfg:"[Ne] 3s<sup>2</sup> 3p<sup>2</sup>", ies:[787, 1577, 3232, 4356, 16091, 19805, 23780, 29287], subs:["3p","3p","3s","3s","2p","2p","2p","2p"], note:"Big &times;3.7 jump between IE<sub>4</sub> and IE<sub>5</sub> (3s &rarr; 2p) proves 4 valence electrons (Group 14)." },
+      O:  { name:"Oxygen (O, Z = 8)",     grp:"Group 16", jumpAfter:6, cfg:"1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup>", ies:[1314, 3388, 5301, 7469, 10989, 13327, 71337, 84080], subs:["2p","2p","2p","2p","2s","2s","1s","1s"], note:"Huge &times;5.4 jump between IE<sub>6</sub> and IE<sub>7</sub> (2s &rarr; 1s) proves 6 valence electrons (Group 16) in Period 2." },
+      Ca: { name:"Calcium (Ca, Z = 20)",  grp:"Group 2",  jumpAfter:2, cfg:"[Ar] 4s<sup>2</sup>", ies:[590, 1150, 4940, 6480, 8120, 10500, 12300, 14200], subs:["4s","4s","3p","3p","3p","3p","3p","3p"], note:"Big &times;4.3 jump between IE<sub>2</sub> (4s) and IE<sub>3</sub> (3p) confirms Group 2 and explains why Ca only forms Ca<sup>2+</sup>." },
+      Ti: { name:"Titanium (Ti, Z = 22)", grp:"d-block (G4)", jumpAfter:4, cfg:"[Ar] 3d<sup>2</sup> 4s<sup>2</sup>", ies:[659, 1310, 2653, 4175, 9581, 11533, 13590, 16440], subs:["4s","4s","3d","3d","3p","3p","3p","3p"], note:"Transition element: 4s and 3d are close in energy so IE<sub>1</sub>&ndash;IE<sub>4</sub> rise smoothly without a big jump after IE<sub>2</sub>! Jump occurs only after IE<sub>4</sub> (into 3p<sup>6</sup>)." },
+      Fe: { name:"Iron (Fe, Z = 26)",     grp:"d-block (G8)", jumpAfter:0, cfg:"[Ar] 3d<sup>6</sup> 4s<sup>2</sup>", ies:[762, 1562, 2957, 5290, 7240, 9560, 12060, 14580], subs:["4s","4s","3d","3d","3d","3d","3d","3d"], note:"Transition element: smooth, gradual increase across 4s<sup>2</sup> and all six 3d electrons (no shell cliff in the first 8 ionisations), enabling variable oxidation states (+2, +3, etc.)." }
+    };
+
+    let curEl = "Ca";
+    let curScale = "log";
+
+    const elBtnsHost = byId("succ-el-btns");
+    const scaleBtns = document.querySelectorAll("[data-scale]");
+    const succSvg = byId("succ-svg");
+    const succStats = byId("succ-stats");
+    const succNote = byId("succ-note");
+
+    Object.keys(SUCC_DATA).forEach(function (k) {
+      const b = el("button", "btn hl-btn" + (k === curEl ? " active" : ""), k + (k === "Ti" || k === "Fe" ? " (d-block)" : ""));
+      b.type = "button";
+      b.dataset.el = k;
+      b.addEventListener("click", function () { curEl = k; renderSucc(); });
+      elBtnsHost.appendChild(b);
+    });
+
+    scaleBtns.forEach(function (b) {
+      b.addEventListener("click", function () { curScale = b.dataset.scale; renderSucc(); });
+    });
+
+    function renderSucc() {
+      elBtnsHost.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b.dataset.el === curEl); });
+      scaleBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.scale === curScale); });
+
+      const d = SUCC_DATA[curEl];
+      const vals = curScale === "log" ? d.ies.map(function (v) { return Math.log10(v); }) : d.ies;
+      const minY = curScale === "log" ? 2.5 : 0;
+      const maxY = curScale === "log" ? 5.1 : Math.ceil(Math.max.apply(null, d.ies) / 5000) * 5000;
+
+      const W = 760, H = 305, padL = 68, padR = 26, padT = 26, padB = 64;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      function xOf(i) { return padL + (i / 7) * plotW; }
+      function yOf(v) { return padT + plotH - ((v - minY) / (maxY - minY)) * plotH; }
+
+      let s = "";
+      const ticks = curScale === "log" ? [2.5, 3.0, 3.5, 4.0, 4.5, 5.0] : [0, maxY * 0.25, maxY * 0.5, maxY * 0.75, maxY];
+      ticks.forEach(function (tv) {
+        const y = yOf(tv);
+        s += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        s += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#64748b">' + (curScale === "log" ? tv.toFixed(1) : Math.round(tv).toLocaleString()) + '</text>';
+      });
+
+      /* Axes */
+      s += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="#334155" stroke-width="1.6"/>';
+      s += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#334155" stroke-width="1.6"/>';
+      s += '<text x="16" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 16 ' + (padT + plotH / 2) + ')">' + (curScale === "log" ? "log&#8321;&#8320;(IE / kJ mol&#8315;&#185;)" : "IE (kJ mol&#8315;&#185;)") + '</text>';
+      s += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Number of Electron Removed (Successive Ionisation)</text>';
+
+      /* Highlight big jump zone */
+      if (d.jumpAfter > 0) {
+        const x1 = xOf(d.jumpAfter - 1);
+        const x2 = xOf(d.jumpAfter);
+        s += '<rect x="' + x1.toFixed(1) + '" y="' + padT + '" width="' + (x2 - x1).toFixed(1) + '" height="' + plotH + '" fill="#fee2e2" opacity="0.55"/>';
+        s += '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (padT + 14) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">SHELL JUMP</text>';
+      }
+
+      /* Polyline */
+      const pts = vals.map(function (v, i) { return xOf(i).toFixed(1) + "," + yOf(v).toFixed(1); }).join(" ");
+      s += '<polyline fill="none" stroke="#643899" stroke-width="2.6" points="' + pts + '"/>';
+
+      /* Points + subshell tags */
+      vals.forEach(function (v, i) {
+        const cx = xOf(i);
+        const cy = yOf(v);
+        const isPostJump = d.jumpAfter > 0 && i === d.jumpAfter;
+        s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isPostJump ? 6.5 : 5) + '" fill="' + (isPostJump ? "#c0392b" : "#643899") + '" stroke="#fff" stroke-width="1.6"/>';
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (cy - 10).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (isPostJump ? "#c0392b" : "#1b2430") + '">' + d.subs[i] + '</text>';
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">IE' + (i + 1) + '</text>';
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 30) + '" text-anchor="middle" font-size="9.5" fill="#64748b">' + d.ies[i].toLocaleString() + '</text>';
+      });
+
+      succSvg.innerHTML = s;
+
+      const maxRatio = d.jumpAfter > 0 ? (d.ies[d.jumpAfter] / d.ies[d.jumpAfter - 1]).toFixed(1) + "&times;" : "Gradual (4s/3d)";
+      succStats.innerHTML =
+        '<div class="stat-box hl-box"><span class="sk">Element</span><span class="sv" style="font-size:16px">' + d.name + '</span></div>' +
+        '<div class="stat-box hl-box"><span class="sk">Configuration</span><span class="sv" style="font-size:15px">' + d.cfg + '</span></div>' +
+        '<div class="stat-box hl-box"><span class="sk">Deduced Group</span><span class="sv">' + d.grp + '</span></div>' +
+        '<div class="stat-box hl-box"><span class="sk">Shell Jump Ratio</span><span class="sv">' + maxRatio + '</span></div>';
+
+      succNote.innerHTML = '<strong>Analysis:</strong> ' + d.note;
+    }
+
+    renderSucc();
+
+    /* Quick Check H3: 8 questions [1, 3, 2, 0, 3, 1, 0, 2] */
+    quickCheck(byId("qc-h3"), [
+      {
+        q: "The first five successive ionisation energies of an element (in kJ mol<sup>&minus;1</sup>) are: <strong>578, 1817, 2745, 11 577, 14 842</strong>. Which group does this element belong to?",
+        o: [
+          "Group 2",
+          "Group 13",
+          "Group 14",
+          "Group 1"
+        ],
+        a: 1,
+        e: "The largest jump occurs between IE<sub>3</sub> (2745) and IE<sub>4</sub> (11 577), meaning 3 electrons sit in the outer shell &rarr; Group 13 (aluminium)."
+      },
+      {
+        q: "Why does the second ionisation energy of any element always exceed its first ionisation energy (IE<sub>2</sub> &gt; IE<sub>1</sub>)?",
+        o: [
+          "Because the second electron is always in a new inner shell",
+          "Because nuclear charge increases when the first electron is removed",
+          "Because the atomic radius increases when a cation forms",
+          "Because the second electron is removed from a positively charged ion with a higher proton-to-electron ratio and less repulsion"
+        ],
+        a: 3,
+        e: "Even when both electrons come from the same shell (e.g. Mg), removing the second electron from a +1 ion with fewer remaining electrons always requires more energy."
+      },
+      {
+        q: "Why do chemists plot <strong>log<sub>10</sub>(IE)</strong> rather than linear IE when displaying all successive ionisation energies of an atom on one graph?",
+        o: [
+          "Because log<sub>10</sub> removes all jumps between shells",
+          "Because ionisation energies can be negative",
+          "Because successive IEs span several orders of magnitude (10<sup>2</sup> to 10<sup>5</sup> kJ mol<sup>&minus;1</sup>), and a log scale keeps early jumps clearly visible",
+          "Because log<sub>10</sub> converts J mol<sup>&minus;1</sup> into kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 2,
+        e: "On a linear scale, inner-shell IEs (&gt;50 000 kJ mol<sup>&minus;1</sup>) crush the early valence IEs (&lt;3000) flat against the x-axis. A log scale compresses orders of magnitude cleanly."
+      },
+      {
+        q: "In calcium (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup>), between which two successive ionisations does the first <strong>large shell jump</strong> occur?",
+        o: [
+          "Between IE<sub>2</sub> and IE<sub>3</sub> (removing the 3rd electron from 3p instead of 4s)",
+          "Between IE<sub>1</sub> and IE<sub>2</sub>",
+          "Between IE<sub>3</sub> and IE<sub>4</sub>",
+          "Between IE<sub>8</sub> and IE<sub>9</sub>"
+        ],
+        a: 0,
+        e: "Ca has 2 outer electrons in 4s (IE<sub>1</sub> = 590, IE<sub>2</sub> = 1150). The 3rd electron must be pulled from the inner 3p shell (IE<sub>3</sub> = 4940 kJ mol<sup>&minus;1</sup>)."
+      },
+      {
+        q: "An element in Period 2 has a huge jump between <strong>IE<sub>6</sub> (13 327 kJ mol<sup>&minus;1</sup>)</strong> and <strong>IE<sub>7</sub> (71 337 kJ mol<sup>&minus;1</sup>)</strong>. What is the element?",
+        o: [
+          "Carbon (C)",
+          "Nitrogen (N)",
+          "Sulfur (S)",
+          "Oxygen (O)"
+        ],
+        a: 3,
+        e: "A big jump after IE<sub>6</sub> indicates 6 valence electrons (Group 16). In Period 2, Group 16 is oxygen (O)."
+      },
+      {
+        q: "On a log<sub>10</sub>(IE) graph for aluminium (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup>), what causes the <strong>smaller step</strong> between IE<sub>1</sub> and IE<sub>2</sub> before the huge jump at IE<sub>4</sub>?",
+        o: [
+          "Entering the 1s core shell",
+          "Moving from the 3p subshell (IE<sub>1</sub>) to the lower-energy, less-shielded 3s subshell (IE<sub>2</sub>)",
+          "An increase in atomic number",
+          "Removing an electron from 2p"
+        ],
+        a: 1,
+        e: "Small steps on a successive IE plot reveal subshells within the same main shell (3p &rarr; 3s), whereas huge cliffs reveal a new main shell (3s &rarr; 2p)."
+      },
+      {
+        q: "How do the successive ionisation energies of <strong>iron (Fe)</strong> help explain its <strong>variable oxidation states</strong> (such as Fe<sup>2+</sup> and Fe<sup>3+</sup>)?",
+        o: [
+          "The 4s and 3d sublevels are very close in energy, so successive IEs rise gradually with no large jump between 4s and 3d",
+          "Iron has a huge jump between IE<sub>2</sub> and IE<sub>3</sub>, just like calcium",
+          "Iron loses electrons from 3p before 4s",
+          "Iron's successive ionisation energies decrease after IE<sub>2</sub>"
+        ],
+        a: 0,
+        e: "Because 4s and 3d energies are very similar, removing both 4s electrons and then one or more 3d electrons does not hit a large energy jump."
+      },
+      {
+        q: "A Period 3 element has successive ionisation energies (kJ mol<sup>&minus;1</sup>): <strong>787, 1577, 3232, 4356, 16 091, 19 805</strong>. What is the formula of its chloride?",
+        o: [
+          "XCl",
+          "XCl<sub>2</sub>",
+          "XCl<sub>4</sub> (SiCl<sub>4</sub>)",
+          "XCl<sub>3</sub>"
+        ],
+        a: 2,
+        e: "The huge jump between IE<sub>4</sub> (4356) and IE<sub>5</sub> (16 091) shows 4 valence electrons (Group 14). In Period 3, that is silicon (Si), which forms SiCl<sub>4</sub>."
+      }
+    ], { title: "H3 Quick Check (8 questions)", note: "HL & S1.3 Finale: check your understanding of successive IEs, log plots, group deduction, and transition metals.", hl: true });
+  </script>
+</body>
+</html>

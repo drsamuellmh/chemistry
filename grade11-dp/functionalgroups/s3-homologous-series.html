@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S3 · Homologous Series &amp; Physical Property Trends (S3.2.3–4)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .series-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ser-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ser-btn .sw {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .ser-btn.on {
+      background: var(--panel);
+      border-color: var(--navy);
+    }
+    .ser-btn:not(.on) {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+    .iso-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .iso-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .iso-svg-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      text-align: center;
+    }
+    .chem-code {
+      font-family: var(--f-mono);
+      background: var(--panel);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.93em;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S3</span>
+          <span class="s">CH<sub>2</sub></span>
+          <span class="n">S3.2.3&ndash;4</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 3 of 5 · SL + HL</span> Structure 3.2.3 &amp; 3.2.4</p>
+          <h1>Homologous Series &amp; Physical Property Trends</h1>
+          <p class="lead">Carbon's ability to form strong covalent bonds with itself generates homologous series whose members differ by a single &ndash;CH<sub>2</sub>&ndash; unit. Once you link chain length, branching, and functional groups to intermolecular forces, boiling points and solubility trends become predictable.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Catenation &amp; Homologous Series</a>
+            <a href="#step-2">2. General Formulas (All 12 Series)</a>
+            <a href="#step-3">3. Boiling Point, Branching &amp; IMFs</a>
+            <a href="#step-4">4. Interactive Trend Plotter &amp; Branching Lab</a>
+            <a href="#step-5">5. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 · Catenation &amp; Series Features (S3.2.3)</p>
+        <h2>Why Carbon Forms So Many Compounds: Catenation &amp; Homologous Series</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Catenation in Carbon</h3>
+            <p>Organic chemistry is the chemistry of carbon compounds. Carbon forms a vast number of compounds because it forms <strong>strong covalent bonds with itself</strong>, building straight chains, branched chains, and rings.</p>
+            <p>The tendency of identical atoms to form covalent bonds with each other and build chains is called <strong>catenation</strong>. Carbon always forms <strong>four covalent bonds</strong> (which can be single, double, or triple bonds).</p>
+          </div>
+          <div class="card top-green">
+            <h3>Five Characteristics of a Homologous Series</h3>
+            <p>A <strong>homologous series</strong> is a family of organic compounds having the same functional group and same general formula, where successive members differ by <span class="chem-code">&ndash;CH<sub>2</sub>&ndash;</span>:</p>
+            <ol>
+              <li>Every member has the <strong>same functional group</strong>.</li>
+              <li>Every member fits the <strong>same general formula</strong>.</li>
+              <li>Successive members differ by a single <strong>&ndash;CH<sub>2</sub>&ndash;</strong> unit (the <strong>homologous increment</strong>, adding 1 C, 2 H, and <strong>8 electrons</strong>).</li>
+              <li>Members show <strong>similar chemical properties</strong> (controlled by the dominant functional group).</li>
+              <li>Members show <strong>gradually changing physical properties</strong> (boiling point, melting point, density, and viscosity).</li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 style="margin-top:6px">Example: The Homologous Series of Alkanes (C<sub>1</sub> to C<sub>5</sub>)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name of alkane</th>
+                <th>Number of carbons</th>
+                <th>Chemical formula</th>
+                <th>Melting point / &deg;C</th>
+                <th>Boiling point / &deg;C</th>
+                <th>State at room temperature (25 &deg;C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Methane</strong></td><td>1</td><td>CH<sub>4</sub></td><td>&minus;182</td><td>&minus;162</td><td>gas</td></tr>
+              <tr><td><strong>Ethane</strong></td><td>2</td><td>C<sub>2</sub>H<sub>6</sub></td><td>&minus;183</td><td>&minus;89</td><td>gas</td></tr>
+              <tr><td><strong>Propane</strong></td><td>3</td><td>C<sub>3</sub>H<sub>8</sub></td><td>&minus;188</td><td>&minus;42</td><td>gas</td></tr>
+              <tr><td><strong>Butane</strong></td><td>4</td><td>C<sub>4</sub>H<sub>10</sub></td><td>&minus;138</td><td>&minus;1</td><td>gas</td></tr>
+              <tr><td><strong>Pentane</strong></td><td>5</td><td>C<sub>5</sub>H<sub>12</sub></td><td>&minus;130</td><td>36</td><td>liquid</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>Observing the Table:</strong> Boiling point increases smoothly with every added &ndash;CH<sub>2</sub>&ndash; unit, shifting alkanes from gases (C<sub>1</sub>&ndash;C<sub>4</sub>) to liquids (from C<sub>5</sub> onwards). Melting point also rises overall, though methane to propane shows a small dip because solid-state melting depends strongly on how symmetrically molecules pack in a crystal lattice.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 · General Formulas (S3.2.3)</p>
+        <h2>General Formulas of All 12 IB Homologous Series</h2>
+
+        <p>Every homologous series can be summarised by a single algebraic <strong>general formula</strong>. Notice how certain pairs of series share the exact same molecular general formula because they are functional-group isomers of one another.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Homologous series</th>
+                <th>General formula</th>
+                <th>Structural shorthand</th>
+                <th>Example &amp; formula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Alkanes</strong></td><td>C<sub>n</sub>H<sub>2n+2</sub> (<em>n</em> &ge; 1)</td><td>R&ndash;H</td><td>Propane (C<sub>3</sub>H<sub>8</sub>)</td></tr>
+              <tr><td><strong>Alkenes</strong></td><td>C<sub>n</sub>H<sub>2n</sub> (<em>n</em> &ge; 2)*</td><td>R&ndash;CH=CH&ndash;R'</td><td>Propene (C<sub>3</sub>H<sub>6</sub>)</td></tr>
+              <tr><td><strong>Alkynes</strong></td><td>C<sub>n</sub>H<sub>2n&minus;2</sub> (<em>n</em> &ge; 2)</td><td>R&ndash;C&equiv;C&ndash;R'</td><td>Propyne (C<sub>3</sub>H<sub>4</sub>)</td></tr>
+              <tr><td><strong>Halogenoalkanes</strong></td><td>C<sub>n</sub>H<sub>2n+1</sub>X</td><td>R&ndash;X</td><td>Chloropropane (C<sub>3</sub>H<sub>7</sub>Cl)</td></tr>
+              <tr><td><strong>Alcohols</strong></td><td>C<sub>n</sub>H<sub>2n+1</sub>OH (C<sub>n</sub>H<sub>2n+2</sub>O)</td><td>R&ndash;OH</td><td>Propan-1-ol (C<sub>3</sub>H<sub>7</sub>OH)</td></tr>
+              <tr><td><strong>Aldehydes</strong></td><td>C<sub>n</sub>H<sub>2n</sub>O (<em>n</em> &ge; 1)</td><td>R&ndash;CHO</td><td>Propanal (C<sub>3</sub>H<sub>6</sub>O)</td></tr>
+              <tr><td><strong>Ketones</strong></td><td>C<sub>n</sub>H<sub>2n</sub>O (<em>n</em> &ge; 3)</td><td>R&ndash;(C=O)&ndash;R'</td><td>Propanone (CH<sub>3</sub>COCH<sub>3</sub>, C<sub>3</sub>H<sub>6</sub>O)</td></tr>
+              <tr><td><strong>Carboxylic acids</strong></td><td>C<sub>n</sub>H<sub>2n+1</sub>COOH (C<sub>m</sub>H<sub>2m</sub>O<sub>2</sub>, where <em>m</em> = <em>n</em> + 1)</td><td>R&ndash;COOH</td><td>Propanoic acid (C<sub>2</sub>H<sub>5</sub>COOH)</td></tr>
+              <tr><td><strong>Ethers</strong></td><td>C<sub>n</sub>H<sub>2n+2</sub>O (<em>n</em> &ge; 2)</td><td>R&ndash;O&ndash;R'</td><td>Methoxymethane (CH<sub>3</sub>OCH<sub>3</sub>)</td></tr>
+              <tr><td><strong>Amines (primary)</strong></td><td>C<sub>n</sub>H<sub>2n+1</sub>NH<sub>2</sub></td><td>R&ndash;NH<sub>2</sub></td><td>Propan-1-amine (C<sub>3</sub>H<sub>7</sub>NH<sub>2</sub>)</td></tr>
+              <tr><td><strong>Amides</strong></td><td>C<sub>n</sub>H<sub>2n+1</sub>NO</td><td>R&ndash;CONH<sub>2</sub> or R&ndash;CONH&ndash;R'</td><td><em>N</em>-methylethanamide (CH<sub>3</sub>CONHCH<sub>3</sub>)</td></tr>
+              <tr><td><strong>Esters</strong></td><td>C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (<em>n</em> &ge; 2)</td><td>R&ndash;COO&ndash;R'</td><td>Methyl methanoate (HCOOCH<sub>3</sub>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="muted" style="font-size:15px">*Ethene (C<sub>2</sub>H<sub>4</sub>) is the smallest possible alkene because a minimum of two carbon atoms is required to form a carbon-carbon double bond (and likewise ethyne, C<sub>2</sub>H<sub>2</sub>, is the smallest alkyne, while propanone, C<sub>3</sub>H<sub>6</sub>O, is the smallest ketone).</p>
+
+        <div class="callout good">
+          <span class="callout-title">Isomeric General-Formula Pairs to Remember</span>
+          <p>Three pairs of homologous series share identical molecular general formulas: <strong>Alcohols &amp; Ethers</strong> (C<sub>n</sub>H<sub>2n+2</sub>O), <strong>Aldehydes &amp; Ketones</strong> (C<sub>n</sub>H<sub>2n</sub>O), and <strong>Carboxylic acids &amp; Esters</strong> (C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>). This becomes directly useful when deducing structural isomers in Lesson S5.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 · Intermolecular Forces &amp; Physical Trends (S3.2.4)</p>
+        <h2>Explaining Boiling Points, Branching &amp; Solubility Trends</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>1. Increasing Chain Length</h3>
+            <p>As you ascend any homologous series, each additional <strong>&ndash;CH<sub>2</sub>&ndash;</strong> homologous increment adds <strong>8 electrons</strong> (6 from C and 2 from H) and increases molecular surface area.</p>
+            <ul>
+              <li>A larger, more polarisable electron cloud creates stronger temporary instantaneous dipoles and induced dipoles (<strong>London dispersion forces</strong>).</li>
+              <li>More thermal energy is needed to overcome these intermolecular attractions, so <strong>boiling point, melting point, density, and viscosity (resistance to flow) increase</strong>, while <strong>volatility (how easily a liquid evaporates) decreases</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-brick">
+            <h3>2. Effect of Functional Groups (Similar M<sub>r</sub>)</h3>
+            <p>When comparing molecules with similar molar mass, the strongest type of intermolecular force determines the boiling point order:</p>
+            <ol>
+              <li><strong>Alkanes</strong> (non-polar): London dispersion only (lowest b.p.).</li>
+              <li><strong>Aldehydes, ketones, haloalkanes, ethers, esters</strong> (polar): London dispersion + <strong>permanent dipole-dipole</strong> forces.</li>
+              <li><strong>Alcohols &amp; primary amines</strong>: London + dipole-dipole + <strong>hydrogen bonding</strong>.</li>
+              <li><strong>Carboxylic acids</strong>: highest b.p., because &ndash;COOH forms stable <strong>hydrogen-bonded dimers</strong> (two hydrogen bonds per pair of molecules).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>3. Effect of Chain Branching (Equal M<sub>r</sub>)</h3>
+            <p>Consider the three structural isomers of C<sub>5</sub>H<sub>12</sub> (all have <em>M</em><sub>r</sub> = 72.17 and identical electron counts):</p>
+            <ul>
+              <li><strong>Pentane</strong> (unbranched): b.p. <strong>36 &deg;C</strong></li>
+              <li><strong>2-Methylbutane</strong> (1 branch): b.p. <strong>28 &deg;C</strong></li>
+              <li><strong>2,2-Dimethylpropane</strong> (2 branches): b.p. <strong>10 &deg;C</strong></li>
+            </ul>
+            <p>More branching makes the molecule more compact and spherical, reducing the <strong>surface area of contact</strong> between neighbouring molecules. Fewer points of contact weaken London dispersion forces, lowering the boiling point.</p>
+          </div>
+
+          <div class="card">
+            <h3>4. Water Solubility Trend</h3>
+            <p>Short-chain alcohols, carboxylic acids, aldehydes, ketones, and amines (C<sub>1</sub>&ndash;C<sub>3</sub>) are soluble or miscible (mixes completely in all proportions) in water because their polar functional groups form <strong>hydrogen bonds with water molecules</strong>.</p>
+            <p>As the non-polar hydrophobic hydrocarbon chain lengthens (from C<sub>4</sub> upwards), the non-polar tail disrupts water's hydrogen-bonding network and can only form weak London dispersion interactions with water, so <strong>water solubility decreases sharply</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout trap">
+          <span class="callout-title">Exam Trap · Covalent Bonds Do Not Break During Boiling</span>
+          <p>Never write that longer carbon chains have "more covalent bonds to break" when explaining higher boiling points. Boiling a molecular liquid overcomes <strong>intermolecular forces</strong> (London dispersion, dipole-dipole, or hydrogen bonds) <em>between</em> intact molecules; the intramolecular covalent bonds remain unbroken.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 · Interactive Lab</p>
+        <h2>Boiling-Point Trend Plotter &amp; Branching Isomer Comparator</h2>
+        <p>Toggle homologous series on or off in the boiling-point chart below and pick any carbon number (C<sub>1</sub> to C<sub>6</sub>) to compare intermolecular forces side by side. Then inspect how branching alters molecular contact area in the C<sub>5</sub>H<sub>12</sub> comparator.</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Part A · Chain Length &amp; Functional Group Plotter</span>
+              <h3>Boiling Points Across Four Homologous Series (C<sub>1</sub>&ndash;C<sub>6</sub>)</h3>
+            </div>
+            <span class="badge sl">Toggle series &amp; select carbon count</span>
+          </div>
+
+          <div class="series-toggles" role="group" aria-label="Toggle homologous series visibility" id="ser-toggles">
+            <button class="ser-btn on" type="button" data-ser="alkane" aria-pressed="true"><span class="sw" style="background:#1f5a96"></span>Alkanes (London only)</button>
+            <button class="ser-btn on" type="button" data-ser="aldehyde" aria-pressed="true"><span class="sw" style="background:#7c5100"></span>Aldehydes (Dipole-dipole)</button>
+            <button class="ser-btn on" type="button" data-ser="alcohol" aria-pressed="true"><span class="sw" style="background:#266939"></span>Alcohols (H-bonding)</button>
+            <button class="ser-btn on" type="button" data-ser="acid" aria-pressed="true"><span class="sw" style="background:#a23b1e"></span>Carboxylic acids (H-bond dimers)</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="c-slider">Highlight Carbon Number (<em>n</em>)</label>
+            <input type="range" id="c-slider" min="1" max="6" step="1" value="3">
+            <output id="c-out">n = 3 (C<sub>3</sub>)</output>
+          </div>
+
+          <div class="svg-stage" id="bp-chart-host"></div>
+
+          <div class="ro-grid" id="bp-cards"></div>
+          <div class="callout info" id="bp-explain" aria-live="polite"></div>
+        </div>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Part B · Chain Branching Comparator</span>
+              <h3>Isomers of C<sub>5</sub>H<sub>12</sub> (Same M<sub>r</sub> = 72.17, Different Surface Contact)</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Select C5H12 isomer" id="iso-picker">
+              <button class="btn active" type="button" data-iso="pentane" aria-pressed="true">Pentane (36 &deg;C)</button>
+              <button class="btn" type="button" data-iso="isopentane" aria-pressed="false">2-Methylbutane (28 &deg;C)</button>
+              <button class="btn" type="button" data-iso="neopentane" aria-pressed="false">2,2-Dimethylpropane (10 &deg;C)</button>
+            </div>
+          </div>
+
+          <div class="iso-grid">
+            <div class="iso-svg-box">
+              <div id="iso-svg"></div>
+              <p class="muted" style="font-size:13.5px;margin-top:8px">Shaded blue region illustrates intermolecular surface-contact area between two neighbouring molecules.</p>
+            </div>
+            <div>
+              <div class="ro-grid">
+                <div class="ro-card"><span class="ro-k">Boiling Point</span><span class="ro-v" id="iso-bp"></span></div>
+                <div class="ro-card"><span class="ro-k">3D Shape</span><span class="ro-v" id="iso-shape"></span></div>
+                <div class="ro-card"><span class="ro-k">Surface Contact</span><span class="ro-v" id="iso-contact"></span></div>
+                <div class="ro-card"><span class="ro-k">London Forces</span><span class="ro-v" id="iso-imf"></span></div>
+              </div>
+              <div class="callout info" style="margin-top:14px" id="iso-note" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 · Check Your Understanding</p>
+        <h2>S3 Quick Check (8 Questions)</h2>
+        <div id="qc-s3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s3-homologous-series.html");
+
+    var SERIES = {
+      alkane: {
+        label: "Alkanes", color: "#1f5a96", imf: "London dispersion only",
+        names: ["Methane", "Ethane", "Propane", "Butane", "Pentane", "Hexane"],
+        forms: ["CH<sub>4</sub>", "C<sub>2</sub>H<sub>6</sub>", "C<sub>3</sub>H<sub>8</sub>", "C<sub>4</sub>H<sub>10</sub>", "C<sub>5</sub>H<sub>12</sub>", "C<sub>6</sub>H<sub>14</sub>"],
+        bp: [-162, -89, -42, -1, 36, 69]
+      },
+      aldehyde: {
+        label: "Aldehydes", color: "#7c5100", imf: "Permanent dipole-dipole + London",
+        names: ["Methanal", "Ethanal", "Propanal", "Butanal", "Pentanal", "Hexanal"],
+        forms: ["HCHO", "CH<sub>3</sub>CHO", "C<sub>2</sub>H<sub>5</sub>CHO", "C<sub>3</sub>H<sub>7</sub>CHO", "C<sub>4</sub>H<sub>9</sub>CHO", "C<sub>5</sub>H<sub>11</sub>CHO"],
+        bp: [-19, 20, 49, 75, 103, 131]
+      },
+      alcohol: {
+        label: "Alcohols", color: "#266939", imf: "Hydrogen bonding + London",
+        names: ["Methanol", "Ethanol", "Propan-1-ol", "Butan-1-ol", "Pentan-1-ol", "Hexan-1-ol"],
+        forms: ["CH<sub>3</sub>OH", "C<sub>2</sub>H<sub>5</sub>OH", "C<sub>3</sub>H<sub>7</sub>OH", "C<sub>4</sub>H<sub>9</sub>OH", "C<sub>5</sub>H<sub>11</sub>OH", "C<sub>6</sub>H<sub>13</sub>OH"],
+        bp: [65, 78, 97, 118, 138, 157]
+      },
+      acid: {
+        label: "Carboxylic acids", color: "#a23b1e", imf: "H-bonded dimers + London",
+        names: ["Methanoic acid", "Ethanoic acid", "Propanoic acid", "Butanoic acid", "Pentanoic acid", "Hexanoic acid"],
+        forms: ["HCOOH", "CH<sub>3</sub>COOH", "C<sub>2</sub>H<sub>5</sub>COOH", "C<sub>3</sub>H<sub>7</sub>COOH", "C<sub>4</sub>H<sub>9</sub>COOH", "C<sub>5</sub>H<sub>11</sub>COOH"],
+        bp: [101, 118, 141, 164, 186, 205]
+      }
+    };
+
+    var serVisible = { alkane: true, aldehyde: true, alcohol: true, acid: true };
+    var activeN = 3;
+
+    function renderBpChart() {
+      var W = 680, H = 310;
+      var padL = 62, padR = 26, padT = 22, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var yMin = -180, yMax = 220;
+
+      function xOf(n) { return padL + ((n - 1) / 5) * plotW; }
+      function yOf(t) { return padT + ((yMax - t) / (yMax - yMin)) * plotH; }
+
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Boiling points vs carbon number for four homologous series">';
+      /* Horizontal grid lines */
+      var yTicks = [-150, -100, -50, 0, 50, 100, 150, 200];
+      yTicks.forEach(function (tv) {
+        var yy = yOf(tv).toFixed(1);
+        var isZero = tv === 0;
+        svg += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="' + (isZero ? "#94a3b8" : "#e2e8f0") + '" stroke-width="' + (isZero ? "1.6" : "1") + '"' + (isZero ? ' stroke-dasharray="5,4"' : '') + '/>';
+        svg += '<text x="' + (padL - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end" font-size="11.5" fill="#5a6573">' + (tv < 0 ? "&minus;" + Math.abs(tv) : tv) + '</text>';
+      });
+
+      /* Vertical highlight line for activeN */
+      var hx = xOf(activeN).toFixed(1);
+      svg += '<line x1="' + hx + '" y1="' + padT + '" x2="' + hx + '" y2="' + (H - padB) + '" stroke="#1f3a5f" stroke-width="1.8" stroke-dasharray="4,3" opacity="0.55"/>';
+
+      /* Axes */
+      svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="#1f3a5f" stroke-width="2"/>';
+      svg += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#1f3a5f" stroke-width="2"/>';
+
+      /* X ticks */
+      for (var n = 1; n <= 6; n++) {
+        var xx = xOf(n).toFixed(1);
+        svg += '<text x="' + xx + '" y="' + (H - padB + 20) + '" text-anchor="middle" font-size="12.5" font-weight="' + (n === activeN ? "700" : "600") + '" fill="' + (n === activeN ? "#1f3a5f" : "#5a6573") + '">C' + n + '</text>';
+      }
+      svg += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Number of carbon atoms (n)</text>';
+      svg += '<text x="16" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430" transform="rotate(-90 16 ' + (padT + plotH / 2) + ')">Boiling point / &deg;C</text>';
+
+      /* Plot each visible series */
+      Object.keys(SERIES).forEach(function (k) {
+        if (!serVisible[k]) return;
+        var s = SERIES[k];
+        var pts = s.bp.map(function (val, idx) {
+          return xOf(idx + 1).toFixed(1) + "," + yOf(val).toFixed(1);
+        }).join(" ");
+        svg += '<polyline points="' + pts + '" fill="none" stroke="' + s.color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+        s.bp.forEach(function (val, idx) {
+          var cx = xOf(idx + 1).toFixed(1);
+          var cy = yOf(val).toFixed(1);
+          var isAct = (idx + 1) === activeN;
+          svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (isAct ? "6.5" : "4") + '" fill="' + (isAct ? "#ffffff" : s.color) + '" stroke="' + s.color + '" stroke-width="' + (isAct ? "3" : "1.5") + '"/>';
+          if (isAct) {
+            var labelY = Number(cy) - 10;
+            var labelX = activeN === 1 ? (Number(cx) + 10).toFixed(1) : (activeN === 6 ? (Number(cx) - 10).toFixed(1) : cx);
+            var anchor = activeN === 1 ? "start" : (activeN === 6 ? "end" : "middle");
+            svg += '<text x="' + labelX + '" y="' + labelY + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="' + s.color + '">' + (val < 0 ? "&minus;" + Math.abs(val) : val) + '&deg;C</text>';
+          }
+        });
+      });
+
+      svg += '</svg>';
+      byId("bp-chart-host").innerHTML = svg;
+
+      /* Readout cards for activeN */
+      var cardsHost = byId("bp-cards");
+      cardsHost.innerHTML = "";
+      var idx = activeN - 1;
+      Object.keys(SERIES).forEach(function (k) {
+        if (!serVisible[k]) return;
+        var s = SERIES[k];
+        var val = s.bp[idx];
+        var bpStr = (val < 0 ? "&minus;" + Math.abs(val) : String(val)) + " &deg;C";
+        var card = document.createElement("div");
+        card.className = "ro-card";
+        card.style.borderTop = "4px solid " + s.color;
+        card.innerHTML =
+          '<span class="ro-k">' + escHtml(s.label) + ' (C' + activeN + ')</span>' +
+          '<span class="ro-v">' + escHtml(s.names[idx]) + ' &middot; ' + bpStr + '</span>' +
+          '<span class="muted" style="font-size:13px">' + s.forms[idx] + ' &middot; ' + escHtml(s.imf) + '</span>';
+        cardsHost.appendChild(card);
+      });
+
+      var alkBp = SERIES.alkane.bp[idx];
+      var acidBp = SERIES.acid.bp[idx];
+      var stepFrom = activeN === 6 ? 5 : activeN;
+      var stepTo = activeN === 6 ? 6 : activeN + 1;
+      byId("bp-explain").innerHTML =
+        "<strong>At n = " + activeN + " carbons:</strong> Moving vertically from " +
+        escHtml(SERIES.alkane.names[idx]) + " (" + (alkBp < 0 ? "&minus;" + Math.abs(alkBp) : alkBp) + " &deg;C, London forces only) to " +
+        escHtml(SERIES.acid.names[idx]) + " (" + acidBp + " &deg;C, hydrogen-bonded dimers) raises the boiling point by <strong>" + (acidBp - alkBp) + " &deg;C</strong>. " +
+        "Moving horizontally from C<sub>" + stepFrom + "</sub> to C<sub>" + stepTo + "</sub> adds one &ndash;CH<sub>2</sub>&ndash; unit (+8 electrons), strengthening London dispersion forces across every series.";
+    }
+
+    document.querySelectorAll("#ser-toggles [data-ser]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.dataset.ser;
+        var countOn = Object.keys(serVisible).filter(function (x) { return serVisible[x]; }).length;
+        if (serVisible[k] && countOn <= 1) return;
+        serVisible[k] = !serVisible[k];
+        btn.classList.toggle("on", serVisible[k]);
+        btn.setAttribute("aria-pressed", serVisible[k] ? "true" : "false");
+        renderBpChart();
+      });
+    });
+
+    byId("c-slider").addEventListener("input", function (ev) {
+      activeN = Number(ev.target.value);
+      byId("c-out").innerHTML = "n = " + activeN + " (C<sub>" + activeN + "</sub>)";
+      renderBpChart();
+    });
+
+    /* Part B: Branching Isomer Comparator */
+    var ISOS = {
+      pentane: {
+        bp: "36 &deg;C (liquid at 25 &deg;C)",
+        shape: "Long, unbranched zig-zag chain",
+        contact: "Maximum surface contact",
+        imf: "Strongest London dispersion forces",
+        note: "<strong>Pentane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>):</strong> Neighbouring chains lie closely along their entire length, maximising temporary induced dipole attractions and producing the highest boiling point of the three C<sub>5</sub>H<sub>12</sub> isomers.",
+        svg: '<svg viewBox="0 0 320 155" width="310" height="150" role="img" aria-label="Two pentane molecules with large surface contact">' +
+          '<rect x="44" y="64" width="232" height="28" rx="14" fill="#eaf2fb" stroke="#7fa9d9" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+          '<text x="160" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">Large contact zone (strong London forces)</text>' +
+          '<polyline points="46,52 103,24 160,52 217,24 274,52" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<polyline points="46,128 103,100 160,128 217,100 274,128" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>'
+      },
+      isopentane: {
+        bp: "28 &deg;C (volatile liquid)",
+        shape: "4-carbon chain with 1 methyl branch",
+        contact: "Intermediate surface contact",
+        imf: "Moderate London dispersion forces",
+        note: "<strong>2-Methylbutane (CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>):</strong> The single methyl branch prevents neighbouring molecules from packing as closely as straight pentane chains, reducing London dispersion forces and lowering the boiling point by 8 &deg;C.",
+        svg: '<svg viewBox="0 0 320 155" width="310" height="150" role="img" aria-label="Two 2-methylbutane molecules with moderate surface contact">' +
+          '<ellipse cx="165" cy="78" rx="76" ry="15" fill="#eaf2fb" stroke="#7fa9d9" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+          '<text x="165" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">Moderate contact zone</text>' +
+          '<polyline points="62,56 122,28 182,56 242,28" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="122" y1="28" x2="122" y2="8" stroke="#a23b1e" stroke-width="4" stroke-linecap="round"/>' +
+          '<polyline points="72,130 132,102 192,130 252,102" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="132" y1="102" x2="132" y2="146" stroke="#a23b1e" stroke-width="4" stroke-linecap="round"/>' +
+          '</svg>'
+      },
+      neopentane: {
+        bp: "10 &deg;C (gas at 25 &deg;C)",
+        shape: "Compact, nearly spherical (2 branches)",
+        contact: "Minimal point-like contact",
+        imf: "Weakest London dispersion forces",
+        note: "<strong>2,2-Dimethylpropane (C(CH<sub>3</sub>)<sub>4</sub>):</strong> Double branching produces a nearly spherical shape that touches neighbouring molecules at only a tiny contact zone. Weak London dispersion forces mean it boils at just 10 &deg;C.",
+        svg: '<svg viewBox="0 0 320 155" width="310" height="150" role="img" aria-label="Two 2,2-dimethylpropane molecules with small spherical contact">' +
+          '<circle cx="96" cy="78" r="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+          '<circle cx="224" cy="78" r="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+          '<ellipse cx="160" cy="78" rx="18" ry="22" fill="#eaf2fb" stroke="#7fa9d9" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+          '<line x1="68" y1="78" x2="124" y2="78" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="96" y1="50" x2="96" y2="106" stroke="#a23b1e" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="196" y1="78" x2="252" y2="78" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="224" y1="50" x2="224" y2="106" stroke="#a23b1e" stroke-width="4" stroke-linecap="round"/>' +
+          '<text x="160" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">Small point-like contact (weakest London forces)</text>' +
+          '</svg>'
+      }
+    };
+
+    function pickIso(key) {
+      var d = ISOS[key] || ISOS.pentane;
+      document.querySelectorAll("#iso-picker [data-iso]").forEach(function (b) {
+        var on = b.dataset.iso === key;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      byId("iso-svg").innerHTML = d.svg;
+      byId("iso-bp").innerHTML = d.bp;
+      byId("iso-shape").textContent = d.shape;
+      byId("iso-contact").textContent = d.contact;
+      byId("iso-imf").textContent = d.imf;
+      byId("iso-note").innerHTML = d.note;
+    }
+
+    document.querySelectorAll("#iso-picker [data-iso]").forEach(function (b) {
+      b.addEventListener("click", function () { pickIso(b.dataset.iso); });
+    });
+
+    renderBpChart();
+    pickIso("pentane");
+
+    quickCheck(byId("qc-s3"), [
+      {
+        q: "By what structural unit and how many electrons do successive members of any homologous series differ?",
+        o: [
+          "By a &ndash;CH<sub>3</sub> group and 9 electrons",
+          "By a &ndash;CH&ndash; group and 7 electrons",
+          "By a &ndash;C<sub>2</sub>H<sub>4</sub>&ndash; group and 16 electrons",
+          "By a &ndash;CH<sub>2</sub>&ndash; group and 8 electrons"
+        ],
+        a: 3,
+        e: "Each successive member of a homologous series adds one &ndash;CH<sub>2</sub>&ndash; homologous increment: 1 carbon (6 e<sup>&minus;</sup>) + 2 hydrogens (2 e<sup>&minus;</sup>) = 8 electrons."
+      },
+      {
+        q: "Which pair of homologous series shares the same general molecular formula C<sub>n</sub>H<sub>2n</sub>O?",
+        o: [
+          "Alcohols and ethers",
+          "Aldehydes and ketones",
+          "Carboxylic acids and esters",
+          "Alkenes and alkynes"
+        ],
+        a: 1,
+        e: "Both aldehydes (such as propanal, CH<sub>3</sub>CH<sub>2</sub>CHO) and ketones (such as propanone, CH<sub>3</sub>COCH<sub>3</sub>) fit C<sub>n</sub>H<sub>2n</sub>O."
+      },
+      {
+        q: "Why does hexane (b.p. 69 &deg;C) have a higher boiling point than butane (b.p. &minus;1 &deg;C)?",
+        o: [
+          "Hexane molecules form permanent hydrogen bonds with one another.",
+          "Hexane has stronger C&ndash;C covalent bonds that require more energy to break during boiling.",
+          "Hexane has more electrons and a larger surface area, producing stronger London dispersion forces.",
+          "Hexane is polar whereas butane is completely non-polar."
+        ],
+        a: 2,
+        e: "Both alkanes are non-polar; hexane has 16 more electrons and a greater surface area than butane, leading to stronger London dispersion forces between molecules. Covalent bonds do not break during boiling."
+      },
+      {
+        q: "Arrange the three isomers of C<sub>5</sub>H<sub>12</sub> in order of INCREASING boiling point (lowest to highest).",
+        o: [
+          "2,2-dimethylpropane &lt; 2-methylbutane &lt; pentane",
+          "pentane &lt; 2-methylbutane &lt; 2,2-dimethylpropane",
+          "2-methylbutane &lt; 2,2-dimethylpropane &lt; pentane",
+          "2,2-dimethylpropane &lt; pentane &lt; 2-methylbutane"
+        ],
+        a: 0,
+        e: "Increased branching produces a more spherical shape with smaller surface contact area and weaker London dispersion forces: 2,2-dimethylpropane (10 &deg;C) &lt; 2-methylbutane (28 &deg;C) &lt; pentane (36 &deg;C)."
+      },
+      {
+        q: "Which statement explains why ethanoic acid (CH<sub>3</sub>COOH, M<sub>r</sub> = 60.06, b.p. 118 &deg;C) boils at a significantly higher temperature than propan-1-ol (C<sub>3</sub>H<sub>7</sub>OH, M<sub>r</sub> = 60.11, b.p. 97 &deg;C)?",
+        o: [
+          "Ethanoic acid has polar C=O bonds while propan-1-ol has only London forces.",
+          "Propan-1-ol cannot form intermolecular hydrogen bonds between molecules.",
+          "Ethanoic acid forms stable dimers with two hydrogen bonds per pair.",
+          "Ethanoic acid contains ionic bonds between molecules in the liquid state."
+        ],
+        a: 2,
+        e: "Although both compounds have virtually identical molar masses and form hydrogen bonds, carboxylic acids form stable dimers held together by two hydrogen bonds per pair of molecules."
+      },
+      {
+        q: "What is the term for carbon's ability to form strong covalent bonds with other carbon atoms to build chains, branches, and rings?",
+        o: [
+          "Catenation",
+          "Hybridisation",
+          "Isomerisation",
+          "Polarisation"
+        ],
+        a: 0,
+        e: "Catenation is the bonding of atoms of the same element into chains or rings. Carbon's strong C&ndash;C bonds make catenation extensive."
+      },
+      {
+        q: "What happens to the water solubility of straight-chain primary alcohols as you move from methanol (C<sub>1</sub>) to hexan-1-ol (C<sub>6</sub>)?",
+        o: [
+          "Solubility increases steadily because London dispersion forces with water become stronger.",
+          "Solubility decreases because the lengthening non-polar hydrocarbon chain disrupts water's hydrogen-bond network.",
+          "Solubility remains constant because every alcohol contains one &ndash;OH group.",
+          "Solubility drops immediately to zero starting at ethanol (C<sub>2</sub>)."
+        ],
+        a: 1,
+        e: "Short-chain alcohols (C<sub>1</sub>&ndash;C<sub>3</sub>) are miscible with water due to &ndash;OH hydrogen bonding, but as the hydrophobic alkyl chain grows longer, solubility falls sharply."
+      },
+      {
+        q: "Which statement is NOT a defining feature of a homologous series?",
+        o: [
+          "Members share the same functional group and similar chemical properties.",
+          "Members fit the same general formula.",
+          "Members show a gradual trend in physical properties such as boiling point.",
+          "All members have the exact same melting point and boiling point."
+        ],
+        a: 3,
+        e: "Physical properties such as boiling point, melting point, density, and viscosity change gradually across a homologous series rather than remaining identical."
+      }
+    ], { title: "S3 Quick Check · Homologous Series & Physical Trends" });
+  </script>
+</body>
+</html>

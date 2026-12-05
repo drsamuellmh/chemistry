@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S1 · Representing Formulas of Organic Compounds (S3.2.1)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .mol-svg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .mol-svg-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .mol-panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 8px;
+    }
+    .mol-panel-head {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+    }
+    .mol-panel-cap {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .mol-svg-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 175px;
+      background: #fafbfd;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .mini-svg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 780px) {
+      .mini-svg-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    .mini-svg-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      text-align: center;
+    }
+    .mini-svg-card p {
+      margin-top: 8px;
+      font-size: 14.5px;
+    }
+    .chem-code {
+      font-family: var(--f-mono);
+      background: var(--panel);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.94em;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S1</span>
+          <span class="s">C&ndash;H</span>
+          <span class="n">S3.2.1</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">Core 1 of 5 · SL + HL</span> Structure 3.2.1</p>
+          <h1>Representing Formulas of Organic Compounds</h1>
+          <p class="lead">Organic compounds can be represented in six distinct ways, from a simple ratio of atoms to a three-dimensional stereochemical projection. Choosing the right formula lets you communicate composition, connectivity, or 3D geometry clearly and concisely.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Empirical &amp; Molecular Formulas</a>
+            <a href="#step-2">2. Structural, Condensed &amp; Skeletal</a>
+            <a href="#step-3">3. Stereochemical 3D Formulas</a>
+            <a href="#step-4">4. Interactive Formula Interconverter</a>
+            <a href="#step-5">5. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 · Composition Formulas (S3.2.1)</p>
+        <h2>The Six Formula Types: Starting with Empirical &amp; Molecular</h2>
+
+        <p>Organic chemistry uses six standard representations. Each strips away or reveals a different layer of structural detail depending on what you need to analyse.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Formula type</th>
+                <th>What it shows</th>
+                <th>What it omits</th>
+                <th>Example (but-2-ene)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Empirical</strong></td>
+                <td>Simplest whole-number ratio of atoms in a molecule</td>
+                <td>Actual atom count and all bonding</td>
+                <td>CH<sub>2</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Molecular</strong></td>
+                <td>Actual number of each type of atom in one molecule</td>
+                <td>Connectivity and functional group position</td>
+                <td>C<sub>4</sub>H<sub>8</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Full structural (displayed)</strong></td>
+                <td>Spatial arrangement of all atoms and every covalent bond</td>
+                <td>True 3D bond angles (drawn flat at 90&deg;)</td>
+                <td>All 4 C, 8 H, 1 C=C, 2 C&ndash;C, 8 C&ndash;H bonds</td>
+              </tr>
+              <tr>
+                <td><strong>Condensed structural</strong></td>
+                <td>Carbon-by-carbon connectivity in one line of text</td>
+                <td>Most single covalent bonds (brackets show branches/repeats)</td>
+                <td>CH<sub>3</sub>CH=CHCH<sub>3</sub> or CH<sub>3</sub>CHCHCH<sub>3</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Skeletal</strong></td>
+                <td>Carbon backbone as zig-zag lines plus heteroatoms (atoms other than carbon and hydrogen, such as O, N, Cl, or Br) and functional H</td>
+                <td>Carbon atom symbols and C&ndash;H bonds</td>
+                <td>Zig-zag 4-carbon chain with double line in centre</td>
+              </tr>
+              <tr>
+                <td><strong>Stereochemical</strong></td>
+                <td>3D spatial orientation around a tetrahedral or chiral carbon</td>
+                <td>Often simplified elsewhere using skeletal lines</td>
+                <td>Solid lines (in-plane), solid wedge (front), dashed wedge (back)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Empirical Formula</h3>
+            <p>The <strong>empirical formula</strong> shows the <strong>simplest whole-number ratio</strong> of the atoms in a molecule.</p>
+            <p><strong>Example (hydrogen peroxide):</strong> Hydrogen peroxide has the molecular formula H<sub>2</sub>O<sub>2</sub>, containing 2 hydrogen atoms and 2 oxygen atoms. Dividing both subscripts by the common factor of 2 gives the empirical formula <strong>HO</strong>.</p>
+            <p><strong>Organic examples:</strong></p>
+            <ul>
+              <li>Butane (C<sub>4</sub>H<sub>10</sub>): divide by 2 &rarr; <strong>C<sub>2</sub>H<sub>5</sub></strong></li>
+              <li>Butene (C<sub>4</sub>H<sub>8</sub>): divide by 4 &rarr; <strong>CH<sub>2</sub></strong></li>
+            </ul>
+          </div>
+          <div class="card top-green">
+            <h3>Molecular Formula</h3>
+            <p>The <strong>molecular formula</strong> shows the <strong>actual number of atoms</strong> of each element in a single molecule.</p>
+            <p><strong>Example (butane vs butene):</strong></p>
+            <ul>
+              <li><strong>Butane</strong> is <strong>C<sub>4</sub>H<sub>10</sub></strong> because each molecule contains exactly 4 carbon atoms and 10 hydrogen atoms.</li>
+              <li><strong>Butene</strong> is <strong>C<sub>4</sub>H<sub>8</sub></strong> because each molecule contains exactly 4 carbon atoms and 8 hydrogen atoms.</li>
+            </ul>
+            <p class="muted">Notice that two completely different compounds can share the same empirical formula (for example, ethene C<sub>2</sub>H<sub>4</sub> and butene C<sub>4</sub>H<sub>8</sub> both have empirical formula CH<sub>2</sub>) or even the same molecular formula (isomers).</p>
+          </div>
+        </div>
+
+        <details class="reveal">
+          <summary>Worked Example: Deduce the molecular and empirical formulas of 8 organic compounds</summary>
+          <div class="reveal-body">
+            <p>To find the empirical formula from a molecular formula, divide every subscript by the greatest common divisor (GCD). Whenever any element has a subscript of 1 (such as a single O or Cl atom), the molecular and empirical formulas are identical.</p>
+            <div class="tbl-wrap" style="margin:4px 0">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Molecular formula</th>
+                    <th>Greatest common divisor</th>
+                    <th>Empirical formula</th>
+                    <th>Reasoning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>C<sub>2</sub>H<sub>4</sub>Cl<sub>2</sub></td><td>2</td><td><strong>CH<sub>2</sub>Cl</strong></td><td>2, 4, and 2 all divide by 2</td></tr>
+                  <tr><td>2</td><td>C<sub>5</sub>H<sub>10</sub>O</td><td>1</td><td><strong>C<sub>5</sub>H<sub>10</sub>O</strong></td><td>Single O atom prevents simplification</td></tr>
+                  <tr><td>3</td><td>C<sub>7</sub>H<sub>16</sub></td><td>1</td><td><strong>C<sub>7</sub>H<sub>16</sub></strong></td><td>7 and 16 share no common factor &gt; 1</td></tr>
+                  <tr><td>4</td><td>C<sub>6</sub>H<sub>14</sub>O</td><td>1</td><td><strong>C<sub>6</sub>H<sub>14</sub>O</strong></td><td>Single O atom prevents simplification</td></tr>
+                  <tr><td>5</td><td>C<sub>6</sub>H<sub>12</sub>O<sub>2</sub></td><td>2</td><td><strong>C<sub>3</sub>H<sub>6</sub>O</strong></td><td>6, 12, and 2 all divide by 2</td></tr>
+                  <tr><td>6</td><td>C<sub>6</sub>H<sub>13</sub>Cl</td><td>1</td><td><strong>C<sub>6</sub>H<sub>13</sub>Cl</strong></td><td>Single Cl atom prevents simplification</td></tr>
+                  <tr><td>7</td><td>C<sub>4</sub>H<sub>6</sub></td><td>2</td><td><strong>C<sub>2</sub>H<sub>3</sub></strong></td><td>4 and 6 both divide by 2</td></tr>
+                  <tr><td>8</td><td>C<sub>5</sub>H<sub>12</sub>O</td><td>1</td><td><strong>C<sub>5</sub>H<sub>12</sub>O</strong></td><td>Single O atom prevents simplification</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 · Connectivity Representations (S3.2.1)</p>
+        <h2>Full Structural, Condensed Structural &amp; Skeletal Formulas</h2>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Full Structural (Displayed / Graphical) Formula</h3>
+            <p>The <strong>full structural formula</strong> (also called the <strong>displayed</strong> or <strong>graphical formula</strong>) shows the spatial arrangement of <strong>all atoms and every covalent bond</strong> in a molecule.</p>
+            <p>For example, in <strong>2-methylbutane</strong> (C<sub>5</sub>H<sub>12</sub>), every single C&ndash;C bond and all twelve C&ndash;H bonds are drawn explicitly as individual lines. Always verify that every carbon atom forms exactly <strong>4 covalent bonds</strong>.</p>
+            <div class="callout info" style="padding:14px 16px">
+              <strong>Exam Check:</strong> When an IB question asks for a <em>full structural formula</em>, do not collapse &ndash;CH<sub>3</sub> or &ndash;OH into text clumps. Draw the O&ndash;H bond and every C&ndash;H bond explicitly.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Condensed Structural Formula</h3>
+            <p>A <strong>condensed structural formula</strong> provides enough information to identify the exact structure while omitting most covalent bond lines.</p>
+            <ul>
+              <li><strong>Repeating straight-chain units:</strong> Identical adjacent CH<sub>2</sub> groups can be bracketed, for example hexane as <span class="chem-code">CH<sub>3</sub>(CH<sub>2</sub>)<sub>4</sub>CH<sub>3</sub></span>.</li>
+              <li><strong>Branched side groups &amp; functional groups:</strong> Placed in brackets immediately after the carbon atom to which they are bonded, for example 2-methylbutane as <span class="chem-code">CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></span> and 2-methylpropan-1-ol as <span class="chem-code">(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH</span>.</li>
+              <li><strong>Multiple bonds:</strong> Double (<span class="chem-code">=</span>) and triple (<span class="chem-code">&equiv;</span>) bonds are often shown, such as <span class="chem-code">CH<sub>3</sub>CH=CHCH<sub>3</sub></span>, but IB papers may omit them (<span class="chem-code">CH<sub>3</sub>CHCHCH<sub>3</sub></span>). You are expected to deduce the double or triple bond by counting the hydrogens on each carbon.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card top-blue">
+          <h3>Skeletal Formula Rules</h3>
+          <p>A <strong>skeletal formula</strong> is a simplified displayed formula widely used by organic chemists for speed and clarity:</p>
+          <ul>
+            <li>All <strong>carbon-carbon bonds</strong> are represented by straight lines drawn in a zig-zag pattern.</li>
+            <li>Every <strong>line end</strong> and every <strong>vertex</strong> (where two or more lines meet) represents a <strong>carbon atom</strong>.</li>
+            <li>Hydrogen atoms bonded to carbon are <strong>omitted</strong> (each carbon is assumed to have enough H atoms to complete 4 bonds).</li>
+            <li>All <strong>heteroatoms</strong> (O, N, Cl, Br, etc.) and any <strong>hydrogen atoms bonded to a functional group heteroatom</strong> (such as &ndash;OH, &ndash;NH<sub>2</sub>, &ndash;COOH) <strong>must be shown explicitly</strong>.</li>
+          </ul>
+
+          <div class="mini-svg-row">
+            <div class="mini-svg-card">
+              <svg viewBox="0 0 180 90" width="180" height="90" role="img" aria-label="Skeletal formula of propane">
+                <polyline points="35,62 90,28 145,62" fill="none" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="35" cy="62" r="3" fill="#1f5a96"/>
+                <circle cx="90" cy="28" r="3" fill="#1f5a96"/>
+                <circle cx="145" cy="62" r="3" fill="#1f5a96"/>
+                <text x="35" y="80" text-anchor="middle" font-size="11" fill="#5a6573">C1</text>
+                <text x="90" y="18" text-anchor="middle" font-size="11" fill="#5a6573">C2</text>
+                <text x="145" y="80" text-anchor="middle" font-size="11" fill="#5a6573">C3</text>
+              </svg>
+              <p><strong>Propane</strong> (C<sub>3</sub>H<sub>8</sub>)<br><span class="muted">2 lines, 3 carbons (2 ends + 1 vertex)</span></p>
+            </div>
+            <div class="mini-svg-card">
+              <svg viewBox="0 0 180 90" width="180" height="90" role="img" aria-label="Skeletal formula of but-2-ene">
+                <line x1="25" y1="62" x2="68" y2="34" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+                <line x1="68" y1="34" x2="112" y2="62" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+                <line x1="74" y1="28" x2="114" y2="54" stroke="#a23b1e" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="112" y1="62" x2="155" y2="34" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+                <text x="90" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#a23b1e">C=C</text>
+              </svg>
+              <p><strong>But-2-ene</strong> (C<sub>4</sub>H<sub>8</sub>)<br><span class="muted">Double bond shown as two parallel lines</span></p>
+            </div>
+            <div class="mini-svg-card">
+              <svg viewBox="0 0 180 90" width="180" height="90" role="img" aria-label="Skeletal formula of ethanoic acid">
+                <line x1="36" y1="62" x2="86" y2="36" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+                <line x1="83" y1="36" x2="83" y2="14" stroke="#a23b1e" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="89" y1="36" x2="89" y2="14" stroke="#a23b1e" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="86" y1="36" x2="124" y2="58" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+                <text x="86" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#a23b1e">O</text>
+                <text x="140" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">OH</text>
+              </svg>
+              <p><strong>Ethanoic acid</strong> (CH<sub>3</sub>COOH)<br><span class="muted">Both O and functional H in &ndash;OH shown</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout trap">
+          <span class="callout-title">Exam Trap · Does Methane Have a Skeletal Formula?</span>
+          <p><strong>No.</strong> There is no skeletal formula for methane (CH<sub>4</sub>). Skeletal formulas replace carbon-carbon bonds with lines, so a molecule must contain at least <strong>two carbon atoms</strong> to be drawn skeletally. Drawing a single dot is unacceptable because a dot represents an unpaired electron in a free radical, and drawing a carbon atom with four C&ndash;H lines is a full structural formula rather than a skeletal formula.</p>
+        </div>
+
+        <details class="reveal">
+          <summary>Worked Example: Convert 3 condensed formulas into skeletal formulas</summary>
+          <div class="reveal-body">
+            <p>Count the carbon atoms in the longest chain first, sketch the zig-zag backbone, then attach branches and heteroatoms (remembering to keep H atoms bonded to O or N).</p>
+            <div class="mini-svg-row">
+              <div class="mini-svg-card">
+                <p style="margin-top:0;margin-bottom:8px"><strong>1.</strong> <span class="chem-code">CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>OH</span></p>
+                <svg viewBox="0 0 190 82" width="190" height="82" role="img" aria-label="Skeletal formula of butan-1-ol">
+                  <polyline points="20,56 54,28 88,56 122,28 150,50" fill="none" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="165" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">OH</text>
+                </svg>
+                <p><strong>Butan-1-ol:</strong> 4 carbons in a row, with the &ndash;OH group bonded to C1.</p>
+              </div>
+              <div class="mini-svg-card">
+                <p style="margin-top:0;margin-bottom:8px"><strong>2.</strong> <span class="chem-code">(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH</span></p>
+                <svg viewBox="0 0 190 82" width="190" height="82" role="img" aria-label="Skeletal formula of 2-methylpropan-1-ol">
+                  <polyline points="30,60 68,36 108,60 144,38" fill="none" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="68" y1="36" x2="68" y2="10" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>
+                  <text x="160" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">OH</text>
+                </svg>
+                <p><strong>2-Methylpropan-1-ol:</strong> 3-carbon chain with a methyl branch on C2 and &ndash;OH on C1.</p>
+              </div>
+              <div class="mini-svg-card">
+                <p style="margin-top:0;margin-bottom:8px"><strong>3.</strong> <span class="chem-code">CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub></span></p>
+                <svg viewBox="0 0 190 82" width="190" height="82" role="img" aria-label="Skeletal formula of ethoxyethane">
+                  <polyline points="24,56 58,28 84,48" fill="none" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polyline points="106,48 132,28 166,56" fill="none" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="95" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>
+                </svg>
+                <p><strong>Ethoxyethane:</strong> two ethyl chains joined through an explicit oxygen atom.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="reveal">
+          <summary>Worked Example: Convert 2 skeletal structures into full structural formulas (counting implicit H atoms)</summary>
+          <div class="reveal-body">
+            <p>To reverse a skeletal drawing into a full structural formula, place a <strong>C</strong> at every line end and vertex, then add enough <strong>&ndash;H</strong> bonds so that each carbon forms exactly <strong>4 covalent bonds</strong> (and draw out any explicit heteroatom bonds such as O&ndash;H).</p>
+            <div class="grid-2" style="margin-top:10px">
+              <div class="card">
+                <h4>1. Pentan-2-one (C<sub>5</sub>H<sub>10</sub>O)</h4>
+                <svg viewBox="0 0 210 86" width="210" height="86" role="img" aria-label="Skeletal formula of pentan-2-one" style="display:block;margin:6px auto">
+                  <polyline points="24,62 62,36 102,62 142,36 182,62" fill="none" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="59" y1="36" x2="59" y2="14" stroke="#a23b1e" stroke-width="2.6" stroke-linecap="round"/>
+                  <line x1="65" y1="36" x2="65" y2="14" stroke="#a23b1e" stroke-width="2.6" stroke-linecap="round"/>
+                  <text x="62" y="11" text-anchor="middle" font-size="13" font-weight="700" fill="#a23b1e">O</text>
+                </svg>
+                <ul>
+                  <li><strong>C1 (left end):</strong> 1 bond shown &rarr; add <strong>3 H</strong> (CH<sub>3</sub>)</li>
+                  <li><strong>C2 (C=O vertex):</strong> 4 bonds shown (2 single + 1 double) &rarr; add <strong>0 H</strong> (C=O)</li>
+                  <li><strong>C3 &amp; C4 (middle vertices):</strong> 2 bonds each &rarr; add <strong>2 H</strong> each (CH<sub>2</sub>)</li>
+                  <li><strong>C5 (right end):</strong> 1 bond shown &rarr; add <strong>3 H</strong> (CH<sub>3</sub>)</li>
+                </ul>
+                <p><strong>Full structural check:</strong> Draw all 5 carbons in a row with C2=O and all 10 individual C&ndash;H bonds (<span class="chem-code">CH<sub>3</sub>COCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></span>).</p>
+              </div>
+              <div class="card">
+                <h4>2. 2-Methylpropan-1-ol (C<sub>4</sub>H<sub>10</sub>O)</h4>
+                <svg viewBox="0 0 210 86" width="210" height="86" role="img" aria-label="Skeletal formula of 2-methylpropan-1-ol" style="display:block;margin:6px auto">
+                  <polyline points="34,62 76,38 118,62 156,40" fill="none" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="76" y1="38" x2="76" y2="12" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>
+                  <text x="172" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">OH</text>
+                </svg>
+                <ul>
+                  <li><strong>C1 (vertex bonded to &ndash;OH):</strong> 2 bonds shown (C&ndash;C and C&ndash;O) &rarr; add <strong>2 H</strong> (CH<sub>2</sub>) and draw the explicit <strong>O&ndash;H</strong> bond</li>
+                  <li><strong>C2 (branched vertex):</strong> 3 C&ndash;C bonds shown &rarr; add <strong>1 H</strong> (CH)</li>
+                  <li><strong>C3 (left end) &amp; methyl branch (top end):</strong> 1 bond each &rarr; add <strong>3 H</strong> each (CH<sub>3</sub>)</li>
+                </ul>
+                <p><strong>Full structural check:</strong> Draw all 4 carbons, 9 C&ndash;H bonds, 1 C&ndash;O bond, and 1 O&ndash;H bond (<span class="chem-code">(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH</span>).</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 · 3D Spatial Geometry (S3.2.1)</p>
+        <h2>Stereochemical Formulas &amp; the Wedge-Dash Convention</h2>
+
+        <p>Flat 2D drawings cannot distinguish between mirror-image molecules (enantiomers, studied in HL Lesson H2). A <strong>stereochemical formula</strong> represents the relative <strong>three-dimensional geometry</strong> of atoms and groups around a tetrahedral carbon centre.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>The Three Bond Conventions</h3>
+            <ul>
+              <li><strong>Solid straight line:</strong> a bond lying <strong>in the plane</strong> of the page.</li>
+              <li><strong>Solid (filled) wedge:</strong> a bond projecting <strong>forward out of the plane</strong>, towards the viewer.</li>
+              <li><strong>Dashed (hashed) wedge:</strong> a bond projecting <strong>backward behind the plane</strong>, away from the viewer.</li>
+            </ul>
+            <p>Because a saturated or chiral (bonded to four different groups) carbon atom has <strong>4 bonding electron domains</strong> and 0 lone pairs, VSEPR theory predicts a <strong>tetrahedral</strong> molecular geometry with bond angles of <strong>109.5&deg;</strong>.</p>
+          </div>
+
+          <div class="card" style="align-items:center;text-align:center">
+            <h3>Tetrahedral 3D Projection (109.5&deg;)</h3>
+            <svg viewBox="0 0 320 195" width="320" height="195" role="img" aria-label="Stereochemical tetrahedral formula with solid lines, solid wedge, and dashed wedge">
+              <!-- In-plane bonds -->
+              <line x1="150" y1="98" x2="150" y2="34" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+              <line x1="150" y1="98" x2="84" y2="136" stroke="#1f3a5f" stroke-width="3" stroke-linecap="round"/>
+              <!-- Solid wedge (coming forward) -->
+              <polygon points="150,98 206,130 198,144" fill="#1f5a96"/>
+              <!-- Dashed wedge (going backward) -->
+              <line x1="158" y1="94" x2="162" y2="100" stroke="#a23b1e" stroke-width="2.4"/>
+              <line x1="168" y1="88" x2="173" y2="96" stroke="#a23b1e" stroke-width="2.4"/>
+              <line x1="178" y1="81" x2="184" y2="91" stroke="#a23b1e" stroke-width="2.4"/>
+              <line x1="188" y1="75" x2="195" y2="87" stroke="#a23b1e" stroke-width="2.4"/>
+              <line x1="198" y1="68" x2="207" y2="82" stroke="#a23b1e" stroke-width="2.4"/>
+              <!-- Central C -->
+              <circle cx="150" cy="98" r="14" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+              <text x="150" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2430">C</text>
+              <!-- Substituents -->
+              <text x="150" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2430">A</text>
+              <text x="72" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2430">B</text>
+              <text x="215" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5a96">D</text>
+              <text x="216" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">E</text>
+              <!-- Angle arc -->
+              <path d="M 150,68 A 30,30 0 0,0 124,113" fill="none" stroke="#266939" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="108" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#266939">109.5&deg;</text>
+              <!-- Legend labels -->
+              <text x="18" y="28" font-size="11.5" fill="#1f3a5f">Solid line: in plane</text>
+              <text x="228" y="168" text-anchor="middle" font-size="11.5" fill="#1f5a96">Solid wedge: front</text>
+              <text x="242" y="54" text-anchor="middle" font-size="11.5" fill="#a23b1e">Dashed wedge: back</text>
+            </svg>
+            <p class="muted" style="font-size:14.5px">Place the two in-plane bonds at a wide angle (~109.5&deg;) and keep the solid wedge and dashed wedge side-by-side on the outside of that angle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 · Interactive Lab</p>
+        <h2>Formula Interconverter &amp; SVG Structure Viewer</h2>
+        <p>Select any of the six organic molecules below to compare its empirical, molecular, condensed structural, full structural, skeletal, and stereochemical wedge-dash representations side by side, together with a live atom-count verification.</p>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Workbench · S3.2.1</span>
+              <h3>Compare All 6 Formula Representations</h3>
+            </div>
+            <span class="badge sl">6 IB organic molecules</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Choose an organic molecule" id="mol-picker">
+            <button class="btn active" type="button" data-mol="butane" aria-pressed="true">Butane</button>
+            <button class="btn" type="button" data-mol="but1ene" aria-pressed="false">But-1-ene</button>
+            <button class="btn" type="button" data-mol="isopentane" aria-pressed="false">2-Methylbutane</button>
+            <button class="btn" type="button" data-mol="ethanol" aria-pressed="false">Ethanol</button>
+            <button class="btn" type="button" data-mol="propanone" aria-pressed="false">Propanone</button>
+            <button class="btn" type="button" data-mol="dce" aria-pressed="false">1,2-Dichloroethane</button>
+          </div>
+
+          <div class="ro-grid">
+            <div class="ro-card"><span class="ro-k">Molecular Formula</span><span class="ro-v" id="ro-mol"></span></div>
+            <div class="ro-card"><span class="ro-k">Empirical Formula</span><span class="ro-v" id="ro-emp"></span></div>
+            <div class="ro-card"><span class="ro-k">Condensed Structural</span><span class="ro-v" id="ro-cond"></span></div>
+            <div class="ro-card"><span class="ro-k">Class &amp; Saturation</span><span class="ro-v" id="ro-cls"></span></div>
+          </div>
+
+          <div class="mol-svg-grid">
+            <div class="mol-panel">
+              <div class="mol-panel-head">Full Structural (Displayed)</div>
+              <div class="mol-svg-box" id="svg-full"></div>
+              <div class="mol-panel-cap" id="cap-full"></div>
+            </div>
+            <div class="mol-panel">
+              <div class="mol-panel-head">Skeletal Formula</div>
+              <div class="mol-svg-box" id="svg-skel"></div>
+              <div class="mol-panel-cap" id="cap-skel"></div>
+            </div>
+            <div class="mol-panel">
+              <div class="mol-panel-head">Stereochemical (3D Wedge-Dash)</div>
+              <div class="mol-svg-box" id="svg-stereo"></div>
+              <div class="mol-panel-cap" id="cap-stereo"></div>
+            </div>
+          </div>
+
+          <div class="callout info" id="ro-check" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 · Check Your Understanding</p>
+        <h2>S1 Quick Check (8 Questions)</h2>
+        <div id="qc-s1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s1-representing-formulas.html");
+
+    var MOLS = {
+      butane: {
+        name: "Butane",
+        mol: "C<sub>4</sub>H<sub>10</sub>",
+        emp: "C<sub>2</sub>H<sub>5</sub>",
+        cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> or CH<sub>3</sub>(CH<sub>2</sub>)<sub>2</sub>CH<sub>3</sub>",
+        cls: "Alkane (saturated)",
+        check: "<strong>Atom-count &amp; ratio check:</strong> 4 C atoms + 10 H atoms = C<sub>4</sub>H<sub>10</sub>. Greatest common divisor of (4, 10) is 2, so empirical formula = C<sub>2</sub>H<sub>5</sub>. Every carbon has 4 single bonds (tetrahedral, 109.5&deg;).",
+        capFull: "All 3 C&ndash;C single bonds and 10 C&ndash;H single bonds drawn explicitly.",
+        capSkel: "3 zig-zag lines meet at 2 vertices with 2 ends (4 carbons total); all 10 H atoms omitted.",
+        capStereo: "3D view centred on C2: two C&ndash;C bonds in-plane, one H coming forward (solid wedge), one H going back (dashed wedge).",
+        svgFull: '<svg viewBox="0 0 260 130" width="250" height="125" role="img" aria-label="Full structural formula of butane">' +
+          '<line x1="48" y1="65" x2="212" y2="65" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="48" y1="65" x2="22" y2="65" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="212" y1="65" x2="238" y2="65" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="48" y1="30" x2="48" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="103" y1="30" x2="103" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="158" y1="30" x2="158" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="212" y1="30" x2="212" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<circle cx="48" cy="65" r="10" fill="#fafbfd"/><circle cx="103" cy="65" r="10" fill="#fafbfd"/>' +
+          '<circle cx="158" cy="65" r="10" fill="#fafbfd"/><circle cx="212" cy="65" r="10" fill="#fafbfd"/>' +
+          '<text x="48" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="103" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="158" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="212" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="14" y="70" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="246" y="70" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="48" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="103" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="158" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="212" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="48" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="103" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="158" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="212" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '</svg>',
+        svgSkel: '<svg viewBox="0 0 220 110" width="210" height="105" role="img" aria-label="Skeletal formula of butane">' +
+          '<polyline points="26,74 78,36 130,74 182,36" fill="none" stroke="#1f3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="26" y="92" text-anchor="middle" font-size="11" fill="#5a6573">C1</text>' +
+          '<text x="78" y="25" text-anchor="middle" font-size="11" fill="#5a6573">C2</text>' +
+          '<text x="130" y="92" text-anchor="middle" font-size="11" fill="#5a6573">C3</text>' +
+          '<text x="182" y="25" text-anchor="middle" font-size="11" fill="#5a6573">C4</text>' +
+          '</svg>',
+        svgStereo: '<svg viewBox="0 0 230 130" width="220" height="125" role="img" aria-label="Stereochemical formula of butane around C2">' +
+          '<line x1="115" y1="68" x2="55" y2="96" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="115" y1="68" x2="178" y2="96" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<polygon points="115,68 92,26 105,22" fill="#1f5a96"/>' +
+          '<line x1="120" y1="59" x2="127" y2="62" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="125" y1="48" x2="134" y2="52" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="130" y1="37" x2="141" y2="42" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="135" y1="26" x2="148" y2="32" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<circle cx="115" cy="68" r="11" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>' +
+          '<text x="115" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">C2</text>' +
+          '<text x="34" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="200" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">C₂H₅</text>' +
+          '<text x="95" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">H</text>' +
+          '<text x="148" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">H</text>' +
+          '<text x="115" y="118" text-anchor="middle" font-size="11" fill="#266939">Tetrahedral (109.5&deg;)</text>' +
+          '</svg>'
+      },
+      but1ene: {
+        name: "But-1-ene",
+        mol: "C<sub>4</sub>H<sub>8</sub>",
+        emp: "CH<sub>2</sub>",
+        cond: "CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub> or CH<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub>",
+        cls: "Alkene (unsaturated)",
+        check: "<strong>Atom-count &amp; ratio check:</strong> 4 C atoms + 8 H atoms = C<sub>4</sub>H<sub>8</sub>. Greatest common divisor of (4, 8) is 4, giving empirical formula CH<sub>2</sub>. C1 and C2 share a C=C double bond (trigonal planar, 120&deg;).",
+        capFull: "C1=C2 double bond shown as two parallel lines; C1 carries 2 H atoms and C2 carries 1 H atom.",
+        capSkel: "Double line on the terminal C1&ndash;C2 segment identifies but-1-ene immediately.",
+        capStereo: "C1=C2 is trigonal planar (120&deg;, flat in-plane) while C3 is tetrahedral (109.5&deg;) with wedge and dash H atoms.",
+        svgFull: '<svg viewBox="0 0 260 130" width="250" height="125" role="img" aria-label="Full structural formula of but-1-ene">' +
+          '<line x1="46" y1="62" x2="103" y2="62" stroke="#a23b1e" stroke-width="2.4"/>' +
+          '<line x1="46" y1="68" x2="103" y2="68" stroke="#a23b1e" stroke-width="2.4"/>' +
+          '<line x1="103" y1="65" x2="212" y2="65" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="46" y1="65" x2="24" y2="38" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="46" y1="65" x2="24" y2="92" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="103" y1="65" x2="103" y2="30" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="158" y1="30" x2="158" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="212" y1="30" x2="212" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="212" y1="65" x2="238" y2="65" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<circle cx="46" cy="65" r="10" fill="#fafbfd"/><circle cx="103" cy="65" r="10" fill="#fafbfd"/>' +
+          '<circle cx="158" cy="65" r="10" fill="#fafbfd"/><circle cx="212" cy="65" r="10" fill="#fafbfd"/>' +
+          '<text x="46" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="103" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="158" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="212" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="16" y="34" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="16" y="103" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="103" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="158" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="158" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="212" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="212" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="246" y="70" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '</svg>',
+        svgSkel: '<svg viewBox="0 0 220 110" width="210" height="105" role="img" aria-label="Skeletal formula of but-1-ene">' +
+          '<line x1="26" y1="74" x2="78" y2="36" stroke="#a23b1e" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<line x1="32" y1="81" x2="80" y2="46" stroke="#a23b1e" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<polyline points="78,36 130,74 182,36" fill="none" stroke="#1f3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="45" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#a23b1e">C=C</text>' +
+          '</svg>',
+        svgStereo: '<svg viewBox="0 0 230 130" width="220" height="125" role="img" aria-label="Stereochemical view of but-1-ene">' +
+          '<line x1="38" y1="62" x2="84" y2="62" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="38" y1="68" x2="84" y2="68" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="84" y1="65" x2="146" y2="65" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<line x1="146" y1="65" x2="196" y2="92" stroke="#1f3a5f" stroke-width="2.6"/>' +
+          '<polygon points="146,65 130,25 142,22" fill="#1f5a96"/>' +
+          '<line x1="152" y1="57" x2="159" y2="60" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="158" y1="45" x2="167" y2="49" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="164" y1="33" x2="175" y2="38" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<text x="24" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">H₂C</text>' +
+          '<text x="84" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">CH</text>' +
+          '<circle cx="146" cy="65" r="10" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>' +
+          '<text x="146" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">C3</text>' +
+          '<text x="210" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="134" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">H</text>' +
+          '<text x="176" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">H</text>' +
+          '<text x="62" y="114" text-anchor="middle" font-size="10.5" fill="#a23b1e">120&deg; planar</text>' +
+          '<text x="166" y="114" text-anchor="middle" font-size="10.5" fill="#266939">109.5&deg; tetrahedral</text>' +
+          '</svg>'
+      },
+      isopentane: {
+        name: "2-Methylbutane",
+        mol: "C<sub>5</sub>H<sub>12</sub>",
+        emp: "C<sub>5</sub>H<sub>12</sub>",
+        cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>",
+        cls: "Branched alkane (saturated)",
+        check: "<strong>Atom-count &amp; ratio check:</strong> 5 C atoms + 12 H atoms = C<sub>5</sub>H<sub>12</sub>. Since 5 and 12 share no common factor greater than 1, the empirical formula is also C<sub>5</sub>H<sub>12</sub>. The branch on C2 appears in brackets: (CH<sub>3</sub>).",
+        capFull: "Four-carbon main chain with a &ndash;CH<sub>3</sub> branch attached to C2; 12 C&ndash;H bonds in total.",
+        capSkel: "4-carbon zig-zag backbone with one vertical branch line at C2 representing the methyl group.",
+        capStereo: "3D view centred on tertiary carbon C2: bonded to two CH<sub>3</sub> groups, one C<sub>2</sub>H<sub>5</sub> group, and one H atom.",
+        svgFull: '<svg viewBox="0 0 260 145" width="250" height="140" role="img" aria-label="Full structural formula of 2-methylbutane">' +
+          '<line x1="48" y1="92" x2="212" y2="92" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="103" y1="92" x2="103" y2="42" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="48" y1="92" x2="22" y2="92" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="48" y1="62" x2="48" y2="122" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="103" y1="92" x2="103" y2="122" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="103" y1="42" x2="76" y2="42" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="103" y1="42" x2="130" y2="42" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="103" y1="42" x2="103" y2="18" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="158" y1="62" x2="158" y2="122" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="212" y1="62" x2="212" y2="122" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<line x1="212" y1="92" x2="238" y2="92" stroke="#1f3a5f" stroke-width="1.9"/>' +
+          '<circle cx="48" cy="92" r="9" fill="#fafbfd"/><circle cx="103" cy="92" r="9" fill="#fafbfd"/>' +
+          '<circle cx="103" cy="42" r="9" fill="#fafbfd"/><circle cx="158" cy="92" r="9" fill="#fafbfd"/>' +
+          '<circle cx="212" cy="92" r="9" fill="#fafbfd"/>' +
+          '<text x="48" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="103" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="103" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5a96">C</text>' +
+          '<text x="158" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="212" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="14" y="96" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="48" y="55" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="48" y="135" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="103" y="135" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="68" y="46" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="138" y="46" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="103" y="13" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="158" y="55" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="158" y="135" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="212" y="55" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="212" y="135" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '<text x="246" y="96" text-anchor="middle" font-size="11.5" fill="#5a6573">H</text>' +
+          '</svg>',
+        svgSkel: '<svg viewBox="0 0 220 115" width="210" height="110" role="img" aria-label="Skeletal formula of 2-methylbutane">' +
+          '<polyline points="26,84 78,48 130,84 182,48" fill="none" stroke="#1f3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="78" y1="48" x2="78" y2="12" stroke="#1f5a96" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<text x="98" y="22" font-size="11" font-weight="700" fill="#1f5a96">CH₃ branch</text>' +
+          '</svg>',
+        svgStereo: '<svg viewBox="0 0 230 130" width="220" height="125" role="img" aria-label="Stereochemical formula of 2-methylbutane around C2">' +
+          '<line x1="115" y1="70" x2="115" y2="24" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="115" y1="70" x2="54" y2="100" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<polygon points="115,70 176,94 170,106" fill="#1f5a96"/>' +
+          '<line x1="123" y1="64" x2="127" y2="70" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="133" y1="57" x2="138" y2="64" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="143" y1="50" x2="149" y2="58" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="153" y1="43" x2="160" y2="52" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<circle cx="115" cy="70" r="11" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>' +
+          '<text x="115" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">C2</text>' +
+          '<text x="115" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="34" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="196" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">C₂H₅</text>' +
+          '<text x="169" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">H</text>' +
+          '<text x="115" y="122" text-anchor="middle" font-size="11" fill="#266939">Tetrahedral (109.5&deg;)</text>' +
+          '</svg>'
+      },
+      ethanol: {
+        name: "Ethanol",
+        mol: "C<sub>2</sub>H<sub>6</sub>O",
+        emp: "C<sub>2</sub>H<sub>6</sub>O",
+        cond: "CH<sub>3</sub>CH<sub>2</sub>OH",
+        cls: "Alcohol (saturated)",
+        check: "<strong>Atom-count &amp; ratio check:</strong> 2 C + 6 H + 1 O = C<sub>2</sub>H<sub>6</sub>O. Because there is only 1 oxygen atom, the molecular and empirical formulas are identical (C<sub>2</sub>H<sub>6</sub>O).",
+        capFull: "Every bond, including the polar O&ndash;H bond, is shown explicitly.",
+        capSkel: "1 C&ndash;C line plus 1 C&ndash;O line; the hydroxyl H atom MUST remain written on O.",
+        capStereo: "Tetrahedral C1 (109.5&deg;) attached to CH<sub>3</sub>, OH, and two H atoms (wedge and dash).",
+        svgFull: '<svg viewBox="0 0 250 130" width="240" height="125" role="img" aria-label="Full structural formula of ethanol">' +
+          '<line x1="56" y1="65" x2="178" y2="65" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="178" y1="65" x2="218" y2="65" stroke="#266939" stroke-width="2.4"/>' +
+          '<line x1="56" y1="65" x2="24" y2="65" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="56" y1="30" x2="56" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="118" y1="30" x2="118" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<circle cx="56" cy="65" r="10" fill="#fafbfd"/><circle cx="118" cy="65" r="10" fill="#fafbfd"/>' +
+          '<circle cx="178" cy="65" r="10" fill="#fafbfd"/>' +
+          '<text x="56" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="118" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="178" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="228" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">H</text>' +
+          '<text x="15" y="70" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="56" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="56" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="118" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="118" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '</svg>',
+        svgSkel: '<svg viewBox="0 0 210 105" width="200" height="100" role="img" aria-label="Skeletal formula of ethanol">' +
+          '<polyline points="42,72 96,36 144,68" fill="none" stroke="#1f3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="163" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#266939">OH</text>' +
+          '<text x="42" y="90" text-anchor="middle" font-size="11" fill="#5a6573">C2</text>' +
+          '<text x="96" y="24" text-anchor="middle" font-size="11" fill="#5a6573">C1</text>' +
+          '</svg>',
+        svgStereo: '<svg viewBox="0 0 230 130" width="220" height="125" role="img" aria-label="Stereochemical formula of ethanol around C1">' +
+          '<line x1="115" y1="68" x2="55" y2="96" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="115" y1="68" x2="174" y2="96" stroke="#266939" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<polygon points="115,68 92,26 105,22" fill="#1f5a96"/>' +
+          '<line x1="120" y1="59" x2="127" y2="62" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="125" y1="48" x2="134" y2="52" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="130" y1="37" x2="141" y2="42" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="135" y1="26" x2="148" y2="32" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<circle cx="115" cy="68" r="11" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>' +
+          '<text x="115" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">C1</text>' +
+          '<text x="34" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="192" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#266939">OH</text>' +
+          '<text x="95" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">H</text>' +
+          '<text x="148" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">H</text>' +
+          '<text x="115" y="118" text-anchor="middle" font-size="11" fill="#266939">Tetrahedral (109.5&deg;)</text>' +
+          '</svg>'
+      },
+      propanone: {
+        name: "Propanone",
+        mol: "C<sub>3</sub>H<sub>6</sub>O",
+        emp: "C<sub>3</sub>H<sub>6</sub>O",
+        cond: "CH<sub>3</sub>COCH<sub>3</sub>",
+        cls: "Ketone (carbonyl C=O)",
+        check: "<strong>Atom-count &amp; ratio check:</strong> 3 C + 6 H + 1 O = C<sub>3</sub>H<sub>6</sub>O. Single oxygen atom means empirical formula is also C<sub>3</sub>H<sub>6</sub>O. Note: C2 has no H atoms because it forms a C=O double bond and two C&ndash;C single bonds.",
+        capFull: "Central carbonyl carbon (C=O) joined to two methyl groups; 6 C&ndash;H bonds in total.",
+        capSkel: "Two angled C&ndash;C bonds meeting at the central vertex with a vertical double bond to O.",
+        capStereo: "Central carbonyl carbon is trigonal planar (120&deg;); each terminal methyl carbon is tetrahedral (109.5&deg;).",
+        svgFull: '<svg viewBox="0 0 250 135" width="240" height="130" role="img" aria-label="Full structural formula of propanone">' +
+          '<line x1="56" y1="84" x2="194" y2="84" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="122" y1="84" x2="122" y2="34" stroke="#a23b1e" stroke-width="2.4"/>' +
+          '<line x1="128" y1="84" x2="128" y2="34" stroke="#a23b1e" stroke-width="2.4"/>' +
+          '<line x1="56" y1="84" x2="24" y2="84" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="56" y1="50" x2="56" y2="118" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="194" y1="84" x2="226" y2="84" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="194" y1="50" x2="194" y2="118" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<circle cx="56" cy="84" r="10" fill="#fafbfd"/><circle cx="125" cy="84" r="10" fill="#fafbfd"/>' +
+          '<circle cx="194" cy="84" r="10" fill="#fafbfd"/>' +
+          '<text x="56" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="125" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="194" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="125" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="15" y="88" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="56" y="43" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="56" y="130" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="235" y="88" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="194" y="43" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="194" y="130" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '</svg>',
+        svgSkel: '<svg viewBox="0 0 210 110" width="200" height="105" role="img" aria-label="Skeletal formula of propanone">' +
+          '<polyline points="44,86 105,52 166,86" fill="none" stroke="#1f3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="101" y1="52" x2="101" y2="20" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="109" y1="52" x2="109" y2="20" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<text x="105" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '</svg>',
+        svgStereo: '<svg viewBox="0 0 230 130" width="220" height="125" role="img" aria-label="3D geometry of propanone">' +
+          '<line x1="115" y1="74" x2="62" y2="102" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="115" y1="74" x2="168" y2="102" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="112" y1="74" x2="112" y2="26" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<line x1="118" y1="74" x2="118" y2="26" stroke="#a23b1e" stroke-width="2.6"/>' +
+          '<circle cx="115" cy="74" r="10" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>' +
+          '<text x="115" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="115" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#a23b1e">O</text>' +
+          '<text x="42" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="188" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">CH₃</text>' +
+          '<text x="115" y="122" text-anchor="middle" font-size="11" fill="#a23b1e">Trigonal planar at C=O (120&deg;)</text>' +
+          '</svg>'
+      },
+      dce: {
+        name: "1,2-Dichloroethane",
+        mol: "C<sub>2</sub>H<sub>4</sub>Cl<sub>2</sub>",
+        emp: "CH<sub>2</sub>Cl",
+        cond: "CH<sub>2</sub>ClCH<sub>2</sub>Cl",
+        cls: "Halogenoalkane (saturated)",
+        check: "<strong>Atom-count &amp; ratio check:</strong> 2 C + 4 H + 2 Cl = C<sub>2</sub>H<sub>4</sub>Cl<sub>2</sub>. Greatest common divisor of (2, 4, 2) is 2, simplifying to empirical formula CH<sub>2</sub>Cl.",
+        capFull: "Both C&ndash;Cl bonds, the C&ndash;C bond, and all four C&ndash;H bonds drawn explicitly.",
+        capSkel: "Central C&ndash;C line flanked by two C&ndash;Cl lines; Cl atoms are written explicitly while H atoms are omitted.",
+        capStereo: "Tetrahedral C1 (109.5&deg;) with Cl and CH<sub>2</sub>Cl in-plane, plus two H atoms on wedge and dash.",
+        svgFull: '<svg viewBox="0 0 250 130" width="240" height="125" role="img" aria-label="Full structural formula of 1,2-dichloroethane">' +
+          '<line x1="82" y1="65" x2="168" y2="65" stroke="#1f3a5f" stroke-width="2.4"/>' +
+          '<line x1="82" y1="65" x2="36" y2="65" stroke="#266939" stroke-width="2.4"/>' +
+          '<line x1="168" y1="65" x2="214" y2="65" stroke="#266939" stroke-width="2.4"/>' +
+          '<line x1="82" y1="30" x2="82" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<line x1="168" y1="30" x2="168" y2="100" stroke="#1f3a5f" stroke-width="2"/>' +
+          '<circle cx="82" cy="65" r="10" fill="#fafbfd"/><circle cx="168" cy="65" r="10" fill="#fafbfd"/>' +
+          '<text x="82" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="168" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">C</text>' +
+          '<text x="22" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">Cl</text>' +
+          '<text x="228" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">Cl</text>' +
+          '<text x="82" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="82" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="168" y="23" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '<text x="168" y="114" text-anchor="middle" font-size="12" fill="#5a6573">H</text>' +
+          '</svg>',
+        svgSkel: '<svg viewBox="0 0 210 105" width="200" height="100" role="img" aria-label="Skeletal formula of 1,2-dichloroethane">' +
+          '<polyline points="42,72 82,38 128,72 168,38" fill="none" stroke="#1f3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="28" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#266939">Cl</text>' +
+          '<text x="182" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#266939">Cl</text>' +
+          '</svg>',
+        svgStereo: '<svg viewBox="0 0 230 130" width="220" height="125" role="img" aria-label="Stereochemical formula of 1,2-dichloroethane around C1">' +
+          '<line x1="110" y1="68" x2="52" y2="96" stroke="#266939" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<line x1="110" y1="68" x2="168" y2="96" stroke="#1f3a5f" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<polygon points="110,68 88,26 101,22" fill="#1f5a96"/>' +
+          '<line x1="115" y1="59" x2="122" y2="62" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="120" y1="48" x2="129" y2="52" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="125" y1="37" x2="136" y2="42" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<line x1="130" y1="26" x2="143" y2="32" stroke="#a23b1e" stroke-width="2.2"/>' +
+          '<circle cx="110" cy="68" r="11" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>' +
+          '<text x="110" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">C1</text>' +
+          '<text x="36" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#266939">Cl</text>' +
+          '<text x="195" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">CH₂Cl</text>' +
+          '<text x="90" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">H</text>' +
+          '<text x="142" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">H</text>' +
+          '<text x="115" y="118" text-anchor="middle" font-size="11" fill="#266939">Tetrahedral (109.5&deg;)</text>' +
+          '</svg>'
+      }
+    };
+
+    function pickMol(key) {
+      var m = MOLS[key] || MOLS.butane;
+      document.querySelectorAll("#mol-picker [data-mol]").forEach(function (b) {
+        var on = b.dataset.mol === key;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      byId("ro-mol").innerHTML = m.mol;
+      byId("ro-emp").innerHTML = m.emp;
+      byId("ro-cond").innerHTML = m.cond;
+      byId("ro-cls").textContent = m.cls;
+      byId("svg-full").innerHTML = m.svgFull;
+      byId("svg-skel").innerHTML = m.svgSkel;
+      byId("svg-stereo").innerHTML = m.svgStereo;
+      byId("cap-full").innerHTML = m.capFull;
+      byId("cap-skel").innerHTML = m.capSkel;
+      byId("cap-stereo").innerHTML = m.capStereo;
+      byId("ro-check").innerHTML = m.check;
+    }
+
+    document.querySelectorAll("#mol-picker [data-mol]").forEach(function (b) {
+      b.addEventListener("click", function () { pickMol(b.dataset.mol); });
+    });
+    pickMol("butane");
+
+    quickCheck(byId("qc-s1"), [
+      {
+        q: "An organic compound has the molecular formula C<sub>6</sub>H<sub>12</sub>O<sub>2</sub>. What is its empirical formula?",
+        o: [
+          "C<sub>6</sub>H<sub>12</sub>O<sub>2</sub>",
+          "CH<sub>2</sub>O",
+          "C<sub>3</sub>H<sub>6</sub>O",
+          "C<sub>2</sub>H<sub>4</sub>O"
+        ],
+        a: 2,
+        e: "Divide every subscript in C<sub>6</sub>H<sub>12</sub>O<sub>2</sub> by the greatest common divisor of 2 to obtain the simplest whole-number ratio C<sub>3</sub>H<sub>6</sub>O."
+      },
+      {
+        q: "Why does methane (CH<sub>4</sub>) not have a standard skeletal formula?",
+        o: [
+          "Skeletal formulas represent carbon-carbon bonds as lines, requiring at least two carbon atoms.",
+          "Methane is an inorganic gas rather than a member of the alkane homologous series.",
+          "Skeletal formulas cannot be used for saturated hydrocarbons containing only single bonds.",
+          "The four C&ndash;H bonds in methane are too polar to be omitted from a skeletal structure."
+        ],
+        a: 0,
+        e: "In a skeletal formula, lines represent C&ndash;C bonds. Methane has only one carbon atom and no C&ndash;C bond; a dot would be mistaken for a free radical."
+      },
+      {
+        q: "Which compound has the same empirical formula as its molecular formula?",
+        o: [
+          "Butane (C<sub>4</sub>H<sub>10</sub>)",
+          "1,2-Dichloroethane (C<sub>2</sub>H<sub>4</sub>Cl<sub>2</sub>)",
+          "But-2-yne (C<sub>4</sub>H<sub>6</sub>)",
+          "Pentan-1-ol (C<sub>5</sub>H<sub>12</sub>O)"
+        ],
+        a: 3,
+        e: "Pentan-1-ol (C<sub>5</sub>H<sub>12</sub>O) contains a single oxygen atom, so the ratio 5 : 12 : 1 cannot be simplified further. The other three all divide by 2."
+      },
+      {
+        q: "An IB exam paper gives the condensed structural formula CH<sub>3</sub>CHCHCH<sub>3</sub> without drawing any bond lines. Which feature must be present between C2 and C3?",
+        o: [
+          "A carbon-carbon single bond with an omitted methyl branch",
+          "A carbon-carbon double bond (C=C)",
+          "A carbon-carbon triple bond (C&equiv;C)",
+          "Two lone pairs of electrons on each central carbon"
+        ],
+        a: 1,
+        e: "Each central CH group is bonded to one H and two adjacent C atoms. To satisfy carbon's valency of 4, there must be a C=C double bond between C2 and C3 (but-2-ene)."
+      },
+      {
+        q: "Which hydrogen atoms MUST still be drawn explicitly in a skeletal formula?",
+        o: [
+          "All hydrogen atoms attached to terminal methyl (&ndash;CH<sub>3</sub>) groups",
+          "Hydrogen atoms attached to carbons involved in a C=C double bond",
+          "Hydrogen atoms on any branched side chain",
+          "Hydrogen atoms bonded directly to functional group heteroatoms such as &ndash;OH or &ndash;NH<sub>2</sub>"
+        ],
+        a: 3,
+        e: "Skeletal formulas omit all C&ndash;H hydrogens, but heteroatoms and any H atoms bonded directly to heteroatoms (for example in &ndash;OH, &ndash;NH<sub>2</sub>, or &ndash;COOH) must be written explicitly."
+      },
+      {
+        q: "In a stereochemical formula around a tetrahedral carbon atom, what does a dashed (hashed) wedge represent?",
+        o: [
+          "A bond lying flat in the plane of the page",
+          "A bond projecting backward behind the plane of the page, away from the viewer",
+          "A bond projecting forward out of the plane of the page, towards the viewer",
+          "A weak intermolecular hydrogen bond between two neighbouring molecules"
+        ],
+        a: 1,
+        e: "In the standard 3D wedge-dash convention, solid lines are in the plane, solid wedges point forward towards you, and dashed wedges point backward away from you."
+      },
+      {
+        q: "How many carbon atoms are present in the molecule represented by the condensed formula CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>OH?",
+        o: [
+          "4 carbon atoms (butan-1-ol)",
+          "3 carbon atoms (propan-1-ol)",
+          "5 carbon atoms (pentan-1-ol)",
+          "2 carbon atoms (ethanol)"
+        ],
+        a: 0,
+        e: "There is 1 carbon in CH<sub>3</sub> plus 3 carbons inside (CH<sub>2</sub>)<sub>3</sub>, giving 4 carbon atoms in total (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH, butan-1-ol)."
+      },
+      {
+        q: "What is the bond angle around a central tetrahedral chiral (bonded to four different groups) carbon atom represented in a stereochemical formula?",
+        o: [
+          "90&deg;",
+          "120&deg;",
+          "109.5&deg;",
+          "180&deg;"
+        ],
+        a: 2,
+        e: "A carbon atom with four single bonds (four bonding electron domains and zero lone pairs) adopts a tetrahedral geometry with bond angles of 109.5&deg;."
+      }
+    ], { title: "S1 Quick Check · Representing Organic Formulas" });
+  </script>
+</body>
+</html>

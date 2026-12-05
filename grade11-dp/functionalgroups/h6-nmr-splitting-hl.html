@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H6 · Peak Splitting (Spin–Spin Coupling) &amp; the n + 1 Rule in ¹H NMR (HL · S3.2.11)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H6</span>
+          <span class="s">n + 1</span>
+          <span class="n">S3.2.11</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">HL 6 of 7 · HL Only</span> Structure 3.2.11</p>
+          <h1>Peak Splitting (Spin&ndash;Spin Coupling) &amp; the <em>n</em> + 1 Rule in <sup>1</sup>H NMR</h1>
+          <p class="lead">High-resolution <sup>1</sup>H NMR resolves each signal into a multiplet (singlet, doublet, triplet, or quartet). Because neighbouring nuclear spins slightly strengthen or weaken the local magnetic field, the splitting pattern reveals exactly how many non-equivalent protons sit on adjacent carbon atoms.</p>
+          <nav class="toc" aria-label="Lesson sections">
+            <a href="#step-1">1. Spin–Spin Coupling &amp; Origin of Splitting</a>
+            <a href="#step-2">2. The n + 1 Rule, Pascal's Triangle &amp; Exceptions</a>
+            <a href="#step-3">3. Worked High-Resolution NMR Examples</a>
+            <a href="#step-4">4. Interactive n + 1 &amp; High-Res NMR Simulator</a>
+            <a href="#step-5">5. Quick Check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-1">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 · Physical Origin of Multiplicity (S3.2.11)</p>
+        <h2>How Neighbouring Protons Split Signals (Spin&ndash;Spin Coupling)</h2>
+
+        <div class="prose">
+          <p>Only nuclei with nuclear spin (such as odd-mass-number nuclei <sup>1</sup>H, <sup>13</sup>C, <sup>19</sup>F, and <sup>31</sup>P) behave like tiny magnets inside an external magnetic field. Nuclei with even numbers of both protons and neutrons (such as <sup>12</sup>C and <sup>16</sup>O) have zero spin and are NMR-silent.</p>
+          <p>In <strong>high-resolution <sup>1</sup>H NMR</strong>, individual signals often split into clusters of closely spaced sub-peaks called doublets, triplets, or quartets. This pattern is called <strong>multiplicity</strong> and arises from <strong>spin&ndash;spin coupling</strong> (three-bond magnetic interaction) between non-equivalent protons bonded to <strong>adjacent carbon atoms</strong>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Which Nuclei Show Nuclear Spin?</h3>
+            <div class="table-wrap hl-table" style="margin:0">
+              <table class="compact-table" style="min-width:0">
+                <thead>
+                  <tr>
+                    <th>Nucleus</th>
+                    <th>Protons</th>
+                    <th>Neutrons</th>
+                    <th>NMR Spin Active?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono"><strong><sup>1</sup>H</strong></td><td>1</td><td>0</td><td><strong>Yes (odd mass)</strong></td></tr>
+                  <tr><td class="mono"><sup>12</sup>C</td><td>6</td><td>6</td><td>No (even p, even n)</td></tr>
+                  <tr><td class="mono"><strong><sup>13</sup>C</strong></td><td>6</td><td>7</td><td><strong>Yes (odd mass)</strong></td></tr>
+                  <tr><td class="mono"><sup>16</sup>O</td><td>8</td><td>8</td><td>No (even p, even n)</td></tr>
+                  <tr><td class="mono"><strong><sup>19</sup>F</strong></td><td>9</td><td>10</td><td><strong>Yes (odd mass)</strong></td></tr>
+                  <tr><td class="mono"><strong><sup>31</sup>P</strong></td><td>15</td><td>16</td><td><strong>Yes (odd mass)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card top-blue">
+            <h3>The Neighbour Analogy &amp; 1 Adjacent Proton (Doublet)</h3>
+            <p>Imagine holding a viewpoint and asking one neighbour for their opinion: they can either reinforce your position (making it stronger) or contradict it (making it weaker).</p>
+            <p>In the same way, a single neighbouring proton on an adjacent carbon has two equally likely spin orientations:</p>
+            <ul>
+              <li><strong>Aligned with (+) the external field:</strong> slightly strengthens the local magnetic field &rarr; slightly higher chemical shift.</li>
+              <li><strong>Aligned against (&minus;) the external field:</strong> slightly weakens the local magnetic field &rarr; slightly lower chemical shift.</li>
+            </ul>
+            <p>Result: the peak splits into a <strong>doublet</strong> (two equal sub-peaks in a <strong>1 : 1</strong> ratio).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Two Adjacent Protons (n = 2 &rarr; Triplet, 1 : 2 : 1)</h3>
+          <p>When a proton sits next to a &minus;CH<sub>2</sub>&minus; group (two non-equivalent neighbouring protons), there are four equally probable spin combinations, of which two cancel out to leave the field unchanged:</p>
+          <div class="table-wrap hl-table" style="margin:8px 0 0">
+            <table>
+              <thead>
+                <tr>
+                  <th>First Neighbour Spin</th>
+                  <th>Second Neighbour Spin</th>
+                  <th>Net Effect on Local Field</th>
+                  <th>Relative Frequency (Intensity)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">+ (aligned with field)</td><td class="mono">+ (aligned with field)</td><td>Stronger (higher &delta;)</td><td class="mono"><strong>1</strong></td></tr>
+                <tr><td class="mono">+ (with) / &minus; (against)</td><td class="mono">&minus; (against) / + (with)</td><td>Unchanged (centre &delta;)</td><td class="mono"><strong>2</strong> (two combinations: +&minus; and &minus;+)</td></tr>
+                <tr><td class="mono">&minus; (aligned against field)</td><td class="mono">&minus; (aligned against field)</td><td>Weaker (lower &delta;)</td><td class="mono"><strong>1</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>With three neighbouring protons (adjacent &minus;CH<sub>3</sub>, n = 3), there are 2<sup>3</sup> = 8 combinations grouped as <strong>1 : 3 : 3 : 1</strong>, producing a <strong>quartet</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-2">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 · The n + 1 Rule, Classic Signatures &amp; IB Exceptions</p>
+        <h2>Predicting Multiplicity &amp; Avoiding Common Exam Traps</h2>
+
+        <div class="formula-box hl">
+          Number of sub-peaks = <em>n</em> + 1
+          <span class="formula-sub">where <strong><em>n</em></strong> = number of chemically non-equivalent protons on <strong>adjacent carbon atoms</strong> (3 bonds away).</span>
+        </div>
+
+        <div class="table-wrap hl-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Adjacent Protons (<em>n</em>)</th>
+                <th>Sub-peaks (<em>n</em> + 1)</th>
+                <th>Multiplicity Name</th>
+                <th>Pascal's Triangle Ratio</th>
+                <th>Typical Adjacent Group</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">0</td><td class="mono">1</td><td><strong>Singlet (s)</strong></td><td class="mono">1</td><td>No adjacent C&ndash;H (e.g. next to C=O, O, or quaternary C (a carbon bonded to four carbons, 0 H))</td></tr>
+              <tr><td class="mono">1</td><td class="mono">2</td><td><strong>Doublet (d)</strong></td><td class="mono">1 : 1</td><td>Adjacent &minus;CH&minus;</td></tr>
+              <tr><td class="mono">2</td><td class="mono">3</td><td><strong>Triplet (t)</strong></td><td class="mono">1 : 2 : 1</td><td>Adjacent &minus;CH<sub>2</sub>&minus;</td></tr>
+              <tr><td class="mono">3</td><td class="mono">4</td><td><strong>Quartet (q)</strong></td><td class="mono">1 : 3 : 3 : 1</td><td>Adjacent &minus;CH<sub>3</sub></td></tr>
+              <tr><td class="mono">4</td><td class="mono">5</td><td><strong>Quintet</strong> <span class="muted">(extension)</span></td><td class="mono">1 : 4 : 6 : 4 : 1</td><td>Between two equivalent &minus;CH<sub>2</sub>&minus; groups</td></tr>
+              <tr><td class="mono">6</td><td class="mono">7</td><td><strong>Septet</strong> <span class="muted">(extension)</span></td><td class="mono">1 : 6 : 15 : 20 : 15 : 6 : 1</td><td>Central &minus;CH&minus; of isopropyl &minus;CH(CH<sub>3</sub>)<sub>2</sub></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:14.5px;margin-top:8px"><strong>IB 2025 Syllabus Note (S3.2.11):</strong> Exam questions assess <strong>singlets, doublets, triplets, and quartets</strong>; quintets and septets are included above as useful extension patterns.</p>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Two Must-Recognise Splitting Signatures</h3>
+            <ul>
+              <li><strong>Ethyl group (&minus;CH<sub>2</sub>CH<sub>3</sub>):</strong> Always produces a <strong>quartet (area 2H)</strong> for the &minus;CH<sub>2</sub>&minus; protons (coupled to 3 H on &minus;CH<sub>3</sub>) paired with a <strong>triplet (area 3H)</strong> for the &minus;CH<sub>3</sub> protons (coupled to 2 H on &minus;CH<sub>2</sub>&minus;).</li>
+              <li><strong>Isopropyl group (&minus;CH(CH<sub>3</sub>)<sub>2</sub>):</strong> Always produces a <strong>septet (area 1H)</strong> for the central &minus;CH&minus; proton (coupled to 6 equivalent H on the two methyls) paired with a <strong>doublet (area 6H)</strong> for the six methyl protons (coupled to 1 H on &minus;CH&minus;).</li>
+            </ul>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Two Essential IB Rules (When Splitting Does NOT Happen)</h3>
+            <ul>
+              <li><strong>Equivalent protons never split each other:</strong> Protons in the exact same chemical environment (such as the 3 H within a &minus;CH<sub>3</sub> group, or all 4 H of symmetrical ClCH<sub>2</sub>CH<sub>2</sub>Cl) do not couple visibly; they give a <strong>singlet</strong>.</li>
+              <li><strong>Labile (rapidly exchanged) O&ndash;H and N&ndash;H protons usually give singlets and do NOT split adjacent C&ndash;H protons:</strong> Rapid intermolecular proton exchange averages out the O&ndash;H spin state. In ordinary ethanol (CH<sub>3</sub>CH<sub>2</sub>OH), the &minus;OH peak is a <strong>singlet (1H)</strong> and the adjacent &minus;CH<sub>2</sub>&minus; peak is a <strong>quartet (2H)</strong> (split only by &minus;CH<sub>3</sub>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout hl-note">
+          <strong>Four-Point Summary of Every High-Resolution <sup>1</sup>H NMR Spectrum:</strong>
+          (1) <strong>Number of signal groups</strong> &rarr; number of different proton environments;
+          (2) <strong>Chemical shift (&delta;, Section 21)</strong> &rarr; general electronic environment / nearby electronegative atoms;
+          (3) <strong>Peak area (integration)</strong> &rarr; relative number of protons in each environment;
+          (4) <strong>Multiplicity (<em>n</em> + 1 rule)</strong> &rarr; number of non-equivalent protons on adjacent carbon atoms.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-3">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 · Worked High-Resolution ¹H NMR Examples</p>
+        <h2>Assigning Full High-Resolution Spectra</h2>
+
+        <details class="reveal hl" open>
+          <summary>Worked Example 1: High-Resolution ¹H NMR of Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH)</summary>
+          <div class="reveal-body">
+            <p>Ethanol has <strong>3 distinct proton environments</strong> (integration ratio <strong>3 : 2 : 1</strong>):</p>
+            <ul>
+              <li><strong>&delta; 1.2 ppm &middot; Triplet (3H):</strong> &minus;CH<sub>3</sub> protons have <em>n</em> = 2 adjacent protons on &minus;CH<sub>2</sub>&minus; &rarr; 2 + 1 = <strong>3 sub-peaks (triplet, 1:2:1)</strong>.</li>
+              <li><strong>&delta; 3.7 ppm &middot; Quartet (2H):</strong> &minus;CH<sub>2</sub>&minus;O protons have <em>n</em> = 3 adjacent protons on &minus;CH<sub>3</sub> (the &minus;OH proton exchanges rapidly and does not split) &rarr; 3 + 1 = <strong>4 sub-peaks (quartet, 1:3:3:1)</strong>. Deshielded by oxygen.</li>
+              <li><strong>&delta; 5.4 ppm &middot; Singlet (1H):</strong> &minus;OH proton appears as an unsplit <strong>singlet</strong> (variable shift 0.5&ndash;6.0 ppm in Section 21).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="reveal hl">
+          <summary>Worked Example 2: High-Resolution ¹H NMR of Ethyl Ethanoate (CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>)</summary>
+          <div class="reveal-body">
+            <p>Ethyl ethanoate (C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>) has <strong>3 distinct proton environments</strong> (integration ratio <strong>3 : 2 : 3</strong>):</p>
+            <ul>
+              <li><strong>&delta; 1.3 ppm &middot; Triplet (3H):</strong> Terminal &minus;CH<sub>3</sub> of the ethyl group, split by the adjacent &minus;CH<sub>2</sub>&minus; (<em>n</em> = 2 &rarr; triplet).</li>
+              <li><strong>&delta; 2.0 ppm &middot; Singlet (3H):</strong> CH<sub>3</sub>&minus;CO&minus; protons sit next to a carbonyl carbon with <strong>zero attached H atoms</strong> (<em>n</em> = 0 &rarr; singlet).</li>
+              <li><strong>&delta; 4.1 ppm &middot; Quartet (2H):</strong> &minus;O&minus;CH<sub>2</sub>&minus; protons are strongly deshielded by the ester oxygen and split by the adjacent &minus;CH<sub>3</sub> (<em>n</em> = 3 &rarr; quartet).</li>
+            </ul>
+            <p><strong>Contrast with methyl propanoate (CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>):</strong> Same formula and same 3 : 2 : 3 integration, with a quartet, triplet, and singlet. How do you tell them apart? Look at <strong>Section 21 chemical shifts</strong>: in ethyl ethanoate the <strong>quartet (2H)</strong> is at <strong>4.1 ppm</strong> (bonded to O) and the <strong>singlet (3H)</strong> is at <strong>2.0 ppm</strong> (bonded to C=O); in methyl propanoate they swap places (singlet 3H at 3.7 ppm, quartet 2H at 2.3 ppm).</p>
+          </div>
+        </details>
+
+        <details class="reveal hl">
+          <summary>Worked Example 3: Distinguishing Propan-1-ol vs Propan-2-ol by Multiplicity</summary>
+          <div class="reveal-body">
+            <ul>
+              <li><strong>Propan-1-ol (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH):</strong> <strong>4 signals</strong> (ratio 3 : 2 : 2 : 1): &minus;CH<sub>3</sub> triplet (3H, 0.9 ppm), central &minus;CH<sub>2</sub>&minus; sextet/multiplet (2H, 1.6 ppm, adjacent to 5 H), &minus;CH<sub>2</sub>OH triplet (2H, 3.6 ppm, adjacent to 2 H), and &minus;OH singlet (1H).</li>
+              <li><strong>Propan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>3</sub>):</strong> <strong>3 signals</strong> (ratio 6 : 1 : 1): symmetrical &minus;CH<sub>3</sub> groups give a <strong>doublet (6H, 1.2 ppm)</strong> (<em>n</em> = 1), the central &minus;CH(OH)&minus; gives a <strong>septet (1H, 4.0 ppm)</strong> (<em>n</em> = 6), and &minus;OH gives a <strong>singlet (1H)</strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="step-4">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 · Interactive n + 1 &amp; High-Resolution ¹H NMR Simulator</p>
+        <h2>Explore Multiplet Ratios &amp; Full High-Resolution Spectra</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab · Two-Mode Simulator</span>
+              <h3>Mode 1: <em>n</em> + 1 Multiplet Builder &middot; Mode 2: Full High-Res Spectrum Inspector</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose simulator mode">
+              <button class="btn hl-btn active" type="button" data-mode="builder" aria-pressed="true">Mode 1: n + 1 Builder</button>
+              <button class="btn hl-btn" type="button" data-mode="spectra" aria-pressed="false">Mode 2: Full High-Res Spectra</button>
+            </div>
+          </div>
+
+          <div id="mode-builder">
+            <p class="try-prompt">Choose the number of non-equivalent protons (<strong><em>n</em></strong>) on adjacent carbon atoms to inspect the resulting multiplet peak shape, Pascal's triangle ratio, and spin combinations.</p>
+            <div class="btn-row" role="group" aria-label="Choose number of adjacent protons n" style="margin-top:12px">
+              <button class="btn hl-btn active" type="button" data-n="0" aria-pressed="true">n = 0 (Singlet)</button>
+              <button class="btn hl-btn" type="button" data-n="1" aria-pressed="false">n = 1 (Doublet)</button>
+              <button class="btn hl-btn" type="button" data-n="2" aria-pressed="false">n = 2 (Triplet)</button>
+              <button class="btn hl-btn" type="button" data-n="3" aria-pressed="false">n = 3 (Quartet)</button>
+              <button class="btn hl-btn" type="button" data-n="6" aria-pressed="false">n = 6 (Septet · Isopropyl)</button>
+            </div>
+            <div class="svg-stage" style="margin-top:14px">
+              <svg id="split-svg" viewBox="0 0 860 240" role="img" aria-label="Multiplet splitting peak shape and Pascal ratio" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
+            </div>
+            <div class="ro-grid" style="margin-top:14px">
+              <div class="ro-card"><span class="ro-k">Adjacent Protons (n)</span><span class="ro-v" id="sp-n">0</span></div>
+              <div class="ro-card"><span class="ro-k">Multiplicity (n + 1)</span><span class="ro-v" id="sp-mult">Singlet (1 peak)</span></div>
+              <div class="ro-card"><span class="ro-k">Pascal Intensity Ratio</span><span class="ro-v" id="sp-ratio">1</span></div>
+              <div class="ro-card"><span class="ro-k">Example Fragment</span><span class="ro-v" id="sp-ex">CH₃–CO– (isolated methyl)</span></div>
+            </div>
+            <div id="sp-note" class="callout hl-note" style="margin-top:14px" aria-live="polite"></div>
+          </div>
+
+          <div id="mode-spectra" hidden>
+            <p class="try-prompt">Choose a molecule, then click any <strong>multiplet</strong> on the high-resolution spectrum. The resonating protons highlight in <strong>purple</strong> and their <em>n</em> adjacent splitting neighbours highlight in <strong>brick red</strong>.</p>
+            <div class="btn-row" role="group" aria-label="Select high-resolution spectrum molecule" style="margin-top:12px">
+              <button class="btn hl-btn active" type="button" data-hr="chloroethane" aria-pressed="true">Chloroethane</button>
+              <button class="btn hl-btn" type="button" data-hr="ethanol" aria-pressed="false">Ethanol</button>
+              <button class="btn hl-btn" type="button" data-hr="ethyleth" aria-pressed="false">Ethyl ethanoate</button>
+              <button class="btn hl-btn" type="button" data-hr="butanone" aria-pressed="false">Butanone</button>
+            </div>
+
+            <div id="hr-struct" class="formula-box hl" style="margin-top:14px;padding:16px 20px;font-size:1.3rem"></div>
+
+            <div class="svg-stage" style="margin-top:14px">
+              <svg id="hr-svg" viewBox="0 0 860 300" role="group" aria-label="High-resolution proton NMR spectrum with clickable multiplets" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
+            </div>
+
+            <div class="ro-grid" style="margin-top:14px">
+              <div class="ro-card"><span class="ro-k">Chemical Shift &amp; Area</span><span class="ro-v" id="hr-d">3.6 ppm (2H)</span></div>
+              <div class="ro-card"><span class="ro-k">Multiplicity</span><span class="ro-v" id="hr-m">Quartet (1:3:3:1)</span></div>
+              <div class="ro-card"><span class="ro-k">Splitting Neighbours (n)</span><span class="ro-v" id="hr-nb">n = 3 (adjacent –CH₃)</span></div>
+              <div class="ro-card"><span class="ro-k">Section 21 Match</span><span class="ro-v" id="hr-s21">R–CH₂–Hal (3.3–4.4 ppm)</span></div>
+            </div>
+            <div id="hr-note" class="callout hl-note" style="margin-top:14px" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="step-5">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 · Check Your Understanding</p>
+        <h2>H6 Quick Check (8 Questions)</h2>
+        <div id="qc-h6"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h6-nmr-splitting-hl.html");
+
+    /* ---------------- Mode Switcher ---------------- */
+    document.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const mode = b.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        byId("mode-builder").hidden = mode !== "builder";
+        byId("mode-spectra").hidden = mode !== "spectra";
+      });
+    });
+
+    /* ---------------- Mode 1: n + 1 Multiplet Builder ---------------- */
+    const SPLIT_DATA = {
+      0: { mult: "Singlet (1 peak)", ratios: [1], ratioStr: "1", ex: "CH₃–CO– or –OH", spins: "No neighbouring C–H spins (n = 0)", note: "With zero non-equivalent protons on adjacent carbons, the local magnetic field is unperturbed and the signal remains a single sharp peak." },
+      1: { mult: "Doublet (2 peaks)", ratios: [1, 1], ratioStr: "1 : 1", ex: "–CH(CH₃)₂ methyls (next to 1 CH)", spins: "2 states: (+) and (–)", note: "One neighbouring proton aligns either with (+) or against (–) the external field with equal probability, splitting the signal into two equal lines." },
+      2: { mult: "Triplet (3 peaks)", ratios: [1, 2, 1], ratioStr: "1 : 2 : 1", ex: "–CH₃ of an ethyl group (next to –CH₂–)", spins: "4 states: (++) [1], (+– / –+) [2], (––) [1]", note: "Two neighbouring protons produce 4 spin combinations, two of which cancel out at the centre, yielding a 1 : 2 : 1 triplet." },
+      3: { mult: "Quartet (4 peaks)", ratios: [1, 3, 3, 1], ratioStr: "1 : 3 : 3 : 1", ex: "–CH₂– of an ethyl group (next to –CH₃)", spins: "8 states: 1 : 3 : 3 : 1", note: "Three neighbouring protons produce 8 spin combinations grouped as 1 : 3 : 3 : 1, creating the unmistakable quartet of an ethyl –CH₂– group." },
+      6: { mult: "Septet (7 peaks)", ratios: [1, 6, 15, 20, 15, 6, 1], ratioStr: "1 : 6 : 15 : 20 : 15 : 6 : 1", ex: "Central –CH– of isopropyl –CH(CH₃)₂", spins: "64 states grouped by Pascal's row 6", note: "Six equivalent neighbouring protons on two adjacent methyl groups split the central methine (–CH–) proton into a 7-line septet (diagnostic of an isopropyl group)." }
+    };
+
+    let curN = 0;
+    function renderBuilder() {
+      const d = SPLIT_DATA[curN];
+      const svg = byId("split-svg");
+      const W = 860, H = 240, baseY = 192;
+      const maxR = Math.max.apply(null, d.ratios);
+      const count = d.ratios.length;
+      const gap = count > 4 ? 48 : 68;
+      const startX = W / 2 - ((count - 1) * gap) / 2;
+
+      let out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#FAFBFD"/>';
+      out += '<text x="36" y="28" font-size="14" font-weight="700" fill="#643899">n = ' + curN + ' adjacent protons → ' + escHtml(d.mult) + '</text>';
+      out += '<text x="' + (W - 36) + '" y="28" text-anchor="end" font-size="12.5" font-weight="600" fill="#5A6573">' + escHtml(d.spins) + '</text>';
+      out += '<line x1="80" y1="' + baseY + '" x2="' + (W - 80) + '" y2="' + baseY + '" stroke="#374252" stroke-width="1.8"/>';
+
+      d.ratios.forEach(function (r, i) {
+        const x = startX + i * gap;
+        const h = Math.max(16, (r / maxR) * 124);
+        // Sharp Lorentzian-like peak triangle
+        out += '<path d="M ' + (x - 10).toFixed(1) + ' ' + baseY + ' Q ' + (x - 2).toFixed(1) + ' ' + baseY + ' ' + x.toFixed(1) + ' ' + (baseY - h).toFixed(1) + ' Q ' + (x + 2).toFixed(1) + ' ' + baseY + ' ' + (x + 10).toFixed(1) + ' ' + baseY + '" fill="#F4EFFB" stroke="#643899" stroke-width="2.6"/>';
+        out += '<text x="' + x.toFixed(1) + '" y="' + (baseY - h - 10).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1F3A5F">' + r + '</text>';
+      });
+      out += '<text x="' + (W / 2) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5A6573">Relative sub-peak areas follow Pascal\'s triangle: ' + escHtml(d.ratioStr) + '</text>';
+
+      svg.innerHTML = out;
+      byId("sp-n").textContent = "n = " + curN;
+      byId("sp-mult").textContent = d.mult;
+      byId("sp-ratio").textContent = d.ratioStr;
+      byId("sp-ex").textContent = d.ex;
+      byId("sp-note").innerHTML = "<strong>Why " + escHtml(d.mult) + ":</strong> " + escHtml(d.note);
+    }
+
+    document.querySelectorAll("[data-n]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curN = Number(b.dataset.n);
+        document.querySelectorAll("[data-n]").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderBuilder();
+      });
+    });
+    renderBuilder();
+
+    /* ---------------- Mode 2: Full High-Res Spectrum Inspector ---------------- */
+    const HR_MOLS = {
+      chloroethane: {
+        name: "Chloroethane (CH₃CH₂Cl)",
+        parts: ["CH<sub>3</sub>", "&ndash;", "CH<sub>2</sub>", "Cl"],
+        peaks: [
+          { d: 3.6, h: 2, ratios: [1,3,3,1], mult: "Quartet (1:3:3:1)", resIdx: 2, nbIdx: 0, nbTxt: "n = 3 (adjacent –CH₃)", s21: "R–CH₂–Hal (3.3–4.4 ppm)", note: "The –CH₂Cl protons resonate at 3.6 ppm (deshielded by Cl) and are split by the 3 adjacent –CH₃ protons into a quartet (3 + 1 = 4)." },
+          { d: 1.5, h: 3, ratios: [1,2,1], mult: "Triplet (1:2:1)", resIdx: 0, nbIdx: 2, nbTxt: "n = 2 (adjacent –CH₂–)", s21: "R–CH₃ (0.9–1.5 ppm)", note: "The –CH₃ protons resonate at 1.5 ppm and are split by the 2 adjacent –CH₂– protons into a triplet (2 + 1 = 3)." }
+        ]
+      },
+      ethanol: {
+        name: "Ethanol (CH₃CH₂OH)",
+        parts: ["CH<sub>3</sub>", "&ndash;", "CH<sub>2</sub>", "&ndash;", "OH"],
+        peaks: [
+          { d: 5.4, h: 1, ratios: [1], mult: "Singlet (1)", resIdx: 4, nbIdx: -1, nbTxt: "n = 0 (labile –OH exchange)", s21: "R–OH (0.5–6.0 ppm)", note: "Rapid hydrogen-bond proton exchange decouples the –OH proton from neighbouring C–H protons, so it appears as an unsplit singlet." },
+          { d: 3.7, h: 2, ratios: [1,3,3,1], mult: "Quartet (1:3:3:1)", resIdx: 2, nbIdx: 0, nbTxt: "n = 3 (adjacent –CH₃ only)", s21: "R–CH₂–O– (3.3–4.4 ppm)", note: "The –CH₂– protons are split only by the 3 adjacent –CH₃ protons (not by the exchanging –OH proton), producing a quartet." },
+          { d: 1.2, h: 3, ratios: [1,2,1], mult: "Triplet (1:2:1)", resIdx: 0, nbIdx: 2, nbTxt: "n = 2 (adjacent –CH₂–)", s21: "R–CH₃ (0.9–1.2 ppm)", note: "The –CH₃ protons couple with the 2 adjacent –CH₂– protons to give a classic ethyl triplet." }
+        ]
+      },
+      ethyleth: {
+        name: "Ethyl ethanoate (CH₃COOCH₂CH₃)",
+        parts: ["CH<sub>3</sub>", "&ndash;COO&ndash;", "CH<sub>2</sub>", "&ndash;", "CH<sub>3</sub>"],
+        peaks: [
+          { d: 4.1, h: 2, ratios: [1,3,3,1], mult: "Quartet (1:3:3:1)", resIdx: 2, nbIdx: 4, nbTxt: "n = 3 (adjacent –CH₃)", s21: "R–COO–CH₂–R (3.7–4.4 ppm)", note: "Bonded directly to the ester oxygen (4.1 ppm) and coupled to the 3 terminal methyl protons, forming a quartet." },
+          { d: 2.0, h: 3, ratios: [1], mult: "Singlet (1)", resIdx: 0, nbIdx: -1, nbTxt: "n = 0 (adjacent C=O has no H)", s21: "CH₃–COOR (2.0–2.5 ppm)", note: "Isolated by the carbonyl carbon (which bears no H atoms), so CH₃–CO– produces an unsplit 3H singlet." },
+          { d: 1.3, h: 3, ratios: [1,2,1], mult: "Triplet (1:2:1)", resIdx: 4, nbIdx: 2, nbTxt: "n = 2 (adjacent –CH₂–)", s21: "R–CH₃ (0.9–1.3 ppm)", note: "Coupled to the 2 protons on the adjacent –OCH₂– group, giving a 3H triplet at 1.3 ppm." }
+        ]
+      },
+      butanone: {
+        name: "Butanone (CH₃COCH₂CH₃)",
+        parts: ["CH<sub>3</sub>", "&ndash;CO&ndash;", "CH<sub>2</sub>", "&ndash;", "CH<sub>3</sub>"],
+        peaks: [
+          { d: 2.4, h: 2, ratios: [1,3,3,1], mult: "Quartet (1:3:3:1)", resIdx: 2, nbIdx: 4, nbTxt: "n = 3 (adjacent –CH₃)", s21: "R–CH₂–CO– (2.2–2.7 ppm)", note: "Next to the ketone C=O (2.4 ppm) and split by the 3 adjacent methyl protons into a 2H quartet." },
+          { d: 2.1, h: 3, ratios: [1], mult: "Singlet (1)", resIdx: 0, nbIdx: -1, nbTxt: "n = 0 (adjacent C=O has no H)", s21: "CH₃–CO–R (2.0–2.5 ppm)", note: "The methyl group directly on the carbonyl carbon has no adjacent H atoms, giving a 3H singlet at 2.1 ppm." },
+          { d: 1.0, h: 3, ratios: [1,2,1], mult: "Triplet (1:2:1)", resIdx: 4, nbIdx: 2, nbTxt: "n = 2 (adjacent –CH₂–)", s21: "R–CH₃ (0.9–1.0 ppm)", note: "Terminal methyl protons of the ethyl group are split by the 2 protons on –CH₂– into a 3H triplet at 1.0 ppm." }
+        ]
+      }
+    };
+
+    let curHr = "chloroethane";
+    let curHrPk = 0;
+
+    function renderHR(restoreFocus) {
+      const m = HR_MOLS[curHr];
+      const pk = m.peaks[curHrPk] || m.peaks[0];
+
+      // Build colour-highlighted formula
+      let fHtml = m.parts.map(function (seg, idx) {
+        if (idx === pk.resIdx) {
+          return '<span style="background:#F4EFFB;color:#643899;border:2px solid #643899;border-radius:6px;padding:2px 7px">' + seg + '</span>';
+        }
+        if (idx === pk.nbIdx) {
+          return '<span style="background:#FDF0EC;color:#A23B1E;border:2px dashed #A23B1E;border-radius:6px;padding:2px 7px">' + seg + '</span>';
+        }
+        return seg;
+      }).join("");
+      fHtml += '<span class="formula-sub"><strong style="color:#643899">Purple solid box</strong> = resonating protons &middot; <strong style="color:#A23B1E">Brick dashed box</strong> = <em>n</em> adjacent splitting neighbours</span>';
+      byId("hr-struct").innerHTML = fHtml;
+
+      const svg = byId("hr-svg");
+      const W = 860, H = 300, padL = 56, padR = 34, padT = 36, padB = 54;
+      const plotW = W - padL - padR, baseY = H - padB;
+      const maxD = 7.0;
+      function xOf(d) { return padL + ((maxD - d) / maxD) * plotW; }
+
+      let out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#FAFBFD"/>';
+      out += '<text x="' + padL + '" y="22" font-size="13.5" font-weight="700" fill="#1F3A5F">High-Resolution ¹H NMR · ' + escHtml(m.name) + '</text>';
+
+      for (let d = 0; d <= maxD; d += 1) {
+        const x = xOf(d);
+        out += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + baseY + '" stroke="#E2E8F0" stroke-width="1"/>';
+        out += '<text x="' + x.toFixed(1) + '" y="' + (baseY + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374252">' + d + '</text>';
+      }
+      out += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padR) + '" y2="' + baseY + '" stroke="#374252" stroke-width="1.8"/>';
+      out += '<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F3A5F">Chemical shift, δ / ppm</text>';
+
+      // TMS
+      const tmsX = xOf(0);
+      out += '<line x1="' + tmsX.toFixed(1) + '" y1="' + baseY + '" x2="' + tmsX.toFixed(1) + '" y2="' + (baseY - 48) + '" stroke="#5A6573" stroke-width="2.5"/>';
+      out += '<text x="' + (tmsX - 6).toFixed(1) + '" y="' + (baseY - 54) + '" text-anchor="end" font-size="11" font-weight="700" fill="#5A6573">TMS</text>';
+
+      const peakXs = m.peaks.map(function (p) { return xOf(p.d); });
+      m.peaks.forEach(function (p, idx) {
+        const cx = peakXs[idx];
+        const sel = idx === curHrPk;
+        const maxR = Math.max.apply(null, p.ratios);
+        const count = p.ratios.length;
+        let minDx = 999, closeRight = false, closeLeft = false;
+        peakXs.forEach(function (ox, oi) {
+          if (oi === idx) return;
+          const dx = Math.abs(ox - cx);
+          if (dx < minDx) minDx = dx;
+          if (ox > cx && ox - cx < 82) closeRight = true;
+          if (ox < cx && cx - ox < 82) closeLeft = true;
+        });
+        const step = minDx < 60 ? 6.5 : 9;
+        const startX = cx - ((count - 1) * step) / 2;
+        const maxH = 85 + p.h * 22;
+        const col = sel ? "#643899" : "#1F5A96";
+        const hitW = minDx < 60 ? Math.min(28, Math.max(22, (count - 1) * step + 10)) : 56;
+        let lx = cx, anchor = "middle";
+        if (closeRight && !closeLeft) { lx = cx - 8; anchor = "end"; }
+        else if (closeLeft && !closeRight) { lx = cx + 8; anchor = "start"; }
+
+        out += '<g class="hr-hit" data-pid="' + idx + '" tabindex="0" role="button" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="Multiplet at ' + p.d + ' ppm, ' + escHtml(p.mult) + '" style="cursor:pointer">';
+        out += '<rect x="' + (cx - hitW / 2).toFixed(1) + '" y="' + (baseY - maxH - 18).toFixed(1) + '" width="' + hitW.toFixed(1) + '" height="' + (maxH + 18).toFixed(1) + '" rx="6" fill="' + (sel ? "#643899" : "#1F5A96") + '" opacity="' + (sel ? "0.12" : "0.04") + '"/>';
+        p.ratios.forEach(function (r, ri) {
+          const lxLine = startX + ri * step;
+          const lh = Math.max(18, (r / maxR) * maxH);
+          out += '<line x1="' + lxLine.toFixed(1) + '" y1="' + baseY + '" x2="' + lxLine.toFixed(1) + '" y2="' + (baseY - lh).toFixed(1) + '" stroke="' + col + '" stroke-width="' + (sel ? "3.2" : "2.4") + '" stroke-linecap="round"/>';
+        });
+        out += '<text x="' + lx.toFixed(1) + '" y="' + (baseY - maxH - 22).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="700" fill="' + col + '">' + p.d + ' ppm (' + p.h + 'H)</text>';
+        out += '<text x="' + lx.toFixed(1) + '" y="' + (baseY - maxH - 8).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="600" fill="#5A6573">' + escHtml(p.mult.split(" ")[0]) + '</text>';
+        out += '</g>';
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".hr-hit").forEach(function (g) {
+        g.addEventListener("click", function () { curHrPk = Number(g.dataset.pid); renderHR(false); });
+        g.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); curHrPk = Number(g.dataset.pid); renderHR(true); }
+        });
+      });
+      if (restoreFocus) {
+        const activeHit = svg.querySelector('.hr-hit[data-pid="' + curHrPk + '"]');
+        if (activeHit) activeHit.focus();
+      }
+
+      byId("hr-d").textContent = pk.d + " ppm (" + pk.h + "H)";
+      byId("hr-m").textContent = pk.mult;
+      byId("hr-nb").textContent = pk.nbTxt;
+      byId("hr-s21").textContent = pk.s21;
+      byId("hr-note").innerHTML = "<strong>Multiplet Explanation:</strong> " + escHtml(pk.note);
+    }
+
+    document.querySelectorAll("[data-hr]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curHr = b.dataset.hr;
+        curHrPk = 0;
+        document.querySelectorAll("[data-hr]").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderHR();
+      });
+    });
+    renderHR();
+
+    /* ---------------- Quick Check (8 Questions, keys: 3, 1, 2, 0, 1, 3, 0, 2) ---------------- */
+    quickCheck(byId("qc-h6"), [
+      {
+        q: "According to the <em>n</em> + 1 rule, what splitting pattern and relative intensity ratio are produced by a proton environment adjacent to a &minus;CH<sub>3</sub> group (<em>n</em> = 3)?",
+        o: [
+          "Triplet, 1 : 2 : 1",
+          "Doublet, 1 : 1",
+          "Singlet, 1",
+          "Quartet, 1 : 3 : 3 : 1"
+        ],
+        a: 3,
+        e: "With n = 3 non-equivalent protons on the adjacent carbon, n + 1 = 4 sub-peaks (a quartet) with Pascal's triangle ratio 1 : 3 : 3 : 1."
+      },
+      {
+        q: "In a high-resolution <sup>1</sup>H NMR spectrum, which combination of multiplets is the classic diagnostic signature of an ethyl group (&minus;CH<sub>2</sub>CH<sub>3</sub>)?",
+        o: [
+          "A doublet (6H) and a septet (1H)",
+          "A quartet (2H) and a triplet (3H)",
+          "Two singlets in a 1 : 1 ratio",
+          "Two triplets in a 2 : 2 ratio"
+        ],
+        a: 1,
+        e: "In &minus;CH<sub>2</sub>CH<sub>3</sub>, the 2H &minus;CH<sub>2</sub>&minus; group is split by 3 adjacent H into a quartet, while the 3H &minus;CH<sub>3</sub> group is split by 2 adjacent H into a triplet."
+      },
+      {
+        q: "Why does the high-resolution <sup>1</sup>H NMR spectrum of 1,2-dichloroethane (ClCH<sub>2</sub>CH<sub>2</sub>Cl) show only a single unsplit peak (singlet)?",
+        o: [
+          "Electronegative chlorine atoms withdraw electron density and prevent spin&ndash;spin coupling between adjacent carbons.",
+          "The two &minus;CH<sub>2</sub>&minus; groups are separated by too many bonds for three-bond coupling to occur.",
+          "All four protons are chemically equivalent, and equivalent protons never split one another.",
+          "Symmetrical halogenoalkanes undergo rapid proton exchange that averages out all multiplet splitting."
+        ],
+        a: 2,
+        e: "Because ClCH<sub>2</sub>CH<sub>2</sub>Cl is symmetrical, all 4 protons lie in the exact same chemical environment. Chemically equivalent protons never split one another."
+      },
+      {
+        q: "In the standard high-resolution <sup>1</sup>H NMR spectrum of ethanol (CH<sub>3</sub>CH<sub>2</sub>OH), what is the multiplicity of the &minus;OH proton and why?",
+        o: [
+          "A singlet, because rapid intermolecular proton exchange decouples &minus;OH from adjacent C&ndash;H protons.",
+          "A triplet, because the &minus;OH proton couples directly with the two adjacent &minus;CH<sub>2</sub>&minus; protons.",
+          "A quartet, because the &minus;OH proton couples with the three terminal &minus;CH<sub>3</sub> protons.",
+          "A doublet, because the &minus;OH proton experiences only one spin orientation from oxygen."
+        ],
+        a: 0,
+        e: "Labile &minus;OH protons exchange rapidly between molecules via hydrogen bonding, averaging out their spin coupling so &minus;OH normally appears as a singlet and does not split the adjacent &minus;CH<sub>2</sub>&minus;."
+      },
+      {
+        q: "Which of the following nuclei does NOT possess nuclear spin and therefore gives no NMR signal?",
+        o: [
+          "<sup>1</sup>H",
+          "<sup>12</sup>C",
+          "<sup>13</sup>C",
+          "<sup>31</sup>P"
+        ],
+        a: 1,
+        e: "<sup>12</sup>C has an even number of protons (6) and an even number of neutrons (6), giving zero net nuclear spin."
+      },
+      {
+        q: "A high-resolution <sup>1</sup>H NMR spectrum shows a 6H doublet at 1.2 ppm and a 1H septet at 4.0 ppm (plus a 1H singlet). Which structural fragment is present?",
+        o: [
+          "Ethyl group (&minus;CH<sub>2</sub>CH<sub>3</sub>)",
+          "Propyl group (&minus;CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>)",
+          "Aldehyde group (&minus;CHO)",
+          "Isopropyl group (&minus;CH(CH<sub>3</sub>)<sub>2</sub>)"
+        ],
+        a: 3,
+        e: "In an isopropyl group, the 6 equivalent methyl protons are split by 1 central &minus;CH&minus; proton (doublet, 6H), while the central &minus;CH&minus; proton is split by 6 methyl protons (septet, 1H)."
+      },
+      {
+        q: "Both ethyl ethanoate (CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>) and methyl propanoate (CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>) give a singlet (3H), a quartet (2H), and a triplet (3H). How do their high-resolution <sup>1</sup>H NMR spectra distinguish them?",
+        o: [
+          "In ethyl ethanoate the 2H quartet sits near 4.1 ppm (&minus;OCH<sub>2</sub>&minus;), whereas in methyl propanoate the 3H singlet sits near 3.7 ppm (&minus;OCH<sub>3</sub>).",
+          "In ethyl ethanoate the 3H triplet sits near 4.1 ppm (&minus;OCH<sub>3</sub>), whereas in methyl propanoate the 2H quartet sits near 1.1 ppm.",
+          "In ethyl ethanoate the 3H singlet sits near 4.1 ppm (CH<sub>3</sub>CO&minus;), whereas in methyl propanoate the 2H quartet sits near 4.1 ppm.",
+          "In ethyl ethanoate the 2H quartet and 3H triplet swap integration areas compared with methyl propanoate."
+        ],
+        a: 0,
+        e: "Protons bonded to the carbon directly attached to the single-bonded ester oxygen resonate around 3.7&ndash;4.4 ppm (Section 21): that is the &minus;OCH<sub>2</sub>&minus; quartet in ethyl ethanoate, but the &minus;OCH<sub>3</sub> singlet in methyl propanoate."
+      },
+      {
+        q: "In a triplet (1 : 2 : 1) caused by two adjacent protons, why is the central sub-peak twice as intense as each outer sub-peak?",
+        o: [
+          "Because two neighbouring protons can align together only in the direction of the external magnetic field, doubling the central signal.",
+          "Because the central line represents unsplit protons that are too far from the adjacent carbon to experience spin coupling.",
+          "Because two spin combinations (+&minus; and &minus;+) cancel to give zero net field change, whereas only one each gives (++) and (&minus;&minus;).",
+          "Because the two adjacent protons are chemically non-equivalent, causing their two individual doublets to overlap at the centre."
+        ],
+        a: 2,
+        e: "Out of the 4 equally probable spin combinations for two neighbouring protons, two combinations (+&minus; and &minus;+) cancel out to leave the local field unchanged, making the centre line twice as intense."
+      }
+    ], { title: "H6 Quick Check · NMR Splitting & the n + 1 Rule (HL)", hl: true });
+  </script>
+</body>
+</html>
