@@ -100,7 +100,32 @@
             <svg id="conj-svg" viewBox="0 0 860 225" style="width:100%;min-width:640px;display:block" role="img" aria-label="Proton transfer and conjugate acid-base pair diagram"></svg>
           </div>
 
-          <div class="readout" id="conj-readout" aria-live="polite"></div>
+          <div class="stat-row" id="conj-stats"></div>
+          <div class="callout wide" id="conj-note" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Track the single proton (H<sup>+</sup>)</h4>
+              <p>Compare formulas on the left and right of the arrow. The species that loses one H<sup>+</sup> is the Br&oslash;nsted&ndash;Lowry acid; the species that gains one H<sup>+</sup> is the Br&oslash;nsted&ndash;Lowry base.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Check the charge change (&plusmn;1)</h4>
+              <p>Removing H<sup>+</sup> lowers charge by 1 (e.g. <span class="mono">H<sub>2</sub>PO<sub>4</sub><sup>&minus;</sup> &rarr; HPO<sub>4</sub><sup>2&minus;</sup></span>). Adding H<sup>+</sup> raises charge by +1 (e.g. <span class="mono">NH<sub>3</sub> &rarr; NH<sub>4</sub><sup>+</sup></span>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Link the two conjugate pairs</h4>
+              <p>Each acid forms its conjugate base, and each base forms its conjugate acid. If two species differ by two protons (such as <span class="mono">H<sub>2</sub>SO<sub>4</sub></span> and <span class="mono">SO<sub>4</sub><sup>2&minus;</sup></span>), they are not a conjugate pair.</p>
+            </div>
+          </div>
         </div>
 
         <div class="callout warn" style="margin-top:18px">
@@ -283,7 +308,8 @@
     const conjBtns = document.querySelectorAll("#conj-btns button");
     const conjSvg = byId("conj-svg");
     const conjTitle = byId("conj-title");
-    const conjReadout = byId("conj-readout");
+    const conjStats = byId("conj-stats");
+    const conjNote = byId("conj-note");
 
     function renderConj(idx) {
       const r = REACTIONS[idx];
@@ -341,10 +367,10 @@
         '<text x="748" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">' + r.p2 + '</text>' +
         '<text x="748" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#266939">' + r.p2Role + '</text>';
 
-      conjReadout.innerHTML =
-        '<div class="kv"><span class="k">Conjugate pair 1</span><span class="v mono">' + r.pair1 + '</span></div>' +
-        '<div class="kv"><span class="k">Conjugate pair 2</span><span class="v mono">' + r.pair2 + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">What happened</span><span class="v" style="font-size:16px;font-weight:500">' + r.note + '</span></div>';
+      conjStats.innerHTML =
+        '<div class="stat"><div class="k">Acid &rarr; Conj. Base (Pair 1)</div><div class="v">' + r.pair1 + '</div></div>' +
+        '<div class="stat"><div class="k">Conj. Acid &larr; Base (Pair 2)</div><div class="v">' + r.pair2 + '</div></div>';
+      conjNote.innerHTML = '<strong>Proton transfer mechanism:</strong> ' + r.note;
     }
 
     conjBtns.forEach(function (b) {

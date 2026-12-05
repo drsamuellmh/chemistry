@@ -68,19 +68,41 @@
             <svg id="cas-svg" viewBox="0 0 840 210" style="width:100%;min-width:640px;display:block" role="img" aria-label="Substitution cascade diagram showing multiple halogenation products"></svg>
           </div>
 
-          <div class="readout" id="cas-readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Stage</div><div class="v" id="cas-st-stage">1st Substitution</div></div>
+            <div class="stat"><div class="k">Radical Count</div><div class="v" id="cas-st-cnt">1 &rarr; 1</div></div>
+            <div class="stat"><div class="k">Key Product</div><div class="v" id="cas-st-prod">CH<sub>3</sub>Cl</div></div>
+          </div>
+          <div class="callout wide" id="cas-note" aria-live="polite"></div>
         </div>
 
         <div class="callout" style="margin-top:16px">
           <strong>Tilting the ratio (still a mixture):</strong> Using <strong>excess alkane</strong> increases the chance that <span class="mono">Cl&bull;</span> collides with unreacted alkane rather than the mono-substituted product, favouring mono-substitution. Using <strong>excess chlorine</strong> drives full substitution (<span class="mono">CCl<sub>4</sub></span> or <span class="mono">C<sub>2</sub>Cl<sub>6</sub></span>). Neither condition gives a single 100% pure product.
         </div>
 
-        <div class="card top-blue" style="margin-top:20px">
-          <h3>Worked Example: Explaining Two Side-Products in Ethane Chlorination</h3>
-          <ol>
-            <li><strong>Why 1,2-dichloroethane forms (further propagation):</strong> <span class="mono">CH<sub>3</sub>CH<sub>2</sub>Cl + Cl&bull; &rarr; &bull;CH<sub>2</sub>CH<sub>2</sub>Cl + HCl</span>, then <span class="mono">&bull;CH<sub>2</sub>CH<sub>2</sub>Cl + Cl<sub>2</sub> &rarr; ClCH<sub>2</sub>CH<sub>2</sub>Cl + Cl&bull;</span>.</li>
-            <li><strong>Why trace butane forms (termination dimer):</strong> <span class="mono">&bull;CH<sub>2</sub>CH<sub>3</sub> + &bull;CH<sub>2</sub>CH<sub>3</sub> &rarr; CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></span>.</li>
-          </ol>
+        <h3 style="margin-top:24px">Worked Example: Explaining Two Side-Products in Ethane Chlorination</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Mono-substitution forms chloroethane and regenerates Cl&bull;</h4>
+              <p><span class="mono">CH<sub>3</sub>CH<sub>3</sub> + Cl&bull; &rarr; &bull;CH<sub>2</sub>CH<sub>3</sub> + HCl</span>, then <span class="mono">&bull;CH<sub>2</sub>CH<sub>3</sub> + Cl<sub>2</sub> &rarr; CH<sub>3</sub>CH<sub>2</sub>Cl + Cl&bull;</span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Further propagation produces 1,2-dichloroethane (and 1,1-dichloroethane)</h4>
+              <p><span class="mono">CH<sub>3</sub>CH<sub>2</sub>Cl + Cl&bull; &rarr; &bull;CH<sub>2</sub>CH<sub>2</sub>Cl + HCl</span>, then <span class="mono">&bull;CH<sub>2</sub>CH<sub>2</sub>Cl + Cl<sub>2</sub> &rarr; ClCH<sub>2</sub>CH<sub>2</sub>Cl + Cl&bull;</span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Alkyl-radical termination produces trace butane (termination dimer)</h4>
+              <p><span class="mono">&bull;CH<sub>2</sub>CH<sub>3</sub> + &bull;CH<sub>2</sub>CH<sub>3</sub> &rarr; CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></span> (2 radicals &rarr; 0 radicals, forming a new C&ndash;C bond).</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -115,7 +137,12 @@
             <svg id="oz-svg" viewBox="0 0 840 220" style="width:100%;min-width:640px;display:block" role="img" aria-label="Stratospheric CFC photolysis and catalytic ozone depletion radical cycle"></svg>
           </div>
 
-          <div class="readout" id="oz-readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Stage</div><div class="v" id="oz-st-stage">Initiation (UV)</div></div>
+            <div class="stat"><div class="k">Active Role</div><div class="v" id="oz-st-role">C&ndash;Cl cleaved</div></div>
+            <div class="stat"><div class="k">Key Data</div><div class="v" id="oz-st-data">324 vs 492 kJ mol<sup>&minus;1</sup></div></div>
+          </div>
+          <div class="callout wide" id="oz-note" aria-live="polite"></div>
         </div>
 
         <div class="grid-2" style="margin-top:20px">
@@ -339,7 +366,18 @@
         '<rect x="54" y="138" width="732" height="46" rx="8" fill="#ffffff" stroke="' + accent + '"/>' +
         '<text x="420" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2430">' + c.eq2 + '</text>';
 
-      byId("cas-readout").innerHTML =
+      const casStageLabels = ["1st Substitution", "2nd Substitution", "Full Substitution", "Termination Dimer"];
+      const casKeyProds = casSub === 0
+        ? ["CH₃Cl", "CH₂Cl₂", "CCl₄", "C₂H₆ (dimer)"]
+        : ["CH₃CH₂Cl", "C₂H₄Cl₂ isomers", "C₂Cl₆", "C₄H₁₀ (dimer)"];
+      const casStEl = byId("cas-st-stage");
+      casStEl.textContent = casStageLabels[casLvl];
+      casStEl.style.color = casLvl === 3 ? "var(--bad)" : "var(--blue)";
+      byId("cas-st-cnt").textContent = casLvl === 3 ? "2 → 0" : "1 → 1";
+      byId("cas-st-prod").textContent = casKeyProds[casLvl];
+      const casNote = byId("cas-note");
+      casNote.className = "callout wide" + (casLvl === 3 ? " trap" : "");
+      casNote.innerHTML =
         '<p><strong>Products formed:</strong> <span class="mono">' + c.prod + '</span></p>' +
         '<p>' + c.note + '</p>';
     }
@@ -416,7 +454,19 @@
       const ozSvg = byId("oz-svg");
       ozSvg.setAttribute("aria-label", s.aria);
       ozSvg.innerHTML = s.svg;
-      byId("oz-readout").innerHTML = '<p>' + s.note + '</p>';
+      const ozMeta = [
+        { stage: "Initiation (UV)", role: "C–Cl cleaved", data: "324 vs 492 kJ mol⁻¹", col: "var(--blue)", cls: "" },
+        { stage: "Catalytic Cycle", role: "Cl• = catalyst", data: "ClO• = intermediate", col: "var(--good)", cls: "good" },
+        { stage: "Overall Sum", role: "O₃ + O• → 2O₂", data: "BO 1.5 vs 2.0", col: "var(--bad)", cls: "warn" }
+      ][idx];
+      const ozStEl = byId("oz-st-stage");
+      ozStEl.textContent = ozMeta.stage;
+      ozStEl.style.color = ozMeta.col;
+      byId("oz-st-role").textContent = ozMeta.role;
+      byId("oz-st-data").textContent = ozMeta.data;
+      const ozNote = byId("oz-note");
+      ozNote.className = "callout wide" + (ozMeta.cls ? " " + ozMeta.cls : "");
+      ozNote.innerHTML = '<p>' + s.note + '</p>';
     }
 
     document.querySelectorAll("#oz-btns button").forEach(function (b) {

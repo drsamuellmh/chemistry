@@ -224,6 +224,18 @@
             </div>
           </div>
         </div>
+        <div class="myth-grid" style="margin-top:22px">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;If a sample shows 0&deg; rotation in a polarimeter, the compound must be achiral.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> A 50:50 equimolar <strong>racemic mixture</strong> of two chiral enantiomers also gives a net rotation of 0&deg; because the equal clockwise (+) and anticlockwise (&minus;) rotations cancel completely. Zero rotation shows the <em>sample</em> is optically inactive, not necessarily that the molecule is achiral.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;Enantiomers have different melting points and boiling points, just like cis&ndash;trans isomers.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Pure enantiomers have <strong>identical</strong> melting points, boiling points, densities, and solubilities in achiral solvents. They differ only in the direction in which they rotate plane-polarised light and in how they interact with chiral environments (such as enzymes or receptors). Diastereomers and cis&ndash;trans isomers have different melting and boiling points.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -236,7 +248,7 @@
         <div class="bench hl-bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Workbench &middot; S3.2.7</span>
+              <div class="bench-kicker">Interactive Workbench &middot; S3.2.7</div>
               <h3>Tetrahedral Mirror-Image &amp; Polarimeter Simulator</h3>
             </div>
             <span class="badge hl">Wedge&ndash;Dash 3D + Polarimeter</span>
@@ -272,17 +284,17 @@
           </div>
 
           <div class="svg-stage">
-            <svg id="polar-svg" viewBox="0 0 860 205" role="img" aria-label="Polarimeter diagram showing unpolarised light, polariser, sample tube, and rotated plane of polarisation" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
+            <canvas id="pol-canvas" width="660" height="210" role="img" aria-label="Live animated polarimeter showing unpolarised light entering a vertical polariser, plane-polarised electromagnetic wave rotating through the chiral sample cell, and end-on analyser dial" style="width:100%;max-width:660px;height:auto;display:block;margin:0 auto"></canvas>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Chiral Status</span><span class="ro-v" id="ro-cstat">Chiral (1 chiral centre C*)</span></div>
-            <div class="ro-card"><span class="ro-k">Four Groups on Central C</span><span class="ro-v" id="ro-groups">&minus;OH, &minus;H, &minus;CH<sub>3</sub>, &minus;C<sub>2</sub>H<sub>5</sub></span></div>
-            <div class="ro-card"><span class="ro-k">Sample Mixture</span><span class="ro-v" id="ro-mix">100% (+) Enantiopure</span></div>
-            <div class="ro-card"><span class="ro-k">Observed Optical Rotation</span><span class="ro-v" id="ro-rot">+13.5&deg; (clockwise)</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Chiral Centre?</div><div class="v" id="st-chiral">Yes (1 C*)</div></div>
+            <div class="stat"><div class="k">Optical Activity</div><div class="v" id="st-opt">Optically active</div></div>
+            <div class="stat"><div class="k">Mixture Composition</div><div class="v" id="st-mix">100% (+) Pure</div></div>
+            <div class="stat"><div class="k">Net Rotation</div><div class="v" id="st-rot">+13.5&deg; (CW)</div></div>
           </div>
 
-          <div id="chiral-note" class="callout hl-note" aria-live="polite"></div>
+          <div class="callout hl wide" id="chiral-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -318,7 +330,7 @@
         wedge: "C₂H₅", wedgeMirror: "H₅C₂",
         dash: "H", dashMirror: "H",
         groupsHtml: "&minus;OH, &minus;H, &minus;CH<sub>3</sub>, &minus;C<sub>2</sub>H<sub>5</sub>",
-        note: "<strong>Butan-2-ol is chiral:</strong> C2 is bonded to four different groups (−OH, −H, −CH₃, and −C₂H₅). Even though two groups attach through carbon, methyl (−CH₃) and ethyl (−C₂H₅) are different, so the mirror images cannot be superimposed."
+        note: "<strong>4-Group Chirality Check (Butan-2-ol):</strong> C2 is bonded to four different groups (&minus;OH, &minus;H, &minus;CH<sub>3</sub>, and &minus;C<sub>2</sub>H<sub>5</sub>). Even though two groups attach through carbon, methyl (&minus;CH<sub>3</sub>) and ethyl (&minus;C<sub>2</sub>H<sub>5</sub>) are different, so there is no internal plane of symmetry and the mirror images are non-superimposable enantiomers."
       },
       lactic: {
         name: "Lactic acid (2-hydroxypropanoic acid)",
@@ -330,7 +342,7 @@
         wedge: "CH₃", wedgeMirror: "H₃C",
         dash: "H", dashMirror: "H",
         groupsHtml: "&minus;COOH, &minus;OH, &minus;CH<sub>3</sub>, &minus;H",
-        note: "<strong>Lactic acid is chiral:</strong> C2 carries −COOH, −OH, −CH₃, and −H. Muscle metabolism produces mainly (+)-lactic acid, whereas milk fermentation can yield mixtures including (−)-lactic acid."
+        note: "<strong>4-Group Chirality Check (Lactic acid):</strong> C2 carries four different groups (&minus;COOH, &minus;OH, &minus;CH<sub>3</sub>, and &minus;H), making it a chiral centre (C*). Muscle metabolism produces mainly (+)-lactic acid, whereas milk fermentation can yield mixtures containing (&minus;)-lactic acid."
       },
       alanine: {
         name: "Alanine (2-aminopropanoic acid)",
@@ -342,7 +354,7 @@
         wedge: "CH₃", wedgeMirror: "H₃C",
         dash: "H", dashMirror: "H",
         groupsHtml: "&minus;COOH, &minus;NH<sub>2</sub>, &minus;CH<sub>3</sub>, &minus;H",
-        note: "<strong>Alanine is chiral:</strong> Like all naturally occurring &alpha;-amino acids except glycine, alanine's central &alpha;-carbon is bonded to four different groups (−COOH, −NH₂, −CH₃, and −H). Biological proteins use only one enantiomer."
+        note: "<strong>4-Group Chirality Check (Alanine):</strong> Like all naturally occurring &alpha;-amino acids except glycine, the central &alpha;-carbon is bonded to four different groups (&minus;COOH, &minus;NH<sub>2</sub>, &minus;CH<sub>3</sub>, and &minus;H). Biological proteins use only one enantiomer because enzyme active sites are chiral."
       },
       propan2ol: {
         name: "Propan-2-ol (Achiral Control)",
@@ -354,7 +366,7 @@
         wedge: "CH₃", wedgeMirror: "H₃C",
         dash: "H", dashMirror: "H",
         groupsHtml: "&minus;OH, &minus;H, &minus;CH<sub>3</sub>, &minus;CH<sub>3</sub> (two identical)",
-        note: "<strong>Propan-2-ol is ACHIRAL:</strong> C2 carries <strong>two identical −CH₃ groups</strong> (highlighted in crimson). The molecule has an internal plane of symmetry, its mirror image is superimposable after rotation, and it is always <strong>optically inactive (0&deg;)</strong>."
+        note: "<strong>4-Group Chirality Check (Propan-2-ol):</strong> C2 carries <strong>two identical &minus;CH<sub>3</sub> groups</strong> (highlighted in crimson), along with &minus;OH and &minus;H. Because it does not have four different groups, the molecule has an internal plane of symmetry, its mirror image is superimposable after a 120&deg; rotation, and it is always <strong>optically inactive (0.0&deg;)</strong>."
       }
     };
 
@@ -460,103 +472,323 @@
       svg.innerHTML = out;
     }
 
+    const polCv = byId("pol-canvas");
+    const polCtx = polCv.getContext("2d");
+    const POL_W = 660, POL_H = 210;
+    const polDpr = window.devicePixelRatio || 1;
+    polCv.width = POL_W * polDpr;
+    polCv.height = POL_H * polDpr;
+    polCtx.setTransform(polDpr, 0, 0, polDpr, 0, 0);
+
+    const polReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const polStepSec = byId("step-4");
+    let polPhase = 0;
+
+    function polRRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.arcTo(x + w, y, x + w, y + h, rad);
+      c.arcTo(x + w, y + h, x, y + h, rad);
+      c.arcTo(x, y + h, x, y, rad);
+      c.arcTo(x, y, x + w, y, rad);
+      c.closePath();
+    }
+
+    function drawWaveSegment(xStart, xEnd, yMid, amp, k, phase, tiltStart, tiltEnd, color, alpha, drawCombs) {
+      const steps = Math.max(16, Math.round((xEnd - xStart) / 2.5));
+      polCtx.save();
+      polCtx.globalAlpha = alpha;
+      polCtx.strokeStyle = color;
+
+      if (drawCombs) {
+        polCtx.lineWidth = 1.1;
+        for (let i = 0; i <= steps; i += 4) {
+          const t = i / steps;
+          const x = xStart + (xEnd - xStart) * t;
+          const tilt = tiltStart + (tiltEnd - tiltStart) * t;
+          const val = amp * Math.sin(k * x - phase);
+          const dx = val * Math.sin(tilt) * 0.44;
+          const dy = -val * Math.cos(tilt);
+          polCtx.globalAlpha = alpha * 0.34;
+          polCtx.beginPath();
+          polCtx.moveTo(x, yMid);
+          polCtx.lineTo(x + dx, yMid + dy);
+          polCtx.stroke();
+        }
+      }
+
+      polCtx.globalAlpha = alpha;
+      polCtx.lineWidth = 2.4;
+      polCtx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = xStart + (xEnd - xStart) * t;
+        const tilt = tiltStart + (tiltEnd - tiltStart) * t;
+        const val = amp * Math.sin(k * x - phase);
+        const dx = val * Math.sin(tilt) * 0.44;
+        const dy = -val * Math.cos(tilt);
+        if (i === 0) polCtx.moveTo(x + dx, yMid + dy);
+        else polCtx.lineTo(x + dx, yMid + dy);
+      }
+      polCtx.stroke();
+      polCtx.restore();
+    }
+
+    function drawPolarimeterFrame() {
+      const m = CMOLS[curCMol];
+      const pctMinus = 100 - pctPlus;
+      const netFrac = m.chiral ? ((pctPlus - pctMinus) / 100) : 0;
+      const angle = netFrac * m.maxAngle;
+      const visualRad = netFrac * (44 * Math.PI / 180);
+      const vecColor = Math.abs(angle) < 0.05 ? "#64748B" : (angle > 0 ? "#266939" : "#C02626");
+      const yMid = 104;
+      const k = 0.115;
+
+      polCtx.clearRect(0, 0, POL_W, POL_H);
+      polCtx.fillStyle = "#FAFBFD";
+      polCtx.fillRect(0, 0, POL_W, POL_H);
+
+      // Header
+      polCtx.fillStyle = "#1F3A5F";
+      polCtx.font = "700 12px system-ui, -apple-system, sans-serif";
+      polCtx.textAlign = "left";
+      polCtx.textBaseline = "alphabetic";
+      polCtx.fillText("LIVE POLARIMETER OPTICAL PATH", 14, 21);
+
+      // Optical propagation axis
+      polCtx.save();
+      polCtx.strokeStyle = "#CBD5E1";
+      polCtx.lineWidth = 1.6;
+      polCtx.setLineDash([5, 4]);
+      polCtx.beginPath();
+      polCtx.moveTo(52, yMid);
+      polCtx.lineTo(510, yMid);
+      polCtx.stroke();
+      polCtx.restore();
+
+      // 1. Light source (Lamp)
+      polCtx.beginPath();
+      polCtx.arc(32, yMid, 20, 0, Math.PI * 2);
+      polCtx.fillStyle = "#FFF6DE";
+      polCtx.fill();
+      polCtx.strokeStyle = "#C98A00";
+      polCtx.lineWidth = 2;
+      polCtx.stroke();
+      polCtx.fillStyle = "#7C5100";
+      polCtx.font = "700 11px system-ui, -apple-system, sans-serif";
+      polCtx.textAlign = "center";
+      polCtx.textBaseline = "middle";
+      polCtx.fillText("Lamp", 32, yMid + 0.5);
+
+      // Unpolarised light (multiple oscillation planes)
+      drawWaveSegment(54, 128, yMid, 24, k, polPhase + 1.1, 1.95, 1.95, "#D97706", 0.52, false);
+      drawWaveSegment(54, 128, yMid, 24, k, polPhase + 2.2, 0.95, 0.95, "#B45309", 0.62, false);
+      drawWaveSegment(54, 128, yMid, 24, k, polPhase, 0, 0, "#C98A00", 0.92, false);
+
+      polCtx.fillStyle = "#5A6573";
+      polCtx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.textAlign = "center";
+      polCtx.textBaseline = "alphabetic";
+      polCtx.fillText("Unpolarised", 91, 160);
+      polCtx.fillText("(all planes)", 91, 173);
+
+      // 2. Vertical Polariser slit
+      polCtx.fillStyle = "#1F3A5F";
+      polRRect(polCtx, 130, 54, 18, 100, 4);
+      polCtx.fill();
+      polCtx.strokeStyle = "#FFFFFF";
+      polCtx.lineWidth = 2.6;
+      polCtx.beginPath();
+      polCtx.moveTo(139, 64);
+      polCtx.lineTo(139, 144);
+      polCtx.stroke();
+      polCtx.fillStyle = "#1F3A5F";
+      polCtx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("Polariser", 139, 173);
+
+      // 3. Vertically plane-polarised wave (0 deg)
+      drawWaveSegment(150, 232, yMid, 25, k, polPhase, 0, 0, "#1F5A96", 0.96, true);
+      polCtx.fillStyle = "#1F5A96";
+      polCtx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("Plane-polarised", 191, 160);
+      polCtx.fillStyle = "#5A6573";
+      polCtx.fillText("(0\u00B0 vertical)", 191, 173);
+
+      // 4. Chiral Sample Tube (glass cylinder)
+      polCtx.save();
+      polCtx.fillStyle = "rgba(244, 239, 251, 0.78)";
+      polCtx.strokeStyle = "#643899";
+      polCtx.lineWidth = 2;
+      polRRect(polCtx, 234, 62, 168, 84, 12);
+      polCtx.fill();
+      polCtx.stroke();
+      polCtx.restore();
+
+      // Travelling wave smoothly rotating inside the sample tube
+      drawWaveSegment(236, 400, yMid, 24, k, polPhase, 0, visualRad, "#643899", 0.92, true);
+
+      // Sample cell labels
+      polCtx.fillStyle = "#643899";
+      polCtx.font = "700 11.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText(m.name.split(" (")[0], 318, 52);
+      const tubeSub = !m.chiral
+        ? "Achiral solution (0\u00B0)"
+        : (pctPlus === 50 ? "50:50 Racemic (cancels)" : (pctPlus + "% (+) / " + pctMinus + "% (\u2212)"));
+      polCtx.fillStyle = "#374252";
+      polCtx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText(tubeSub, 318, 164);
+      polCtx.fillStyle = "#643899";
+      polCtx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("Chiral Sample Tube", 318, 178);
+
+      // 5. Emergent rotated wave
+      drawWaveSegment(404, 504, yMid, 25, k, polPhase, visualRad, visualRad, vecColor, 0.98, true);
+      polCtx.fillStyle = vecColor;
+      polCtx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText(Math.abs(angle) < 0.05 ? "Unrotated (0\u00B0)" : "Rotated plane", 454, 160);
+      polCtx.fillStyle = "#5A6573";
+      polCtx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText((angle > 0 ? "+" : "") + angle.toFixed(1) + "\u00B0", 454, 173);
+
+      // 6. End-on Analyser Dial
+      const dialX = 584, dialY = yMid, R = 46;
+      polCtx.beginPath();
+      polCtx.arc(dialX, dialY, R, 0, Math.PI * 2);
+      polCtx.fillStyle = "#FFFFFF";
+      polCtx.fill();
+      polCtx.strokeStyle = "#1F3A5F";
+      polCtx.lineWidth = 2.2;
+      polCtx.stroke();
+
+      // Vertical 0 deg reference line
+      polCtx.save();
+      polCtx.strokeStyle = "#CBD5E1";
+      polCtx.lineWidth = 1.5;
+      polCtx.setLineDash([4, 4]);
+      polCtx.beginPath();
+      polCtx.moveTo(dialX, dialY - R + 5);
+      polCtx.lineTo(dialX, dialY + R - 5);
+      polCtx.stroke();
+      polCtx.restore();
+
+      // Dial labels
+      polCtx.fillStyle = "#5A6573";
+      polCtx.font = "700 10px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("0\u00B0", dialX, dialY - R - 6);
+      polCtx.fillStyle = "#266939";
+      polCtx.textAlign = "left";
+      polCtx.fillText("(+)", dialX + R + 5, dialY - 2);
+      polCtx.font = "600 9px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("CW", dialX + R + 5, dialY + 10);
+      polCtx.fillStyle = "#C02626";
+      polCtx.textAlign = "right";
+      polCtx.font = "700 10px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("(\u2212)", dialX - R - 5, dialY - 2);
+      polCtx.font = "600 9px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("ACW", dialX - R - 5, dialY + 10);
+
+      // Live tilted polarisation vector (clockwise = +visualRad from vertical up)
+      const vx = Math.sin(visualRad) * (R - 9);
+      const vy = -Math.cos(visualRad) * (R - 9);
+      polCtx.strokeStyle = vecColor;
+      polCtx.lineWidth = 3.4;
+      polCtx.lineCap = "round";
+      polCtx.beginPath();
+      polCtx.moveTo(dialX - vx, dialY - vy);
+      polCtx.lineTo(dialX + vx, dialY + vy);
+      polCtx.stroke();
+
+      // Arrowhead tips at +vx, +vy
+      polCtx.beginPath();
+      polCtx.arc(dialX + vx, dialY + vy, 4.2, 0, Math.PI * 2);
+      polCtx.fillStyle = vecColor;
+      polCtx.fill();
+
+      // Live oscillating electric-field pulse dot synced with arriving wave
+      const pulse = Math.sin(k * 504 - polPhase);
+      polCtx.beginPath();
+      polCtx.arc(dialX + vx * pulse * 0.85, dialY + vy * pulse * 0.85, 3.6, 0, Math.PI * 2);
+      polCtx.fillStyle = "#FFFFFF";
+      polCtx.fill();
+      polCtx.strokeStyle = vecColor;
+      polCtx.lineWidth = 2;
+      polCtx.stroke();
+
+      polCtx.textAlign = "center";
+      polCtx.fillStyle = vecColor;
+      polCtx.font = "700 11.5px system-ui, -apple-system, sans-serif";
+      polCtx.fillText("Analyser: " + (angle > 0 ? "+" : "") + angle.toFixed(1) + "\u00B0", dialX, dialY + R + 19);
+    }
+
     function renderPolarimeter() {
       const m = CMOLS[curCMol];
-      const svg = byId("polar-svg");
-      const netFrac = m.chiral ? ((pctPlus - 50) / 50) : 0; // +1 at 100%+, 0 at 50%, -1 at 0%+
+      const pctMinus = 100 - pctPlus;
+      const netFrac = m.chiral ? ((pctPlus - pctMinus) / 100) : 0;
       const angle = netFrac * m.maxAngle;
-      // Amplify visual dial angle slightly so students clearly see rotation direction
-      const visualDeg = netFrac * 42;
 
-      let out = '<rect x="0" y="0" width="860" height="205" rx="10" fill="#FAFBFD"/>';
-      out += '<text x="24" y="26" font-size="13.5" font-weight="700" fill="#1F3A5F">POLARIMETER OPTICAL PATH</text>';
-
-      // Light beam axis
-      out += '<line x1="92" y1="108" x2="592" y2="108" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5,4"/>';
-
-      // 1. Light source (unpolarised)
-      out += '<circle cx="62" cy="108" r="24" fill="#FFF6DE" stroke="#C98A00" stroke-width="2.2"/>';
-      out += '<text x="62" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#7C5100">Lamp</text>';
-      // Multi-plane arrows
-      [0, 45, 90, 135].forEach(function (deg) {
-        const rad = deg * Math.PI / 180;
-        const dx = Math.cos(rad) * 16, dy = Math.sin(rad) * 16;
-        out += '<line x1="' + (128 - dx).toFixed(1) + '" y1="' + (108 - dy).toFixed(1) + '" x2="' + (128 + dx).toFixed(1) + '" y2="' + (108 + dy).toFixed(1) + '" stroke="#C98A00" stroke-width="2"/>';
-      });
-      out += '<text x="128" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A6573">Unpolarised</text>';
-      out += '<text x="128" y="170" text-anchor="middle" font-size="11" fill="#5A6573">(all planes)</text>';
-
-      // 2. Polariser
-      out += '<rect x="182" y="56" width="22" height="104" rx="4" fill="#1F3A5F"/>';
-      out += '<line x1="193" y1="68" x2="193" y2="148" stroke="#FFFFFF" stroke-width="2.5"/>';
-      out += '<text x="193" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F3A5F">Polariser</text>';
-
-      // Vertical plane-polarised wave
-      out += '<line x1="252" y1="80" x2="252" y2="136" stroke="#1F5A96" stroke-width="3.2"/>';
-      out += '<polygon points="252,74 246,84 258,84" fill="#1F5A96"/>';
-      out += '<polygon points="252,142 246,132 258,132" fill="#1F5A96"/>';
-      out += '<text x="252" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F5A96">Plane-polarised</text>';
-      out += '<text x="252" y="178" text-anchor="middle" font-size="11" fill="#5A6573">(0° vertical)</text>';
-
-      // 3. Sample cell
-      out += '<rect x="310" y="72" width="220" height="72" rx="14" fill="#F4EFFB" stroke="#643899" stroke-width="2.4"/>';
-      out += '<text x="420" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#643899">' + m.name.split(" (")[0] + '</text>';
-      const tubeSub = !m.chiral
-        ? "Achiral solution (0° rotation)"
-        : (pctPlus === 50 ? "50:50 Racemic mixture (cancels)" : (pctPlus + "% (+) / " + (100 - pctPlus) + "% (−)"));
-      out += '<text x="420" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374252">' + tubeSub + '</text>';
-      out += '<text x="420" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">Sample Cell</text>';
-
-      // 4. Analyser dial
-      const dialX = 720, dialY = 108, R = 56;
-      out += '<circle cx="' + dialX + '" cy="' + dialY + '" r="' + R + '" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2.4"/>';
-      // Reference vertical dashed line (0 deg)
-      out += '<line x1="' + dialX + '" y1="' + (dialY - R + 6) + '" x2="' + dialX + '" y2="' + (dialY + R - 6) + '" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4,4"/>';
-      out += '<text x="' + dialX + '" y="' + (dialY - R - 8) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5A6573">0°</text>';
-      out += '<text x="' + (dialX + R + 10) + '" y="' + (dialY - 3) + '" text-anchor="start" font-size="11.5" font-weight="700" fill="#266939">(+)</text>';
-      out += '<text x="' + (dialX + R + 10) + '" y="' + (dialY + 11) + '" text-anchor="start" font-size="10.5" font-weight="600" fill="#266939">Clockwise</text>';
-      out += '<text x="' + (dialX - R - 10) + '" y="' + (dialY - 3) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#C02626">(−)</text>';
-      out += '<text x="' + (dialX - R - 10) + '" y="' + (dialY + 11) + '" text-anchor="end" font-size="10" font-weight="600" fill="#C02626">Anticlockwise</text>';
-
-      // Rotated plane vector (clockwise = positive visualDeg from vertical up)
-      const rad = (visualDeg - 90) * Math.PI / 180;
-      const vx = Math.cos(rad) * (R - 10);
-      const vy = Math.sin(rad) * (R - 10);
-      const vecColor = Math.abs(angle) < 0.05 ? "#64748B" : (angle > 0 ? "#266939" : "#C02626");
-      out += '<line x1="' + (dialX - vx).toFixed(1) + '" y1="' + (dialY - vy).toFixed(1) + '" x2="' + (dialX + vx).toFixed(1) + '" y2="' + (dialY + vy).toFixed(1) + '" stroke="' + vecColor + '" stroke-width="4" stroke-linecap="round"/>';
-      out += '<circle cx="' + (dialX + vx).toFixed(1) + '" cy="' + (dialY + vy).toFixed(1) + '" r="5" fill="' + vecColor + '"/>';
-      out += '<text x="' + dialX + '" y="' + (dialY + R + 22) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + vecColor + '">Analyser: ' + (angle > 0 ? "+" : "") + angle.toFixed(1) + '°</text>';
-
-      svg.innerHTML = out;
+      drawPolarimeterFrame();
 
       // Update readouts
-      byId("pol-out").textContent = m.chiral ? (pctPlus + "% (+) / " + (100 - pctPlus) + "% (−)") : "Achiral (N/A)";
-      byId("ro-cstat").textContent = m.chiral ? "Chiral (1 chiral centre C*)" : "Achiral (plane of symmetry)";
-      byId("ro-groups").innerHTML = m.groupsHtml;
+      byId("pol-out").textContent = m.chiral ? (pctPlus + "% (+) / " + pctMinus + "% (\u2212)") : "Achiral (N/A)";
+      byId("st-chiral").textContent = m.chiral ? "Yes (1 C*)" : "No (Achiral)";
 
+      let polExplain = "";
+      const noteEl = byId("chiral-note");
       if (!m.chiral) {
-        byId("ro-mix").textContent = "Single achiral compound";
-        byId("ro-rot").textContent = "0.0° (optically inactive)";
+        noteEl.className = "callout trap wide";
+        byId("st-opt").textContent = "Optically inactive";
+        byId("st-mix").textContent = "Achiral (N/A)";
+        byId("st-rot").textContent = "0.0\u00B0 (Achiral)";
+        polExplain = "<br><strong>Polarimeter Outcome:</strong> Because the molecule is achiral and symmetrical, plane-polarised light passes through the sample cell without any net twist (0.0&deg;).";
       } else if (pctPlus === 50) {
-        byId("ro-mix").textContent = "50:50 Racemic mixture";
-        byId("ro-rot").textContent = "0.0° (rotations cancel)";
+        noteEl.className = "callout warn wide";
+        byId("st-opt").textContent = "Optically inactive";
+        byId("st-mix").textContent = "50:50 Racemic";
+        byId("st-rot").textContent = "0.0\u00B0 (Cancels)";
+        polExplain = "<br><strong>Polarimeter Outcome (Racemic Mixture):</strong> Equal 50% (+) and 50% (&minus;) concentrations rotate plane-polarised light by equal angles (+&alpha; and &minus;&alpha;) in opposite directions, so the rotations cancel completely to give <strong>0.0&deg;</strong> (optically inactive).";
       } else if (pctPlus === 100) {
-        byId("ro-mix").textContent = "100% (+) Enantiopure";
-        byId("ro-rot").textContent = "+" + angle.toFixed(1) + "° (clockwise)";
+        noteEl.className = "callout good wide";
+        byId("st-opt").textContent = "Optically active";
+        byId("st-mix").textContent = "100% (+) Pure";
+        byId("st-rot").textContent = "+" + angle.toFixed(1) + "\u00B0 (CW)";
+        polExplain = "<br><strong>Polarimeter Outcome (Enantiopure (+)):</strong> With 100% (+) enantiomer and no (&minus;) enantiomer present to cancel it, the sample rotates plane-polarised light by its full clockwise angle of <strong>+" + angle.toFixed(1) + "&deg;</strong>.";
       } else if (pctPlus === 0) {
-        byId("ro-mix").textContent = "100% (−) Enantiopure";
-        byId("ro-rot").textContent = angle.toFixed(1) + "° (anticlockwise)";
+        noteEl.className = "callout hl wide";
+        byId("st-opt").textContent = "Optically active";
+        byId("st-mix").textContent = "100% (\u2212) Pure";
+        byId("st-rot").textContent = angle.toFixed(1) + "\u00B0 (ACW)";
+        polExplain = "<br><strong>Polarimeter Outcome (Enantiopure (&minus;)):</strong> With 100% (&minus;) enantiomer and no (+) enantiomer present to cancel it, the sample rotates plane-polarised light by its full anticlockwise angle of <strong>" + angle.toFixed(1) + "&deg;</strong>.";
       } else {
-        byId("ro-mix").textContent = pctPlus + "% (+) / " + (100 - pctPlus) + "% (−) enriched";
-        byId("ro-rot").textContent = (angle > 0 ? "+" : "") + angle.toFixed(1) + "° (" + (angle > 0 ? "net clockwise" : "net anticlockwise") + ")";
+        noteEl.className = "callout hl wide";
+        const ee = Math.abs(pctPlus - pctMinus);
+        const maj = pctPlus > pctMinus ? "(+)" : "(&minus;)";
+        const dirWord = angle > 0 ? "clockwise" : "anticlockwise";
+        const dirShort = angle > 0 ? "CW" : "ACW";
+        const cancelPct = Math.min(pctPlus, pctMinus);
+        byId("st-opt").textContent = "Optically active";
+        byId("st-mix").textContent = pctPlus + "% (+) / " + pctMinus + "% (\u2212)";
+        byId("st-rot").textContent = (angle > 0 ? "+" : "") + angle.toFixed(1) + "\u00B0 (" + dirShort + ")";
+        polExplain = "<br><strong>Polarimeter Outcome (Enriched Mixture):</strong> " + cancelPct + "% (+) and " + cancelPct + "% (&minus;) cancel each other as a racemic portion, leaving a <strong>" + ee + "% excess of " + maj + "</strong> that rotates plane-polarised light " + dirWord + " by <strong>" + (angle > 0 ? "+" : "") + angle.toFixed(1) + "&deg;</strong>.";
       }
 
-      let extra = "";
-      if (m.chiral && pctPlus === 50) {
-        extra = " <br><strong>Racemic state:</strong> Equal concentrations of (+) and (−) rotate plane-polarised light by equal angles in opposite directions, so the net rotation is 0.0&deg; (optically inactive).";
-      }
-      byId("chiral-note").innerHTML = m.note + extra;
+      noteEl.innerHTML = m.note + polExplain;
     }
+
+    (function startPolLoop() {
+      if (polReduceMotion) return;
+      let lastTs = 0;
+      function tick(ts) {
+        const dt = Math.min(50, ts - (lastTs || ts));
+        lastTs = ts;
+        if (!document.hidden && polStepSec && polStepSec.offsetParent !== null) {
+          polPhase += dt * 0.0052;
+          drawPolarimeterFrame();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
 
     function updateAll() {
       const m = CMOLS[curCMol];

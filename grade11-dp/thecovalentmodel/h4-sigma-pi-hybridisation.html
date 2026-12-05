@@ -92,6 +92,29 @@
             <text x="555" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">Density ABOVE &amp; BELOW axis · Restricts rotation</text>
           </svg>
         </div>
+
+        <div class="bench hl-bench" id="rot-bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Bond-Rotation Physics Lab &middot; &sigma; vs &pi; Overlap (&prop; cos<sup>2</sup>&theta;)</span>
+              <h3>Twist a single bond vs a double bond to see why &pi; bonds lock geometry</h3>
+            </div>
+          </div>
+          <div class="btn-row" id="rot-mode-btns" role="group" aria-label="Choose single or double bond rotation">
+            <button class="btn hl-btn active" type="button" data-rot="pi" aria-pressed="true">C=C Double Bond (1&sigma; + 1&pi;)</button>
+            <button class="btn hl-btn" type="button" data-rot="sigma" aria-pressed="false">C&minus;C Single Bond (1&sigma; only)</button>
+          </div>
+          <div class="slider-row" style="margin-top:12px">
+            <label for="rot-deg">Twist angle (&theta;)</label>
+            <input id="rot-deg" type="range" min="0" max="180" step="2" value="0">
+            <output id="rot-deg-out" class="val" for="rot-deg">0&deg;</output>
+          </div>
+          <div class="svg-stage" style="margin-top:12px">
+            <canvas id="rot-canvas" width="700" height="190" style="width:100%;max-width:700px;height:auto;display:block;margin:0 auto" role="img" aria-label="Live orbital twist and rotational energy barrier curve"></canvas>
+          </div>
+          <div class="stat-row" id="rot-stats"></div>
+          <div class="callout hl wide" id="rot-explain" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -101,15 +124,20 @@
         <h2>Interactive &sigma; &amp; &pi; Bond Counter Lab</h2>
 
         <div class="bench hl-bench" id="sp-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive &sigma; &amp; &pi; Bond Counter &middot; Structure 2.2.15</span>
+              <h3>Separate the &sigma; single-bond framework from &pi; lateral overlaps</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Pick an organic or inorganic molecule</strong> to inspect its &sigma; framework (blue) and &pi; bonds (purple) and verify the exact count.</div>
           <div class="btn-row" id="sp-btns" role="group" aria-label="Select molecule to count sigma and pi bonds"></div>
 
-          <div class="grid-2" style="margin-top:18px;align-items:center">
-            <div class="svg-stage">
-              <svg id="sp-svg" viewBox="0 0 420 220" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Sigma and pi bond diagram"></svg>
-            </div>
-            <div class="readout" id="sp-readout" aria-live="polite"></div>
+          <div class="svg-stage" style="margin-top:16px">
+            <svg id="sp-svg" viewBox="0 0 420 220" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Sigma and pi bond diagram"></svg>
           </div>
+          <div class="stat-row" id="sp-stats"></div>
+          <div class="callout hl wide" id="sp-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -170,6 +198,13 @@
           <div class="callout-title">Lone Pairs Live in Hybrid Orbitals Too!</div>
           <p>Count <strong>total electron domains</strong> (bonds + lone pairs), not just bonded atoms. Nitrogen in NH<sub>3</sub> (3 BP + 1 LP = 4 domains) and oxygen in H<sub>2</sub>O (2 BP + 2 LP = 4 domains) are both <strong>sp<sup>3</sup></strong> hybridised!</p>
         </div>
+
+        <h3 style="margin-top:22px">3-Step Hybridisation Deduction Protocol</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl"><div class="sn">1</div><div><h4>Draw the Lewis formula &amp; count electron domains on the target atom</h4><p>Count every single, double, or triple bond as 1 domain, and every lone pair as 1 domain.</p></div></div>
+          <div class="step hl"><div class="sn">2</div><div><h4>Map total domains directly to hybridisation</h4><p><strong>4 domains &rarr; sp<sup>3</sup></strong> (109.5&deg;), <strong>3 domains &rarr; sp<sup>2</sup></strong> (120&deg;), <strong>2 domains &rarr; sp</strong> (180&deg;).</p></div></div>
+          <div class="step hl"><div class="sn">3</div><div><h4>Identify leftover unhybridised p orbitals for &pi; bonds</h4><p>sp<sup>3</sup> leaves <strong>0</strong> unhybridised p (no &pi; bonds); sp<sup>2</sup> leaves <strong>1</strong> p (forms 1 &pi; bond); sp leaves <strong>2</strong> p (forms 2 &pi; bonds).</p></div></div>
+        </div>
       </div>
     </section>
 
@@ -179,9 +214,29 @@
         <h2>Interactive Hybridisation &amp; Geometry Mapper</h2>
 
         <div class="bench hl-bench" id="hyb-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Hybridisation &amp; Geometry Mapper &middot; Structure 2.2.16</span>
+              <h3>Connect electron domains, hybrid orbitals, unhybridised p orbitals, and 3D shape</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Inspect carbon and heteroatom centres</strong> in mixed-hybridisation molecules to connect domains &harr; hybridisation &harr; unhybridised p orbitals &harr; geometry.</div>
           <div class="btn-row" id="hyb-btns" role="group" aria-label="Select atom centre to inspect hybridisation"></div>
-          <div class="readout" id="hyb-readout" aria-live="polite" style="margin-top:16px"></div>
+          <div class="stat-row" id="hyb-stats"></div>
+          <div class="callout hl wide" id="hyb-explain" aria-live="polite"></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 1</span>
+            <p class="m-wrong">&ldquo;Water (H<sub>2</sub>O) has only 2 bonds, so oxygen must be sp hybridised.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Oxygen in H<sub>2</sub>O has <strong>2 bonding pairs + 2 lone pairs = 4 electron domains</strong>, so oxygen is <strong>sp<sup>3</sup></strong> hybridised (lone pairs occupy two of the four sp<sup>3</sup> orbitals).</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 2</span>
+            <p class="m-wrong">&ldquo;A double bond is made of two &pi; bonds and is twice as strong as a single bond.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> A double bond is always <strong>1&sigma; + 1&pi;</strong>. Because lateral &pi; overlap is weaker than head-on &sigma; overlap, a C=C bond (614 kJ mol<sup>&minus;1</sup>) is <em>less</em> than twice a C&minus;C single bond (2 &times; 346 = 692 kJ mol<sup>&minus;1</sup>).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -201,6 +256,111 @@
   <script src="common.js"></script>
   <script>
     mountChrome("h4-sigma-pi-hybridisation.html");
+
+    /* Live Bond-Rotation Physics Lab (σ vs σ+π, overlap ∝ cos²θ) */
+    const rotBtns = document.querySelectorAll("#rot-mode-btns .btn");
+    const rotSlider = byId("rot-deg"), rotOut = byId("rot-deg-out");
+    const rotCanvas = byId("rot-canvas"), rCtx = rotCanvas.getContext("2d");
+    const rotStats = byId("rot-stats"), rotExplain = byId("rot-explain");
+    let rotMode = "pi";
+
+    function drawRotation() {
+      const deg = Number(rotSlider.value);
+      const rad = (deg * Math.PI) / 180;
+      rotOut.textContent = deg + "°";
+
+      const overlapPct = rotMode === "sigma" ? 100 : Math.round(Math.cos(rad) * Math.cos(rad) * 100);
+      const barrier = rotMode === "sigma" ? Math.round(12 * Math.sin(1.5 * rad) * Math.sin(1.5 * rad)) : Math.round(268 * Math.sin(rad) * Math.sin(rad));
+
+      const W = 700, H = 190;
+      rCtx.clearRect(0, 0, W, H);
+      rCtx.fillStyle = "#ffffff"; rCtx.fillRect(0, 0, W, H);
+
+      // Left side: end-on view of two p orbitals / σ cylinder
+      const cx = 145, cy = 98;
+      rCtx.fillStyle = "#eaf2fb"; rCtx.strokeStyle = "#1f5a96"; rCtx.lineWidth = 2.2;
+      rCtx.beginPath(); rCtx.arc(cx, cy, 24, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+      rCtx.fillStyle = "#1b2430"; rCtx.font = "700 13px -apple-system, sans-serif"; rCtx.textAlign = "center";
+      rCtx.fillText("σ", cx, cy + 5);
+
+      if (rotMode === "pi") {
+        // Back p-orbital (fixed vertical)
+        rCtx.strokeStyle = "#94a3b8"; rCtx.fillStyle = "rgba(100,56,153,0.12)"; rCtx.lineWidth = 1.8;
+        rCtx.beginPath(); rCtx.ellipse(cx, cy - 48, 16, 26, 0, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+        rCtx.beginPath(); rCtx.ellipse(cx, cy + 48, 16, 26, 0, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+        // Front p-orbital (rotated by deg)
+        rCtx.save(); rCtx.translate(cx, cy); rCtx.rotate(rad);
+        rCtx.strokeStyle = "#643899"; rCtx.fillStyle = "rgba(100,56,153,0.28)"; rCtx.lineWidth = 2.4;
+        rCtx.beginPath(); rCtx.ellipse(0, -48, 16, 26, 0, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+        rCtx.beginPath(); rCtx.ellipse(0, 48, 16, 26, 0, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+        rCtx.restore();
+      } else {
+        // Rotating C-H spokes around symmetrical σ cylinder
+        rCtx.save(); rCtx.translate(cx, cy); rCtx.rotate(rad);
+        for (let k = 0; k < 3; k++) {
+          const a = (k * 2 * Math.PI) / 3 - Math.PI / 2;
+          rCtx.strokeStyle = "#1f5a96"; rCtx.lineWidth = 3;
+          rCtx.beginPath(); rCtx.moveTo(Math.cos(a) * 24, Math.sin(a) * 24); rCtx.lineTo(Math.cos(a) * 58, Math.sin(a) * 58); rCtx.stroke();
+          rCtx.fillStyle = "#ffffff"; rCtx.strokeStyle = "#1b2430"; rCtx.lineWidth = 1.6;
+          rCtx.beginPath(); rCtx.arc(Math.cos(a) * 62, Math.sin(a) * 62, 11, 0, Math.PI * 2); rCtx.fill(); rCtx.stroke();
+        }
+        rCtx.restore();
+      }
+      rCtx.fillStyle = "#5a6573"; rCtx.font = "11.5px -apple-system, sans-serif"; rCtx.textAlign = "center";
+      rCtx.fillText(rotMode === "pi" ? "End-on view of parallel 2p orbitals" : "End-on view of symmetrical σ bond", cx, 180);
+
+      // Right side: Rotational energy curve E(θ)
+      const pL = 330, pR = 26, pT = 22, pB = 34, pW = W - pL - pR, pH = H - pT - pB;
+      rCtx.strokeStyle = "#1b2430"; rCtx.lineWidth = 1.5;
+      rCtx.beginPath(); rCtx.moveTo(pL, pT); rCtx.lineTo(pL, H - pB); rCtx.lineTo(W - pR, H - pB); rCtx.stroke();
+      rCtx.fillStyle = "#1b2430"; rCtx.font = "600 11px -apple-system, sans-serif"; rCtx.textAlign = "center";
+      rCtx.fillText("Twist angle θ (0° → 180°)", pL + pW / 2, H - 8);
+      rCtx.textAlign = "left"; rCtx.fillText("Rotational Energy (kJ mol⁻¹)", pL + 6, pT + 4);
+
+      rCtx.strokeStyle = rotMode === "pi" ? "#643899" : "#157347";
+      rCtx.lineWidth = 2.6;
+      rCtx.beginPath();
+      for (let th = 0; th <= 180; th += 2) {
+        const rr = (th * Math.PI) / 180;
+        const eVal = rotMode === "sigma" ? 12 * Math.sin(1.5 * rr) * Math.sin(1.5 * rr) : 268 * Math.sin(rr) * Math.sin(rr);
+        const px = pL + (th / 180) * pW;
+        const py = H - pB - (eVal / 290) * pH;
+        if (th === 0) rCtx.moveTo(px, py); else rCtx.lineTo(px, py);
+      }
+      rCtx.stroke();
+
+      // Current marker
+      const curX = pL + (deg / 180) * pW;
+      const curY = H - pB - (barrier / 290) * pH;
+      rCtx.fillStyle = "#b42318";
+      rCtx.beginPath(); rCtx.arc(curX, curY, 5.5, 0, Math.PI * 2); rCtx.fill();
+
+      rotStats.innerHTML =
+        '<div class="stat"><div class="k">Twist Angle (&theta;)</div><div class="v">' + deg + '&deg;</div></div>' +
+        '<div class="stat"><div class="k">Orbital Overlap Remaining</div><div class="v" style="color:' + (overlapPct > 50 ? 'var(--good)' : 'var(--bad)') + '">' + overlapPct + '%</div></div>' +
+        '<div class="stat"><div class="k">Energy Cost (&Delta;E)</div><div class="v">' + barrier + ' kJ mol<sup>&minus;1</sup></div></div>';
+
+      if (rotMode === "sigma") {
+        rotExplain.className = "callout good wide";
+        rotExplain.innerHTML = '<div class="callout-title">C&minus;C Single Bond (&sigma; Only) &middot; Free Rotation</div><p>Because head-on &sigma; overlap is cylindrically symmetrical around the bond axis, twisting through ' + deg + '&deg; keeps <strong>100% orbital overlap</strong> (tiny steric ripple &le; 12 kJ mol<sup>&minus;1</sup>), so single bonds rotate freely at room temperature.</p>';
+      } else if (deg >= 70 && deg <= 110) {
+        rotExplain.className = "callout trap wide";
+        rotExplain.innerHTML = '<div class="callout-title">C=C Double Bond Twisted Near 90&deg; &middot; &pi; Bond Broken!</div><p>At ' + deg + '&deg;, the two unhybridised 2p orbitals are nearly perpendicular (<strong>' + overlapPct + '% lateral overlap</strong>), costing <strong>' + barrier + ' kJ mol<sup>&minus;1</sup></strong> (far more thermal energy than molecules have at room temperature). This huge barrier locks alkenes in place and causes <em>cis&ndash;trans</em> isomerism.</p>';
+      } else {
+        rotExplain.className = "callout hl wide";
+        rotExplain.innerHTML = '<div class="callout-title">C=C Double Bond (1&sigma; + 1&pi;) &middot; Restricted Rotation</div><p>Parallel 2p orbitals achieve maximum sideways &pi; overlap at 0&deg; and 180&deg; (100% overlap, 0 kJ mol<sup>&minus;1</sup> strain). Drag the slider towards 90&deg; to watch lateral overlap collapse and the energy barrier spike to ~268 kJ mol<sup>&minus;1</sup>.</p>';
+      }
+    }
+
+    rotBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        rotMode = b.dataset.rot;
+        rotBtns.forEach(function (x) { const on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        drawRotation();
+      });
+    });
+    rotSlider.addEventListener("input", drawRotation);
+    drawRotation();
 
     const SP_DATA = [
       {
@@ -279,19 +439,20 @@
 
     const spBtns = byId("sp-btns");
     const spSvg = byId("sp-svg");
-    const spRead = byId("sp-readout");
+    const spStats = byId("sp-stats");
+    const spExplain = byId("sp-explain");
 
     function renderSP(idx) {
       const m = SP_DATA[idx];
       Array.prototype.forEach.call(spBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
       spSvg.innerHTML = m.svg;
-      spRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Sigma (&sigma;) bonds</span><strong>' + m.sigma + ' &sigma;</strong></div>' +
-          '<div class="kv"><span>Pi (&pi;) bonds</span><strong>' + m.pi + ' &pi;</strong></div>' +
-          '<div class="kv"><span>Hybridisation</span><strong>' + m.hyb + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + m.detail + '</p>';
+      spStats.innerHTML =
+        '<div class="stat"><div class="k">Sigma (&sigma;) Bonds</div><div class="v" style="color:var(--blue)">' + m.sigma + ' &sigma;</div></div>' +
+        '<div class="stat"><div class="k">Pi (&pi;) Bonds</div><div class="v" style="color:var(--purple)">' + m.pi + ' &pi;</div></div>' +
+        '<div class="stat"><div class="k">Hybridisation</div><div class="v">' + m.hyb + '</div></div>';
+      spExplain.innerHTML =
+        '<div class="callout-title">' + m.btn + ' &middot; Bond Tally &amp; Orbital Breakdown</div>' +
+        '<p>' + m.detail + '</p>';
     }
 
     SP_DATA.forEach(function (m, idx) {
@@ -312,19 +473,20 @@
     ];
 
     const hybBtns = byId("hyb-btns");
-    const hybRead = byId("hyb-readout");
+    const hybStats = byId("hyb-stats");
+    const hybExplain = byId("hyb-explain");
 
     function renderHyb(idx) {
       const h = HYB_ITEMS[idx];
       Array.prototype.forEach.call(hybBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
-      hybRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Electron domains</span><strong>' + h.dom + '</strong></div>' +
-          '<div class="kv"><span>Hybridisation</span><strong>' + h.hyb + '</strong></div>' +
-          '<div class="kv"><span>Unhybridised p orbitals</span><strong>' + h.p + '</strong></div>' +
-          '<div class="kv"><span>Molecular geometry &amp; angle</span><strong>' + h.geom + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + h.note + '</p>';
+      hybStats.innerHTML =
+        '<div class="stat"><div class="k">Electron Domains</div><div class="v">' + h.dom + '</div></div>' +
+        '<div class="stat"><div class="k">Hybridisation</div><div class="v" style="color:var(--purple)">' + h.hyb + '</div></div>' +
+        '<div class="stat"><div class="k">Unhybridised p Orbitals</div><div class="v">' + h.p + '</div></div>' +
+        '<div class="stat"><div class="k">Molecular Geometry</div><div class="v">' + h.geom + '</div></div>';
+      hybExplain.innerHTML =
+        '<div class="callout-title">' + h.btn + ' &middot; Orbital Assignment</div>' +
+        '<p>' + h.note + '</p>';
     }
 
     HYB_ITEMS.forEach(function (h, idx) {
@@ -349,10 +511,10 @@
         e: "Structure 2.2.15 defines a &pi; bond as the lateral combination of parallel p orbitals with electron density concentrated above and below the internuclear axis."
       },
       {
-        q: "How many sigma (&sigma;) and pi (&pi;) bonds are present in one molecule of propenenitrile, CH<sub>2</sub>=CH&minus;C&equiv;N?",
-        o: ["6 &sigma; and 3 &pi;", "4 &sigma; and 3 &pi;", "6 &sigma; and 2 &pi;", "3 &sigma; and 3 &pi;"],
+        q: "How many sigma (&sigma;) and pi (&pi;) bonds are present in one molecule of propenal, CH<sub>2</sub>=CH&minus;CH=O?",
+        o: ["7 &sigma; and 2 &pi;", "5 &sigma; and 2 &pi;", "7 &sigma; and 1 &pi;", "4 &sigma; and 2 &pi;"],
         a: 0,
-        e: "Count every single bond including C&minus;H: 3 C&minus;H + 2 C&minus;C + 1 C&minus;N = 6 &sigma; bonds. Multiple bonds add 1 &pi; (C=C) + 2 &pi; (C&equiv;N) = 3 &pi; bonds."
+        e: "Count every single bond including C&minus;H: 4 C&minus;H + 2 C&minus;C + 1 C&minus;O = 7 &sigma; bonds. The two double bonds (C=C and C=O) add 2 &pi; bonds."
       },
       {
         q: "What is the hybridisation of the nitrogen atom in ammonia (NH<sub>3</sub>) and the oxygen atom in water (H<sub>2</sub>O)?",

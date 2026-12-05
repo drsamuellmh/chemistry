@@ -115,7 +115,31 @@
 
         <p>Count how many electrons are removed <strong>before</strong> the first huge jump: that number equals the <strong>number of valence electrons</strong>, which gives the element's group (1 &rarr; Group 1, 2 &rarr; Group 2, 3 &rarr; Group 13, ..., 6 &rarr; Group 16, 7 &rarr; Group 17):</p>
 
-        <div class="callout amber" style="margin-top:12px">
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Scan consecutive ratios to locate the first huge jump</h4>
+              <p>Look for a sudden jump of roughly <strong>&times;3 to &times;10</strong> (not a small subshell step). That jump marks the boundary into an inner main energy level.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Count electrons removed BEFORE that jump</h4>
+              <p>The number of ionisations before the big jump equals the number of <strong>valence electrons</strong> in the outermost main shell.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Map valence electrons to IUPAC Group (1&ndash;18)</h4>
+              <p>1 &rarr; Group 1, 2 &rarr; Group 2, 3 &rarr; <strong>Group 13</strong>, 4 &rarr; <strong>Group 14</strong>, 5 &rarr; <strong>Group 15</strong>, 6 &rarr; <strong>Group 16</strong>, 7 &rarr; <strong>Group 17</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:14px">
           <strong>Examiner Tip &middot; IUPAC Group Numbering (1 to 18):</strong> IB exams use IUPAC group numbers <strong>1 to 18</strong>. If you find 3 valence electrons before the big jump, write <strong>Group 13</strong> (not "Group 3", which is the scandium d-block column!). Similarly, 4 valence electrons &rarr; <strong>Group 14</strong>, 5 &rarr; <strong>Group 15</strong>, 6 &rarr; <strong>Group 16</strong>, 7 &rarr; <strong>Group 17</strong>.
         </div>
 
@@ -206,8 +230,8 @@
             <svg id="succ-svg" viewBox="0 0 760 305" style="width:100%;min-width:600px;display:block;border-radius:10px;background:#ffffff;border:1px solid #d7e0ea" role="img" aria-label="Successive ionisation energies plot with shell jump highlighted"></svg>
           </div>
 
-          <div class="stat-strip" id="succ-stats"></div>
-          <div class="callout hl" id="succ-note" style="margin-top:10px"></div>
+          <div class="stat-row" id="succ-stats"></div>
+          <div class="callout wide hl" id="succ-note" aria-live="polite" style="margin-top:14px"></div>
           <div class="callout" style="margin-top:12px">
             <strong>Using Scientific Databases (S1.3.7 Guidance):</strong> Chemists compile graphs of first and successive ionisation energy trends from verified reference databases (such as the NIST Atomic Spectra Database and the IB Data Booklet). Plotting database values on a log<sub>10</sub> scale reveals shell boundaries and subshell steps across the whole periodic table.
           </div>
@@ -245,6 +269,19 @@
 
         <div class="callout teal" style="margin-top:18px">
           <strong>Try it in Step 3 above!</strong> Click <strong>Ca (Group 2)</strong> and then click <strong>Ti (d-block)</strong> or <strong>Fe (d-block)</strong> on the plotter to see the clear visual contrast between a sudden Group 2 shell cliff and a smooth transition-metal 4s/3d staircase.
+        </div>
+        <h3 style="margin-top:24px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"A big jump between IE<sub>3</sub> and IE<sub>4</sub> means the element is in Group 3."</h4>
+            <p><strong>Correction:</strong> IB uses IUPAC group numbers 1&ndash;18. Three valence electrons in a main-group element means <strong>Group 13</strong> (B, Al, Ga), not Group 3 (Sc, Y, La).</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"IE<sub>2</sub> is bigger than IE<sub>1</sub> only when the second electron comes from an inner shell."</h4>
+            <p><strong>Correction:</strong> Successive IEs <strong>always</strong> increase even within the exact same subshell (e.g. Mg 3s<sup>2</sup>: 738 &rarr; 1451 kJ mol<sup>&minus;1</sup>) because each electron is removed from an increasingly positive ion with a higher proton-to-electron ratio.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -359,12 +396,15 @@
 
       const maxRatio = d.jumpAfter > 0 ? (d.ies[d.jumpAfter] / d.ies[d.jumpAfter - 1]).toFixed(1) + "&times;" : "Gradual (4s/3d)";
       succStats.innerHTML =
-        '<div class="stat-box hl-box"><span class="sk">Element</span><span class="sv" style="font-size:16px">' + d.name + '</span></div>' +
-        '<div class="stat-box hl-box"><span class="sk">Configuration</span><span class="sv" style="font-size:15px">' + d.cfg + '</span></div>' +
-        '<div class="stat-box hl-box"><span class="sk">Deduced Group</span><span class="sv">' + d.grp + '</span></div>' +
-        '<div class="stat-box hl-box"><span class="sk">Shell Jump Ratio</span><span class="sv">' + maxRatio + '</span></div>';
+        '<div class="stat hl-stat"><div class="k">Element</div><div class="v">' + d.name + '</div></div>' +
+        '<div class="stat hl-stat"><div class="k">Configuration</div><div class="v">' + d.cfg + '</div></div>' +
+        '<div class="stat hl-stat"><div class="k">Deduced Group</div><div class="v">' + d.grp + '</div></div>' +
+        '<div class="stat hl-stat"><div class="k">Shell Jump Ratio</div><div class="v">' + maxRatio + '</div></div>';
 
-      succNote.innerHTML = '<strong>Analysis:</strong> ' + d.note;
+      const scaleNote = curScale === "log"
+        ? "In <strong>log<sub>10</sub>(IE) mode</strong>, orders of magnitude are compressed so both small subshell steps and the large shell jump stay clearly visible."
+        : "In <strong>linear mode</strong>, notice how huge inner-shell IEs flatten the early valence ionisations against the x-axis (which is why chemists prefer log<sub>10</sub> plots).";
+      succNote.innerHTML = '<div class="callout-title">' + d.name + ' &middot; ' + (curScale === "log" ? "Logarithmic" : "Linear") + ' View</div><p>' + d.note + ' ' + scaleNote + '</p>';
     }
 
     renderSucc();
@@ -372,7 +412,7 @@
     /* Quick Check H3: 8 questions [1, 3, 2, 0, 3, 1, 0, 2] */
     quickCheck(byId("qc-h3"), [
       {
-        q: "The first five successive ionisation energies of an element (in kJ mol<sup>&minus;1</sup>) are: <strong>578, 1817, 2745, 11 577, 14 842</strong>. Which group does this element belong to?",
+        q: "The first five successive ionisation energies of an element (in kJ mol<sup>&minus;1</sup>) are: <strong>801, 2427, 3660, 25 026, 32 827</strong>. Which group does this element belong to?",
         o: [
           "Group 2",
           "Group 13",
@@ -380,7 +420,7 @@
           "Group 1"
         ],
         a: 1,
-        e: "The largest jump occurs between IE<sub>3</sub> (2745) and IE<sub>4</sub> (11 577), meaning 3 electrons sit in the outer shell &rarr; Group 13 (aluminium)."
+        e: "The largest jump occurs between IE<sub>3</sub> (3660) and IE<sub>4</sub> (25 026, a &times;6.8 jump), meaning 3 electrons sit in the outer shell &rarr; Group 13 (boron)."
       },
       {
         q: "Why does the second ionisation energy of any element always exceed its first ionisation energy (IE<sub>2</sub> &gt; IE<sub>1</sub>)?",
@@ -416,15 +456,15 @@
         e: "Ca has 2 outer electrons in 4s (IE<sub>1</sub> = 590, IE<sub>2</sub> = 1150). The 3rd electron must be pulled from the inner 3p shell (IE<sub>3</sub> = 4940 kJ mol<sup>&minus;1</sup>)."
       },
       {
-        q: "An element in Period 2 has a huge jump between <strong>IE<sub>6</sub> (13 327 kJ mol<sup>&minus;1</sup>)</strong> and <strong>IE<sub>7</sub> (71 337 kJ mol<sup>&minus;1</sup>)</strong>. What is the element?",
+        q: "An element in Period 2 has a huge jump between <strong>IE<sub>7</sub> (17 868 kJ mol<sup>&minus;1</sup>)</strong> and <strong>IE<sub>8</sub> (92 038 kJ mol<sup>&minus;1</sup>)</strong>. What is the element?",
         o: [
-          "Carbon (C)",
           "Nitrogen (N)",
-          "Sulfur (S)",
-          "Oxygen (O)"
+          "Oxygen (O)",
+          "Neon (Ne)",
+          "Fluorine (F)"
         ],
         a: 3,
-        e: "A big jump after IE<sub>6</sub> indicates 6 valence electrons (Group 16). In Period 2, Group 16 is oxygen (O)."
+        e: "A big jump after IE<sub>7</sub> (&times;5.2) indicates 7 valence electrons (Group 17). In Period 2, Group 17 is fluorine (F)."
       },
       {
         q: "On a log<sub>10</sub>(IE) graph for aluminium (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup>), what causes the <strong>smaller step</strong> between IE<sub>1</sub> and IE<sub>2</sub> before the huge jump at IE<sub>4</sub>?",
@@ -449,15 +489,15 @@
         e: "Because 4s and 3d energies are very similar, removing both 4s electrons and then one or more 3d electrons does not hit a large energy jump."
       },
       {
-        q: "A Period 3 element has successive ionisation energies (kJ mol<sup>&minus;1</sup>): <strong>787, 1577, 3232, 4356, 16 091, 19 805</strong>. What is the formula of its chloride?",
+        q: "A Period 3 element has successive ionisation energies (kJ mol<sup>&minus;1</sup>): <strong>1012, 1907, 2914, 4964, 6274, 21 267</strong>. What is the formula of its simple hydride?",
         o: [
-          "XCl",
-          "XCl<sub>2</sub>",
-          "XCl<sub>4</sub> (SiCl<sub>4</sub>)",
-          "XCl<sub>3</sub>"
+          "XH",
+          "XH<sub>2</sub>",
+          "XH<sub>3</sub> (PH<sub>3</sub>)",
+          "XH<sub>4</sub>"
         ],
         a: 2,
-        e: "The huge jump between IE<sub>4</sub> (4356) and IE<sub>5</sub> (16 091) shows 4 valence electrons (Group 14). In Period 3, that is silicon (Si), which forms SiCl<sub>4</sub>."
+        e: "The huge jump between IE<sub>5</sub> (6274) and IE<sub>6</sub> (21 267, a &times;3.4 jump) shows 5 valence electrons (Group 15). In Period 3, that is phosphorus (P), which forms PH<sub>3</sub>."
       }
     ], { title: "H3 Quick Check (8 questions)", note: "HL & S1.3 Finale: check your understanding of successive IEs, log plots, group deduction, and transition metals.", hl: true });
   </script>

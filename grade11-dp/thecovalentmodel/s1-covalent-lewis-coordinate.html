@@ -74,13 +74,13 @@
         <p class="sec-label sl">Step 2 &middot; Structure 2.2.1</p>
         <h2>Interactive Lewis Formula Builder</h2>
         <p>Follow the same five-step algorithm for every SL molecule or ion:</p>
-        <ol class="clean" style="margin-bottom:14px">
-          <li>Count total valence electrons (add 1 per negative charge, subtract 1 per positive charge).</li>
-          <li>Place the least electronegative non-H atom in the centre and connect outer atoms with single bonds.</li>
-          <li>Complete octets on outer atoms first (duets on H).</li>
-          <li>Place remaining electrons as lone pairs on the central atom.</li>
-          <li>If the central atom still lacks an octet (and is not an incomplete-octet exception like Be, B, Al), share lone pairs from outer atoms to form double or triple bonds.</li>
-        </ol>
+        <div class="steps" style="margin:12px 0 18px">
+          <div class="step"><div class="sn">1</div><div><h4>Count total valence electrons</h4><p>Sum valence electrons of all atoms; add 1 per negative charge or subtract 1 per positive charge.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Build the single-bond skeleton</h4><p>Place the least electronegative non-H atom in the centre and join each outer atom with one single bond (2 e<sup>&minus;</sup> each).</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Complete outer octets first</h4><p>Add lone pairs to outer atoms until each reaches 8 e<sup>&minus;</sup> (or 2 e<sup>&minus;</sup> for hydrogen).</p></div></div>
+          <div class="step"><div class="sn">4</div><div><h4>Place leftover electrons on the central atom</h4><p>Any remaining electrons go as lone pairs on the central atom.</p></div></div>
+          <div class="step"><div class="sn">5</div><div><h4>Form multiple bonds if needed</h4><p>If the central atom still lacks an octet (and is not Be, B, or Al), share lone pairs from outer atoms to make double or triple bonds.</p></div></div>
+        </div>
 
         <div class="callout" style="margin-bottom:18px">
           <div class="callout-title">Worked Walkthrough &middot; Drawing the Carbonate Ion (CO<sub>3</sub><sup>2&minus;</sup>) &amp; Organic Formulas</div>
@@ -92,15 +92,20 @@
         </div>
 
         <div class="bench" id="lewis-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lewis Formula Explorer &middot; Structure 2.2.1</span>
+              <h3>Inspect valence electron counts, bonding pairs, lone pairs, and octets</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a molecule or ion</strong> to inspect its total valence electron count, lone pairs, bonding pairs, and IB-standard Lewis formula.</div>
           <div class="btn-row" id="lewis-btns" role="group" aria-label="Select species for Lewis formula"></div>
 
-          <div class="grid-2" style="margin-top:18px;align-items:center">
-            <div class="svg-stage">
-              <svg id="lewis-svg" viewBox="0 0 420 230" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Lewis formula diagram"></svg>
-            </div>
-            <div class="readout" id="lewis-readout" aria-live="polite"></div>
+          <div class="svg-stage" style="margin-top:16px">
+            <svg id="lewis-svg" viewBox="0 0 420 230" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Lewis formula diagram"></svg>
           </div>
+          <div class="stat-row" id="lewis-stats"></div>
+          <div class="callout wide" id="lewis-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -112,6 +117,12 @@
         <p>Atoms can share <strong>one pair</strong> (single bond, 2 e<sup>&minus;</sup>), <strong>two pairs</strong> (double bond, 4 e<sup>&minus;</sup>), or <strong>three pairs</strong> (triple bond, 6 e<sup>&minus;</sup>). Increasing the number of shared electron pairs increases the electron density between the two positively charged nuclei, pulling them closer together and making the bond harder to break.</p>
 
         <div class="bench" id="bond-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Bond Order Explorer &middot; 2025 IB Data Booklet &sect;11 &amp; &sect;12</span>
+              <h3>More shared pairs pull nuclei closer and raise bond enthalpy</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Switch between C&ndash;C, N&ndash;N, and O&ndash;O bond families</strong> to compare 2025 IB Data Booklet &sect;11 bond lengths (pm) and &sect;12 average bond enthalpies (kJ mol<sup>&minus;1</sup>).</div>
           <div class="btn-row" id="bond-btns" role="group" aria-label="Select bond family">
             <button class="btn active" type="button" data-fam="CC">Carbon&ndash;Carbon (C&minus;C, C=C, C&equiv;C)</button>
@@ -122,7 +133,17 @@
           <div class="scroll-x" style="margin-top:16px">
             <svg id="bond-svg" viewBox="0 0 760 250" style="width:100%;min-width:580px;display:block" role="img" aria-label="Bond length and bond enthalpy comparison chart"></svg>
           </div>
-          <div class="callout" id="bond-note" aria-live="polite" style="margin-top:14px"></div>
+
+          <div class="slider-row" style="margin-top:16px">
+            <label for="morse-r">Explore internuclear distance <i>r</i> (Morse potential)</label>
+            <input id="morse-r" type="range" min="85" max="280" step="1" value="154">
+            <output id="morse-r-out" class="val" for="morse-r">154 pm</output>
+          </div>
+          <div class="svg-stage" style="margin-top:12px">
+            <canvas id="morse-canvas" width="720" height="230" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto" role="img" aria-label="Live Morse potential energy curve and oscillating covalent bond"></canvas>
+          </div>
+          <div class="stat-row" id="bond-stats"></div>
+          <div class="callout wide" id="bond-note" aria-live="polite"></div>
         </div>
 
         <div class="callout">
@@ -356,20 +377,20 @@
 
     const lBtns = byId("lewis-btns");
     const lSvg = byId("lewis-svg");
-    const lRead = byId("lewis-readout");
+    const lStats = byId("lewis-stats");
+    const lExplain = byId("lewis-explain");
 
     function renderLewis(idx) {
       const s = LEWIS_SPECIES[idx];
       Array.prototype.forEach.call(lBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
       lSvg.innerHTML = s.svg;
-      lRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Valence electrons</span><strong>' + s.valence + '</strong></div>' +
-          '<div class="kv"><span>Bonding pairs</span><strong>' + s.bp + '</strong></div>' +
-          '<div class="kv"><span>Lone pairs</span><strong>' + s.lp + '</strong></div>' +
-          '<div class="kv"><span>Octet check</span><strong>' + s.octet + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + s.note + '</p>';
+      lStats.innerHTML =
+        '<div class="stat"><div class="k">Valence Electrons</div><div class="v">' + s.valence + '</div></div>' +
+        '<div class="stat"><div class="k">Bonding Pairs</div><div class="v">' + s.bp + '</div></div>' +
+        '<div class="stat"><div class="k">Lone Pairs</div><div class="v">' + s.lp + '</div></div>';
+      lExplain.innerHTML =
+        '<div class="callout-title">' + s.label + ' &middot; Octet Check &amp; Reasoning</div>' +
+        '<p><strong>Octet status:</strong> ' + s.octet + '. ' + s.note + '</p>';
     }
 
     LEWIS_SPECIES.forEach(function (s, idx) {
@@ -408,10 +429,117 @@
     };
 
     const bondSvg = byId("bond-svg");
+    const bondStats = byId("bond-stats");
     const bondNote = byId("bond-note");
     const bondBtns = document.querySelectorAll("#bond-btns .btn");
+    const morseSlider = byId("morse-r");
+    const morseOut = byId("morse-r-out");
+    const morseCanvas = byId("morse-canvas");
+    const mCtx = morseCanvas.getContext("2d");
+    let activeFam = "CC";
+
+    /* Real Morse Potential: V(r) = De * (1 - exp(-a*(r - re)))^2 - De */
+    function morseV(r, re, De) {
+      const a = 0.022;
+      const x = 1 - Math.exp(-a * (r - re));
+      return De * x * x - De;
+    }
+
+    function drawMorse() {
+      const d = BOND_DATA[activeFam];
+      const r = Number(morseSlider.value);
+      morseOut.textContent = r + " pm";
+      const W = 720, H = 230;
+      mCtx.clearRect(0, 0, W, H);
+      mCtx.fillStyle = "#ffffff";
+      mCtx.fillRect(0, 0, W, H);
+
+      const padL = 62, padR = 24, padT = 20, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const rMin = 80, rMax = 290, eMin = -1020, eMax = 220;
+      function xOf(rv) { return padL + ((rv - rMin) / (rMax - rMin)) * plotW; }
+      function yOf(ev) { return padT + ((eMax - ev) / (eMax - eMin)) * plotH; }
+
+      // Zero energy baseline
+      const y0 = yOf(0);
+      mCtx.strokeStyle = "#94a3b8";
+      mCtx.lineWidth = 1.2;
+      mCtx.setLineDash([5, 4]);
+      mCtx.beginPath(); mCtx.moveTo(padL, y0); mCtx.lineTo(W - padR, y0); mCtx.stroke();
+      mCtx.setLineDash([]);
+      mCtx.fillStyle = "#64748b";
+      mCtx.font = "11px -apple-system, sans-serif";
+      mCtx.fillText("0 kJ mol⁻¹ (separated atoms)", padL + 8, y0 - 6);
+
+      // Axes
+      mCtx.strokeStyle = "#1b2430";
+      mCtx.lineWidth = 1.6;
+      mCtx.beginPath();
+      mCtx.moveTo(padL, padT); mCtx.lineTo(padL, H - padB); mCtx.lineTo(W - padR, H - padB);
+      mCtx.stroke();
+      mCtx.fillStyle = "#1b2430";
+      mCtx.font = "600 11.5px -apple-system, sans-serif";
+      mCtx.fillText("Internuclear distance r (pm)", padL + plotW / 2 - 75, H - 8);
+      mCtx.save(); mCtx.translate(16, padT + plotH / 2 + 45); mCtx.rotate(-Math.PI / 2);
+      mCtx.fillText("Potential Energy (kJ mol⁻¹)", 0, 0); mCtx.restore();
+
+      // Plot real Morse curves for every bond order in active family
+      d.rows.forEach(function (row) {
+        mCtx.strokeStyle = row.col;
+        mCtx.lineWidth = 2.6;
+        mCtx.beginPath();
+        let started = false;
+        for (let rv = rMin; rv <= rMax; rv += 2) {
+          const ev = morseV(rv, row.len, row.e);
+          if (ev > eMax) { started = false; continue; }
+          const px = xOf(rv), py = yOf(ev);
+          if (!started) { mCtx.moveTo(px, py); started = true; } else { mCtx.lineTo(px, py); }
+        }
+        mCtx.stroke();
+        // Minimum marker
+        const mx = xOf(row.len), my = yOf(-row.e);
+        mCtx.fillStyle = row.col;
+        mCtx.beginPath(); mCtx.arc(mx, my, 4.5, 0, Math.PI * 2); mCtx.fill();
+        mCtx.font = "700 11px -apple-system, sans-serif";
+        mCtx.fillText(row.name.split(" ")[0] + " (" + row.len + " pm)", mx + 7, my + 4);
+      });
+
+      // Vertical cursor at current slider r
+      const cx = xOf(r);
+      mCtx.strokeStyle = "#b42318";
+      mCtx.lineWidth = 1.6;
+      mCtx.setLineDash([4, 3]);
+      mCtx.beginPath(); mCtx.moveTo(cx, padT); mCtx.lineTo(cx, H - padB); mCtx.stroke();
+      mCtx.setLineDash([]);
+
+      // Update live stats & colour-coded causal callout for highest-order vs single bond at r
+      const refRow = d.rows[0];
+      const topRow = d.rows[d.rows.length - 1];
+      const vSingle = Math.round(morseV(r, refRow.len, refRow.e));
+      const vTop = Math.round(morseV(r, topRow.len, topRow.e));
+      bondStats.innerHTML =
+        '<div class="stat"><div class="k">Distance <i>r</i></div><div class="v">' + r + ' pm</div></div>' +
+        '<div class="stat"><div class="k">' + refRow.name.split(" ")[0] + ' Potential Energy</div><div class="v">' + (vSingle > 0 ? '+' : '') + vSingle + ' kJ mol<sup>&minus;1</sup></div></div>' +
+        '<div class="stat"><div class="k">' + topRow.name.split(" ")[0] + ' Potential Energy</div><div class="v" style="color:var(--purple)">' + (vTop > 0 ? '+' : '') + vTop + ' kJ mol<sup>&minus;1</sup></div></div>';
+
+      let cls = "callout wide";
+      let msg = "";
+      if (r < topRow.len - 10) {
+        cls = "callout trap wide";
+        msg = "<strong>Repulsion zone (<i>r</i> = " + r + " pm &lt; equilibrium):</strong> The two positively charged nuclei are pushed too close together; nuclear&ndash;nuclear and electron&ndash;electron repulsions overwhelm attraction, causing potential energy to spike sharply upward.";
+      } else if (Math.abs(r - refRow.len) <= 10 || Math.abs(r - topRow.len) <= 10) {
+        cls = "callout good wide";
+        msg = "<strong>Equilibrium bond-length well (<i>r</i> &approx; " + r + " pm):</strong> Electrostatic attraction between nuclei and shared electrons exactly balances internuclear repulsion, placing the bond at its lowest-energy, most stable distance. " + d.note;
+      } else {
+        cls = "callout wide";
+        msg = "<strong>Stretched bond (<i>r</i> = " + r + " pm):</strong> Pulling the nuclei apart weakens the overlap between the shared electron pairs and nuclei; potential energy rises towards 0 kJ mol<sup>&minus;1</sup> (complete bond dissociation). " + d.note;
+      }
+      bondNote.className = cls;
+      bondNote.innerHTML = '<div class="callout-title">Morse Potential &amp; Bond-Order Physics</div><p>' + msg + '</p>';
+    }
 
     function renderBonds(fam) {
+      activeFam = fam;
       bondBtns.forEach(function (b) { const on = b.dataset.fam === fam; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
       const d = BOND_DATA[fam];
       let html =
@@ -429,8 +557,11 @@
           '<text x="' + (475 + eW + 8) + '" y="' + (y + 21) + '" font-size="13.5" font-weight="700" fill="#1b2430">' + r.e + '</text>';
       });
       bondSvg.innerHTML = html;
-      bondNote.innerHTML = d.note;
+      morseSlider.value = d.rows[0].len;
+      drawMorse();
     }
+
+    morseSlider.addEventListener("input", drawMorse);
 
     bondBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderBonds(b.dataset.fam); });
@@ -457,10 +588,10 @@
         e: "Boron has 3 valence electrons and forms three single bonds in BF<sub>3</sub>, giving only 6 valence electrons around B (incomplete octet)."
       },
       {
-        q: "How many total valence electrons must be shown in the Lewis formula of the carbonate ion, CO<sub>3</sub><sup>2&minus;</sup>?",
-        o: ["22", "24", "26", "32"],
+        q: "How many total valence electrons must be shown in the Lewis formula of the nitrite ion, NO<sub>2</sub><sup>&minus;</sup>?",
+        o: ["16", "18", "20", "24"],
         a: 1,
-        e: "C contributes 4, three O atoms contribute 3 &times; 6 = 18, and the 2&minus; charge adds 2 electrons: 4 + 18 + 2 = 24 valence electrons."
+        e: "N contributes 5, two O atoms contribute 2 &times; 6 = 12, and the 1&minus; charge adds 1 electron: 5 + 12 + 1 = 18 valence electrons."
       },
       {
         q: "Which sequence correctly orders carbon&ndash;carbon bonds from <em>shortest</em> to <em>longest</em>?",

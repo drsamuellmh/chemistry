@@ -101,7 +101,8 @@
             <button class="btn" type="button" data-i="5" aria-pressed="false">MgCl<sub>2</sub></button>
           </div>
 
-          <div class="readout" id="salt-readout" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row" id="salt-stats"></div>
+          <div class="callout wide" id="salt-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -148,7 +149,9 @@
             <svg id="curve-svg" viewBox="0 0 820 320" style="width:100%;min-width:600px;display:block" role="img" aria-label="Strong acid strong base titration pH curve"></svg>
           </div>
 
-          <div class="readout" id="curve-readout" aria-live="polite"></div>
+          <div class="stat-row" id="curve-stats"></div>
+          <div class="callout wide" id="curve-note" aria-live="polite"></div>
+          <div class="callout wide warn" id="curve-trap" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -178,11 +181,41 @@
           </div>
         </div>
 
-        <div class="callout info" style="margin-top:18px">
-          <strong>Worked example (excess-moles pH calculation):</strong> Find the pH when <span class="mono">25.0 cm<sup>3</sup></span> of <span class="mono">0.100 mol dm<sup>&minus;3</sup> NaOH(aq)</span> is added to <span class="mono">50.0 cm<sup>3</sup></span> of <span class="mono">0.100 mol dm<sup>&minus;3</sup> HCl(aq)</span>.<br>
-          <span class="mono">1.</span> Excess moles: <span class="mono">n(HCl) &minus; n(NaOH) = 0.00500 &minus; 0.00250 = 0.00250 mol</span>.<br>
-          <span class="mono">2.</span> Divide by <strong>total volume</strong> (<span class="mono">50.0 + 25.0 = 75.0 cm<sup>3</sup> = 0.0750 dm<sup>3</sup></span>): <span class="mono">[H<sup>+</sup>] = 0.00250 / 0.0750 = 0.0333 mol dm<sup>&minus;3</sup></span>.<br>
-          <span class="mono">3.</span> <span class="mono">pH = &minus;log<sub>10</sub>(0.0333) = <strong>1.48</strong></span>.
+        <div class="steps" style="margin-top:20px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Find excess moles (limiting reagent)</h4>
+              <p>For <span class="mono">50.0 cm<sup>3</sup></span> of <span class="mono">0.100 mol dm<sup>&minus;3</sup> HCl</span> (<span class="mono">0.00500 mol</span>) plus <span class="mono">25.0 cm<sup>3</sup></span> of <span class="mono">0.100 mol dm<sup>&minus;3</sup> NaOH</span> (<span class="mono">0.00250 mol</span>), excess HCl = <span class="mono">0.00500 &minus; 0.00250 = 0.00250 mol</span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Divide by the combined total volume</h4>
+              <p>Total volume = <span class="mono">50.0 + 25.0 = 75.0 cm<sup>3</sup> = 0.0750 dm<sup>3</sup></span>, so <span class="mono">[H<sup>+</sup>] = 0.00250 / 0.0750 = 0.0333 mol dm<sup>&minus;3</sup></span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Convert excess concentration to pH</h4>
+              <p><span class="mono">pH = &minus;log<sub>10</sub>(0.0333) = <strong>1.48</strong></span>. (If NaOH is in excess, find <span class="mono">[OH<sup>&minus;</sup>]</span> first, then <span class="mono">[H<sup>+</sup>] = K<sub>w</sub> / [OH<sup>&minus;</sup>]</span>.)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"Every neutralisation reaction produces water."</h4>
+            <p><strong>Not always.</strong> When an acid reacts with <span class="mono">NH<sub>3</sub>(aq)</span> or an organic amine (<span class="mono">RNH<sub>2</sub></span>), the base accepts H<sup>+</sup> directly to form an ammonium salt with no water molecule written as a product.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"Divide excess moles by the original 50.0 cm<sup>3</sup> flask volume."</h4>
+            <p><strong>Wrong.</strong> Adding titrant dilutes the mixture. Always divide excess moles by the <strong>sum</strong> of analyte volume + titrant volume converted to <span class="mono">dm<sup>3</sup></span>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -248,7 +281,8 @@
 
     const saltBtns = document.querySelectorAll("#salt-btns button");
     const saltTitle = byId("salt-title");
-    const saltReadout = byId("salt-readout");
+    const saltStats = byId("salt-stats");
+    const saltNote = byId("salt-note");
 
     function renderSalt(i) {
       const s = SALTS[i];
@@ -258,10 +292,10 @@
         b.classList.toggle("active", act);
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
-      saltReadout.innerHTML =
-        '<div class="kv"><span class="k">Parent acid</span><span class="v">' + s.acid + '</span></div>' +
-        '<div class="kv"><span class="k">Parent base</span><span class="v">' + s.base + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Example neutralisation equation</span><span class="v mono" style="font-size:15.5px">' + s.eq + '</span></div>';
+      saltStats.innerHTML =
+        '<div class="stat"><div class="k">Parent acid</div><div class="v">' + s.acid + '</div></div>' +
+        '<div class="stat"><div class="k">Parent base</div><div class="v">' + s.base + '</div></div>';
+      saltNote.innerHTML = '<strong>Balanced neutralisation equation:</strong> <span class="mono">' + s.eq + '</span>';
     }
     saltBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderSalt(Number(b.dataset.i)); });
@@ -274,7 +308,9 @@
     const volVal = byId("vol-val");
     const curveTitle = byId("curve-title");
     const curveSvg = byId("curve-svg");
-    const curveReadout = byId("curve-readout");
+    const curveStats = byId("curve-stats");
+    const curveNote = byId("curve-note");
+    const curveTrap = byId("curve-trap");
     const dirBtns = document.querySelectorAll("#dir-btns button[data-dir]");
     const jumpBtns = document.querySelectorAll("#jump-btns button[data-jump]");
 
@@ -367,18 +403,34 @@
       const nAdd = 0.100 * (v / 1000);
       const vTot = (50 + v) / 1000;
       const excess = Math.abs(nInit - nAdd);
-      let status = "Equivalence point: only NaCl(aq) and H₂O(l) present";
+      let excessLabel = "None (exact 1:1)";
+      let noteCls = "callout wide good";
+      let status = "<strong>Equivalence point (stoichiometric point):</strong> All 0.00500 mol of acid and base have neutralised each other, leaving only NaCl(aq) and H<sub>2</sub>O(l), so [H<sup>+</sup>] = [OH<sup>&minus;</sup>] = 1.00 &times; 10<sup>&minus;7</sup> mol dm<sup>&minus;3</sup> and pH = 7.00 at 298 K.";
+      let trapHtml = "<strong>Unit-check at equivalence:</strong> Always convert volumes from cm<sup>3</sup> to dm<sup>3</sup> (&divide; 1000) before calculating moles (<span class=\"mono\">n = cV</span>). Drag the slider away from 50.0 cm<sup>3</sup> to see the total-volume dilution trap in action.";
       if (Math.abs(nInit - nAdd) >= 1e-12) {
-        const excessSp = (curDir === "base")
-          ? (nInit > nAdd ? "HCl (excess H⁺)" : "NaOH (excess OH⁻)")
-          : (nInit > nAdd ? "NaOH (excess OH⁻)" : "HCl (excess H⁺)");
-        status = "Excess " + excessSp + ": " + fmtSciHTML(excess, 3) + " mol in " + (vTot * 1000).toFixed(1) + " cm³ (c = " + fmtSciHTML(excess / vTot, 3) + " mol dm⁻³)";
+        const isHExcess = (curDir === "base") ? (nInit > nAdd) : (nAdd > nInit);
+        excessLabel = isHExcess ? "Excess H⁺" : "Excess OH⁻";
+        noteCls = isHExcess ? "callout wide trap" : "callout wide";
+        const spName = isHExcess ? "HCl (excess H<sup>+</sup>)" : "NaOH (excess OH<sup>&minus;</sup>)";
+        const cEx = excess / vTot;
+        status = "<strong>" + spName + " in flask:</strong> " + fmtSciHTML(excess, 3) + " mol remains unreacted in total volume " + (vTot * 1000).toFixed(1) + " cm<sup>3</sup> (" + vTot.toFixed(4) + " dm<sup>3</sup>), giving concentration " + fmtSciHTML(cEx, 3) + " mol dm<sup>&minus;3</sup> and pH = " + curPH.toFixed(2) + ".";
+        if (v > 0) {
+          const cWrongVol = excess / 0.050;
+          const phWrongVol = isHExcess ? -Math.log10(cWrongVol) : 14.00 + Math.log10(cWrongVol);
+          const phWrongUnit = isHExcess ? -Math.log10(excess / (50 + v)) : 14.00 + Math.log10(excess / (50 + v));
+          trapHtml = "<strong>Without converting / total-volume trap:</strong> Dividing excess moles by the original 0.0500 dm<sup>3</sup> instead of total volume " + vTot.toFixed(4) + " dm<sup>3</sup> gives the wrong pH <strong>" + phWrongVol.toFixed(2) + "</strong> (true: " + curPH.toFixed(2) + "). Dividing by " + (50 + v).toFixed(1) + " cm<sup>3</sup> without converting to dm<sup>3</sup> shifts pH by 3.00 units to <strong>" + phWrongUnit.toFixed(2) + "</strong>.";
+        } else {
+          trapHtml = "<strong>Unit-check at V = 0 cm<sup>3</sup>:</strong> No titrant has been added yet, so [analyte] = 0.100 mol dm<sup>&minus;3</sup> directly. Drag the slider above 0 cm<sup>3</sup> to see why total volume (50.0 + V) is essential.";
+        }
       }
 
-      curveReadout.innerHTML =
-        '<div class="kv"><span class="k">Total volume</span><span class="v mono">' + (50 + v).toFixed(1) + ' cm<sup>3</sup></span></div>' +
-        '<div class="kv"><span class="k">Calculated pH</span><span class="v mono">' + curPH.toFixed(2) + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Flask composition</span><span class="v" style="font-size:15.5px;font-weight:500">' + status + '</span></div>';
+      curveStats.innerHTML =
+        '<div class="stat"><div class="k">Total volume</div><div class="v">' + (50 + v).toFixed(1) + ' cm<sup>3</sup></div></div>' +
+        '<div class="stat"><div class="k">Calculated pH</div><div class="v">' + curPH.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Dominant species</div><div class="v">' + excessLabel + '</div></div>';
+      curveNote.className = noteCls;
+      curveNote.innerHTML = status;
+      curveTrap.innerHTML = trapHtml;
     }
 
     dirBtns.forEach(function (b) {

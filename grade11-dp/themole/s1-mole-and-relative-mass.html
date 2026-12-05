@@ -104,7 +104,13 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive Elementary Entity Multiplier Bench:</strong> Pick a substance and adjust the amount in moles (<i>n</i>). Watch how the count of molecules/formula units stays identical at the same <i>n</i>, while the count of individual atoms or ions multiplies by the subscripts in the formula.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Bench &middot; S1.4.1 Elementary Entities</span>
+              <h3>Test how formula subscripts multiply atoms and ions at constant moles</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Pick a substance and adjust the amount in moles (<i>n</i>). Watch how the primary entity count stays identical at the same <i>n</i>, while individual atoms or ions scale by each subscript.</div>
 
           <div class="controls">
             <div class="ctrl">
@@ -124,8 +130,13 @@
             </div>
           </div>
 
-          <div class="kpi-row" id="ent-kpis" aria-live="polite"></div>
-          <div class="callout" id="ent-breakdown" style="margin-top:14px" aria-live="polite"></div>
+          <div class="canvas-stage">
+            <canvas id="ent-canvas" width="540" height="200" aria-label="Animated sample chamber showing elementary entities and internal atoms or ions"></canvas>
+            <span class="canvas-cap" id="ent-canvas-cap">Live particle model: each box scales entity count with <i>n</i> and shows internal atoms/ions.</span>
+          </div>
+
+          <div class="stat-row" id="ent-kpis" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="ent-breakdown" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -217,16 +228,38 @@
         <p class="sec-label sl">Step 3 of 4 &middot; Interactive Practice</p>
         <h2>Interactive IB 2 d.p. <i>M</i><sub>r</sub> Builder &amp; Bracket Decomposer</h2>
 
-        <div class="bench">
+        <div class="steps" style="margin-top:18px">
+          <div class="step"><div class="sn">1</div><div><h4>Expand brackets and hydrate dots first</h4><p>Multiply every subscript inside a bracket by the outer subscript (e.g. (NH<sub>4</sub>)<sub>2</sub> has 2 N and 8 H). For hydrated salts such as CuSO<sub>4</sub>&middot;5H<sub>2</sub>O, the dot means <strong>add</strong> 5 &times; 18.02.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Use 2 d.p. <i>A</i><sub>r</sub> values from Data Booklet &sect;7</h4><p>Always substitute the two-decimal-place periodic table values (H = 1.01, C = 12.01, N = 14.01, O = 16.00, S = 32.07, Cl = 35.45) rather than rounded integers.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Sum contributions and leave <i>M</i><sub>r</sub> dimensionless</h4><p>Because <i>A</i><sub>r</sub> and <i>M</i><sub>r</sub> are ratios relative to 1/12 of a <sup>12</sup>C atom, never attach units to <i>M</i><sub>r</sub>. Attach <span class="mono">g mol<sup>&minus;1</sup></span> only when writing molar mass <i>M</i>.</p></div></div>
+        </div>
+
+        <div class="bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Decomposer &middot; S1.4.2 IB 2 d.p. Rule</span>
+              <h3>Break down brackets, polyatomic ions, and hydrated salts into exact <i>M</i><sub>r</sub></h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a compound below</strong> (including hydrated salts and polyatomic brackets) to see how every subscript and bracket expands into an exact IB 2 d.p. <i>M</i><sub>r</sub> sum, plus whether it is a relative molecular mass or relative formula mass.</div>
 
           <div class="btn-row" id="mr-btns" role="group" aria-label="Select compound to decompose"></div>
-          <div id="mr-output" style="margin-top:16px" aria-live="polite"></div>
+          <div class="stat-row" id="mr-stats" aria-live="polite"></div>
+          <div id="mr-output" style="margin-top:14px" aria-live="polite"></div>
+          <div class="callout wide" id="mr-note" aria-live="polite"></div>
         </div>
 
-        <div class="callout warn" style="margin-top:18px">
-          <strong>Hydrated Salts Trap (&middot;<i>x</i>H<sub>2</sub>O):</strong>
-          <p style="margin-top:4px">In CuSO<sub>4</sub>&middot;5H<sub>2</sub>O, the dot means <strong>addition</strong>, never multiplication! Add the <i>M</i><sub>r</sub> of CuSO<sub>4</sub> (159.62) to 5 &times; <i>M</i><sub>r</sub>(H<sub>2</sub>O) (5 &times; 18.02 = 90.10) to get <strong>249.72</strong>.</p>
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"1 mol of H<sub>2</sub> and 1 mol of H atoms have the same mass."</h3>
+            <p><strong>False!</strong> 1 mol of H atoms weighs 1.01 g (6.02 &times; 10<sup>23</sup> atoms), whereas 1 mol of H<sub>2</sub> molecules weighs 2.02 g and contains 1.204 &times; 10<sup>24</sup> H atoms. Always specify the elementary entity.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"Relative formula mass <i>M</i><sub>r</sub> has units of g mol<sup>&minus;1</sup>."</h3>
+            <p><strong>False!</strong> <i>A</i><sub>r</sub> and <i>M</i><sub>r</sub> are dimensionless ratios (mass units cancel). Only <strong>molar mass <i>M</i></strong> carries units of g mol<sup>&minus;1</sup>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -309,6 +342,69 @@
     const entMolVal = byId("ent-mol-val");
     const entKpis = byId("ent-kpis");
     const entBreakdown = byId("ent-breakdown");
+    const entCanvas = byId("ent-canvas");
+    const entCap = byId("ent-canvas-cap");
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let entParticles = [];
+
+    function seedEntParticles(count) {
+      entParticles = [];
+      for (let i = 0; i < count; i++) {
+        entParticles.push({
+          x: 34 + Math.random() * 472,
+          y: 30 + Math.random() * 140,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1,
+          ang: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawEntity(ctx, key, p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.ang);
+      if (key === "Na") {
+        ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center"; ctx.fillText("Na", 0, 3);
+      } else if (key === "H2") {
+        ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(6, 0); ctx.stroke();
+        ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(-7, 0, 6, 0, 6.283); ctx.arc(7, 0, 6, 0, 6.283); ctx.fill();
+      } else if (key === "NaCl") {
+        ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(-7, 0, 7, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#266939"; ctx.beginPath(); ctx.arc(7, 0, 9, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 8px sans-serif"; ctx.textAlign = "center"; ctx.fillText("+", -7, 3); ctx.fillText("−", 7, 3);
+      } else if (key === "H2O") {
+        ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(-8, 6); ctx.moveTo(0, -2); ctx.lineTo(8, 6); ctx.stroke();
+        ctx.fillStyle = "#a23b1e"; ctx.beginPath(); ctx.arc(0, -2, 7.5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(-8, 6, 4.5, 0, 6.283); ctx.arc(8, 6, 4.5, 0, 6.283); ctx.fill();
+      } else if (key === "CaOH2") {
+        ctx.fillStyle = "#643899"; ctx.beginPath(); ctx.arc(0, 0, 7.5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#a23b1e"; ctx.beginPath(); ctx.arc(-11, 0, 5, 0, 6.283); ctx.arc(11, 0, 5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(-16, 0, 3.2, 0, 6.283); ctx.arc(16, 0, 3.2, 0, 6.283); ctx.fill();
+      } else {
+        ctx.fillStyle = "#a23b1e"; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(-13, 0, 6, 0, 6.283); ctx.arc(13, 0, 6, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function renderEntFrame() {
+      if (!entCanvas) return;
+      const ctx = entCanvas.getContext("2d");
+      const key = entSub.value;
+      ctx.clearRect(0, 0, entCanvas.width, entCanvas.height);
+      entParticles.forEach(function (p) {
+        if (!reduceMotion) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 24 || p.x > 516) p.vx *= -1;
+          if (p.y < 24 || p.y > 176) p.vy *= -1;
+        }
+        drawEntity(ctx, key, p);
+      });
+      if (!reduceMotion) requestAnimationFrame(renderEntFrame);
+    }
 
     function updateEntityBench() {
       const key = entSub.value;
@@ -319,10 +415,15 @@
       const totalAtoms = units * d.totalAtomsPerUnit;
       const mass = n * d.mr;
 
+      const visCount = Math.max(2, Math.min(28, Math.round(n * 5)));
+      if (entParticles.length !== visCount) seedEntParticles(visCount);
+      if (reduceMotion) renderEntFrame();
+      if (entCap) entCap.innerHTML = "Showing <strong>" + visCount + "</strong> representative " + d.unitLabel + " (each unit contains <strong>" + d.totalAtomsPerUnit + "</strong> atom" + (d.totalAtomsPerUnit > 1 ? "s" : "") + " / ion" + (d.totalAtomsPerUnit > 1 ? "s" : "") + ").";
+
       entKpis.innerHTML =
-        '<div class="kpi"><small>Primary Entities (' + d.unitLabel + ')</small><strong>' + fmtSciHTML(units, 3) + '</strong></div>' +
-        '<div class="kpi"><small>Total Atoms / Ions in Sample</small><strong>' + fmtSciHTML(totalAtoms, 3) + '</strong></div>' +
-        '<div class="kpi"><small>Mass of Sample (<i>m</i> = <i>nM</i>)</small><strong>' + mass.toFixed(2) + ' g</strong></div>';
+        '<div class="stat"><div class="k">Primary Entities</div><div class="v">' + fmtSciHTML(units, 3) + '</div></div>' +
+        '<div class="stat"><div class="k">Total Atoms / Ions</div><div class="v">' + fmtSciHTML(totalAtoms, 3) + '</div></div>' +
+        '<div class="stat"><div class="k">Sample Mass (m = nM)</div><div class="v">' + mass.toFixed(2) + ' g</div></div>';
 
       const chips = d.parts.map(function (p) {
         const molesPart = n * p.mult;
@@ -331,7 +432,7 @@
       }).join("");
 
       entBreakdown.innerHTML =
-        '<h3>' + d.name + ' &middot; <i>n</i> = ' + n.toFixed(2) + ' mol (<i>M</i> = ' + d.mr.toFixed(2) + ' g mol<sup>&minus;1</sup>)</h3>' +
+        '<h3>' + d.name + ' &middot; <i>n</i> = ' + n.toFixed(2) + ' mol (' + d.unitLabel + ', <i>M</i> = ' + d.mr.toFixed(2) + ' g mol<sup>&minus;1</sup>)</h3>' +
         '<p style="margin-top:4px">' + d.note + '</p>' +
         '<div class="ratio-grid">' + chips + '</div>';
     }
@@ -339,6 +440,7 @@
     entSub.addEventListener("change", updateEntityBench);
     entMol.addEventListener("input", updateEntityBench);
     updateEntityBench();
+    if (!reduceMotion) requestAnimationFrame(renderEntFrame);
 
     /* --- Bench 2: IB 2 d.p. Mr Builder --- */
     const MR_COMPOUNDS = [
@@ -403,7 +505,9 @@
     ];
 
     const mrBtns = byId("mr-btns");
+    const mrStats = byId("mr-stats");
     const mrOutput = byId("mr-output");
+    const mrNote = byId("mr-note");
 
     function renderMr(idx) {
       Array.prototype.forEach.call(mrBtns.children, function (b, bi) {
@@ -412,26 +516,30 @@
       });
       const c = MR_COMPOUNDS[idx];
       let total = 0;
+      let atomSum = 0;
       const trs = c.rows.map(function (r) {
         const sub = r.count * r.ar;
         total += sub;
+        atomSum += r.count;
         return '<tr><td><strong>' + r.el + '</strong></td><td class="mono">' + r.count + '</td><td class="mono">' + r.ar.toFixed(2) + '</td><td class="mono">' + r.count + ' &times; ' + r.ar.toFixed(2) + ' = <strong>' + sub.toFixed(2) + '</strong></td></tr>';
       }).join("");
 
+      mrStats.innerHTML =
+        '<div class="stat"><div class="k">Relative Mass (Mr)</div><div class="v">' + total.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Molar Mass (M)</div><div class="v">' + total.toFixed(2) + ' g mol<sup>&minus;1</sup></div></div>' +
+        '<div class="stat"><div class="k">Atoms per Unit</div><div class="v">' + atomSum + '</div></div>';
+
       mrOutput.innerHTML =
-        '<div class="card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">' +
-            '<h3>' + c.name + ' (' + c.label + ')</h3>' +
-            '<span class="badge sl">' + c.kind + '</span>' +
-          '</div>' +
-          '<div class="scroll-x" style="margin-top:12px">' +
-            '<table class="data"><thead><tr><th>Element</th><th>Atoms in Formula</th><th>IB 2 d.p. <i>A</i><sub>r</sub></th><th>Contribution</th></tr></thead><tbody>' +
-            trs +
-            '<tr><td colspan="3" style="text-align:right"><strong>Total <i>M</i><sub>r</sub> (dimensionless, no units)</strong></td><td class="mono"><strong>' + total.toFixed(2) + '</strong></td></tr>' +
-            '</tbody></table>' +
-          '</div>' +
-          '<p class="muted" style="margin-top:10px;font-size:15.5px"><strong>Tip:</strong> ' + c.tip + ' &nbsp;|&nbsp; Molar mass <i>M</i> = <span class="mono">' + total.toFixed(2) + ' g mol<sup>&minus;1</sup></span>.</p>' +
+        '<div class="scroll-x">' +
+          '<table class="data"><thead><tr><th>Element</th><th>Atoms in Formula</th><th>IB 2 d.p. <i>A</i><sub>r</sub></th><th>Contribution</th></tr></thead><tbody>' +
+          trs +
+          '<tr><td colspan="3" style="text-align:right"><strong>Total <i>M</i><sub>r</sub> (dimensionless, no units)</strong></td><td class="mono"><strong>' + total.toFixed(2) + '</strong></td></tr>' +
+          '</tbody></table>' +
         '</div>';
+
+      mrNote.innerHTML =
+        '<h3>' + c.name + ' (' + c.label + ') &middot; ' + c.kind + '</h3>' +
+        '<p style="margin-top:4px">' + c.tip + ' Because <i>M</i><sub>r</sub> is a dimensionless ratio, write <strong>' + total.toFixed(2) + '</strong> with no units for relative mass, and <strong>' + total.toFixed(2) + ' g mol<sup>&minus;1</sup></strong> for molar mass.</p>';
     }
 
     MR_COMPOUNDS.forEach(function (c, i) {

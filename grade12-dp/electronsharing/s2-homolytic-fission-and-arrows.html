@@ -143,16 +143,31 @@
             <svg id="fis-svg" viewBox="0 0 840 220" style="width:100%;min-width:640px;display:block" role="img" aria-label="Bond fission mechanism diagram with electron-movement arrows"></svg>
           </div>
 
-          <div class="readout" id="fis-readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Fission Type</div><div class="v" id="fis-st-type">Homolytic</div></div>
+            <div class="stat"><div class="k">Arrow Symbol</div><div class="v" id="fis-st-arr">2 fish-hooks (1 e&minus;)</div></div>
+            <div class="stat"><div class="k">Products</div><div class="v" id="fis-st-prod">2Cl&bull;</div></div>
+          </div>
+          <div class="callout wide" id="fis-note" aria-live="polite"></div>
         </div>
 
-        <div class="card top-blue" style="margin-top:20px">
-          <h3>Paper 2 Arrow-Marking Clinic: Three Common Ways Marks Are Lost</h3>
-          <ul>
-            <li><strong>Mistake 1 (Wrong tail origin):</strong> Starting the fish-hook arrow on a <span class="mono">Cl</span> atom instead of the <strong>middle of the Cl&ndash;Cl bond</strong>. Electrons leave the bonding region, not the nucleus.</li>
-            <li><strong>Mistake 2 (Wrong arrowhead):</strong> Drawing a full double-barbed curly arrow instead of two single-barbed fish-hooks. A full arrowhead represents two electrons moving together (heterolytic fission).</li>
-            <li><strong>Mistake 3 (Missing radical dots):</strong> Writing <span class="mono">Cl<sub>2</sub> &rarr; 2Cl</span> without the radical dot (<span class="mono">2Cl&bull;</span>) or omitting the condition (<span class="mono">UV light</span>) above the reaction arrow.</li>
-          </ul>
+        <h3 style="margin-top:24px">Paper 2 Arrow-Marking Clinic: Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <p class="m-tag">Mistake 1 · Wrong Tail Origin</p>
+            <p class="m-wrong">Starting the fish-hook arrow on a <span class="mono">Cl</span> atom instead of the covalent bond.</p>
+            <p class="m-right"><strong>Fix:</strong> Always start both fish-hook tails at the <strong>middle of the Cl&ndash;Cl bond</strong> (the electron-rich bonding pair), never on an atom nucleus or in empty space.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Mistake 2 · Wrong Arrowhead</p>
+            <p class="m-wrong">Drawing a full double-barbed curly arrow for homolytic fission.</p>
+            <p class="m-right"><strong>Fix:</strong> Use two <strong>single-barbed (fish-hook) arrows</strong> (1 e<sup>&minus;</sup> each). A double-barbed arrow means 2 electrons move together (heterolytic fission, R3.4).</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Mistake 3 · Missing Dots or UV</p>
+            <p class="m-wrong">Writing <span class="mono">Cl<sub>2</sub> &rarr; 2Cl</span> with no radical dots or reaction condition.</p>
+            <p class="m-right"><strong>Fix:</strong> Write <span class="mono">2Cl&bull;</span> (or <span class="mono">Cl&bull; + Cl&bull;</span>) with clear unpaired-electron dots and state <strong>UV light</strong> (or heat for weak bonds) above the reaction arrow.</p>
+          </div>
         </div>
 
         <details class="reveal" style="margin-top:16px">
@@ -192,10 +207,48 @@
 
         <h3 style="margin-top:24px">Why UV Breaks the Halogen Bond First (2025 Data Booklet &sect;12)</h3>
         <div class="prose">
-          <p>Bond breaking is always <strong>endothermic</strong> (<span class="mono">&Delta;H &gt; 0</span>). Comparing average bond enthalpies shows why UV light initiates radicals on <span class="mono">Cl&ndash;Cl</span> or <span class="mono">Br&ndash;Br</span> rather than splitting <span class="mono">C&ndash;H</span> or <span class="mono">C&ndash;C</span> bonds in an alkane, and why CFCs release <span class="mono">Cl&bull;</span> rather than <span class="mono">F&bull;</span> in the stratosphere.</p>
+          <p>Bond breaking is always <strong>endothermic</strong> (<span class="mono">&Delta;H &gt; 0</span>). Using the real Planck&ndash;Einstein relation (<span class="mono">E = N<sub>A</sub>hc / &lambda;</span>, 2025 Booklet &sect;1 &amp; &sect;2), drag the wavelength slider below to compare molar photon energy against every Section 12 bond enthalpy.</p>
         </div>
 
-        <div class="scroll-x">
+        <div class="bench" style="margin-top:16px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Photon Energy &amp; Bond-Cleavage Model (E = N<sub>A</sub>hc / &lambda;)</span>
+              <h3 id="uvcalc-title">Wavelength &lambda; = 320 nm (Sunlight UVA / UVB)</h3>
+            </div>
+          </div>
+
+          <div class="try-prompt">
+            <strong>Try this:</strong> Drag the <strong>Wavelength (&lambda;)</strong> slider from <strong>200 nm (UVC)</strong> to <strong>700 nm (Red visible)</strong> or click a preset below. Watch which covalent bonds fall below the photon energy line and cleave homolytically.
+          </div>
+
+          <div class="btn-row" id="uvcalc-presets" role="group" aria-label="Select wavelength preset">
+            <button class="btn" type="button" data-nm="250" aria-pressed="false">250 nm (Stratospheric UVC)</button>
+            <button class="btn active" type="button" data-nm="320" aria-pressed="true">320 nm (Sunlight UV)</button>
+            <button class="btn" type="button" data-nm="490" aria-pressed="false">490 nm (Blue-Green Visible)</button>
+            <button class="btn" type="button" data-nm="650" aria-pressed="false">650 nm (Red Visible)</button>
+          </div>
+
+          <div class="slider-row" style="margin-top:14px">
+            <label for="uvcalc-slider">Photon wavelength (&lambda;):</label>
+            <input id="uvcalc-slider" type="range" min="200" max="700" step="5" value="320">
+            <output id="uvcalc-out" class="val">320 nm</output>
+          </div>
+
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="uvcalc-svg" viewBox="0 0 820 245" style="width:100%;min-width:600px;display:block" role="img" aria-label="Bar chart comparing photon energy at selected wavelength against Section 12 covalent bond enthalpies"></svg>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Wavelength (&lambda;)</div><div class="v" id="uvc-st-lam">320 nm</div></div>
+            <div class="stat"><div class="k">EM Region</div><div class="v" id="uvc-st-reg">UV (Sunlight)</div></div>
+            <div class="stat"><div class="k">Photon Energy</div><div class="v" id="uvc-st-e">374 kJ mol<sup>&minus;1</sup></div></div>
+            <div class="stat"><div class="k">Bonds Cleaved</div><div class="v" id="uvc-st-cnt">5 / 7 bonds</div></div>
+          </div>
+          <div class="callout wide" id="uvcalc-note" aria-live="polite"></div>
+        </div>
+
+        <div class="scroll-x" style="margin-top:20px">
           <table class="data">
             <thead>
               <tr>
@@ -244,13 +297,29 @@
           </table>
         </div>
 
-        <div class="card top-blue" style="margin-top:20px">
-          <h3>Worked Example: Which Bond Breaks First When CH<sub>4</sub> and Cl<sub>2</sub> Are Exposed to UV Light?</h3>
-          <ol>
-            <li><strong>List the covalent bonds present in the reactants:</strong> <span class="mono">C&ndash;H</span> in methane (<span class="mono">414 kJ mol<sup>&minus;1</sup></span>) and <span class="mono">Cl&ndash;Cl</span> in chlorine (<span class="mono">242 kJ mol<sup>&minus;1</sup></span>).</li>
-            <li><strong>Compare bond enthalpies (Booklet &sect;12):</strong> <span class="mono">Cl&ndash;Cl</span> (<span class="mono">242</span>) is much weaker than <span class="mono">C&ndash;H</span> (<span class="mono">414 kJ mol<sup>&minus;1</sup></span>).</li>
-            <li><strong>Conclusion:</strong> UV photons break the weaker <span class="mono">Cl&ndash;Cl</span> bond homolytically first (<span class="mono">Cl<sub>2</sub> &rarr; 2Cl&bull;</span>), initiating the chain reaction.</li>
-          </ol>
+        <h3 style="margin-top:24px">Worked Example: Which Bond Breaks First When CH<sub>4</sub> and Cl<sub>2</sub> Are Exposed to UV Light?</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>List the covalent bonds present in the reactants</h4>
+              <p><span class="mono">C&ndash;H</span> in methane (<span class="mono">414 kJ mol<sup>&minus;1</sup></span>) and <span class="mono">Cl&ndash;Cl</span> in chlorine (<span class="mono">242 kJ mol<sup>&minus;1</sup></span>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Compare average bond enthalpies (2025 Booklet &sect;12)</h4>
+              <p><span class="mono">Cl&ndash;Cl</span> (<span class="mono">242 kJ mol<sup>&minus;1</sup></span>) is much weaker than <span class="mono">C&ndash;H</span> (<span class="mono">414 kJ mol<sup>&minus;1</sup></span>), so it requires far less energy to cleave.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Identify the initiation step</h4>
+              <p>UV photons break the weaker <span class="mono">Cl&ndash;Cl</span> bond homolytically first (<span class="mono">Cl<sub>2</sub> &rarr; 2Cl&bull;</span>), initiating the radical chain reaction.</p>
+            </div>
+          </div>
         </div>
 
         <div class="callout" style="margin-top:16px">
@@ -445,9 +514,21 @@
       const fisSvg = byId("fis-svg");
       fisSvg.setAttribute("aria-label", m.title + ", stage " + (curStage + 1) + ": " + m.prod);
       fisSvg.innerHTML = svg;
-      byId("fis-readout").innerHTML =
-        '<p><strong>Products:</strong> <span class="mono">' + m.prod + '</span></p>' +
-        '<p>' + m.note + '</p>';
+
+      const isHom = m.type === "homolytic";
+      const typeEl = byId("fis-st-type");
+      typeEl.textContent = isHom ? "Homolytic (R3.3)" : "Heterolytic (R3.4)";
+      typeEl.style.color = isHom ? "var(--good)" : "var(--purple)";
+      byId("fis-st-arr").textContent = isHom ? "2 fish-hooks (1 e⁻)" : "1 curly (2 e⁻)";
+      byId("fis-st-prod").textContent = curStage < 2 ? "Pending cleavage" : m.prod.split("  ")[0];
+      const stagePrefix = curStage === 0
+        ? "Stage 1 (Intact bond): "
+        : (curStage === 1 ? "Stage 2 (Arrow movement): " : "Stage 3 (Products formed): ");
+      const fisNote = byId("fis-note");
+      fisNote.className = "callout wide " + (isHom ? "good" : "hl");
+      fisNote.innerHTML =
+        '<p><strong>' + stagePrefix + '</strong>' + m.note + '</p>' +
+        '<p><strong>Expected outcome:</strong> <span class="mono">' + m.prod + '</span> (' + m.enthalpy + ').</p>';
     }
 
     document.querySelectorAll("#fis-mode-btns button").forEach(function (b) {
@@ -463,6 +544,104 @@
       });
     });
     renderFission();
+
+    /* Step 3: Real-Physics Photon Energy & Bond-Cleavage Simulator */
+    const BONDS_12 = [
+      { label: "O–O",  val: 144, desc: "peroxide" },
+      { label: "Br–Br", val: 193, desc: "bromine" },
+      { label: "Cl–Cl", val: 242, desc: "chlorine" },
+      { label: "C–Cl", val: 324, desc: "CFC" },
+      { label: "C–C",  val: 346, desc: "alkane" },
+      { label: "C–H",  val: 414, desc: "alkane" },
+      { label: "C–F",  val: 492, desc: "CFC" }
+    ];
+    const NA_HC_KJ_NM = (6.02e23 * 6.63e-34 * 3.00e8) * 1e6; // = 119737.8 kJ mol^-1 nm
+
+    function renderUvCalc(nm) {
+      const eKj = NA_HC_KJ_NM / nm;
+      const eSingleJ = (6.63e-34 * 3.00e8) / (nm * 1e-9);
+      const region = nm < 280 ? "UVC (Stratosphere)"
+        : (nm < 315 ? "UVB (High-energy UV)"
+        : (nm < 400 ? "UVA (Sunlight UV)"
+        : (nm < 500 ? "Blue-Violet Visible"
+        : (nm < 590 ? "Green-Yellow Visible" : "Orange-Red Visible"))));
+
+      byId("uvcalc-slider").value = nm;
+      byId("uvcalc-out").textContent = nm + " nm";
+      byId("uvcalc-title").textContent = "Wavelength λ = " + nm + " nm (" + region + ")";
+      document.querySelectorAll("#uvcalc-presets button").forEach(function (b) {
+        const act = Number(b.dataset.nm) === nm;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+
+      const cleaved = BONDS_12.filter(function (b) { return eKj >= b.val; });
+      const intact = BONDS_12.filter(function (b) { return eKj < b.val; });
+
+      /* SVG Bar Chart */
+      const maxE = 620;
+      const plotTop = 26, plotBot = 198, plotH = plotBot - plotTop;
+      const yFor = function (v) { return plotBot - Math.min(v, maxE) / maxE * plotH; };
+      const yLine = yFor(eKj);
+      let svg =
+        '<line x1="64" y1="' + plotTop + '" x2="64" y2="' + plotBot + '" stroke="#1b2430" stroke-width="1.8"/>' +
+        '<line x1="64" y1="' + plotBot + '" x2="796" y2="' + plotBot + '" stroke="#1b2430" stroke-width="1.8"/>' +
+        '<text x="20" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430" transform="rotate(-90 20 114)">Bond Enthalpy (kJ mol<tspan baseline-shift="super" font-size="8.5">&minus;1</tspan>)</text>';
+
+      [0, 150, 300, 450, 600].forEach(function (tick) {
+        const ty = yFor(tick);
+        svg += '<line x1="59" y1="' + ty.toFixed(1) + '" x2="796" y2="' + ty.toFixed(1) + '" stroke="#e6eaf0" stroke-width="1"/>';
+        svg += '<text x="54" y="' + (ty + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5a6573">' + tick + '</text>';
+      });
+
+      BONDS_12.forEach(function (b, bi) {
+        const bx = 92 + bi * 100;
+        const by = yFor(b.val);
+        const bh = plotBot - by;
+        const breaks = eKj >= b.val;
+        const fill = breaks ? "#176a3a" : "#cbd5e1";
+        const txtCol = breaks ? "#176a3a" : "#5a6573";
+        svg +=
+          '<rect x="' + bx + '" y="' + by.toFixed(1) + '" width="58" height="' + bh.toFixed(1) + '" rx="5" fill="' + fill + '"/>' +
+          '<text x="' + (bx + 29) + '" y="' + (by - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + txtCol + '">' + b.val + '</text>' +
+          '<text x="' + (bx + 29) + '" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">' + b.label + '</text>' +
+          '<text x="' + (bx + 29) + '" y="232" text-anchor="middle" font-size="10" fill="' + txtCol + '">' + (breaks ? "CLEAVES" : "intact") + '</text>';
+      });
+
+      svg +=
+        '<line x1="64" y1="' + yLine.toFixed(1) + '" x2="796" y2="' + yLine.toFixed(1) + '" stroke="#b42318" stroke-width="2.4" stroke-dasharray="7 4"/>' +
+        '<rect x="614" y="' + Math.max(8, yLine - 24).toFixed(1) + '" width="178" height="20" rx="5" fill="#fdeceb" stroke="#b42318"/>' +
+        '<text x="703" y="' + Math.max(22, yLine - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">Photon: ' + Math.round(eKj) + ' kJ mol<tspan baseline-shift="super" font-size="8">&minus;1</tspan></text>';
+
+      const uvcSvg = byId("uvcalc-svg");
+      uvcSvg.setAttribute("aria-label", "At " + nm + " nm (" + region + "), molar photon energy is " + Math.round(eKj) + " kJ mol^-1, cleaving " + cleaved.length + " of 7 bonds.");
+      uvcSvg.innerHTML = svg;
+
+      byId("uvc-st-lam").textContent = nm + " nm";
+      byId("uvc-st-reg").textContent = region.split(" ")[0];
+      const eEl = byId("uvc-st-e");
+      eEl.innerHTML = Math.round(eKj) + ' kJ mol<sup>&minus;1</sup>';
+      eEl.style.color = cleaved.length >= 2 ? "var(--good)" : "var(--bad)";
+      byId("uvc-st-cnt").textContent = cleaved.length + " / 7 bonds";
+
+      const noteEl = byId("uvcalc-note");
+      const cls = cleaved.length === 0 ? "warn" : (eKj >= 492 ? "trap" : "good");
+      noteEl.className = "callout wide " + cls;
+      const cleavedList = cleaved.length ? cleaved.map(function (b) { return b.label; }).join(", ") : "None (photons too weak)";
+      const intactList = intact.length ? intact.map(function (b) { return b.label; }).join(", ") : "None";
+      const wrongNoNm = (NA_HC_KJ_NM * 1e-9 / nm).toExponential(2);
+      noteEl.innerHTML =
+        '<p><strong>Causal chemistry at ' + nm + ' nm (' + region + '):</strong> Each mole of photons carries <span class="mono">' + Math.round(eKj) + ' kJ mol<sup>&minus;1</sup></span> (<span class="mono">E = N<sub>A</sub>hc / &lambda;</span>). Bonds with lower enthalpy cleave homolytically (<strong>' + cleavedList + '</strong>), whereas stronger bonds stay intact (<strong>' + intactList + '</strong>).</p>' +
+        '<p><strong>Unit-trap check (without converting nm &rarr; m):</strong> Substituting <span class="mono">' + nm + '</span> directly without <span class="mono">&times; 10<sup>&minus;9</sup> m</span> gives <span class="mono">' + wrongNoNm + ' kJ mol<sup>&minus;1</sup></span> (off by 10<sup>9</sup>). Also remember to multiply a single photon (<span class="mono">' + eSingleJ.toExponential(2) + ' J</span>) by <span class="mono">N<sub>A</sub></span> and divide by <span class="mono">1000</span> to get <span class="mono">kJ mol<sup>&minus;1</sup></span>.</p>';
+    }
+
+    byId("uvcalc-slider").addEventListener("input", function (ev) {
+      renderUvCalc(Number(ev.target.value));
+    });
+    document.querySelectorAll("#uvcalc-presets button").forEach(function (b) {
+      b.addEventListener("click", function () { renderUvCalc(Number(b.dataset.nm)); });
+    });
+    renderUvCalc(320);
 
     quickCheck(byId("qc-s2"), [
       {
@@ -510,15 +689,15 @@
         e: "Both are endothermic homolytic bond-breaking processes that form radicals; weaker bonds (such as O&ndash;O peroxides) can split with heat, while stronger halogen bonds require UV light."
       },
       {
-        q: "Using Section 12 bond enthalpies (C&ndash;F = 492, C&ndash;H = 414, C&ndash;C = 346, C&ndash;Cl = 324, Cl&ndash;Cl = 242 kJ mol<sup>&minus;1</sup>), which bond breaks first when methane and chlorine are exposed to UV light?",
+        q: "Using Section 12 bond enthalpies (C&ndash;H = 414, C&ndash;C = 346, C&ndash;Br = 285, Br&ndash;Br = 193 kJ mol<sup>&minus;1</sup>), which bond breaks first when ethane and bromine are exposed to UV light?",
         o: [
-          "The C&ndash;H bond in methane",
-          "The C&ndash;C bond in ethane impurities",
-          "The C&ndash;Cl bond in chloromethane",
-          "The Cl&ndash;Cl bond in chlorine"
+          "The C&ndash;H bond in ethane",
+          "The C&ndash;C bond in ethane",
+          "The C&ndash;Br bond in bromoethane",
+          "The Br&ndash;Br bond in bromine"
         ],
         a: 3,
-        e: "Cl&ndash;Cl has the lowest bond enthalpy (242 kJ mol<sup>&minus;1</sup>), so it requires the least energy and undergoes homolytic fission first as the initiation step."
+        e: "Br&ndash;Br has the lowest bond enthalpy (193 kJ mol<sup>&minus;1</sup>), so it requires the least energy and undergoes homolytic fission first as the initiation step."
       },
       {
         q: "What is the reverse process of homolytic bond fission (S2.2 link)?",

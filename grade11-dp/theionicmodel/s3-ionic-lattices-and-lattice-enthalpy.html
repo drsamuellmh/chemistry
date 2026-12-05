@@ -40,6 +40,12 @@
         <p style="max-width:var(--read)">In solid sodium chloride, each Na<sup>+</sup> ion does not bond to just one Cl<sup>&minus;</sup> partner. Instead, ions arrange into a <strong>giant 3D ionic lattice</strong>: a regular, repeating crystalline structure of alternating cations and anions where electrostatic attractions act equally in all directions. In NaCl, every Na<sup>+</sup> is surrounded by <strong>6</strong> nearest-neighbour Cl<sup>&minus;</sup> ions, and every Cl<sup>&minus;</sup> is surrounded by <strong>6</strong> nearest-neighbour Na<sup>+</sup> ions (<strong>6:6 coordination</strong>: each ion touches 6 nearest-neighbour ions of opposite charge).</p>
 
         <div class="bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">3D Crystal Structure Model · 6:6 Coordination</span>
+              <h3>Giant Sodium Chloride Ionic Lattice</h3>
+            </div>
+          </div>
           <div class="scroll-x">
             <svg id="lattice-svg" viewBox="0 0 860 300" style="width:100%;min-width:640px;display:block" role="img" aria-label="Isometric 3D diagram of a giant sodium chloride ionic lattice showing alternating Na+ and Cl- ions"></svg>
           </div>
@@ -83,7 +89,12 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <h3 style="margin-top:0">Why Cations Shrink and Anions Grow (Booklet &sect;10)</h3>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Booklet &sect;10 Proportional Comparison · Atomic vs Ionic Radii</span>
+              <h3>Why Cations Shrink and Anions Grow</h3>
+            </div>
+          </div>
           <p style="margin-top:6px">Every <strong>cation is smaller</strong> than its parent atom, while every <strong>anion is larger</strong> than its parent atom:</p>
           <div class="scroll-x" style="margin-top:12px">
             <svg viewBox="0 0 860 205" style="width:100%;min-width:640px;display:block" role="img" aria-label="Proportional comparison of atomic and ionic radii: sodium shrinks from 160 pm to 102 pm when losing an outer shell, whereas chlorine grows from 100 pm to 181 pm when gaining an electron">
@@ -134,7 +145,37 @@
         <h2>Interactive Lattice Enthalpy Comparator (Booklet &sect;10 &amp; &sect;16)</h2>
         <p style="max-width:var(--read)">Always apply the two-step IB exam method: <strong>compare ionic charge first</strong>; if the charges are equal, <strong>compare ionic radii</strong> from Data Booklet Section 10.</p>
 
-        <div class="bench">
+        <div class="steps" style="margin-top:16px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <strong>Compare ionic charges first (dominant factor)</strong>
+              <p>Electrostatic attraction scales with the charge product <span class="mono">|q<sub>+</sub> &times; q<sub>&minus;</sub>|</span>. A 2+/2&minus; salt (product = 4) always beats a 2+/1&minus; salt (product = 2) and any 1+/1&minus; salt (product = 1).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <strong>Break ties with Booklet &sect;10 ionic radii</strong>
+              <p>When ionic charges are equal, quote the smaller ionic radius (in pm): smaller ions pack with a shorter interionic distance and stronger electrostatic attraction.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <strong>Link electrostatic strength to &Delta;<i>H</i><sup>&ominus;</sup><sub>latt</sub> and melting point</strong>
+              <p>Stronger attraction means more energy is needed to separate the lattice into gaseous ions, giving a larger positive lattice dissociation enthalpy and a higher melting point.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Experimental Data Lab · Booklet &sect;10 &amp; &sect;16</span>
+              <h3>Lattice Enthalpy Comparator &amp; 4-Salt Ranker</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a comparison below</strong> to inspect ion sizes, charge products, Section 16 lattice enthalpies, and the exact IB Paper 2 explanation. Compare the large jump when charge doubles (<strong>NaCl vs MgO</strong>) with the smaller change when only ionic radius varies (<strong>NaF vs KF</strong>).</div>
           <div class="btn-row" id="lat-btns" role="group" aria-label="Choose a lattice enthalpy comparison">
             <button class="btn active" type="button" data-cmp="nacl_mgo" aria-pressed="true">NaCl vs MgO (Charge + Radius)</button>
@@ -148,7 +189,12 @@
             <svg id="cmp-svg" viewBox="0 0 860 280" style="width:100%;min-width:640px;display:block" role="img" aria-label="Lattice enthalpy bar chart and ion size comparison"></svg>
           </div>
 
-          <div class="readout" id="cmp-readout" aria-live="polite"></div>
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="coulomb-svg" viewBox="0 0 860 250" style="width:100%;min-width:640px;display:block" role="img" aria-label="Real Coulombic scaling plot of Booklet Section 16 experimental lattice enthalpies against charge product divided by interionic distance"></svg>
+          </div>
+
+          <div class="stat-row" id="cmp-stats"></div>
+          <div class="callout wide" id="cmp-explain" aria-live="polite"></div>
         </div>
 
         <details class="reveal" style="margin-top:18px">
@@ -165,6 +211,20 @@
 
         <div class="callout" style="margin-top:18px">
           <strong>Link to Structure 3.1 (Period 3 Metal Chlorides):</strong> Although MgCl<sub>2</sub> has a higher lattice enthalpy than NaCl, melting points across Period 3 chlorides drop from <strong>NaCl (801 &deg;C, ionic)</strong> to <strong>MgCl<sub>2</sub> (714 &deg;C, ionic with partial covalent character)</strong> and collapse at <strong>AlCl<sub>3</sub> (sublimes at 180 &deg;C)</strong>. Because Al<sup>3+</sup> is tiny (54 pm) with a 3+ charge, its very high charge density distorts (polarises) the Cl<sup>&minus;</sup> electron cloud so strongly that solid AlCl<sub>3</sub> shifts to covalent Al<sub>2</sub>Cl<sub>6</sub> dimers on heating.
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters (S2.1.3 · Lattices &amp; Lattice Enthalpy)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Trap 1</span>
+            <p class="m-wrong">&ldquo;Lattice enthalpy values in the IB Data Booklet are negative because forming bonds is exothermic.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Section 16 of the 2025 IB Data Booklet defines lattice enthalpy as <em>endothermic dissociation</em> (<span class="mono">MX(s) &rarr; M<sup>+</sup>(g) + X<sup>&minus;</sup>(g)</span>), so every tabulated value is <strong>positive</strong>. (The reverse formation enthalpy has the same magnitude with a minus sign.)</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap 2</span>
+            <p class="m-wrong">&ldquo;KCl has a stronger ionic bond than NaCl because potassium has a larger atomic mass.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Atomic mass does not control electrostatic attraction. Because K<sup>+</sup> (138 pm) is <em>larger</em> than Na<sup>+</sup> (102 pm), the interionic distance is greater in KCl, so KCl has a <strong>lower</strong> lattice enthalpy (+720 vs +790 kJ mol<sup>&minus;1</sup>).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -292,7 +352,76 @@
 
     const latBtns = Array.prototype.slice.call(document.querySelectorAll("#lat-btns button"));
     const cmpSvg = byId("cmp-svg");
-    const cmpReadout = byId("cmp-readout");
+    const coulombSvg = byId("coulomb-svg");
+    const cmpStats = byId("cmp-stats");
+    const cmpExplain = byId("cmp-explain");
+
+    const COULOMB_SALTS = [
+      { label: "KBr",   q: 1, rc: 138, ra: 196, dh: 691 },
+      { label: "KCl",   q: 1, rc: 138, ra: 181, dh: 720 },
+      { label: "NaBr",  q: 1, rc: 102, ra: 196, dh: 754 },
+      { label: "NaCl",  q: 1, rc: 102, ra: 181, dh: 790 },
+      { label: "KF",    q: 1, rc: 138, ra: 133, dh: 829 },
+      { label: "NaF",   q: 1, rc: 102, ra: 133, dh: 930 },
+      { label: "LiF",   q: 1, rc: 76,  ra: 133, dh: 1049 },
+      { label: "MgCl₂", q: 2, rc: 72,  ra: 181, dh: 2540 },
+      { label: "CaO",   q: 4, rc: 100, ra: 140, dh: 3401 },
+      { label: "MgO",   q: 4, rc: 72,  ra: 140, dh: 3791 }
+    ];
+
+    function drawCoulombPlot(activeLabels) {
+      const x0 = 76, x1 = 824, y0 = 204, y1 = 36;
+      const maxX = 20.5; // |q+q-|/(r+ + r-) * 1000 in pm^-1
+      const maxY = 4000;
+      const sx = function (v) { return x0 + (v / maxX) * (x1 - x0); };
+      const sy = function (v) { return y0 - (v / maxY) * (y0 - y1); };
+
+      let svg = '<rect x="10" y="8" width="840" height="234" rx="12" fill="#ffffff" stroke="#dce2ec" stroke-width="1.5"/>';
+      svg += '<text x="76" y="26" font-size="11.5" font-weight="700" fill="#5a6573">REAL COULOMBIC SCALING MODEL: BOOKLET &sect;16 &Delta;H&deg;latt VS |q+ &times; q&minus;| / (r+ + r&minus;)</text>';
+
+      [0, 1000, 2000, 3000, 4000].forEach(function (yv) {
+        const py = sy(yv);
+        svg += '<line x1="' + x0 + '" y1="' + py + '" x2="' + x1 + '" y2="' + py + '" stroke="#eef2f7" stroke-width="1"/>';
+        svg += '<text x="' + (x0 - 8) + '" y="' + (py + 4) + '" text-anchor="end" font-size="10.5" fill="#5a6573">' + yv + '</text>';
+      });
+      [0, 5, 10, 15, 20].forEach(function (xv) {
+        const px = sx(xv);
+        svg += '<line x1="' + px + '" y1="' + y1 + '" x2="' + px + '" y2="' + y0 + '" stroke="#eef2f7" stroke-width="1"/>';
+        svg += '<text x="' + px + '" y="' + (y0 + 15) + '" text-anchor="middle" font-size="10.5" fill="#5a6573">' + xv + '</text>';
+      });
+      // Axes
+      svg += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#5a6573" stroke-width="1.5"/>';
+      svg += '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + x0 + '" y2="' + y0 + '" stroke="#5a6573" stroke-width="1.5"/>';
+      // Linear Coulombic trend line (ΔH ≈ 200 * (|q+q-|/d)*1000)
+      svg += '<line x1="' + sx(2.5) + '" y1="' + sy(520) + '" x2="' + sx(19.4) + '" y2="' + sy(3900) + '" stroke="#9aa6b5" stroke-width="1.6" stroke-dasharray="6 4"/>';
+      svg += '<text x="' + ((x0 + x1) / 2) + '" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#374252">Coulombic factor |q+ &times; q&minus;| / (r+ + r&minus;) &nbsp;(&times; 10\u207b\u00b3 pm\u207b\u00b9, from Booklet &sect;10)</text>';
+      svg += '<text x="24" y="' + ((y0 + y1) / 2) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#374252" transform="rotate(-90 24 ' + ((y0 + y1) / 2) + ')">&Delta;H&deg;latt (kJ mol\u207b\u00b9)</text>';
+
+      COULOMB_SALTS.forEach(function (s) {
+        const cf = (s.q / (s.rc + s.ra)) * 1000;
+        const px = sx(cf);
+        const py = sy(s.dh);
+        const isAct = activeLabels.indexOf(s.label) >= 0;
+        const r = isAct ? 7 : 4.5;
+        const fill = isAct ? "#b33a2b" : "#9aa6b5";
+        svg += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.6"/>';
+        if (isAct || s.label === "LiF" || s.label === "MgO" || s.label === "MgCl₂" || s.label === "KBr") {
+          const dy = (s.label === "NaCl" || s.label === "KCl" || s.label === "CaO") ? 18 : -11;
+          const dx = (s.label === "MgO") ? -14 : 0;
+          svg += '<text x="' + (px + dx).toFixed(1) + '" y="' + (py + dy).toFixed(1) + '" text-anchor="middle" font-size="' + (isAct ? 12 : 10.5) + '" font-weight="' + (isAct ? 700 : 600) + '" fill="' + (isAct ? "#9a2c1f" : "#5a6573") + '">' + s.label + '</text>';
+        }
+      });
+
+      coulombSvg.innerHTML = svg;
+    }
+
+    const CMP_FACTOR = {
+      nacl_mgo: "Charge (4&times;) + radius",
+      nacl_mgcl2: "Cation charge (2+ vs 1+)",
+      naf_kf: "Cation radius (102 vs 138 pm)",
+      nacl_nabr: "Anion radius (181 vs 196 pm)",
+      rank4: "Charge first, then radius"
+    };
 
     function renderCmp(key) {
       const d = CMP_DATA[key];
@@ -323,7 +452,17 @@
 
       cmpSvg.innerHTML = svg;
       cmpSvg.setAttribute("aria-label", "Lattice enthalpy comparison: " + d.verdict);
-      cmpReadout.innerHTML = '<strong>' + d.verdict + '</strong><p style="margin:8px 0 0">' + d.explain + '</p>';
+      drawCoulombPlot(d.items.map(function (it) { return it.label; }));
+      const lowIt = d.items[0];
+      const highIt = d.items[d.items.length - 1];
+      cmpStats.innerHTML =
+        '<div class="stat"><div class="k">Deciding factor</div><div class="v">' + CMP_FACTOR[key] + '</div></div>' +
+        '<div class="stat"><div class="k">Lowest &Delta;H&deg;latt</div><div class="v">' + lowIt.label + ': +' + lowIt.val + '</div></div>' +
+        '<div class="stat"><div class="k">Highest &Delta;H&deg;latt</div><div class="v" style="color:var(--blue)">' + highIt.label + ': +' + highIt.val + '</div></div>';
+      cmpExplain.className = "callout wide " + (key === "nacl_mgo" || key === "rank4" ? "warn" : "");
+      cmpExplain.innerHTML =
+        '<div class="callout-title">' + d.verdict + '</div>' +
+        '<p>' + d.explain + '</p>';
     }
 
     latBtns.forEach(function (b) { b.addEventListener("click", function () { renderCmp(b.dataset.cmp); }); });
@@ -357,9 +496,9 @@
       },
       {
         q: "Which of the following is the correct order of <em>increasing</em> lattice enthalpy (lowest to highest)?",
-        o: ["MgO &lt; CaO &lt; NaCl &lt; KCl", "NaCl &lt; KCl &lt; MgO &lt; CaO", "KCl &lt; NaCl &lt; CaO &lt; MgO", "KCl &lt; CaO &lt; NaCl &lt; MgO"],
+        o: ["CaO &lt; NaF &lt; NaBr &lt; KBr", "NaBr &lt; KBr &lt; NaF &lt; CaO", "KBr &lt; NaBr &lt; NaF &lt; CaO", "KBr &lt; NaF &lt; NaBr &lt; CaO"],
         a: 2,
-        e: "1+/1&minus; salts (KCl &lt; NaCl) sit below 2+/2&minus; oxides (CaO &lt; MgO), with the smaller cation giving the higher lattice enthalpy in each pair."
+        e: "Among the 1+/1&minus; halides, shrinking the cation (K<sup>+</sup> 138 pm &rarr; Na<sup>+</sup> 102 pm) and then the anion (Br<sup>&minus;</sup> 196 pm &rarr; F<sup>&minus;</sup> 133 pm) raises &Delta;<i>H</i><sup>&ominus;</sup><sub>latt</sub>: KBr (+691) &lt; NaBr (+754) &lt; NaF (+930 kJ mol<sup>&minus;1</sup>). CaO (2+/2&minus;) is far higher (+3401 kJ mol<sup>&minus;1</sup>)."
       },
       {
         q: "Why is lattice dissociation enthalpy always a positive (endothermic) value?",

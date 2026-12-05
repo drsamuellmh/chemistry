@@ -135,6 +135,36 @@
             </ul>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">3-Step Protocol: Deducing Any First-Row Transition-Metal Ion Configuration</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div><h4>Write the neutral atom configuration first</h4><p>Check for the two Aufbau exceptions: <strong>Cr</strong> is <code>[Ar] 3d<sup>5</sup> 4s<sup>1</sup></code> and <strong>Cu</strong> is <code>[Ar] 3d<sup>10</sup> 4s<sup>1</sup></code>.</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div><h4>Empty the 4s sublevel completely before touching 3d</h4><p>Once 3d is occupied, electron&ndash;electron repulsion pushes 4s slightly higher in energy than 3d, so 4s electrons are always lost first.</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div><h4>Remove any remaining electrons from 3d &amp; count unpaired spins</h4><p>Place the remaining 3d electrons singly across the five 3d boxes first (Hund's rule) to deduce unpaired electron count and magnetism.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Because 3d fills after 4s, Fe<sup>2+</sup> must be [Ar] 3d<sup>4</sup> 4s<sup>2</sup>."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> 4s electrons are <strong>always</strong> removed first when forming cations, so Fe<sup>2+</sup> is <code>[Ar] 3d<sup>6</sup></code> (zero 4s electrons).</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Mn(+7) and Cr(+6) exist as bare colourless Mn<sup>7+</sup> and Cr<sup>6+</sup> ions in solution."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> High oxidation states have extreme charge density and form covalent oxyanions (purple <code>MnO<sub>4</sub><sup>&minus;</sup></code>, orange <code>Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup></code>) that act as strong oxidising agents.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -143,21 +173,29 @@
         <p class="sec-label hl">Step 3 · Interactive Workbenches</p>
         <h2>Successive IE Comparator &amp; Transition Ion Configuration Builder</h2>
 
-        <div class="bench">
+        <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>Lab A · Successive Ionisation Energies: Ca vs Ti vs V</h3>
+            <div>
+              <span class="bench-kicker">Lab A · Successive Ionisation Energies (Ca vs Ti vs V)</span>
+              <h3>Why transition metals show gradual IE rises while Ca hits a 3p core wall</h3>
+            </div>
             <span class="badge hl">Spot the core jump</span>
           </div>
           <div class="svg-stage">
             <svg id="sie-svg" viewBox="0 0 840 270" role="img" aria-label="Comparison of successive ionisation energies for Ca, Ti, and V showing the abrupt core jump in Ca" style="width:100%;max-width:840px;height:auto;display:block;margin:0 auto"></svg>
           </div>
-          <p class="muted" style="font-size:14px;margin-top:8px">Reading tip: a sudden steep upward jump marks the point where all outer valence electrons are gone and ionisation breaks into the tightly held inner 3p noble-gas core.</p>
+          <div class="callout wide hl">
+            <strong>Causal summary:</strong> In Ca (<code>[Ar] 4s<sup>2</sup></code>), IE<sub>3</sub> leaps 4.3&times; (1145 &rarr; 4912 kJ mol<sup>&minus;1</sup>) when breaking into the inner 3p shell, locking Ca at +2. In Ti and V, 4s and 3d electrons have similar energies so successive IEs rise gradually, enabling multiple stable oxidation states.
+          </div>
         </div>
 
-        <div class="bench" style="margin-top:22px">
+        <div class="bench hl-bench" style="margin-top:22px">
           <div class="bench-head">
-            <h3>Lab B · First-Row Transition Ion Configuration Workbench</h3>
-            <span class="badge hl">Sc to Zn · 4s removed first</span>
+            <div>
+              <span class="bench-kicker">Lab B · First-Row Transition Ion Configuration Workbench</span>
+              <h3>Select any element (Sc to Zn) and oxidation state to see 4s-first removal</h3>
+            </div>
+            <span class="badge hl">4s removed first</span>
           </div>
           <div class="ctrl-row" style="margin-bottom:14px">
             <label for="tm-el"><strong>Element (Z = 21&ndash;30):</strong></label>
@@ -166,18 +204,18 @@
             <select id="tm-os"></select>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Neutral Atom</span><span class="ro-v" id="tm-atom">[Ar] 3d⁶ 4s²</span></div>
-            <div class="ro-card"><span class="ro-k">Ion Configuration</span><span class="ro-v" id="tm-ion">[Ar] 3d⁶</span></div>
-            <div class="ro-card"><span class="ro-k">Unpaired 3d Electrons</span><span class="ro-v" id="tm-unp">4 unpaired</span></div>
-            <div class="ro-card"><span class="ro-k">Colour Prediction</span><span class="ro-v" id="tm-col">Coloured (incomplete 3d)</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Neutral Atom</div><div class="v" id="tm-atom">[Ar] 3d⁶ 4s²</div></div>
+            <div class="stat"><div class="k">Ion Config</div><div class="v" id="tm-ion">[Ar] 3d⁶</div></div>
+            <div class="stat"><div class="k">Unpaired 3d e⁻</div><div class="v" id="tm-unp">4 unpaired</div></div>
+            <div class="stat"><div class="k">d-Sublevel</div><div class="v" id="tm-col">Incomplete (3d⁶)</div></div>
           </div>
 
           <div style="margin-top:12px">
             <p class="muted" style="font-size:14.5px;margin-bottom:4px"><strong>3d and 4s orbital diagram after ionisation</strong> (dashed empty 4s box shows 4s electrons removed first):</p>
             <div class="orb-row" id="tm-orbs" role="img" aria-label="3d and 4s orbital diagram after ionisation"></div>
           </div>
-          <div id="tm-note" class="callout hl-note" style="margin-top:12px" aria-live="polite"></div>
+          <div id="tm-note" class="callout wide hl" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -314,16 +352,21 @@
 
       byId("tm-atom").textContent = atomStr;
       byId("tm-ion").textContent = ionStr;
-      byId("tm-unp").textContent = unpaired + " unpaired 3d e⁻";
+      byId("tm-unp").textContent = unpaired + " unpaired";
       const oxyKey = t.s + "_" + charge;
+      let colourExplain = "";
       if (charge === 0) {
-        byId("tm-col").textContent = "N/A (neutral metal; colour rule applies to ions/complexes)";
+        byId("tm-col").textContent = "Neutral metal";
+        colourExplain = "Neutral metal atom: the d–d complex colour rule applies to aqueous ions and complexes rather than bulk metallic solids.";
       } else if (OXY[oxyKey]) {
-        byId("tm-col").textContent = "3d⁰ in " + OXY[oxyKey] + " (coloured by charge transfer, not d-splitting)";
+        byId("tm-col").textContent = "3d⁰ oxyanion";
+        colourExplain = "Exists as the covalent oxyanion " + OXY[oxyKey] + " (not a bare cation); it has 3d⁰ (no d-electrons for d–d transitions) and is coloured by ligand-to-metal charge transfer.";
       } else if (left3d > 0 && left3d < 10) {
-        byId("tm-col").textContent = "Coloured aqueous complex (incomplete 3d" + supNum(left3d) + ")";
+        byId("tm-col").textContent = "Incomplete (3d" + supNum(left3d) + ")";
+        colourExplain = "Incomplete 3d" + supNum(left3d) + " sublevel allows visible d–d electron promotion when split by ligands, forming coloured aqueous complexes.";
       } else {
-        byId("tm-col").textContent = "Colourless aqueous ion (3d" + supNum(left3d) + "; empty or full d-sublevel)";
+        byId("tm-col").textContent = "Colourless (3d" + supNum(left3d) + ")";
+        colourExplain = "Empty (3d⁰) or full (3d¹⁰) d-sublevel cannot undergo visible d–d electron promotion, so its aqueous complexes are colourless.";
       }
 
       // Render orbital boxes
@@ -355,7 +398,9 @@
       const stepTxt = charge === 0
         ? "Neutral " + t.n + " atom (" + atomStr + ")."
         : "To form " + t.s + (charge === 1 ? "⁺" : (charge + "⁺")) + ", remove " + rem4s + " electron(s) from 4s first" + (rem3d > 0 ? ", then remove " + rem3d + " electron(s) from 3d" : " (no 3d electrons removed)") + ".";
-      byId("tm-note").innerHTML = "<strong>Step-by-step removal:</strong> " + escHtml(stepTxt);
+      const tmNote = byId("tm-note");
+      tmNote.className = charge === 0 ? "callout wide" : (OXY[oxyKey] ? "callout wide warn" : (left3d > 0 && left3d < 10 ? "callout wide hl" : "callout wide"));
+      tmNote.innerHTML = "<strong>Step-by-step removal:</strong> " + escHtml(stepTxt) + "<br><strong>Complex colour status:</strong> " + escHtml(colourExplain);
     }
 
     elSel.addEventListener("change", populateStates);

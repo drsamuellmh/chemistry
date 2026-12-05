@@ -174,8 +174,40 @@
           </div>
         </div>
 
-        <div class="callout" style="margin-top:18px">
+        <div class="callout wide" style="margin-top:18px">
           <strong>Paper 2 Twist &middot; Three Isotopes with One Known Abundance:</strong> If an element has 3 isotopes and one abundance is given (say 10.0%), the remaining two isotopes must sum to <strong>90.0%</strong> (not 100%). Call the two unknowns <i>x</i>% and <strong>(90.0 &minus; <i>x</i>)%</strong>, substitute into the same <i>A</i><sub>r</sub> formula, and solve for <i>x</i>.
+        </div>
+
+        <h3 style="margin-top:26px">4-Step Reverse Abundance Algebra Protocol</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Assign <i>x</i> and (1 &minus; <i>x</i>) to the two isotopes</h4>
+              <p>Because the fractional abundances of two naturally occurring isotopes must total 1, calling the lighter isotope <i>x</i> automatically fixes the heavier isotope as <span class="mono">1 &minus; <i>x</i></span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Substitute into the weighted-average equation</h4>
+              <p>Write <span class="mono"><i>m</i><sub>1</sub><i>x</i> + <i>m</i><sub>2</sub>(1 &minus; <i>x</i>) = <i>A</i><sub>r</sub></span> using the element's <i>A</i><sub>r</sub> from the question or Data Booklet &sect;7.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Expand, collect like terms, and multiply by 100</h4>
+              <p>Solve for the decimal <i>x</i>, multiply by 100 to get the lighter isotope's percentage, and subtract from 100% for the heavier isotope.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Sanity-check against the simple midpoint</h4>
+              <p>If <i>A</i><sub>r</sub> sits closer to <i>m</i><sub>1</sub> than <i>m</i><sub>2</sub>, your percentage for <i>m</i><sub>1</sub> <strong>must</strong> exceed 50%. If not, you swapped <i>x</i> and <span class="mono">1 &minus; <i>x</i></span>.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -223,7 +255,29 @@
             <svg id="beam-svg" viewBox="0 0 700 185" style="width:100%;min-width:540px;display:block" role="img" aria-label="Interactive weighted average balance beam showing relative atomic mass fulcrum"></svg>
           </div>
 
-          <div class="eq-block" id="ar-working" aria-live="polite" style="margin-top:12px"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Lighter Isotope</div><div class="v" id="st-ar-1" style="color:var(--blue)">Cl-35: 77.5%</div></div>
+            <div class="stat"><div class="k">Heavier Isotope</div><div class="v" id="st-ar-2" style="color:var(--purple)">Cl-37: 22.5%</div></div>
+            <div class="stat"><div class="k">Simple Midpoint</div><div class="v" id="st-ar-mid">36.00</div></div>
+            <div class="stat"><div class="k">Weighted Aᵣ (unitless)</div><div class="v" id="st-ar-val" style="color:var(--bad)">35.45</div></div>
+          </div>
+
+          <div class="callout wide" id="ar-working" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide amber" id="ar-trap" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <h3 style="margin-top:28px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:14px">
+          <div class="myth">
+            <span class="badge trap">Myth 1</span>
+            <p><strong>&ldquo;Relative atomic mass has units of g mol<sup>&minus;1</sup> and equals the simple average of isotope masses.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> <i>A</i><sub>r</sub> is a <strong>dimensionless ratio</strong> (no units; molar mass <i>M</i> has units of g mol<sup>&minus;1</sup>), and it is a <strong>weighted</strong> average by natural abundance, never a simple average unless abundances are exactly equal.</p>
+          </div>
+          <div class="myth">
+            <span class="badge trap">Myth 2</span>
+            <p><strong>&ldquo;Writing &lsquo;compared to carbon&rsquo; is enough for the <i>A</i><sub>r</sub> definition.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Markschemes require the exact reference standard: <strong><sup>1</sup>/<sub>12</sub> (one twelfth) of the mass of an atom of carbon-12</strong> (<sup>12</sup>C). Omitting &ldquo;1/12&rdquo; or &ldquo;carbon-12&rdquo; drops the mark.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -270,7 +324,7 @@
     const beamSvg = byId("beam-svg");
     const arWorking = byId("ar-working");
 
-    function renderBeam() {
+    function renderBeam(mode) {
       const p1 = Number(arSlider.value);
       const p2 = Number((100 - p1).toFixed(1));
       const m1 = curAr.m1, m2 = curAr.m2;
@@ -284,6 +338,11 @@
       revInput.value = ar.toFixed(2);
       revInput.min = m1;
       revInput.max = m2;
+
+      byId("st-ar-1").textContent = curAr.sym + "-" + m1 + ": " + p1.toFixed(1) + "%";
+      byId("st-ar-2").textContent = curAr.sym + "-" + m2 + ": " + p2.toFixed(1) + "%";
+      byId("st-ar-mid").textContent = mid.toFixed(2);
+      byId("st-ar-val").textContent = ar.toFixed(2);
 
       /* Map mass [m1, m2] to x [140, 560] */
       const x1 = 140, x2 = 560;
@@ -307,16 +366,37 @@
       s += '<text x="' + fx.toFixed(1) + '" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#c0392b">A&#x1D63; = ' + ar.toFixed(2) + '</text>';
       beamSvg.innerHTML = s;
 
-      arWorking.innerHTML =
-        "<strong>Forward calculation:</strong> <i>A</i><sub>r</sub> = [(" + p1.toFixed(1) + " &times; " + m1 + ") + (" + p2.toFixed(1) + " &times; " + m2 + ")] / 100 = " +
-        (p1 * m1 + p2 * m2).toFixed(1) + " / 100 = <strong>" + ar.toFixed(2) + "</strong> (no units)<br>" +
-        "<strong>Reverse check:</strong> " + m1 + "<i>x</i> + " + m2 + "(1 &minus; <i>x</i>) = " + ar.toFixed(2) + " &rArr; <i>x</i> = " + (p1 / 100).toFixed(3) + " (" + p1.toFixed(1) + "% <sup>" + m1 + "</sup>" + curAr.sym + ", " + p2.toFixed(1) + "% <sup>" + m2 + "</sup>" + curAr.sym + ")<br>" +
-        '<span class="muted" style="font-size:14.5px">' + curAr.note + "</span>";
+      const pullTxt = Math.abs(p1 - 50) < 0.05
+        ? "Because both isotopes are equally abundant (50.0% each), <i>A</i><sub>r</sub> sits directly on the simple midpoint (" + mid.toFixed(2) + ")."
+        : (p1 > 50
+            ? "Because the lighter isotope <sup>" + m1 + "</sup>" + curAr.sym + " is more abundant (" + p1.toFixed(1) + "%), the fulcrum is pulled left of the midpoint (" + mid.toFixed(2) + ") toward " + m1 + "."
+            : "Because the heavier isotope <sup>" + m2 + "</sup>" + curAr.sym + " is more abundant (" + p2.toFixed(1) + "%), the fulcrum is pulled right of the midpoint (" + mid.toFixed(2) + ") toward " + m2 + ".");
+
+      const trapBox = byId("ar-trap");
+      if (mode === "reverse") {
+        arWorking.className = "callout wide purple";
+        arWorking.innerHTML =
+          "<strong>Reverse Algebra Solution:</strong> " + m1 + "<i>x</i> + " + m2 + "(1 &minus; <i>x</i>) = " + ar.toFixed(2) +
+          " &rArr; " + m2 + " &minus; " + (m2 - m1) + "<i>x</i> = " + ar.toFixed(2) +
+          " &rArr; <i>x</i> = <strong>" + (p1 / 100).toFixed(3) + "</strong> (" + p1.toFixed(1) + "% <sup>" + m1 + "</sup>" + curAr.sym + " and " + p2.toFixed(1) + "% <sup>" + m2 + "</sup>" + curAr.sym + "). " + pullTxt;
+        const swappedAr = (p2 * m1 + p1 * m2) / 100;
+        trapBox.innerHTML =
+          "<strong>Common Exam Mistake Check (Swapping <i>x</i> and 1 &minus; <i>x</i>):</strong> If you accidentally assigned " + p2.toFixed(1) + "% to <sup>" + m1 + "</sup>" + curAr.sym + " and " + p1.toFixed(1) + "% to <sup>" + m2 + "</sup>" + curAr.sym + ", recomputing gives <strong>" + swappedAr.toFixed(2) + "</strong> instead of " + ar.toFixed(2) + ". Always check which side of the midpoint (" + mid.toFixed(2) + ") your target <i>A</i><sub>r</sub> sits on!";
+      } else {
+        arWorking.className = "callout wide";
+        arWorking.innerHTML =
+          "<strong>Forward Weighted-Average Calculation:</strong> <i>A</i><sub>r</sub> = [(" + p1.toFixed(1) + " &times; " + m1 + ") + (" + p2.toFixed(1) + " &times; " + m2 + ")] / 100 = " +
+          (p1 * m1 + p2 * m2).toFixed(1) + " / 100 = <strong>" + ar.toFixed(2) + "</strong> (unitless). " + pullTxt +
+          "<br><span class=\"muted\" style=\"font-size:15px\">" + curAr.note + "</span>";
+        const wrongNoDiv = (p1 * m1 + p2 * m2).toFixed(1);
+        trapBox.innerHTML =
+          "<strong>Common Exam Mistake Check:</strong> Taking an unweighted simple average gives <strong>" + mid.toFixed(2) + "</strong> (wrong by " + Math.abs(ar - mid).toFixed(2) + "); forgetting to divide percentages by 100 gives <strong>" + wrongNoDiv + "</strong> (100&times; too large). Always verify <i>A</i><sub>r</sub> lies strictly between " + m1 + " and " + m2 + ".";
+      }
     }
 
     arSlider.addEventListener("input", function () {
       revMsg.textContent = "";
-      renderBeam();
+      renderBeam("forward");
     });
 
     revBtn.addEventListener("click", function () {
@@ -329,7 +409,7 @@
       const x = (m2 - target) / (m2 - m1);
       arSlider.value = (x * 100).toFixed(1);
       revMsg.textContent = "Solved: " + (x * 100).toFixed(1) + "% / " + ((1 - x) * 100).toFixed(1) + "%";
-      renderBeam();
+      renderBeam("reverse");
     });
 
     document.querySelectorAll("#ar-presets .btn").forEach(function (b) {
@@ -343,10 +423,10 @@
         curAr = AR_PRESETS[b.dataset.ar];
         arSlider.value = curAr.p1;
         revMsg.textContent = "";
-        renderBeam();
+        renderBeam("forward");
       });
     });
-    renderBeam();
+    renderBeam("forward");
 
     /* Quick Check (8 Qs, non-cyclic answer keys: 1, 3, 0, 2, 3, 1, 0, 2) */
     quickCheck(byId("qc-s3"), [

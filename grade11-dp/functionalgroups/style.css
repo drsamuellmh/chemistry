@@ -470,6 +470,8 @@ section.block > .wrap {
 }
 .callout > p + p { margin-top: 8px; }
 .callout p, .callout li { max-width: 74ch; }
+.callout.wide { width: 100%; max-width: none; }
+.callout.wide p, .callout.wide li { max-width: none; }
 .callout.hl { background: var(--purple-soft); border-left-color: var(--purple); }
 .callout.warn { background: var(--amber-soft); border-left-color: #c98a00; }
 .callout.trap { background: var(--bad-soft); border-left-color: var(--bad); }
@@ -1031,7 +1033,7 @@ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, 
   .qc-opt { border: 1px solid #999 !important; background: #fff !important; padding: 6px 10px !important; }
   .hero { padding-block: 10px 14px; border-bottom: 1.5px solid #000; }
   section.block { padding-block: 16px; border-bottom: 1px solid #ccc; }
-  .card, .callout, .step, .qc-q, .myth, .kv, .formula, .formula-box, .lesson-card, .readout, .ro-grid > div { break-inside: avoid; border: 1px solid #888; box-shadow: none !important; background: #fff !important; }
+  .card, .callout, .step, .qc-q, .myth, .kv, .formula, .formula-box, .lesson-card, .readout, .stat, .ro-grid > div { break-inside: avoid; border: 1px solid #888; box-shadow: none !important; background: #fff !important; }
   .bench, .qc { border: 1px solid #888; box-shadow: none !important; background: #fff !important; }
   table.data thead th, .table-wrap thead th, table thead th { background: #e8ecf2 !important; color: #000 !important; border-bottom: 1.5px solid #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   details, details.reveal { display: block !important; border: 1px solid #888; box-shadow: none !important; }

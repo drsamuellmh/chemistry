@@ -91,14 +91,14 @@
               <text x="215" y="156" text-anchor="middle" font-size="11.5" fill="#5a6573">Solid line = strong covalent O−H · Dashed line = H-bond to lone pair on O</text>
             </svg>
           </div>
-          <div class="card">
-            <h3>3-Step Checklist: Deducing IMFs for Any Molecule</h3>
-            <ol class="clean">
-              <li><strong>London dispersion (LDF):</strong> Always present in <em>every</em> covalent substance.</li>
-              <li><strong>Is the molecule polar (net dipole &ne; 0)?</strong> If yes, add <strong>dipole&ndash;dipole</strong> forces.</li>
-              <li><strong>Does it have H bonded directly to N, O, or F?</strong> If yes, add <strong>hydrogen bonding</strong> (strongest IMF for comparable molar mass).</li>
-            </ol>
-            <p class="muted" style="margin-top:8px"><strong>Real gases link (S1.5):</strong> Stronger IMFs (e.g. NH<sub>3</sub> vs He) cause larger deviations from ideal gas behaviour at low <i>T</i> and high <i>P</i>.</p>
+          <div>
+            <h3 style="margin-top:0">3-Step Checklist: Deducing IMFs for Any Molecule</h3>
+            <div class="steps" style="margin-top:10px">
+              <div class="step"><div class="sn">1</div><div><h4>London dispersion (LDF)</h4><p>Always present in <em>every</em> covalent substance; scales with electron count (<i>M</i><sub>r</sub>) and surface area.</p></div></div>
+              <div class="step"><div class="sn">2</div><div><h4>Test molecular polarity</h4><p>If net dipole &ne; 0 (from S3 symmetry check), add <strong>dipole&ndash;dipole</strong> forces.</p></div></div>
+              <div class="step"><div class="sn">3</div><div><h4>Check for N&minus;H, O&minus;H, or F&minus;H</h4><p>If H is covalently bonded directly to N, O, or F, add <strong>hydrogen bonding</strong> (strongest IMF for comparable molar mass).</p></div></div>
+            </div>
+            <p class="muted" style="margin-top:10px"><strong>Real gases link (S1.5):</strong> Stronger IMFs (e.g. NH<sub>3</sub> vs He) cause larger deviations from ideal gas behaviour at low <i>T</i> and high <i>P</i>.</p>
           </div>
         </div>
       </div>
@@ -111,6 +111,12 @@
         <p>Remember: boiling a molecular liquid breaks <strong>intermolecular forces</strong>, NOT covalent bonds. Stronger IMFs require more thermal energy to overcome, giving a higher boiling point.</p>
 
         <div class="bench" id="bp-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Boiling Point &amp; IMF Comparator &middot; Structure 2.2.8 &ndash; 2.2.9</span>
+              <h3>Compare hydrogen bonding, molar mass, and chain branching on boiling points</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Switch datasets</strong> to see how hydrogen bonding causes the Period 2 hydride anomaly, how IMFs control comparable-mass isomers, and how molar mass / branching control London dispersion forces.</div>
           <div class="btn-row" id="bp-btns" role="group" aria-label="Select boiling point dataset">
             <button class="btn active" type="button" data-ds="mass">Comparable Molar Mass (~45 g mol⁻¹)</button>
@@ -121,7 +127,8 @@
           <div class="scroll-x" style="margin-top:16px">
             <svg id="bp-svg" viewBox="0 0 740 265" style="width:100%;min-width:560px;display:block" role="img" aria-label="Boiling point comparison bar chart"></svg>
           </div>
-          <div class="callout" id="bp-note" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row" id="bp-stats"></div>
+          <div class="callout wide" id="bp-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -180,7 +187,12 @@
         </div>
 
         <div class="bench" style="margin-top:18px">
-          <h3 style="margin-top:0">How to Set Up &amp; Run Paper Chromatography or TLC (Tool 1)</h3>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Tool 1 Practical Method &middot; Paper Chromatography &amp; TLC</span>
+              <h3>How to Set Up &amp; Run a Chromatogram Cleanly</h3>
+            </div>
+          </div>
           <div class="grid-2" style="margin-top:12px;align-items:center">
             <div class="svg-stage">
               <svg viewBox="0 0 460 270" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Labelled paper chromatography and TLC beaker setup">
@@ -275,18 +287,65 @@
         </div>
 
         <div class="bench" id="tlc-bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive TLC Retardation Factor Lab &middot; Structure 2.2.10</span>
+              <h3>Adjust mobile-phase polarity on polar silica and measure live <i>R</i><sub>f</sub> values</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Try the interactive TLC lab:</strong> adjust the mobile phase polarity below to see how polar dye A (stronger H-bonding to polar silica) and nonpolar dye B respond, and verify their live <i>R</i><sub>f</sub> values.</div>
           <div class="slider-row">
             <label for="solv-slider">Mobile phase polarity</label>
             <input id="solv-slider" type="range" min="0" max="100" step="5" value="50">
             <output id="solv-label" class="val" for="solv-slider">50% polar</output>
           </div>
+          <div class="btn-row no-print" style="margin-top:10px">
+            <button class="btn primary" type="button" id="tlc-run-btn">&#9654; Animate Capillary Elution</button>
+          </div>
 
-          <div class="grid-2" style="margin-top:16px;align-items:center">
-            <div class="svg-stage">
-              <svg id="tlc-svg" viewBox="0 0 420 280" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Interactive TLC plate diagram"></svg>
+          <div class="svg-stage" style="margin-top:14px">
+            <canvas id="tlc-canvas" width="460" height="280" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto" role="img" aria-label="Interactive animated TLC elution plate"></canvas>
+          </div>
+          <div class="stat-row" id="tlc-stats"></div>
+          <div class="callout wide" id="tlc-explain" aria-live="polite"></div>
+
+          <div class="grid-2 no-print" style="margin-top:18px">
+            <div class="card">
+              <label for="rf-spot" style="font-weight:700;display:block;margin-bottom:4px">Distance moved by spot (from pencil line)</label>
+              <div style="display:flex;gap:6px">
+                <input id="rf-spot" type="number" step="any" min="0" value="28" style="flex:1;min-width:0">
+                <select id="rf-spot-u" aria-label="Spot distance unit">
+                  <option value="mm" selected>mm</option>
+                  <option value="cm">cm</option>
+                </select>
+              </div>
             </div>
-            <div class="readout" id="tlc-readout" aria-live="polite"></div>
+            <div class="card">
+              <label for="rf-front" style="font-weight:700;display:block;margin-bottom:4px">Distance moved by solvent front</label>
+              <div style="display:flex;gap:6px">
+                <input id="rf-front" type="number" step="any" min="0.1" value="8.0" style="flex:1;min-width:0">
+                <select id="rf-front-u" aria-label="Solvent front distance unit">
+                  <option value="cm" selected>cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="stat-row" id="rf-calc-stats"></div>
+          <div class="callout wide" id="rf-calc-note" aria-live="polite"></div>
+          <div class="callout warn wide" id="rf-calc-trap" aria-live="polite" style="display:none"></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 1</span>
+            <p class="m-wrong">&ldquo;Boiling water breaks the O&minus;H covalent bonds inside H<sub>2</sub>O molecules.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Boiling is a physical change that overcomes <strong>intermolecular hydrogen bonds</strong> between separate H<sub>2</sub>O molecules; the strong intramolecular O&minus;H covalent bonds remain completely intact in steam.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 2</span>
+            <p class="m-wrong">&ldquo;A higher <i>R</i><sub>f</sub> value on a silica TLC plate means a more polar compound.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Silica (SiO<sub>2</sub>) is a <strong>polar stationary phase</strong>. More polar compounds form stronger H-bonds/dipole attractions to the silica and stay lower (<strong>lower <i>R</i><sub>f</sub></strong>), whereas less polar compounds travel further with a nonpolar/medium solvent (<strong>higher <i>R</i><sub>f</sub></strong>).</p>
           </div>
         </div>
 
@@ -350,6 +409,7 @@
     };
 
     const bpSvg = byId("bp-svg");
+    const bpStats = byId("bp-stats");
     const bpNote = byId("bp-note");
     const bpBtns = document.querySelectorAll("#bp-btns .btn");
 
@@ -360,7 +420,10 @@
       const zeroX = baseX + Math.round(((0 - d.min) / (d.max - d.min)) * maxW);
       let html = '<line x1="' + zeroX + '" y1="24" x2="' + zeroX + '" y2="236" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="4 3"/>' +
                  '<text x="' + zeroX + '" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#5a6573">0 °C</text>';
+      let hi = d.items[0], lo = d.items[0];
       d.items.forEach(function (it, i) {
+        if (it.bp > hi.bp) hi = it;
+        if (it.bp < lo.bp) lo = it;
         const y = 38 + i * 50;
         const valX = baseX + Math.round(((it.bp - d.min) / (d.max - d.min)) * maxW);
         const rx = Math.min(zeroX, valX);
@@ -374,60 +437,158 @@
           '<text x="' + txtX + '" y="' + (y + 22) + '" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="#1b2430">' + (it.bp > 0 ? "+" : "") + it.bp + ' °C</text>';
       });
       bpSvg.innerHTML = html;
-      bpNote.innerHTML = d.note;
+      bpStats.innerHTML =
+        '<div class="stat"><div class="k">Highest Boiling Point</div><div class="v" style="color:var(--purple)">' + hi.name + ' (' + (hi.bp > 0 ? '+' : '') + hi.bp + ' &deg;C)</div></div>' +
+        '<div class="stat"><div class="k">Lowest Boiling Point</div><div class="v">' + lo.name + ' (' + (lo.bp > 0 ? '+' : '') + lo.bp + ' &deg;C)</div></div>' +
+        '<div class="stat"><div class="k">Total Spread (&Delta;BP)</div><div class="v">' + (hi.bp - lo.bp) + ' &deg;C</div></div>';
+      bpNote.innerHTML = '<div class="callout-title">IMF Trend &amp; Causal Explanation</div><p>' + d.note + '</p>';
     }
 
     bpBtns.forEach(function (b) { b.addEventListener("click", function () { renderBP(b.dataset.ds); }); });
     renderBP("mass");
 
-    /* Interactive TLC Rf simulator */
+    /* Interactive Animated Canvas TLC Rf Simulator + Unit-Trap Rf Calculator */
     const solvSlider = byId("solv-slider");
     const solvLabel = byId("solv-label");
-    const tlcSvg = byId("tlc-svg");
-    const tlcRead = byId("tlc-readout");
+    const tlcCanvas = byId("tlc-canvas");
+    const tCtx = tlcCanvas.getContext("2d");
+    const tlcRunBtn = byId("tlc-run-btn");
+    const tlcStats = byId("tlc-stats");
+    const tlcExplain = byId("tlc-explain");
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let tlcAnimId = null;
 
-    function renderTLC() {
-      const p = Number(solvSlider.value); // 0 = nonpolar hexane, 100 = polar ethyl ethanoate
+    function drawTLCFrame(progress) {
+      const p = Number(solvSlider.value);
       const desc = p <= 20 ? "Nonpolar (" + p + "%)" : (p >= 80 ? "Polar (" + p + "%)" : p + "% polar");
       solvLabel.textContent = desc;
 
-      const frontDist = 8.0; // cm
-      const rfA = +(0.12 + 0.62 * (p / 100)).toFixed(2); // Polar dye A moves more as solvent polarity increases
-      const rfB = +(0.78 + 0.14 * (p / 100)).toFixed(2); // Nonpolar dye B stays high
+      const frontDist = 8.0;
+      const rfA = +(0.12 + 0.62 * (p / 100)).toFixed(2);
+      const rfB = +(0.78 + 0.14 * (p / 100)).toFixed(2);
       const dA = +(rfA * frontDist).toFixed(2);
       const dB = +(rfB * frontDist).toFixed(2);
 
-      const baseY = 235, frontY = 45, span = baseY - frontY;
-      const yA = Math.round(baseY - rfA * span);
-      const yB = Math.round(baseY - rfB * span);
+      const W = 460, H = 280;
+      const baseY = 235, finalFrontY = 45, span = baseY - finalFrontY;
+      const curFrontY = baseY - progress * span;
+      const yA = baseY - progress * rfA * span;
+      const yB = baseY - progress * rfB * span;
 
-      tlcSvg.innerHTML =
-        '<rect x="75" y="20" width="230" height="240" rx="8" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>' +
-        '<line x1="75" y1="' + frontY + '" x2="305" y2="' + frontY + '" stroke="#1f5a96" stroke-width="2" stroke-dasharray="6 4"/>' +
-        '<text x="312" y="' + (frontY + 4) + '" font-size="11.5" font-weight="700" fill="#1f5a96">Front (8.0 cm)</text>' +
-        '<line x1="75" y1="' + baseY + '" x2="305" y2="' + baseY + '" stroke="#5a6573" stroke-width="2"/>' +
-        '<text x="312" y="' + (baseY + 4) + '" font-size="11.5" fill="#5a6573">Pencil line</text>' +
-        '<circle cx="145" cy="' + baseY + '" r="3.5" fill="#5a6573"/><circle cx="235" cy="' + baseY + '" r="3.5" fill="#5a6573"/>' +
-        '<line x1="145" y1="' + baseY + '" x2="145" y2="' + yA + '" stroke="#b42318" stroke-width="1.8" stroke-dasharray="3 3"/>' +
-        '<line x1="235" y1="' + baseY + '" x2="235" y2="' + yB + '" stroke="#157347" stroke-width="1.8" stroke-dasharray="3 3"/>' +
-        '<circle cx="145" cy="' + yA + '" r="12" fill="#fde8e8" stroke="#b42318" stroke-width="2.5"/>' +
-        '<text x="145" y="' + (yA + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">A</text>' +
-        '<circle cx="235" cy="' + yB + '" r="12" fill="#e8f7ee" stroke="#157347" stroke-width="2.5"/>' +
-        '<text x="235" y="' + (yB + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#157347">B</text>' +
-        '<text x="145" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">Polar dye A</text>' +
-        '<text x="235" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#157347">Nonpolar dye B</text>';
+      tCtx.clearRect(0, 0, W, H);
+      tCtx.fillStyle = "#ffffff";
+      tCtx.fillRect(0, 0, W, H);
 
-      tlcRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Solvent front distance</span><strong>8.00 cm</strong></div>' +
-          '<div class="kv"><span>Polar dye A</span><strong>' + dA.toFixed(2) + ' cm &rarr; <i>R</i><sub>f</sub> = ' + rfA.toFixed(2) + '</strong></div>' +
-          '<div class="kv"><span>Nonpolar dye B</span><strong>' + dB.toFixed(2) + ' cm &rarr; <i>R</i><sub>f</sub> = ' + rfB.toFixed(2) + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">On a <strong>polar silica stationary phase</strong>, polar dye A adsorbs more strongly and travels slower (lower <i>R</i><sub>f</sub>). Making the mobile phase more polar pulls dye A further up the plate.</p>';
+      // Silica plate
+      tCtx.fillStyle = "#fcfdff";
+      tCtx.strokeStyle = "#1b2430";
+      tCtx.lineWidth = 2;
+      tCtx.beginPath(); tCtx.roundRect(65, 20, 230, 240, 8); tCtx.fill(); tCtx.stroke();
+
+      // Wet solvent region climbing by capillary action
+      tCtx.fillStyle = "rgba(31, 90, 150, 0.08)";
+      tCtx.fillRect(67, curFrontY, 226, 258 - curFrontY);
+
+      // Solvent front line
+      tCtx.strokeStyle = "#1f5a96"; tCtx.lineWidth = 2; tCtx.setLineDash([6, 4]);
+      tCtx.beginPath(); tCtx.moveTo(65, curFrontY); tCtx.lineTo(295, curFrontY); tCtx.stroke();
+      tCtx.setLineDash([]);
+      tCtx.fillStyle = "#1f5a96"; tCtx.font = "700 12px -apple-system, sans-serif"; tCtx.textAlign = "left";
+      tCtx.fillText("Front (" + (frontDist * progress).toFixed(1) + " cm)", 306, curFrontY + 4);
+
+      // Pencil baseline
+      tCtx.strokeStyle = "#5a6573"; tCtx.lineWidth = 2;
+      tCtx.beginPath(); tCtx.moveTo(65, baseY); tCtx.lineTo(295, baseY); tCtx.stroke();
+      tCtx.fillStyle = "#5a6573"; tCtx.font = "12px -apple-system, sans-serif";
+      tCtx.fillText("Pencil line (0 cm)", 306, baseY + 4);
+
+      // Dashed trails
+      tCtx.setLineDash([3, 3]); tCtx.lineWidth = 1.8;
+      tCtx.strokeStyle = "#b42318"; tCtx.beginPath(); tCtx.moveTo(135, baseY); tCtx.lineTo(135, yA); tCtx.stroke();
+      tCtx.strokeStyle = "#157347"; tCtx.beginPath(); tCtx.moveTo(225, baseY); tCtx.lineTo(225, yB); tCtx.stroke();
+      tCtx.setLineDash([]);
+
+      // Spots
+      [[135, yA, "#fde8e8", "#b42318", "A"], [225, yB, "#e8f7ee", "#157347", "B"]].forEach(function (sp) {
+        tCtx.fillStyle = sp[2]; tCtx.strokeStyle = sp[3]; tCtx.lineWidth = 2.4;
+        tCtx.beginPath(); tCtx.arc(sp[0], sp[1], 12, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+        tCtx.fillStyle = sp[3]; tCtx.font = "700 12px -apple-system, sans-serif"; tCtx.textAlign = "center";
+        tCtx.fillText(sp[4], sp[0], sp[1] + 4);
+      });
+
+      tCtx.font = "700 11.5px -apple-system, sans-serif"; tCtx.textAlign = "center";
+      tCtx.fillStyle = "#b42318"; tCtx.fillText("Polar dye A", 135, 254);
+      tCtx.fillStyle = "#157347"; tCtx.fillText("Nonpolar dye B", 225, 254);
+
+      if (progress >= 0.99) {
+        tlcStats.innerHTML =
+          '<div class="stat"><div class="k">Solvent Front</div><div class="v">8.00 cm</div></div>' +
+          '<div class="stat"><div class="k">Polar Dye A</div><div class="v" style="color:var(--bad)">' + dA.toFixed(2) + ' cm &middot; <i>R</i><sub>f</sub> = ' + rfA.toFixed(2) + '</div></div>' +
+          '<div class="stat"><div class="k">Nonpolar Dye B</div><div class="v" style="color:var(--good)">' + dB.toFixed(2) + ' cm &middot; <i>R</i><sub>f</sub> = ' + rfB.toFixed(2) + '</div></div>';
+        const regime = p <= 20
+          ? "With a <strong>nonpolar mobile phase</strong>, polar dye A stays tightly adsorbed to the polar silica &minus;OH groups (very low <i>R</i><sub>f</sub> = " + rfA.toFixed(2) + "), while nonpolar dye B dissolves readily in the mobile phase and travels far ahead (<i>R</i><sub>f</sub> = " + rfB.toFixed(2) + ")."
+          : (p >= 80
+            ? "With a <strong>highly polar mobile phase</strong>, solvent molecules compete strongly for the silica &minus;OH sites and form strong dipole/H-bond attractions with polar dye A, pulling dye A much higher up the plate (<i>R</i><sub>f</sub> = " + rfA.toFixed(2) + ") and reducing the gap between A and B."
+            : "At <strong>medium solvent polarity (" + p + "% polar)</strong>, polar dye A (stronger H-bonding to silica) moves moderately (<i>R</i><sub>f</sub> = " + rfA.toFixed(2) + ") while nonpolar dye B stays well ahead (<i>R</i><sub>f</sub> = " + rfB.toFixed(2) + "), giving clean separation of both spots.");
+        tlcExplain.className = p >= 80 ? "callout warn wide" : "callout good wide";
+        tlcExplain.innerHTML = '<div class="callout-title">Live Phase Partitioning Analysis</div><p>' + regime + '</p>';
+      }
     }
 
-    solvSlider.addEventListener("input", renderTLC);
-    renderTLC();
+    function animateTLC() {
+      if (tlcAnimId) cancelAnimationFrame(tlcAnimId);
+      if (prefersReduced) { drawTLCFrame(1); return; }
+      const start = performance.now();
+      const dur = 1100;
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 2);
+        drawTLCFrame(eased);
+        if (t < 1) tlcAnimId = requestAnimationFrame(step);
+      }
+      tlcAnimId = requestAnimationFrame(step);
+    }
+
+    solvSlider.addEventListener("input", function () { drawTLCFrame(1); });
+    tlcRunBtn.addEventListener("click", animateTLC);
+    drawTLCFrame(1);
+
+    /* Rf Calculator with Unit-Trap Feedback */
+    const rfSpot = byId("rf-spot"), rfSpotU = byId("rf-spot-u");
+    const rfFront = byId("rf-front"), rfFrontU = byId("rf-front-u");
+    const rfCalcStats = byId("rf-calc-stats"), rfCalcNote = byId("rf-calc-note"), rfCalcTrap = byId("rf-calc-trap");
+
+    function updateRfCalc() {
+      const sRaw = Number(rfSpot.value), fRaw = Number(rfFront.value);
+      if (!(fRaw > 0) || sRaw < 0 || !isFinite(sRaw) || !isFinite(fRaw)) return;
+      const sCm = rfSpotU.value === "mm" ? sRaw / 10 : sRaw;
+      const fCm = rfFrontU.value === "mm" ? fRaw / 10 : fRaw;
+      const rf = sCm / fCm;
+      const valid = rf <= 1.0001;
+
+      rfCalcStats.innerHTML =
+        '<div class="stat"><div class="k">Spot (converted to cm)</div><div class="v">' + sCm.toFixed(2) + ' cm</div></div>' +
+        '<div class="stat"><div class="k">Solvent Front (cm)</div><div class="v">' + fCm.toFixed(2) + ' cm</div></div>' +
+        '<div class="stat"><div class="k">Retardation Factor (<i>R</i><sub>f</sub>)</div><div class="v" style="color:' + (valid ? 'var(--good)' : 'var(--bad)') + '">' + (valid ? rf.toFixed(2) : 'Invalid (> 1)') + '</div></div>';
+
+      if (!valid) {
+        rfCalcNote.className = "callout trap wide";
+        rfCalcNote.innerHTML = '<div class="callout-title">Impossible Value (<i>R</i><sub>f</sub> &gt; 1)</div><p>A component can never travel further than the solvent front! Check whether you swapped the numerator and denominator (<i>d</i><sub>front</sub> / <i>d</i><sub>spot</sub> = ' + rf.toFixed(2) + ').</p>';
+      } else {
+        rfCalcNote.className = "callout good wide";
+        rfCalcNote.innerHTML = '<div class="callout-title">Step-by-Step <i>R</i><sub>f</sub> Calculation</div><p class="mono"><i>R</i><sub>f</sub> = ' + sCm.toFixed(2) + ' cm &divide; ' + fCm.toFixed(2) + ' cm = <strong>' + rf.toFixed(2) + '</strong> (dimensionless, 0 &le; <i>R</i><sub>f</sub> &le; 1).</p>';
+      }
+
+      if (rfSpotU.value !== rfFrontU.value) {
+        const wrongRatio = sRaw / fRaw;
+        rfCalcTrap.style.display = "block";
+        rfCalcTrap.innerHTML = '<div class="callout-title">Unit-Conversion Trap Caught!</div><p>Your inputs mix <strong>' + rfSpotU.value + '</strong> and <strong>' + rfFrontU.value + '</strong>. Dividing directly without converting gives <span class="mono">' + sRaw + ' / ' + fRaw + ' = <strong>' + wrongRatio.toFixed(2) + '</strong></span> (off by a factor of 10!). Always convert both distances to the same unit first.</p>';
+      } else {
+        rfCalcTrap.style.display = "none";
+      }
+    }
+    [rfSpot, rfSpotU, rfFront, rfFrontU].forEach(function (elx) { elx.addEventListener("input", updateRfCalc); elx.addEventListener("change", updateRfCalc); });
+    updateRfCalc();
 
     /* Quick Check S5: Answer key [0, 3, 1, 2, 0, 1] */
     quickCheck(byId("qc-s5"), [
@@ -460,10 +621,10 @@
         e: "Both are nonpolar C<sub>5</sub>H<sub>12</sub> isomers with identical molar mass; straight-chain pentane packs closer with greater surface contact, strengthening London dispersion forces."
       },
       {
-        q: "In a TLC experiment, the solvent front travels 8.0 cm from the pencil baseline and a dye spot travels 5.2 cm. What is the <i>R</i><sub>f</sub> value of the dye?",
-        o: ["1.54", "0.52", "0.65", "0.35"],
+        q: "In a TLC experiment, the solvent front travels 9.0 cm from the pencil baseline and a dye spot travels 5.4 cm. What is the <i>R</i><sub>f</sub> value of the dye?",
+        o: ["1.67", "0.54", "0.60", "0.40"],
         a: 2,
-        e: "<i>R</i><sub>f</sub> = 5.2 cm / 8.0 cm = 0.65 (dimensionless, always between 0 and 1)."
+        e: "<i>R</i><sub>f</sub> = 5.4 cm / 9.0 cm = 0.60 (dimensionless, always between 0 and 1)."
       },
       {
         q: "Why does ethanol (CH<sub>3</sub>CH<sub>2</sub>OH) dissolve readily in water whereas hexan-1-ol (C<sub>6</sub>H<sub>13</sub>OH) is only slightly soluble?",

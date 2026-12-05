@@ -135,7 +135,13 @@
             <svg id="uv-svg" viewBox="0 0 820 220" style="width:100%;min-width:620px;display:block" role="img" aria-label="Test tube comparison of hexane and bromine in dark versus sunlight and hexene in dark"></svg>
           </div>
 
-          <div class="readout" id="uv-readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Condition</div><div class="v" id="uv-st-cond">Dark (no UV)</div></div>
+            <div class="stat"><div class="k">Colour Change</div><div class="v" id="uv-st-col">Stays orange</div></div>
+            <div class="stat"><div class="k">HBr(g) Fumes</div><div class="v" id="uv-st-fume">None</div></div>
+            <div class="stat"><div class="k">Mechanism</div><div class="v" id="uv-st-mech">No reaction</div></div>
+          </div>
+          <div class="callout wide" id="uv-note" aria-live="polite"></div>
         </div>
 
         <h3 style="margin-top:22px">Paper 2 Comparison: Alkanes vs Alkenes with Bromine</h3>
@@ -216,23 +222,97 @@
             <svg id="ch-svg" viewBox="0 0 840 230" style="width:100%;min-width:640px;display:block" role="img" aria-label="Free-radical substitution mechanism stage diagram"></svg>
           </div>
 
-          <div class="readout" id="ch-readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Current Stage</div><div class="v" id="ch-st-stage">Initiation</div></div>
+            <div class="stat"><div class="k">Radical Count</div><div class="v" id="ch-st-cnt">0 &rarr; 2</div></div>
+            <div class="stat"><div class="k">Key Species</div><div class="v" id="ch-st-key">2Cl&bull;</div></div>
+          </div>
+          <div class="callout wide" id="ch-note" aria-live="polite"></div>
         </div>
 
-        <div class="card top-blue" style="margin-top:20px">
-          <h3>Worked Example: Full IB Paper 2 Layout (Monochlorination of Methane)</h3>
-          <ul>
-            <li><strong>Initiation (UV light, 0 &rarr; 2 radicals):</strong> <span class="mono">Cl<sub>2</sub> &rarr; 2Cl&bull;</span></li>
-            <li><strong>Propagation Step 1 (1 &rarr; 1 radical):</strong> <span class="mono">CH<sub>4</sub> + Cl&bull; &rarr; &bull;CH<sub>3</sub> + HCl</span></li>
-            <li><strong>Propagation Step 2 (1 &rarr; 1 radical):</strong> <span class="mono">&bull;CH<sub>3</sub> + Cl<sub>2</sub> &rarr; CH<sub>3</sub>Cl + Cl&bull;</span></li>
-            <li><strong>Termination (2 &rarr; 0 radicals, any one required):</strong> <span class="mono">Cl&bull; + Cl&bull; &rarr; Cl<sub>2</sub></span> &middot; <span class="mono">&bull;CH<sub>3</sub> + Cl&bull; &rarr; CH<sub>3</sub>Cl</span> &middot; <span class="mono">&bull;CH<sub>3</sub> + &bull;CH<sub>3</sub> &rarr; CH<sub>3</sub>CH<sub>3</sub></span></li>
-            <li><strong>Overall Sum Check (Prop 1 + Prop 2):</strong> <span class="mono">CH<sub>4</sub> + Cl<sub>2</sub> &rarr; CH<sub>3</sub>Cl + HCl</span> (both <span class="mono">Cl&bull;</span> and <span class="mono">&bull;CH<sub>3</sub></span> cancel).</li>
-          </ul>
+        <div class="bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Live Particle Reaction Chamber &middot; CH<sub>4</sub> + Cl<sub>2</sub></span>
+              <h3>Watch UV Initiation Trigger a Self-Sustaining Radical Chain</h3>
+            </div>
+          </div>
+          <div class="try-prompt">
+            <strong>Try this:</strong> Start in the dark (<span class="mono">UV OFF</span>) and watch <span class="mono">Cl<sub>2</sub></span> and <span class="mono">CH<sub>4</sub></span> bounce without reacting. Then switch <strong>UV Lamp ON</strong> to watch photolytic initiation split <span class="mono">Cl<sub>2</sub></span> into red <span class="mono">Cl&bull;</span> radicals that drive propagation and termination.
+          </div>
+
+          <div class="btn-row no-print" role="group" aria-label="Particle chamber controls">
+            <button class="btn active" type="button" id="sim-uv-off" aria-pressed="true">UV Lamp: OFF (Dark)</button>
+            <button class="btn" type="button" id="sim-uv-on" aria-pressed="false">UV Lamp: ON (Sunlight)</button>
+            <button class="btn" type="button" id="sim-pause">Pause</button>
+            <button class="btn" type="button" id="sim-reset">Reset Chamber</button>
+          </div>
+
+          <div style="margin-top:14px">
+            <canvas id="chain-canvas" width="760" height="250" style="width:100%;max-width:760px;display:block;margin:0 auto;border-radius:12px;border:1.5px solid #cbd5e1;background:#0f172a" aria-label="Animated particle chamber showing CH4 and Cl2 molecules reacting via radicals only when UV light is turned on"></canvas>
+            <p class="muted" style="font-size:13px;text-align:center;margin:8px 0 0">
+              <strong style="color:#22c55e">Green dumbbell:</strong> Cl<sub>2</sub> &nbsp;&middot;&nbsp;
+              <strong style="color:#38bdf8">Blue circle:</strong> CH<sub>4</sub> &nbsp;&middot;&nbsp;
+              <strong style="color:#ef4444">Red glowing dot:</strong> Cl&bull; &nbsp;&middot;&nbsp;
+              <strong style="color:#f59e0b">Amber glowing dot:</strong> &bull;CH<sub>3</sub> &nbsp;&middot;&nbsp;
+              <strong style="color:#14b8a6">Teal:</strong> CH<sub>3</sub>Cl &nbsp;&middot;&nbsp;
+              <strong style="color:#a78bfa">Purple:</strong> C<sub>2</sub>H<sub>6</sub> dimer
+            </p>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">UV Lamp</div><div class="v" id="sim-st-uv">OFF (Dark)</div></div>
+            <div class="stat"><div class="k">Active Radicals</div><div class="v" id="sim-st-rad">0</div></div>
+            <div class="stat"><div class="k">CH<sub>3</sub>Cl Formed</div><div class="v" id="sim-st-prod">0</div></div>
+            <div class="stat"><div class="k">C<sub>2</sub>H<sub>6</sub> Dimers</div><div class="v" id="sim-st-dim">0</div></div>
+          </div>
+          <div class="callout wide warn" id="sim-note" aria-live="polite"></div>
         </div>
 
-        <div class="callout warn" style="margin-top:16px">
-          <strong>Examiner Trap &middot; Never Form a Hydrogen Radical (H&bull;) in Propagation:</strong>
-          Writing <span class="mono">CH<sub>3</sub>CH<sub>3</sub> + Cl&bull; &rarr; CH<sub>3</sub>CH<sub>2</sub>Cl + H&bull;</span> is <strong>wrong</strong> and does not happen. The chlorine radical always abstracts (pulls off) the hydrogen atom to form stable <span class="mono">HCl</span> and an alkyl radical (<span class="mono">&bull;CH<sub>2</sub>CH<sub>3</sub></span>). In every valid propagation step, <strong>1 radical reacts to give 1 new radical</strong>.
+        <h3 style="margin-top:24px">Worked Example: Full IB Paper 2 Layout (Monochlorination of Methane)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Initiation (UV light &middot; 0 &rarr; 2 radicals)</h4>
+              <p><span class="mono">Cl<sub>2</sub> &rarr; 2Cl&bull;</span> (homolytic fission of the weakest bond).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Propagation cycle (1 &rarr; 1 radical each step)</h4>
+              <p>Step 1: <span class="mono">CH<sub>4</sub> + Cl&bull; &rarr; &bull;CH<sub>3</sub> + HCl</span> &nbsp;|&nbsp; Step 2: <span class="mono">&bull;CH<sub>3</sub> + Cl<sub>2</sub> &rarr; CH<sub>3</sub>Cl + Cl&bull;</span> (regenerates <span class="mono">Cl&bull;</span>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Termination (2 &rarr; 0 radicals &middot; any one equation required)</h4>
+              <p><span class="mono">Cl&bull; + Cl&bull; &rarr; Cl<sub>2</sub></span> &middot; <span class="mono">&bull;CH<sub>3</sub> + Cl&bull; &rarr; CH<sub>3</sub>Cl</span> &middot; <span class="mono">&bull;CH<sub>3</sub> + &bull;CH<sub>3</sub> &rarr; CH<sub>3</sub>CH<sub>3</sub></span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Overall sum check (add Propagation 1 + Propagation 2)</h4>
+              <p><span class="mono">CH<sub>4</sub> + Cl<sub>2</sub> &rarr; CH<sub>3</sub>Cl + HCl</span> (both <span class="mono">Cl&bull;</span> and <span class="mono">&bull;CH<sub>3</sub></span> cancel cleanly on opposite sides).</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px">Examiner Myth-Busters (R3.3.3)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <p class="m-tag">Myth 1 · Hydrogen Radical Trap</p>
+            <p class="m-wrong">Writing <span class="mono">CH<sub>3</sub>CH<sub>3</sub> + Cl&bull; &rarr; CH<sub>3</sub>CH<sub>2</sub>Cl + H&bull;</span> in propagation.</p>
+            <p class="m-right"><strong>Fix:</strong> Never produce <span class="mono">H&bull;</span> in propagation. <span class="mono">Cl&bull;</span> abstracts (pulls off) H to form stable <span class="mono">HCl</span> plus the alkyl radical <span class="mono">&bull;CH<sub>2</sub>CH<sub>3</sub></span>.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Myth 2 · Observation Wording</p>
+            <p class="m-wrong">Writing "bromine water turns clear" when hexane reacts in sunlight.</p>
+            <p class="m-right"><strong>Fix:</strong> Write <strong>"orange-brown to colourless"</strong> (and mention misty <span class="mono">HBr(g)</span> fumes turning damp blue litmus red). Orange bromine solution is already clear (transparent).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -329,7 +409,20 @@
         '<text x="418" y="155" font-size="12.5" fill="#1b2430">' + c.obs2 + '</text>' +
         '<text x="418" y="186" font-size="11.5" fill="#5a6573">Control: same Br<tspan baseline-shift="sub" font-size="8.5">2</tspan> + hydrocarbon; only UV or C=C changes.</text>';
 
-      byId("uv-readout").innerHTML =
+      const uvShort = [
+        { cond: "Dark (no UV)", col: "Stays orange", fume: "None", mech: "No reaction", colCss: "var(--bad)", noteCls: "warn" },
+        { cond: "Sunlight (UV)", col: "Fades slowly", fume: "Yes (acidic)", mech: "Substitution (R3.3)", colCss: "var(--good)", noteCls: "good" },
+        { cond: "Dark (no UV)", col: "Fades rapidly", fume: "None", mech: "Addition (R3.4)", colCss: "var(--purple)", noteCls: "hl" }
+      ][idx];
+      byId("uv-st-cond").textContent = uvShort.cond;
+      const colEl = byId("uv-st-col");
+      colEl.textContent = uvShort.col;
+      colEl.style.color = uvShort.colCss;
+      byId("uv-st-fume").textContent = uvShort.fume;
+      byId("uv-st-mech").textContent = uvShort.mech;
+      const uvNote = byId("uv-note");
+      uvNote.className = "callout wide " + uvShort.noteCls;
+      uvNote.innerHTML =
         '<p><strong>Mechanistic explanation:</strong> ' + c.why + '</p>';
     }
 
@@ -459,7 +552,21 @@
       const chSvg = byId("ch-svg");
       chSvg.setAttribute("aria-label", aria);
       chSvg.innerHTML = svg;
-      byId("ch-readout").innerHTML = readout;
+
+      const chMeta = [
+        { stage: "Initiation", cnt: "0 → 2", key: "2" + c.radA, col: "var(--blue)", cls: "" },
+        { stage: "Propagation", cnt: "1 → 1", key: c.radB + ", " + c.radA, col: "var(--good)", cls: "good" },
+        { stage: "Termination", cnt: "2 → 0", key: c.dimerName + " dimer", col: "var(--bad)", cls: "trap" },
+        { stage: "Overall Sum", cnt: "Radicals cancel", key: c.prodName, col: "var(--navy)", cls: "" }
+      ][curSt];
+      const stEl = byId("ch-st-stage");
+      stEl.textContent = chMeta.stage;
+      stEl.style.color = chMeta.col;
+      byId("ch-st-cnt").textContent = chMeta.cnt;
+      byId("ch-st-key").textContent = chMeta.key;
+      const chNote = byId("ch-note");
+      chNote.className = "callout wide" + (chMeta.cls ? " " + chMeta.cls : "");
+      chNote.innerHTML = readout;
     }
 
     document.querySelectorAll("#ch-sub-btns button").forEach(function (b) {
@@ -475,6 +582,209 @@
       });
     });
     renderChain();
+
+    /* Step 3: Live Animated Canvas Free-Radical Chain Chamber */
+    (function () {
+      const canvas = byId("chain-canvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let uvOn = false;
+      let paused = reduceMotion;
+      let particles = [];
+      let tick = 0;
+
+      function mkP(kind, x, y, vx, vy) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.15 + Math.random() * 0.9;
+        return {
+          kind: kind,
+          x: x !== undefined ? x : 36 + Math.random() * (W - 72),
+          y: y !== undefined ? y : 36 + Math.random() * (H - 72),
+          vx: vx !== undefined ? vx : Math.cos(ang) * spd,
+          vy: vy !== undefined ? vy : Math.sin(ang) * spd,
+          r: kind === "Cl2" || kind === "C2H6" ? 13 : (kind === "Cl." || kind === "HCl" ? 9 : 11)
+        };
+      }
+
+      function resetChamber() {
+        particles = [];
+        for (let i = 0; i < 12; i++) particles.push(mkP("Cl2"));
+        for (let i = 0; i < 14; i++) particles.push(mkP("CH4"));
+        tick = 0;
+        updateSimUI();
+        drawChamber();
+      }
+
+      function updateSimUI() {
+        const radCount = particles.filter(function (p) { return p.kind === "Cl." || p.kind === "CH3."; }).length;
+        const prodCount = particles.filter(function (p) { return p.kind === "CH3Cl"; }).length;
+        const dimCount = particles.filter(function (p) { return p.kind === "C2H6"; }).length;
+
+        byId("sim-uv-off").classList.toggle("active", !uvOn);
+        byId("sim-uv-off").setAttribute("aria-pressed", !uvOn ? "true" : "false");
+        byId("sim-uv-on").classList.toggle("active", uvOn);
+        byId("sim-uv-on").setAttribute("aria-pressed", uvOn ? "true" : "false");
+        byId("sim-pause").textContent = paused ? "Resume" : "Pause";
+
+        const uvEl = byId("sim-st-uv");
+        uvEl.textContent = uvOn ? "ON (UV active)" : "OFF (Dark)";
+        uvEl.style.color = uvOn ? "var(--good)" : "var(--bad)";
+        byId("sim-st-rad").textContent = String(radCount);
+        byId("sim-st-prod").textContent = String(prodCount);
+        byId("sim-st-dim").textContent = String(dimCount);
+
+        const noteEl = byId("sim-note");
+        if (!uvOn && radCount === 0 && prodCount === 0) {
+          noteEl.className = "callout wide warn";
+          noteEl.innerHTML = "<p><strong>Dark regime (UV OFF):</strong> Cl<sub>2</sub> and CH<sub>4</sub> collide repeatedly, but without UV photons the Cl&ndash;Cl bond (242 kJ mol<sup>&minus;1</sup>) cannot split homolytically. Zero radicals form and no substitution occurs.</p>";
+        } else if (uvOn || radCount > 0) {
+          noteEl.className = "callout wide good";
+          noteEl.innerHTML = "<p><strong>Active radical chain (UV ON):</strong> UV photons initiate Cl<sub>2</sub> &rarr; 2Cl&bull; (red). Collisions with CH<sub>4</sub> drive propagation (Cl&bull; + CH<sub>4</sub> &rarr; &bull;CH<sub>3</sub> + HCl, then &bull;CH<sub>3</sub> + Cl<sub>2</sub> &rarr; CH<sub>3</sub>Cl + Cl&bull;) until two radicals collide in termination (forming Cl<sub>2</sub>, CH<sub>3</sub>Cl, or purple C<sub>2</sub>H<sub>6</sub> dimers).</p>";
+        } else {
+          noteEl.className = "callout wide";
+          noteEl.innerHTML = "<p><strong>Chain terminated (UV OFF, 0 radicals left):</strong> All radicals have recombined into stable molecules (CH<sub>3</sub>Cl, HCl, Cl<sub>2</sub>, and trace C<sub>2</sub>H<sub>6</sub> dimers). Switching UV back ON starts fresh initiation from any remaining Cl<sub>2</sub>.</p>";
+        }
+      }
+
+      function stepPhysics() {
+        tick += 1;
+        /* Occasional UV initiation of one Cl2 molecule */
+        if (uvOn && tick % 55 === 0) {
+          const idx = particles.findIndex(function (p) { return p.kind === "Cl2"; });
+          if (idx >= 0) {
+            const p = particles[idx];
+            particles.splice(idx, 1,
+              mkP("Cl.", p.x - 10, p.y, -1.6, -0.8),
+              mkP("Cl.", p.x + 10, p.y, 1.6, 0.8)
+            );
+          }
+        }
+
+        /* Move & bounce off walls */
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < p.r + 6) { p.x = p.r + 6; p.vx = Math.abs(p.vx); }
+          if (p.x > W - p.r - 6) { p.x = W - p.r - 6; p.vx = -Math.abs(p.vx); }
+          if (p.y < p.r + 6) { p.y = p.r + 6; p.vy = Math.abs(p.vy); }
+          if (p.y > H - p.r - 6) { p.y = H - p.r - 6; p.vy = -Math.abs(p.vy); }
+        }
+
+        /* Pairwise collisions & radical reactions */
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const a = particles[i], b = particles[j];
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const minD = a.r + b.r;
+            if (dist > 0 && dist < minD) {
+              const pair = [a.kind, b.kind].sort().join("+");
+              /* Propagation 1: CH4 + Cl. -> CH3. + HCl */
+              if (pair === "CH4+Cl.") {
+                a.kind = "CH3."; a.r = 11;
+                b.kind = "HCl"; b.r = 9;
+              } else if (pair === "CH3.+Cl2") {
+                /* Propagation 2: CH3. + Cl2 -> CH3Cl + Cl. */
+                a.kind = "CH3Cl"; a.r = 12;
+                b.kind = "Cl."; b.r = 9;
+              } else if (pair === "CH3.+CH3." && Math.random() < 0.45) {
+                /* Termination dimer: CH3. + CH3. -> C2H6 */
+                a.kind = "C2H6"; a.r = 13;
+                particles.splice(j, 1);
+                continue;
+              } else if (pair === "CH3.+Cl." && Math.random() < 0.30) {
+                /* Termination: CH3. + Cl. -> CH3Cl */
+                a.kind = "CH3Cl"; a.r = 12;
+                particles.splice(j, 1);
+                continue;
+              }
+              /* Elastic bounce */
+              const nx = dx / dist, ny = dy / dist;
+              const overlap = (minD - dist) * 0.5;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+              const tx = a.vx, ty = a.vy;
+              a.vx = b.vx; a.vy = b.vy;
+              b.vx = tx; b.vy = ty;
+            }
+          }
+        }
+
+        if (tick % 12 === 0) updateSimUI();
+      }
+
+      function drawChamber() {
+        ctx.fillStyle = uvOn ? "#172554" : "#0f172a";
+        ctx.fillRect(0, 0, W, H);
+        if (uvOn) {
+          ctx.strokeStyle = "rgba(167, 139, 250, 0.28)";
+          ctx.lineWidth = 2;
+          for (let gx = 70; gx < W; gx += 130) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx - 28, H);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#c4b5fd";
+          ctx.font = "bold 12px -apple-system, sans-serif";
+          ctx.fillText("UV LIGHT ON (hv)", 14, 22);
+        } else {
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "bold 12px -apple-system, sans-serif";
+          ctx.fillText("DARK CHAMBER (NO UV)", 14, 22);
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          ctx.save();
+          if (p.kind === "Cl2") {
+            ctx.fillStyle = "#22c55e";
+            ctx.beginPath(); ctx.arc(p.x - 6, p.y, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(p.x + 6, p.y, 7, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "CH4") {
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "Cl.") {
+            ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 12;
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "CH3.") {
+            ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 12;
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "CH3Cl") {
+            ctx.fillStyle = "#14b8a6";
+            ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "HCl") {
+            ctx.fillStyle = "#94a3b8";
+            ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "C2H6") {
+            ctx.fillStyle = "#a78bfa";
+            ctx.beginPath(); ctx.arc(p.x - 6, p.y, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(p.x + 6, p.y, 8, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      function loop() {
+        if (!paused) stepPhysics();
+        drawChamber();
+        requestAnimationFrame(loop);
+      }
+
+      byId("sim-uv-off").addEventListener("click", function () { uvOn = false; updateSimUI(); drawChamber(); });
+      byId("sim-uv-on").addEventListener("click", function () { uvOn = true; if (reduceMotion) { for (let k = 0; k < 60; k++) stepPhysics(); } updateSimUI(); drawChamber(); });
+      byId("sim-pause").addEventListener("click", function () { paused = !paused; updateSimUI(); });
+      byId("sim-reset").addEventListener("click", function () { uvOn = false; resetChamber(); });
+
+      resetChamber();
+      if (!reduceMotion) requestAnimationFrame(loop);
+    })();
 
     quickCheck(byId("qc-s3"), [
       {

@@ -63,7 +63,13 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive &Delta;EN &ge; 1.8 Guideline Checker (Booklet &sect;9):</strong> Click a compound to calculate the Pauling <strong>electronegativity</strong> (an atom&rsquo;s pull on bonding electrons) difference (&Delta;EN) and see where it sits on the <strong>bonding continuum</strong> (a smooth scale from covalent to ionic, developed further in S2.4). Compare <strong>NaCl</strong> (ionic), <strong>Al<sub>2</sub>O<sub>3</sub></strong> (on the 1.8 boundary), and <strong>HCl</strong> (covalent).</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Bonding Continuum Lab · Booklet &sect;9</span>
+              <h3>Electronegativity Difference (&Delta;EN &ge; 1.8) Checker</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Click a compound below</strong> to calculate the Pauling <strong>electronegativity</strong> (an atom&rsquo;s pull on bonding electrons) difference (&Delta;EN) and see where it sits on the <strong>bonding continuum</strong> (a smooth scale from covalent to ionic, developed further in S2.4). Compare <strong>NaCl</strong> (ionic), <strong>Al<sub>2</sub>O<sub>3</sub></strong> (on the 1.8 boundary), and <strong>HCl</strong> (covalent).</div>
           <div class="btn-row" id="den-btns" role="group" aria-label="Select a compound to check electronegativity difference">
             <button class="btn active" type="button" data-den="nacl" aria-pressed="true">NaCl</button>
             <button class="btn" type="button" data-den="mgo" aria-pressed="false">MgO</button>
@@ -75,7 +81,8 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="den-svg" viewBox="0 0 860 118" style="width:100%;min-width:600px;display:block" role="img" aria-label="Bonding continuum scale from delta EN 0 to 4"></svg>
           </div>
-          <div class="readout" id="den-readout" aria-live="polite" style="margin-top:12px"></div>
+          <div class="stat-row" id="den-stats"></div>
+          <div class="callout wide" id="den-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -115,6 +122,12 @@
         </div>
 
         <div class="bench" style="margin-top:14px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Visual Model · Polyatomic Salt Bonding (NaNO<sub>3</sub>)</span>
+              <h3>Two Bonding Types Inside One Ionic Compound</h3>
+            </div>
+          </div>
           <div class="scroll-x">
             <svg viewBox="0 0 860 220" style="width:100%;min-width:640px;display:block" role="img" aria-label="Diagram showing ionic attraction between Na+ and NO3- alongside covalent N-O bonds inside NO3-">
               <rect x="24" y="20" width="230" height="178" rx="14" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2"/>
@@ -154,18 +167,37 @@
         <h2>Deducing Neutral Formulas by Balancing Charge</h2>
         <p style="max-width:var(--read)">Every ionic compound has an overall charge of <strong>zero</strong>: total positive charge + total negative charge = 0. Its <strong>empirical formula</strong> (simplest whole-number ratio of ions) balances the ion charges to zero. Review the two worked methods below, then test any combination in the live builder.</p>
 
-        <div class="grid-2" style="margin-top:16px">
-          <div class="card">
-            <h3>Worked Method A &middot; Forward (Ions &rarr; Formula)</h3>
-            <p><strong>Iron(III) sulfate</strong> (<span class="mono">Fe<sup>3+</sup></span> and <span class="mono">SO<sub>4</sub><sup>2&minus;</sup></span>): find the lowest common multiple of 3 and 2 (which is 6). You need <strong>2</strong> Fe<sup>3+</sup> (+6) and <strong>3</strong> SO<sub>4</sub><sup>2&minus;</sup> (&minus;6) &rArr; <span class="mono">Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span>. Always simplify ratios: <span class="mono">Mg<sup>2+</sup></span> + <span class="mono">O<sup>2&minus;</sup></span> gives <span class="mono">MgO</span>, never Mg<sub>2</sub>O<sub>2</sub>.</p>
+        <div class="steps" style="margin-top:16px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <strong>Write down both component ions with their exact charges</strong>
+              <p>Example (forward): iron(III) sulfate contains <span class="mono">Fe<sup>3+</sup></span> and <span class="mono">SO<sub>4</sub><sup>2&minus;</sup></span>. Example (reverse): for <span class="mono">Fe<sub>2</sub>O<sub>3</sub></span>, each oxide ion is <span class="mono">O<sup>2&minus;</sup></span>.</p>
+            </div>
           </div>
-          <div class="card">
-            <h3>Worked Method B &middot; Reverse (Formula &rarr; Transition Metal Charge)</h3>
-            <p><strong>What is the name of <span class="mono">Fe<sub>2</sub>O<sub>3</sub></span>?</strong> Each oxide ion is <span class="mono">O<sup>2&minus;</sup></span>, so three oxide ions total 3(&minus;2) = &minus;6. For zero net charge, two iron ions must total +6, so each ion is <span class="mono">Fe<sup>3+</sup></span> &rArr; <strong>iron(III) oxide</strong>.</p>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <strong>Balance total positive and negative charges to zero</strong>
+              <p>Forward: lowest common multiple of 3 and 2 is 6 &rarr; <strong>2</strong> Fe<sup>3+</sup> (+6) and <strong>3</strong> SO<sub>4</sub><sup>2&minus;</sup> (&minus;6). Reverse: 3(&minus;2) = &minus;6, so 2 iron ions must total +6 &rarr; each ion is <span class="mono">Fe<sup>3+</sup></span> (<strong>iron(III) oxide</strong>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <strong>Simplify to the lowest ratio and add brackets only for multiple polyatomic ions</strong>
+              <p>Because three sulfate ions are needed, wrap SO<sub>4</sub> in brackets: <span class="mono">Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span>. Always reduce ratios: <span class="mono">Mg<sup>2+</sup></span> + <span class="mono">O<sup>2&minus;</sup></span> gives <span class="mono">MgO</span>, never Mg<sub>2</sub>O<sub>2</sub>.</p>
+            </div>
           </div>
         </div>
 
         <div class="bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Charge-Balance Bench · 72 Combinations</span>
+              <h3>Live Ionic Formula &amp; IUPAC Name Builder</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Pick one cation and one anion</strong> to see the live charge-balance diagram, bracket rule check, and systematic name. Try <strong>Al<sup>3+</sup> + SO<sub>4</sub><sup>2&minus;</sup></strong> or <strong>Ca<sup>2+</sup> + NO<sub>3</sub><sup>&minus;</sup></strong> to see when brackets appear.</div>
 
           <div class="no-print" style="margin-top:12px">
@@ -200,7 +232,22 @@
           <div class="scroll-x" style="margin-top:16px">
             <svg id="form-svg" viewBox="0 0 860 200" style="width:100%;min-width:620px;display:block" role="img" aria-label="Ionic charge balance diagram"></svg>
           </div>
-          <div class="readout" id="form-readout" aria-live="polite"></div>
+          <div class="stat-row" id="form-stats"></div>
+          <div class="callout wide" id="form-explain" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters (S2.1.2 · Formulas &amp; Naming)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Trap 1</span>
+            <p class="m-wrong">&ldquo;Write CaNO<sub>32</sub> for calcium nitrate, or Mg<sub>2</sub>O<sub>2</sub> for magnesium oxide.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Omitting brackets turns two NO<sub>3</sub><sup>&minus;</sup> ions into 32 oxygens; always write <span class="mono">Ca(NO<sub>3</sub>)<sub>2</sub></span>. And ionic formulas are always empirical (simplest ratio), so simplify Mg<sub>2</sub>O<sub>2</sub> to <span class="mono">MgO</span>.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap 2</span>
+            <p class="m-wrong">&ldquo;Name MgCl<sub>2</sub> as magnesium dichloride and FeCl<sub>3</sub> as iron trichloride.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Never use covalent prefixes (mono-, di-, tri-) in ionic names. Write <strong>magnesium chloride</strong> for fixed-charge metals, and Stock Roman numerals for transition metals: <strong>iron(III) chloride</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -233,7 +280,8 @@
     };
     const denBtns = Array.prototype.slice.call(document.querySelectorAll("#den-btns button"));
     const denSvg = byId("den-svg");
-    const denReadout = byId("den-readout");
+    const denStats = byId("den-stats");
+    const denExplain = byId("den-explain");
     function renderDen(k) {
       const d = DEN_DATA[k];
       denBtns.forEach(function (b) {
@@ -265,13 +313,14 @@
       denSvg.innerHTML = svg;
       denSvg.setAttribute("aria-label", d.label + " has electronegativity difference " + d.diff + " on the 0 to 4 bonding continuum: " + d.verdict + ".");
 
-      denReadout.innerHTML =
-        '<div class="ro-grid">' +
-          '<div><span class="ro-k">Section 9 EN values</span><span class="ro-v">' + d.pair + '</span></div>' +
-          '<div><span class="ro-k">&Delta;EN</span><span class="ro-v mono">' + d.diff + '</span></div>' +
-          '<div><span class="ro-k">Guideline verdict</span><span class="ro-v">' + d.verdict + '</span></div>' +
-        '</div>' +
-        '<p style="margin:10px 0 0">' + d.note + '</p>';
+      const shortType = d.val > 1.8 ? "Ionic (\u2265 1.8)" : (d.val === 1.8 ? "Boundary (1.8)" : "Polar covalent");
+      denStats.innerHTML =
+        '<div class="stat"><div class="k">Booklet &sect;9 EN</div><div class="v">' + d.pair.replace(" and ", " / ") + '</div></div>' +
+        '<div class="stat"><div class="k">&Delta;EN</div><div class="v" style="color:' + pinColor + '">' + d.diff + '</div></div>' +
+        '<div class="stat"><div class="k">Bond character</div><div class="v">' + shortType + '</div></div>';
+      denExplain.innerHTML =
+        '<div class="callout-title">' + d.label + ' &middot; ' + d.verdict + '</div>' +
+        '<p>' + d.note + '</p>';
     }
     denBtns.forEach(function (b) { b.addEventListener("click", function () { renderDen(b.dataset.den); }); });
     renderDen("nacl");
@@ -304,7 +353,8 @@
     const catBtns = Array.prototype.slice.call(document.querySelectorAll("#cat-btns button"));
     const anBtns = Array.prototype.slice.call(document.querySelectorAll("#an-btns button"));
     const formSvg = byId("form-svg");
-    const formReadout = byId("form-readout");
+    const formStats = byId("form-stats");
+    const formExplain = byId("form-explain");
 
     function renderFormula() {
       const c = CATIONS[curCat];
@@ -374,13 +424,23 @@
         compoundName + "."
       );
 
-      formReadout.innerHTML =
-        '<div class="ro-grid">' +
-          '<div><span class="ro-k">Empirical formula</span><span class="ro-v mono" style="font-size:20px">' + formulaHtml + '</span></div>' +
-          '<div><span class="ro-k">Systematic name</span><span class="ro-v">' + compoundName + '</span></div>' +
-          '<div><span class="ro-k">Charge check</span><span class="ro-v mono">' + nCat + '(+' + c.charge + ') + ' + nAn + '(&minus;' + a.charge + ') = 0</span></div>' +
-        '</div>' +
-        '<p style="margin:10px 0 0">' + bracketNote + '</p>';
+      let trapMsg = "";
+      if (nCat > 1 && c.poly) {
+        trapMsg = ' <strong>Common mistake to avoid:</strong> without brackets, <span class="mono">' + c.html + '<sub>' + nCat + '</sub>' + anPart + '</span> would miscount the atoms inside the polyatomic ion.';
+      } else if (nAn > 1 && a.poly) {
+        trapMsg = ' <strong>Common mistake to avoid:</strong> without brackets, <span class="mono">' + catPart + a.html + '<sub>' + nAn + '</sub></span> would multiply only the last atom instead of the whole polyatomic ion.';
+      } else if (g > 1) {
+        trapMsg = ' <strong>Ratio simplified:</strong> dividing the raw ' + a.charge + ':' + c.charge + ' swap by ' + g + ' gives the simplest empirical ratio ' + nCat + ':' + nAn + ' (never leave it unsimplified).';
+      }
+
+      formStats.innerHTML =
+        '<div class="stat"><div class="k">Empirical formula</div><div class="v" style="color:var(--blue)">' + formulaHtml + '</div></div>' +
+        '<div class="stat"><div class="k">Systematic name</div><div class="v">' + compoundName + '</div></div>' +
+        '<div class="stat"><div class="k">Charge balance</div><div class="v">' + nCat + '(+' + c.charge + ') + ' + nAn + '(&minus;' + a.charge + ') = 0</div></div>';
+      formExplain.className = "callout wide " + (trapMsg ? "warn" : "good");
+      formExplain.innerHTML =
+        '<div class="callout-title">Charge Balance &amp; Bracket Rule Check</div>' +
+        '<p>Combining <strong>' + nCat + '</strong> ' + c.svgText + ' ion' + (nCat === 1 ? '' : 's') + ' (total +' + totalPos + ') with <strong>' + nAn + '</strong> ' + a.svgText + ' ion' + (nAn === 1 ? '' : 's') + ' (total &minus;' + totalNeg + ') gives an electrically neutral ratio of <strong>' + nCat + ' : ' + nAn + '</strong>, written as <span class="mono">' + formulaHtml + '</span> (' + compoundName + '). ' + bracketNote + trapMsg + '</p>';
     }
 
     catBtns.forEach(function (b) { b.addEventListener("click", function () { curCat = b.dataset.cat; renderFormula(); }); });
@@ -402,10 +462,10 @@
         e: "Binary ionic compounds use cation + anion with the -ide suffix, without Greek prefixes or Stock numerals for fixed-charge Group 2 metals: calcium nitride."
       },
       {
-        q: "Which formula correctly represents iron(III) sulfate?",
-        o: ["FeSO<sub>4</sub>", "Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>", "Fe<sub>3</sub>(SO<sub>4</sub>)<sub>2</sub>", "Fe<sub>2</sub>SO<sub>4</sub>"],
+        q: "Which formula correctly represents copper(II) phosphate?",
+        o: ["CuPO<sub>4</sub>", "Cu<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>", "Cu<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub>", "Cu<sub>3</sub>PO<sub>4</sub>"],
         a: 1,
-        e: "Iron(III) is Fe<sup>3+</sup> and sulfate is SO<sub>4</sub><sup>2&minus;</sup>. Balancing charges requires 2(+3) + 3(&minus;2) = 0, giving Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>."
+        e: "Copper(II) is Cu<sup>2+</sup> and phosphate is PO<sub>4</sub><sup>3&minus;</sup>. Balancing charges requires 3(+2) + 2(&minus;3) = 0, giving Cu<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>."
       },
       {
         q: "Which types of bonding are present in solid calcium nitrate, Ca(NO<sub>3</sub>)<sub>2</sub>?",

@@ -100,7 +100,8 @@
             <svg id="she-svg" viewBox="0 0 860 250" style="width:100%;min-width:640px;display:block" role="img" aria-label="Standard hydrogen electrode connected to selected half-cell"></svg>
           </div>
 
-          <div class="readout" id="she-readout" aria-live="polite"></div>
+          <div class="stat-row" id="she-stats" aria-live="polite"></div>
+          <div class="callout wide hl" id="she-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -109,6 +110,12 @@
       <div class="wrap">
         <p class="sec-label hl">Step 3 of 4 · Reading Section 19 Correctly (R3.2.12)</p>
         <h2>How to Read Oxidising and Reducing Power from <i>E</i><sup>&theta;</sup></h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step hl-step"><div class="sn">1</div><div><h4>Verify Standard Conditions First</h4><p>Standard electrode potentials apply strictly at <span class="mono">298 K</span>, <span class="mono">100 kPa</span> gas pressure, and <span class="mono">1.00 mol dm<sup>&minus;3</sup></span> aqueous ion concentration.</p></div></div>
+          <div class="step hl-step"><div class="sn">2</div><div><h4>Read Section 19 Left-to-Right as Reduction</h4><p>A more positive <span class="mono"><i>E</i><sup>&theta;</sup></span> favours the forward reaction (left-hand species is a stronger <strong>oxidising agent</strong>); a more negative <span class="mono"><i>E</i><sup>&theta;</sup></span> favours the reverse reaction (right-hand species is a stronger <strong>reducing agent</strong>).</p></div></div>
+          <div class="step hl-step"><div class="sn">3</div><div><h4>Include Pt(s) When No Solid Metal Exists</h4><p>Any half-cell containing only gases or aqueous ions (<span class="mono">H<sup>+</sup>/H<sub>2</sub></span>, <span class="mono">Fe<sup>3+</sup>/Fe<sup>2+</sup></span>, <span class="mono">Cl<sub>2</sub>/Cl<sup>&minus;</sup></span>) requires an inert platinum electrode on the outer edge of the IUPAC cell diagram.</p></div></div>
+        </div>
 
         <div class="grid-2">
           <div class="card top-purple">
@@ -127,6 +134,19 @@
               <li><strong>Aqueous/gaseous half-cells need Pt:</strong> If a half-cell contains no solid metal electrode (like <span class="mono">Fe<sup>3+</sup>/Fe<sup>2+</sup></span> or <span class="mono">Cl<sub>2</sub>/Cl<sup>&minus;</sup></span>), include an inert <span class="mono">Pt(s)</span> electrode in the cell diagram:<br><span class="mono">Pt(s) | Fe<sup>2+</sup>(aq), Fe<sup>3+</sup>(aq) || Cl<sub>2</sub>(g) | Cl<sup>&minus;</sup>(aq) | Pt(s)</span></li>
               <li><strong>ROOR order vs SHE convention:</strong> For a spontaneous voltaic cell diagram, put oxidation on the left (<strong>ROOR</strong>: Reduced | Oxidised || Oxidised | Reduced). When <em>measuring</em> standard <i>E</i><sup>&theta;</sup> against the SHE (Step 2), the SHE is kept on the left by convention so the voltmeter sign matches Section 19.</li>
             </ul>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Picking the Wrong Side of the Equilibrium</p>
+            <p class="m-wrong">Naming <span class="mono">Mg<sup>2+</sup>(aq)</span> as the strongest reducing agent because <span class="mono">Mg<sup>2+</sup>/Mg</span> is <span class="mono">&minus;2.37 V</span>.</p>
+            <p class="m-right"><strong>Fix:</strong> <span class="mono">Mg<sup>2+</sup></span> has already lost its valence electrons. The reduced solid <strong>Mg(s)</strong> on the right of the Section 19 equation is the strong reducing agent.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Thinking SHE Always Has Positive Electron Flow Outward</p>
+            <p class="m-wrong">Assuming electrons always leave the SHE because it is drawn on the left.</p>
+            <p class="m-right"><strong>Fix:</strong> SHE is placed on the left by measurement convention. For any negative-<span class="mono"><i>E</i><sup>&theta;</sup></span> half-cell (like Zn or Mg), electrons spontaneously flow <em>into</em> the SHE, reducing <span class="mono">H<sup>+</sup></span> to <span class="mono">H<sub>2</sub></span>.</p>
           </div>
         </div>
       </div>
@@ -212,10 +232,17 @@
         '<text x="772" y="225" text-anchor="middle" font-size="10" font-weight="700" fill="#1f5a96">+2.87 V (Oxidising)</text>' +
         '<circle cx="772" cy="' + (68 + ((c.e + 3.04) / 5.91) * 134).toFixed(1) + '" r="7" fill="#643899" stroke="#ffffff" stroke-width="2"/>';
 
-      byId("she-readout").innerHTML =
-        '<div class="kv"><span class="k">IUPAC cell notation (SHE on left)</span><span class="v mono">' + c.cell + '</span></div>' +
-        '<div class="kv"><span class="k">Spontaneous electron flow</span><span class="v">' + (toRight ? "SHE (left) &rarr; " + c.ox + " half-cell (right)" : c.red + " half-cell (right) &rarr; SHE (left)") + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Redox strength interpretation</span><span class="v">' + c.rank + '</span></div>';
+      byId("she-stats").innerHTML =
+        '<div class="stat"><div class="k">Standard <i>E</i><sup>&theta;</sup></div><div class="v">' + vStr + '</div></div>' +
+        '<div class="stat"><div class="k">Spontaneous e<sup>&minus;</sup> flow</div><div class="v">' + (toRight ? "SHE &rarr; Right" : "Right &rarr; SHE") + '</div></div>' +
+        '<div class="stat"><div class="k">SHE role</div><div class="v">' + (toRight ? "Anode (&minus;, ox)" : "Cathode (+, red)") + '</div></div>' +
+        '<div class="stat"><div class="k">Test half-cell role</div><div class="v">' + (toRight ? "Cathode (+, red)" : "Anode (&minus;, ox)") + '</div></div>';
+      byId("she-explain").innerHTML =
+        '<p><strong>IUPAC cell diagram (SHE on left):</strong> <span class="mono">' + c.cell + '</span>.</p>' +
+        '<p><strong>Interpretation:</strong> ' + c.rank + '. Because <i>E</i><sup>&theta;</sup> = ' + vStr + ' relative to 0.00 V, ' +
+        (toRight
+          ? (c.ox + ' accepts electrons more readily than H<sup>+</sup>(aq), so H<sub>2</sub>(g) is oxidised at the SHE and electrons flow left to right.')
+          : (c.red + ' loses electrons more readily than H<sub>2</sub>(g), so ' + c.red + ' is oxidised and electrons flow right to left into the SHE.')) + '</p>';
     }
 
     document.querySelectorAll("#she-btns button").forEach(function (b) {

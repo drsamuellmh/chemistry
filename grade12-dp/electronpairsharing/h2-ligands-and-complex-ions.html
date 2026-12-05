@@ -113,23 +113,22 @@
         <div class="card">
           <h3>Worked Example 1 &middot; Counter Ions Outside the Brackets</h3>
           <p><strong>Question:</strong> Deduce the charge on the complex ion in each neutral chromium(III) compound: (I) [Cr(H<sub>2</sub>O)<sub>6</sub>]Cl<sub>3</sub>, (II) [CrCl(H<sub>2</sub>O)<sub>5</sub>]Cl<sub>2</sub>&middot;H<sub>2</sub>O, (III) [CrCl<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>]Cl&middot;2H<sub>2</sub>O.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li>Water molecules are neutral (charge 0), whether inside the brackets or written as <strong>water of crystallisation</strong> (neutral water molecules trapped in the solid crystal, not bonded to the metal, written &middot;H<sub>2</sub>O outside).</li>
-            <li>The chloride <strong>counter ions</strong> (ions outside the square brackets that balance the overall charge) balance the complex ion's positive charge so the whole compound is neutral.</li>
-            <li>(I) 3 Cl<sup>&minus;</sup> outside &rarr; complex is <strong>3+</strong>; (II) 2 Cl<sup>&minus;</sup> outside &rarr; complex is <strong>2+</strong>; (III) 1 Cl<sup>&minus;</sup> outside &rarr; complex is <strong>1+</strong>.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Treat water as zero charge</h4><p>Water molecules are neutral (charge 0), whether inside the brackets or written as <strong>water of crystallisation</strong> (neutral water molecules trapped in the solid crystal, not bonded to the metal, written &middot;H<sub>2</sub>O outside).</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Count chloride counter ions outside</h4><p>The chloride <strong>counter ions</strong> (ions outside the square brackets that balance the overall charge) balance the complex ion's positive charge so the whole compound is neutral.</p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Deduce each complex charge</h4><p>(I) 3 Cl<sup>&minus;</sup> outside &rarr; complex is <strong>3+</strong>; (II) 2 Cl<sup>&minus;</sup> outside &rarr; complex is <strong>2+</strong>; (III) 1 Cl<sup>&minus;</sup> outside &rarr; complex is <strong>1+</strong>.</p></div></div>
+          </div>
           <p style="margin:0"><strong>Check with Cr<sup>3+</sup>:</strong> (I) +3 + 0 = +3; (II) +3 + (&minus;1) = +2; (III) +3 + 2(&minus;1) = +1. All three match.</p>
         </div>
 
         <div class="card">
           <h3>Worked Example 2 &middot; Reverse Algebra: Finding the Metal Oxidation State</h3>
           <p><strong>Question:</strong> Deduce the oxidation state of iron in [Fe(CN)<sub>6</sub>]<sup>3&minus;</sup>.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li>Let the oxidation state of Fe be <i>x</i>. Each cyanide ligand (CN<sup>&minus;</sup>) has a charge of &minus;1.</li>
-            <li>Write the charge balance equation: <code><i>x</i> + 6(&minus;1) = &minus;3</code>.</li>
-            <li>Solve: <code><i>x</i> &minus; 6 = &minus;3 &rarr; <i>x</i> = +3</code>.</li>
-          </ol>
-          <p style="margin:0"><strong>Answer:</strong> Iron has oxidation state <strong>+3</strong> (Fe<sup>3+</sup>, iron(III)).</p>
+          <div class="steps" style="margin:12px 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Assign ligand charges</h4><p>Let the oxidation state of Fe be <i>x</i>. Each cyanide ligand (CN<sup>&minus;</sup>) has a charge of &minus;1.</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Set up charge balance</h4><p><code><i>x</i> + 6(&minus;1) = &minus;3</code></p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Solve for the metal</h4><p><code><i>x</i> &minus; 6 = &minus;3 &rarr; <i>x</i> = +3</code> (iron(III), Fe<sup>3+</sup>).</p></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -141,7 +140,13 @@
         <h2>Complex Ion Builder &amp; Charge Calculator</h2>
         <p>Inspect eight exam-classic complex ions spanning monodentate, bidentate, and hexadentate ligands.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Complex Ion Builder &middot; R3.4.8</span>
+              <h3>Inspect coordinate bonds, coordination number, geometry, and charge balance</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click any complex ion below</strong> to view its coordinate-bond diagram, coordination number, geometry, and exact charge algebra.</div>
           <div class="btn-row" id="cx-btns" role="group" aria-label="Select a transition-metal complex ion">
             <button class="btn active" type="button" data-c="0" aria-pressed="true">[Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup></button>
@@ -156,7 +161,49 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="cx-svg" viewBox="0 0 720 210" style="width:100%;min-width:540px;display:block" role="img" aria-label="Complex ion coordinate bond structure"></svg>
           </div>
-          <div class="readout" id="cx-readout" aria-live="polite"></div>
+          <div class="stat-row" id="cx-stats"></div>
+          <div class="callout wide hl" id="cx-note" aria-live="polite"></div>
+        </div>
+
+        <div class="bench hl-bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Charge &amp; Coordination Number Calculator &middot; Mistake-Trap Checker</span>
+              <h3>Build your own complex ion and check for sign &amp; denticity traps</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Choose a central metal cation and ligand set below to calculate the exact complex charge, coordination number, and see what happens if a student falls for the classic ligand-count or sign trap.</div>
+          <div class="btn-row" id="calc-m-btns" role="group" aria-label="Select central metal ion">
+            <button class="btn active" type="button" data-m="Fe,2" aria-pressed="true">Fe<sup>2+</sup> (+2)</button>
+            <button class="btn" type="button" data-m="Fe,3" aria-pressed="false">Fe<sup>3+</sup> (+3)</button>
+            <button class="btn" type="button" data-m="Co,3" aria-pressed="false">Co<sup>3+</sup> (+3)</button>
+            <button class="btn" type="button" data-m="Cu,2" aria-pressed="false">Cu<sup>2+</sup> (+2)</button>
+            <button class="btn" type="button" data-m="Cr,3" aria-pressed="false">Cr<sup>3+</sup> (+3)</button>
+          </div>
+          <div class="btn-row" id="calc-l-btns" style="margin-top:8px" role="group" aria-label="Select ligand set">
+            <button class="btn active" type="button" data-l="0" aria-pressed="true">6 &times; H<sub>2</sub>O (0, mono)</button>
+            <button class="btn" type="button" data-l="1" aria-pressed="false">6 &times; CN<sup>&minus;</sup> (&minus;1, mono)</button>
+            <button class="btn" type="button" data-l="2" aria-pressed="false">4 &times; Cl<sup>&minus;</sup> (&minus;1, mono)</button>
+            <button class="btn" type="button" data-l="3" aria-pressed="false">3 &times; en (0, bidentate)</button>
+            <button class="btn" type="button" data-l="4" aria-pressed="false">3 &times; C<sub>2</sub>O<sub>4</sub><sup>2&minus;</sup> (&minus;2, bidentate)</button>
+            <button class="btn" type="button" data-l="5" aria-pressed="false">1 &times; EDTA<sup>4&minus;</sup> (&minus;4, hexadentate)</button>
+          </div>
+          <div class="stat-row" id="calc-stats"></div>
+          <div class="callout wide hl" id="calc-note" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Ligands &amp; Complex Ions</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"The coordination number of [Cu(en)<sub>3</sub>]<sup>2+</sup> is 3 and [Cu(EDTA)]<sup>2&minus;</sup> is 1."</p>
+            <p class="m-right"><strong>Correction:</strong> Coordination number counts <strong>coordinate bonds</strong>, not ligands: 3 bidentate <em>en</em> = <strong>6</strong> bonds; 1 hexadentate EDTA<sup>4&minus;</sup> = <strong>6</strong> bonds.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"In [CrCl<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>]Cl&middot;2H<sub>2</sub>O, the water outside the brackets changes the complex charge."</p>
+            <p class="m-right"><strong>Correction:</strong> Water of crystallisation (&middot;2H<sub>2</sub>O) is neutral (charge 0). Only the 1 Cl<sup>&minus;</sup> counter ion outside balances the complex, so the complex charge is <strong>1+</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -302,7 +349,8 @@
 
     const cxBtns = Array.prototype.slice.call(document.querySelectorAll("#cx-btns button"));
     const cxSvg = byId("cx-svg");
-    const cxOut = byId("cx-readout");
+    const cxStats = byId("cx-stats");
+    const cxNote = byId("cx-note");
     function showCx(idx) {
       cxBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -312,9 +360,11 @@
       const c = COMPLEXES[idx];
       cxSvg.setAttribute("aria-label", c.label);
       cxSvg.innerHTML = c.svg;
-      cxOut.innerHTML =
-        '<div class="ro-k">' + c.name + '</div>' +
-        '<div class="ro-v">Charge: ' + c.calc + ' &nbsp;|&nbsp; CN: ' + c.cn + '</div>' +
+      cxStats.innerHTML =
+        '<div class="stat"><div class="k">Coordination Number</div><div class="v">' + c.cn.split(" ")[0] + ' (' + c.shape + ')</div></div>' +
+        '<div class="stat"><div class="k">Charge Balance</div><div class="v">' + c.calc + '</div></div>';
+      cxNote.innerHTML =
+        '<div class="callout-title">' + c.name + ' &middot; ' + c.cn + '</div>' +
         '<p style="margin:6px 0 0">' + c.note + '</p>';
     }
     cxBtns.forEach(function (b) {
@@ -322,17 +372,79 @@
     });
     showCx(0);
 
+    /* Interactive Complex Charge & Denticity Mistake-Trap Calculator */
+    (function () {
+      const mBtns = Array.prototype.slice.call(document.querySelectorAll("#calc-m-btns button"));
+      const lBtns = Array.prototype.slice.call(document.querySelectorAll("#calc-l-btns button"));
+      const cStats = byId("calc-stats"), cNote = byId("calc-note");
+      const LSETS = [
+        { formula: "(H<sub>2</sub>O)<sub>6</sub>", count: 6, q: 0, dent: 1, shape: "Octahedral", trap: "All 6 water ligands are neutral (0), so forgetting ligand charge does not change the answer here, unlike anionic ligands." },
+        { formula: "(CN)<sub>6</sub>", count: 6, q: -1, dent: 1, shape: "Octahedral", trap: "Sign trap: if you forget the &minus;1 charge on each CN<sup>&minus;</sup>, you wrongly get the metal's positive charge instead of subtracting 6." },
+        { formula: "Cl<sub>4</sub>", count: 4, q: -1, dent: 1, shape: "Tetrahedral", trap: "Sign trap: subtracting 4(&minus;1) turns a +2 or +3 metal cation into an overall anionic complex (2&minus; or 1&minus;)." },
+        { formula: "(en)<sub>3</sub>", count: 3, q: 0, dent: 2, shape: "Octahedral", trap: "Denticity trap: counting ligands instead of bonds gives CN = 3 (WRONG). Each bidentate <em>en</em> forms 2 bonds, so CN = 3 &times; 2 = 6." },
+        { formula: "(C<sub>2</sub>O<sub>4</sub>)<sub>3</sub>", count: 3, q: -2, dent: 2, shape: "Octahedral", trap: "Double trap: each oxalate is BOTH bidentate (CN = 3 &times; 2 = 6, not 3) AND carries a &minus;2 charge (total ligand charge = &minus;6, not &minus;3)." },
+        { formula: "(EDTA)", count: 1, q: -4, dent: 6, shape: "Octahedral", trap: "Denticity trap: 1 EDTA<sup>4&minus;</sup> ligand wraps around the metal with 6 donor atoms (CN = 6, not 1) and contributes &minus;4 to the net charge." }
+      ];
+      let mSym = "Fe", mOx = 2, lIdx = 0;
+
+      function fmtCharge(n) {
+        if (n === 0) return "0 (neutral)";
+        return n > 0 ? (n === 1 ? "+" : n + "+") : (n === -1 ? "&minus;" : Math.abs(n) + "&minus;");
+      }
+
+      function renderCalc() {
+        const L = LSETS[lIdx];
+        const net = mOx + L.count * L.q;
+        const cn = L.count * L.dent;
+        const chSup = net === 0 ? "" : '<sup>' + fmtCharge(net) + '</sup>';
+        const formula = '[' + mSym + L.formula + ']' + chSup;
+        cStats.innerHTML =
+          '<div class="stat"><div class="k">Complex Formula</div><div class="v">' + formula + '</div></div>' +
+          '<div class="stat"><div class="k">Net Charge</div><div class="v">' + fmtCharge(net) + '</div></div>' +
+          '<div class="stat"><div class="k">Coordination Number</div><div class="v">' + cn + ' (' + L.shape + ')</div></div>';
+        cNote.innerHTML =
+          '<div class="callout-title">Charge Algebra &amp; Mistake Check</div>' +
+          '<p style="margin:6px 0 4px"><strong>Working:</strong> (+' + mOx + ') + ' + L.count + ' &times; (' + L.q + ') = <strong>' + (net > 0 ? '+' + net : net) + '</strong> &nbsp;|&nbsp; <strong>Coordinate bonds:</strong> ' + L.count + ' ligand(s) &times; ' + L.dent + ' donor atom(s) = <strong>' + cn + '</strong>.</p>' +
+          '<p style="margin:0"><strong>Trap check:</strong> ' + L.trap + '</p>';
+      }
+
+      mBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          const p = b.dataset.m.split(",");
+          mSym = p[0]; mOx = Number(p[1]);
+          mBtns.forEach(function (x) {
+            const act = x === b;
+            x.classList.toggle("active", act);
+            x.setAttribute("aria-pressed", act ? "true" : "false");
+          });
+          renderCalc();
+        });
+      });
+      lBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          lIdx = Number(b.dataset.l);
+          lBtns.forEach(function (x) {
+            const act = x === b;
+            x.classList.toggle("active", act);
+            x.setAttribute("aria-pressed", act ? "true" : "false");
+          });
+          renderCalc();
+        });
+      });
+      renderCalc();
+    })();
+
     quickCheck(byId("qc-h2"), [
       {
-        q: "What is the oxidation state of iron in the complex ion [Fe(CN)<sub>6</sub>]<sup>3&minus;</sup>?",
+        q: "What is the oxidation state of chromium in the complex ion [Cr(NH<sub>3</sub>)<sub>2</sub>Cl<sub>4</sub>]<sup>&minus;</sup>?",
         o: [
           "+2",
           "+3",
-          "&minus;3",
-          "+6"
+          "&minus;1",
+          "+5"
         ],
         a: 1,
-        e: "Each cyanide ligand (CN<sup>&minus;</sup>) has a &minus;1 charge: Fe + 6(&minus;1) = &minus;3 &rarr; Fe = +3 (iron(III))."
+        e: "NH<sub>3</sub> is neutral (0) and each Cl<sup>&minus;</sup> is &minus;1: Cr + 2(0) + 4(&minus;1) = &minus;1 &rarr; Cr = +3 (chromium(III))."
       },
       {
         q: "What is the coordination number of copper in [Cu(en)<sub>3</sub>]<sup>2+</sup>, where <em>en</em> is 1,2-diaminoethane?",
@@ -357,7 +469,7 @@
         e: "NH<sub>3</sub> is neutral (0) and Cl<sup>&minus;</sup> is &minus;1: +3 + 4(0) + 2(&minus;1) = +1, giving [Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup>."
       },
       {
-        q: "The compound [CrCl(H<sub>2</sub>O)<sub>5</sub>]Cl<sub>2</sub>&middot;H<sub>2</sub>O is electrically neutral. What is the charge on its complex ion?",
+        q: "The coordination compound [Co(NH<sub>3</sub>)<sub>5</sub>Br]Br<sub>2</sub> is electrically neutral. What is the charge on its complex ion?",
         o: [
           "2+",
           "3+",
@@ -365,7 +477,7 @@
           "0"
         ],
         a: 0,
-        e: "There are two Cl<sup>&minus;</sup> counter ions outside the square brackets (and neutral water of crystallisation), so the complex ion [CrCl(H<sub>2</sub>O)<sub>5</sub>]<sup>2+</sup> must have a 2+ charge."
+        e: "There are two Br<sup>&minus;</sup> counter ions outside the square brackets, so the complex ion [Co(NH<sub>3</sub>)<sub>5</sub>Br]<sup>2+</sup> must have a 2+ charge to balance them."
       },
       {
         q: "Which ligand is hexadentate, forming six coordinate bonds to a single central metal ion?",

@@ -99,15 +99,20 @@
         <h2>Interactive Resonance &amp; Bond Order Explorer</h2>
 
         <div class="bench hl-bench" id="res-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Resonance &amp; Bond Order Explorer &middot; Structure 2.2.11</span>
+              <h3>Compare delocalised hybrids, fractional bond orders, and measured bond lengths</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a delocalised species</strong> to inspect its resonance hybrid structure, fractional bond order, and measured bond length.</div>
           <div class="btn-row" id="res-btns" role="group" aria-label="Select resonance species"></div>
 
-          <div class="grid-2" style="margin-top:18px;align-items:center">
-            <div class="svg-stage">
-              <svg id="res-svg" viewBox="0 0 420 230" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Resonance hybrid diagram"></svg>
-            </div>
-            <div class="readout" id="res-readout" aria-live="polite"></div>
+          <div class="svg-stage" style="margin-top:16px">
+            <svg id="res-svg" viewBox="0 0 420 230" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Resonance hybrid diagram"></svg>
           </div>
+          <div class="stat-row" id="res-stats"></div>
+          <div class="callout hl wide" id="res-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -142,7 +147,13 @@
         <p>Hydrogenation enthalpy (&Delta;<i>H</i><sup>&ominus;</sup><sub>hyd</sub>) measures how much energy is released when H<sub>2</sub> adds across C=C bonds to form cyclohexane:</p>
 
         <div class="bench hl-bench">
-          <div class="scroll-x">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Thermochemical Proof &middot; Structure 2.2.12</span>
+              <h3>Hydrogenation Enthalpy Ladder: Benzene vs Hypothetical Kekul&eacute; Triene</h3>
+            </div>
+          </div>
+          <div class="scroll-x" style="margin-top:12px">
             <svg viewBox="0 0 740 260" style="width:100%;min-width:560px;display:block" role="img" aria-label="Enthalpy of hydrogenation ladder for cyclohexene, Kekule triene, and benzene">
               <defs>
                 <marker id="dharr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -200,6 +211,26 @@
           <div class="card">
             <h3>Chemical Evidence 2: Only 3 Dibromobenzene Isomers</h3>
             <p>Fixed Kekul&eacute; bonds would predict <strong>two</strong> distinct 1,2-dibromobenzene isomers (one with Br atoms across a C=C double bond, one across a C&minus;C single bond), giving 4 isomers in total. Experimentally, only <strong>one</strong> 1,2-isomer exists (3 isomers total: 1,2-, 1,3-, and 1,4-), confirming all six C&ndash;C bonds are equivalent.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px">3-Pillar Evidence Summary for Delocalised Benzene (Paper 2 Checklist)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl"><div class="sn">1</div><div><h4>Physical evidence (X-ray diffraction)</h4><p>All six C&ndash;C bond lengths are identical at <strong>140 pm</strong> (intermediate between C&minus;C 154 pm and C=C 134 pm), forming a regular planar hexagon (120&deg;).</p></div></div>
+          <div class="step hl"><div class="sn">2</div><div><h4>Thermochemical evidence (hydrogenation enthalpy)</h4><p>Actual &Delta;<i>H</i><sup>&ominus;</sup><sub>hyd</sub> (&minus;208 kJ mol<sup>&minus;1</sup>) is <strong>152 kJ mol<sup>&minus;1</sup> less exothermic</strong> than expected for three isolated C=C bonds (&minus;360 kJ mol<sup>&minus;1</sup>), proving delocalisation lowers benzene's energy.</p></div></div>
+          <div class="step hl"><div class="sn">3</div><div><h4>Chemical evidence (reactivity &amp; isomer count)</h4><p>Benzene resists addition with Br<sub>2</sub>(aq) and undergoes <strong>electrophilic substitution</strong> to preserve the aromatic ring; only <strong>3</strong> isomers of dibromobenzene exist (only one 1,2-isomer).</p></div></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 1</span>
+            <p class="m-wrong">&ldquo;Ozone and benzene rapidly flip back and forth between their two resonance structures.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Resonance structures do <em>not</em> oscillate in time. The real species exists permanently as one single <strong>resonance hybrid</strong> with delocalised &pi; electrons and identical intermediate bonds.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 2</span>
+            <p class="m-wrong">&ldquo;Benzene's 152 kJ mol<sup>&minus;1</sup> resonance energy means benzene has higher energy than cyclohexa-1,3,5-triene.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Benzene releases <em>less</em> heat on hydrogenation (&minus;208 vs &minus;360 kJ mol<sup>&minus;1</sup>) because it starts <strong>152 kJ mol<sup>&minus;1</sup> lower in enthalpy</strong> (more thermodynamically stable).</p>
           </div>
         </div>
       </div>
@@ -298,19 +329,20 @@
 
     const rBtns = byId("res-btns");
     const rSvg = byId("res-svg");
-    const rRead = byId("res-readout");
+    const rStats = byId("res-stats");
+    const rExplain = byId("res-explain");
 
     function renderRes(idx) {
       const s = RES_SPECIES[idx];
       Array.prototype.forEach.call(rBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
       rSvg.innerHTML = s.svg;
-      rRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Contributing structures</span><strong>' + s.structs + '</strong></div>' +
-          '<div class="kv"><span>Delocalised bond order</span><strong>' + s.bo + '</strong></div>' +
-          '<div class="kv"><span>Measured bond length</span><strong>' + s.len + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + s.note + '</p>';
+      rStats.innerHTML =
+        '<div class="stat"><div class="k">Contributing Forms</div><div class="v">' + s.structs + '</div></div>' +
+        '<div class="stat"><div class="k">Delocalised Bond Order</div><div class="v" style="color:var(--purple)">' + s.bo + '</div></div>' +
+        '<div class="stat"><div class="k">Measured Bond Length</div><div class="v">' + s.len + '</div></div>';
+      rExplain.innerHTML =
+        '<div class="callout-title">' + s.btn + ' &middot; Delocalisation &amp; Stability</div>' +
+        '<p>' + s.note + '</p>';
     }
 
     RES_SPECIES.forEach(function (s, idx) {
@@ -341,10 +373,10 @@
         e: "A resonance hybrid does NOT oscillate; its &pi; electrons are delocalised equally over both O&ndash;O links, giving two identical bonds of order 1.5."
       },
       {
-        q: "Given &Delta;<i>H</i><sup>&ominus;</sup><sub>hyd</sub>(cyclohexene) = &minus;120 kJ mol<sup>&minus;1</sup> and &Delta;<i>H</i><sup>&ominus;</sup><sub>hyd</sub>(benzene) = &minus;208 kJ mol<sup>&minus;1</sup>, what is the resonance stabilisation energy of benzene?",
-        o: ["152 kJ mol<sup>&minus;1</sup>", "88 kJ mol<sup>&minus;1</sup>", "360 kJ mol<sup>&minus;1</sup>", "328 kJ mol<sup>&minus;1</sup>"],
+        q: "A hypothetical cyclic triene with three isolated double bonds would have &Delta;<i>H</i><sup>&ominus;</sup><sub>hyd</sub> = &minus;356 kJ mol<sup>&minus;1</sup>, whereas the real delocalised aromatic ring has &Delta;<i>H</i><sup>&ominus;</sup><sub>hyd</sub> = &minus;205 kJ mol<sup>&minus;1</sup>. What is its resonance stabilisation energy?",
+        o: ["151 kJ mol<sup>&minus;1</sup>", "561 kJ mol<sup>&minus;1</sup>", "119 kJ mol<sup>&minus;1</sup>", "205 kJ mol<sup>&minus;1</sup>"],
         a: 0,
-        e: "Hypothetical cyclohexa-1,3,5-triene would release 3 &times; 120 = 360 kJ mol<sup>&minus;1</sup>. Actual benzene releases only 208 kJ mol<sup>&minus;1</sup>, so it is 360 &minus; 208 = 152 kJ mol<sup>&minus;1</sup> lower in energy (more stable)."
+        e: "The real aromatic ring releases 356 &minus; 205 = 151 kJ mol<sup>&minus;1</sup> less energy on hydrogenation, meaning delocalisation lowers its enthalpy by 151 kJ mol<sup>&minus;1</sup>."
       },
       {
         q: "How does the number of structural isomers of dibromobenzene (C<sub>6</sub>H<sub>4</sub>Br<sub>2</sub>) support the delocalised model of benzene?",

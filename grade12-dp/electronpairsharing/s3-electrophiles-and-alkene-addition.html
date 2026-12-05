@@ -70,6 +70,12 @@
         </div>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Species Classifier &middot; R3.4.4</span>
+              <h3>Classify electrophiles, nucleophiles, and dual-role species</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click any species below</strong> to classify it as an electrophile, a nucleophile, or dual-role (depending on reaction partner).</div>
           <div class="btn-row" id="el-btns" role="group" aria-label="Classify species as electrophile or nucleophile">
             <button class="btn active" type="button" data-e="0" aria-pressed="true">H<sup>+</sup></button>
@@ -80,7 +86,8 @@
             <button class="btn" type="button" data-e="5" aria-pressed="false">OH<sup>&minus;</sup></button>
             <button class="btn" type="button" data-e="6" aria-pressed="false">H<sub>2</sub>O</button>
           </div>
-          <div class="readout" id="el-readout" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row" id="el-stats"></div>
+          <div class="callout wide" id="el-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -180,10 +187,10 @@
         <div class="card">
           <h3>Worked Example &middot; Deducing an Alkene Addition Product</h3>
           <p><strong>Question:</strong> Deduce the structural formula and name of the product when propene (CH<sub>3</sub>CH=CH<sub>2</sub>) reacts with Br<sub>2</sub> at room temperature.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li>Locate the C=C double bond (between C1 and C2) and change it to a C&ndash;C single bond.</li>
-            <li>Add one Br atom to C1 and one Br atom to C2 (never both to the same carbon, and never to C3).</li>
-          </ol>
+          <div class="steps" style="margin:12px 0">
+            <div class="step"><div class="sn">1</div><div><h4>Open the C=C double bond</h4><p>Locate the C=C bond between C1 and C2 and convert it to a C&ndash;C single bond (breaking the weaker &pi; bond).</p></div></div>
+            <div class="step"><div class="sn">2</div><div><h4>Attach one atom to each C=C carbon</h4><p>Add one Br atom to C1 and one Br atom to C2 (never both to the same carbon, and never to C3).</p></div></div>
+          </div>
           <p style="margin:0"><strong>Answer:</strong> CH<sub>3</sub>CHBrCH<sub>2</sub>Br (<strong>1,2-dibromopropane</strong>). Notice how the two added atoms always sit on the two carbons that originally formed the C=C double bond.</p>
         </div>
       </div>
@@ -197,6 +204,12 @@
         <p>Bromine water, Br<sub>2</sub>(aq), is an orange-yellow solution. Shaking an unknown hydrocarbon with bromine water <strong>in the dark</strong> (no UV light) distinguishes an alkene from an alkane immediately.</p>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Dark Test-Tube Lab &middot; R3.4.5 vs R3.3</span>
+              <h3>Distinguish cyclohexene from cyclohexane using bromine water in the dark</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Switch between the two test tubes below</strong> to compare cyclohexene (alkene) and cyclohexane (alkane) shaken with orange bromine water in the dark.</div>
           <div class="btn-row" id="br-btns" role="group" aria-label="Select hydrocarbon test tube">
             <button class="btn active" type="button" data-t="0" aria-pressed="true">Tube A: Cyclohexene + Br<sub>2</sub>(aq) (dark)</button>
@@ -205,11 +218,22 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="br-svg" viewBox="0 0 740 210" style="width:100%;min-width:560px;display:block" role="img" aria-label="Bromine water test tube comparison"></svg>
           </div>
-          <div class="readout" id="br-readout" aria-live="polite"></div>
+          <div class="stat-row" id="br-stats"></div>
+          <div class="callout wide" id="br-note" aria-live="polite"></div>
         </div>
 
-        <div class="callout warn">
-          <strong>Exam wording trap:</strong> Always write that bromine water <strong>decolourises</strong> (changes from <strong>orange to colourless</strong>). Never write "turns clear": an orange solution is already clear (transparent).
+        <h3 style="margin-top:24px">Examiner Myth-Buster &middot; Bromine Water Test</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"When shaken with an alkene, bromine water turns clear."</p>
+            <p class="m-right"><strong>IB mark-scheme wording:</strong> Always write that bromine water <strong>decolourises</strong> (changes from <strong>orange to colourless</strong>). An orange solution is already clear (transparent).</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Alkanes also decolourise bromine water immediately in the dark."</p>
+            <p class="m-right"><strong>Correction:</strong> Alkanes have no C=C &pi; bond and stay orange in the dark; they only react slowly via R3.3 free-radical substitution under <strong>UV light</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -271,17 +295,30 @@
     ];
 
     const elBtns = Array.prototype.slice.call(document.querySelectorAll("#el-btns button"));
-    const elOut = byId("el-readout");
+    const elStats = byId("el-stats");
+    const elNote = byId("el-note");
+    const EL_META = [
+      { sp: "H<sup>+</sup>", role: "Charged electrophile", site: "Empty 1s orbital (+1)" },
+      { sp: "HBr", role: "Neutral electrophile", site: "Permanent &delta;+ on H" },
+      { sp: "Br<sub>2</sub>", role: "Neutral electrophile", site: "Induced &delta;+ near C=C" },
+      { sp: "NO<sub>2</sub><sup>+</sup>", role: "Charged electrophile", site: "Full +1 on N" },
+      { sp: "CH<sub>3</sub>Br", role: "Neutral electrophile", site: "Polar &delta;+ carbon" },
+      { sp: "OH<sup>&minus;</sup>", role: "Nucleophile (not E<sup>+</sup>)", site: "3 lone pairs on O (&minus;1)" },
+      { sp: "H<sub>2</sub>O", role: "Dual-role species", site: "O lone pairs / &delta;+ H" }
+    ];
     function showEl(idx) {
       elBtns.forEach(function (b, i) {
         const act = i === idx;
         b.classList.toggle("active", act);
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
-      elOut.innerHTML =
-        '<div class="ro-k">Classification</div>' +
-        '<div class="ro-v">' + EL_DATA[idx].title + '</div>' +
-        '<p style="margin:6px 0 0">' + EL_DATA[idx].body + '</p>';
+      const m = EL_META[idx];
+      elStats.innerHTML =
+        '<div class="stat"><div class="k">Species</div><div class="v">' + m.sp + '</div></div>' +
+        '<div class="stat"><div class="k">Role</div><div class="v">' + m.role + '</div></div>' +
+        '<div class="stat"><div class="k">Reactive Feature</div><div class="v">' + m.site + '</div></div>';
+      elNote.className = "callout wide " + (idx === 5 ? "trap" : idx === 6 ? "warn" : "");
+      elNote.innerHTML = '<div class="callout-title">' + EL_DATA[idx].title + '</div><p style="margin:6px 0 0">' + EL_DATA[idx].body + '</p>';
     }
     elBtns.forEach(function (b) {
       b.addEventListener("click", function () { showEl(Number(b.dataset.e)); });
@@ -339,7 +376,12 @@
 
     const brBtns = Array.prototype.slice.call(document.querySelectorAll("#br-btns button"));
     const brSvg = byId("br-svg");
-    const brOut = byId("br-readout");
+    const brStats = byId("br-stats");
+    const brNote = byId("br-note");
+    const BR_META = [
+      { hc: "Cyclohexene (C=C)", obs: "Orange &rarr; colourless", rxn: "Electrophilic addition" },
+      { hc: "Cyclohexane (C&ndash;C)", obs: "Stays orange", rxn: "No reaction in dark" }
+    ];
     function showBr(idx) {
       brBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -347,12 +389,18 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const m = BR_MODES[idx];
+      const bm = BR_META[idx];
       brSvg.setAttribute("aria-label", m.label);
       brSvg.innerHTML = m.svg;
-      brOut.innerHTML =
-        '<div class="ro-k">' + m.title + '</div>' +
-        '<div class="ro-v">' + m.eq + '</div>' +
-        '<p style="margin:6px 0 0">' + m.note + '</p>';
+      brStats.innerHTML =
+        '<div class="stat"><div class="k">Hydrocarbon</div><div class="v">' + bm.hc + '</div></div>' +
+        '<div class="stat"><div class="k">Observation (Dark)</div><div class="v">' + bm.obs + '</div></div>' +
+        '<div class="stat"><div class="k">Outcome</div><div class="v">' + bm.rxn + '</div></div>';
+      brNote.className = "callout wide " + (idx === 0 ? "good" : "warn");
+      brNote.innerHTML =
+        '<div class="callout-title">' + m.title + '</div>' +
+        '<p style="margin:6px 0 4px"><strong>Equation:</strong> ' + m.eq + '</p>' +
+        '<p style="margin:0">' + m.note + '</p>';
     }
     brBtns.forEach(function (b) {
       b.addEventListener("click", function () { showBr(Number(b.dataset.t)); });

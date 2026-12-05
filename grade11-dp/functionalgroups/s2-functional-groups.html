@@ -309,6 +309,52 @@
             </ul>
           </div>
         </div>
+
+        <h3>4-Step IB Exam Protocol: Identifying Functional Groups in Polyfunctional Molecules</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Scan for every heteroatom and carbon-carbon multiple bond</h4>
+              <p>Circle all oxygen, nitrogen, and halogen atoms along with any C=C, C&equiv;C, or aromatic benzene rings. Ignore ordinary C&ndash;C and C&ndash;H single bonds in the alkyl skeleton.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Check every C=O for adjacent O or N atoms before naming</h4>
+              <p>If a carbonyl carbon is directly bonded to &ndash;OH, &ndash;O&ndash;R', or &ndash;NH&ndash;, treat the entire composite unit as one functional group: <strong>carboxyl</strong> (&ndash;COOH), <strong>ester</strong> (&ndash;COO&ndash;), or <strong>amido</strong> (&ndash;CONH&ndash;). Never split these into two smaller groups.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Distinguish remaining carbonyls and free &ndash;OH or &ndash;O&ndash; sites</h4>
+              <p>A terminal C=O bonded to H (&ndash;CHO) belongs to an <strong>aldehyde</strong>, whereas an internal C=O flanked by two carbons belongs to a <strong>ketone</strong>. A free &ndash;OH not attached to C=O is a <strong>hydroxyl</strong> group, and an &ndash;O&ndash; bridge between two saturated carbons is an <strong>alkoxy</strong> group.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Check whether the question asks for functional group or compound class</h4>
+              <p>Write the exact IB functional group term (<strong>hydroxyl</strong>, <strong>carboxyl</strong>, <strong>alkoxy</strong>, <strong>amino</strong>, <strong>amido</strong>, <strong>halogeno</strong>, <strong>phenyl</strong>) when asked for the functional group, and the class name (alcohol, carboxylic acid, ether, amine, amide, halogenoalkane) only when asked for the class.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Examiner Myth-Busters</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <h4>"Aspirin contains a ketone, an ether, a carbonyl, and a hydroxyl group."</h4>
+            <p><strong>Examiner reality:</strong> Splitting composite C=O groups loses marks immediately. Because oxygen lone pairs delocalise into the adjacent C=O bond, aspirin contains exactly three IB functional groups: <strong>phenyl</strong> (benzene ring), <strong>carboxyl</strong> (&ndash;COOH), and <strong>ester</strong> (&ndash;OCOCH<sub>3</sub>).</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <h4>"Propanone (CH<sub>3</sub>COCH<sub>3</sub>) is unsaturated because it contains a C=O double bond."</h4>
+            <p><strong>Examiner reality:</strong> In IB DP Chemistry, unsaturation refers specifically to carbon-carbon multiple bonds (C=C or C&equiv;C) or aromatic rings. A polar C=O double bond does not make the carbon chain unsaturated.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -321,7 +367,7 @@
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Workbench · S3.2.2</span>
+              <div class="bench-kicker">Interactive Workbench · S3.2.2</div>
               <h3>Functional Group &amp; Class Spotter Lab</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Workbench mode">
@@ -348,13 +394,13 @@
                 <p class="muted" style="font-size:13.5px;margin-top:8px" id="fg-svg-cap"></p>
               </div>
               <div>
-                <div class="ro-grid">
-                  <div class="ro-card"><span class="ro-k">Functional Group Name</span><span class="ro-v" id="fg-name"></span></div>
-                  <div class="ro-card"><span class="ro-k">Compound Class</span><span class="ro-v" id="fg-cls"></span></div>
-                  <div class="ro-card"><span class="ro-k">Prefix / Suffix</span><span class="ro-v" id="fg-affix"></span></div>
-                  <div class="ro-card"><span class="ro-k">Example Molecule</span><span class="ro-v" id="fg-ex"></span></div>
+                <div class="stat-row">
+                  <div class="stat"><div class="k">Functional Group</div><div class="v" id="fg-name"></div></div>
+                  <div class="stat"><div class="k">Compound Class</div><div class="v" id="fg-cls"></div></div>
+                  <div class="stat"><div class="k">Prefix / Suffix</div><div class="v" id="fg-affix"></div></div>
+                  <div class="stat"><div class="k">Example</div><div class="v" id="fg-ex"></div></div>
                 </div>
-                <div class="callout info" style="margin-top:14px" id="fg-imf" aria-live="polite"></div>
+                <div class="callout wide" style="margin-top:14px" id="fg-imf" aria-live="polite"></div>
               </div>
             </div>
           </div>
@@ -374,7 +420,7 @@
               <div class="btn-row" id="poly-tags" role="group" aria-label="Highlight functional groups"></div>
             </div>
 
-            <div class="callout info" style="margin-top:14px" id="poly-note" aria-live="polite"></div>
+            <div class="callout wide" style="margin-top:14px" id="poly-note" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -403,8 +449,8 @@
     var GROUPS = [
       {
         id: "alkene", cat: "hc", name: "Alkenyl (C=C)", cls: "Alkene", formula: "&ndash;C=C&ndash;",
-        affix: "&ndash;ene", ex: "Ethene (CH<sub>2</sub>=CH<sub>2</sub>)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Non-polar hydrocarbon bond; intermolecular forces are London dispersion forces only. Unsaturated carbon-carbon double bond is electron-rich and undergoes addition reactions.",
+        affix: "&ndash;ene", ex: "Ethene",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>2</sub>=CH<sub>2</sub>):</strong> Non-polar hydrocarbon bond; intermolecular forces are London dispersion forces only. Unsaturated carbon-carbon double bond is electron-rich and undergoes addition reactions.",
         cap: "Planar C=C double bond (120&deg;)",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Alkenyl functional group">' +
           '<line x1="72" y1="51" x2="138" y2="51" stroke="#a23b1e" stroke-width="3.2"/>' +
@@ -421,8 +467,8 @@
       },
       {
         id: "alkyne", cat: "hc", name: "Alkynyl (C&equiv;C)", cls: "Alkyne", formula: "&ndash;C&equiv;C&ndash;",
-        affix: "&ndash;yne", ex: "Ethyne (HC&equiv;CH)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Linear, non-polar triple bond; London dispersion forces only. Highly unsaturated (two &pi; bonds).",
+        affix: "&ndash;yne", ex: "Ethyne",
+        imf: "<strong>Polarity &amp; IMFs (e.g. HC&equiv;CH):</strong> Linear, non-polar triple bond; London dispersion forces only. Highly unsaturated (two &pi; bonds).",
         cap: "Linear C&equiv;C triple bond (180&deg;)",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Alkynyl functional group">' +
           '<line x1="72" y1="47" x2="138" y2="47" stroke="#a23b1e" stroke-width="2.6"/>' +
@@ -438,8 +484,8 @@
       },
       {
         id: "halogeno", cat: "hc", name: "Halogeno", cls: "Halogenoalkane", formula: "&ndash;F, &ndash;Cl, &ndash;Br, &ndash;I",
-        affix: "fluoro&ndash;, chloro&ndash;, bromo&ndash;, iodo&ndash;", ex: "Fluoroethane (CH<sub>3</sub>CH<sub>2</sub>F)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Polar C<sup>&delta;+</sup>&ndash;X<sup>&delta;&minus;</sup> bond gives permanent dipole-dipole attractions plus London dispersion forces (no hydrogen bonding). Saturated.",
+        affix: "halo&ndash; (F, Cl, Br, I)", ex: "Fluoroethane",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>CH<sub>2</sub>F):</strong> Polar C<sup>&delta;+</sup>&ndash;X<sup>&delta;&minus;</sup> bond gives permanent dipole-dipole attractions plus London dispersion forces (no hydrogen bonding). Named with prefixes fluoro&ndash;, chloro&ndash;, bromo&ndash;, or iodo&ndash;. Saturated.",
         cap: "Polar carbon-halogen single bond",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Halogeno functional group">' +
           '<line x1="42" y1="55" x2="94" y2="55" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -453,8 +499,8 @@
       },
       {
         id: "hydroxyl", cat: "oxygen", name: "Hydroxyl", cls: "Alcohol", formula: "&ndash;OH",
-        affix: "&ndash;ol (prefix: hydroxy&ndash;)", ex: "Ethanol (CH<sub>3</sub>CH<sub>2</sub>OH)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Strongly polar &ndash;OH group acts as both a hydrogen-bond donor and acceptor, giving much higher boiling points and good water solubility for short chains.",
+        affix: "&ndash;ol / hydroxy&ndash;", ex: "Ethanol",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>CH<sub>2</sub>OH):</strong> Strongly polar &ndash;OH group acts as both a hydrogen-bond donor and acceptor, giving much higher boiling points and good water solubility for short chains.",
         cap: "Hydroxyl (&ndash;OH) bonded to saturated carbon",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Hydroxyl functional group">' +
           '<line x1="45" y1="62" x2="100" y2="62" stroke="#1f3a5f" stroke-width="2.8"/>' +
@@ -466,8 +512,8 @@
       },
       {
         id: "aldehyde", cat: "oxygen", name: "Carbonyl (aldehyde)", cls: "Aldehyde", formula: "&ndash;CHO",
-        affix: "&ndash;al", ex: "Ethanal (CH<sub>3</sub>CHO)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Polar C=O bond provides permanent dipole-dipole forces. Cannot hydrogen-bond with itself (no O&ndash;H), but can accept H-bonds from water.",
+        affix: "&ndash;al", ex: "Ethanal",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>CHO):</strong> Polar C=O bond provides permanent dipole-dipole forces. Cannot hydrogen-bond with itself (no O&ndash;H), but can accept H-bonds from water.",
         cap: "Terminal C=O always at C1 with a bonded H",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Aldehyde carbonyl functional group">' +
           '<line x1="42" y1="68" x2="98" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -482,8 +528,8 @@
       },
       {
         id: "ketone", cat: "oxygen", name: "Carbonyl (ketone)", cls: "Ketone", formula: "R&ndash;CO&ndash;R'",
-        affix: "&ndash;one", ex: "Propanone (CH<sub>3</sub>COCH<sub>3</sub>)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Polar internal C=O gives permanent dipole-dipole attractions. Smallest possible ketone has 3 carbons (propanone).",
+        affix: "&ndash;one", ex: "Propanone",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>COCH<sub>3</sub>):</strong> Polar internal C=O gives permanent dipole-dipole attractions. Smallest possible ketone has 3 carbons (propanone).",
         cap: "Internal C=O flanked by two carbon chains",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Ketone carbonyl functional group">' +
           '<line x1="42" y1="68" x2="104" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -498,8 +544,8 @@
       },
       {
         id: "carboxyl", cat: "oxygen", name: "Carboxyl", cls: "Carboxylic acid", formula: "&ndash;COOH",
-        affix: "&ndash;oic acid", ex: "Ethanoic acid (CH<sub>3</sub>COOH)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Forms strong hydrogen-bonded dimers (two H-bonds per pair), giving the highest boiling points of comparable organic classes. Weak Bronsted-Lowry acid.",
+        affix: "&ndash;oic acid", ex: "Ethanoic acid",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>COOH):</strong> Forms strong hydrogen-bonded dimers (two H-bonds per pair), giving the highest boiling points of comparable organic classes. Weak Bronsted-Lowry acid.",
         cap: "Single composite carboxyl group (&ndash;COOH)",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Carboxyl functional group">' +
           '<line x1="36" y1="68" x2="88" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -517,8 +563,8 @@
       },
       {
         id: "alkoxy", cat: "oxygen", name: "Alkoxy", cls: "Ether", formula: "R&ndash;O&ndash;R'",
-        affix: "alkoxy&ndash; (e.g. ethoxy&ndash;)", ex: "Ethoxyethane (CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Weakly polar C&ndash;O&ndash;C bent bridge (dipole-dipole + London dispersion). Cannot hydrogen-bond with itself, so boiling point is far lower than isomeric alcohols.",
+        affix: "alkoxy&ndash;", ex: "Ethoxyethane",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>):</strong> Weakly polar C&ndash;O&ndash;C bent bridge (dipole-dipole + London dispersion). Cannot hydrogen-bond with itself, so boiling point is far lower than isomeric alcohols.",
         cap: "Oxygen bridge joining two alkyl groups",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Alkoxy ether functional group">' +
           '<line x1="42" y1="74" x2="105" y2="46" stroke="#1f5a96" stroke-width="3"/>' +
@@ -530,8 +576,8 @@
       },
       {
         id: "ester", cat: "oxygen", name: "Ester", cls: "Ester", formula: "R&ndash;COO&ndash;R'",
-        affix: "&ndash;oate", ex: "Methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Polar &ndash;COO&ndash; link (dipole-dipole + London dispersion; no O&ndash;H so no self H-bonding). Volatile with characteristic fruity odours.",
+        affix: "&ndash;oate", ex: "Methyl ethanoate",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>COOCH<sub>3</sub>):</strong> Polar &ndash;COO&ndash; link (dipole-dipole + London dispersion; no O&ndash;H so no self H-bonding). Volatile with characteristic fruity odours.",
         cap: "Ester link (&ndash;COO&ndash;) between acyl (R&ndash;C=O) and alkyl groups",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Ester functional group">' +
           '<line x1="34" y1="68" x2="84" y2="68" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -549,8 +595,8 @@
       },
       {
         id: "amino", cat: "nitrogen", name: "Amino", cls: "Amine", formula: "&ndash;NH<sub>2</sub>",
-        affix: "&ndash;amine (prefix: amino&ndash;)", ex: "Ethanamine (CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Primary and secondary amines form N&ndash;H&middot;&middot;&middot;N hydrogen bonds (weaker than O&ndash;H because N is less electronegative than O). Basic due to the N lone pair.",
+        affix: "&ndash;amine / amino&ndash;", ex: "Ethanamine",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>):</strong> Primary and secondary amines form N&ndash;H&middot;&middot;&middot;N hydrogen bonds (weaker than O&ndash;H because N is less electronegative than O). Basic due to the N lone pair.",
         cap: "Nitrogen atom with lone pair and H atoms",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Amino functional group">' +
           '<line x1="46" y1="62" x2="104" y2="62" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -563,9 +609,9 @@
           '<text x="164" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#643899">H</text></svg>'
       },
       {
-        id: "amido", cat: "nitrogen", name: "Amido (carboxamide)", cls: "Amide", formula: "&ndash;CONH<sub>2</sub> / &ndash;CONHR",
-        affix: "&ndash;amide", ex: "Ethanamide (CH<sub>3</sub>CONH<sub>2</sub>)",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Strong hydrogen bonding between N&ndash;H and C=O gives very high melting and boiling points (most simple amides are solids at room temperature).",
+        id: "amido", cat: "nitrogen", name: "Amido", cls: "Amide", formula: "&ndash;CONH<sub>2</sub> / &ndash;CONHR",
+        affix: "&ndash;amide", ex: "Ethanamide",
+        imf: "<strong>Polarity &amp; IMFs (e.g. CH<sub>3</sub>CONH<sub>2</sub>, carboxamide):</strong> Strong hydrogen bonding between N&ndash;H and C=O gives very high melting and boiling points (most simple amides are solids at room temperature).",
         cap: "Carbonyl directly bonded to nitrogen (&ndash;CONH<sub>2</sub>)",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Amido functional group">' +
           '<line x1="34" y1="66" x2="84" y2="66" stroke="#1f3a5f" stroke-width="2.6"/>' +
@@ -585,8 +631,8 @@
       },
       {
         id: "phenyl", cat: "aromatic", name: "Phenyl", cls: "Aromatic / Arene*", formula: "&ndash;C<sub>6</sub>H<sub>5</sub>",
-        affix: "phenyl&ndash; / &ndash;benzene", ex: "Phenylethene, ethylbenzene",
-        imf: "<strong>Polarity &amp; IMFs:</strong> Non-polar planar 6-carbon ring with delocalised &pi; electrons (London dispersion forces). Very stable ring system.",
+        affix: "phenyl&ndash; / &ndash;benzene", ex: "Phenylethene",
+        imf: "<strong>Polarity &amp; IMFs (e.g. phenylethene, ethylbenzene):</strong> Non-polar planar 6-carbon ring with delocalised &pi; electrons (London dispersion forces). Very stable ring system.",
         cap: "Six-carbon aromatic ring with delocalised &pi; system",
         svg: '<svg viewBox="0 0 210 110" width="205" height="108" role="img" aria-label="Phenyl functional group">' +
           '<polygon points="95,20 128,39 128,75 95,94 62,75 62,39" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2.8"/>' +

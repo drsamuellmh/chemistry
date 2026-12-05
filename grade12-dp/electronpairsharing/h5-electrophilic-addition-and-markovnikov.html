@@ -106,11 +106,11 @@
         <div class="card">
           <h3>Worked Example &middot; But-1-ene + HBr</h3>
           <p><strong>Question:</strong> Predict and explain the major product when but-1-ene (CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>) reacts with HBr.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>Two competing pathways:</strong> Adding H<sup>+</sup> to C1 gives a <strong>secondary carbocation</strong> (CH<sub>3</sub>&ndash;C<sup>+</sup>H&ndash;CH<sub>2</sub>CH<sub>3</sub>, bonded to 2 alkyl groups). Adding H<sup>+</sup> to C2 gives a <strong>primary carbocation</strong> (<sup>+</sup>CH<sub>2</sub>&ndash;CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, bonded to 1 alkyl group).</li>
-            <li><strong>Stability comparison:</strong> The secondary carbocation is more stable because two electron-donating alkyl groups exert a stronger positive inductive effect (+I) than one alkyl group, dispersing the positive charge more effectively.</li>
-            <li><strong>Nucleophilic attack by Br<sup>&minus;</sup>:</strong> The faster-forming, more stable secondary carbocation leads to the <strong>major product: 2-bromobutane</strong> (minor product: 1-bromobutane).</li>
-          </ol>
+          <div class="steps" style="margin:12px 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Draw both competing carbocations</h4><p>Adding H<sup>+</sup> to C1 gives a <strong>secondary carbocation</strong> (CH<sub>3</sub>&ndash;C<sup>+</sup>H&ndash;CH<sub>2</sub>CH<sub>3</sub>, bonded to 2 alkyl groups). Adding H<sup>+</sup> to C2 gives a <strong>primary carbocation</strong> (<sup>+</sup>CH<sub>2</sub>&ndash;CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, bonded to 1 alkyl group).</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Compare carbocation stability (+I effect)</h4><p>The secondary carbocation is more stable because two electron-donating alkyl groups exert a stronger positive inductive effect (+I) than one alkyl group, dispersing the positive charge more effectively.</p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Nucleophilic attack by :Br<sup>&minus;</sup></h4><p>The faster-forming, more stable secondary carbocation leads to the <strong>major product: 2-bromobutane</strong> (minor product: 1-bromobutane).</p></div></div>
+          </div>
           <p class="muted" style="margin:0"><strong>Symmetrical check:</strong> For a symmetrical alkene like but-2-ene (CH<sub>3</sub>CH=CHCH<sub>3</sub>) + HCl, both C=C carbons are identical, so only one product (2-chlorobutane) can form.</p>
         </div>
       </div>
@@ -123,7 +123,13 @@
         <h2>Electrophilic Addition &amp; Major-Product Predictor</h2>
         <p>Explore both symmetrical alkene mechanisms (R3.4.11) and unsymmetrical Markovnikov pathways (R3.4.12).</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Electrophilic Addition &amp; Markovnikov Lab &middot; R3.4.11 &ndash; 3.4.12</span>
+              <h3>Inspect curly-arrow mechanisms and competing carbocation pathways</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Select a reaction below</strong> to view curly-arrow mechanisms (symmetrical alkenes) or competing carbocation pathways (Markovnikov).</div>
           <div class="btn-row" id="ea-btns" role="group" aria-label="Select electrophilic addition reaction">
             <button class="btn active" type="button" data-ea="0" aria-pressed="true">Ethene + HBr (Symmetrical)</button>
@@ -136,7 +142,22 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="ea-svg" viewBox="0 0 780 230" style="width:100%;min-width:600px;display:block" role="img" aria-label="Electrophilic addition mechanism diagram"></svg>
           </div>
-          <div class="readout" id="ea-readout" aria-live="polite"></div>
+          <div class="stat-row" id="ea-stats"></div>
+          <div class="callout wide hl" id="ea-note" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Electrophilic Addition &amp; Markovnikov</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Writing 'because of Markovnikov's rule' earns full explanation marks on Paper 2."</p>
+            <p class="m-right"><strong>Correction:</strong> Markovnikov's rule only <strong>predicts</strong> the product. To earn explanation marks, compare the <strong>stability of the competing carbocations</strong> (3&deg; &gt; 2&deg; &gt; 1&deg;) via the <strong>+I inductive effect</strong> of alkyl groups.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"In Step 1 of ethene + HBr, draw the curly arrow from H<sup>&delta;+</sup> to the C=C bond."</p>
+            <p class="m-right"><strong>Correction:</strong> Curly arrows always start at electron density: draw the arrow <strong>from the C=C &pi; bond to &delta;+ H</strong>, and a second arrow from the H&ndash;Br bond onto Br.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -323,7 +344,16 @@
 
     const eaBtns = Array.prototype.slice.call(document.querySelectorAll("#ea-btns button"));
     const eaSvg = byId("ea-svg");
-    const eaOut = byId("ea-readout");
+    const eaStats = byId("ea-stats");
+    const eaNote = byId("ea-note");
+    const EA_META = [
+      { sym: "Symmetrical alkene", inter: "Ethyl carbocation", prod: "Bromoethane (only)" },
+      { sym: "Symmetrical alkene", inter: "Bromo-carbocation", prod: "1,2-dibromoethane" },
+      { sym: "Symmetrical + H<sub>3</sub>O<sup>+</sup>", inter: "Ethyl C<sup>+</sup> &rarr; R&ndash;O<sup>+</sup>H<sub>2</sub>", prod: "Ethanol (+ H<sub>3</sub>O<sup>+</sup>)" },
+      { sym: "Unsymmetrical alkene", inter: "2&deg; C<sup>+</sup> &gt; 1&deg; C<sup>+</sup>", prod: "2-bromopropane (major)" },
+      { sym: "Unsymmetrical alkene", inter: "3&deg; C<sup>+</sup> &gt; 1&deg; C<sup>+</sup>", prod: "2-bromo-2-methylpropane" },
+      { sym: "Unsymmetrical + H<sup>+</sup>", inter: "2&deg; C<sup>+</sup> &gt; 1&deg; C<sup>+</sup>", prod: "Propan-2-ol (major)" }
+    ];
     function showEa(idx) {
       eaBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -331,12 +361,17 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const r = EA_RXNS[idx];
+      const em = EA_META[idx];
       eaSvg.setAttribute("aria-label", r.label);
       eaSvg.innerHTML = r.svg;
-      eaOut.innerHTML =
-        '<div class="ro-k">' + r.title + '</div>' +
-        '<div class="ro-v">' + r.eq + '</div>' +
-        '<p style="margin:6px 0 0">' + r.note + '</p>';
+      eaStats.innerHTML =
+        '<div class="stat"><div class="k">Alkene / Mode</div><div class="v">' + em.sym + '</div></div>' +
+        '<div class="stat"><div class="k">Key Intermediate</div><div class="v">' + em.inter + '</div></div>' +
+        '<div class="stat"><div class="k">Major Product</div><div class="v">' + em.prod + '</div></div>';
+      eaNote.innerHTML =
+        '<div class="callout-title">' + r.title + '</div>' +
+        '<p style="margin:6px 0 4px"><strong>Outcome:</strong> ' + r.eq + '</p>' +
+        '<p style="margin:0">' + r.note + '</p>';
     }
     eaBtns.forEach(function (b) {
       b.addEventListener("click", function () { showEa(Number(b.dataset.ea)); });

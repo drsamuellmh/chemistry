@@ -142,8 +142,11 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Interactive S3.1 Concept Pathway</h3>
-            <span class="badge sl">Click or Tab + Enter a stage</span>
+            <div>
+              <span class="bench-kicker">Interactive S3.1 Concept Pathway · 9 Lessons</span>
+              <h3>Click any stage to preview how electron structure builds across the unit</h3>
+            </div>
+            <span class="badge sl">Click or Tab + Enter</span>
           </div>
           <div class="svg-stage">
             <svg viewBox="0 0 920 330" role="group" aria-label="Structure 3.1 nine-stage logic map across Part 1 SL Core S1 to S5 and Part 2 HL Extension H1 to H4" style="width:100%;max-width:920px;height:auto;display:block;margin:0 auto">
@@ -242,7 +245,7 @@
               <text x="460" y="314" text-anchor="middle" font-size="11.5" fill="#5A6573">One unifying principle: electron shell &amp; sublevel structure governs both macroscopic trends and transition-metal colour.</text>
             </svg>
           </div>
-          <div id="map-detail" class="callout" style="margin-top:14px" aria-live="polite"></div>
+          <div id="map-detail" class="callout wide" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -347,7 +350,7 @@
         if (rect) rect.setAttribute("stroke-width", on ? "3.2" : "2");
       });
       const isHL = key.startsWith("h");
-      mapDetail.className = "callout" + (isHL ? " hl-note" : "");
+      mapDetail.className = "callout wide" + (isHL ? " hl" : "");
       mapDetail.innerHTML =
         '<strong>' + escHtml(st.title) + '</strong>' +
         '<p style="margin:6px 0 10px">' + escHtml(st.body) + '</p>' +

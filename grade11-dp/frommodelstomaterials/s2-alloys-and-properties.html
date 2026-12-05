@@ -56,13 +56,29 @@
           </div>
         </div>
 
-        <div class="callout info" style="margin-top:18px">
-          <strong>Core Paper 2 Explanation (3 Marks):</strong> Why is an alloy harder and less malleable (harder to hammer or bend into shape) than a pure metal?
-          <ol style="margin:8px 0 0 18px">
-            <li>An alloy contains atoms (or ions) of <strong>different sizes</strong>.</li>
-            <li>These different-sized atoms <strong>distort the regular arrangement</strong> of metal cation layers.</li>
-            <li>Therefore, it is <strong>more difficult for the layers to slide over each other</strong> when a shear (sideways) force is applied.</li>
-          </ol>
+        <h3 style="margin-top:22px">3-Step Paper 2 Causal Chain: Why Alloys Are Harder Than Pure Metals</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <span class="sn">1</span>
+            <div>
+              <h4>Different-sized atoms enter the metallic lattice</h4>
+              <p>Because metallic bonding is non-directional, foreign metal or non-metal atoms of a different atomic radius can mix physically into the host cation lattice without breaking the shared delocalised electron sea.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">2</span>
+            <div>
+              <h4>Regular cation layers become distorted</h4>
+              <p>Replacing host cations with larger or smaller atoms (substitutional) or wedging small atoms such as carbon into the gaps (interstitial) disrupts the smooth, regular planes of cations.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">3</span>
+            <div>
+              <h4>Layers cannot slide easily under shear force</h4>
+              <p>When a shear (sideways) force is applied, the distorted planes jam against one another instead of slipping smoothly, making the alloy harder, stronger, and less malleable (harder to hammer or bend into shape) than the pure metal.</p>
+            </div>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-top:16px">
@@ -98,7 +114,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Alloy Lattice &amp; Shear-Resistance Lab</h3>
+            <div>
+              <span class="bench-kicker">Interactive Lattice Lab &middot; Pure vs Substitutional vs Interstitial</span>
+              <h3>Alloy Lattice &amp; Shear-Resistance Lab</h3>
+            </div>
             <span class="badge sl">Switch lattice &amp; push slider</span>
           </div>
 
@@ -113,20 +132,21 @@
             <label for="shear-slider" style="font-weight:700;font-size:15px">Sideways shear force: <span id="shear-val">0%</span></label>
             <input id="shear-slider" type="range" min="0" max="100" value="0" aria-valuetext="0%" style="width:min(240px,100%);accent-color:var(--blue)">
             <button class="btn" type="button" id="shear-reset">Reset force</button>
+            <button class="btn" type="button" id="alloy-play" aria-pressed="true">Pause e<sup>&minus;</sup> motion</button>
           </div>
 
           <div class="svg-stage">
-            <svg id="alloy-svg" viewBox="0 0 760 320" role="img" aria-label="Particle diagram comparing pure metal, substitutional alloy, and interstitial alloy under sideways shear force" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto"></svg>
+            <canvas id="alloy-canvas" width="760" height="320" role="img" aria-label="Animated metallic lattice simulation showing moving delocalised electrons and layer slip under sideways shear force for pure metal, substitutional alloy, and interstitial alloy" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:10px"></canvas>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px">
-            <div class="ro-card"><span class="ro-k">Lattice Type</span><span class="ro-v" id="al-type">Pure metal</span></div>
-            <div class="ro-card"><span class="ro-k">Layer Packing</span><span class="ro-v" id="al-pack">Regular rows</span></div>
-            <div class="ro-card"><span class="ro-k">Layer Slip</span><span class="ro-v" id="al-slip">Slides easily</span></div>
-            <div class="ro-card"><span class="ro-k">Hardness</span><span class="ro-v" id="al-hard">Soft / malleable</span></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Lattice Type</div><div class="v" id="al-type">Pure metal</div></div>
+            <div class="stat"><div class="k">Layer Packing</div><div class="v" id="al-pack">Regular rows</div></div>
+            <div class="stat"><div class="k">Layer Slip</div><div class="v" id="al-slip">Slides easily</div></div>
+            <div class="stat"><div class="k">Hardness</div><div class="v" id="al-hard">Soft / malleable</div></div>
           </div>
 
-          <div id="alloy-detail" class="readout" aria-live="polite" style="margin-top:12px"></div>
+          <div id="alloy-detail" class="callout wide" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -140,7 +160,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Common Alloys Explorer</h3>
+            <div>
+              <span class="bench-kicker">Materials Engineering &middot; Structure to Application</span>
+              <h3>Common Alloys Explorer</h3>
+            </div>
             <span class="badge sl">Select an alloy</span>
           </div>
 
@@ -152,7 +175,14 @@
             <button class="btn" type="button" data-alloy="solder" aria-pressed="false">Solder</button>
           </div>
 
-          <div id="alloy-card-box" class="readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-bottom:14px">
+            <div class="stat"><div class="k">Elements</div><div class="v" id="ac-els">Cu + Zn</div></div>
+            <div class="stat"><div class="k">Alloy Class</div><div class="v" id="ac-cls">Substitutional</div></div>
+            <div class="stat"><div class="k">Key Gain</div><div class="v" id="ac-gain">Harder, wear-resistant</div></div>
+            <div class="stat"><div class="k">Typical Use</div><div class="v" id="ac-use">Handles, instruments</div></div>
+          </div>
+
+          <div id="alloy-card-box" class="callout wide" aria-live="polite"></div>
         </div>
 
         <div class="table-wrap" style="margin-top:18px">
@@ -203,6 +233,19 @@
         <div class="callout tip" style="margin-top:16px">
           <strong>Exam Scope Note (2025 IB Guide):</strong> You do <strong>not</strong> need to memorise exact alloy recipes. Instead, be ready to take any example given in a question (or one you know, such as brass, bronze, or stainless steel) and explain its enhanced properties using <strong>non-directional metallic bonding</strong> and <strong>disrupted cation layers</strong>.
         </div>
+        <h3 style="margin-top:24px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 1</span>
+            <p class="m-wrong">&ldquo;Alloys are compounds with fixed formulas because their properties differ from the pure metals.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Alloys are physical mixtures with variable composition (e.g. 0.1&ndash;1.5% C in steel). Their enhanced properties come from disrupted cation packing inside a non-directional metallic bond, not new fixed-ratio covalent/ionic bonds.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 2</span>
+            <p class="m-wrong">&ldquo;Adding foreign atoms stops an alloy from conducting electricity.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Alloys still contain a sea of mobile delocalised electrons and remain good electrical conductors; irregular cations only increase electron scattering slightly compared with the pure host metal.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -233,125 +276,266 @@
         pack: "Regular rows",
         slip: "Slides easily",
         hard: "Soft / malleable",
-        note: "<strong>Pure metal:</strong> All cations have the same size and sit in neat, uniform planes. A moderate sideways shear force slides the upper rows cleanly over the lower rows while the delocalised electron sea maintains attraction."
+        calloutCls: "callout wide",
+        note: "<strong>Pure metal:</strong> All cations have the same size and sit in neat, uniform planes. Delocalised electrons glide with minimal scattering (high conductivity), while a moderate sideways shear force slides upper rows cleanly over lower rows."
       },
       sub: {
         type: "Substitutional alloy",
         pack: "Distorted layers",
         slip: "Resists sliding",
         hard: "Harder & stronger",
-        note: "<strong>Substitutional alloy (e.g. brass Cu/Zn or bronze Cu/Sn):</strong> Foreign metal atoms of different atomic radius replace some host cations. The irregular packing bends the planes so layers jam under shear force."
+        calloutCls: "callout wide warn",
+        note: "<strong>Substitutional alloy (e.g. brass Cu/Zn or bronze Cu/Sn):</strong> Larger foreign X<sup>+</sup> cations replace host cations, distorting the regular planes so layers jam under shear force and slightly increasing electron scattering."
       },
       inter: {
         type: "Interstitial alloy",
-        pack: "Gaps filled by small atoms",
+        pack: "Gaps filled (C)",
         slip: "Strongly locked",
         hard: "Very hard & strong",
-        note: "<strong>Interstitial alloy (e.g. carbon steel Fe/C):</strong> Much smaller non-metal atoms (carbon) fit into the interstitial gaps between iron cations, locking the metallic layers against sliding and increasing tensile strength."
+        calloutCls: "callout wide good",
+        note: "<strong>Interstitial alloy (e.g. carbon steel Fe/C):</strong> Small non-metal carbon atoms wedge into the gaps between iron cations, locking layers against sliding and increasing tensile strength while keeping a mobile delocalised electron sea."
       }
     };
 
     let curAlloyMode = "pure";
     let curShear = 0;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let alloyRunning = !reduceMotion;
 
-    function drawAlloy() {
-      const m = alloyModes[curAlloyMode];
-      const f = curShear / 100;
-      const slidePx = curAlloyMode === "pure" ? f * 46 : (curAlloyMode === "sub" ? f * 10 : f * 6);
+    const alloyCanvas = byId("alloy-canvas");
+    const actx = alloyCanvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    alloyCanvas.width = 760 * dpr;
+    alloyCanvas.height = 320 * dpr;
+    actx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      let svg = '<rect x="0" y="0" width="760" height="320" fill="#F8FAFD" rx="10"/>';
-      // Legend row at top
-      svg += '<text x="380" y="28" text-anchor="middle" font-size="11.5" fill="#44505E">Key: M\u207A = host metal cation &middot; X\u207A = foreign metal cation &middot; C = interstitial carbon atom &middot; e\u207B = delocalised electron</text>';
-      // Delocalised electron sea tint
-      svg += '<rect x="95" y="48" width="570" height="218" rx="16" fill="#E6F1FC" stroke="#B7D2EE" stroke-width="1.5"/>';
-
-      // Force arrow at top-left
-      const arrowLen = 28 + f * 58;
-      svg += '<defs><marker id="arr-sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#C2410C"/></marker></defs>';
-      if (curShear > 0) {
-        svg += '<line x1="16" y1="102" x2="' + (16 + arrowLen).toFixed(1) + '" y2="102" stroke="#C2410C" stroke-width="4" marker-end="url(#arr-sh)"/>';
-        svg += '<text x="16" y="84" font-size="12" font-weight="700" fill="#C2410C">Shear force</text>';
-      } else {
-        svg += '<text x="16" y="96" font-size="11.5" fill="#5A6573">Push slider</text>';
-        svg += '<text x="16" y="112" font-size="11.5" fill="#5A6573">to apply force</text>';
-      }
-
-      // Draw 3 rows x 8 columns of host cations
-      const cols = 8;
-      const rows = 3;
-      const startX = 148;
-      const stepX = 62;
-      const rowY = [102, 160, 218];
-
-      for (let r = 0; r < rows; r++) {
-        const rowShift = (r === 0 ? slidePx : (r === 1 ? slidePx * 0.35 : 0));
-        for (let c = 0; c < cols; c++) {
-          let cx = startX + c * stepX + rowShift;
-          let cy = rowY[r];
-          let rad = 22;
-          let fill = "#2B6CB0";
-          let stroke = "#1A4971";
-          let lbl = "M\u207A";
-
-          if (curAlloyMode === "sub") {
-            const isSub = (r === 0 && (c === 2 || c === 6)) || (r === 1 && (c === 4)) || (r === 2 && (c === 1 || c === 5));
-            if (isSub) {
-              rad = 28;
-              fill = "#D97706";
-              stroke = "#92400E";
-              lbl = "X\u207A";
-              cy += (r === 1 ? -4 : 3);
-            } else {
-              // Slight distortion near foreign atoms
-              cy += ((r + c) % 2 === 0 ? -3 : 3);
-            }
-          }
-          svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rad + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
-          svg += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 5).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">' + lbl + '</text>';
-        }
-      }
-
-      // Interstitial small carbon atoms
-      if (curAlloyMode === "inter") {
-        const gaps = [
-          { x: startX + 31 + slidePx * 0.5, y: 132 },
-          { x: startX + 155 + slidePx * 0.5, y: 132 },
-          { x: startX + 279 + slidePx * 0.5, y: 132 },
-          { x: startX + 403 + slidePx * 0.5, y: 132 },
-          { x: startX + 93 + slidePx * 0.2, y: 192 },
-          { x: startX + 217 + slidePx * 0.2, y: 192 },
-          { x: startX + 341 + slidePx * 0.2, y: 192 }
-        ];
-        gaps.forEach(function (g) {
-          svg += '<circle cx="' + g.x.toFixed(1) + '" cy="' + g.y.toFixed(1) + '" r="10" fill="#374151" stroke="#111827" stroke-width="1.8"/>';
-          svg += '<text x="' + g.x.toFixed(1) + '" y="' + (g.y + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">C</text>';
-        });
-      }
-
-      // Delocalised electron dots placed cleanly clear of all cations
-      const ePts = [[113,66],[210,64],[334,64],[458,64],[618,64],[113,188],[638,140],[179,254],[303,254],[427,254],[551,254]];
-      ePts.forEach(function (pt) {
-        svg += '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="4.5" fill="#1D7A56"/>';
-        svg += '<text x="' + (pt[0] + 7) + '" y="' + (pt[1] + 3) + '" font-size="10" font-weight="700" fill="#1D7A56">e\u207B</text>';
+    // 22 animated delocalised electrons inside the metallic electron sea (x: 105..655, y: 58..256)
+    const electrons = [];
+    for (let i = 0; i < 22; i++) {
+      const ang = (i * 1.37) % (Math.PI * 2);
+      electrons.push({
+        x: 115 + ((i * 73) % 530),
+        y: 62 + ((i * 47) % 190),
+        vx: Math.cos(ang) * 1.35,
+        vy: Math.sin(ang) * 1.15
       });
+    }
 
-      // Status banner at bottom of SVG
-      let statusTxt = "Regular planes ready to slide";
-      if (curAlloyMode === "pure" && curShear >= 30) statusTxt = "Top layer slides smoothly over lower layers (malleable)";
-      else if (curAlloyMode === "sub" && curShear >= 30) statusTxt = "Larger foreign cations distort planes and jam layer sliding";
-      else if (curAlloyMode === "inter" && curShear >= 30) statusTxt = "Small interstitial C atoms wedge between layers and prevent slip";
-      else if (curAlloyMode === "sub") statusTxt = "Different-sized cations disrupt regular rows";
-      else if (curAlloyMode === "inter") statusTxt = "Small non-metal atoms sit in the spaces between cations";
-
-      svg += '<text x="380" y="294" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B2430">' + escHtml(statusTxt) + '</text>';
-
-      byId("alloy-svg").innerHTML = svg;
+    function updateAlloyReadout() {
+      const m = alloyModes[curAlloyMode];
       byId("al-type").textContent = m.type;
       byId("al-pack").textContent = m.pack;
       byId("al-slip").textContent = m.slip;
       byId("al-hard").textContent = m.hard;
-      byId("alloy-detail").innerHTML = m.note;
+      const shearCue = curShear === 0
+        ? " Push the shear-force slider above 0% to see how this lattice responds to a sideways force."
+        : (curAlloyMode === "pure"
+            ? " At " + curShear + "% shear force, the upper row of identical cations slides freely over the lower rows while the delocalised electron sea maintains non-directional attraction."
+            : (curAlloyMode === "sub"
+                ? " At " + curShear + "% shear force, the larger foreign X<sup>+</sup> cations obstruct the slip plane (amber strain rings) so the top layer barely shifts."
+                : " At " + curShear + "% shear force, the interstitial C atoms wedge tightly between host cations and lock the layers against sliding."));
+      const det = byId("alloy-detail");
+      det.className = m.calloutCls;
+      det.innerHTML = m.note + shearCue;
     }
+
+    function renderAlloyFrame() {
+      const f = curShear / 100;
+      const slidePx = curAlloyMode === "pure" ? f * 46 : (curAlloyMode === "sub" ? f * 10 : f * 6);
+
+      actx.clearRect(0, 0, 760, 320);
+      // Background
+      actx.fillStyle = "#F8FAFD";
+      actx.fillRect(0, 0, 760, 320);
+
+      // Legend
+      actx.fillStyle = "#44505E";
+      actx.font = "600 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      actx.textAlign = "center";
+      actx.fillText("Key: M\u207A = host cation  \u00B7  X\u207A = foreign cation  \u00B7  C = interstitial carbon  \u00B7  green dots = moving delocalised e\u207B", 380, 24);
+
+      // Electron sea box
+      actx.fillStyle = "#E6F1FC";
+      actx.strokeStyle = "#B7D2EE";
+      actx.lineWidth = 1.6;
+      actx.beginPath();
+      actx.roundRect(95, 44, 570, 222, 16);
+      actx.fill();
+      actx.stroke();
+
+      // Shear force arrow
+      if (curShear > 0) {
+        const arrowLen = 28 + f * 58;
+        actx.strokeStyle = "#C2410C";
+        actx.fillStyle = "#C2410C";
+        actx.lineWidth = 4;
+        actx.beginPath();
+        actx.moveTo(16, 102);
+        actx.lineTo(16 + arrowLen - 8, 102);
+        actx.stroke();
+        actx.beginPath();
+        actx.moveTo(16 + arrowLen, 102);
+        actx.lineTo(16 + arrowLen - 11, 95);
+        actx.lineTo(16 + arrowLen - 11, 109);
+        actx.closePath();
+        actx.fill();
+        actx.font = "700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+        actx.textAlign = "left";
+        actx.fillText("Shear force", 16, 84);
+      } else {
+        actx.fillStyle = "#5A6573";
+        actx.font = "600 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+        actx.textAlign = "left";
+        actx.fillText("Push slider", 16, 96);
+        actx.fillText("to apply force", 16, 112);
+      }
+
+      // Compute defects for scattering
+      const startX = 148, stepX = 62, rowY = [102, 160, 218];
+      const defects = [];
+
+      // Draw cations
+      for (let r = 0; r < 3; r++) {
+        const rowShift = (r === 0 ? slidePx : (r === 1 ? slidePx * 0.35 : 0));
+        for (let c = 0; c < 8; c++) {
+          const cx = startX + c * stepX + rowShift;
+          let cy = rowY[r];
+          let rad = 21;
+          let fill = "#2B6CB0", stroke = "#1A4971", lbl = "M\u207A";
+          let isDefect = false;
+
+          if (curAlloyMode === "sub") {
+            const isSub = (r === 0 && (c === 2 || c === 6)) || (r === 1 && c === 4) || (r === 2 && (c === 1 || c === 5));
+            if (isSub) {
+              rad = 27;
+              fill = "#D97706";
+              stroke = "#92400E";
+              lbl = "X\u207A";
+              cy += (r === 1 ? -4 : 3);
+              isDefect = true;
+              defects.push({ x: cx, y: cy, r: rad + 6 });
+            } else {
+              cy += ((r + c) % 2 === 0 ? -3 : 3);
+            }
+          }
+
+          if (isDefect && curShear >= 25) {
+            actx.strokeStyle = "rgba(217, 119, 6, 0.55)";
+            actx.lineWidth = 3;
+            actx.beginPath();
+            actx.arc(cx, cy, rad + 5, 0, Math.PI * 2);
+            actx.stroke();
+          }
+
+          actx.fillStyle = fill;
+          actx.strokeStyle = stroke;
+          actx.lineWidth = 2;
+          actx.beginPath();
+          actx.arc(cx, cy, rad, 0, Math.PI * 2);
+          actx.fill();
+          actx.stroke();
+
+          actx.fillStyle = "#FFFFFF";
+          actx.font = "700 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          actx.textAlign = "center";
+          actx.fillText(lbl, cx, cy + 4.5);
+        }
+      }
+
+      // Draw interstitial carbon atoms
+      if (curAlloyMode === "inter") {
+        const gaps = [
+          { x: startX + 31 + slidePx * 0.5, y: 131 },
+          { x: startX + 155 + slidePx * 0.5, y: 131 },
+          { x: startX + 279 + slidePx * 0.5, y: 131 },
+          { x: startX + 403 + slidePx * 0.5, y: 131 },
+          { x: startX + 93 + slidePx * 0.2, y: 189 },
+          { x: startX + 217 + slidePx * 0.2, y: 189 },
+          { x: startX + 341 + slidePx * 0.2, y: 189 }
+        ];
+        gaps.forEach(function (g) {
+          defects.push({ x: g.x, y: g.y, r: 16 });
+          if (curShear >= 25) {
+            actx.strokeStyle = "rgba(184, 59, 94, 0.5)";
+            actx.lineWidth = 2.5;
+            actx.beginPath();
+            actx.arc(g.x, g.y, 14, 0, Math.PI * 2);
+            actx.stroke();
+          }
+          actx.fillStyle = "#374151";
+          actx.strokeStyle = "#111827";
+          actx.lineWidth = 1.8;
+          actx.beginPath();
+          actx.arc(g.x, g.y, 10, 0, Math.PI * 2);
+          actx.fill();
+          actx.stroke();
+          actx.fillStyle = "#FFFFFF";
+          actx.font = "700 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          actx.textAlign = "center";
+          actx.fillText("C", g.x, g.y + 3.8);
+        });
+      }
+
+      // Animate & draw delocalised electrons
+      electrons.forEach(function (e) {
+        if (alloyRunning) {
+          e.x += e.vx;
+          e.y += e.vy;
+          if (e.x < 105 || e.x > 655) { e.vx *= -1; e.x = Math.max(105, Math.min(655, e.x)); }
+          if (e.y < 54 || e.y > 256) { e.vy *= -1; e.y = Math.max(54, Math.min(256, e.y)); }
+          // Scatter off defect atoms in alloys
+          for (let d = 0; d < defects.length; d++) {
+            const dx = e.x - defects[d].x;
+            const dy = e.y - defects[d].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < defects[d].r && dist > 0.1) {
+              const spd = Math.hypot(e.vx, e.vy);
+              e.vx = (dx / dist) * spd;
+              e.vy = (dy / dist) * spd;
+            }
+          }
+        }
+        actx.fillStyle = "#1D7A56";
+        actx.beginPath();
+        actx.arc(e.x, e.y, 4.2, 0, Math.PI * 2);
+        actx.fill();
+        actx.fillStyle = "#14533B";
+        actx.font = "700 9.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+        actx.textAlign = "left";
+        actx.fillText("e\u207B", e.x + 5.5, e.y + 3);
+      });
+
+      // Bottom status text
+      let statusTxt = "Regular planes ready to slide; delocalised electrons glide smoothly";
+      if (curAlloyMode === "pure" && curShear >= 30) statusTxt = "Top layer slides smoothly over lower layers (malleable)";
+      else if (curAlloyMode === "sub" && curShear >= 30) statusTxt = "Larger foreign X\u207A cations distort planes and jam layer sliding";
+      else if (curAlloyMode === "inter" && curShear >= 30) statusTxt = "Small interstitial C atoms wedge between layers and prevent slip";
+      else if (curAlloyMode === "sub") statusTxt = "Different-sized cations disrupt regular rows and scatter e\u207B";
+      else if (curAlloyMode === "inter") statusTxt = "Small non-metal C atoms sit in gaps and scatter e\u207B";
+
+      actx.fillStyle = "#1B2430";
+      actx.font = "700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      actx.textAlign = "center";
+      actx.fillText(statusTxt, 380, 296);
+    }
+
+    function alloyLoop() {
+      renderAlloyFrame();
+      if (alloyRunning) requestAnimationFrame(alloyLoop);
+    }
+
+    const playBtn = byId("alloy-play");
+    if (!alloyRunning) {
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.innerHTML = "Play e<sup>&minus;</sup> motion";
+    }
+    playBtn.addEventListener("click", function () {
+      alloyRunning = !alloyRunning;
+      playBtn.setAttribute("aria-pressed", alloyRunning ? "true" : "false");
+      playBtn.innerHTML = alloyRunning ? "Pause e<sup>&minus;</sup> motion" : "Play e<sup>&minus;</sup> motion";
+      if (alloyRunning) requestAnimationFrame(alloyLoop);
+      else renderAlloyFrame();
+    });
 
     document.querySelectorAll("#alloy-modes button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -361,7 +545,8 @@
           x.classList.toggle("active", act);
           x.setAttribute("aria-pressed", act ? "true" : "false");
         });
-        drawAlloy();
+        updateAlloyReadout();
+        if (!alloyRunning) renderAlloyFrame();
       });
     });
 
@@ -370,27 +555,51 @@
       curShear = Number(shearSlider.value);
       byId("shear-val").textContent = curShear + "%";
       shearSlider.setAttribute("aria-valuetext", curShear + "%");
-      drawAlloy();
+      updateAlloyReadout();
+      if (!alloyRunning) renderAlloyFrame();
     });
     byId("shear-reset").addEventListener("click", function () {
       curShear = 0;
       shearSlider.value = "0";
       byId("shear-val").textContent = "0%";
       shearSlider.setAttribute("aria-valuetext", "0%");
-      drawAlloy();
+      updateAlloyReadout();
+      if (!alloyRunning) renderAlloyFrame();
     });
-    drawAlloy();
+
+    updateAlloyReadout();
+    alloyLoop();
 
     const ALLOY_INFO = {
-      brass: "<strong>Brass (Copper + Zinc):</strong> Substitutional alloy. Replacing some Cu atoms with slightly larger Zn atoms disrupts the regular lattice, making brass harder and more resistant to wear and corrosion than pure copper. Used in door handles, hinges, and brass musical instruments.",
-      bronze: "<strong>Bronze (Copper + Tin):</strong> Substitutional alloy. Larger tin atoms distort the copper lattice strongly, producing a hard, durable material that resists saltwater corrosion. Used in ship fittings, sculptures, and medals.",
-      steel: "<strong>Carbon Steel (Iron + Carbon, often with Cr, V, or Mo):</strong> Interstitial alloy. Small carbon atoms occupy spaces between iron cations, preventing layer sliding and giving much higher tensile strength than pure iron. Used in bridges, cars, and construction.",
-      stainless: "<strong>Stainless Steel (Iron + Chromium + Nickel + Carbon):</strong> Combines interstitial hardening from carbon with corrosion protection from chromium, which forms an invisible, self-healing chromium(III) oxide (Cr<sub>2</sub>O<sub>3</sub>) passive (unreactive protective) layer on the surface. Used in cutlery, surgical tools, and cookware.",
-      solder: "<strong>Solder (Tin + Lead, or lead-free Tin + Silver + Copper):</strong> Mixing different metal atoms disrupts regular crystal packing so the alloy melts at a lower temperature than pure tin or lead, while still conducting electricity cleanly when solidified. Used to join components on circuit boards."
+      brass: {
+        els: "Cu + Zn", cls: "Substitutional", gain: "Harder, wear-resistant", use: "Handles, instruments",
+        text: "<strong>Brass (Copper + Zinc):</strong> Substitutional alloy. Replacing some Cu atoms with slightly larger Zn atoms disrupts the regular lattice, making brass harder and more resistant to wear and corrosion than pure copper while keeping acoustic resonance for musical instruments and fittings."
+      },
+      bronze: {
+        els: "Cu + Sn", cls: "Substitutional", gain: "Hard, saltwater-resistant", use: "Ship fittings, medals",
+        text: "<strong>Bronze (Copper + Tin):</strong> Substitutional alloy. Larger tin atoms distort the copper lattice strongly, preventing layer slip and producing a hard, durable material that resists saltwater corrosion in propellers, sculptures, and medals."
+      },
+      steel: {
+        els: "Fe + C", cls: "Interstitial", gain: "High tensile strength", use: "Bridges, cars, rails",
+        text: "<strong>Carbon Steel (Iron + Carbon, often with Cr, V, or Mo):</strong> Interstitial alloy. Small carbon atoms occupy spaces between iron cations, locking layers against sliding and giving far greater hardness and tensile strength than soft pure iron."
+      },
+      stainless: {
+        els: "Fe + Cr + Ni + C", cls: "Mixed (inter. + sub.)", gain: "Corrosion resistant", use: "Cutlery, surgical tools",
+        text: "<strong>Stainless Steel (Iron + Chromium + Nickel + Carbon):</strong> Combines interstitial hardening from carbon with corrosion protection from chromium, which forms an invisible, self-healing chromium(III) oxide (Cr<sub>2</sub>O<sub>3</sub>) passive (unreactive protective) layer on the surface."
+      },
+      solder: {
+        els: "Sn + Pb (or Sn/Ag/Cu)", cls: "Substitutional", gain: "Lower melting point", use: "Electrical circuits",
+        text: "<strong>Solder (Tin + Lead, or lead-free Tin + Silver + Copper):</strong> Mixing different metal atoms disrupts regular crystal packing so the alloy melts at a lower temperature than pure tin or lead, while its delocalised electrons still conduct electricity cleanly once solidified."
+      }
     };
 
     function showAlloyInfo(key) {
-      byId("alloy-card-box").innerHTML = ALLOY_INFO[key];
+      const a = ALLOY_INFO[key];
+      byId("ac-els").textContent = a.els;
+      byId("ac-cls").textContent = a.cls;
+      byId("ac-gain").textContent = a.gain;
+      byId("ac-use").textContent = a.use;
+      byId("alloy-card-box").innerHTML = a.text;
       document.querySelectorAll("#alloy-pick button").forEach(function (b) {
         const act = b.dataset.alloy === key;
         b.classList.toggle("active", act);

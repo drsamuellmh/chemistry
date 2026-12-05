@@ -95,18 +95,22 @@
       <div class="wrap">
         <p class="sec-label hl">Step 2 &middot; Structure 2.2.14</p>
         <h2>Three Rules for Selecting the Preferred Lewis Formula</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Rule 1: Closest to Zero</h3>
-            <p>The preferred structure has formal charges on all atoms <strong>as close to 0 as possible</strong> (smallest magnitudes and smallest &Delta;FC = FC<sub>max</sub> &minus; FC<sub>min</sub>).</p>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl"><div class="sn">1</div><div><h4>Minimise formal charges (closest to 0)</h4><p>The preferred structure has formal charges on all atoms <strong>as close to 0 as possible</strong> (smallest magnitudes and smallest &Delta;FC = FC<sub>max</sub> &minus; FC<sub>min</sub>).</p></div></div>
+          <div class="step hl"><div class="sn">2</div><div><h4>Place any negative FC on the most electronegative atom</h4><p>If non-zero formal charges are unavoidable, any <strong>negative formal charge</strong> must sit on the <strong>most electronegative atom</strong> (e.g. O over N in OCN<sup>&minus;</sup> and N<sub>2</sub>O).</p></div></div>
+          <div class="step hl"><div class="sn">3</div><div><h4>Avoid adjacent like charges &amp; obey Period 2 octets</h4><p>Structures that place like formal charges on neighbouring atoms are electrostatically unfavourable, and Period 2 atoms (C, N, O, F) can never exceed 8 valence electrons.</p></div></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 1</span>
+            <p class="m-wrong">&ldquo;Formal charge and oxidation state give the same number for an atom in a molecule.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> They sit at opposite extremes: formal charge assumes <strong>100% covalent equal sharing</strong> (50:50), whereas oxidation state assumes <strong>100% ionic transfer</strong> to the more electronegative atom (e.g. S in preferred SO<sub>4</sub><sup>2&minus;</sup> has FC = 0 but OS = +6).</p>
           </div>
-          <div class="card">
-            <h3>Rule 2: Negative FC on Most EN Atom</h3>
-            <p>If non-zero formal charges are unavoidable, any <strong>negative formal charge</strong> must sit on the <strong>most electronegative atom</strong> (e.g. O over N in OCN<sup>&minus;</sup>).</p>
-          </div>
-          <div class="card">
-            <h3>Rule 3: Avoid Adjacent Like Charges</h3>
-            <p>Structures that place two positive or two negative formal charges on neighbouring atoms are electrostatically unfavourable.</p>
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster 2</span>
+            <p class="m-wrong">&ldquo;Nitrogen in NO<sub>3</sub><sup>&minus;</sup> can form five bonds to reduce its formal charge to zero.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Nitrogen is in <strong>Period 2</strong> (only 2s and 2p orbitals, max 8 e<sup>&minus;</sup>). It can <em>never</em> expand its octet; FC = +1 on central N in NO<sub>3</sub><sup>&minus;</sup> is unavoidable.</p>
           </div>
         </div>
       </div>
@@ -118,10 +122,46 @@
         <h2>Interactive Formal Charge Comparator</h2>
 
         <div class="bench hl-bench" id="fc-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Formal Charge Comparator &middot; Structure 2.2.14</span>
+              <h3>Compare competing Lewis candidates atom-by-atom and apply the IB selection rules</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a classic IB species below</strong> to compare its competing Lewis candidates atom-by-atom and see why one is preferred.</div>
           <div class="btn-row" id="fc-btns" role="group" aria-label="Select species for formal charge comparison"></div>
           <div id="fc-cards" class="grid-2" style="margin-top:18px"></div>
-          <div class="callout hl" id="fc-verdict" aria-live="polite" style="margin-top:16px"></div>
+          <div class="callout hl wide" id="fc-verdict" aria-live="polite"></div>
+
+          <div class="bench-head" style="margin-top:24px">
+            <div>
+              <span class="bench-kicker">Interactive Atom Formal Charge Calculator &middot; Mistake-Trap Checker</span>
+              <h3>Test any atom's bonds and lone pairs to verify FC = V &minus; &frac12;B &minus; N</h3>
+            </div>
+          </div>
+          <div class="grid-3 no-print" style="margin-top:12px">
+            <div class="card">
+              <label for="fc-atom" style="font-weight:700;display:block;margin-bottom:4px">Atom (Valence e<sup>&minus;</sup>, V)</label>
+              <select id="fc-atom" style="width:100%">
+                <option value="4">Carbon, C (V = 4)</option>
+                <option value="5">Nitrogen, N (V = 5)</option>
+                <option value="6" selected>Sulfur / Oxygen, S or O (V = 6)</option>
+                <option value="7">Chlorine / Fluorine, Cl or F (V = 7)</option>
+                <option value="8">Xenon, Xe (V = 8)</option>
+              </select>
+            </div>
+            <div class="card">
+              <label for="fc-bonds" style="font-weight:700;display:block;margin-bottom:4px">Number of bonds (&frac12;B)</label>
+              <input id="fc-bonds" type="number" min="0" max="6" step="1" value="3" style="width:100%">
+            </div>
+            <div class="card">
+              <label for="fc-lp" style="font-weight:700;display:block;margin-bottom:4px">Number of lone pairs (N = 2 &times; LP)</label>
+              <input id="fc-lp" type="number" min="0" max="4" step="1" value="1" style="width:100%">
+            </div>
+          </div>
+          <div class="stat-row" id="fc-calc-stats"></div>
+          <div class="callout hl wide" id="fc-calc-note" aria-live="polite"></div>
+          <div class="callout warn wide" id="fc-calc-trap" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -250,15 +290,15 @@
       fcCards.innerHTML = c.cands.map(function (cand) {
         const badge = cand.preferred ? '<span class="badge good">Preferred</span>' : '<span class="badge warn">Less Preferred</span>';
         const rows = cand.rows.map(function (r) {
-          return '<div class="kv"><span>' + r[0] + '</span><strong class="mono">' + r[1] + '</strong></div>';
+          return '<div class="stat"><div class="k">' + r[0] + '</div><div class="v mono">' + r[1] + '</div></div>';
         }).join("");
         return '<div class="card" style="' + (cand.preferred ? 'border:2px solid #157347;background:#f4fbf7' : '') + '">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h3 style="margin:0">' + cand.title + '</h3>' + badge + '</div>' +
-          '<div class="kv-list">' + rows + '</div>' +
-          '<p class="muted" style="margin-top:10px;font-weight:600">' + cand.sum + '</p>' +
+          '<div class="stat-row">' + rows + '</div>' +
+          '<p class="muted" style="margin-top:12px;font-weight:600">' + cand.sum + '</p>' +
         '</div>';
       }).join("");
-      fcVerd.innerHTML = c.verdict;
+      fcVerd.innerHTML = '<div class="callout-title">Selection Rule Verdict</div><p>' + c.verdict + '</p>';
     }
 
     FC_CASES.forEach(function (c, idx) {
@@ -269,6 +309,37 @@
     });
     renderFC(0);
 
+    /* Live Formal Charge Calculator with Mistake-Trap Feedback */
+    const fcAtom = byId("fc-atom"), fcBonds = byId("fc-bonds"), fcLp = byId("fc-lp");
+    const fcCalcStats = byId("fc-calc-stats"), fcCalcNote = byId("fc-calc-note"), fcCalcTrap = byId("fc-calc-trap");
+
+    function updateFCCalc() {
+      const V = Number(fcAtom.value);
+      const halfB = Math.max(0, Math.min(6, Number(fcBonds.value) || 0));
+      const lp = Math.max(0, Math.min(4, Number(fcLp.value) || 0));
+      const B = halfB * 2;
+      const N = lp * 2;
+      const fc = V - halfB - N;
+      const fcStr = fc > 0 ? "+" + fc : String(fc);
+      const wrongNoHalf = V - B - N;
+      const wrongLpOne = V - halfB - lp;
+
+      fcCalcStats.innerHTML =
+        '<div class="stat"><div class="k">Bonding e<sup>&minus;</sup> (B)</div><div class="v">' + B + ' (&frac12;B = ' + halfB + ')</div></div>' +
+        '<div class="stat"><div class="k">Non-Bonding e<sup>&minus;</sup> (N)</div><div class="v">' + N + ' (' + lp + ' LP)</div></div>' +
+        '<div class="stat"><div class="k">Formal Charge (FC)</div><div class="v" style="color:' + (fc === 0 ? 'var(--good)' : 'var(--purple)') + '">' + fcStr + '</div></div>';
+
+      fcCalcNote.className = fc === 0 ? "callout good wide" : "callout hl wide";
+      fcCalcNote.innerHTML = '<div class="callout-title">Step-by-Step Formal Charge Substitution</div>' +
+        '<p class="mono">FC = V &minus; &frac12;B &minus; N = ' + V + ' &minus; &frac12;(' + B + ') &minus; ' + N + ' = ' + V + ' &minus; ' + halfB + ' &minus; ' + N + ' = <strong>' + fcStr + '</strong></p>';
+
+      fcCalcTrap.innerHTML = '<div class="callout-title">Common Exam Mistake Traps on This Atom</div>' +
+        '<p><strong>Trap 1 (forgetting the &frac12;):</strong> Subtracting all ' + B + ' bonding electrons instead of ' + halfB + ' gives <span class="mono">' + V + ' &minus; ' + B + ' &minus; ' + N + ' = <strong>' + (wrongNoHalf > 0 ? '+' + wrongNoHalf : wrongNoHalf) + '</strong></span> (wrong!). ' +
+        '<strong>Trap 2 (counting lone pairs instead of electrons):</strong> Subtracting ' + lp + ' instead of ' + N + ' gives <span class="mono">' + V + ' &minus; ' + halfB + ' &minus; ' + lp + ' = <strong>' + (wrongLpOne > 0 ? '+' + wrongLpOne : wrongLpOne) + '</strong></span> (wrong whenever LP &ge; 1!).</p>';
+    }
+    [fcAtom, fcBonds, fcLp].forEach(function (x) { x.addEventListener("input", updateFCCalc); x.addEventListener("change", updateFCCalc); });
+    updateFCCalc();
+
     /* Quick Check H3: Answer key [3, 2, 0, 1, 3, 2] */
     quickCheck(byId("qc-h3"), [
       {
@@ -278,10 +349,10 @@
         e: "N has V = 5, 4 single bonds (&frac12;B = 4), and 0 lone pairs (N = 0): FC = 5 &minus; 4 &minus; 0 = +1."
       },
       {
-        q: "In the preferred expanded-octet Lewis formula of the sulfate ion (SO<sub>4</sub><sup>2&minus;</sup>, with two S=O double bonds and two S&minus;O single bonds), what is the formal charge on sulfur?",
-        o: ["+6", "+2", "0", "&minus;2"],
+        q: "In the preferred expanded-octet Lewis formula of the perchlorate ion (ClO<sub>4</sub><sup>&minus;</sup>, with three Cl=O double bonds and one Cl&minus;O single bond), what is the formal charge on chlorine?",
+        o: ["+7", "+3", "0", "&minus;1"],
         a: 2,
-        e: "S has V = 6, 6 bonds total (&frac12;B = 6), and 0 lone pairs: FC(S) = 6 &minus; 6 &minus; 0 = 0 (much closer to zero than +2 in the all-single-bond structure)."
+        e: "Cl has V = 7, 7 bonds total (&frac12;B = 7), and 0 lone pairs: FC(Cl) = 7 &minus; 7 &minus; 0 = 0, placing the single &minus;1 charge on the single-bonded O atom."
       },
       {
         q: "Why is <span class='mono'>[O&minus;C&equiv;N]<sup>&minus;</sup></span> preferred over <span class='mono'>[O=C=N]<sup>&minus;</sup></span> for the cyanate ion?",
@@ -306,10 +377,10 @@
         e: "FC splits shared pairs equally (50:50) regardless of &Delta;EN, whereas oxidation state assigns every bonding pair completely to the more electronegative atom."
       },
       {
-        q: "In carbon monoxide (<span class='mono'>:C&equiv;O:</span>), what are the formal charges on C and O respectively?",
-        o: ["C = 0, O = 0", "C = +1, O = &minus;1", "C = &minus;2, O = +2", "C = &minus;1, O = +1"],
+        q: "In the nitrosonium ion (<span class='mono'>[:N&equiv;O:]<sup>+</sup></span>), what are the formal charges on N and O respectively?",
+        o: ["N = +1, O = 0", "N = &minus;1, O = +2", "N = 0, O = 0", "N = 0, O = +1"],
         a: 3,
-        e: "FC(C) = 4 &minus; 3 &minus; 2 = &minus;1; FC(O) = 6 &minus; 3 &minus; 2 = +1. Sum = 0."
+        e: "FC(N) = 5 &minus; 3 &minus; 2 = 0; FC(O) = 6 &minus; 3 &minus; 2 = +1. Sum = +1, matching the overall 1+ ion charge."
       },
       {
         q: "Why is <span class='mono'>O=C=O</span> preferred over <span class='mono'>O&equiv;C&minus;O</span> for carbon dioxide?",

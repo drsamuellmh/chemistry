@@ -62,12 +62,29 @@
           </div>
         </div>
 
-        <div class="callout tip" style="margin-top:18px">
-          <strong>Drawing &amp; Reverse-Deduction Rules (Paper 2):</strong>
-          <ul style="margin:6px 0 0 18px">
-            <li><strong>Forward (Monomers &rarr; Repeat Unit):</strong> Line up the monomers, remove <code>&minus;OH</code> from each <code>&minus;COOH</code> (or <code>&minus;Cl</code> from <code>&minus;COCl</code>) and <code>&minus;H</code> from each <code>&minus;OH</code> or <code>&minus;NH<sub>2</sub></code>, connect the remaining atoms to form the ester (<code>&minus;COO&minus;</code>) or amide (<code>&minus;CONH&minus;</code>) link, and place trailing continuation bonds through the square brackets.</li>
-            <li><strong>Reverse (Polymer &rarr; Monomers):</strong> Find each <code>C=O</code> in the backbone: bonded to <code>O</code> = <strong>ester</strong>; bonded to <code>NH</code> = <strong>amide</strong> (regardless of left-to-right or right-to-left direction). Slice strictly between <code>C(=O)</code> and <code>O</code> (or <code>NH</code>), then add <code>&minus;OH</code> back to <code>C(=O)</code> (&rarr; <code>&minus;COOH</code>) and <code>&minus;H</code> back to <code>O</code> or <code>NH</code> (&rarr; <code>&minus;OH</code> or <code>&minus;NH<sub>2</sub></code>).</li>
-          </ul>
+        <h3 style="margin-top:22px">3-Step Paper 2 Protocol: Drawing &amp; Reverse-Deducing Condensation Polymers</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <span class="sn">1</span>
+            <div>
+              <h4>Align bifunctional monomers &amp; strip the small molecule</h4>
+              <p>Remove <code>&minus;OH</code> from each <code>&minus;COOH</code> (or <code>&minus;Cl</code> from <code>&minus;COCl</code>) and <code>&minus;H</code> from each <code>&minus;OH</code> or <code>&minus;NH<sub>2</sub></code> at both the internal join and the two outer ends.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <span class="sn">2</span>
+            <div>
+              <h4>Connect the ester or amide link &amp; add trailing bonds</h4>
+              <p>Join the remaining atoms into <code>&minus;COO&minus;</code> (ester) or <code>&minus;CONH&minus;</code> (amide), extend trailing continuation bonds through square brackets, and record the by-product (<code>2<em>n</em> H<sub>2</sub>O</code> or <code>2<em>n</em> HCl</code> for two complementary monomers).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <span class="sn">3</span>
+            <div>
+              <h4>Reverse deduction: spot C=O and slice the C&minus;O or C&minus;N bond</h4>
+              <p>Find each <code>C=O</code> in the backbone (bonded to <code>O</code> = ester; bonded to <code>NH</code> = amide), slice between <code>C(=O)</code> and <code>O</code>/<code>NH</code>, and add <code>&minus;OH</code> to <code>C(=O)</code> and <code>&minus;H</code> to <code>O</code>/<code>NH</code> to regenerate the monomers.</p>
+            </div>
+          </div>
         </div>
 
         <details class="reveal" style="margin-top:14px">
@@ -91,9 +108,12 @@
         <h2>Condensation &amp; Hydrolysis Reaction Workbench</h2>
         <p style="max-width:var(--read)">Switch between all four IB condensation routes and toggle <strong>Condensation (form polymer + small molecule)</strong> vs <strong>Hydrolysis (add water to cleave, or break, the link back to monomers)</strong>.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>4-Route Condensation &amp; Hydrolysis Lab</h3>
+            <div>
+              <span class="bench-kicker">HL Interactive Workbench &middot; Polyesters, Polyamides &amp; Hydrolysis</span>
+              <h3>4-Route Condensation &amp; Hydrolysis Lab</h3>
+            </div>
             <span class="badge hl">HL Interactive</span>
           </div>
 
@@ -113,14 +133,23 @@
             <svg id="cond-svg" viewBox="0 0 760 280" role="img" aria-label="Schematic condensation polymerisation and hydrolysis diagram highlighting ester or amide linkages" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px">
-            <div class="ro-card"><span class="ro-k">Polymer Class</span><span class="ro-v" id="co-cls">Polyester</span></div>
-            <div class="ro-card"><span class="ro-k">Linkage Formed</span><span class="ro-v" id="co-lnk">Ester (&minus;COO&minus;)</span></div>
-            <div class="ro-card"><span class="ro-k">Small Molecule</span><span class="ro-v" id="co-sm">H<sub>2</sub>O eliminated</span></div>
-            <div class="ro-card"><span class="ro-k">Biodegradable?</span><span class="ro-v" id="co-bio">Yes (hydrolysable)</span></div>
+          <div class="ctrl-row" style="margin:12px 0 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <span style="font-weight:700;font-size:14px;color:var(--muted)">Live mechanism animation (watch H<sub>2</sub>O detach in Condensation or split the polar bond in Hydrolysis):</span>
+            <button class="btn hl-btn" type="button" id="cond-play" aria-pressed="true">Pause animation</button>
+          </div>
+          <div class="svg-stage">
+            <canvas id="cond-canvas" width="760" height="165" role="img" aria-label="Animated mechanism showing water elimination during condensation or water cleavage during hydrolysis" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:10px"></canvas>
           </div>
 
-          <div id="cond-detail" class="readout" aria-live="polite" style="margin-top:12px"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Polymer Class</div><div class="v" id="co-cls">Polyester</div></div>
+            <div class="stat"><div class="k">Linkage</div><div class="v" id="co-lnk">Ester (&minus;COO&minus;)</div></div>
+            <div class="stat"><div class="k">Small Molecule</div><div class="v" id="co-sm">2n H<sub>2</sub>O lost</div></div>
+            <div class="stat"><div class="k">Atom Economy</div><div class="v">&lt; 100%</div></div>
+          </div>
+
+          <div id="cond-detail" class="callout wide hl" aria-live="polite" style="margin-top:14px"></div>
+          <div id="cond-trap" class="callout wide warn" aria-live="polite" style="margin-top:10px"></div>
         </div>
       </div>
     </section>
@@ -198,6 +227,19 @@
             <p style="margin:0"><code><em>n</em> H<sub>2</sub>N&minus;(CH<sub>2</sub>)<sub>6</sub>&minus;NH<sub>2</sub> + <em>n</em> ClOC&minus;(CH<sub>2</sub>)<sub>4</sub>&minus;COCl &rarr; &minus;[HN&minus;(CH<sub>2</sub>)<sub>6</sub>&minus;NH&minus;CO&minus;(CH<sub>2</sub>)<sub>4</sub>&minus;CO]<sub><em>n</em></sub>&minus; + 2<em>n</em> HCl</code></p>
           </div>
         </details>
+        <h3 style="margin-top:24px">Examiner Myth-Busters (HL)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 1</span>
+            <p class="m-wrong">&ldquo;Reacting <em>n</em> diol with <em>n</em> dicarboxylic acid eliminates only <em>n</em> H<sub>2</sub>O molecules.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Each 2-monomer repeat unit forms <em>two</em> ester links (one inside the unit and one joining to the next unit), so <strong>2<em>n</em> H<sub>2</sub>O</strong> (or 2<em>n</em> HCl with a dioyl dichloride) is eliminated.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 2</span>
+            <p class="m-wrong">&ldquo;All synthetic condensation polymers biodegrade rapidly in ordinary landfills.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Polar ester and amide links <em>can</em> undergo hydrolysis (making biological macromolecules and PLA biodegradable), but tightly packed synthetic PET and Nylon-6,6 hydrolyse very slowly without specialised enzymes or industrial conditions.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -379,10 +421,134 @@
       byId("cond-svg").innerHTML = svg;
       byId("co-cls").textContent = r.cls;
       byId("co-lnk").textContent = r.lnk;
-      byId("co-sm").textContent = cMode === "cond" ? r.sm : "H\u2082O added";
-      byId("co-bio").textContent = r.bio;
-      byId("cond-detail").innerHTML = cMode === "cond" ? r.condNote : r.hydroNote;
+      byId("co-sm").textContent = cMode === "cond" ? r.sm : "2 H\u2082O added";
+      const detEl = byId("cond-detail");
+      detEl.className = cMode === "cond" ? "callout wide hl" : "callout wide good";
+      detEl.innerHTML = cMode === "cond" ? r.condNote : r.hydroNote;
+
+      const trapEl = byId("cond-trap");
+      if (cMode === "cond") {
+        trapEl.hidden = false;
+        trapEl.innerHTML = r.isSingleMono
+          ? '<strong>Repeat-unit trap check:</strong> Because this is a single bifunctional monomer (HO&minus;R&minus;COOH), the smallest repeat unit is <strong>1 monomer long</strong> (<code>&minus;[O&minus;R&minus;C(=O)]<sub><em>n</em></sub>&minus;</code>), eliminating <em>n</em> H<sub>2</sub>O (or 2<em>n</em> H<sub>2</sub>O for the 2-unit section shown above).'
+          : '<strong>Stoichiometry trap check:</strong> If you mistakenly write <code>+ <em>n</em> H<sub>2</sub>O</code> instead of <code>+ 2<em>n</em> H<sub>2</sub>O</code>, you forgot that a 2-monomer repeat unit forms <em>two</em> linkages (one inside the unit and one joining to the next repeat unit).';
+      } else {
+        trapEl.hidden = false;
+        trapEl.innerHTML = '<strong>Hydrolysis slicing check:</strong> Always break strictly between <code>C(=O)</code> and <code>O</code> (ester) or <code>NH</code> (amide). Add <code>&minus;OH</code> back to <code>C(=O)</code> (&rarr; <code>&minus;COOH</code>) and <code>&minus;H</code> back to <code>O</code>/<code>NH</code> (&rarr; <code>&minus;OH</code>/<code>&minus;NH<sub>2</sub></code>).';
+      }
     }
+
+    // Animated <canvas> condensation vs hydrolysis mechanism simulation
+    const reduceMotionC = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let condRunning = !reduceMotionC;
+    let condTick = reduceMotionC ? 1.5 : 0;
+    const condCanvas = byId("cond-canvas");
+    const condCtx = condCanvas.getContext("2d");
+    const condDpr = Math.min(window.devicePixelRatio || 1, 2);
+    condCanvas.width = 760 * condDpr;
+    condCanvas.height = 165 * condDpr;
+    condCtx.setTransform(condDpr, 0, 0, condDpr, 0, 0);
+
+    function renderCondCanvas() {
+      const r = ROUTES[cRoute];
+      if (condRunning) condTick += 0.024;
+      const cyc = (Math.sin(condTick - Math.PI / 2) + 1) / 2;
+      // In condensation: 0 = separate monomers, 1 = linked polymer + floating H2O
+      // In hydrolysis: 0 = linked polymer + approaching H2O, 1 = separated monomers
+      const joined = cMode === "cond" ? cyc : (1 - cyc);
+
+      condCtx.clearRect(0, 0, 760, 165);
+      condCtx.fillStyle = "#F8FAFD";
+      condCtx.fillRect(0, 0, 760, 165);
+
+      const sep = 62 * (1 - joined);
+      const y = 94;
+      const leftX = 248 - sep;
+      const rightX = 512 + sep;
+
+      // Connecting ester/amide bond when joined
+      if (joined > 0.35) {
+        const alpha = Math.min(1, (joined - 0.35) / 0.45);
+        condCtx.strokeStyle = r.linkCol;
+        condCtx.globalAlpha = alpha;
+        condCtx.lineWidth = 4;
+        condCtx.beginPath();
+        condCtx.moveTo(leftX + 76, y);
+        condCtx.lineTo(rightX - 76, y);
+        condCtx.stroke();
+        condCtx.globalAlpha = 1;
+      }
+
+      // Left monomer block
+      condCtx.fillStyle = "#EAF2FB";
+      condCtx.strokeStyle = "#1F5A96";
+      condCtx.lineWidth = 2.2;
+      condCtx.beginPath();
+      condCtx.roundRect(leftX - 78, y - 24, 156, 48, 10);
+      condCtx.fill();
+      condCtx.stroke();
+      condCtx.fillStyle = "#1B2430";
+      condCtx.font = "700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      condCtx.textAlign = "center";
+      condCtx.fillText(r.leftEnd + "\u2212" + r.leftCore + (joined < 0.45 ? "\u2212H" : ""), leftX, y + 5);
+
+      // Right monomer block
+      condCtx.fillStyle = "#F4EFFA";
+      condCtx.strokeStyle = "#6B3FA0";
+      condCtx.lineWidth = 2.2;
+      condCtx.beginPath();
+      condCtx.roundRect(rightX - 78, y - 24, 156, 48, 10);
+      condCtx.fill();
+      condCtx.stroke();
+      condCtx.fillStyle = "#1B2430";
+      condCtx.fillText((joined < 0.45 ? "HO\u2212" : "") + r.rightCore + "\u2212" + r.rightEnd, rightX, y + 5);
+
+      // Animated H2O droplet (rises away in Condensation, dives into bond in Hydrolysis)
+      const h2oY = y - 10 - joined * 46;
+      const h2oAlpha = Math.max(0.25, joined);
+      condCtx.globalAlpha = h2oAlpha;
+      condCtx.fillStyle = cMode === "cond" ? "#FCE8EE" : "#E6F6EE";
+      condCtx.strokeStyle = cMode === "cond" ? "#B83B5E" : "#1D7A56";
+      condCtx.lineWidth = 2.2;
+      condCtx.beginPath();
+      condCtx.arc(380, h2oY, 20, 0, Math.PI * 2);
+      condCtx.fill();
+      condCtx.stroke();
+      condCtx.fillStyle = cMode === "cond" ? "#B83B5E" : "#1D7A56";
+      condCtx.font = "700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      condCtx.fillText("H\u2082O", 380, h2oY + 4.5);
+      condCtx.globalAlpha = 1;
+
+      // Top status label
+      condCtx.fillStyle = cMode === "cond" ? "#6B3FA0" : "#1D7A56";
+      condCtx.font = "700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      condCtx.textAlign = "center";
+      condCtx.fillText(
+        cMode === "cond"
+          ? (joined > 0.55 ? "Link formed (" + r.midLink + ") and H\u2082O eliminated" : "Bifunctional monomers aligning to eliminate H\u2082O")
+          : (joined > 0.55 ? "H\u2082O approaching polar " + r.midLink + " link" : "Polar link cleaved by H\u2082O \u2192 original monomers regenerated"),
+        380, 20
+      );
+    }
+
+    function condLoop() {
+      renderCondCanvas();
+      if (condRunning) requestAnimationFrame(condLoop);
+    }
+
+    const condPlayBtn = byId("cond-play");
+    if (!condRunning) {
+      condPlayBtn.setAttribute("aria-pressed", "false");
+      condPlayBtn.textContent = "Play animation";
+    }
+    condPlayBtn.addEventListener("click", function () {
+      condRunning = !condRunning;
+      condPlayBtn.setAttribute("aria-pressed", condRunning ? "true" : "false");
+      condPlayBtn.textContent = condRunning ? "Pause animation" : "Play animation";
+      if (condRunning) requestAnimationFrame(condLoop);
+      else renderCondCanvas();
+    });
+    condLoop();
 
     document.querySelectorAll("#cond-mode button").forEach(function (b) {
       b.addEventListener("click", function () {

@@ -112,11 +112,11 @@
         <div class="card">
           <h3>Worked Example &middot; Writing a Full 3-Mark Paper 2 Comparison</h3>
           <p><strong>Question:</strong> Separate samples of 1-chlorobutane and 1-iodobutane are warmed with ethanol and aqueous silver nitrate, AgNO<sub>3</sub>(aq). State and explain which sample forms a precipitate faster, and state the colour of each precipitate.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>Prediction &amp; observations (1 mark):</strong> 1-iodobutane reacts faster, forming a <strong>pale yellow</strong> precipitate of AgI(s) before 1-chlorobutane forms a <strong>white</strong> precipitate of AgCl(s).</li>
-            <li><strong>Bond enthalpy comparison (1 mark):</strong> The C&ndash;I bond (228 kJ mol<sup>&minus;1</sup>) is longer and weaker than the C&ndash;Cl bond (324 kJ mol<sup>&minus;1</sup>) because iodine has a larger atomic radius than chlorine.</li>
-            <li><strong>Link to activation energy &amp; rate (1 mark):</strong> Less energy is needed to break the C&ndash;I bond heterolytically in the rate-determining step (lower activation energy, <i>E</i><sub>a</sub>), so I<sup>&minus;</sup> is released faster and precipitates AgI(s) first.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Prediction &amp; observations (1 mark)</h4><p>1-iodobutane reacts faster, forming a <strong>pale yellow</strong> precipitate of AgI(s) before 1-chlorobutane forms a <strong>white</strong> precipitate of AgCl(s).</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Bond enthalpy comparison (1 mark)</h4><p>The C&ndash;I bond (228 kJ mol<sup>&minus;1</sup>) is longer and weaker than the C&ndash;Cl bond (324 kJ mol<sup>&minus;1</sup>) because iodine has a larger atomic radius than chlorine.</p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Link to activation energy &amp; rate (1 mark)</h4><p>Less energy is needed to break the C&ndash;I bond heterolytically in the rate-determining step (lower activation energy, <i>E</i><sub>a</sub>), so I<sup>&minus;</sup> is released faster and precipitates AgI(s) first.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -128,7 +128,13 @@
         <h2>Leaving-Group Bond Enthalpy &amp; AgNO<sub>3</sub>(aq) Test-Tube Bench</h2>
         <p>Select each halogenoalkane to compare its C&ndash;X bond enthalpy bar, relative hydrolysis speed, and the precipitate formed with aqueous silver nitrate.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Leaving-Group Bench &middot; R3.4.10 &amp; Booklet &sect;12</span>
+              <h3>Compare C&ndash;X bond enthalpy, hydrolysis speed, and AgNO<sub>3</sub>(aq) precipitate</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click a halogenoalkane below</strong> to compare its C&ndash;X bond enthalpy and AgNO<sub>3</sub>(aq) precipitate test result.</div>
           <div class="btn-row" id="lg-btns" role="group" aria-label="Select halogenoalkane leaving group">
             <button class="btn active" type="button" data-lg="0" aria-pressed="true">1-Iodobutane (C&ndash;I)</button>
@@ -139,18 +145,59 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="lg-svg" viewBox="0 0 740 215" style="width:100%;min-width:560px;display:block" role="img" aria-label="Carbon-halogen bond enthalpy and silver nitrate test tube comparison"></svg>
           </div>
-          <div class="readout" id="lg-readout" aria-live="polite"></div>
+          <div class="stat-row" id="lg-stats"></div>
+          <div class="callout wide hl" id="lg-note" aria-live="polite"></div>
         </div>
 
-        <div class="bench" style="margin-top:22px">
-          <div class="try-prompt"><strong>S<sub>N</sub>2 Nucleophile Strength Check:</strong> Click a nucleophile below to see its rank, charge, donor-atom electronegativity (Booklet &sect;9), and why it sits there in <strong>CN<sup>&minus;</sup> &gt; OH<sup>&minus;</sup> &gt; NH<sub>3</sub> &gt; H<sub>2</sub>O</strong>.</div>
+        <div class="bench hl-bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Live Kinetics &amp; Polarity-Trap Simulator &middot; R3.4.10 &amp; Booklet &sect;12</span>
+              <h3>Watch the AgNO<sub>3</sub>(aq) precipitation race (and test the Bond Polarity Trap)</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Compare the <strong>Real Bond-Enthalpy Model</strong> against the classic student mistake (<strong>"If Polarity Controlled Rate"</strong>) to see why C&ndash;I wins despite C&ndash;F being the most polar bond.</div>
+          <div class="btn-row" id="race-btns" role="group" aria-label="Select hydrolysis rate model">
+            <button class="btn active" type="button" data-race="real" aria-pressed="true">Real Chemistry: Bond Enthalpy Wins (RI &gt; RBr &gt; RCl &#8811; RF)</button>
+            <button class="btn" type="button" data-race="trap" aria-pressed="false">Common Mistake: If &Delta;EN Polarity Controlled Rate</button>
+          </div>
+          <div class="scroll-x" style="margin-top:14px">
+            <canvas id="race-cv" width="720" height="230" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto" aria-label="Precipitation progress curves for 1-iodobutane, 1-bromobutane, 1-chlorobutane, and 1-fluorobutane"></canvas>
+          </div>
+          <div class="stat-row" id="race-stats"></div>
+          <div class="callout wide hl" id="race-note" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Leaving Groups &amp; Rates</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Fluoroalkanes react fastest because fluorine is the most electronegative halogen, creating the largest &delta;+ on carbon."</p>
+            <p class="m-right"><strong>Correction:</strong> <strong>Bond enthalpy outweighs bond polarity.</strong> Breaking C&ndash;F (492 kJ mol<sup>&minus;1</sup>) has a huge activation energy, so C&ndash;I (228 kJ mol<sup>&minus;1</sup>) reacts fastest.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"NaOH(aq) is mixed directly with AgNO<sub>3</sub>(aq) in the silver nitrate rate test."</p>
+            <p class="m-right"><strong>Correction:</strong> OH<sup>&minus;</sup> would immediately precipitate brown Ag<sub>2</sub>O with Ag<sup>+</sup>. The test uses <strong>ethanol + water</strong> so neutral H<sub>2</sub>O slowly hydrolyses R&ndash;X without interfering with Ag<sup>+</sup>.</p>
+          </div>
+        </div>
+
+        <div class="bench hl-bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive S<sub>N</sub>2 Nucleophile Ranker &middot; Charge vs Electronegativity</span>
+              <h3>Why nucleophile strength follows CN<sup>&minus;</sup> &gt; OH<sup>&minus;</sup> &gt; NH<sub>3</sub> &gt; H<sub>2</sub>O</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Click a nucleophile below</strong> to see its rank, formal charge, donor-atom electronegativity (Booklet &sect;9), and why it sits there.</div>
           <div class="btn-row" id="ns-btns" role="group" aria-label="Select nucleophile to inspect strength">
             <button class="btn active" type="button" data-ns="0" aria-pressed="true">1st (Strongest): CN<sup>&minus;</sup></button>
             <button class="btn" type="button" data-ns="1" aria-pressed="false">2nd: OH<sup>&minus;</sup></button>
             <button class="btn" type="button" data-ns="2" aria-pressed="false">3rd: NH<sub>3</sub></button>
             <button class="btn" type="button" data-ns="3" aria-pressed="false">4th (Weakest): H<sub>2</sub>O</button>
           </div>
-          <div class="readout" id="ns-readout" aria-live="polite"></div>
+          <div class="stat-row" id="ns-stats"></div>
+          <div class="callout wide hl" id="ns-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -209,7 +256,9 @@
 
     const lgBtns = Array.prototype.slice.call(document.querySelectorAll("#lg-btns button"));
     const lgSvg = byId("lg-svg");
-    const lgOut = byId("lg-readout");
+    const lgStats = byId("lg-stats");
+    const lgNote = byId("lg-note");
+    const LG_PPT_SHORT = ["Pale yellow AgI(s)", "Cream AgBr(s)", "White AgCl(s)", "No precipitate"];
     function showLg(idx) {
       lgBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -230,9 +279,12 @@
         '<path d="M 556 30 L 556 150 A 30 30 0 0 0 616 150 L 616 30" fill="none" stroke="#4f5b6b" stroke-width="2.6"/>' +
         '<path d="M 558 94 L 558 150 A 28 28 0 0 0 614 150 L 614 94 Z" fill="' + g.pptFill + '" stroke="' + g.pptStroke + '" stroke-width="1.2"/>' +
         '<text x="586" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">+ AgNO<tspan baseline-shift="sub" font-size="9">3</tspan>(aq)</text>';
-      lgOut.innerHTML =
-        '<div class="ro-k">' + g.name + '</div>' +
-        '<div class="ro-v">Bond enthalpy: ' + g.be + ' kJ mol<sup>&minus;1</sup> &middot; ' + g.speed + '</div>' +
+      lgStats.innerHTML =
+        '<div class="stat"><div class="k">Bond Enthalpy (&sect;12)</div><div class="v">' + g.be + ' kJ mol<sup>&minus;1</sup></div></div>' +
+        '<div class="stat"><div class="k">Relative Rate</div><div class="v">' + g.speed + '</div></div>' +
+        '<div class="stat"><div class="k">AgNO<sub>3</sub>(aq) Result</div><div class="v">' + LG_PPT_SHORT[idx] + '</div></div>';
+      lgNote.innerHTML =
+        '<div class="callout-title">' + g.name + '</div>' +
         '<p style="margin:6px 0 0">' + g.note + '</p>';
     }
     lgBtns.forEach(function (b) {
@@ -242,28 +294,29 @@
 
     const NU_STRENGTH = [
       {
-        title: "Rank 1 (Strongest) &middot; Cyanide Ion (CN<sup>&minus;</sup>)",
-        meta: "Charge: &minus;1 &nbsp;|&nbsp; Donor atom: Carbon (EN = 2.6)",
-        body: "CN<sup>&minus;</sup> carries a full negative charge (beating neutral NH<sub>3</sub> and H<sub>2</sub>O) AND donates its lone pair from carbon (EN 2.6), which holds electrons much less tightly than oxygen (EN 3.4) in OH<sup>&minus;</sup>."
+        rank: "1st (Strongest)", charge: "&minus;1 (anion)", donor: "C (EN 2.6)",
+        title: "Cyanide Ion (CN<sup>&minus;</sup>)",
+        body: "CN<sup>&minus;</sup> carries a full negative charge (beating neutral NH<sub>3</sub> and H<sub>2</sub>O) and donates its lone pair from carbon (EN 2.6), which holds electrons much less tightly than oxygen (EN 3.4) in OH<sup>&minus;</sup>."
       },
       {
-        title: "Rank 2 &middot; Hydroxide Ion (OH<sup>&minus;</sup>)",
-        meta: "Charge: &minus;1 &nbsp;|&nbsp; Donor atom: Oxygen (EN = 3.4)",
+        rank: "2nd", charge: "&minus;1 (anion)", donor: "O (EN 3.4)",
+        title: "Hydroxide Ion (OH<sup>&minus;</sup>)",
         body: "OH<sup>&minus;</sup> carries a full &minus;1 charge, giving it much greater electron density than neutral NH<sub>3</sub> or H<sub>2</sub>O, though oxygen's high electronegativity (3.4) makes it slightly weaker than CN<sup>&minus;</sup>."
       },
       {
-        title: "Rank 3 &middot; Ammonia (NH<sub>3</sub>)",
-        meta: "Charge: 0 (neutral) &nbsp;|&nbsp; Donor atom: Nitrogen (EN = 3.0)",
+        rank: "3rd", charge: "0 (neutral)", donor: "N (EN 3.0)",
+        title: "Ammonia (NH<sub>3</sub>)",
         body: "NH<sub>3</sub> is neutral, so it is weaker than negatively charged CN<sup>&minus;</sup> and OH<sup>&minus;</sup>. However, nitrogen (EN 3.0) is less electronegative than oxygen (EN 3.4), so NH<sub>3</sub> donates its lone pair more readily than H<sub>2</sub>O."
       },
       {
-        title: "Rank 4 (Weakest) &middot; Water (H<sub>2</sub>O)",
-        meta: "Charge: 0 (neutral) &nbsp;|&nbsp; Donor atom: Oxygen (EN = 3.4)",
+        rank: "4th (Weakest)", charge: "0 (neutral)", donor: "O (EN 3.4)",
+        title: "Water (H<sub>2</sub>O)",
         body: "H<sub>2</sub>O is neutral (only &delta;&minus; on O) and oxygen has a high electronegativity (3.4), holding its lone pairs tightly. That is why hydrolysis with pure water is much slower than with aqueous OH<sup>&minus;</sup>."
       }
     ];
     const nsBtns = Array.prototype.slice.call(document.querySelectorAll("#ns-btns button"));
-    const nsOut = byId("ns-readout");
+    const nsStats = byId("ns-stats");
+    const nsNote = byId("ns-note");
     function showNs(idx) {
       nsBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -271,15 +324,103 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const n = NU_STRENGTH[idx];
-      nsOut.innerHTML =
-        '<div class="ro-k">' + n.title + '</div>' +
-        '<div class="ro-v">' + n.meta + '</div>' +
+      nsStats.innerHTML =
+        '<div class="stat"><div class="k">S<sub>N</sub>2 Rank</div><div class="v">' + n.rank + '</div></div>' +
+        '<div class="stat"><div class="k">Formal Charge</div><div class="v">' + n.charge + '</div></div>' +
+        '<div class="stat"><div class="k">Donor Atom (&sect;9)</div><div class="v">' + n.donor + '</div></div>';
+      nsNote.innerHTML =
+        '<div class="callout-title">' + n.title + '</div>' +
         '<p style="margin:6px 0 0">' + n.body + '</p>';
     }
     nsBtns.forEach(function (b) {
       b.addEventListener("click", function () { showNs(Number(b.dataset.ns)); });
     });
     showNs(0);
+
+    /* Real Exponential Kinetics Plot + Polarity-Trap Mistake Feedback */
+    (function () {
+      const cv = byId("race-cv");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      const W = 720, H = 230, dpr = window.devicePixelRatio || 1;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#race-btns button"));
+      const stats = byId("race-stats"), note = byId("race-note");
+
+      const SERIES_REAL = [
+        { name: "R\u2013I (228 kJ mol\u207b\u00b9)", k: 0.45, col: "#ca8a04" },
+        { name: "R\u2013Br (285 kJ mol\u207b\u00b9)", k: 0.16, col: "#b45309" },
+        { name: "R\u2013Cl (324 kJ mol\u207b\u00b9)", k: 0.055, col: "#475569" },
+        { name: "R\u2013F (492 kJ mol\u207b\u00b9)", k: 0.0005, col: "#b42318" }
+      ];
+      const SERIES_TRAP = [
+        { name: "WRONG: R\u2013F (\u0394EN 1.4)", k: 0.45, col: "#b42318" },
+        { name: "WRONG: R\u2013Cl (\u0394EN 0.6)", k: 0.16, col: "#475569" },
+        { name: "WRONG: R\u2013Br (\u0394EN 0.4)", k: 0.07, col: "#b45309" },
+        { name: "WRONG: R\u2013I (\u0394EN 0.1)", k: 0.02, col: "#ca8a04" }
+      ];
+
+      function drawRace(mode) {
+        const list = mode === "real" ? SERIES_REAL : SERIES_TRAP;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#fafbfc"; ctx.fillRect(0, 0, W, H);
+        const padL = 56, padR = 200, padT = 20, padB = 38;
+        const pw = W - padL - padR, ph = H - padT - padB;
+
+        ctx.strokeStyle = "#4f5b6b"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+        ctx.fillStyle = "#4f5b6b"; ctx.font = "600 11.5px -apple-system, sans-serif";
+        ctx.save(); ctx.translate(16, H / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.fillText("AgX(s) Precipitate Formed (%)", 0, 0); ctx.restore();
+        ctx.textAlign = "center"; ctx.fillText("Warming time with ethanolic AgNO\u2083(aq)", padL + pw / 2, H - 10);
+
+        list.forEach(function (s, idx) {
+          ctx.strokeStyle = s.col; ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const t = i * 0.25;
+            const yFrac = 1 - Math.exp(-s.k * t);
+            const x = padL + (i / 100) * pw;
+            const y = (H - padB) - yFrac * ph;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          /* Legend on right */
+          const ly = padT + 22 + idx * 36;
+          ctx.fillStyle = s.col; ctx.fillRect(W - padR + 18, ly - 6, 18, 4);
+          ctx.fillStyle = "#1b2430"; ctx.font = "700 12px -apple-system, sans-serif"; ctx.textAlign = "left";
+          ctx.fillText(s.name, W - padR + 42, ly);
+        });
+
+        if (mode === "real") {
+          stats.innerHTML =
+            '<div class="stat"><div class="k">Fastest Precipitate</div><div class="v" style="color:var(--good)">Pale yellow AgI</div></div>' +
+            '<div class="stat"><div class="k">Controlling Factor</div><div class="v">C&ndash;X bond enthalpy</div></div>' +
+            '<div class="stat"><div class="k">Slowest / None</div><div class="v">C&ndash;F (492 kJ mol<sup>&minus;1</sup>)</div></div>';
+          note.className = "callout wide good";
+          note.innerHTML = '<div class="callout-title">Real Experimental Trend (Booklet &sect;12)</div><p style="margin:6px 0 0">Because breaking the C&ndash;X bond is required in the rate-determining step, the weakest bond (C&ndash;I, 228 kJ mol<sup>&minus;1</sup>) has the lowest activation energy and precipitates pale yellow AgI(s) first, followed by cream AgBr(s), then white AgCl(s). Fluoroalkanes stay flat near 0%.</p>';
+        } else {
+          stats.innerHTML =
+            '<div class="stat"><div class="k">Wrong Prediction</div><div class="v" style="color:var(--bad)">R&ndash;F fastest (WRONG)</div></div>' +
+            '<div class="stat"><div class="k">Trap Used</div><div class="v">Bond polarity (&Delta;EN)</div></div>' +
+            '<div class="stat"><div class="k">Why It Fails</div><div class="v">Ignores C&ndash;F strength</div></div>';
+          note.className = "callout wide trap";
+          note.innerHTML = '<div class="callout-title">Mistake Feedback: Why Polarity Alone Predicts the Opposite Order</div><p style="margin:6px 0 0">If you rank halogenoalkanes by electronegativity difference (&Delta;EN: C&ndash;F 1.4 &gt; C&ndash;Cl 0.6 &gt; C&ndash;Br 0.4 &gt; C&ndash;I 0.1), you predict the exact reverse of experiment. Although C&ndash;F is most polar, its bond enthalpy (492 kJ mol<sup>&minus;1</sup>) is more than double C&ndash;I (228 kJ mol<sup>&minus;1</sup>), so C&ndash;X bond strength dominates.</p>';
+        }
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (x) {
+            const act = x === b;
+            x.classList.toggle("active", act);
+            x.setAttribute("aria-pressed", act ? "true" : "false");
+          });
+          drawRace(b.dataset.race);
+        });
+      });
+      drawRace("real");
+    })();
 
     quickCheck(byId("qc-h4"), [
       {

@@ -118,7 +118,9 @@
             <svg id="cb-svg" viewBox="0 0 860 225" style="width:100%;min-width:640px;display:block" role="img" aria-label="Live voltaic cell potential and Gibbs energy diagram"></svg>
           </div>
 
-          <div class="readout" id="cb-readout" style="margin-top:14px" aria-live="polite"></div>
+          <div class="stat-row" id="cb-stats" aria-live="polite"></div>
+          <div class="callout wide hl" id="cb-explain" aria-live="polite"></div>
+          <div class="callout warn wide" id="cb-trap" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -127,6 +129,12 @@
       <div class="wrap">
         <p class="sec-label hl">Step 3 of 4 · Linking &Delta;<i>G</i><sup>&theta;</sup> and <i>E</i><sup>&theta;</sup><sub>cell</sub> (R3.2.14)</p>
         <h2>Thermodynamics (&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub>) vs Kinetics</h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step hl-step"><div class="sn">1</div><div><h4>Compute <i>E</i><sup>&theta;</sup><sub>cell</sub> Without Scaling Voltages</h4><p>Look up both Section 19 reduction potentials and subtract <span class="mono"><i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub></span>. Never multiply <span class="mono"><i>E</i><sup>&theta;</sup></span> by stoichiometric coefficients.</p></div></div>
+          <div class="step hl-step"><div class="sn">2</div><div><h4>Find <i>n</i> from the Balanced Electron Transfer</h4><p>Balance the oxidation and reduction half-equations to find the exact number of moles of electrons (<span class="mono"><i>n</i></span>) cancelled between them.</p></div></div>
+          <div class="step hl-step"><div class="sn">3</div><div><h4>Calculate &Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub> &amp; Divide by 1000</h4><p>Multiply by <span class="mono"><i>F</i> = 96 500 C mol<sup>&minus;1</sup></span> to get <span class="mono">J mol<sup>&minus;1</sup></span>, then divide by <span class="mono">1000</span> to report <span class="mono">kJ mol<sup>&minus;1</sup></span> to 3 s.f. Check sign agreement (<span class="mono"><i>E</i><sup>&theta;</sup><sub>cell</sub> &gt; 0 &hArr; &Delta;<i>G</i><sup>&theta;</sup> &lt; 0</span>).</p></div></div>
+        </div>
 
         <div class="grid-2">
           <div class="card top-purple">
@@ -160,6 +168,19 @@
             <div class="callout warn" style="margin-top:14px">
               <strong>Thermodynamics predicts; kinetics controls:</strong> A positive <i>E</i><sup>&theta;</sup><sub>cell</sub> (negative &Delta;<i>G</i><sup>&theta;</sup>) only means a reaction is <em>energetically feasible</em>. If its activation energy (<i>E</i><sub>a</sub>) is very high, the rate at 298 K can be immeasurably slow. Also, non-standard concentrations or temperatures shift <i>E</i> away from <i>E</i><sup>&theta;</sup>.
             </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Multiplying <i>E</i><sup>&theta;</sup> When Doubling a Half-Equation</p>
+            <p class="m-wrong">Doubling <span class="mono">Ag<sup>+</sup> + e<sup>&minus;</sup> &rarr; Ag (+0.80 V)</span> and writing <span class="mono">+1.60 V</span>.</p>
+            <p class="m-right"><strong>Fix:</strong> <span class="mono"><i>E</i><sup>&theta;</sup></span> is intensive (<span class="mono">J C<sup>&minus;1</sup></span>) and never scales. The multiplier <span class="mono"><i>n</i> = 2</span> enters only when calculating <span class="mono">&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub></span>.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Forgetting the J &rarr; kJ Conversion</p>
+            <p class="m-wrong">Reporting <span class="mono">&Delta;<i>G</i><sup>&theta;</sup> = &minus;212 300 kJ mol<sup>&minus;1</sup></span> directly from <span class="mono">&minus;<i>nFE</i><sup>&theta;</sup></span>.</p>
+            <p class="m-right"><strong>Fix:</strong> Since <span class="mono">1 C &times; 1 V = 1 J</span>, <span class="mono">&minus;<i>nFE</i><sup>&theta;</sup></span> gives <strong>joules</strong> per mole. Always divide by <span class="mono">1000</span> for <span class="mono">kJ mol<sup>&minus;1</sup></span>.</p>
           </div>
         </div>
       </div>
@@ -287,15 +308,34 @@
         '<text x="760" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">ΔG° &gt; 0 (Non-sp.)</text>' +
         '<text x="703" y="182" text-anchor="middle" font-size="11" fill="#5a6573">' + (isSame ? "Equilibrium (n = 0)" : "n = " + nTot + " mol e⁻ transferred") + '</text>';
 
-      byId("cb-readout").innerHTML =
-        '<div class="kv"><span class="k"><i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub></span><span class="v mono">' +
-          fmtSignedV(ca.e) + ' &minus; (' + fmtSignedV(an.e) + ') = <strong>' + fmtSignedV(eCell) + '</strong></span></div>' +
-        '<div class="kv"><span class="k">Electrons transferred (<i>n</i>)</span><span class="v mono">' + (isSame ? 'No net electron transfer' : '<i>n</i> = ' + nTot + ' mol e<sup>&minus;</sup>') + '</span></div>' +
-        '<div class="kv"><span class="k">&Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup><sub>cell</sub> (J mol<sup>&minus;1</sup>)</span><span class="v mono">' +
-          (eCell === 0 ? "0 J mol<sup>&minus;1</sup>" : fmtSciHTML(dGJ, 3) + ' J mol<sup>&minus;1</sup>') + '</span></div>' +
-        '<div class="kv"><span class="k">&Delta;<i>G</i><sup>&theta;</sup> (kJ mol<sup>&minus;1</sup>)</span><span class="v mono"><strong>' +
-          (eCell === 0 ? "0 kJ mol<sup>&minus;1</sup>" : (dGkJ < 0 ? "&minus;" : "+") + Math.abs(dGkJ).toFixed(1) + ' kJ mol<sup>&minus;1</sup>') + '</strong></span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Spontaneity verdict</span><span class="v">' + verdict + '</span></div>';
+      byId("cb-stats").innerHTML =
+        '<div class="stat"><div class="k"><i>E</i><sup>&theta;</sup><sub>cell</sub></div><div class="v">' + fmtSignedV(eCell) + '</div></div>' +
+        '<div class="stat"><div class="k">Electrons (<i>n</i>)</div><div class="v">' + (isSame ? '0 mol e<sup>&minus;</sup>' : nTot + ' mol e<sup>&minus;</sup>') + '</div></div>' +
+        '<div class="stat"><div class="k">&Delta;<i>G</i><sup>&theta;</sup> (J mol<sup>&minus;1</sup>)</div><div class="v">' + (eCell === 0 ? '0' : fmtSciHTML(dGJ, 3)) + '</div></div>' +
+        '<div class="stat"><div class="k">&Delta;<i>G</i><sup>&theta;</sup> (kJ mol<sup>&minus;1</sup>)</div><div class="v">' + (eCell === 0 ? '0.0 kJ mol<sup>&minus;1</sup>' : (dGkJ < 0 ? '&minus;' : '+') + Math.abs(dGkJ).toFixed(1) + ' kJ mol<sup>&minus;1</sup>') + '</div></div>';
+      const cbExp = byId("cb-explain");
+      cbExp.className = "callout wide " + (eCell > 0 ? "good" : (eCell < 0 ? "trap" : "hl"));
+      cbExp.innerHTML =
+        '<p><strong>Calculation:</strong> <i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub> = ' + fmtSignedV(ca.e) + ' &minus; (' + fmtSignedV(an.e) + ') = <strong>' + fmtSignedV(eCell) + '</strong> (voltages are intensive and never multiplied by stoichiometric coefficients).</p>' +
+        '<p><strong>Thermodynamic verdict:</strong> ' + verdict + '. ' +
+        (eCell > 0
+          ? 'Because <i>E</i><sup>&theta;</sup><sub>cell</sub> is positive, &Delta;<i>G</i><sup>&theta;</sup> = &minus;' + nTot + ' &times; 96 500 &times; ' + eCell.toFixed(2) + ' is negative, so the cell can do electrical work as written.'
+          : (eCell < 0
+            ? 'Because <i>E</i><sup>&theta;</sup><sub>cell</sub> is negative, &Delta;<i>G</i><sup>&theta;</sup> is positive; swap the anode and cathode to obtain the spontaneous direction (+' + Math.abs(eCell).toFixed(2) + ' V).'
+            : 'Identical half-cells have zero potential difference and zero Gibbs energy change, so no net reaction occurs.')) + '</p>';
+
+      const cbTrap = byId("cb-trap");
+      if (isSame) {
+        cbTrap.hidden = true;
+      } else {
+        cbTrap.hidden = false;
+        let trapHtml = '<strong>Common Paper 2 Unit Trap (without converting J &rarr; kJ):</strong> Writing &Delta;<i>G</i><sup>&theta;</sup> = &minus;<i>nFE</i><sup>&theta;</sup> directly as <span class="mono">' + (dGJ < 0 ? '&minus;' : '+') + Math.abs(Math.round(dGJ)).toLocaleString("en-GB") + ' kJ mol<sup>&minus;1</sup></span> is off by a factor of 1000. Always divide by 1000 to obtain <span class="mono">' + (dGkJ < 0 ? '&minus;' : '+') + Math.abs(dGkJ).toFixed(1) + ' kJ mol<sup>&minus;1</sup></span>.';
+        if (mCa > 1 || mAn > 1) {
+          const wrongE = Number((mCa * ca.e - mAn * an.e).toFixed(2));
+          trapHtml += '<br><strong>Voltage-Scaling Trap:</strong> Multiplying <i>E</i><sup>&theta;</sup> by the stoichiometric coefficient gives the wrong value <span class="mono">' + fmtSignedV(wrongE) + '</span> instead of <span class="mono">' + fmtSignedV(eCell) + '</span>.';
+        }
+        cbTrap.innerHTML = trapHtml;
+      }
     }
 
     buildBtns();
@@ -303,16 +343,16 @@
 
     quickCheck(byId("qc-h2"), [
       {
-        q: "Given Cu<sup>2+</sup>/Cu (+0.34 V) and Ag<sup>+</sup>/Ag (+0.80 V), what is <i>E</i><sup>&theta;</sup><sub>cell</sub> for the spontaneous reaction Cu(s) + 2Ag<sup>+</sup>(aq) &rarr; Cu<sup>2+</sup>(aq) + 2Ag(s)?",
-        o: ["+0.46 V", "+1.26 V", "+1.14 V", "&minus;0.46 V"],
+        q: "Given Fe<sup>2+</sup>/Fe (&minus;0.45 V) and Ag<sup>+</sup>/Ag (+0.80 V), what is <i>E</i><sup>&theta;</sup><sub>cell</sub> for the spontaneous reaction Fe(s) + 2Ag<sup>+</sup>(aq) &rarr; Fe<sup>2+</sup>(aq) + 2Ag(s)?",
+        o: ["+1.25 V", "+2.05 V", "+0.35 V", "&minus;1.25 V"],
         a: 0,
-        e: "<i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub> = (+0.80) &minus; (+0.34) = +0.46 V. Never multiply +0.80 V by 2."
+        e: "<i>E</i><sup>&theta;</sup><sub>cell</sub> = <i>E</i><sup>&theta;</sup><sub>cathode</sub> &minus; <i>E</i><sup>&theta;</sup><sub>anode</sub> = (+0.80) &minus; (&minus;0.45) = +1.25 V. Never multiply +0.80 V by 2."
       },
       {
-        q: "Given Sn<sup>2+</sup>/Sn (&minus;0.14 V) and Mn<sup>2+</sup>/Mn (&minus;1.18 V), is the reaction Sn(s) + Mn<sup>2+</sup>(aq) &rarr; Sn<sup>2+</sup>(aq) + Mn(s) spontaneous as written?",
-        o: ["Yes, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = +1.04 V", "No, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = &minus;1.04 V", "Yes, because both <i>E</i><sup>&theta;</sup> values are negative", "No, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = &minus;1.32 V"],
+        q: "Given Cu<sup>2+</sup>/Cu (+0.34 V) and Zn<sup>2+</sup>/Zn (&minus;0.76 V), is the reaction Cu(s) + Zn<sup>2+</sup>(aq) &rarr; Cu<sup>2+</sup>(aq) + Zn(s) spontaneous as written?",
+        o: ["Yes, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = +1.10 V", "No, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = &minus;1.10 V", "Yes, because Cu<sup>2+</sup>/Cu has a positive <i>E</i><sup>&theta;</sup>", "No, because <i>E</i><sup>&theta;</sup><sub>cell</sub> = &minus;0.42 V"],
         a: 1,
-        e: "As written, Mn<sup>2+</sup> is reduced (&minus;1.18 V) and Sn is oxidised (&minus;0.14 V), giving <i>E</i><sup>&theta;</sup><sub>cell</sub> = (&minus;1.18) &minus; (&minus;0.14) = &minus;1.04 V (&lt; 0, non-spontaneous forward; reverse is spontaneous)."
+        e: "As written, Zn<sup>2+</sup> is reduced (&minus;0.76 V) and Cu is oxidised (+0.34 V), giving <i>E</i><sup>&theta;</sup><sub>cell</sub> = (&minus;0.76) &minus; (+0.34) = &minus;1.10 V (&lt; 0, non-spontaneous forward; reverse is spontaneous)."
       },
       {
         q: "For the cell Mg(s) + Zn<sup>2+</sup>(aq) &rarr; Mg<sup>2+</sup>(aq) + Zn(s) with <i>E</i><sup>&theta;</sup><sub>cell</sub> = +1.61 V and <i>F</i> = 9.65 &times; 10<sup>4</sup> C mol<sup>&minus;1</sup>, what is &Delta;<i>G</i><sup>&theta;</sup> in kJ mol<sup>&minus;1</sup>?",

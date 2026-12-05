@@ -116,6 +116,31 @@
         <div class="callout info" style="margin-top:18px">
           <strong>Syllabus boundary (S2.3.3 vs S3.1 / R3.4):</strong> Here in <strong>Structure 2.3.3</strong>, you focus on the <em>metallic physical properties</em> of transition elements (high melting points and high electrical conductivity explained by delocalised d-electrons). Their <em>other characteristic properties</em> (variable oxidation states, catalysis, magnetism, and coloured complex ions with ligands) are covered in <strong>Structure 3.1 (AHL)</strong> and <strong>Reactivity 3.4</strong>.
         </div>
+
+        <h3 style="margin-top:24px">3-Step HL Causal Chain: Why Transition Metals Have High Melting Points</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Close 3d and 4s Sublevel Energies</h4>
+              <p>In first-row transition metals (Ti to Cu), the 3d and 4s sublevels lie very close in energy, so atoms can delocalise <strong>both 4s and 3d electrons</strong> into the metallic sea.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Higher Delocalised Electron Density &amp; Effective Cation Charge</h4>
+              <p>More electrons enter the delocalised sea per atom, leaving cations with a higher effective positive charge (and relatively small atomic/ionic radii across the d-block).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Stronger Metallic Bonding &rarr; High Melting Point &amp; Conductivity</h4>
+              <p>Stronger electrostatic attraction between cations and delocalised electrons requires far more thermal energy to overcome (mp 1085&ndash;1910 &deg;C), while abundant mobile electrons support high electrical conductivity.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -129,7 +154,10 @@
 
         <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>Interactive Period 4 Melting Point &amp; d-Electron Explorer</h3>
+            <div>
+              <span class="bench-kicker">Interactive HL Data Lab &middot; 2025 Booklet &sect;8 &amp; &sect;10</span>
+              <h3>Period 4 Melting Point &amp; d-Electron Explorer</h3>
+            </div>
             <span class="badge hl" id="p4-badge">Selected: Iron (Fe)</span>
           </div>
 
@@ -152,10 +180,14 @@
             <svg id="p4-svg" viewBox="0 0 700 305" role="group" aria-label="Period 4 melting point profile from potassium to zinc showing high transition metal melting points" style="width:100%;max-width:700px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px" aria-live="polite">
-            <div class="ro-card"><span class="ro-k">Element Data (&sect;8 &amp; &sect;10)</span><span class="ro-v" id="p4-data">Select an element above.</span></div>
-            <div class="ro-card"><span class="ro-k">d-Electron Bonding Insight</span><span class="ro-v" id="p4-insight">Select an element above.</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Classification</div><div class="v" id="p4-st1">Transition (HL)</div></div>
+            <div class="stat"><div class="k">Config &amp; Unpaired 3d</div><div class="v" id="p4-st2">[Ar] 3d<sup>6</sup> 4s<sup>2</sup> (4)</div></div>
+            <div class="stat"><div class="k">Melting Point (&sect;8)</div><div class="v" id="p4-st3">1538 &deg;C</div></div>
+            <div class="stat"><div class="k">Atomic Radius (&sect;10)</div><div class="v" id="p4-st4">124 pm</div></div>
           </div>
+
+          <div class="callout wide hl" id="p4-insight" aria-live="polite"></div>
         </div>
 
         <div class="grid-2" style="margin-top:20px">
@@ -189,8 +221,14 @@
 
         <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>Interactive Conductivity vs Cost Comparator</h3>
-            <span class="badge hl">Compare top conductors</span>
+            <div>
+              <span class="bench-kicker">Live Electron-Scattering Simulation &middot; Top 5 Conductors</span>
+              <h3>Conductivity vs Cost Comparator</h3>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge hl">Compare top conductors</span>
+              <button class="btn hl-btn" type="button" id="cond-pause-btn" aria-pressed="false" style="padding:5px 12px;font-size:13.5px">Pause motion</button>
+            </div>
           </div>
           <div class="btn-row" role="group" aria-label="Choose a metal conductor to inspect">
             <button class="btn hl-btn active" type="button" data-cond="Ag" aria-pressed="true">1. Silver (Ag)</button>
@@ -200,9 +238,15 @@
             <button class="btn" type="button" data-cond="Fe" aria-pressed="false">Iron (Fe)</button>
           </div>
           <div class="svg-stage" style="margin-top:14px">
+            <canvas id="cond-canvas" width="680" height="145" style="width:100%;max-width:680px;aspect-ratio:680/145;display:block;margin:0 auto 12px;border-radius:10px" aria-label="Live animated electron drift and lattice scattering simulation comparing electrical conductivity"></canvas>
             <svg id="cond-svg" viewBox="0 0 680 220" role="group" aria-label="Relative electrical conductivity horizontal bar chart for Ag, Cu, Au, Al, and Fe" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto"></svg>
           </div>
-          <div id="cond-detail" class="readout" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Conductivity Rank</div><div class="v" id="c-st1">1st (Highest)</div></div>
+            <div class="stat"><div class="k">Relative Value (Cu = 100)</div><div class="v" id="c-st2">106</div></div>
+            <div class="stat"><div class="k">Melting Point (&sect;8)</div><div class="v" id="c-st3">961.8 &deg;C (1235 K)</div></div>
+          </div>
+          <div id="cond-detail" class="callout wide hl" aria-live="polite"></div>
         </div>
 
         <div class="table-wrap hl-table" style="margin-top:20px">
@@ -244,6 +288,20 @@
             </ol>
           </div>
         </details>
+
+        <h3 style="margin-top:24px">Examiner Myth-Busters (HL S2.3.3)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">HL Paper 2 Trap 1</span>
+            <p class="m-wrong">&ldquo;All ten d-block elements from scandium (Sc) to zinc (Zn) are transition elements.&rdquo;</p>
+            <p class="m-right"><strong>IB Reality:</strong> Under the ion-based IB definition, <strong>Sc</strong> (only forms Sc<sup>3+</sup>: 3d<sup>0</sup>) and <strong>Zn</strong> (only forms Zn<sup>2+</sup>: 3d<sup>10</sup>) are excluded. The Period 4 transition series runs from <strong>Ti to Cu</strong>.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">HL Paper 2 Trap 2</span>
+            <p class="m-wrong">&ldquo;Iron melts higher than copper, so iron must be a better electrical conductor than copper.&rdquo;</p>
+            <p class="m-right"><strong>IB Reality:</strong> Melting point reflects total metallic bond strength, whereas conductivity also depends on low electron scattering. Group 11 metals (<strong>Ag, Cu, Au</strong>) conduct far better than Fe (Cu 100 vs Fe 17).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -273,7 +331,7 @@
     (function () {
       const svg = byId("p4-svg");
       const badge = byId("p4-badge");
-      const roData = byId("p4-data");
+      const p4St1 = byId("p4-st1"), p4St2 = byId("p4-st2"), p4St3 = byId("p4-st3"), p4St4 = byId("p4-st4");
       const roInsight = byId("p4-insight");
       const btns = Array.prototype.slice.call(document.querySelectorAll("[data-p4]"));
 
@@ -340,8 +398,11 @@
 
         const cur = P4.find(function (x) { return x.s === sel; });
         badge.textContent = "Selected: " + cur.name + " (" + cur.s + ")";
-        roData.innerHTML = cur.name + " (" + cur.blk + ") &middot; Config: " + cur.cfgHtml + " &middot; Unpaired 3d e<sup>&minus;</sup>: " + cur.unp + " &middot; mp = " + cur.mp + " &deg;C &middot; Atomic radius = " + cur.r + " pm.";
-        roInsight.innerHTML = cur.note;
+        p4St1.textContent = cur.blk;
+        p4St2.innerHTML = cur.cfgHtml + " (" + cur.unp + ")";
+        p4St3.innerHTML = cur.mp + " &deg;C (" + Math.round(cur.mp + 273.15) + " K)";
+        p4St4.textContent = cur.r + " pm";
+        roInsight.innerHTML = "<p><strong>" + cur.name + " (" + cur.s + ") &middot; d-Electron Bonding Insight:</strong> " + cur.note + "</p>";
 
         Array.prototype.forEach.call(svg.querySelectorAll("[data-bar]"), function (rect) {
           rect.addEventListener("click", function () { selectEl(rect.dataset.bar, false); });
@@ -376,19 +437,124 @@
       draw(false);
     })();
 
-    /* Conductivity Comparator */
+    /* Conductivity Comparator + Live Electron Drift & Scattering Canvas */
     (function () {
       const svg = byId("cond-svg");
+      const canvas = byId("cond-canvas");
+      const ctx = canvas.getContext("2d");
+      const pauseBtn = byId("cond-pause-btn");
       const detail = byId("cond-detail");
+      const cSt1 = byId("c-st1"), cSt2 = byId("c-st2"), cSt3 = byId("c-st3");
       const btns = Array.prototype.slice.call(document.querySelectorAll("[data-cond]"));
+
+      const CW = 680, CH = 145;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = CW * dpr;
+      canvas.height = CH * dpr;
+      ctx.scale(dpr, dpr);
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let paused = reduceMotion;
+      if (paused) {
+        pauseBtn.textContent = "Play motion";
+        pauseBtn.setAttribute("aria-pressed", "true");
+      }
+
       const ITEMS = [
-        { k: "Ag", label: "1. Silver (Ag)",    val: 106, col: "#6B3FA0", note: "<strong>Silver (1st most conductive, relative conductivity 106, where Cu = 100):</strong> Highest electrical conductivity of any element at room temperature due to abundant mobile electrons and minimal scattering (few collisions), but too expensive for everyday household cables." },
-        { k: "Cu", label: "2. Copper (Cu)",    val: 100, col: "#7C3AED", note: "<strong>Copper (2nd most conductive, relative conductivity 100):</strong> The standard metal for electrical cables worldwide because it combines near-maximum conductivity with ductility and reasonable cost." },
-        { k: "Au", label: "3. Gold (Au)",      val: 70,  col: "#D97706", note: "<strong>Gold (3rd most conductive, relative conductivity 70):</strong> Used on circuit boards and micro-connectors because it resists oxidation and tarnishing (dulling in air), keeping contact resistance low for decades." },
-        { k: "Al", label: "4. Aluminium (Al)", val: 61,  col: "#1F5A96", note: "<strong>Aluminium (4th, relative conductivity 61, p-block):</strong> Although less conductive per volume than Cu, Al has about one-third the density, making it ideal for long-span overhead power transmission lines." },
-        { k: "Fe", label: "Iron (Fe)",         val: 17,  col: "#64748B", note: "<strong>Iron (relative conductivity 17):</strong> Still a good electrical conductor compared with non-metals, but greater electron scattering gives higher resistance, so it is used for structural strength rather than power cables." }
+        { k: "Ag", label: "1. Silver (Ag)",    rank: "1st (Highest)",      val: 106, drift: 3.1, scatter: 0.015, mp: "961.8 &deg;C (1235 K)", col: "#6B3FA0", note: "<p><strong>Silver (1st most conductive, relative conductivity 106 where Cu = 100):</strong> Highest electrical conductivity of any element at room temperature due to abundant mobile electrons and minimal scattering (few collisions), but too expensive for everyday household cables.</p>" },
+        { k: "Cu", label: "2. Copper (Cu)",    rank: "2nd Overall",        val: 100, drift: 2.9, scatter: 0.020, mp: "1085 &deg;C (1358 K)",  col: "#7C3AED", note: "<p><strong>Copper (2nd most conductive, relative conductivity 100):</strong> The standard metal for electrical cables worldwide because it combines near-maximum conductivity with ductility and reasonable cost.</p>" },
+        { k: "Au", label: "3. Gold (Au)",      rank: "3rd Overall",        val: 70,  drift: 2.1, scatter: 0.045, mp: "1064 &deg;C (1337 K)",  col: "#D97706", note: "<p><strong>Gold (3rd most conductive, relative conductivity 70):</strong> Used on circuit boards and micro-connectors because it resists oxidation and tarnishing (dulling in air), keeping contact resistance low for decades.</p>" },
+        { k: "Al", label: "4. Aluminium (Al)", rank: "4th (p-Block)",      val: 61,  drift: 1.8, scatter: 0.060, mp: "660.3 &deg;C (933 K)",  col: "#1F5A96", note: "<p><strong>Aluminium (4th, relative conductivity 61, p-block):</strong> Although less conductive per volume than Cu, Al has about one-third the density, making it ideal for long-span overhead power transmission lines.</p>" },
+        { k: "Fe", label: "Iron (Fe)",         rank: "Lower (Structural)", val: 17,  drift: 0.6, scatter: 0.190, mp: "1538 &deg;C (1811 K)",  col: "#64748B", note: "<p><strong>Iron (relative conductivity 17):</strong> Still a good electrical conductor compared with non-metals, but frequent electron scattering off unpaired 3d centres gives higher resistance, so iron is used for structural strength rather than power cables.</p>" }
       ];
       let cur = "Ag";
+
+      const driftPts = [];
+      for (let i = 0; i < 20; i++) {
+        driftPts.push({
+          x: 68 + (i * 29) % 544,
+          y: 44 + ((i * 23) % 72),
+          vy: (i % 2 === 0 ? 1 : -1) * 0.45,
+          flash: 0
+        });
+      }
+
+      function drawSim() {
+        const it = ITEMS.find(function (x) { return x.k === cur; });
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.fillStyle = "#FAF8FD";
+        ctx.fillRect(12, 8, CW - 24, CH - 16);
+        ctx.strokeStyle = "#DDD4EC";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(12, 8, CW - 24, CH - 16);
+
+        ctx.fillStyle = "#4C2882";
+        ctx.font = "700 12.5px -apple-system, Segoe UI, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(it.label + " \u00B7 Fixed Voltage Applied: Net Electron Drift vs Lattice Scattering", CW / 2, 28);
+
+        // Terminals
+        ctx.fillStyle = "#1F5A96"; ctx.fillRect(24, 38, 28, 86);
+        ctx.fillStyle = "#B91C1C"; ctx.fillRect(628, 38, 28, 86);
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "700 16px sans-serif";
+        ctx.fillText("\u2212", 38, 87); ctx.fillText("+", 642, 87);
+
+        // Cation lattice
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 7; c++) {
+            const cx = 104 + c * 78;
+            const cy = 62 + r * 42;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+            ctx.fillStyle = it.col;
+            ctx.globalAlpha = 0.25;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = it.col;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+        }
+
+        // Animated drifting electrons
+        driftPts.forEach(function (p, idx) {
+          if (!paused) {
+            p.x += it.drift;
+            p.y += p.vy;
+            if (p.y < 42 || p.y > 120) p.vy *= -1;
+            if (p.x > 616) p.x = 62;
+            // Deterministic scattering pulse
+            if (((Math.floor(p.x) + idx * 17) % Math.max(12, Math.round(12 / it.scatter))) === 0) {
+              p.vy = -p.vy;
+              p.flash = 8;
+            }
+            if (p.flash > 0) p.flash -= 1;
+          }
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(Math.min(620, p.x + it.drift * 5), p.y);
+          ctx.strokeStyle = p.flash > 0 ? "#DC2626" : "#D97706";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = p.flash > 0 ? "#DC2626" : "#D97706";
+          ctx.fill();
+        });
+      }
+
+      function tickSim() {
+        drawSim();
+        requestAnimationFrame(tickSim);
+      }
+
+      pauseBtn.addEventListener("click", function () {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
+        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        drawSim();
+      });
 
       function draw(restoreFocus) {
         const hadFocus = restoreFocus || svg.contains(document.activeElement);
@@ -404,6 +570,9 @@
         });
         svg.innerHTML = out;
         const found = ITEMS.find(function (x) { return x.k === cur; });
+        cSt1.textContent = found.rank;
+        cSt2.textContent = String(found.val);
+        cSt3.innerHTML = found.mp;
         detail.innerHTML = found.note;
 
         Array.prototype.forEach.call(svg.querySelectorAll("[data-cbar]"), function (rect) {
@@ -436,6 +605,8 @@
         b.addEventListener("click", function () { selectCond(b.dataset.cond, false); });
       });
       draw(false);
+      drawSim();
+      requestAnimationFrame(tickSim);
     })();
 
     /* H1 Quick Check: 8 questions, balanced keys [3, 1, 2, 0, 1, 2, 0, 3] -> {0:2, 1:2, 2:2, 3:2} */
@@ -518,15 +689,15 @@
         e: "The top three electrical conductors are 1. Silver (Ag), 2. Copper (Cu), and 3. Gold (Au)."
       },
       {
-        q: "Why is copper chosen over silver for almost all household and industrial electrical cables?",
+        q: "Why is gold (Au) plated onto precision microchip pins and circuit connectors even though copper (Cu) has higher electrical conductivity?",
         o: [
-          "Copper has a higher electrical conductivity than silver at room temperature.",
-          "Silver is too brittle to be drawn into flexible cables without snapping.",
-          "Copper has a much lower density than silver, making cables far lighter.",
-          "Copper balances very high conductivity and ductility with much lower cost."
+          "Gold has a much higher melting point than tungsten and resists heat damage.",
+          "Copper cannot conduct electricity once drawn into thin circuit pathways.",
+          "Gold has a far lower density than copper, making circuit boards lighter.",
+          "Gold combines high conductivity and malleability with resistance to tarnishing."
         ],
         a: 3,
-        e: "Silver is slightly more conductive than copper (106 vs 100), but copper is far less expensive while still offering excellent conductivity and ductility."
+        e: "Gold is slightly less conductive than copper (70 vs 100), but it is highly malleable and chemically unreactive, so it does not tarnish or corrode on tiny electrical contacts."
       }
     ], { title: "H1 Quick Check · Transition Elements (HL)", hl: true });
   </script>

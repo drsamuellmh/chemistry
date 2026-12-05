@@ -72,7 +72,8 @@
             <svg id="wheel-svg" viewBox="0 0 820 210" style="width:100%;min-width:600px;display:block" role="img" aria-label="Four corner diagram linking pH, H plus, OH minus, and pOH"></svg>
           </div>
 
-          <div class="readout" id="wheel-readout" aria-live="polite"></div>
+          <div class="stat-row" id="wheel-stats"></div>
+          <div class="callout wide hl" id="wheel-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -220,7 +221,46 @@
             <span class="val mono" id="ws-pk-val">4.76</span>
           </div>
 
-          <div class="readout" id="ws-readout" aria-live="polite"></div>
+          <div class="stat-row" id="ws-stats"></div>
+          <div class="callout wide hl" id="ws-note" aria-live="polite"></div>
+          <div class="callout wide warn" id="ws-trap" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Convert p<i>K</i><sub>a</sub> or p<i>K</i><sub>b</sub> to <i>K</i><sub>a</sub> or <i>K</i><sub>b</sub></h4>
+              <p>Use <span class="mono">K = 10<sup>&minus;pK</sup></span>, and keep full calculator precision until the final rounding step.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Apply the small-dissociation approximation and check &lt; 5%</h4>
+              <p>Solve <span class="mono">[H<sup>+</sup>] &approx; &radic;(K<sub>a</sub> &times; c)</span> for a weak acid or <span class="mono">[OH<sup>&minus;</sup>] &approx; &radic;(K<sub>b</sub> &times; c)</span> for a weak base, confirming <span class="mono">(x / c) &times; 100 &lt; 5%</span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Convert to pH (never stop at pOH for bases)</h4>
+              <p>For a weak acid take <span class="mono">pH = &minus;log<sub>10</sub>[H<sup>+</sup>]</span>. For a weak base take <span class="mono">pOH = &minus;log<sub>10</sub>[OH<sup>&minus;</sup>]</span>, then <span class="mono">pH = 14.00 &minus; pOH</span> at 298 K.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"A larger p<i>K</i><sub>a</sub> means a stronger acid."</h4>
+            <p><strong>Backwards.</strong> Because <span class="mono">pK<sub>a</sub> = &minus;log<sub>10</sub>K<sub>a</sub></span> has a minus sign, a <strong>smaller</strong> p<i>K</i><sub>a</sub> corresponds to a <strong>larger</strong> <i>K</i><sub>a</sub> and a stronger acid.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"<i>K</i><sub>a</sub> &times; <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub> works for any acid and base pair."</h4>
+            <p><strong>No.</strong> It holds <strong>only</strong> for a <strong>conjugate acid&ndash;base pair</strong> (such as <span class="mono">CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>&minus;</sup></span> or <span class="mono">NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub></span>) that differ by one H<sup>+</sup>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -244,7 +284,8 @@
     const wPh = byId("w-ph");
     const wPhVal = byId("w-ph-val");
     const wSvg = byId("wheel-svg");
-    const wReadout = byId("wheel-readout");
+    const wStats = byId("wheel-stats");
+    const wNote = byId("wheel-note");
     const wBtns = document.querySelectorAll("#wheel-btns button");
 
     function fmtSvgSci(num) {
@@ -298,11 +339,13 @@
         '<rect x="316" y="166" width="190" height="24" rx="10" fill="#f4effb" stroke="#643899" stroke-width="1.2"/>' +
         '<text x="411" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">pH + pOH = pKw = 14.00</text>';
 
-      wReadout.innerHTML =
-        '<div class="kv"><span class="k">pH</span><span class="v mono">' + ph.toFixed(2) + '</span></div>' +
-        '<div class="kv"><span class="k">pOH (14.00 &minus; pH)</span><span class="v mono">' + poh.toFixed(2) + '</span></div>' +
-        '<div class="kv"><span class="k">[H<sup>+</sup>]</span><span class="v mono">' + fmtSciHTML(h, 3) + ' mol dm<sup>&minus;3</sup></span></div>' +
-        '<div class="kv"><span class="k">[OH<sup>&minus;</sup>]</span><span class="v mono">' + fmtSciHTML(oh, 3) + ' mol dm<sup>&minus;3</sup></span></div>';
+      wStats.innerHTML =
+        '<div class="stat"><div class="k">pH</div><div class="v">' + ph.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">pOH (14.00 &minus; pH)</div><div class="v">' + poh.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">[H<sup>+</sup>]</div><div class="v">' + fmtSciHTML(h, 3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">[OH<sup>&minus;</sup>]</div><div class="v">' + fmtSciHTML(oh, 3) + ' mol dm<sup>&minus;3</sup></div></div>';
+      const wNature = Math.abs(ph - 7.00) < 0.015 ? "neutral ([H<sup>+</sup>] = [OH<sup>&minus;</sup>])" : (ph < 7 ? "acidic ([H<sup>+</sup>] &gt; [OH<sup>&minus;</sup>])" : "alkaline ([OH<sup>&minus;</sup>] &gt; [H<sup>+</sup>])");
+      wNote.innerHTML = '<strong>Four-corner check at 298 K:</strong> This solution is <strong>' + wNature + '</strong>. Notice that pH + pOH = ' + ph.toFixed(2) + ' + ' + poh.toFixed(2) + ' = 14.00 and [H<sup>+</sup>] &times; [OH<sup>&minus;</sup>] = 1.00 &times; 10<sup>&minus;14</sup>.';
     }
 
     wBtns.forEach(function (b) {
@@ -323,7 +366,9 @@
     const wsPkVal = byId("ws-pk-val");
     const wsPkLabel = byId("ws-pk-label");
     const wsTitle = byId("ws-title");
-    const wsReadout = byId("ws-readout");
+    const wsStats = byId("ws-stats");
+    const wsNote = byId("ws-note");
+    const wsTrap = byId("ws-trap");
 
     function renderSolver() {
       const c = Number(wsC.value);
@@ -340,21 +385,32 @@
         ? "Weak Acid: [H<sup>+</sup>] &approx; &radic;(<i>K</i><sub>a</sub> &times; <i>c</i>)"
         : "Weak Base: [OH<sup>&minus;</sup>] &approx; &radic;(<i>K</i><sub>b</sub> &times; <i>c</i>)";
 
-      let ph, ionLabel;
+      let ph, ionLabel, modeExplain, trapExplain;
       if (wsKind === "acid") {
         ph = -Math.log10(x);
-        ionLabel = "[H<sup>+</sup>]";
+        const phNoSqrt = -Math.log10(K * c);
+        ionLabel = "[H<sup>+</sup>] (approx.)";
+        modeExplain = "<strong>Weak acid mode:</strong> Using <i>K</i><sub>a</sub> = " + fmtSciHTML(K, 3) + " and initial <i>c</i> = " + c.toFixed(2) + " mol dm<sup>&minus;3</sup> gives [H<sup>+</sup>] &approx; " + fmtSciHTML(x, 3) + " mol dm<sup>&minus;3</sup> and pH = " + ph.toFixed(2) + ". ";
+        trapExplain = "<strong>Common exam mistake (forgetting the square root):</strong> Setting [H<sup>+</sup>] = <i>K</i><sub>a</sub> &times; <i>c</i> without taking &radic; gives <strong>pH = " + phNoSqrt.toFixed(2) + "</strong> (double the true value " + ph.toFixed(2) + "!).";
       } else {
         const poh = -Math.log10(x);
         ph = 14.00 - poh;
-        ionLabel = "[OH<sup>&minus;</sup>]";
+        ionLabel = "[OH<sup>&minus;</sup>] (approx.)";
+        modeExplain = "<strong>Weak base mode:</strong> Using <i>K</i><sub>b</sub> = " + fmtSciHTML(K, 3) + " and initial <i>c</i> = " + c.toFixed(2) + " mol dm<sup>&minus;3</sup> gives [OH<sup>&minus;</sup>] &approx; " + fmtSciHTML(x, 3) + " mol dm<sup>&minus;3</sup>, pOH = " + poh.toFixed(2) + ", and pH = 14.00 &minus; " + poh.toFixed(2) + " = " + ph.toFixed(2) + ". ";
+        trapExplain = "<strong>Common exam mistake (stopping at pOH):</strong> Forgetting <span class=\"mono\">pH = 14.00 &minus; pOH</span> leaves you reporting <strong>" + poh.toFixed(2) + "</strong> (which looks acidic!) for an alkaline solution whose true pH is <strong>" + ph.toFixed(2) + "</strong>.";
       }
+      modeExplain += valid
+        ? "Only " + pct.toFixed(2) + "% of the initial molecules ionise (&lt; 5%), so the IB small-dissociation approximation [initial] &approx; [eqm] is valid."
+        : "Warning: " + pct.toFixed(2) + "% ionisation exceeds the 5% threshold, so the small-dissociation approximation begins to overestimate ion concentration (an exact quadratic would be needed outside IB exams).";
 
-      wsReadout.innerHTML =
-        '<div class="kv"><span class="k">' + (wsKind === "acid" ? "<i>K</i><sub>a</sub>" : "<i>K</i><sub>b</sub>") + '</span><span class="v mono">' + fmtSciHTML(K, 3) + '</span></div>' +
-        '<div class="kv"><span class="k">' + ionLabel + ' (approx.)</span><span class="v mono">' + fmtSciHTML(x, 3) + ' mol dm<sup>&minus;3</sup></span></div>' +
-        '<div class="kv"><span class="k">Calculated pH (298 K)</span><span class="v mono">' + ph.toFixed(2) + '</span></div>' +
-        '<div class="kv"><span class="k">5% Approximation Check</span><span class="v" style="color:' + (valid ? "#266939" : "#c02626") + '">' + pct.toFixed(2) + '% (' + (valid ? "Valid: &lt; 5%" : "Caution: &ge; 5%") + ')</span></div>';
+      wsStats.innerHTML =
+        '<div class="stat"><div class="k">' + (wsKind === "acid" ? "<i>K</i><sub>a</sub>" : "<i>K</i><sub>b</sub>") + '</div><div class="v">' + fmtSciHTML(K, 3) + '</div></div>' +
+        '<div class="stat"><div class="k">' + ionLabel + '</div><div class="v">' + fmtSciHTML(x, 3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">Calculated pH</div><div class="v">' + ph.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Ionisation %</div><div class="v" style="color:' + (valid ? "#266939" : "#c02626") + '">' + pct.toFixed(2) + '% (' + (valid ? "Valid" : "&ge; 5%") + ')</div></div>';
+      wsNote.className = valid ? "callout wide hl" : "callout wide warn";
+      wsNote.innerHTML = modeExplain;
+      wsTrap.innerHTML = trapExplain;
     }
 
     wsBtns.forEach(function (b) {

@@ -57,13 +57,29 @@
           </div>
         </div>
 
-        <div class="callout info" style="margin-top:18px">
-          <strong>The H-Shape Method (Guaranteed Full Marks on Paper 2):</strong>
-          <ol style="margin:8px 0 0 18px">
-            <li>Redraw the alkene monomer in an <strong>H-shape</strong>: put the <code>C=C</code> horizontally in the middle and point all four attached groups strictly <strong>straight up and straight down</strong>.</li>
-            <li>Change <code>C=C</code> to <code>C&minus;C</code>.</li>
-            <li>Draw <strong>trailing continuation bonds</strong> (short bond lines sticking out past the brackets) extending left and right from the two backbone carbons, with a subscript <em>n</em> at the bottom right.</li>
-          </ol>
+        <h3 style="margin-top:22px">3-Step H-Shape Method (Full Marks on Paper 2)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <span class="sn">1</span>
+            <div>
+              <h4>Redraw the alkene monomer in an H-shape</h4>
+              <p>Place the <code>C=C</code> double bond horizontally in the middle and point all four attached groups strictly straight up and straight down so side groups never sneak into the main chain.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">2</span>
+            <div>
+              <h4>Open the &pi;-bond from C=C to C&minus;C</h4>
+              <p>Change the double bond to a single bond while keeping all four substituents attached to the exact same two backbone carbons.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">3</span>
+            <div>
+              <h4>Add trailing continuation bonds, square brackets, and subscript <em>n</em></h4>
+              <p>Extend single-bond lines out left and right through both square brackets (trailing continuation bonds) and place subscript <em>n</em> at the bottom right.</p>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap" style="margin-top:16px">
@@ -114,7 +130,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Addition Polymerisation Workbench</h3>
+            <div>
+              <span class="bench-kicker">Interactive Polymer Builder &middot; Forward &amp; Reverse Deduction</span>
+              <h3>Addition Polymerisation Workbench</h3>
+            </div>
             <span class="badge sl">Forward &amp; Reverse modes</span>
           </div>
 
@@ -137,14 +156,22 @@
             <svg id="add-svg" viewBox="0 0 760 270" role="img" aria-label="Displayed structural equation for addition polymerisation or reverse monomer deduction" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px">
-            <div class="ro-card"><span class="ro-k">Monomer Name</span><span class="ro-v" id="ad-mname">Ethene</span></div>
-            <div class="ro-card"><span class="ro-k">Polymer Name</span><span class="ro-v" id="ad-pname">Poly(ethene)</span></div>
-            <div class="ro-card"><span class="ro-k">Main-Chain Carbons</span><span class="ro-v" id="ad-cc">2 per repeat unit</span></div>
-            <div class="ro-card"><span class="ro-k">Atom Economy</span><span class="ro-v">100%</span></div>
+          <div class="ctrl-row" style="margin:12px 0 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <span style="font-weight:700;font-size:14px;color:var(--muted)">Live &pi;-bond opening &amp; chain-growth animation (3 monomers &rarr; 1 chain, 0 by-products):</span>
+            <button class="btn" type="button" id="add-play" aria-pressed="true">Pause animation</button>
+          </div>
+          <div class="svg-stage">
+            <canvas id="add-canvas" width="760" height="165" role="img" aria-label="Animated mechanism showing three alkene monomers opening their pi bonds and linking into a continuous C-C polymer chain with zero by-products" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:10px"></canvas>
           </div>
 
-          <div id="add-detail" class="readout" aria-live="polite" style="margin-top:12px"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Monomer</div><div class="v" id="ad-mname">Ethene</div></div>
+            <div class="stat"><div class="k">Polymer</div><div class="v" id="ad-pname">Poly(ethene)</div></div>
+            <div class="stat"><div class="k">Backbone</div><div class="v" id="ad-cc">2 C / unit</div></div>
+            <div class="stat"><div class="k">Atom Economy</div><div class="v">100%</div></div>
+          </div>
+
+          <div id="add-detail" class="callout wide" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -197,6 +224,20 @@
           </div>
         </details>
 
+        <h3 style="margin-top:22px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 1</span>
+            <p class="m-wrong">&ldquo;Propene has three carbons, so poly(propene) has a 3-carbon horizontal backbone per repeat unit.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Only the two C=C carbons open to join the main chain. The saturated &minus;CH<sub>3</sub> carbon hangs off the side as a branch: <code>&minus;[CH(CH<sub>3</sub>)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;</code>.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 2</span>
+            <p class="m-wrong">&ldquo;Drawing square brackets around &minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus; without trailing bonds still earns full credit.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> IB mark schemes require trailing continuation bonds extending through both square brackets so the drawing represents a repeating unit linked into a chain rather than an isolated radical.</p>
+          </div>
+        </div>
+
         <div class="callout tip" style="margin-top:18px">
           <strong>SL Core Complete.</strong> If you are taking <strong>Standard Level (SL)</strong>, finishing the Quick Check in Step 4 completes all of Structure 2.4 (S2.4.1&ndash;S2.4.5). If you are taking <strong>Higher Level (HL)</strong>, continue to <strong>H1: Condensation Polymers (S2.4.6)</strong> next.
         </div>
@@ -227,31 +268,38 @@
     const MONOMERS = {
       ethene: {
         mname: "Ethene", pname: "Poly(ethene)", tl: "H", bl: "H", tr: "H", br: "H",
-        note: "<strong>Ethene &rarr; Poly(ethene):</strong> All four substituents (attached side groups) are H atoms. Opening the C=C &pi;-bond gives the repeat unit &minus;[CH<sub>2</sub>&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;."
+        fwdNote: "<strong>Forward (Ethene &rarr; Poly(ethene)):</strong> All four substituents (attached side groups) are H atoms. Opening the C=C &pi;-bond links monomers into the saturated repeat unit &minus;[CH<sub>2</sub>&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus; with 100% atom economy.",
+        revNote: "<strong>Reverse (Poly(ethene) &rarr; Ethene):</strong> Isolate the 2-carbon repeating block &minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;, remove the trailing continuation bonds, and restore the C=C double bond to deduce ethene (CH<sub>2</sub>=CH<sub>2</sub>)."
       },
       chloroethene: {
-        mname: "Chloroethene", pname: "Poly(chloroethene) (PVC)", tl: "H", bl: "H", tr: "Cl", br: "H",
-        note: "<strong>Chloroethene &rarr; PVC:</strong> One H is replaced by Cl. Keep Cl pointing straight up or down on the H-shape so the repeat unit &minus;[CH<sub>2</sub>&minus;CHCl]<sub><em>n</em></sub>&minus; remains strictly 2 carbons long."
+        mname: "Chloroethene", pname: "PVC", tl: "H", bl: "H", tr: "Cl", br: "H",
+        fwdNote: "<strong>Forward (Chloroethene &rarr; Poly(chloroethene) / PVC):</strong> One H is replaced by Cl. Keep Cl pointing straight up or down on the H-shape so opening the &pi;-bond gives the 2-carbon repeat unit &minus;[CH<sub>2</sub>&minus;CHCl]<sub><em>n</em></sub>&minus;.",
+        revNote: "<strong>Reverse (PVC &rarr; Chloroethene):</strong> Bracket the 2-carbon repeating block &minus;CH<sub>2</sub>&minus;CHCl&minus; (one Cl on every second carbon), drop the trailing bonds, and restore C=C to obtain chloroethene (CH<sub>2</sub>=CHCl)."
       },
       propene: {
         mname: "Propene", pname: "Poly(propene)", tl: "CH\u2083", bl: "H", tr: "H", br: "H",
-        note: "<strong>Propene &rarr; Poly(propene):</strong> Common exam trap: the &minus;CH<sub>3</sub> group hangs off the side of the 2-carbon repeat unit &minus;[CH(CH<sub>3</sub>)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;; it never enters the main chain."
+        fwdNote: "<strong>Forward (Propene &rarr; Poly(propene)):</strong> Common exam trap: the &minus;CH<sub>3</sub> group is already saturated, so it hangs off the side of the 2-carbon repeat unit &minus;[CH(CH<sub>3</sub>)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus; and never enters the main chain.",
+        revNote: "<strong>Reverse (Poly(propene) &rarr; Propene):</strong> Bracket the 2-carbon backbone unit carrying one &minus;CH<sub>3</sub> side branch (&minus;CH(CH<sub>3</sub>)&minus;CH<sub>2</sub>&minus;) and restore the C=C double bond between those two backbone carbons to deduce propene (CH(CH<sub>3</sub>)=CH<sub>2</sub>)."
       },
       tfe: {
-        mname: "Tetrafluoroethene", pname: "Poly(tetrafluoroethene) (PTFE)", tl: "F", bl: "F", tr: "F", br: "F",
-        note: "<strong>Tetrafluoroethene &rarr; PTFE (Teflon):</strong> Strong C&minus;F bonds make PTFE exceptionally unreactive and non-stick, with repeat unit &minus;[CF<sub>2</sub>&minus;CF<sub>2</sub>]<sub><em>n</em></sub>&minus;."
+        mname: "Tetrafluoroethene", pname: "PTFE", tl: "F", bl: "F", tr: "F", br: "F",
+        fwdNote: "<strong>Forward (Tetrafluoroethene &rarr; PTFE / Teflon):</strong> Opening the C=C &pi;-bond gives &minus;[CF<sub>2</sub>&minus;CF<sub>2</sub>]<sub><em>n</em></sub>&minus;. Very strong C&minus;F bonds make PTFE chemically inert and non-stick.",
+        revNote: "<strong>Reverse (PTFE &rarr; Tetrafluoroethene):</strong> Take the 2-carbon repeating unit &minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus; (four F substituents total) and restore the C=C double bond to deduce tetrafluoroethene (CF<sub>2</sub>=CF<sub>2</sub>)."
       },
       ethenol: {
         mname: "Ethenol", pname: "Poly(ethenol)", tl: "OH", bl: "H", tr: "H", br: "H",
-        note: "<strong>Ethenol &rarr; Poly(ethenol):</strong> Deduce the 2-carbon repeat unit &minus;[CH(OH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus; and restore the C=C bond to get CH(OH)=CH<sub>2</sub> (free ethenol tautomerises in practice, so PVA is made industrially via poly(ethenyl ethanoate))."
+        fwdNote: "<strong>Forward (Ethenol &rarr; Poly(ethenol)):</strong> Opening the C=C &pi;-bond produces the 2-carbon repeat unit &minus;[CH(OH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus; with one polar &minus;OH group per repeat unit (industrially made via poly(ethenyl ethanoate) because free ethenol tautomerises to ethanal).",
+        revNote: "<strong>Reverse (Poly(ethenol) &rarr; Ethenol):</strong> Bracket the 2-carbon repeating block &minus;CH(OH)&minus;CH<sub>2</sub>&minus; and restore the C=C double bond to deduce ethenol (CH(OH)=CH<sub>2</sub>)."
       },
       propenoic: {
         mname: "Prop-2-enoic acid", pname: "Poly(prop-2-enoic acid)", tl: "COOH", bl: "H", tr: "H", br: "H",
-        note: "<strong>Prop-2-enoic acid:</strong> Even when a large &minus;COOH group is attached, the main-chain repeat unit is still strictly 2 carbons: &minus;[CH(COOH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;."
+        fwdNote: "<strong>Forward (Prop-2-enoic acid):</strong> Even with a bulky &minus;COOH group attached, only the C=C &pi;-bond opens, keeping the backbone strictly 2 carbons long: &minus;[CH(COOH)&minus;CH<sub>2</sub>]<sub><em>n</em></sub>&minus;.",
+        revNote: "<strong>Reverse (Poly(prop-2-enoic acid)):</strong> Isolate the 2-carbon backbone block &minus;CH(COOH)&minus;CH<sub>2</sub>&minus;, keep &minus;COOH attached to its carbon, and restore the C=C double bond to obtain prop-2-enoic acid (CH(COOH)=CH<sub>2</sub>)."
       },
       enediol: {
         mname: "Ethene-1,2-diol", pname: "Poly(ethene-1,2-diol)", tl: "OH", bl: "H", tr: "OH", br: "H",
-        note: "<strong>Ethene-1,2-diol:</strong> Each of the two backbone carbons carries one &minus;OH group and one &minus;H atom, giving repeat unit &minus;[CH(OH)&minus;CH(OH)]<sub><em>n</em></sub>&minus;."
+        fwdNote: "<strong>Forward (Ethene-1,2-diol):</strong> Each of the two C=C carbons carries one &minus;OH group and one &minus;H atom. Opening the &pi;-bond yields the 2-carbon repeat unit &minus;[CH(OH)&minus;CH(OH)]<sub><em>n</em></sub>&minus;.",
+        revNote: "<strong>Reverse (Poly(ethene-1,2-diol)):</strong> Bracket two consecutive &minus;CH(OH)&minus; backbone carbons and restore the C=C double bond between them to deduce ethene-1,2-diol (CH(OH)=CH(OH))."
       }
     };
 
@@ -350,9 +398,125 @@
       byId("add-svg").innerHTML = svg;
       byId("ad-mname").textContent = m.mname;
       byId("ad-pname").textContent = m.pname;
-      byId("ad-cc").textContent = "2 per repeat unit";
-      byId("add-detail").innerHTML = m.note;
+      byId("ad-cc").textContent = "2 C / unit";
+      const detEl = byId("add-detail");
+      detEl.className = addDir === "fwd" ? "callout wide" : "callout wide warn";
+      detEl.innerHTML = addDir === "fwd" ? m.fwdNote : m.revNote;
     }
+
+    // Animated <canvas> pi-bond opening & chain-growth simulation
+    const reduceMotionA = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let addRunning = !reduceMotionA;
+    let addTick = reduceMotionA ? 1.5 : 0;
+    const addCanvas = byId("add-canvas");
+    const addCtx = addCanvas.getContext("2d");
+    const addDpr = Math.min(window.devicePixelRatio || 1, 2);
+    addCanvas.width = 760 * addDpr;
+    addCanvas.height = 165 * addDpr;
+    addCtx.setTransform(addDpr, 0, 0, addDpr, 0, 0);
+
+    function renderAddCanvas() {
+      const m = MONOMERS[addMono];
+      if (addRunning) addTick += 0.025;
+      // Smooth 0..1 progress: 0 = separate monomers with C=C, 1 = linked chain with C-C
+      const cyc = (Math.sin(addTick - Math.PI / 2) + 1) / 2;
+      const prog = addDir === "fwd" ? cyc : (1 - cyc);
+
+      addCtx.clearRect(0, 0, 760, 165);
+      addCtx.fillStyle = "#F8FAFD";
+      addCtx.fillRect(0, 0, 760, 165);
+
+      const gap = 82 * (1 - prog) + 26 * prog;
+      const unitW = 68;
+      const totalW = 3 * unitW + 2 * gap;
+      const startX = (760 - totalW) / 2;
+      const y = 86;
+
+      for (let i = 0; i < 3; i++) {
+        const x1 = startX + i * (unitW + gap);
+        const x2 = x1 + unitW;
+
+        // New inter-monomer C-C links grow as prog -> 1
+        if (i < 2 && prog > 0.35) {
+          const alpha = Math.min(1, (prog - 0.35) / 0.45);
+          addCtx.strokeStyle = "rgba(31, 90, 150, " + alpha.toFixed(2) + ")";
+          addCtx.lineWidth = 3.2;
+          addCtx.beginPath();
+          addCtx.moveTo(x2 + 12, y);
+          addCtx.lineTo(x2 + gap - 12, y);
+          addCtx.stroke();
+        }
+
+        // Sigma C-C bond (always present)
+        addCtx.strokeStyle = "#1B2430";
+        addCtx.lineWidth = 3;
+        addCtx.beginPath();
+        addCtx.moveTo(x1 + 12, y + 3 * (1 - prog));
+        addCtx.lineTo(x2 - 12, y + 3 * (1 - prog));
+        addCtx.stroke();
+
+        // Pi bond fades out as monomers link
+        if (prog < 0.75) {
+          const piAlpha = Math.max(0, 1 - prog / 0.75);
+          addCtx.strokeStyle = "rgba(184, 59, 94, " + piAlpha.toFixed(2) + ")";
+          addCtx.lineWidth = 3;
+          addCtx.beginPath();
+          addCtx.moveTo(x1 + 12, y - 4);
+          addCtx.lineTo(x2 - 12, y - 4);
+          addCtx.stroke();
+        }
+
+        // Substituent vertical bonds & labels
+        addCtx.strokeStyle = "#44505E";
+        addCtx.lineWidth = 2;
+        [[x1, m.tl, -1], [x1, m.bl, 1], [x2, m.tr, -1], [x2, m.br, 1]].forEach(function (sub) {
+          addCtx.beginPath();
+          addCtx.moveTo(sub[0], y + sub[2] * 13);
+          addCtx.lineTo(sub[0], y + sub[2] * 36);
+          addCtx.stroke();
+          addCtx.fillStyle = groupColor(sub[1]);
+          addCtx.font = "700 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          addCtx.textAlign = "center";
+          addCtx.fillText(sub[1], sub[0], y + sub[2] * 48 + (sub[2] > 0 ? 4 : 0));
+        });
+
+        // Carbons
+        addCtx.fillStyle = "#1B2430";
+        addCtx.font = "700 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+        addCtx.textAlign = "center";
+        addCtx.fillText("C", x1, y + 5.5);
+        addCtx.fillText("C", x2, y + 5.5);
+      }
+
+      addCtx.fillStyle = prog > 0.55 ? "#1F5A96" : "#B83B5E";
+      addCtx.font = "700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      addCtx.textAlign = "center";
+      addCtx.fillText(
+        prog > 0.55
+          ? "Linked saturated C\u2212C chain (0 by-products \u00B7 100% atom economy)"
+          : "Separate " + m.mname + " monomers (crimson C=C \u03C0-bond ready to open)",
+        380, 20
+      );
+    }
+
+    function addLoop() {
+      renderAddCanvas();
+      if (addRunning) requestAnimationFrame(addLoop);
+    }
+
+    const addPlayBtn = byId("add-play");
+    if (!addRunning) {
+      addPlayBtn.setAttribute("aria-pressed", "false");
+      addPlayBtn.textContent = "Play animation";
+    }
+    addPlayBtn.addEventListener("click", function () {
+      addRunning = !addRunning;
+      addPlayBtn.setAttribute("aria-pressed", addRunning ? "true" : "false");
+      addPlayBtn.textContent = addRunning ? "Pause animation" : "Play animation";
+      if (addRunning) requestAnimationFrame(addLoop);
+      else renderAddCanvas();
+    });
+    addLoop();
 
     document.querySelectorAll("#add-dir button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -426,37 +590,37 @@
         e: "In addition polymerisation of alkenes, the &pi;-bond breaks and forms new C&minus;C single bonds between adjacent monomers."
       },
       {
-        q: "A section of an addition polymer has the structure &minus;CH(OH)&minus;CH<sub>2</sub>&minus;CH(OH)&minus;CH<sub>2</sub>&minus;. What is its monomer?",
+        q: "A section of an addition polymer has the structure &minus;CH(CN)&minus;CH<sub>2</sub>&minus;CH(CN)&minus;CH<sub>2</sub>&minus;. What is its monomer?",
         o: [
-          "Ethane-1,2-diol, HOCH<sub>2</sub>CH<sub>2</sub>OH",
-          "Ethanol, CH<sub>3</sub>CH<sub>2</sub>OH",
-          "Ethenol, CH(OH)=CH<sub>2</sub>",
-          "Ethene-1,2-diol, CH(OH)=CH(OH)"
+          "Propanenitrile, CH<sub>3</sub>CH<sub>2</sub>CN",
+          "Butanedinitrile, NCCH<sub>2</sub>CH<sub>2</sub>CN",
+          "Propenenitrile, CH(CN)=CH<sub>2</sub>",
+          "Ethane-1,2-dinitrile, CH(CN)=CH(CN)"
         ],
         a: 2,
-        e: "Isolating the 2-carbon repeating unit &minus;[CH(OH)&minus;CH<sub>2</sub>]&minus; and restoring the C=C double bond gives CH(OH)=CH<sub>2</sub> (ethenol)."
+        e: "Isolating the 2-carbon repeating unit &minus;[CH(CN)&minus;CH<sub>2</sub>]&minus; and restoring the C=C double bond gives CH(CN)=CH<sub>2</sub> (propenenitrile)."
       },
       {
-        q: "A section of an addition polymer has the structure &minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;. What is the formula of its monomer?",
+        q: "A section of an addition polymer has the structure &minus;CCl<sub>2</sub>&minus;CH<sub>2</sub>&minus;CCl<sub>2</sub>&minus;CH<sub>2</sub>&minus;. What is the formula of its monomer?",
         o: [
-          "CF<sub>2</sub>=CF<sub>2</sub>",
-          "CF<sub>4</sub>",
-          "CHF=CHF",
-          "CF<sub>3</sub>&minus;CF<sub>3</sub>"
+          "CCl<sub>2</sub>=CH<sub>2</sub>",
+          "CCl<sub>2</sub>=CCl<sub>2</sub>",
+          "CHCl=CHCl",
+          "CH<sub>3</sub>&minus;CCl<sub>3</sub>"
         ],
         a: 0,
-        e: "The 2-carbon repeat unit is &minus;[CF<sub>2</sub>&minus;CF<sub>2</sub>]&minus;, so restoring the double bond yields tetrafluoroethene, CF<sub>2</sub>=CF<sub>2</sub>."
+        e: "The 2-carbon repeat unit is &minus;[CCl<sub>2</sub>&minus;CH<sub>2</sub>]&minus;, so restoring the double bond yields 1,1-dichloroethene, CCl<sub>2</sub>=CH<sub>2</sub>."
       },
       {
-        q: "A polymer chain contains the repeating sequence &minus;CH(COOH)&minus;CH<sub>2</sub>&minus;CH(COOH)&minus;CH<sub>2</sub>&minus;. Which monomer produced this addition polymer?",
+        q: "A polymer chain contains the repeating sequence &minus;CH(CH<sub>2</sub>CH<sub>3</sub>)&minus;CH<sub>2</sub>&minus;CH(CH<sub>2</sub>CH<sub>3</sub>)&minus;CH<sub>2</sub>&minus;. Which monomer produced this addition polymer?",
         o: [
-          "Ethanoic acid, CH<sub>3</sub>COOH",
-          "Ethanedioic acid, HOOCCOOH",
+          "Butane, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>",
+          "Propene, CH<sub>3</sub>CH=CH<sub>2</sub>",
           "But-2-ene, CH<sub>3</sub>CH=CHCH<sub>3</sub>",
-          "Prop-2-enoic acid, CH<sub>2</sub>=CHCOOH"
+          "But-1-ene, CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>"
         ],
         a: 3,
-        e: "Taking the 2-carbon backbone unit &minus;[CH(COOH)&minus;CH<sub>2</sub>]&minus; and inserting a C=C double bond gives CH<sub>2</sub>=CHCOOH (prop-2-enoic acid)."
+        e: "Taking the 2-carbon backbone unit &minus;[CH(CH<sub>2</sub>CH<sub>3</sub>)&minus;CH<sub>2</sub>]&minus; and inserting a C=C double bond gives CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub> (but-1-ene)."
       },
       {
         q: "When drawing the repeat unit of an addition polymer on IB Paper 2, which notation error commonly loses a mark?",

@@ -62,7 +62,19 @@
           </div>
         </div>
 
+        <div class="steps" style="margin-top:18px">
+          <div class="step"><div class="sn">1</div><div><h4>Convert mass to moles (<i>n</i> = <i>m</i> / <i>M</i>)</h4><p>Weighing gives mass in grams. Divide by the IB 2 d.p. molar mass <i>M</i> (g mol<sup>&minus;1</sup>) to reach the central mole hub.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Scale by formula subscripts if counting specific atoms or ions</h4><p>If a question asks for H atoms in CH<sub>3</sub>CHO (4 H per molecule) or Cl<sup>&minus;</sup> ions in CaCl<sub>2</sub> (2 Cl<sup>&minus;</sup> per formula unit), multiply moles of the whole compound by that integer subscript.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Convert moles to particle count (<i>N</i> = <i>n</i> &times; <i>N</i><sub>A</sub>)</h4><p>Multiply by 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup> (or divide by <i>N</i><sub>A</sub> when working backwards from particles to moles) and round to the lowest significant figures in the data.</p></div></div>
+        </div>
+
         <div class="bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Formula Triangles &middot; S1.4.1 &amp; S1.4.3</span>
+              <h3>Cover any variable to reveal the exact rearrangement and unit cancellation</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click any region inside either formula triangle below</strong> to "cover it with your finger" and reveal the exact rearranged equation and unit cancellation.</div>
 
           <div class="grid-2">
@@ -185,6 +197,12 @@
         <h2>Interactive Mass&ndash;Mole&ndash;Particle Conversion Lab</h2>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Conversion Lab &middot; Mass &harr; Moles &harr; Particles</span>
+              <h3>Run the complete two-step mole bridge with live working and atom multipliers</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Pick a substance and enter any ONE known value</strong> (mass in g, amount in mol, or number of primary entities). The lab runs the complete two-step bridge live, including the specific atom count inside each molecule or formula unit.</div>
 
           <div class="controls">
@@ -221,8 +239,22 @@
             <button class="btn" type="button" id="preset-h2o2">Load H<sub>2</sub>O<sub>2</sub> (3.612 &times; 10<sup>23</sup>)</button>
           </div>
 
-          <div class="kpi-row" id="conv-kpis" style="margin-top:16px" aria-live="polite"></div>
-          <div class="callout" id="conv-steps" style="margin-top:14px" aria-live="polite"></div>
+          <div class="stat-row" id="conv-kpis" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="conv-steps" aria-live="polite"></div>
+          <div class="callout warn wide" id="conv-trap" aria-live="polite" style="margin-top:10px"></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"You can convert grams directly to atoms in one step."</h3>
+            <p><strong>Trap!</strong> Multiplying grams directly by <i>N</i><sub>A</sub> skips molar mass and produces nonsense units (g mol<sup>&minus;1</sup>). Always route through moles: mass &rarr; moles (&divide; <i>M</i>) &rarr; entities (&times; <i>N</i><sub>A</sub>) &rarr; specific atoms (&times; subscript).</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"If my final number is wrong, showing working does not matter."</h3>
+            <p><strong>False!</strong> On IB Paper 2, showing your intermediate moles (<i>n</i>) and formula substitution earns method and error-carried-forward (ECF) marks even if an arithmetic slip occurs in the final step.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -298,6 +330,7 @@
     const convHint = byId("conv-hint");
     const convKpis = byId("conv-kpis");
     const convSteps = byId("conv-steps");
+    const convTrap = byId("conv-trap");
 
     function updateConvLab() {
       const d = CONV_DATA[convSub.value];
@@ -354,12 +387,27 @@
       }
 
       convKpis.innerHTML =
-        '<div class="kpi"><small>Mass (<i>m</i>)</small><strong>' + fmtSciHTML(m, 3) + ' g</strong></div>' +
-        '<div class="kpi"><small>Amount (<i>n</i>)</small><strong>' + fmtSciHTML(n, 3) + ' mol</strong></div>' +
-        '<div class="kpi"><small>' + d.entity + '</small><strong>' + fmtSciHTML(N, 3) + '</strong></div>' +
-        '<div class="kpi"><small>' + d.targetAtom + ' (' + d.atomMult + ' per unit)</small><strong>' + fmtSciHTML(N * d.atomMult, 3) + '</strong></div>';
+        '<div class="stat"><div class="k">Mass (m)</div><div class="v">' + fmtSciHTML(m, 3) + ' g</div></div>' +
+        '<div class="stat"><div class="k">Amount (n)</div><div class="v">' + fmtSciHTML(n, 3) + ' mol</div></div>' +
+        '<div class="stat"><div class="k">' + d.entity + '</div><div class="v">' + fmtSciHTML(N, 3) + '</div></div>' +
+        '<div class="stat"><div class="k">' + d.targetAtom + ' (&times;' + d.atomMult + ')</div><div class="v">' + fmtSciHTML(N * d.atomMult, 3) + '</div></div>';
 
       convSteps.innerHTML = "<h3>Working for " + d.label + " (<i>M</i> = " + d.M.toFixed(2) + " g mol<sup>&minus;1</sup>)</h3>" + stepsHtml;
+
+      if (mode === "mass") {
+        const wrongSkipM = raw * N_AVOGADRO;
+        convTrap.innerHTML =
+          "<strong>Unit-Trap Warning (Skipping Molar Mass <i>M</i>):</strong> Multiplying " + raw + " g directly by <i>N</i><sub>A</sub> without dividing by <i>M</i> = " + d.M.toFixed(2) + " g mol<sup>&minus;1</sup> gives <span class='mono'>" + fmtSciHTML(wrongSkipM, 3) + "</span> &ndash; off by a factor of <strong>" + d.M.toFixed(2) + "&times;</strong>!" +
+          (d.atomMult > 1 ? " Also, forgetting the subscript multiplier (&times;" + d.atomMult + ") undercounts " + d.targetAtom + " by a factor of " + d.atomMult + "." : "");
+      } else if (mode === "moles") {
+        const wrongDiv = raw / d.M;
+        convTrap.innerHTML =
+          "<strong>Algebra-Trap Warning (Inverting <i>n</i> = <i>m</i> / <i>M</i>):</strong> Dividing " + raw + " mol by <i>M</i> = " + d.M.toFixed(2) + " g mol<sup>&minus;1</sup> instead of multiplying gives <span class='mono'>" + fmtSciHTML(wrongDiv, 3) + "</span> (wrong units: mol<sup>2</sup> g<sup>&minus;1</sup>). Check units: <span class='mono'>mol &times; g mol<sup>&minus;1</sup> = g</span>.";
+      } else {
+        const wrongMult = (raw * 1e23) * N_AVOGADRO;
+        convTrap.innerHTML =
+          "<strong>Exponent-Trap Warning (Multiplying Instead of Dividing by <i>N</i><sub>A</sub>):</strong> Multiplying particles by 6.02 &times; 10<sup>23</sup> instead of dividing gives an impossible <span class='mono'>" + fmtSciHTML(wrongMult, 3) + "</span>! Always divide particle count by <i>N</i><sub>A</sub> to obtain moles.";
+      }
     }
 
     convSub.addEventListener("change", updateConvLab);

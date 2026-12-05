@@ -164,6 +164,31 @@
           </svg>
         </div>
 
+        <h3 style="margin-top:24px">Causal Chain: Why Hydrogen Lines Converge Towards Ionisation</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Outer shells lie closer together in energy</h4>
+              <p>The gap between <i>n</i> = 1 and <i>n</i> = 2 is huge, while consecutive gaps (2&ndash;3, 3&ndash;4, 4&ndash;5, 5&ndash;6) shrink rapidly as <i>n</i> increases.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Shrinking level gaps produce shrinking frequency gaps</h4>
+              <p>Because each emitted photon has frequency <span class="mono"><i>f</i> = &Delta;<i>E</i> / <i>h</i></span>, drops from adjacent high shells emit nearly identical frequencies, causing spectral lines to crowd together (converge) at the high-frequency end.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Convergence ends at the ionisation limit (<i>n</i> = &infin;)</h4>
+              <p>At the limit of convergence, the electron reaches its maximum bound energy and escapes the nucleus completely, forming H<sup>+</sup>(g) + e<sup>&minus;</sup>.</p>
+            </div>
+          </div>
+        </div>
+
         <div class="callout" style="margin-top:18px">
           <strong>Markscheme Sketching Rules for Energy Levels:</strong> Whenever an IB Paper 2 question asks you to draw the energy levels of hydrogen (<i>n</i> = 1 to <i>n</i> = 5 or <i>n</i> = &infin;), you MUST draw the horizontal lines <strong>getting progressively closer together as <i>n</i> increases</strong> (never equally spaced!). Also check arrow direction: <strong>downward arrows = emission</strong>; <strong>upward arrows = absorption</strong>.
         </div>
@@ -194,12 +219,18 @@
 
           <div class="btn-row" id="trans-btns" style="margin-top:10px" role="group" aria-label="Select specific electron transition"></div>
 
-          <div class="scroll-x" style="margin-top:14px">
-            <svg id="h-ladder-svg" viewBox="0 0 760 345" style="width:100%;min-width:620px;display:block;border-radius:10px;background:#f8fafc;border:1px solid #d7e0ea" role="img" aria-label="Hydrogen atom converging energy level diagram showing transitions to n=1 UV, n=2 visible, and n=3 infrared"></svg>
+          <div class="grid-2" style="margin-top:14px;align-items:stretch">
+            <div class="scroll-x">
+              <svg id="h-ladder-svg" viewBox="0 0 760 345" style="width:100%;min-width:520px;display:block;border-radius:10px;background:#f8fafc;border:1px solid #d7e0ea" role="img" aria-label="Hydrogen atom converging energy level diagram showing transitions to n=1 UV, n=2 visible, and n=3 infrared"></svg>
+            </div>
+            <div class="card" style="padding:12px;display:grid;justify-items:center;align-content:center;gap:6px">
+              <canvas id="bohr-canvas" width="300" height="300" style="width:100%;max-width:290px;aspect-ratio:1/1;display:block;border-radius:10px;background:#0d1320" aria-label="Animated Bohr model of hydrogen showing electron dropping between shells and emitting a quantised photon"></canvas>
+              <p class="muted" style="font-size:12.5px;text-align:center;margin:0">Live quantum jump: electron falls from upper shell to lower shell and emits a single photon (&Delta;<i>E</i> = <i>hf</i>).</p>
+            </div>
           </div>
 
-          <div class="stat-strip" id="h-stats"></div>
-          <div class="callout" id="h-explain" style="margin-top:10px"></div>
+          <div class="stat-row" id="h-stats"></div>
+          <div class="callout wide" id="h-explain" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -234,6 +265,19 @@
             <li><strong>Assumes all energy levels are spherical:</strong> In reality, only s orbitals are spherical; p, d, and f orbitals have non-spherical 3D shapes.</li>
             <li><strong>Works quantitatively only for hydrogen (1 electron):</strong> Bohr's calculations failed to predict the more complex line spectra of multi-electron atoms (such as He, Li, or Ne), where electron-electron repulsions split each main shell into <strong>s, p, d, and f sublevels</strong>.</li>
           </ul>
+        </div>
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Draw energy levels <i>n</i> = 1, 2, 3, 4 equally spaced on Paper 2."</h4>
+            <p><strong>Correction:</strong> Equal spacing loses the mark. You must draw the horizontal lines getting <strong>progressively closer together</strong> as <i>n</i> increases to show convergence.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Electrons falling to <i>n</i> = 1 emit visible light."</h4>
+            <p><strong>Correction:</strong> Transitions to <i>n</i> = 1 have the largest energy gap and emit high-energy <strong>ultraviolet (UV)</strong> photons. Visible light comes strictly from transitions falling to <strong><i>n</i> = 2</strong>; infrared comes from transitions falling to <strong><i>n</i> = 3</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -356,18 +400,132 @@
 
       const fromTxt = activeT.from === 7 ? "&infin;" : activeT.from;
       hStats.innerHTML =
-        '<div class="stat-box"><span class="sk">Transition</span><span class="sv"><i>n</i> = ' + fromTxt + ' &rarr; <i>n</i> = ' + activeT.to + '</span></div>' +
-        '<div class="stat-box"><span class="sk">EM Region</span><span class="sv" style="font-size:16px">' + activeT.reg + '</span></div>' +
-        '<div class="stat-box"><span class="sk">Wavelength (&lambda;)</span><span class="sv">' + activeT.nm + ' nm</span></div>' +
-        '<div class="stat-box"><span class="sk">Energy Released (&Delta;E)</span><span class="sv">' + activeT.dE + ' kJ mol<sup>&minus;1</sup></span></div>';
+        '<div class="stat"><div class="k">Transition</div><div class="v"><i>n</i> = ' + fromTxt + ' &rarr; <i>n</i> = ' + activeT.to + '</div></div>' +
+        '<div class="stat"><div class="k">EM Region</div><div class="v">' + activeT.reg + '</div></div>' +
+        '<div class="stat"><div class="k">Wavelength (&lambda;)</div><div class="v">' + activeT.nm + ' nm</div></div>' +
+        '<div class="stat"><div class="k">Energy Released (&Delta;E)</div><div class="v">' + activeT.dE + ' kJ mol<sup>&minus;1</sup></div></div>';
 
-      hExplain.innerHTML = '<strong><i>n</i> = ' + fromTxt + ' &rarr; <i>n</i> = ' + activeT.to + ' (' + activeT.reg + '):</strong> ' + activeT.note;
+      const seriesContext = activeT.to === 1
+        ? "All drops ending at <i>n</i> = 1 cross the huge <i>n</i> = 2&ndash;1 gap and therefore lie in the high-energy <strong>ultraviolet (UV)</strong> region."
+        : (activeT.to === 2
+          ? "All drops ending at <i>n</i> = 2 release medium-energy photons in the <strong>visible</strong> spectrum (red 3&rarr;2 up to violet 6&rarr;2)."
+          : "All drops ending at <i>n</i> = 3 cross small upper-shell energy gaps and therefore emit low-energy <strong>infrared (IR)</strong> photons.");
+      hExplain.innerHTML = '<div class="callout-title">Transition <i>n</i> = ' + fromTxt + ' &rarr; <i>n</i> = ' + activeT.to + ' (' + activeT.reg + ')</div><p>' + activeT.note + ' ' + seriesContext + '</p>';
     }
 
     seriesBtns.forEach(function (b) {
       b.addEventListener("click", function () { curSeries = b.dataset.series; renderHSim(); });
     });
+
+    /* Animated Bohr Quantum-Jump & Photon Emission Canvas (prefers-reduced-motion aware) */
+    const bohrCv = byId("bohr-canvas");
+    const bohrCtx = bohrCv.getContext("2d");
+    const reduceMotionS2 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let bohrT = 0;
+
+    function drawBohrJump() {
+      const t = TRANS.find(function (x) { return x.id === curTransId; }) || TRANS[4];
+      const W = 300, H = 300, cx = 132, cy = 152;
+      const radii = { 1: 24, 2: 44, 3: 64, 4: 82, 5: 98, 6: 112, 7: 124 };
+      bohrCtx.clearRect(0, 0, W, H);
+      bohrCtx.fillStyle = "#0d1320";
+      bohrCtx.fillRect(0, 0, W, H);
+
+      /* Draw shells 1..6 + n=inf dashed */
+      [1, 2, 3, 4, 5, 6, 7].forEach(function (n) {
+        const isHi = (n === t.from || n === t.to);
+        bohrCtx.save();
+        bohrCtx.strokeStyle = isHi ? t.col : "#2b3b52";
+        bohrCtx.lineWidth = isHi ? 2 : 1;
+        if (n === 7) bohrCtx.setLineDash([4, 4]);
+        bohrCtx.beginPath();
+        bohrCtx.arc(cx, cy, radii[n], 0, Math.PI * 2);
+        bohrCtx.stroke();
+        bohrCtx.restore();
+      });
+
+      /* Nucleus */
+      bohrCtx.fillStyle = "#ef4444";
+      bohrCtx.beginPath();
+      bohrCtx.arc(cx, cy, 8, 0, Math.PI * 2);
+      bohrCtx.fill();
+      bohrCtx.fillStyle = "#ffffff";
+      bohrCtx.font = "700 10px -apple-system, sans-serif";
+      bohrCtx.textAlign = "center";
+      bohrCtx.fillText("+", cx, cy + 3.5);
+
+      /* Cycle: 0..0.35 orbit upper -> 0.35..0.55 jump down -> 0.55..1.0 orbit lower + photon flies out */
+      const phase = reduceMotionS2 ? 0.68 : (bohrT % 1);
+      const rHi = radii[t.from];
+      const rLo = radii[t.to];
+      let rCur = rLo;
+      let ang = phase * Math.PI * 4;
+      if (phase < 0.35) {
+        rCur = rHi;
+      } else if (phase < 0.55) {
+        const u = (phase - 0.35) / 0.20;
+        rCur = rHi + (rLo - rHi) * u;
+        ang = 0; /* jump at 0 rad so photon shoots right cleanly */
+      } else {
+        rCur = rLo;
+      }
+
+      /* Jump arrow guide */
+      bohrCtx.strokeStyle = t.col;
+      bohrCtx.lineWidth = 2;
+      bohrCtx.beginPath();
+      bohrCtx.moveTo(cx + rHi, cy);
+      bohrCtx.lineTo(cx + rLo + 6, cy);
+      bohrCtx.stroke();
+
+      /* Electron dot */
+      const ex = cx + rCur * Math.cos(ang);
+      const ey = cy + rCur * Math.sin(ang);
+      bohrCtx.fillStyle = "#38bdf8";
+      bohrCtx.beginPath();
+      bohrCtx.arc(ex, ey, 5.5, 0, Math.PI * 2);
+      bohrCtx.fill();
+
+      /* Emitted photon wave packet flying right after jump */
+      if (phase >= 0.48) {
+        const pProg = Math.min(1, (phase - 0.48) / 0.52);
+        const px0 = cx + rLo + 10 + pProg * (W - (cx + rLo + 58));
+        const waveLen = t.series === "uv" ? 7 : (t.series === "vis" ? 12 : 18);
+        bohrCtx.strokeStyle = t.col;
+        bohrCtx.lineWidth = 2.6;
+        bohrCtx.beginPath();
+        for (let k = 0; k <= 36; k++) {
+          const x = px0 + k;
+          const env = Math.sin((k / 36) * Math.PI);
+          const y = cy - 9 * env * Math.sin((k / waveLen) * Math.PI * 2);
+          if (k === 0) bohrCtx.moveTo(x, y);
+          else bohrCtx.lineTo(x, y);
+        }
+        bohrCtx.stroke();
+        bohrCtx.fillStyle = "#f8fafc";
+        bohrCtx.font = "700 10.5px -apple-system, sans-serif";
+        bohrCtx.textAlign = "center";
+        bohrCtx.fillText("h\u03BD (" + t.nm + " nm)", px0 + 18, cy - 16);
+      }
+
+      bohrCtx.fillStyle = "#cbd5e1";
+      bohrCtx.font = "700 11.5px -apple-system, sans-serif";
+      bohrCtx.textAlign = "left";
+      bohrCtx.fillText("n = " + (t.from === 7 ? "\u221E" : t.from) + " \u2192 n = " + t.to + " (" + t.reg + ")", 12, 20);
+      bohrCtx.fillStyle = "#94a3b8";
+      bohrCtx.font = "10.5px -apple-system, sans-serif";
+      bohrCtx.fillText("\u0394E = " + t.dE + " kJ mol\u207B\u00B9", 12, 288);
+    }
+
     renderHSim();
+    drawBohrJump();
+    if (!reduceMotionS2) {
+      (function animBohr() {
+        bohrT += 0.006;
+        drawBohrJump();
+        requestAnimationFrame(animBohr);
+      })();
+    }
 
     /* Quick Check S2: 6 questions [3, 1, 0, 2, 3, 1] */
     quickCheck(byId("qc-s2"), [

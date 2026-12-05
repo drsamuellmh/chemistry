@@ -51,6 +51,12 @@
         <p>A species does <strong>not</strong> need a negative charge to be a nucleophile; it only needs an available <strong>lone pair</strong> (non-bonding pair of electrons). However, a full negative charge makes the lone pair more available, so <strong>OH<sup>&minus;</sup> is a stronger nucleophile than H<sub>2</sub>O</strong> (which only carries a partial negative charge, &delta;&minus;, on oxygen).</p>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Species Inspector &middot; R3.4.1</span>
+              <h3>Test whether a species carries an available lone pair to act as a nucleophile</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click any species button below</strong> to inspect its lone pair, charge status, and whether it acts as a nucleophile.</div>
           <div class="btn-row" id="nu-btns" role="group" aria-label="Select a chemical species to inspect">
             <button class="btn active" type="button" data-sp="0" aria-pressed="true">OH<sup>&minus;</sup></button>
@@ -65,7 +71,8 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="nu-svg" viewBox="0 0 700 180" style="width:100%;min-width:520px;display:block" role="img" aria-label="Nucleophile detector diagram for hydroxide ion"></svg>
           </div>
-          <div class="readout" id="nu-readout" aria-live="polite"></div>
+          <div class="stat-row" id="nu-stats"></div>
+          <div class="callout wide" id="nu-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -130,11 +137,11 @@
         <div class="card">
           <h3>Worked Example &middot; Writing a Paper 2 Substitution Description</h3>
           <p><strong>Question:</strong> Bromoethane, CH<sub>3</sub>CH<sub>2</sub>Br, is warmed with aqueous sodium hydroxide. Write the ionic equation and describe the electron-pair movement.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>Identify donor and leaving group:</strong> OH<sup>&minus;</sup> is the nucleophile (lone pair on O with a full negative charge); Br is the leaving group.</li>
-            <li><strong>Bond formation:</strong> The lone pair on the oxygen of OH<sup>&minus;</sup> is donated to the partially positive (&delta;+) carbon of the polar C&ndash;Br bond.</li>
-            <li><strong>Bond breaking:</strong> Simultaneously, the C&ndash;Br bond breaks with both bonding electrons moving onto the more electronegative bromine atom, releasing :Br<sup>&minus;</sup>.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0">
+            <div class="step"><div class="sn">1</div><div><h4>Identify the donor and leaving group</h4><p>OH<sup>&minus;</sup> is the nucleophile (lone pair on O with a full &minus;1 charge); Br is the leaving group on the polar C(&delta;+)&ndash;Br(&delta;&minus;) bond.</p></div></div>
+            <div class="step"><div class="sn">2</div><div><h4>Form the new C&ndash;O bond</h4><p>A double-headed curly arrow starts at the lone pair on the oxygen of OH<sup>&minus;</sup> and ends at the partially positive (&delta;+) carbon.</p></div></div>
+            <div class="step"><div class="sn">3</div><div><h4>Break C&ndash;Br heterolytically</h4><p>As the new bond forms, both bonding electrons of C&ndash;Br move onto the more electronegative bromine atom, releasing :Br<sup>&minus;</sup>.</p></div></div>
+          </div>
           <p style="margin:0"><strong>Answer:</strong> CH<sub>3</sub>CH<sub>2</sub>Br + OH<sup>&minus;</sup> &rarr; CH<sub>3</sub>CH<sub>2</sub>OH + Br<sup>&minus;</sup> (ethanol is formed; atoms and net charge &minus;1 balance on both sides).</p>
         </div>
 
@@ -152,6 +159,12 @@
         <p>When a <strong>charged nucleophile</strong> such as OH<sup>&minus;</sup> or CN<sup>&minus;</sup> attacks a halogenoalkane, the product is immediately neutral. When a <strong>neutral nucleophile</strong> such as H<sub>2</sub>O or NH<sub>3</sub> donates its lone pair, the atom that donated the pair now carries a <strong>formal positive charge</strong> (a full +1 charge on that atom). To reach a neutral organic product, that intermediate undergoes <strong>deprotonation</strong> (losing an H<sup>+</sup> ion).</p>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Mechanism Lab &middot; Charged vs Neutral Nucleophiles</span>
+              <h3>Compare direct substitution against two-stage deprotonation</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a reaction mode below</strong> to compare charged nucleophiles (one stage to neutral product) against neutral nucleophiles (positive intermediate followed by deprotonation).</div>
           <div class="btn-row" id="sub-btns" role="group" aria-label="Select nucleophilic substitution example">
             <button class="btn active" type="button" data-sub="0" aria-pressed="true">CH<sub>3</sub>CH<sub>2</sub>Br + OH<sup>&minus;</sup> (charged)</button>
@@ -162,7 +175,22 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="sub-svg" viewBox="0 0 760 220" style="width:100%;min-width:580px;display:block" role="img" aria-label="Nucleophilic substitution pathway diagram"></svg>
           </div>
-          <div class="readout" id="sub-readout" aria-live="polite"></div>
+          <div class="stat-row" id="sub-stats"></div>
+          <div class="callout wide" id="sub-note" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Nucleophiles &amp; Substitution</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Only negatively charged ions like OH<sup>&minus;</sup> can act as nucleophiles."</p>
+            <p class="m-right"><strong>Correction:</strong> Neutral molecules with lone pairs (H<sub>2</sub>O, NH<sub>3</sub>, ROH, RNH<sub>2</sub>) are nucleophiles too. A negative charge increases strength, but an available lone pair is the true requirement.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"In CH<sub>3</sub>CH<sub>2</sub>Br + OH<sup>&minus;</sup>, the nucleophile attacks the &delta;&minus; bromine atom."</p>
+            <p class="m-right"><strong>Correction:</strong> Both OH<sup>&minus;</sup> and &delta;&minus; Br are electron-rich and repel each other. OH<sup>&minus;</sup> attacks the <strong>&delta;+ carbon</strong>, displacing Br<sup>&minus;</sup> as the leaving group.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -272,7 +300,8 @@
 
     const nuBtns = Array.prototype.slice.call(document.querySelectorAll("#nu-btns button"));
     const nuSvg = byId("nu-svg");
-    const nuOut = byId("nu-readout");
+    const nuStats = byId("nu-stats");
+    const nuNote = byId("nu-note");
     function showNu(idx) {
       nuBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -282,10 +311,12 @@
       const s = SPECIES[idx];
       nuSvg.setAttribute("aria-label", s.svgLabel);
       nuSvg.innerHTML = s.svg;
-      nuOut.innerHTML =
-        '<div class="ro-k">' + s.type + '</div>' +
-        '<div class="ro-v">' + s.name + ' &middot; ' + s.pairs + ' &middot; ' + s.charge + '</div>' +
-        '<p style="margin:6px 0 0">' + s.note + '</p>';
+      nuStats.innerHTML =
+        '<div class="stat"><div class="k">Classification</div><div class="v" style="color:' + (s.isNu ? 'var(--good)' : 'var(--bad)') + '">' + (s.isNu ? 'Nucleophile' : 'Not a nucleophile') + '</div></div>' +
+        '<div class="stat"><div class="k">Lone Pairs</div><div class="v">' + s.pairs + '</div></div>' +
+        '<div class="stat"><div class="k">Charge State</div><div class="v">' + s.charge + '</div></div>';
+      nuNote.className = "callout wide " + (s.isNu ? "good" : "trap");
+      nuNote.innerHTML = '<div class="callout-title">' + s.name + ' &middot; ' + s.type + '</div><p style="margin:6px 0 0">' + s.note + '</p>';
     }
     nuBtns.forEach(function (b) {
       b.addEventListener("click", function () { showNu(Number(b.dataset.sp)); });
@@ -373,7 +404,14 @@
 
     const subBtns = Array.prototype.slice.call(document.querySelectorAll("#sub-btns button"));
     const subSvg = byId("sub-svg");
-    const subOut = byId("sub-readout");
+    const subStats = byId("sub-stats");
+    const subNote = byId("sub-note");
+    const SUB_META = [
+      { kind: "Charged (:OH<sup>&minus;</sup>)", deprot: "None needed", lg: ":Br<sup>&minus;</sup>" },
+      { kind: "Neutral (:OH<sub>2</sub>)", deprot: "Yes (&minus;H<sup>+</sup>)", lg: ":Cl<sup>&minus;</sup>" },
+      { kind: "Charged (:CN<sup>&minus;</sup>)", deprot: "None needed", lg: ":Br<sup>&minus;</sup>" },
+      { kind: "Neutral (:NH<sub>3</sub>)", deprot: "Yes (by NH<sub>3</sub>)", lg: ":Br<sup>&minus;</sup>" }
+    ];
     function showSub(idx) {
       subBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -381,12 +419,17 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const r = SUBS[idx];
+      const m = SUB_META[idx];
       subSvg.setAttribute("aria-label", r.label);
       subSvg.innerHTML = r.svg;
-      subOut.innerHTML =
-        '<div class="ro-k">' + escapeHtml(r.title) + '</div>' +
-        '<div class="ro-v">' + r.eq + '</div>' +
-        '<p style="margin:6px 0 0">' + r.note + '</p>';
+      subStats.innerHTML =
+        '<div class="stat"><div class="k">Nucleophile</div><div class="v">' + m.kind + '</div></div>' +
+        '<div class="stat"><div class="k">Deprotonation Step</div><div class="v">' + m.deprot + '</div></div>' +
+        '<div class="stat"><div class="k">Leaving Group</div><div class="v">' + m.lg + '</div></div>';
+      subNote.innerHTML =
+        '<div class="callout-title">' + r.title + '</div>' +
+        '<p style="margin:6px 0 4px"><strong>Overall equation:</strong> ' + r.eq + '</p>' +
+        '<p style="margin:0">' + r.note + '</p>';
     }
     subBtns.forEach(function (b) {
       b.addEventListener("click", function () { showSub(Number(b.dataset.sub)); });

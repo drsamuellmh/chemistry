@@ -160,22 +160,37 @@
             <svg id="rad-svg" viewBox="0 0 820 205" style="width:100%;min-width:620px;display:block" role="img" aria-label="Lewis formula and valence electron count for selected species"></svg>
           </div>
 
-          <div class="readout" id="rad-readout" aria-live="polite"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Valence Electrons</div><div class="v" id="rad-st-val">8 (even)</div></div>
+            <div class="stat"><div class="k">Overall Charge</div><div class="v" id="rad-st-chg">&minus;1</div></div>
+            <div class="stat"><div class="k">Verdict</div><div class="v" id="rad-st-ver">Not a radical</div></div>
+          </div>
+          <div class="callout wide" id="rad-note" aria-live="polite"></div>
         </div>
 
-        <div class="card top-blue" style="margin-top:20px">
-          <h3>Worked Example: Which of Cl<sup>&minus;</sup>, F, Mg<sup>2+</sup>, NH<sub>3</sub>, and NO<sub>2</sub> Are Radicals?</h3>
-          <ol>
-            <li><strong>Count total valence electrons:</strong>
-              <span class="mono">Cl<sup>&minus;</sup></span> = 7 + 1 = <strong>8</strong> (even);
-              <span class="mono">F</span> = <strong>7</strong> (odd);
-              <span class="mono">Mg<sup>2+</sup></span> = 2 &minus; 2 = <strong>0</strong> valence (10 core, all paired, even);
-              <span class="mono">NH<sub>3</sub></span> = 5 + 3(1) = <strong>8</strong> (even);
-              <span class="mono">NO<sub>2</sub></span> = 5 + 2(6) = <strong>17</strong> (odd).
-            </li>
-            <li><strong>Verify with Lewis formulas:</strong> <span class="mono">F&bull;</span> has 3 lone pairs and 1 unpaired electron; <span class="mono">&bull;NO<sub>2</sub></span> has 1 unpaired electron on nitrogen.</li>
-            <li><strong>Answer:</strong> <strong>F and NO<sub>2</sub></strong> are radicals. <span class="mono">Cl<sup>&minus;</sup></span>, <span class="mono">Mg<sup>2+</sup></span>, and <span class="mono">NH<sub>3</sub></span> have all electrons paired and are not radicals.</li>
-          </ol>
+        <h3 style="margin-top:24px">Worked Example: Which of Cl<sup>&minus;</sup>, F, Mg<sup>2+</sup>, NH<sub>3</sub>, and NO<sub>2</sub> Are Radicals?</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Count total valence electrons (odd = guaranteed radical)</h4>
+              <p><span class="mono">Cl<sup>&minus;</sup></span> = 7 + 1 = <strong>8</strong> (even); <span class="mono">F</span> = <strong>7</strong> (odd); <span class="mono">Mg<sup>2+</sup></span> = 2 &minus; 2 = <strong>0</strong> outer (10 core, even); <span class="mono">NH<sub>3</sub></span> = 5 + 3(1) = <strong>8</strong> (even); <span class="mono">NO<sub>2</sub></span> = 5 + 2(6) = <strong>17</strong> (odd).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Verify with Lewis formulas</h4>
+              <p><span class="mono">F&bull;</span> has 3 lone pairs plus 1 unpaired electron; <span class="mono">&bull;NO<sub>2</sub></span> has 1 unpaired electron on nitrogen. Every electron in <span class="mono">Cl<sup>&minus;</sup></span>, <span class="mono">Mg<sup>2+</sup></span>, and <span class="mono">NH<sub>3</sub></span> is paired.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>State the conclusion clearly</h4>
+              <p><strong>F and NO<sub>2</sub></strong> are radicals. <span class="mono">Cl<sup>&minus;</sup></span> and <span class="mono">Mg<sup>2+</sup></span> are charged ions, but neither is a radical.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -287,6 +302,20 @@
             </ul>
           </div>
         </details>
+
+        <h3 style="margin-top:24px">Examiner Myth-Busters (R3.3.1)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <p class="m-tag">Myth 1 · Charge vs Radical</p>
+            <p class="m-wrong">"Every ion with a charge is a radical, and neutral molecules cannot be radicals."</p>
+            <p class="m-right"><strong>Fix:</strong> Radical character depends solely on an <strong>unpaired electron</strong>. <span class="mono">Cl<sup>&minus;</sup></span> and <span class="mono">Mg<sup>2+</sup></span> are charged non-radicals, whereas <span class="mono">Cl&bull;</span> and <span class="mono">&bull;CH<sub>3</sub></span> are neutral radicals.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Myth 2 · Dot Placement</p>
+            <p class="m-wrong">"Writing CH<sub>3</sub>&bull; or CH<sub>2</sub>CH<sub>3</sub>&bull; puts the dot anywhere on the formula."</p>
+            <p class="m-right"><strong>Fix:</strong> Place the dot on the exact atom holding the unpaired electron: <span class="mono">&bull;CH<sub>3</sub></span> (on C), <span class="mono">&bull;CH<sub>2</sub>CH<sub>3</sub></span> (on the CH<sub>2</sub> carbon), and <span class="mono">&bull;OH</span> (on O).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -506,8 +535,15 @@
         '<text x="462" y="148" font-size="12.5" font-weight="700" fill="#1b2430">Classification:</text>' +
         '<text x="582" y="148" font-size="12.5" fill="#1b2430">' + s.category + '</text>';
 
-      byId("rad-readout").innerHTML =
-        '<p><strong>Electron count:</strong> <span class="mono">' + s.calc + '</span></p>' +
+      byId("rad-st-val").textContent = s.valence === 0 ? "0 outer (10 core)" : (s.valence + (s.valence % 2 === 1 ? " (odd)" : " (even)"));
+      byId("rad-st-chg").textContent = s.charge;
+      const verEl = byId("rad-st-ver");
+      verEl.textContent = s.isRadical ? "Radical" : "Not a radical";
+      verEl.style.color = s.isRadical ? "var(--bad)" : "var(--good)";
+      const radNote = byId("rad-note");
+      radNote.className = "callout wide " + (s.isRadical ? "trap" : "good");
+      radNote.innerHTML =
+        '<p><strong>Electron count (' + s.formula + '):</strong> <span class="mono">' + s.calc + '</span></p>' +
         '<p>' + s.why + '</p>';
     }
 

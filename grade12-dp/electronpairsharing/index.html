@@ -140,6 +140,12 @@
         <h2>How the Topic Connects &amp; 2025 Data Booklet Reference</h2>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Topic Map &middot; R3.4.1 &ndash; R3.4.13</span>
+              <h3>Trace electron-pair sharing from SL core foundations to HL mechanisms</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click any box in the map below</strong> (swipe sideways on phones) to see how electron-pair donation links SL substitution and addition to HL Lewis complexes, S<sub>N</sub>1/S<sub>N</sub>2, Markovnikov selectivity, and benzene substitution.</div>
 
           <div class="scroll-x">
@@ -209,7 +215,8 @@
             </svg>
           </div>
 
-          <div class="readout" id="map-readout" aria-live="polite"></div>
+          <div class="stat-row" id="map-stats"></div>
+          <div class="callout wide" id="map-note" aria-live="polite"></div>
         </div>
 
         <details class="reveal" style="margin-top:24px">
@@ -312,37 +319,43 @@
 
     const STAGES = [
       {
-        title: "Stage 1 &middot; Nucleophiles &amp; Nucleophilic Substitution (S1 &middot; R3.4.1&ndash;3.4.2)",
+        stage: "Stage 1 (S1)", track: "SL + HL &middot; R3.4.1&ndash;2", focus: "Nucleophilic substitution",
+        title: "Nucleophiles &amp; Nucleophilic Substitution",
         body: "A nucleophile is an electron-rich species that donates both bonding electrons to form a new covalent bond. In halogenoalkanes, the polar C(&delta;+)&ndash;X(&delta;&minus;) bond attracts nucleophiles like OH<sup>&minus;</sup> or H<sub>2</sub>O, displacing the halide as a leaving group.",
         href: "s1-nucleophiles-and-substitution.html",
         label: "Open S1: Nucleophiles &amp; Substitution &rarr;"
       },
       {
-        title: "Stage 2 &middot; Heterolytic Fission &amp; Curly Arrows (S2 &middot; R3.4.3)",
+        stage: "Stage 2 (S2)", track: "SL + HL &middot; R3.4.3", focus: "Heterolytic fission",
+        title: "Heterolytic Fission &amp; Curly Arrows",
         body: "When a covalent bond breaks heterolytically, the more electronegative atom keeps both bonding electrons, producing a negative ion (nucleophile) and a positive ion (electrophile). Double-headed curly arrows track every electron pair; the reverse reaction builds a coordination bond.",
         href: "s2-heterolytic-fission-and-arrows.html",
         label: "Open S2: Heterolytic Fission &rarr;"
       },
       {
-        title: "Stage 3 &middot; Electrophiles &amp; Alkene Addition (S3 &middot; R3.4.4&ndash;3.4.5)",
+        stage: "Stage 3 (S3)", track: "SL + HL &middot; R3.4.4&ndash;5", focus: "Alkene addition",
+        title: "Electrophiles &amp; Alkene Addition",
         body: "An electrophile is electron-deficient and accepts an electron pair. The exposed, high-electron-density &pi; bond of an alkene attacks electrophiles like H<sub>2</sub>O, X<sub>2</sub> and HX, breaking the weaker &pi; bond to form two stronger &sigma; bonds and decolourising bromine water in the dark.",
         href: "s3-electrophiles-and-alkene-addition.html",
         label: "Open S3: Electrophiles &amp; Alkene Addition &rarr;"
       },
       {
-        title: "Stage 4 &middot; Lewis Acids, Bases &amp; Complex Ions (H1&ndash;H2 &middot; R3.4.6&ndash;3.4.8)",
+        stage: "Stage 4 (H1&ndash;H2)", track: "HL Only &middot; R3.4.6&ndash;8", focus: "Lewis &amp; complexes",
+        title: "Lewis Acids, Bases &amp; Complex Ions",
         body: "Lewis theory unifies the entire topic: Lewis acids accept electron pairs (electrophiles, BF<sub>3</sub>, metal cations) and Lewis bases donate them (nucleophiles, ligands). Transition metal cations accept lone pairs from monodentate, bidentate, or hexadentate ligands to form complex ions.",
         href: "h1-lewis-acids-and-bases.html",
         label: "Open H1: Lewis Acids &amp; Bases &rarr;"
       },
       {
-        title: "Stage 5 &middot; S<sub>N</sub>1 vs S<sub>N</sub>2 &amp; Leaving-Group Rates (H3&ndash;H4 &middot; R3.4.9&ndash;3.4.10)",
+        stage: "Stage 5 (H3&ndash;H4)", track: "HL Only &middot; R3.4.9&ndash;10", focus: "S<sub>N</sub>1/S<sub>N</sub>2 &amp; C&ndash;X rates",
+        title: "S<sub>N</sub>1 vs S<sub>N</sub>2 &amp; Leaving-Group Rates",
         body: "Primary halogenoalkanes react by concerted, stereospecific S<sub>N</sub>2 backside attack (inversion of configuration), while tertiary halogenoalkanes react by two-step S<sub>N</sub>1 via a planar carbocation. Across halogens, C&ndash;X bond enthalpy controls the rate: RI &gt; RBr &gt; RCl &#8811; RF.",
         href: "h3-sn1-and-sn2-mechanisms.html",
         label: "Open H3: SN1 vs SN2 Mechanisms &rarr;"
       },
       {
-        title: "Stage 6 &middot; Alkene Addition Mechanisms, Markovnikov &amp; Benzene (H5&ndash;H6 &middot; R3.4.11&ndash;3.4.13)",
+        stage: "Stage 6 (H5&ndash;H6)", track: "HL Only &middot; R3.4.11&ndash;13", focus: "Markovnikov &amp; benzene",
+        title: "Alkene Mechanisms, Markovnikov &amp; Benzene",
         body: "Unsymmetrical alkenes favour the product formed via the more stable carbocation (3&deg; &gt; 2&deg; &gt; 1&deg; via the +I inductive effect). Benzene, protected by its delocalised 6 &pi; electron ring, resists addition and undergoes electrophilic substitution to restore aromaticity.",
         href: "h5-electrophilic-addition-and-markovnikov.html",
         label: "Open H5: Addition &amp; Markovnikov &rarr;"
@@ -350,7 +363,8 @@
     ];
 
     const nodes = Array.prototype.slice.call(document.querySelectorAll(".map-node"));
-    const readout = byId("map-readout");
+    const mapStats = byId("map-stats");
+    const mapNote = byId("map-note");
 
     function selectStage(idx) {
       nodes.forEach(function (n, i) {
@@ -369,9 +383,14 @@
         }
       });
       const st = STAGES[idx];
-      readout.innerHTML =
-        '<div class="ro-k">Selected Stage</div>' +
-        '<div class="ro-v">' + st.title + '</div>' +
+      const isHL = idx >= 3;
+      mapStats.innerHTML =
+        '<div class="stat"><div class="k">Selected Stage</div><div class="v">' + st.stage + '</div></div>' +
+        '<div class="stat"><div class="k">Syllabus Scope</div><div class="v">' + st.track + '</div></div>' +
+        '<div class="stat"><div class="k">Core Mechanism</div><div class="v">' + st.focus + '</div></div>';
+      mapNote.className = "callout wide" + (isHL ? " hl" : "");
+      mapNote.innerHTML =
+        '<div class="callout-title">' + st.title + '</div>' +
         '<p style="margin:6px 0 12px">' + st.body + '</p>' +
         '<a class="btn active" href="' + st.href + '" style="display:inline-block;text-decoration:none">' + st.label + '</a>';
     }

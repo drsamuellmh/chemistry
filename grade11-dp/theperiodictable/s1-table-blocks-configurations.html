@@ -144,6 +144,40 @@
         <div class="callout warn" style="margin-top:16px">
           <strong>Common Exam Trap (Hydrogen &amp; Helium):</strong> Helium (1s<sup>2</sup>) has 2 valence electrons, so it sits in the <strong>s-block</strong> by configuration, yet it is placed in <strong>Group 18</strong> because its full first shell gives it noble-gas chemical inertness. Hydrogen (1s<sup>1</sup>) is placed above Group 1 by electron configuration, even though it is a non-metal.
         </div>
+
+        <h3 style="margin-top:26px">4-Step Exam Protocol: Reading Any Configuration (Z = 1 to 36)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div><h4>Locate the previous noble gas core</h4><p>Read the row above your element to find the condensed core: <code>[He]</code> (2 e<sup>&minus;</sup>), <code>[Ne]</code> (10 e<sup>&minus;</sup>), or <code>[Ar]</code> (18 e<sup>&minus;</sup>).</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div><h4>Read the period number as the outer shell <em>n</em></h4><p>Your outermost <em>s</em> and <em>p</em> electrons always sit in principal energy level <em>n</em> equal to the period number.</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div><h4>Remember the (<em>n</em>&minus;1)<em>d</em> lag across Period 4</h4><p>After filling <code>4s<sup>2</sup></code> (K, Ca), count across the first transition row into <strong>3d</strong> (not 4d) before entering <code>4p</code> at Ga.</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div><h4>Check the two Aufbau exceptions (Cr &amp; Cu)</h4><p>Before writing your final answer, check whether <em>Z</em> = 24 (<code>[Ar] 3d<sup>5</sup> 4s<sup>1</sup></code>) or <em>Z</em> = 29 (<code>[Ar] 3d<sup>10</sup> 4s<sup>1</sup></code>).</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Helium is in Group 18, so it must be in the p-block."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Helium's configuration is <code>1s<sup>2</sup></code> (zero p electrons), so it belongs to the <strong>s-block</strong>. It sits above Ne in Group 18 only because its full first shell makes it chemically inert.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Group 15 elements have 15 valence electrons."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> For Groups 13&ndash;18, subtract 10 to find valence electrons (15 &minus; 10 = <strong>5 valence electrons</strong>, <em>ns</em><sup>2</sup><em>np</em><sup>3</sup>), so they typically gain 3 electrons to form 3&minus; anions.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -155,8 +189,11 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Interactive Periodic Table (Periods 1&ndash;4)</h3>
-            <span class="badge sl">Click any tile or use preset buttons</span>
+            <div>
+              <span class="bench-kicker">Interactive Periodic Table Explorer · Z = 1 to 36</span>
+              <h3>Click any element tile to deduce its block, configuration, and outer orbitals</h3>
+            </div>
+            <span class="badge sl">Periods 1&ndash;4</span>
           </div>
 
           <div class="btn-row" style="margin-bottom:12px" role="group" aria-label="Quick element presets">
@@ -178,14 +215,14 @@
             <div class="pt-grid" id="pt-grid" role="group" aria-label="Elements Z = 1 to 36"></div>
           </div>
 
-          <div class="ro-grid" style="margin-top:16px">
-            <div class="ro-card"><span class="ro-k">Element</span><span class="ro-v" id="ro-name">Chlorine (Cl, Z = 17)</span></div>
-            <div class="ro-card"><span class="ro-k">Position &amp; Block</span><span class="ro-v" id="ro-pos">Period 3 · Group 17 · p-block</span></div>
-            <div class="ro-card"><span class="ro-k">Classification</span><span class="ro-v" id="ro-cls">Non-metal (Halogen)</span></div>
-            <div class="ro-card"><span class="ro-k">Valence Electrons</span><span class="ro-v" id="ro-val">7 (3s² 3p⁵)</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Element</div><div class="v" id="ro-name">Cl (Z = 17)</div></div>
+            <div class="stat"><div class="k">Position</div><div class="v" id="ro-pos">P3 · G17 · p-block</div></div>
+            <div class="stat"><div class="k">Classification</div><div class="v" id="ro-cls">Halogen (Non-metal)</div></div>
+            <div class="stat"><div class="k">Valence</div><div class="v" id="ro-val">7 (3s² 3p⁵)</div></div>
           </div>
 
-          <div class="callout" style="margin-top:14px" id="ro-cfg" aria-live="polite"></div>
+          <div class="callout wide" id="ro-cfg" aria-live="polite"></div>
 
           <div style="margin-top:14px">
             <p class="muted" style="font-size:14.5px;margin-bottom:4px"><strong>Outer sublevel orbital diagram</strong> (Pauli exclusion &amp; Hund's rule: electrons fill orbitals singly with parallel spin before pairing):</p>
@@ -316,16 +353,18 @@
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      byId("ro-name").textContent = e.n + " (" + e.s + ", Z = " + e.z + ")";
-      byId("ro-pos").textContent = "Period " + e.p + " · Group " + e.g + " · " + e.b + "-block";
+      byId("ro-name").textContent = e.s + " (Z = " + e.z + ")";
+      byId("ro-pos").textContent = "P" + e.p + " · G" + e.g + " · " + e.b + "-block";
       byId("ro-cls").textContent = e.c;
       byId("ro-val").textContent = e.val;
       const exNote = e.ex
         ? "<p style='margin:6px 0 0;color:#6B3FA0'><strong>Aufbau exception:</strong> One electron shifts from 4s to 3d, giving a lower-energy configuration (" + escHtml(e.cond) + ").</p>"
         : "";
+      const howRead = "<strong>" + escHtml(e.n) + " (" + escHtml(e.s) + ", Z = " + e.z + "):</strong> Period " + e.p + " places the outermost electrons in n = " + e.p + "; Group " + e.g + " in the " + e.b + "-block matches <code>" + escHtml(e.cond) + "</code>.";
       byId("ro-cfg").innerHTML =
-        "<strong>Full configuration:</strong> <code>" + escHtml(e.full) + "</code><br>" +
-        "<strong>Condensed configuration:</strong> <code>" + escHtml(e.cond) + "</code>" + exNote;
+        howRead + "<br>" +
+        "<strong>Full configuration:</strong> <code>" + escHtml(e.full) + "</code> &nbsp;|&nbsp; " +
+        "<strong>Condensed:</strong> <code>" + escHtml(e.cond) + "</code>" + exNote;
       renderOrbitals(e.orbs, e.n);
     }
 

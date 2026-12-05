@@ -26,7 +26,7 @@
           <nav class="toc" aria-label="Lesson sections">
             <a href="#step-1">1. The Analytical Toolkit &amp; 6-Step Workflow</a>
             <a href="#step-2">2. Full Combined Worked Examples</a>
-            <a href="#step-3">3. Interactive 4-Technique Unknown Detective</a>
+            <a href="#step-3">3. Interactive IHD Calculator &amp; Unknown Detective</a>
             <a href="#step-4">4. Quick Check</a>
           </nav>
         </div>
@@ -161,18 +161,82 @@
             </ol>
           </div>
         </details>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;Oxygen atoms change the IHD formula, and IHD = 1 always proves a C=C double bond.&rdquo;</p>
+            <p class="m-right"><strong>Examiner Reality:</strong> Oxygen and sulfur atoms are ignored in IHD = (2<em>C</em> + 2 + <em>N</em> &minus; <em>H</em> &minus; <em>X</em>) / 2, while halogens (<em>X</em>) count like H. An IHD of 1 can indicate a <strong>C=O bond, a C=C bond, or a ring</strong>; always inspect IR (Section 20) to tell them apart.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;Matching one strong peak (such as C=O at 1740 cm<sup>&minus;1</sup> or <em>m/z</em> = 43) is enough to name the unknown.&rdquo;</p>
+            <p class="m-right"><strong>Examiner Reality:</strong> Isomers frequently share the same molecular formula, IHD, and IR functional-group bands (for example, ethyl ethanoate vs methyl propanoate). Full marks require cross-checking <strong>every</strong> technique: IR absences (Section 20), MS fragment losses (Section 22), and high-resolution <sup>1</sup>H NMR shifts and splitting (Section 21).</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="block" id="step-3">
       <div class="wrap">
-        <p class="sec-label hl">Step 3 · Interactive 4-Technique Unknown Detective Workbench</p>
-        <h2>Solve Three Unknown IB Organic Molecules</h2>
+        <p class="sec-label hl">Step 3 · Two-Part Interactive Structural Analysis Lab</p>
+        <h2>Part A: IHD &amp; Formula Calculator &middot; Part B: 4-Technique Unknown Detective</h2>
 
         <div class="bench hl-bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Lab · Integrated Spectroscopy</span>
+              <div class="bench-kicker">Interactive Lab · Part A</div>
+              <h3>IHD &amp; Empirical-to-Molecular Formula Calculator</h3>
+            </div>
+            <span class="badge hl">IHD = (2C + 2 + N &minus; H &minus; X) / 2</span>
+          </div>
+
+          <p class="try-prompt">Choose a preset molecule or type atom counts for <strong>C, H, N, O, and halogens (X)</strong> to compute the molar mass, empirical-to-molecular ratio, IHD value, and live exam-trap check.</p>
+
+          <div class="btn-row" id="ihd-presets" role="group" aria-label="IHD calculator presets">
+            <button class="btn hl-btn active" type="button" data-ihd-pre="c4h8o2" aria-pressed="true">Unknown C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> (M<sup>+&bull;</sup> = 88)</button>
+            <button class="btn hl-btn" type="button" data-ihd-pre="c3h9n" aria-pressed="false">Propanamine C<sub>3</sub>H<sub>9</sub>N (N-trap!)</button>
+            <button class="btn hl-btn" type="button" data-ihd-pre="c6h5cl" aria-pressed="false">Chlorobenzene C<sub>6</sub>H<sub>5</sub>Cl (Halogen + Ring!)</button>
+            <button class="btn hl-btn" type="button" data-ihd-pre="c3h6o2" aria-pressed="false">Propanoic acid C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> (O-trap!)</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px">
+            <div class="card" style="padding:12px 14px;gap:6px">
+              <label for="ihd-c" style="font-weight:700;font-size:14.5px;color:var(--ink)">Carbon (<em>C</em>)</label>
+              <input id="ihd-c" type="number" min="0" max="40" step="1" value="4" style="width:100%">
+            </div>
+            <div class="card" style="padding:12px 14px;gap:6px">
+              <label for="ihd-h" style="font-weight:700;font-size:14.5px;color:var(--ink)">Hydrogen (<em>H</em>)</label>
+              <input id="ihd-h" type="number" min="0" max="80" step="1" value="8" style="width:100%">
+            </div>
+            <div class="card" style="padding:12px 14px;gap:6px">
+              <label for="ihd-n" style="font-weight:700;font-size:14.5px;color:var(--ink)">Nitrogen (<em>N</em>)</label>
+              <input id="ihd-n" type="number" min="0" max="20" step="1" value="0" style="width:100%">
+            </div>
+            <div class="card" style="padding:12px 14px;gap:6px">
+              <label for="ihd-o" style="font-weight:700;font-size:14.5px;color:var(--ink)">Oxygen (<em>O</em>)</label>
+              <input id="ihd-o" type="number" min="0" max="20" step="1" value="2" style="width:100%">
+            </div>
+            <div class="card" style="padding:12px 14px;gap:6px">
+              <label for="ihd-x" style="font-weight:700;font-size:14.5px;color:var(--ink)">Halogen <em>X</em> (F/Cl/Br/I)</label>
+              <input id="ihd-x" type="number" min="0" max="20" step="1" value="0" style="width:100%">
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><div class="k">Molecular Formula</div><div class="v" id="ihd-out-form">C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></div></div>
+            <div class="stat"><div class="k">Molar Mass <em>M</em><sub>r</sub></div><div class="v" id="ihd-out-mr">88 g mol<sup>&minus;1</sup></div></div>
+            <div class="stat"><div class="k">IHD Value</div><div class="v" id="ihd-out-val">1</div></div>
+            <div class="stat"><div class="k">Unsaturation Verdict</div><div class="v" id="ihd-out-verd">1 ring or 1 &pi; bond</div></div>
+          </div>
+
+          <div class="callout hl wide" id="ihd-note" aria-live="polite"></div>
+          <div class="callout warn wide" id="ihd-trap" aria-live="polite" style="display:none"></div>
+        </div>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <div class="bench-kicker">Interactive Lab · Part B</div>
               <h3>Four-Technique Evidence Inspector &amp; Candidate Structure Checker</h3>
             </div>
             <span class="badge hl">Sections 20, 21 &amp; 22</span>
@@ -200,7 +264,7 @@
           <div>
             <p class="muted" style="font-size:15px;margin-bottom:10px"><strong>Step 6 &middot; Submit Your Structural Deduction:</strong> Click the isomer that satisfies ALL four evidence tabs without contradiction.</p>
             <div id="det-cands" class="btn-row" role="group" aria-label="Candidate structures"></div>
-            <div id="det-fb" class="callout hl-note" style="margin-top:14px" aria-live="polite">Inspect the four tabs above, then pick a candidate structure to check your reasoning.</div>
+            <div id="det-fb" class="callout hl wide" style="margin-top:14px" aria-live="polite">Inspect the four tabs above, then pick a candidate structure to check your reasoning.</div>
           </div>
         </div>
       </div>
@@ -226,12 +290,164 @@
   <script>
     mountChrome("h7-structural-analysis-hl.html");
 
+    /* ---------------- Part A: Interactive IHD & Empirical-to-Molecular Formula Calculator ---------------- */
+    (function () {
+      const cEl = byId("ihd-c"), hEl = byId("ihd-h"), nEl = byId("ihd-n"), oEl = byId("ihd-o"), xEl = byId("ihd-x");
+      const outForm = byId("ihd-out-form"), outMr = byId("ihd-out-mr"), outVal = byId("ihd-out-val"), outVerd = byId("ihd-out-verd");
+      const noteEl = byId("ihd-note"), trapEl = byId("ihd-trap");
+      const preBtns = Array.prototype.slice.call(document.querySelectorAll("[data-ihd-pre]"));
+
+      const PRESETS = {
+        c4h8o2: { c: 4, h: 8, n: 0, o: 2, x: 0, xSym: "Cl", xMass: 35.5 },
+        c3h9n:  { c: 3, h: 9, n: 1, o: 0, x: 0, xSym: "Cl", xMass: 35.5 },
+        c6h5cl: { c: 6, h: 5, n: 0, o: 0, x: 1, xSym: "Cl", xMass: 35.5 },
+        c3h6o2: { c: 3, h: 6, n: 0, o: 2, x: 0, xSym: "Cl", xMass: 35.5 }
+      };
+
+      function gcd2(a, b) {
+        a = Math.abs(a); b = Math.abs(b);
+        while (b) { const t = a % b; a = b; b = t; }
+        return a;
+      }
+
+      function fmtFormula(c, h, n, o, x, xSym) {
+        let s = "";
+        if (c > 0) s += "C" + (c > 1 ? "<sub>" + c + "</sub>" : "");
+        if (h > 0) s += "H" + (h > 1 ? "<sub>" + h + "</sub>" : "");
+        if (n > 0) s += "N" + (n > 1 ? "<sub>" + n + "</sub>" : "");
+        if (o > 0) s += "O" + (o > 1 ? "<sub>" + o + "</sub>" : "");
+        if (x > 0) s += (xSym || "Cl") + (x > 1 ? "<sub>" + x + "</sub>" : "");
+        return s || "None";
+      }
+
+      function fmtNum(v) {
+        return Number.isInteger(v) ? String(v) : v.toFixed(1);
+      }
+
+      function clearPresets() {
+        preBtns.forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      function renderIHD() {
+        const c = Math.max(0, Math.floor(Number(cEl.value) || 0));
+        const h = Math.max(0, Math.floor(Number(hEl.value) || 0));
+        const n = Math.max(0, Math.floor(Number(nEl.value) || 0));
+        const o = Math.max(0, Math.floor(Number(oEl.value) || 0));
+        const x = Math.max(0, Math.floor(Number(xEl.value) || 0));
+
+        if (c === 0 && h === 0 && n === 0 && o === 0 && x === 0) {
+          outForm.innerHTML = "None";
+          outMr.innerHTML = "0";
+          outVal.textContent = "0";
+          outVerd.textContent = "Enter atoms";
+          noteEl.innerHTML = "<strong>Enter atom counts:</strong> Type positive whole numbers for C, H, N, O, or X to compute IHD.";
+          trapEl.style.display = "none";
+          return;
+        }
+
+        const xSym = "Cl";
+        const molForm = fmtFormula(c, h, n, o, x, xSym);
+        const mr = c * 12 + h * 1 + n * 14 + o * 16 + x * 35.5;
+        const num = 2 * c + 2 + n - h - x;
+        const ihd = num / 2;
+
+        // Empirical formula via GCD
+        const counts = [c, h, n, o, x].filter(function (v) { return v > 0; });
+        const g = counts.reduce(function (acc, v) { return gcd2(acc, v); }, counts[0]);
+        const empForm = fmtFormula(c / g, h / g, n / g, o / g, x / g, xSym);
+        const empMr = mr / g;
+
+        let verdict = "";
+        let allowTxt = "";
+        if (!Number.isInteger(ihd) || ihd < 0) {
+          verdict = "Invalid neutral formula";
+          allowTxt = "A stable neutral organic molecule must have a non-negative integer IHD (check the nitrogen rule: odd N requires odd H + X).";
+        } else if (ihd === 0) {
+          verdict = "Saturated acyclic";
+          allowTxt = "Zero rings and zero &pi; bonds (e.g. alkane, alcohol, ether, halogenoalkane, or acyclic amine).";
+        } else if (ihd === 1) {
+          verdict = "1 ring or 1 π bond";
+          allowTxt = "Allows either <strong>1 double bond</strong> (C=C or C=O) OR <strong>1 ring</strong> (cycloalkane/cyclic ether).";
+        } else if (ihd === 2) {
+          verdict = "2 rings / π bonds";
+          allowTxt = "Allows <strong>1 triple bond</strong> (C&equiv;C or C&equiv;N), <strong>2 double bonds</strong>, <strong>1 ring + 1 double bond</strong>, or <strong>2 rings</strong>.";
+        } else if (ihd === 3) {
+          verdict = "3 rings / π bonds";
+          allowTxt = "Allows combinations totalling 3 rings + &pi; bonds (for example, 1 ring + 2 double bonds, or 1 triple bond + 1 double bond).";
+        } else {
+          verdict = "High unsaturation (" + ihd + ")";
+          allowTxt = "An IHD of " + ihd + " (&ge; 4) strongly suggests a <strong>benzene ring</strong> (1 ring + 3 &pi; bonds = 4 IHD)" + (ihd > 4 ? ", plus " + (ihd - 4) + " additional ring(s) or &pi; bond(s)." : ".");
+        }
+
+        outForm.innerHTML = molForm;
+        outMr.innerHTML = fmtNum(mr) + (x > 0 ? " (as Cl)" : "") + " g mol<sup>&minus;1</sup>";
+        outVal.textContent = fmtNum(ihd);
+        outVerd.textContent = verdict;
+
+        const empLine = g > 1
+          ? "<br><strong>Empirical &rarr; Molecular Formula:</strong> Empirical formula is <strong>" + empForm + "</strong> (<em>M</em> = " + fmtNum(empMr) + "). Dividing M<sup>+&bull;</sup> (" + fmtNum(mr) + ") by " + fmtNum(empMr) + " gives multiplier <strong>" + g + "</strong> &rarr; molecular formula <strong>" + molForm + "</strong>."
+          : "<br><strong>Empirical &rarr; Molecular Formula:</strong> Simplest ratio is already <strong>" + empForm + "</strong> (multiplier = 1, so empirical = molecular formula).";
+
+        noteEl.innerHTML =
+          "<strong>Step-by-Step IHD Substitution:</strong> <span class=\"mono\">IHD = (2<em>C</em> + 2 + <em>N</em> &minus; <em>H</em> &minus; <em>X</em>) / 2 = (2(" + c + ") + 2 + " + n + " &minus; " + h + " &minus; " + x + ") / 2 = " + num + " / 2 = <strong>" + fmtNum(ihd) + "</strong></span>. " +
+          allowTxt + empLine;
+
+        // Live "Without Correcting" Exam Trap Box
+        const trapParts = [];
+        if (o > 0) {
+          const wrongO = (2 * c + 2 + n - h - x - o) / 2;
+          trapParts.push("<strong>Oxygen trap (<em>O</em> = " + o + "):</strong> Oxygen is <em>ignored</em> in the IHD formula. If you mistakenly subtract <em>O</em>, you get a wrong IHD of <strong>" + fmtNum(wrongO) + "</strong> instead of <strong>" + fmtNum(ihd) + "</strong>.");
+        }
+        if (n > 0) {
+          const wrongN = (2 * c + 2 - n - h - x) / 2;
+          trapParts.push("<strong>Nitrogen trap (<em>N</em> = " + n + "):</strong> Nitrogen is <em>added</em> (+<em>N</em>) because each trivalent N brings one extra H capacity. If you mistakenly subtract <em>N</em>, you get a wrong IHD of <strong>" + fmtNum(wrongN) + "</strong> instead of <strong>" + fmtNum(ihd) + "</strong>.");
+        }
+        if (x > 0) {
+          const wrongX = (2 * c + 2 + n - h) / 2;
+          trapParts.push("<strong>Halogen trap (<em>X</em> = " + x + "):</strong> Halogens (F, Cl, Br, I) are monovalent and count like hydrogen (&minus;<em>X</em>). If you ignore <em>X</em>, you get a wrong IHD of <strong>" + fmtNum(wrongX) + "</strong> instead of <strong>" + fmtNum(ihd) + "</strong>.");
+        }
+
+        if (trapParts.length) {
+          trapEl.style.display = "block";
+          trapEl.innerHTML = "<strong>Without Correcting (Common Exam Trap):</strong><ul class=\"clean\"><li>" + trapParts.join("</li><li>") + "</li></ul>";
+        } else {
+          trapEl.style.display = "none";
+        }
+      }
+
+      preBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          const p = PRESETS[b.dataset.ihdPre];
+          if (!p) return;
+          cEl.value = p.c; hEl.value = p.h; nEl.value = p.n; oEl.value = p.o; xEl.value = p.x;
+          preBtns.forEach(function (x) {
+            x.classList.toggle("active", x === b);
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          renderIHD();
+        });
+      });
+
+      [cEl, hEl, nEl, oEl, xEl].forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          clearPresets();
+          renderIHD();
+        });
+      });
+
+      renderIHD();
+    })();
+
     const UNKNOWNS = {
       A: {
         label: "Unknown A",
-        emp: "C₂H₄O (empirical mass = 44)",
+        emp: "C₂H₄O (M = 44)",
         mr: 88,
         formula: "C₄H₈O₂",
+        ihdVal: "IHD = 1",
         ihdCalc: "(2×4 + 2 − 8) / 2 = 1",
         ihdNote: "IHD = 1 means the molecule contains one double bond (such as C=O) or one ring.",
         ms: [
@@ -267,9 +483,10 @@
       },
       B: {
         label: "Unknown B",
-        emp: "C₃H₆O₂ (empirical mass = 74)",
+        emp: "C₃H₆O₂ (M = 74)",
         mr: 74,
         formula: "C₃H₆O₂",
+        ihdVal: "IHD = 1",
         ihdCalc: "(2×3 + 2 − 6) / 2 = 1",
         ihdNote: "IHD = 1 indicates one double bond (C=O or C=C) or one ring.",
         ms: [
@@ -304,9 +521,10 @@
       },
       C: {
         label: "Unknown C",
-        emp: "C₃H₈O (empirical mass = 60)",
+        emp: "C₃H₈O (M = 60)",
         mr: 60,
         formula: "C₃H₈O",
+        ihdVal: "IHD = 0",
         ihdCalc: "(2×3 + 2 − 8) / 2 = 0",
         ihdNote: "IHD = 0 means the molecule is completely saturated and acyclic (either an alcohol or an ether).",
         ms: [
@@ -379,7 +597,7 @@
         }
       });
       out += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3A5F">m / z</text>';
-      out += '</svg><p style="margin-top:10px;font-size:15.5px"><strong>MS Clue:</strong> ' + escHtml(u.msNote) + '</p>';
+      out += '</svg><div class="callout hl wide" aria-live="polite" style="margin-top:14px"><strong>MS Clue (Section 22):</strong> ' + escHtml(u.msNote) + '</div>';
       return out;
     }
 
@@ -426,7 +644,7 @@
         out += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#643899">' + escHtml(p.tag) + '</text>';
       });
       out += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3A5F">Wavenumber / cm⁻¹</text>';
-      out += '</svg><p style="margin-top:10px;font-size:15.5px"><strong>IR Clue:</strong> ' + escHtml(u.irNote) + '</p>';
+      out += '</svg><div class="callout hl wide" aria-live="polite" style="margin-top:14px"><strong>IR Clue (Section 20):</strong> ' + escHtml(u.irNote) + '</div>';
       return out;
     }
 
@@ -461,7 +679,7 @@
         out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY - maxH - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#643899">' + escHtml(p.tag) + '</text>';
       });
       out += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3A5F">Chemical shift, δ / ppm</text>';
-      out += '</svg><p style="margin-top:10px;font-size:15.5px"><strong>¹H NMR Clue:</strong> ' + escHtml(u.nmrNote) + '</p>';
+      out += '</svg><div class="callout hl wide" aria-live="polite" style="margin-top:14px"><strong>¹H NMR Clue (Section 21):</strong> ' + escHtml(u.nmrNote) + '</div>';
       return out;
     }
 
@@ -470,13 +688,13 @@
       const stage = byId("det-stage");
       if (curTab === "ihd") {
         stage.innerHTML =
-          '<div class="ro-grid">' +
-            '<div class="ro-card"><span class="ro-k">Empirical Formula</span><span class="ro-v">' + escHtml(u.emp) + '</span></div>' +
-            '<div class="ro-card"><span class="ro-k">MS Molecular Ion (M⁺•)</span><span class="ro-v">m/z = ' + u.mr + '</span></div>' +
-            '<div class="ro-card"><span class="ro-k">Molecular Formula</span><span class="ro-v">' + escHtml(u.formula) + '</span></div>' +
-            '<div class="ro-card"><span class="ro-k">IHD Calculation</span><span class="ro-v">' + escHtml(u.ihdCalc) + '</span></div>' +
+          '<div class="stat-row">' +
+            '<div class="stat"><div class="k">Empirical Formula</div><div class="v">' + escHtml(u.emp) + '</div></div>' +
+            '<div class="stat"><div class="k">Molecular Ion M⁺•</div><div class="v">m/z = ' + u.mr + '</div></div>' +
+            '<div class="stat"><div class="k">Molecular Formula</div><div class="v">' + escHtml(u.formula) + '</div></div>' +
+            '<div class="stat"><div class="k">IHD Value</div><div class="v">' + escHtml(u.ihdVal) + '</div></div>' +
           '</div>' +
-          '<p style="margin-top:14px;font-size:15.5px"><strong>Deduction:</strong> ' + escHtml(u.ihdNote) + ' Now inspect the <strong>MS</strong>, <strong>IR</strong>, and <strong>¹H NMR</strong> tabs to narrow down the exact isomer.</p>';
+          '<div class="callout hl wide" aria-live="polite" style="margin-top:14px"><strong>Formula &amp; IHD Deduction:</strong> IHD = ' + escHtml(u.ihdCalc) + '. ' + escHtml(u.ihdNote) + ' Now inspect the <strong>MS</strong>, <strong>IR</strong>, and <strong>¹H NMR</strong> tabs to narrow down the exact isomer.</div>';
       } else if (curTab === "ms") {
         stage.innerHTML = renderMS(u);
       } else if (curTab === "ir") {
@@ -497,7 +715,7 @@
             x.setAttribute("aria-pressed", x === b ? "true" : "false");
           });
           const fb = byId("det-fb");
-          fb.className = "callout " + (c.ok ? "good" : "trap");
+          fb.className = "callout " + (c.ok ? "good wide" : "trap wide");
           fb.innerHTML = "<strong>" + (c.ok ? "Confirmed: " : "Contradiction Found: ") + "</strong>" + escHtml(c.fb);
         });
         cands.appendChild(b);
@@ -512,7 +730,7 @@
           x.setAttribute("aria-pressed", x === b ? "true" : "false");
         });
         const fb = byId("det-fb");
-        fb.className = "callout hl-note";
+        fb.className = "callout hl wide";
         fb.textContent = "Inspect the four tabs above for " + UNKNOWNS[curUnk].label + ", then pick a candidate structure to check your reasoning.";
         renderDetective();
       });
@@ -579,26 +797,26 @@
         e: "In the 2025 IB Chemistry Data Booklet: Section 20 = Infrared data, Section 21 = <sup>1</sup>H NMR data, and Section 22 = Mass spectral fragments."
       },
       {
-        q: "Compound X (C<sub>4</sub>H<sub>8</sub>O, M<sup>+&bull;</sup> = 72) shows MS peaks at <em>m/z</em> = 43 and 29, an IR spike at 1715 cm<sup>&minus;1</sup>, and a <sup>1</sup>H NMR spectrum with a quartet (2H), a singlet (3H), and a triplet (3H). What is X?",
+        q: "Unknown compound Z (C<sub>5</sub>H<sub>10</sub>O, M<sup>+&bull;</sup> = 86) shows MS peaks at <em>m/z</em> = 57 and 29, a strong sharp IR spike at 1715 cm<sup>&minus;1</sup>, and only two <sup>1</sup>H NMR signals: a quartet (4H) and a triplet (6H). What is Z?",
         o: [
-          "Butanal",
-          "2-Methylpropanal",
-          "Butan-2-ol",
-          "Butanone"
+          "Pentan-2-one",
+          "Pentanal",
+          "Pentan-3-ol",
+          "Pentan-3-one"
         ],
         a: 3,
-        e: "Butanone (CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub>) has a C=O group (1715 cm<sup>&minus;1</sup>), splits into CH<sub>3</sub>CO<sup>+</sup> (43) and C<sub>2</sub>H<sub>5</sub><sup>+</sup> (29), and produces a 3H singlet + ethyl quartet/triplet with no aldehyde signal at 9.3&ndash;10.5 ppm."
+        e: "Pentan-3-one (CH<sub>3</sub>CH<sub>2</sub>COCH<sub>2</sub>CH<sub>3</sub>) is symmetrical, so its two identical ethyl groups produce only two <sup>1</sup>H NMR signals (4H quartet + 6H triplet), a ketone C=O spike at 1715 cm<sup>&minus;1</sup>, and MS cleavage into C<sub>2</sub>H<sub>5</sub>CO<sup>+</sup> (<em>m/z</em> = 57) and C<sub>2</sub>H<sub>5</sub><sup>+</sup> (<em>m/z</em> = 29)."
       },
       {
-        q: "An unknown compound has empirical formula C<sub>2</sub>H<sub>4</sub>O and a molecular ion peak at <em>m/z</em> = 88. What is its molecular formula?",
+        q: "An unknown compound has empirical formula C<sub>3</sub>H<sub>6</sub>O and a molecular ion peak at <em>m/z</em> = 116. What is its molecular formula?",
         o: [
-          "C<sub>2</sub>H<sub>4</sub>O",
-          "C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>",
+          "C<sub>3</sub>H<sub>6</sub>O",
           "C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>",
-          "C<sub>6</sub>H<sub>12</sub>O<sub>3</sub>"
+          "C<sub>6</sub>H<sub>12</sub>O<sub>2</sub>",
+          "C<sub>9</sub>H<sub>18</sub>O<sub>3</sub>"
         ],
         a: 2,
-        e: "Empirical mass of C<sub>2</sub>H<sub>4</sub>O = (2 &times; 12) + 4 + 16 = 44. Dividing 88 by 44 gives 2, so the molecular formula is C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>."
+        e: "Empirical mass of C<sub>3</sub>H<sub>6</sub>O = (3 &times; 12) + 6 + 16 = 58. Dividing 116 by 58 gives 2, so the molecular formula is C<sub>6</sub>H<sub>12</sub>O<sub>2</sub>."
       },
       {
         q: "How can IR spectroscopy alone quickly distinguish propanoic acid (CH<sub>3</sub>CH<sub>2</sub>COOH) from methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>), both C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>?",

@@ -117,6 +117,48 @@
             <p class="muted" style="margin-top:8px"><strong>Order:</strong> N&minus;O &lt; O&minus;F &lt; C=O &lt; C&minus;F.</p>
           </div>
         </div>
+
+        <div class="bench" id="den-bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Pauling &Delta;EN &amp; Electron-Cloud Shift Lab &middot; Booklet &sect;9</span>
+              <h3>Pick any two atoms to compute &Delta;EN and watch the electron cloud polarise live</h3>
+            </div>
+          </div>
+          <div class="grid-2 no-print" style="margin-top:12px">
+            <div>
+              <label for="en-a" style="font-weight:700;display:block;margin-bottom:4px">Atom A (Booklet &sect;9 &chi;)</label>
+              <select id="en-a" style="width:100%">
+                <option value="2.2" selected>H (2.2)</option>
+                <option value="2.6">C (2.6)</option>
+                <option value="3.0">N (3.0)</option>
+                <option value="3.4">O (3.4)</option>
+                <option value="4.0">F (4.0)</option>
+                <option value="3.2">Cl (3.2)</option>
+                <option value="2.0">B (2.0)</option>
+                <option value="0.9">Na (0.9)</option>
+              </select>
+            </div>
+            <div>
+              <label for="en-b" style="font-weight:700;display:block;margin-bottom:4px">Atom B (Booklet &sect;9 &chi;)</label>
+              <select id="en-b" style="width:100%">
+                <option value="2.2">H (2.2)</option>
+                <option value="2.6">C (2.6)</option>
+                <option value="3.0">N (3.0)</option>
+                <option value="3.4">O (3.4)</option>
+                <option value="4.0">F (4.0)</option>
+                <option value="3.2" selected>Cl (3.2)</option>
+                <option value="2.0">B (2.0)</option>
+                <option value="0.9">Na (0.9)</option>
+              </select>
+            </div>
+          </div>
+          <div class="svg-stage" style="margin-top:14px">
+            <canvas id="den-canvas" width="680" height="145" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto" role="img" aria-label="Dynamic electron cloud shift between Atom A and Atom B"></canvas>
+          </div>
+          <div class="stat-row" id="den-stats"></div>
+          <div class="callout wide" id="den-explain" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -127,15 +169,20 @@
         <p>A molecule can contain <strong>strongly polar covalent bonds</strong> and still be <strong>nonpolar overall</strong> if its 3D geometry is symmetrical so the individual bond dipole vectors cancel out to zero.</p>
 
         <div class="bench" id="pol-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Dipole Vector Lab &middot; Structure 2.2.5 &ndash; 2.2.6</span>
+              <h3>Combine bond &Delta;EN with 3D symmetry to test for a net molecular dipole</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Select a molecule below</strong> to inspect its &Delta;EN bond dipoles (red arrows) and see whether symmetry cancels them or leaves a net molecular dipole (purple arrow).</div>
           <div class="btn-row" id="pol-btns" role="group" aria-label="Select molecule to test polarity"></div>
 
-          <div class="grid-2" style="margin-top:18px;align-items:center">
-            <div class="svg-stage">
-              <svg id="pol-svg" viewBox="0 0 420 250" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Bond dipoles and net molecular polarity diagram"></svg>
-            </div>
-            <div class="readout" id="pol-readout" aria-live="polite"></div>
+          <div class="svg-stage" style="margin-top:16px">
+            <svg id="pol-svg" viewBox="0 0 420 250" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Bond dipoles and net molecular polarity diagram"></svg>
           </div>
+          <div class="stat-row" id="pol-stats"></div>
+          <div class="callout wide" id="pol-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -144,6 +191,11 @@
       <div class="wrap">
         <p class="sec-label sl">Step 3 &middot; Structure 2.2.6</p>
         <h2>Symmetry Rules: When Do Bond Dipoles Cancel?</h2>
+        <div class="steps" style="margin:12px 0 18px">
+          <div class="step"><div class="sn">1</div><div><h4>Check individual bond polarity (&sect;9 &Delta;EN)</h4><p>Calculate |&chi;<sub>A</sub> &minus; &chi;<sub>B</sub>| for each bond and draw bond dipole vectors pointing towards the more electronegative atom (&delta;<sup>&minus;</sup>).</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Deduce the 3D VSEPR molecular geometry</h4><p>Count bonding and lone-pair domains around the central atom so you know the true 3D angles (never judge polarity from a flat 2D Lewis sketch).</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Test whether bond dipoles cancel symmetrically</h4><p>If identical outer atoms surround a symmetrical centre with no asymmetrical lone pairs, dipole vectors sum to zero (nonpolar); otherwise a net dipole remains (polar).</p></div></div>
+        </div>
         <div class="grid-2">
           <div class="card">
             <h3>When Bond Dipoles Cancel (Nonpolar)</h3>
@@ -195,6 +247,89 @@
   <script src="common.js"></script>
   <script>
     mountChrome("s3-bond-and-molecular-polarity.html");
+
+    /* Live Pauling ΔEN & Electron-Cloud Shift Canvas */
+    const enA = byId("en-a"), enB = byId("en-b");
+    const denCanvas = byId("den-canvas"), denCtx = denCanvas.getContext("2d");
+    const denStats = byId("den-stats"), denExplain = byId("den-explain");
+
+    function renderDEN() {
+      const valA = Number(enA.value), valB = Number(enB.value);
+      const symA = enA.options[enA.selectedIndex].text.split(" ")[0];
+      const symB = enB.options[enB.selectedIndex].text.split(" ")[0];
+      const dEN = Math.abs(valA - valB);
+      const pctIonic = Math.round((1 - Math.exp(-0.25 * dEN * dEN)) * 100);
+      const shift = Math.max(-1, Math.min(1, (valB - valA) / 2.2)); // -1 toward A, +1 toward B
+
+      const W = 680, H = 145;
+      denCtx.clearRect(0, 0, W, H);
+      denCtx.fillStyle = "#ffffff";
+      denCtx.fillRect(0, 0, W, H);
+
+      // Electron cloud (polarised pear shape via Bezier)
+      const cxA = 230, cxB = 450, cy = 74;
+      const rLeft = 56 - shift * 22;
+      const rRight = 56 + shift * 22;
+      const grad = denCtx.createLinearGradient(cxA - 70, 0, cxB + 70, 0);
+      if (dEN < 0.05) {
+        grad.addColorStop(0, "rgba(21,115,71,0.18)"); grad.addColorStop(1, "rgba(21,115,71,0.18)");
+      } else if (shift > 0) {
+        grad.addColorStop(0, "rgba(31,90,150,0.14)"); grad.addColorStop(1, "rgba(180,35,24,0.32)");
+      } else {
+        grad.addColorStop(0, "rgba(180,35,24,0.32)"); grad.addColorStop(1, "rgba(31,90,150,0.14)");
+      }
+      denCtx.fillStyle = grad;
+      denCtx.strokeStyle = dEN < 0.05 ? "#157347" : (dEN >= 1.8 ? "#b57600" : "#b42318");
+      denCtx.lineWidth = 2.2;
+      denCtx.beginPath();
+      denCtx.moveTo(cxA - rLeft, cy);
+      denCtx.bezierCurveTo(cxA - rLeft, cy - rLeft * 0.9, cxB + rRight, cy - rRight * 0.9, cxB + rRight, cy);
+      denCtx.bezierCurveTo(cxB + rRight, cy + rRight * 0.9, cxA - rLeft, cy + rLeft * 0.9, cxA - rLeft, cy);
+      denCtx.closePath();
+      denCtx.fill(); denCtx.stroke();
+
+      // Nuclei
+      [[cxA, symA, valA], [cxB, symB, valB]].forEach(function (pt) {
+        denCtx.fillStyle = "#ffffff"; denCtx.strokeStyle = "#1b2430"; denCtx.lineWidth = 2;
+        denCtx.beginPath(); denCtx.arc(pt[0], cy, 20, 0, Math.PI * 2); denCtx.fill(); denCtx.stroke();
+        denCtx.fillStyle = "#1b2430"; denCtx.font = "700 15px -apple-system, sans-serif"; denCtx.textAlign = "center";
+        denCtx.fillText(pt[1], pt[0], cy + 5);
+      });
+
+      // Partial charges & dipole arrow
+      if (dEN >= 0.05) {
+        const negX = shift > 0 ? cxB : cxA;
+        const posX = shift > 0 ? cxA : cxB;
+        denCtx.font = "700 13px -apple-system, sans-serif";
+        denCtx.fillStyle = "#1f5a96"; denCtx.fillText("δ+", posX, 24);
+        denCtx.fillStyle = "#b42318"; denCtx.fillText("δ−", negX, 24);
+      }
+
+      const bClass = dEN === 0 ? "Pure Nonpolar" : (dEN < 0.5 ? "Effectively Nonpolar" : (dEN < 1.8 ? "Polar Covalent" : "Predominantly Ionic"));
+      denStats.innerHTML =
+        '<div class="stat"><div class="k">Difference (&Delta;EN)</div><div class="v">' + dEN.toFixed(1) + '</div></div>' +
+        '<div class="stat"><div class="k">Pauling % Ionic Character</div><div class="v">' + pctIonic + '%</div></div>' +
+        '<div class="stat"><div class="k">Bond Classification</div><div class="v" style="color:' + (dEN === 0 ? 'var(--good)' : (dEN >= 1.8 ? 'var(--amber)' : 'var(--blue)')) + '">' + bClass + '</div></div>';
+
+      let cls = "callout wide", txt = "";
+      if (dEN === 0) {
+        cls = "callout good wide";
+        txt = "<strong>" + symA + "&minus;" + symB + " (&Delta;EN = 0.0):</strong> Identical electronegativities pull the shared electron pair equally, leaving a completely symmetrical electron cloud with no bond dipole.";
+      } else if (dEN < 1.8) {
+        cls = "callout wide";
+        const winner = valB > valA ? symB : symA;
+        const loser = valB > valA ? symA : symB;
+        txt = "<strong>" + symA + "&minus;" + symB + " (&Delta;EN = " + dEN.toFixed(1) + "):</strong> " + winner + " (&chi; = " + Math.max(valA, valB).toFixed(1) + ") attracts the shared pair more strongly than " + loser + " (&chi; = " + Math.min(valA, valB).toFixed(1) + "), shifting electron density towards " + winner + " (&delta;<sup>&minus;</sup>) and leaving " + loser + " partially positive (&delta;<sup>+</sup>).";
+      } else {
+        cls = "callout warn wide";
+        txt = "<strong>" + symA + "&minus;" + symB + " (&Delta;EN = " + dEN.toFixed(1) + " &ge; 1.8):</strong> Large electronegativity gap gives high ionic character (" + pctIonic + "%). Remember &Delta;EN = 1.8 is a guideline, not a sharp wall: HF (1.8) and BF<sub>3</sub> (2.0) are covalent molecules, whereas NaCl (2.3) is an ionic lattice.";
+      }
+      denExplain.className = cls;
+      denExplain.innerHTML = '<div class="callout-title">Pauling Electronegativity &amp; Cloud Polarisation</div><p>' + txt + '</p>';
+    }
+    enA.addEventListener("change", renderDEN);
+    enB.addEventListener("change", renderDEN);
+    renderDEN();
 
     const POL_DATA = [
       {
@@ -321,19 +456,19 @@
 
     const pBtns = byId("pol-btns");
     const pSvg = byId("pol-svg");
-    const pRead = byId("pol-readout");
+    const pStats = byId("pol-stats");
+    const pExplain = byId("pol-explain");
 
     function renderPol(idx) {
       const m = POL_DATA[idx];
       Array.prototype.forEach.call(pBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
       pSvg.innerHTML = m.svg;
-      pRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Bond polarity (&Delta;EN)</span><strong>' + m.den + '</strong></div>' +
-          '<div class="kv"><span>Molecular geometry</span><strong>' + m.geom + '</strong></div>' +
-          '<div class="kv"><span>Overall polarity</span><strong>' + m.verdict + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + m.why + '</p>';
+      pStats.innerHTML =
+        '<div class="stat"><div class="k">3D Geometry</div><div class="v">' + m.geom + '</div></div>' +
+        '<div class="stat"><div class="k">Overall Polarity</div><div class="v" style="color:' + (m.isPolar ? 'var(--purple)' : 'var(--good)') + '">' + m.verdict + '</div></div>';
+      pExplain.innerHTML =
+        '<div class="callout-title">' + m.btn + ' &middot; Dipole Vector Analysis</div>' +
+        '<p><strong>Bond polarity:</strong> ' + m.den + '. ' + m.why + '</p>';
     }
 
     POL_DATA.forEach(function (m, idx) {

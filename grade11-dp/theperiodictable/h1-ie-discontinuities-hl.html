@@ -99,6 +99,36 @@
             </tbody>
           </table>
         </div>
+
+        <h3 style="margin-top:26px">3-Step Paper 2 Protocol: Explaining Any IE<sub>1</sub> Discontinuity</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div><h4>Write the outer sublevel configuration of both atoms</h4><p>Always state the exact sublevel and occupancy (e.g. Be <code>2s<sup>2</sup></code> vs B <code>2s<sup>2</sup> 2p<sup>1</sup></code>, or N <code>2p<sup>3</sup></code> vs O <code>2p<sup>4</sup></code>).</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div><h4>Identify which exact electron is removed</h4><p>For Group 2 &rarr; 13: removed from a <strong>higher-energy p sublevel</strong> shielded by the filled s<sup>2</sup> sublevel. For Group 15 &rarr; 16: removed from a <strong>doubly occupied p orbital</strong> experiencing spin-pair repulsion.</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div><h4>Conclude directly in terms of energy required</h4><p>State that this electron sits at a <strong>higher energy</strong>, so <strong>less energy is required to remove it</strong> despite the +1 increase in nuclear charge.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Nitrogen has a higher IE<sub>1</sub> than oxygen because half-filled 2p<sup>3</sup> has special stability."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> The 2025 IB Chemistry Guide explicitly directs answers to focus on the <strong>energy of the electron removed</strong> (spin-pair repulsion in O's doubly occupied 2p orbital), not "special stability".</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"The P &rarr; S dip should be larger than N &rarr; O because sulfur has more electrons."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> P &rarr; S drops by only 12 kJ mol<sup>&minus;1</sup> (vs 88 kJ mol<sup>&minus;1</sup> for N &rarr; O) because 3p orbitals are <strong>larger and more diffuse</strong> than 2p, reducing spin-pair repulsion.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -108,10 +138,13 @@
         <h2>Period 2 &amp; Period 3 IE<sub>1</sub> Discontinuity &amp; Orbital Inspector</h2>
         <p>Toggle between <strong>Period 2 (Li&ndash;Ne)</strong> and <strong>Period 3 (Na&ndash;Ar)</strong>, then click any element point on the graph or use the jump buttons to inspect the exact orbital from which the first electron is removed (highlighted in red).</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>Interactive IE<sub>1</sub> Graph &amp; Orbital Box Inspector</h3>
-            <span class="badge hl">Data Booklet Section 9</span>
+            <div>
+              <span class="bench-kicker">Interactive IE<sub>1</sub> Discontinuity &amp; Orbital Inspector · Data Booklet §9</span>
+              <h3>Toggle Period 2 or Period 3 and click any element to inspect the exact electron removed</h3>
+            </div>
+            <span class="badge hl">HL · S3.1.7</span>
           </div>
 
           <div class="ctrl-row" style="margin-bottom:12px">
@@ -129,10 +162,11 @@
             <svg id="ie-svg" viewBox="0 0 860 310" role="group" aria-label="First ionisation energy across the period with clickable element nodes" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px">
-            <div class="ro-card"><span class="ro-k">Selected Element</span><span class="ro-v" id="ie-el">Boron (B · Group 13)</span></div>
-            <div class="ro-card"><span class="ro-k">IE<sub>1</sub> (Data Booklet §9)</span><span class="ro-v" id="ie-val">801 kJ mol⁻¹</span></div>
-            <div class="ro-card"><span class="ro-k">Electron Removed From</span><span class="ro-v" id="ie-src">2p¹ (higher-energy p sublevel)</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Element</div><div class="v" id="ie-el">Boron (B)</div></div>
+            <div class="stat"><div class="k">Group</div><div class="v" id="ie-grp">Group 13</div></div>
+            <div class="stat"><div class="k">IE<sub>1</sub> (§9)</div><div class="v" id="ie-val">801 kJ mol⁻¹</div></div>
+            <div class="stat"><div class="k">Removed From</div><div class="v" id="ie-src">2p¹ orbital</div></div>
           </div>
 
           <div style="margin-top:12px">
@@ -140,7 +174,7 @@
             <div class="orb-row" id="ie-orbs" role="img" aria-label="Valence orbital box diagram"></div>
           </div>
 
-          <div id="ie-note" class="callout hl-note" style="margin-top:14px" aria-live="polite"></div>
+          <div id="ie-note" class="callout wide hl" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -252,10 +286,13 @@
       }
 
       const chosen = list[curIdx];
-      byId("ie-el").textContent = chosen.n + " (" + chosen.s + " · Group " + chosen.g + ")";
+      byId("ie-el").textContent = chosen.n + " (" + chosen.s + ")";
+      byId("ie-grp").textContent = "Group " + chosen.g;
       byId("ie-val").textContent = chosen.ie + " kJ mol⁻¹";
-      byId("ie-src").textContent = chosen.src;
-      byId("ie-note").innerHTML = chosen.note;
+      byId("ie-src").textContent = chosen.src.split(" (")[0];
+      const ieNote = byId("ie-note");
+      ieNote.className = chosen.dip ? "callout wide trap" : "callout wide hl";
+      ieNote.innerHTML = "<strong>" + escHtml(chosen.n) + " (" + escHtml(chosen.src) + "):</strong> " + chosen.note;
 
       const host = byId("ie-orbs");
       host.innerHTML = "";

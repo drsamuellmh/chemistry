@@ -178,6 +178,31 @@
             <p class="muted" style="margin-bottom:0">Check: 79.0 + 10.0 + 11.0 = 100.0%. Both methods give the exact same <i>A</i><sub>r</sub> = 24.32.</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">3-Step HL Mass Spectrum <i>A</i><sub>r</sub> Protocol</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Read the x-axis peaks and isolate the +1 isotope cluster</h4>
+              <p>Each main +1 peak gives an isotopic mass (<span class="mono"><i>m/z</i></span> with <span class="mono"><i>z</i> = 1</span>). Ignore any small half-mass 2+ peaks (e.g. <i>m/z</i> = 12 for <sup>24</sup>Mg<sup>2+</sup>) and separate atomic X<sup>+</sup> peaks from diatomic X<sub>2</sub><sup>+</sup> molecular peaks.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Sum all y-axis heights first (never assume 100)</h4>
+              <p>If the y-axis is <strong>% abundance</strong>, heights sum to 100. If it is <strong>relative intensity</strong> (base peak = 100), the total exceeds 100 and you must divide by <span class="mono">&Sigma;(all heights)</span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Compute <span class="mono">&Sigma;(<i>m/z</i> &times; height) / &Sigma;heights</span> and sanity-check</h4>
+              <p>Verify that your final <i>A</i><sub>r</sub> sits strictly between the lowest and highest isotope peak, pulled closest to the tallest peak, and match it to Data Booklet &sect;7 if asked to identify the element.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -212,10 +237,24 @@
             <svg id="ms-svg" viewBox="0 0 740 260" style="width:100%;min-width:580px;display:block" role="group" aria-label="Interactive mass spectrum explorer"></svg>
           </div>
 
-          <div class="grid-2" style="margin-top:14px">
-            <div class="callout purple" id="ms-peak-info" aria-live="polite" style="margin:0"></div>
-            <div class="eq-block" id="ms-ar-calc" aria-live="polite" style="margin:0"></div>
+          <div class="card" style="margin-top:14px;padding:14px;background:#f7f9fc">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <strong style="font-size:15px">Live Ion Beam Deflection Visualiser (Radius &prop; &radic;(<i>m/z</i>) &middot; Context Only)</strong>
+              <button class="btn hl-btn" type="button" id="ms-anim-btn" aria-pressed="true" style="padding:4px 11px;font-size:13.5px">Pause beam</button>
+            </div>
+            <canvas id="ms-canvas" width="700" height="150" style="width:100%;max-width:700px;height:auto;display:block;margin:0 auto;border-radius:8px;background:#fff;border:1px solid #d5dae1" aria-label="Animated ion beam showing lighter or doubly charged ions deflecting more sharply than heavier ions before hitting the detector"></canvas>
+            <p class="muted" style="font-size:13.5px;margin:8px 0 0">Lower <i>m/z</i> ions (lighter or 2+ charged) deflect <strong>more sharply</strong>; higher <i>m/z</i> ions deflect <strong>less</strong>. Operational spectrometer mechanics are not assessed in 2025 IB exams; this visual connects <i>m/z</i> to peak position.</p>
           </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Selected Peak (m/z)</div><div class="v" id="st-ms-mz" style="color:var(--purple)">10</div></div>
+            <div class="stat"><div class="k">Ion Species</div><div class="v" id="st-ms-ion"><sup>10</sup>B<sup>+</sup></div></div>
+            <div class="stat"><div class="k">Peak Height</div><div class="v" id="st-ms-h">19.9%</div></div>
+            <div class="stat"><div class="k">Particles (p⁺ / n⁰ / e⁻)</div><div class="v" id="st-ms-pne">5p⁺, 5n⁰, 4e⁻</div></div>
+          </div>
+
+          <div class="callout wide purple" id="ms-peak-info" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide amber" id="ms-trap-info" aria-live="polite" style="margin-top:12px"></div>
         </div>
       </div>
     </section>
@@ -252,8 +291,22 @@
           </div>
         </div>
 
-        <div class="callout teal" style="margin-top:20px">
+        <div class="callout wide teal" style="margin-top:20px">
           <strong>Bridge to Structure 3.2 (Organic Mass Spectrometry):</strong> The IB Chemistry Guide asks: <em>"How does the fragmentation pattern of a compound in the mass spectrometer help in the determination of its structure?"</em> In S3.2, you will apply the exact same <i>m/z</i> axis to whole organic molecules: the highest major peak (molecular ion, M<sup>+</sup>) gives the relative molecular mass <i>M</i><sub>r</sub>, while smaller peaks show specific fragments lost (e.g. &minus;15 for CH<sub>3</sub>, &minus;17 for OH, &minus;29 for C<sub>2</sub>H<sub>5</sub> or CHO, listed in Data Booklet &sect;22).
+        </div>
+
+        <h3 style="margin-top:28px">HL Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:14px">
+          <div class="myth">
+            <span class="badge trap">Myth 1</span>
+            <p><strong>&ldquo;Always divide the weighted peak sum by 100.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Only divide by 100 when the y-axis is <strong>% abundance</strong> summing to 100. Base-peak-100 <strong>relative intensity</strong> spectra sum to more than 100; dividing by 100 yields an impossible <i>A</i><sub>r</sub> larger than the heaviest isotope.</p>
+          </div>
+          <div class="myth">
+            <span class="badge trap">Myth 2</span>
+            <p><strong>&ldquo;Every peak in an element's mass spectrum is a different +1 isotope.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Small peaks at half the main <i>m/z</i> come from <strong>2+ ions</strong> (e.g. <sup>24</sup>Mg<sup>2+</sup> at 12), and diatomic gases like Cl<sub>2</sub> and Br<sub>2</sub> produce both atomic X<sup>+</sup> peaks and higher-mass molecular X<sub>2</sub><sup>+</sup> clusters (9:6:1 and 1:2:1).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -358,6 +411,114 @@
     let curSpecKey = "b";
     let selPeakIdx = 0;
 
+    const msCanvas = byId("ms-canvas");
+    const msCtx = msCanvas.getContext("2d");
+    const msAnimBtn = byId("ms-anim-btn");
+    const msReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let msPlaying = !msReduced;
+    let msPhase = 0;
+
+    if (msReduced) {
+      msAnimBtn.textContent = "Play beam";
+      msAnimBtn.setAttribute("aria-pressed", "false");
+    }
+
+    const MS_TRAPS = {
+      b: "<strong>Common Exam Mistake Check:</strong> Taking the simple midpoint of 10 and 11 gives <strong>10.50</strong> (ignoring the 80.1% weighting toward <sup>11</sup>B). Always weight each <i>m/z</i> by its peak height.",
+      mgBase: "<strong>Base-Peak-100 Trap Check:</strong> Dividing 3078.9 blindly by 100 instead of &Sigma;heights = 126.6 gives <strong>30.79</strong>, which is impossible because it is heavier than the heaviest isotope (<sup>26</sup>Mg)!",
+      mg2p: "<strong>2+ Ion Trap Check:</strong> If you mistakenly included the <sup>24</sup>Mg<sup>2+</sup> peak at <i>m/z</i> = 12 (height 8.0) as an isotope in the weighted average, you would get <strong>23.59</strong> instead of the true <i>A</i><sub>r</sub> = 24.32!",
+      pb: "<strong>4-Isotope Trap Check:</strong> Averaging the four mass numbers equally (204, 206, 207, 208) gives <strong>206.25</strong>, far too low because <sup>208</sup>Pb makes up 52% of the sample (true <i>A</i><sub>r</sub> = 207.22).",
+      cl2: "<strong>Diatomic Peak Trap Check:</strong> Never average the molecular Cl<sub>2</sub><sup>+</sup> peaks (70, 72, 74) together with atomic Cl<sup>+</sup> peaks (35, 37). Also remember <i>m/z</i> = 72 has two combinations (35-37 and 37-35), giving 9 : 6 : 1, NOT 9 : 3 : 1!",
+      br2: "<strong>Diatomic Peak Trap Check:</strong> Because <sup>79</sup>Br and <sup>81</sup>Br are ~50:50, students often predict a 1 : 1 : 1 molecular ratio. In fact, <sup>79</sup>Br&ndash;<sup>81</sup>Br and <sup>81</sup>Br&ndash;<sup>79</sup>Br double the middle peak, giving <strong>1 : 2 : 1</strong>!"
+    };
+
+    function drawBeamFrame() {
+      const sp = SPECTRA[curSpecKey];
+      const ctx = msCtx;
+      const W = 700, H = 150;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      /* Source box on left, magnet region in middle, detector bar on right */
+      ctx.fillStyle = "#eaf2fb";
+      ctx.strokeStyle = "#1f5a96";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(14, 52, 86, 44);
+      ctx.strokeRect(14, 52, 86, 44);
+      ctx.fillStyle = "#1f5a96";
+      ctx.font = "700 11px -apple-system, 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Ion Source", 57, 71);
+      ctx.fillText("(+ ions)", 57, 86);
+
+      ctx.fillStyle = "#f3eef9";
+      ctx.strokeStyle = "#c9b6e0";
+      ctx.fillRect(160, 14, 240, 122);
+      ctx.strokeRect(160, 14, 240, 122);
+      ctx.fillStyle = "#643899";
+      ctx.fillText("Deflection Field (lower m/z bends more)", 280, 29);
+
+      ctx.fillStyle = "#1b2430";
+      ctx.fillRect(628, 16, 8, 118);
+      ctx.fillStyle = "#1b2430";
+      ctx.fillText("Detector", 664, 78);
+
+      const minMz = Math.min.apply(null, sp.peaks.map(function (p) { return p.mz; }));
+      const maxMz = Math.max.apply(null, sp.peaks.map(function (p) { return p.mz; }));
+
+      sp.peaks.forEach(function (pk, idx) {
+        const frac = maxMz === minMz ? 0.5 : (pk.mz - minMz) / (maxMz - minMz);
+        /* Lower m/z bends sharper -> hits lower y near bottom (124); higher m/z bends less -> hits near top (34) */
+        const endY = 124 - frac * 86;
+        const isSel = idx === selPeakIdx;
+        const col = pk.special ? (isSel ? "#c0392b" : "#d96b59") : (isSel ? "#643899" : "#1f5a96");
+
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isSel ? 3.2 : 1.6;
+        ctx.globalAlpha = isSel ? 1 : 0.45;
+        ctx.beginPath();
+        ctx.moveTo(100, 74);
+        ctx.quadraticCurveTo(340, 74 + (endY - 74) * 0.25, 628, endY);
+        ctx.stroke();
+
+        /* Animated ion pulse along the selected or all beams */
+        const t = (msPhase + idx * 0.23) % 1;
+        const x0 = 100, y0 = 74, cx = 340, cy = 74 + (endY - 74) * 0.25, x1 = 628, y1 = endY;
+        const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+        const py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+        ctx.globalAlpha = isSel ? 1 : 0.6;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(px, py, isSel ? 5 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isSel) {
+          ctx.fillStyle = col;
+          ctx.font = "700 11px -apple-system, 'Segoe UI', Arial, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText("m/z = " + pk.mz, 620, endY - 6);
+        }
+        ctx.restore();
+      });
+    }
+
+    function tickBeam() {
+      if (msPlaying) {
+        msPhase = (msPhase + 0.012) % 1;
+        drawBeamFrame();
+      }
+      requestAnimationFrame(tickBeam);
+    }
+
+    msAnimBtn.addEventListener("click", function () {
+      msPlaying = !msPlaying;
+      msAnimBtn.textContent = msPlaying ? "Pause beam" : "Play beam";
+      msAnimBtn.setAttribute("aria-pressed", msPlaying ? "true" : "false");
+      drawBeamFrame();
+    });
+
     function mapPeakX(sp, mz, L, R) {
       if (sp.split) {
         const spInfo = sp.split;
@@ -414,11 +575,15 @@
 
       svg.innerHTML = s;
       const pk = sp.peaks[selPeakIdx] || sp.peaks[0];
+      byId("st-ms-mz").textContent = pk.mz;
+      byId("st-ms-ion").innerHTML = pk.ion;
+      byId("st-ms-h").textContent = sp.ylabel === "% Abundance" ? (pk.h + "%") : String(pk.h);
+      byId("st-ms-pne").innerHTML = pk.p + "p<sup>+</sup>, " + pk.n + "n<sup>0</sup>, " + pk.e + "e<sup>&minus;</sup>";
       byId("ms-peak-info").innerHTML =
-        "<strong>Selected peak: <i>m/z</i> = " + pk.mz + " (" + pk.ion + ")</strong><br>" +
-        "Height: <strong>" + pk.h + "</strong> &middot; Particles: <strong>" + pk.p + "p<sup>+</sup>, " + pk.n + "n<sup>0</sup>, " + pk.e + "e<sup>&minus;</sup></strong><br>" +
-        pk.note;
-      byId("ms-ar-calc").innerHTML = sp.calc;
+        "<strong>Selected peak (<i>m/z</i> = " + pk.mz + ", " + pk.ion + "):</strong> " + pk.note +
+        "<br><span style=\"display:block;margin-top:8px\">" + sp.calc + "</span>";
+      byId("ms-trap-info").innerHTML = MS_TRAPS[curSpecKey];
+      drawBeamFrame();
 
       svg.querySelectorAll(".ms-peak").forEach(function (g) {
         g.addEventListener("click", function () {
@@ -454,6 +619,7 @@
       });
     });
     renderSpectrum(false);
+    requestAnimationFrame(tickBeam);
 
     /* Quick Check (8 Qs, non-cyclic answer keys: 2, 0, 3, 1, 0, 2, 1, 3) */
     quickCheck(byId("qc-h1"), [

@@ -114,6 +114,36 @@
             <strong>Exam Distinction (&chi; vs EA):</strong> <strong>Electron affinity</strong> is a measured enthalpy change (kJ mol<sup>&minus;1</sup>) for an <em>isolated gaseous atom</em> gaining an electron. <strong>Electronegativity</strong> is a relative, unitless scale describing an atom's pull on a <em>covalent bonding pair</em> inside a molecule.
           </div>
         </div>
+
+        <h3 style="margin-top:26px">3-Step Paper 2 Causal Chain (Use on Every Periodic Trend Question)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div><h4>Compare occupied shells &amp; inner-shell shielding</h4><p><strong>Across a period:</strong> same outer shell, so shielding stays nearly constant. <strong>Down a group:</strong> each period adds a new shell, increasing both distance and shielding.</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div><h4>Compare nuclear charge (proton number, <em>Z</em>)</h4><p>State how proton count changes. Across a period, rising nuclear charge dominates; down a group, extra distance and shielding outweigh the extra protons.</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div><h4>Link electrostatic attraction directly to the property</h4><p>Stronger pull on outer electrons &rarr; <strong>smaller radius</strong>, <strong>higher IE<sub>1</sub></strong>, <strong>more exothermic EA<sub>1</sub></strong>, and <strong>higher electronegativity</strong>.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Fluorine has the most exothermic first electron affinity because it has the highest electronegativity."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Chlorine (&minus;349 kJ mol<sup>&minus;1</sup>) is more exothermic than fluorine (&minus;328 kJ mol<sup>&minus;1</sup>). Fluorine's compact 2p shell creates extra electron&ndash;electron repulsion against the incoming electron.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Ionic radius decreases smoothly all the way from Na<sup>+</sup> to Cl<sup>&minus;</sup>."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> It drops across the 10-electron cations (Na<sup>+</sup> &rarr; Si<sup>4+</sup>), then <strong>jumps sharply</strong> at P<sup>3&minus;</sup> (212 pm) because anions gain an entire extra occupied shell (18 electrons, [Ar]).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -125,8 +155,11 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Live Periodicity Graph Explorer</h3>
-            <span class="badge sl">Data Booklet §9 &amp; §10</span>
+            <div>
+              <span class="bench-kicker">Interactive Periodicity Plotter · 2025 IB Data Booklet §9 &amp; §10</span>
+              <h3>Switch series and properties to compare electrostatic trends live</h3>
+            </div>
+            <span class="badge sl">15 datasets</span>
           </div>
 
           <div class="ctrl-row" style="margin-bottom:10px">
@@ -150,7 +183,14 @@
             <svg id="trend-svg" viewBox="0 0 860 320" role="img" aria-label="Periodic trend line and bar chart" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div id="trend-note" class="callout" style="margin-top:14px" aria-live="polite"></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Series</div><div class="v" id="tr-series">Period 3</div></div>
+            <div class="stat"><div class="k">Start &rarr; End</div><div class="v" id="tr-range">160 &rarr; 100 pm</div></div>
+            <div class="stat"><div class="k">Overall Trend</div><div class="v" id="tr-dir">Decreases</div></div>
+            <div class="stat"><div class="k">Dominant Factor</div><div class="v" id="tr-driver">Higher Z, same shell</div></div>
+          </div>
+
+          <div id="trend-note" class="callout wide" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -270,6 +310,18 @@
       });
 
       svg.innerHTML = out;
+      const serShort = curSeries === "p3" ? "Period 3" : (curSeries === "g1" ? "Group 1" : "Group 17");
+      const firstV = vals[0], lastV = vals[vals.length - 1];
+      let dir = lastV > firstV ? "Increases" : "Decreases";
+      if (curSeries === "p3" && curProp === "ir") dir = "Drops, jumps, drops";
+      else if (curProp === "ea") dir = curSeries === "p3" ? "More exothermic" : (curSeries === "g17" ? "Less exo (Cl peak)" : "Less exothermic");
+      const driver = curSeries === "p3"
+        ? (curProp === "ir" ? "10 e⁻ vs 18 e⁻ shell jump" : "Higher Z, constant shielding")
+        : (curSeries === "g17" && curProp === "ea" ? "More shells (2p repulsion in F)" : "Extra shells & shielding");
+      byId("tr-series").textContent = serShort;
+      byId("tr-range").textContent = firstV + " → " + lastV + " " + d.unit;
+      byId("tr-dir").textContent = dir;
+      byId("tr-driver").textContent = driver;
       byId("trend-note").innerHTML = d.note;
     }
 

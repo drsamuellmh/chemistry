@@ -130,7 +130,8 @@
             <svg id="hlc-svg" viewBox="0 0 820 330" style="width:100%;min-width:600px;display:block" role="img" aria-label="Interactive HL titration pH curve with buffer region and half equivalence point"></svg>
           </div>
 
-          <div class="readout" id="hlc-readout" aria-live="polite"></div>
+          <div class="stat-row" id="hlc-stats"></div>
+          <div class="callout wide hl" id="hlc-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -160,6 +161,43 @@
 
         <div class="callout warn" style="margin-top:18px">
           <strong>Examiner trap on weak base curves:</strong> If the graph plots <strong>pH</strong> (not pOH) on the y-axis and you read <span class="mono">pH = 9.25</span> at <span class="mono">&frac12;V<sub>eq</sub></span>, that value is <span class="mono">pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>)</span>. To get <span class="mono">pK<sub>b</sub>(NH<sub>3</sub>)</span>, subtract from 14.00: <span class="mono">pK<sub>b</sub> = 14.00 &minus; 9.25 = <strong>4.75</strong></span>.
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Read the y-intercept (<span class="mono">V = 0</span>) to identify analyte strength</h4>
+              <p>pH ~1 or ~13 indicates a strong acid or strong base in the flask; pH ~3 or ~11 indicates a weak acid or weak base.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Locate the equivalence point (<span class="mono">V<sub>eq</sub></span>) and its pH</h4>
+              <p>The steepest midpoint gives <span class="mono">V<sub>eq</sub></span> for stoichiometry and reveals the hydrolysing salt (pH = 7 strong&ndash;strong; pH &gt; 7 weak acid + strong base; pH &lt; 7 weak base + strong acid).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Halve <span class="mono">V<sub>eq</sub></span> to read p<i>K</i><sub>a</sub> or p<i>K</i><sub>b</sub></h4>
+              <p>At <span class="mono">V = &frac12;V<sub>eq</sub></span> inside the buffer shoulder, read <span class="mono">pH = pK<sub>a</sub></span> for a weak acid, or <span class="mono">pOH = 14.00 &minus; pH = pK<sub>b</sub></span> for a weak base.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"On a weak base + strong acid curve, the pH at half-equivalence equals p<i>K</i><sub>b</sub>."</h4>
+            <p><strong>No.</strong> Reading the pH axis at <span class="mono">&frac12;V<sub>eq</sub></span> gives <span class="mono">pK<sub>a</sub></span> of the conjugate acid (e.g. 9.25 for <span class="mono">NH<sub>4</sub><sup>+</sup></span>). You must subtract from 14.00 to get <span class="mono">pK<sub>b</sub> = 4.75</span>.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"Every titration equivalence point sits at pH 7."</h4>
+            <p><strong>Only strong&ndash;strong</strong> (and rare weak&ndash;weak cases where <span class="mono">K<sub>a</sub> = K<sub>b</sub></span>). Equivalence pH is governed by the salt present at <span class="mono">V<sub>eq</sub></span>.</p>
+          </div>
         </div>
 
         <details class="reveal" style="margin-top:18px">
@@ -275,7 +313,8 @@
     const hlcVVal = byId("hlc-v-val");
     const hlcTitle = byId("hlc-title");
     const hlcSvg = byId("hlc-svg");
-    const hlcReadout = byId("hlc-readout");
+    const hlcStats = byId("hlc-stats");
+    const hlcNote = byId("hlc-note");
 
     function renderHLC() {
       const m = META[curType];
@@ -340,11 +379,11 @@
         '<text x="20" y="' + (padT + H / 2) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430" transform="rotate(-90 20 ' + (padT + H / 2) + ')">pH</text>' +
         '<text x="' + (padL + W / 2) + '" y="318" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">' + m.xLabel + '</text>';
 
-      hlcReadout.innerHTML =
-        '<div class="kv"><span class="k">Probe volume</span><span class="v mono">' + v.toFixed(1) + ' cm<sup>3</sup></span></div>' +
-        '<div class="kv"><span class="k">Exact pH (298 K)</span><span class="v mono">' + curPH.toFixed(2) + '</span></div>' +
-        '<div class="kv"><span class="k">Equivalence point</span><span class="v" style="font-size:15px">' + m.eqNote + '</span></div>' +
-        '<div class="kv"><span class="k">Half-equivalence / buffer</span><span class="v" style="font-size:15px">' + m.halfNote + '</span></div>';
+      hlcStats.innerHTML =
+        '<div class="stat"><div class="k">Probe volume</div><div class="v">' + v.toFixed(1) + ' cm<sup>3</sup></div></div>' +
+        '<div class="stat"><div class="k">Exact pH (298 K)</div><div class="v">' + curPH.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Equivalence pH</div><div class="v">' + eqPH.toFixed(2) + '</div></div>';
+      hlcNote.innerHTML = '<strong>' + m.title + ':</strong> ' + m.eqNote + '. ' + m.halfNote + '.';
     }
 
     hlcBtns.forEach(function (b) {

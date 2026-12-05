@@ -209,10 +209,10 @@
             <input id="em-slider" type="range" min="0" max="10" step="1" value="3" style="width:100%">
           </div>
 
-          <svg id="em-wave-svg" viewBox="0 0 760 155" style="width:100%;height:auto;display:block;border-radius:10px;background:#0d1320" role="img" aria-label="Live electromagnetic wave visualisation showing wavelength and frequency"></svg>
+          <canvas id="em-wave-canvas" width="760" height="165" style="width:100%;height:auto;display:block;border-radius:10px;background:#0d1320" aria-label="Animated electromagnetic wave propagating at constant speed c, showing wavelength compressing as frequency and photon energy increase"></canvas>
 
-          <div class="stat-strip" id="em-stats"></div>
-          <div class="callout" id="em-note" style="margin-top:10px"></div>
+          <div class="stat-row" id="em-stats"></div>
+          <div class="callout wide" id="em-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -241,7 +241,7 @@
 
           <svg id="spec-svg" viewBox="0 0 760 150" style="width:100%;height:auto;display:block;margin-top:14px;border-radius:10px" role="img" aria-label="Comparison of continuous, hydrogen emission, hydrogen absorption, and helium emission spectra"></svg>
 
-          <div class="callout" id="spec-caption" style="margin-top:14px"></div>
+          <div class="callout wide" id="spec-caption" aria-live="polite" style="margin-top:14px"></div>
         </div>
 
         <div class="grid-2" style="margin-top:20px">
@@ -359,6 +359,44 @@
             </ol>
           </div>
         </div>
+        <h3 style="margin-top:26px">Causal Chain: Why Excited Atoms Produce Sharp Line Spectra</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Energy excites electrons to fixed higher shells</h4>
+              <p>Heat or high voltage in a discharge tube promotes electrons from lower shells into higher, discrete energy levels.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Relaxation releases quantised photons (&Delta;<i>E</i> = <i>hf</i>)</h4>
+              <p>Excited states are unstable. As an electron falls to a lower level, it emits a single photon whose frequency matches the exact energy gap between those two levels.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Only allowed gaps appear on the detector</h4>
+              <p>Because electrons cannot occupy energies between shells, intermediate frequencies are absent, yielding sharp bright lines on a dark background rather than a continuous rainbow.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Violet light travels faster than red light because it has more energy."</h4>
+            <p><strong>Correction:</strong> All electromagnetic waves travel at the exact same speed in a vacuum (<span class="mono"><i>c</i> = 3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup></span>). Violet carries more energy solely because its wavelength is shorter and its frequency is higher.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Absorption lines and emission lines appear at different wavelengths."</h4>
+            <p><strong>Correction:</strong> For any given element, dark absorption lines sit at the <strong>exact same wavelengths</strong> as bright emission lines because the energy gap &Delta;<i>E</i> between two shells is identical going up or coming down.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -399,53 +437,105 @@
     ];
 
     const emSlider = byId("em-slider");
-    const emWaveSvg = byId("em-wave-svg");
+    const emCanvas = byId("em-wave-canvas");
+    const emCtx = emCanvas.getContext("2d");
     const emStats = byId("em-stats");
     const emNote = byId("em-note");
     const emRegionLbl = byId("em-region-lbl");
     const emBtns = document.querySelectorAll("[data-em]");
+    const reduceMotionS1 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let curEmIdx = 3;
+    let emPhase = 0;
+
+    function drawEmWaveFrame() {
+      const d = EM_DATA[curEmIdx];
+      const W = 760, H = 165, mid = 88, amp = 42, padX = 28;
+      emCtx.clearRect(0, 0, W, H);
+      emCtx.fillStyle = "#0d1320";
+      emCtx.fillRect(0, 0, W, H);
+
+      /* Equilibrium midline */
+      emCtx.save();
+      emCtx.strokeStyle = "#2c3b52";
+      emCtx.lineWidth = 1.2;
+      emCtx.setLineDash([4, 4]);
+      emCtx.beginPath();
+      emCtx.moveTo(20, mid);
+      emCtx.lineTo(740, mid);
+      emCtx.stroke();
+      emCtx.restore();
+
+      /* Propagating sine wave at constant phase velocity c */
+      emCtx.save();
+      emCtx.strokeStyle = d.col;
+      emCtx.lineWidth = 3;
+      emCtx.beginPath();
+      const N = 320;
+      const span = W - 2 * padX;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N;
+        const x = padX + t * span;
+        const y = mid - amp * Math.sin(t * d.cycles * 2 * Math.PI - emPhase * d.cycles);
+        if (i === 0) emCtx.moveTo(x, y);
+        else emCtx.lineTo(x, y);
+      }
+      emCtx.stroke();
+      emCtx.restore();
+
+      /* Fixed detector point pulsing as crests pass */
+      const detX = padX + span * 0.85;
+      const detY = mid - amp * Math.sin(0.85 * d.cycles * 2 * Math.PI - emPhase * d.cycles);
+      emCtx.fillStyle = "#facc15";
+      emCtx.beginPath();
+      emCtx.arc(detX, detY, 5, 0, Math.PI * 2);
+      emCtx.fill();
+
+      /* Wavelength bracket */
+      const oneLam = span / d.cycles;
+      emCtx.fillStyle = "#f8fafc";
+      emCtx.strokeStyle = "#f8fafc";
+      emCtx.lineWidth = 1.6;
+      emCtx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      emCtx.textAlign = "center";
+      if (oneLam >= 34) {
+        const x1 = padX + oneLam * 0.25;
+        const x2 = x1 + oneLam;
+        emCtx.beginPath();
+        emCtx.moveTo(x1, 28); emCtx.lineTo(x2, 28);
+        emCtx.moveTo(x1, 22); emCtx.lineTo(x1, 35);
+        emCtx.moveTo(x2, 22); emCtx.lineTo(x2, 35);
+        emCtx.stroke();
+        emCtx.fillText("\u03BB (1 wavelength)", (x1 + x2) / 2, 18);
+      } else {
+        emCtx.fillText("Very short \u03BB \u00B7 very high frequency & photon energy", W / 2, 22);
+      }
+
+      emCtx.fillStyle = "#94a3b8";
+      emCtx.font = "11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      emCtx.textAlign = "left";
+      emCtx.fillText("All EM waves travel at constant c = 3.00 \u00D7 10\u2078 m s\u207B\u00B9 (watch yellow detector count more crests/s as \u03BB shrinks)", 24, 152);
+    }
 
     function renderEM(idx) {
+      curEmIdx = idx;
       const d = EM_DATA[idx];
       emSlider.value = idx;
       emRegionLbl.innerHTML = d.name;
       emBtns.forEach(function (b) {
-        b.classList.toggle("active", Number(b.dataset.em) === idx);
+        const act = Number(b.dataset.em) === idx;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
       });
 
-      const W = 760, H = 155, mid = 82, amp = 42, padX = 28;
-      let pts = [];
-      const N = 260;
-      for (let i = 0; i <= N; i++) {
-        const t = i / N;
-        const x = padX + t * (W - 2 * padX);
-        const y = mid - amp * Math.sin(t * d.cycles * 2 * Math.PI);
-        pts.push(x.toFixed(1) + "," + y.toFixed(1));
-      }
-      const oneLam = (W - 2 * padX) / d.cycles;
-      const x1 = padX + oneLam * 0.25;
-      const x2 = x1 + oneLam;
-      const showLamBracket = oneLam >= 34;
-
-      emWaveSvg.innerHTML =
-        '<rect x="0" y="0" width="760" height="155" rx="10" fill="#0d1320"/>' +
-        '<line x1="20" y1="' + mid + '" x2="740" y2="' + mid + '" stroke="#2c3b52" stroke-width="1.2" stroke-dasharray="4 4"/>' +
-        '<polyline fill="none" stroke="' + d.col + '" stroke-width="3" points="' + pts.join(" ") + '"/>' +
-        (showLamBracket
-          ? '<line x1="' + x1.toFixed(1) + '" y1="24" x2="' + x2.toFixed(1) + '" y2="24" stroke="#f8fafc" stroke-width="1.6"/>' +
-            '<line x1="' + x1.toFixed(1) + '" y1="18" x2="' + x1.toFixed(1) + '" y2="32" stroke="#f8fafc" stroke-width="1.6"/>' +
-            '<line x1="' + x2.toFixed(1) + '" y1="18" x2="' + x2.toFixed(1) + '" y2="32" stroke="#f8fafc" stroke-width="1.6"/>' +
-            '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">&lambda; (1 wavelength)</text>'
-          : '<text x="380" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Very short &lambda; &middot; very high frequency &amp; photon energy</text>') +
-        '<text x="28" y="143" font-size="11.5" fill="#94a3b8">Speed in vacuum: c = 3.00 &times; 10&#8312; m s&#8315;&#185; (constant for all regions)</text>';
+      drawEmWaveFrame();
 
       emStats.innerHTML =
-        '<div class="stat-box"><span class="sk">Region</span><span class="sv" style="font-size:16px">' + d.name + '</span></div>' +
-        '<div class="stat-box"><span class="sk">Wavelength (&lambda;)</span><span class="sv" style="font-size:16px">' + d.lam + '</span></div>' +
-        '<div class="stat-box"><span class="sk">Frequency (f = c/&lambda;)</span><span class="sv" style="font-size:16px">' + d.freq + '</span></div>' +
-        '<div class="stat-box"><span class="sk">Photon Energy (E = hf)</span><span class="sv" style="font-size:16px">' + d.energy + '</span></div>';
+        '<div class="stat"><div class="k">Region</div><div class="v">' + d.name + '</div></div>' +
+        '<div class="stat"><div class="k">Wavelength (&lambda;)</div><div class="v">' + d.lam + '</div></div>' +
+        '<div class="stat"><div class="k">Frequency (f = c/&lambda;)</div><div class="v">' + d.freq + '</div></div>' +
+        '<div class="stat"><div class="k">Photon Energy (E = hf)</div><div class="v">' + d.energy + '</div></div>';
 
-      emNote.innerHTML = '<strong>' + d.name + ':</strong> ' + d.note;
+      emNote.innerHTML = '<div class="callout-title">' + d.name + ' &middot; Wave &amp; Energy Analysis</div><p>' + d.note + ' Because <i>c</i> = <i>f&lambda;</i> is constant, compressing the wavelength increases wave frequency and directly raises each photon\'s energy (<i>E</i> &prop; <i>f</i>).</p>';
     }
 
     emSlider.addEventListener("input", function () { renderEM(Number(emSlider.value)); });
@@ -453,6 +543,13 @@
       b.addEventListener("click", function () { renderEM(Number(b.dataset.em)); });
     });
     renderEM(3);
+    if (!reduceMotionS1) {
+      (function animEM() {
+        emPhase += 0.018;
+        drawEmWaveFrame();
+        requestAnimationFrame(animEM);
+      })();
+    }
 
     /* Continuous vs Emission vs Absorption Spectrum Switcher */
     const specSvg = byId("spec-svg");

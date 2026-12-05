@@ -183,6 +183,38 @@
             </table>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">4-Step Mass Spectrum Interpretation Protocol</h3>
+        <div class="steps">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Locate the Molecular Ion Peak (M<sup>+&bull;</sup>) to Find <em>M</em><sub>r</sub></h4>
+              <p>Read the highest significant <em>m/z</em> peak (ignoring the tiny <sup>13</sup>C [M+1]<sup>+</sup> peak one unit higher). Since <em>z</em> = 1, this <em>m/z</em> equals the relative molecular mass <em>M</em><sub>r</sub> of the compound.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Identify the Base Peak (100% Relative Abundance)</h4>
+              <p>Note the tallest vertical stick in the spectrum. This represents the <strong>most stable and most abundant fragment cation</strong> formed during electron-impact cleavage (often not M<sup>+&bull;</sup>).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Match Direct <em>m/z</em> Values &amp; Mass Losses Against Section 22</h4>
+              <p>Use <strong>2025 IB Data Booklet Section 22</strong> to assign BOTH the detected cation (e.g. <em>m/z</em> = 43 = [CH<sub>3</sub>CO]<sup>+</sup> or C<sub>3</sub>H<sub>7</sub><sup>+</sup>; <em>m/z</em> = 31 = [CH<sub>2</sub>OH]<sup>+</sup>) AND the neutral mass lost (<em>M</em><sub>r</sub> &minus; <em>m/z</em>, such as 15 = &bull;CH<sub>3</sub>, 17 = &bull;OH, 18 = H<sub>2</sub>O).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Include Positive Charges &amp; Distinguish Structural Isomers</h4>
+              <p>Always write the positive charge on every detected species (e.g. [CH<sub>3</sub>CO]<sup>+</sup>, never neutral CH<sub>3</sub>CO) because only charged ions are accelerated and detected. Compare diagnostic cleavage peaks (such as <em>m/z</em> = 29 vs 43 for propanal vs propanone) to confirm the exact isomer.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -247,6 +279,18 @@
             </ul>
           </div>
         </div>
+        <div class="myth-grid" style="margin-top:22px">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;I can write neutral formulas such as CH<sub>3</sub>, CH<sub>3</sub>CO, or COOH to identify peaks in a mass spectrum.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Electric and magnetic fields in a mass spectrometer only accelerate and deflect <strong>positively charged ions</strong>; neutral free radicals and neutral molecules are pumped out undetected. Always include the positive charge (CH<sub>3</sub><sup>+</sup>, [CH<sub>3</sub>CO]<sup>+</sup>, [COOH]<sup>+</sup>, or M<sup>+&bull;</sup>) to earn the IB mark.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;The tallest peak in a mass spectrum (100% relative abundance) is always the molecular ion peak M<sup>+&bull;</sup>.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> The tallest peak is the <strong>base peak</strong>, which represents the most stable and most abundant fragment ion (for example, <em>m/z</em> = 29 in propanal or <em>m/z</em> = 31 in ethanol). The <strong>molecular ion peak (M<sup>+&bull;</sup>)</strong> is the peak at the highest significant <em>m/z</em> value (ignoring the tiny <sup>13</sup>C [M+1]<sup>+</sup> peak).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -259,7 +303,7 @@
         <div class="bench hl-bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Workbench &middot; S3.2.8</span>
+              <div class="bench-kicker">Interactive Workbench &middot; S3.2.8</div>
               <h3>Clickable Organic Mass Spectrum Inspector</h3>
             </div>
             <span class="badge hl">Data Booklet Section 22</span>
@@ -284,14 +328,14 @@
             <div class="btn-row" id="peak-chips"></div>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Selected Peak</span><span class="ro-v" id="ro-mz">m/z = 29 (100% · Base Peak)</span></div>
-            <div class="ro-card"><span class="ro-k">Fragment Cation Detected</span><span class="ro-v" id="ro-ion">C<sub>2</sub>H<sub>5</sub><sup>+</sup> / CHO<sup>+</sup></span></div>
-            <div class="ro-card"><span class="ro-k">Mass &amp; Radical Lost</span><span class="ro-v" id="ro-loss">29 (&bull;CHO or &bull;C<sub>2</sub>H<sub>5</sub>)</span></div>
-            <div class="ro-card"><span class="ro-k">Data Booklet §22 Role</span><span class="ro-v" id="ro-role">Confirms ethyl + aldehyde</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Selected <em>m/z</em></div><div class="v" id="st-mz">29 (100%)</div></div>
+            <div class="stat"><div class="k">Peak Type</div><div class="v" id="st-type">Base Peak</div></div>
+            <div class="stat"><div class="k">Fragment Cation</div><div class="v" id="st-ion">C<sub>2</sub>H<sub>5</sub><sup>+</sup> / CHO<sup>+</sup></div></div>
+            <div class="stat"><div class="k">Mass / Radical Lost</div><div class="v" id="st-loss">29 (&bull;CHO / &bull;C<sub>2</sub>H<sub>5</sub>)</div></div>
           </div>
 
-          <div id="ms-note" class="callout hl-note" aria-live="polite"></div>
+          <div class="callout hl wide" id="ms-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -324,12 +368,12 @@
         maxX: 65,
         defaultPeak: 29,
         peaks: [
-          { mz: 15, rel: 14, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "43 (&bull;CH<sub>2</sub>CHO)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Cleavage of the terminal C&ndash;C bond releases a methyl cation (Data Booklet Section 22: 15 = CH<sub>3</sub><sup>+</sup>)." },
-          { mz: 28, rel: 68, kind: "frag", ion: "CO<sup>+</sup> / C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>", loss: "30 (C<sub>2</sub>H<sub>6</sub> or CH<sub>2</sub>O)", role: "Section 22: CO<sup>+</sup> or C<sub>2</sub>H<sub>4</sub><sup>+</sup>", note: "<strong>m/z = 28:</strong> Characteristic carbonyl/ethene fragment (Data Booklet Section 22: 28 = CO<sup>+</sup> or C<sub>2</sub>H<sub>4</sub><sup>+</sup>)." },
-          { mz: 29, rel: 100, kind: "base", ion: "C<sub>2</sub>H<sub>5</sub><sup>+</sup> and CHO<sup>+</sup>", loss: "29 (&bull;CHO or &bull;C<sub>2</sub>H<sub>5</sub>)", role: "Base peak &middot; distinguishes from propanone", note: "<strong>Base peak at m/z = 29 (100%):</strong> Cleaving the bond between CH<sub>3</sub>CH<sub>2</sub>&minus; and &minus;CHO produces both C<sub>2</sub>H<sub>5</sub><sup>+</sup> and CHO<sup>+</sup> (both <em>m/z</em> = 29 in Data Booklet Section 22). Propanone has NO peak at 29." },
-          { mz: 57, rel: 24, kind: "frag", ion: "[CH<sub>3</sub>CH<sub>2</sub>CO]<sup>+</sup>", loss: "1 (&bull;H)", role: "[M &minus; 1]<sup>+</sup> &middot; aldehyde H loss", note: "<strong>m/z = 57 ([M &minus; 1]<sup>+</sup>):</strong> Aldehydes readily lose the hydrogen radical (&bull;H) attached to the carbonyl carbon, forming the acylium ion [CH<sub>3</sub>CH<sub>2</sub>CO]<sup>+</sup>." },
-          { mz: 58, rel: 52, kind: "mol", ion: "[CH<sub>3</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 58)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 58:</strong> Gives the relative molecular mass <em>M</em><sub>r</sub> = 58. Matches both propanal and propanone, so fragmentation (<em>m/z</em> = 29 vs 43) is required to distinguish them." },
-          { mz: 59, rel: 2, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>C<sub>2</sub>H<sub>6</sub>O]<sup>+&bull;</sup>", loss: "Isotope peak", role: "[M+1]<sup>+</sup> peak (~3.3% of M<sup>+&bull;</sup>)", note: "<strong>[M+1]<sup>+</sup> peak at m/z = 59:</strong> Caused by propanal molecules containing one <sup>13</sup>C atom (3 carbons &times; 1.1% &approx; 3.3% of the M<sup>+&bull;</sup> peak height)." }
+          { mz: 15, rel: 14, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "43 (&bull;CH<sub>2</sub>CHO)", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Cleavage of the terminal C&ndash;C bond in [CH<sub>3</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup> leaves the positive charge on the methyl cation CH<sub>3</sub><sup>+</sup> (accelerated and detected), while the neutral &bull;CH<sub>2</sub>CHO radical (mass 43) is uncharged and not detected. Matches <strong>2025 Data Booklet Section 22</strong> (15 = CH<sub>3</sub><sup>+</sup>), confirming a terminal methyl group." },
+          { mz: 28, rel: 68, kind: "frag", ion: "CO<sup>+</sup> / C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>", loss: "30 (C<sub>2</sub>H<sub>6</sub> / CH<sub>2</sub>O)", note: "<strong>m/z = 28 (CO<sup>+</sup> / C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>):</strong> Secondary cleavage of the propanal molecular ion produces a positively charged carbonyl or ethene ion that reaches the detector, while the neutral 30-mass partner is uncharged and undetected. Matches <strong>2025 Data Booklet Section 22</strong> (28 = CO<sup>+</sup> or C<sub>2</sub>H<sub>4</sub><sup>+</sup>)." },
+          { mz: 29, rel: 100, kind: "base", ion: "C<sub>2</sub>H<sub>5</sub><sup>+</sup> / CHO<sup>+</sup>", loss: "29 (&bull;CHO / &bull;C<sub>2</sub>H<sub>5</sub>)", note: "<strong>Base peak at m/z = 29 (100%):</strong> Cleaving the C&ndash;C bond between CH<sub>3</sub>CH<sub>2</sub>&minus; and &minus;CHO yields either C<sub>2</sub>H<sub>5</sub><sup>+</sup> (with neutral &bull;CHO undetected) or CHO<sup>+</sup> (with neutral &bull;C<sub>2</sub>H<sub>5</sub> undetected). Because only the +1 cations are deflected to the detector and both have mass 29, this produces the tallest peak. <strong>2025 Data Booklet Section 22</strong> (29 = C<sub>2</sub>H<sub>5</sub><sup>+</sup> or CHO<sup>+</sup>) directly distinguishes propanal from propanone (which has no peak at 29)." },
+          { mz: 57, rel: 24, kind: "frag", ion: "[CH<sub>3</sub>CH<sub>2</sub>CO]<sup>+</sup>", loss: "1 (&bull;H)", note: "<strong>m/z = 57 ([M &minus; 1]<sup>+</sup>):</strong> Breaking the weak aldehyde C&ndash;H bond on the carbonyl carbon loses a neutral hydrogen radical (&bull;H, mass 1, undetected) and leaves the resonance-stabilised acylium cation [CH<sub>3</sub>CH<sub>2</sub>CO]<sup>+</sup> to be detected. A clear [M &minus; 1]<sup>+</sup> peak is a classic aldehyde signature alongside <strong>Section 22</strong>." },
+          { mz: 58, rel: 52, kind: "mol", ion: "[CH<sub>3</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup>", loss: "0 (Intact M<sup>+&bull;</sup>)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 58:</strong> Electron impact knocks off one electron without breaking any covalent bond, leaving the intact radical cation [CH<sub>3</sub>CH<sub>2</sub>CHO]<sup>+&bull;</sup> (<em>z</em> = 1) to be accelerated and detected at <em>M</em><sub>r</sub> = 58. Because propanone also has <em>M</em><sub>r</sub> = 58, <strong>Section 22</strong> fragmentation (<em>m/z</em> = 29 vs 43) is required to distinguish the two isomers." },
+          { mz: 59, rel: 2, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>C<sub>2</sub>H<sub>6</sub>O]<sup>+&bull;</sup>", loss: "Isotope (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> isotope peak at m/z = 59:</strong> Formed by intact propanal molecular ions containing one naturally occurring <sup>13</sup>C atom (~1.1% per carbon &times; 3 carbons &approx; 3.3% of the M<sup>+&bull;</sup> peak height). No bond cleavage occurs; the +1 ion is detected 1 mass unit above M<sup>+&bull;</sup>." }
         ]
       },
       propanone: {
@@ -339,10 +383,10 @@
         maxX: 65,
         defaultPeak: 43,
         peaks: [
-          { mz: 15, rel: 32, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "43 (&bull;COCH<sub>3</sub>)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Breaking either C&ndash;C bond next to the carbonyl produces a methyl cation while the neutral &bull;COCH<sub>3</sub> radical goes undetected." },
-          { mz: 43, rel: 100, kind: "base", ion: "[CH<sub>3</sub>CO]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", role: "Base peak &middot; confirms methyl ketone", note: "<strong>Base peak at m/z = 43 (100%):</strong> Loss of a neutral methyl radical (&bull;CH<sub>3</sub>, mass 15) gives the highly stable acylium cation [CH<sub>3</sub>CO]<sup>+</sup> (Data Booklet Section 22). Propanal cannot form <em>m/z</em> = 43." },
-          { mz: 58, rel: 38, kind: "mol", ion: "[CH<sub>3</sub>COCH<sub>3</sub>]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 58)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 58:</strong> Confirms <em>M</em><sub>r</sub> = 58. The absence of <em>m/z</em> = 29 and dominance of <em>m/z</em> = 43 proves the isomer is propanone rather than propanal." },
-          { mz: 59, rel: 1.5, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>C<sub>2</sub>H<sub>6</sub>O]<sup>+&bull;</sup>", loss: "Isotope peak", role: "[M+1]<sup>+</sup> peak (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> peak at m/z = 59:</strong> Tiny isotope peak from the 1.1% natural abundance of <sup>13</sup>C across three carbon atoms." }
+          { mz: 15, rel: 32, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "43 (&bull;COCH<sub>3</sub>)", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Cleaving either C&ndash;C bond next to the C=O group leaves the positive charge on the methyl cation CH<sub>3</sub><sup>+</sup> (detected), while the neutral &bull;COCH<sub>3</sub> radical (mass 43) is uncharged and pumped out undetected. Matches <strong>2025 Data Booklet Section 22</strong> (15 = CH<sub>3</sub><sup>+</sup>)." },
+          { mz: 43, rel: 100, kind: "base", ion: "[CH<sub>3</sub>CO]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", note: "<strong>Base peak at m/z = 43 (100%):</strong> Cleaving a C&ndash;C bond adjacent to the carbonyl loses a neutral methyl radical (&bull;CH<sub>3</sub>, mass 15, undetected) and leaves the highly stable acylium cation [CH<sub>3</sub>CO]<sup>+</sup>, which is accelerated and detected as the base peak. Matches <strong>2025 Data Booklet Section 22</strong> (43 = CH<sub>3</sub>CO<sup>+</sup>; loss of 15 = &bull;CH<sub>3</sub>) and proves propanone over propanal." },
+          { mz: 58, rel: 38, kind: "mol", ion: "[CH<sub>3</sub>COCH<sub>3</sub>]<sup>+&bull;</sup>", loss: "0 (Intact M<sup>+&bull;</sup>)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 58:</strong> Electron impact removes a single electron to form the intact radical cation [CH<sub>3</sub>COCH<sub>3</sub>]<sup>+&bull;</sup>, giving <em>M</em><sub>r</sub> = 58. Combined with <strong>Section 22</strong> (strong <em>m/z</em> = 43 and 15, zero peak at 29), this uniquely identifies propanone rather than propanal." },
+          { mz: 59, rel: 1.5, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>C<sub>2</sub>H<sub>6</sub>O]<sup>+&bull;</sup>", loss: "Isotope (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> isotope peak at m/z = 59:</strong> Arises from intact propanone molecular ions carrying one <sup>13</sup>C isotope (~1.1% abundance across 3 carbon atoms &approx; 3.3% of M<sup>+&bull;</sup>). No bond cleavage occurs; only the positively charged molecular ion is detected." }
         ]
       },
       ethanol: {
@@ -352,12 +396,12 @@
         maxX: 55,
         defaultPeak: 31,
         peaks: [
-          { mz: 15, rel: 12, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "31 (&bull;CH<sub>2</sub>OH)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> C&ndash;C bond cleavage leaves the positive charge on the methyl fragment while neutral &bull;CH<sub>2</sub>OH is lost." },
-          { mz: 28, rel: 18, kind: "frag", ion: "C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>", loss: "18 (H<sub>2</sub>O dehydration)", role: "[M &minus; 18]<sup>+</sup> &middot; alcohol dehydration", note: "<strong>m/z = 28 ([M &minus; 18]<sup>+</sup>):</strong> Alcohols frequently dehydrate inside the mass spectrometer, losing a neutral H<sub>2</sub>O molecule (mass 18) to leave C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>." },
-          { mz: 29, rel: 24, kind: "frag", ion: "C<sub>2</sub>H<sub>5</sub><sup>+</sup>", loss: "17 (&bull;OH)", role: "Section 22: ethyl cation (loss of 17)", note: "<strong>m/z = 29 (C<sub>2</sub>H<sub>5</sub><sup>+</sup>):</strong> Breaking the C&ndash;O bond loses a neutral &bull;OH radical (mass 17, Data Booklet Section 22) and leaves the ethyl cation." },
-          { mz: 31, rel: 100, kind: "base", ion: "[CH<sub>2</sub>OH]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", role: "Base peak &middot; primary alcohol marker", note: "<strong>Base peak at m/z = 31 (100%):</strong> Cleaving the C&ndash;C bond loses a methyl radical (&bull;CH<sub>3</sub>, mass 15) and produces the resonance-stabilised [CH<sub>2</sub>OH]<sup>+</sup> ion, a hallmark of primary alcohols in Data Booklet Section 22." },
-          { mz: 45, rel: 42, kind: "frag", ion: "[CH<sub>3</sub>CHOH]<sup>+</sup>", loss: "1 (&bull;H)", role: "[M &minus; 1]<sup>+</sup> &middot; &alpha;-H loss", note: "<strong>m/z = 45 ([M &minus; 1]<sup>+</sup>):</strong> Loss of an &alpha;-hydrogen radical (&bull;H) produces the stable [CH<sub>3</sub>CHOH]<sup>+</sup> cation." },
-          { mz: 46, rel: 20, kind: "mol", ion: "[CH<sub>3</sub>CH<sub>2</sub>OH]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 46)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 46:</strong> Gives <em>M</em><sub>r</sub> = 46. Alcohol molecular ions are often modest in height because they fragment easily to <em>m/z</em> = 31 and <em>m/z</em> = 45." }
+          { mz: 15, rel: 12, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "31 (&bull;CH<sub>2</sub>OH)", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Cleaving the C&ndash;C bond in [CH<sub>3</sub>CH<sub>2</sub>OH]<sup>+&bull;</sup> places the positive charge on the methyl cation CH<sub>3</sub><sup>+</sup> (detected), while the neutral &bull;CH<sub>2</sub>OH radical (mass 31) is uncharged and undetected. Matches <strong>2025 Data Booklet Section 22</strong> (15 = CH<sub>3</sub><sup>+</sup>)." },
+          { mz: 28, rel: 18, kind: "frag", ion: "C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup>", loss: "18 (H<sub>2</sub>O)", note: "<strong>m/z = 28 ([M &minus; 18]<sup>+</sup>):</strong> Ethanol dehydrates inside the mass spectrometer, eliminating a neutral H<sub>2</sub>O molecule (mass 18, undetected) to leave the positively charged ethene ion C<sub>2</sub>H<sub>4</sub><sup>+&bull;</sup> (detected). Matches <strong>2025 Data Booklet Section 22</strong> (loss of 18 = H<sub>2</sub>O; 28 = C<sub>2</sub>H<sub>4</sub><sup>+</sup>), a hallmark of alcohols." },
+          { mz: 29, rel: 24, kind: "frag", ion: "C<sub>2</sub>H<sub>5</sub><sup>+</sup>", loss: "17 (&bull;OH)", note: "<strong>m/z = 29 (C<sub>2</sub>H<sub>5</sub><sup>+</sup>):</strong> Cleaving the C&ndash;O bond loses a neutral hydroxyl radical (&bull;OH, mass 17, undetected) and leaves the ethyl carbocation C<sub>2</sub>H<sub>5</sub><sup>+</sup> to be accelerated and detected. Matches <strong>2025 Data Booklet Section 22</strong> (29 = C<sub>2</sub>H<sub>5</sub><sup>+</sup>; loss of 17 = &bull;OH)." },
+          { mz: 31, rel: 100, kind: "base", ion: "[CH<sub>2</sub>OH]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", note: "<strong>Base peak at m/z = 31 (100%):</strong> Cleaving the C&ndash;C bond next to C&ndash;OH loses a neutral methyl radical (&bull;CH<sub>3</sub>, mass 15, undetected) and forms the resonance-stabilised cation [CH<sub>2</sub>OH]<sup>+</sup> (detected as the most abundant ion). Matches <strong>2025 Data Booklet Section 22</strong> (31 = CH<sub>2</sub>OH<sup>+</sup>; loss of 15 = &bull;CH<sub>3</sub>), confirming a primary alcohol." },
+          { mz: 45, rel: 42, kind: "frag", ion: "[CH<sub>3</sub>CHOH]<sup>+</sup>", loss: "1 (&bull;H)", note: "<strong>m/z = 45 ([M &minus; 1]<sup>+</sup>):</strong> Cleaving an &alpha;-C&ndash;H bond loses a neutral hydrogen radical (&bull;H, mass 1, undetected) and leaves the oxygen-stabilised cation [CH<sub>3</sub>CHOH]<sup>+</sup> (detected). Supports a C<sub>2</sub>H<sub>5</sub>OH structure alongside the <strong>Section 22</strong> peak at 31." },
+          { mz: 46, rel: 20, kind: "mol", ion: "[CH<sub>3</sub>CH<sub>2</sub>OH]<sup>+&bull;</sup>", loss: "0 (Intact M<sup>+&bull;</sup>)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 46:</strong> Removing one electron gives the intact radical cation [CH<sub>3</sub>CH<sub>2</sub>OH]<sup>+&bull;</sup>, confirming <em>M</em><sub>r</sub> = 46. Alcohol molecular ions are modest in height because they readily cleave to [CH<sub>2</sub>OH]<sup>+</sup> (<em>m/z</em> = 31) and [M &minus; 18]<sup>+</sup> (<strong>Section 22</strong>)." }
         ]
       },
       ethanoic: {
@@ -367,11 +411,11 @@
         maxX: 68,
         defaultPeak: 43,
         peaks: [
-          { mz: 15, rel: 26, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "45 (&bull;COOH)", role: "Section 22: methyl cation", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Breaking the C&ndash;C bond with the positive charge on the methyl group loses a neutral &bull;COOH radical (mass 45)." },
-          { mz: 43, rel: 100, kind: "base", ion: "[CH<sub>3</sub>CO]<sup>+</sup>", loss: "17 (&bull;OH)", role: "Base peak &middot; M &minus; 17 (&bull;OH loss)", note: "<strong>Base peak at m/z = 43 (100%):</strong> Cleaving the C&ndash;OH bond loses a neutral &bull;OH radical (mass 17) and forms the very stable acylium ion [CH<sub>3</sub>CO]<sup>+</sup> (Data Booklet Section 22)." },
-          { mz: 45, rel: 88, kind: "frag", ion: "[COOH]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", role: "Section 22: carboxyl cation (M &minus; 15)", note: "<strong>Strong peak at m/z = 45 ([COOH]<sup>+</sup>):</strong> Cleaving the C&ndash;C bond loses a neutral &bull;CH<sub>3</sub> radical (mass 15) and detects [COOH]<sup>+</sup>, directly confirming a carboxylic acid group (Data Booklet Section 22)." },
-          { mz: 60, rel: 64, kind: "mol", ion: "[CH<sub>3</sub>COOH]<sup>+&bull;</sup>", loss: "0 (intact molecular ion)", role: "Molecular ion M<sup>+&bull;</sup> (M<sub>r</sub> = 60)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 60:</strong> Gives <em>M</em><sub>r</sub> = 60. Unlike propan-1-ol (also <em>M</em><sub>r</sub> = 60, base peak 31), ethanoic acid is immediately identified by strong peaks at <em>m/z</em> = 43 and <em>m/z</em> = 45." },
-          { mz: 61, rel: 1.5, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>CH<sub>4</sub>O<sub>2</sub>]<sup>+&bull;</sup>", loss: "Isotope peak", role: "[M+1]<sup>+</sup> peak (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> peak at m/z = 61:</strong> Small isotope peak due to ~2.2% probability that one of the two carbon atoms is <sup>13</sup>C." }
+          { mz: 15, rel: 26, kind: "frag", ion: "CH<sub>3</sub><sup>+</sup>", loss: "45 (&bull;COOH)", note: "<strong>m/z = 15 (CH<sub>3</sub><sup>+</sup>):</strong> Cleaving the C&ndash;C bond with the positive charge on the methyl group allows CH<sub>3</sub><sup>+</sup> to be accelerated and detected, while the neutral &bull;COOH radical (mass 45) goes undetected. Matches <strong>2025 Data Booklet Section 22</strong> (15 = CH<sub>3</sub><sup>+</sup>; loss of 45 = &bull;COOH)." },
+          { mz: 43, rel: 100, kind: "base", ion: "[CH<sub>3</sub>CO]<sup>+</sup>", loss: "17 (&bull;OH)", note: "<strong>Base peak at m/z = 43 (100%):</strong> Cleaving the C&ndash;OH bond loses a neutral &bull;OH radical (mass 17, undetected) and forms the highly stable acylium cation [CH<sub>3</sub>CO]<sup>+</sup>, which is detected as the base peak. Matches <strong>2025 Data Booklet Section 22</strong> (43 = CH<sub>3</sub>CO<sup>+</sup>; loss of 17 = &bull;OH)." },
+          { mz: 45, rel: 88, kind: "frag", ion: "[COOH]<sup>+</sup>", loss: "15 (&bull;CH<sub>3</sub>)", note: "<strong>Strong peak at m/z = 45 ([COOH]<sup>+</sup>):</strong> Cleaving the C&ndash;C bond loses a neutral methyl radical (&bull;CH<sub>3</sub>, mass 15, undetected) and leaves the positively charged carboxyl ion [COOH]<sup>+</sup> to reach the detector. Matches <strong>2025 Data Booklet Section 22</strong> (45 = COOH<sup>+</sup>; loss of 15 = &bull;CH<sub>3</sub>), directly confirming a carboxylic acid." },
+          { mz: 60, rel: 64, kind: "mol", ion: "[CH<sub>3</sub>COOH]<sup>+&bull;</sup>", loss: "0 (Intact M<sup>+&bull;</sup>)", note: "<strong>Molecular ion peak M<sup>+&bull;</sup> at m/z = 60:</strong> Electron impact removes one electron to form the intact radical cation [CH<sub>3</sub>COOH]<sup>+&bull;</sup>, establishing <em>M</em><sub>r</sub> = 60. Unlike propan-1-ol (also <em>M</em><sub>r</sub> = 60, base peak 31), <strong>Section 22</strong> peaks at <em>m/z</em> = 43 and 45 prove this compound is ethanoic acid." },
+          { mz: 61, rel: 1.5, kind: "iso", ion: "[<sup>13</sup>C<sup>12</sup>CH<sub>4</sub>O<sub>2</sub>]<sup>+&bull;</sup>", loss: "Isotope (<sup>13</sup>C)", note: "<strong>[M+1]<sup>+</sup> isotope peak at m/z = 61:</strong> Small isotope peak caused by intact ethanoic acid molecular ions containing one <sup>13</sup>C atom (~1.1% &times; 2 carbons &approx; 2.2% of M<sup>+&bull;</sup>). No covalent bond breaks; only the +1 ion is detected." }
         ]
       }
     };
@@ -489,11 +533,13 @@
       });
 
       const chosen = sp.peaks.find(function (p) { return p.mz === curMZ; }) || sp.peaks[0];
-      const badgeTxt = chosen.kind === "base" ? " · Base Peak" : (chosen.kind === "mol" ? " · Molecular Ion" : "");
-      byId("ro-mz").textContent = "m/z = " + chosen.mz + " (" + chosen.rel + "%" + badgeTxt + ")";
-      byId("ro-ion").innerHTML = chosen.ion;
-      byId("ro-loss").innerHTML = chosen.loss;
-      byId("ro-role").innerHTML = chosen.role;
+      const typeHtml = chosen.kind === "base" ? "Base Peak"
+        : (chosen.kind === "mol" ? "Molecular Ion (M<sup>+&bull;</sup>)"
+        : (chosen.kind === "iso" ? "[M+1]<sup>+</sup> Isotope" : "Fragment Ion"));
+      byId("st-mz").textContent = chosen.mz + " (" + chosen.rel + "%)";
+      byId("st-type").innerHTML = typeHtml;
+      byId("st-ion").innerHTML = chosen.ion;
+      byId("st-loss").innerHTML = chosen.loss;
       byId("ms-note").innerHTML = chosen.note;
     }
 

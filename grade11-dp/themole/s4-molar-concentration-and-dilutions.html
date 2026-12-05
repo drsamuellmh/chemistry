@@ -128,7 +128,13 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive 3-Unit Concentration Converter &amp; Ion Concentration Splitter:</strong> Pick a solute, choose your starting unit (mol dm<sup>&minus;3</sup>, g dm<sup>&minus;3</sup>, or ppm), and enter a value. Watch all three units update alongside the molar concentration of each individual ion in solution!</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Bench &middot; S1.4.5 Concentration Units &amp; Ions</span>
+              <h3>Convert between mol dm<sup>&minus;3</sup>, g dm<sup>&minus;3</sup>, and ppm and split ionic concentrations</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Pick a solute, choose your starting unit (mol dm<sup>&minus;3</sup>, g dm<sup>&minus;3</sup>, or ppm), and enter a value. Watch all three units update alongside the molar concentration of each individual ion in solution!</div>
 
           <div class="controls">
             <div class="ctrl">
@@ -155,8 +161,14 @@
             </div>
           </div>
 
-          <div class="kpi-row" id="c-kpis" style="margin-top:14px" aria-live="polite"></div>
-          <div class="callout" id="c-ions" style="margin-top:14px" aria-live="polite"></div>
+          <div class="canvas-stage">
+            <canvas id="sol-canvas" width="540" height="190" aria-label="Animated aqueous solution beaker showing dissociated cations and anions scaling with concentration"></canvas>
+            <span class="canvas-cap" id="sol-canvas-cap">Live aqueous model: cations (blue) and anions (red/green) dissociate in exact stoichiometric ratios.</span>
+          </div>
+
+          <div class="stat-row" id="c-kpis" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="c-ions" aria-live="polite"></div>
+          <div class="callout warn wide" id="c-trap" aria-live="polite" style="margin-top:10px"></div>
         </div>
       </div>
     </section>
@@ -202,8 +214,20 @@
           </ol>
         </div>
 
+        <div class="steps" style="margin-bottom:18px">
+          <div class="step"><div class="sn">1</div><div><h4>Weigh the solid by difference on an analytical balance</h4><p>Record the exact mass of solute transferred into a clean beaker (to &plusmn;0.001 g or &plusmn;0.01 g).</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Dissolve and transfer quantitatively with all washings</h4><p>Dissolve in a small volume of distilled water, pour via a funnel into a <strong>volumetric flask</strong>, and rinse the beaker, rod, and funnel into the flask so zero solute is left behind.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Make up to the mark at eye level and invert</h4><p>Add distilled water dropwise until the <strong>bottom of the meniscus</strong> sits on the calibration line at eye level, then stopper and invert repeatedly for uniform concentration.</p></div></div>
+        </div>
+
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive Serial Dilution &amp; Calibration Curve Explorer (Inquiry 2):</strong> Drag the <strong>first slider</strong> to read an unknown CuSO<sub>4</sub>(aq) sample's concentration from the Beer&ndash;Lambert calibration curve (orange marker). Drag the <strong>second slider</strong> to prepare a diluted standard from 0.500 mol dm<sup>&minus;3</sup> stock and watch it plot live as a green ring on the calibration line!</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Explorer &middot; Tool 1 Dilutions &amp; Inquiry 2 Calibration Curve</span>
+              <h3>Interpolate an unknown concentration and plot a live diluted standard</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Drag the <strong>first slider</strong> to read an unknown CuSO<sub>4</sub>(aq) sample's concentration from the Beer&ndash;Lambert calibration curve (orange marker). Drag the <strong>second slider</strong> to prepare a diluted standard from 0.500 mol dm<sup>&minus;3</sup> stock and watch it plot live as a green ring on the calibration line!</div>
 
           <div class="controls">
             <div class="ctrl">
@@ -216,11 +240,22 @@
             </div>
           </div>
 
-          <div class="grid-2" style="margin-top:14px;align-items:start">
-            <div class="card">
-              <svg id="cal-svg" viewBox="0 0 420 260" style="width:100%;display:block" role="img" aria-label="Calibration curve of absorbance versus copper(II) sulfate concentration"></svg>
-            </div>
-            <div class="callout" id="cal-out" aria-live="polite"></div>
+          <svg id="cal-svg" viewBox="0 0 420 260" style="width:100%;max-width:560px;display:block;margin:14px auto 0" role="img" aria-label="Calibration curve of absorbance versus copper(II) sulfate concentration"></svg>
+          <div class="stat-row" id="cal-stats" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="cal-out" aria-live="polite"></div>
+          <div class="callout warn wide" id="cal-trap" aria-live="polite" style="margin-top:10px"></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"A concentrated acid is the same as a strong acid."</h3>
+            <p><strong>Wrong (R3.1.6 link)!</strong> <em>Concentrated vs dilute</em> measures moles of solute per dm<sup>3</sup> (<i>C</i>). <em>Strong vs weak</em> measures how completely an acid ionises in water. 10 mol dm<sup>&minus;3</sup> ethanoic acid is concentrated yet weak; 0.001 mol dm<sup>&minus;3</sup> HCl is dilute yet strong.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"To dilute 20 cm<sup>3</sup> of stock to 100 cm<sup>3</sup>, add 100 cm<sup>3</sup> of water."</h3>
+            <p><strong>Trap!</strong> Adding 100 cm<sup>3</sup> of water gives a final volume of 120 cm<sup>3</sup>! Always calculate <i>V</i><sub>water</sub> = <i>V</i><sub>2</sub> &minus; <i>V</i><sub>1</sub> = 100 &minus; 20 = <strong>80 cm<sup>3</sup></strong> (or make up to the 100.0 cm<sup>3</sup> volumetric flask mark).</p>
           </div>
         </div>
       </div>
@@ -279,7 +314,56 @@
     };
 
     const cSolute = byId("c-solute"), cUnit = byId("c-unit"), cVal = byId("c-val");
-    const cKpis = byId("c-kpis"), cIons = byId("c-ions");
+    const cKpis = byId("c-kpis"), cIons = byId("c-ions"), cTrap = byId("c-trap");
+    const solCanvas = byId("sol-canvas"), solCap = byId("sol-canvas-cap");
+    const reduceMotionS4 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let solIons = [];
+
+    function seedSolIons(s, molDm3) {
+      solIons = [];
+      const units = Math.max(2, Math.min(18, Math.round(Math.log10(molDm3 * 1000 + 1) * 5)));
+      const palette = ["#1f5a96", "#a23b1e", "#266939"];
+      for (let u = 0; u < units; u++) {
+        s.ions.forEach(function (ion, idx) {
+          for (let m = 0; m < ion.mult; m++) {
+            solIons.push({
+              x: 26 + Math.random() * 488,
+              y: 36 + Math.random() * 136,
+              vx: (Math.random() - 0.5) * 1.1,
+              vy: (Math.random() - 0.5) * 1.1,
+              col: palette[idx % palette.length],
+              lbl: ion.sym.replace(/<[^>]+>/g, "").replace(/[\[\]]/g, "").split(" ")[0]
+            });
+          }
+        });
+      }
+      if (solCap) solCap.innerHTML = "Showing <strong>" + units + "</strong> dissolved " + s.label + " units (" + solIons.length + " mobile solute particles in solution).";
+    }
+
+    function renderSolFrame() {
+      if (!solCanvas) return;
+      const ctx = solCanvas.getContext("2d");
+      ctx.clearRect(0, 0, solCanvas.width, solCanvas.height);
+      ctx.fillStyle = "#eaf2fb";
+      ctx.fillRect(0, 22, solCanvas.width, solCanvas.height - 22);
+      ctx.strokeStyle = "#93b8de";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(solCanvas.width, 22); ctx.stroke();
+      solIons.forEach(function (p) {
+        if (!reduceMotionS4) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 16 || p.x > 524) p.vx *= -1;
+          if (p.y < 34 || p.y > 176) p.vy *= -1;
+        }
+        ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 8.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(p.lbl.slice(0, 4), p.x, p.y + 3);
+      });
+      if (!reduceMotionS4) requestAnimationFrame(renderSolFrame);
+    }
 
     function updateConc() {
       const s = SOLUTES[cSolute.value];
@@ -287,6 +371,7 @@
       if (!isFinite(v) || v <= 0) {
         cKpis.innerHTML = "";
         cIons.innerHTML = "<p>Enter a positive concentration value.</p>";
+        cTrap.innerHTML = "";
         return;
       }
       let molDm3, gDm3, ppm;
@@ -303,11 +388,13 @@
         gDm3 = v / 1000;
         molDm3 = gDm3 / s.M;
       }
+      seedSolIons(s, molDm3);
+      if (reduceMotionS4) renderSolFrame();
 
       cKpis.innerHTML =
-        '<div class="kpi"><small>Molar Concentration [' + s.label + ']</small><strong>' + fmtSciHTML(molDm3, 3) + ' mol dm<sup>&minus;3</sup></strong></div>' +
-        '<div class="kpi"><small>Mass Concentration (<i>C</i> &times; <i>M</i>)</small><strong>' + fmtSciHTML(gDm3, 3) + ' g dm<sup>&minus;3</sup></strong></div>' +
-        '<div class="kpi"><small>Parts per Million (mg dm<sup>&minus;3</sup>)</small><strong>' + fmtSciHTML(ppm, 3) + ' ppm</strong></div>';
+        '<div class="stat"><div class="k">Molar [' + s.label + ']</div><div class="v">' + fmtSciHTML(molDm3, 3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">Mass Conc (C &times; M)</div><div class="v">' + fmtSciHTML(gDm3, 3) + ' g dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">Parts per Million</div><div class="v">' + fmtSciHTML(ppm, 3) + ' ppm</div></div>';
 
       const chips = s.ions.map(function (ion) {
         return '<div class="ratio-chip"><strong>' + fmtSciHTML(molDm3 * ion.mult, 3) + ' mol dm<sup>&minus;3</sup></strong>' + ion.sym + ' (&times;' + ion.mult + ')</div>';
@@ -317,17 +404,24 @@
         '<h3>Individual Ion Concentrations in ' + s.label + '(aq)</h3>' +
         '<p style="margin-top:4px;font-size:15.5px">Remember: for ionic solutes, multiply [' + s.label + '] by the subscript of each ion.</p>' +
         '<div class="ratio-grid">' + chips + '</div>';
+
+      const doubledIon = s.ions.find(function (ion) { return ion.mult > 1; });
+      cTrap.innerHTML =
+        '<strong>Unit &amp; Subscript Trap:</strong> ' +
+        (doubledIon ? 'Forgetting the &times;' + doubledIon.mult + ' subscript in ' + s.label + ' undercounts ' + doubledIon.sym + ' as <span class="mono">' + fmtSciHTML(molDm3, 3) + '</span> instead of <span class="mono">' + fmtSciHTML(molDm3 * doubledIon.mult, 3) + ' mol dm<sup>&minus;3</sup></span>. ' : '') +
+        'Forgetting &times;1000 when converting g dm<sup>&minus;3</sup> to ppm (mg dm<sup>&minus;3</sup>) leaves your ppm answer <strong>1000&times; too small</strong> (<span class="mono">' + fmtSciHTML(gDm3, 3) + '</span> instead of <span class="mono">' + fmtSciHTML(ppm, 3) + ' ppm</span>).';
     }
 
     cSolute.addEventListener("change", updateConc);
     cUnit.addEventListener("change", updateConc);
     cVal.addEventListener("input", updateConc);
     updateConc();
+    if (!reduceMotionS4) requestAnimationFrame(renderSolFrame);
 
     /* --- Calibration Curve & Serial Dilution Bench --- */
     const calAbs = byId("cal-abs"), calAbsVal = byId("cal-abs-val");
     const dilV1 = byId("dil-v1"), dilV1Val = byId("dil-v1-val");
-    const calSvg = byId("cal-svg"), calOut = byId("cal-out");
+    const calSvg = byId("cal-svg"), calStats = byId("cal-stats"), calOut = byId("cal-out"), calTrap = byId("cal-trap");
     // Calibration line: Absorbance = 2.00 * C (for C in 0.00 to 0.50 mol dm^-3)
     const STANDARDS = [
       { c: 0.10, a: 0.20 },
@@ -379,15 +473,19 @@
         '<text x="48" y="' + sy(0.50).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5a6573">0.5</text>' +
         '<text x="48" y="' + sy(1.00).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5a6573">1.0</text>';
 
+      calStats.innerHTML =
+        '<div class="stat"><div class="k">Unknown [CuSO&#8324;]</div><div class="v" style="color:var(--brick)">' + cUnknown.toFixed(3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">Diluted Standard C&#8322;</div><div class="v" style="color:var(--green)">' + c2.toFixed(3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">Water Added (V&#8322; &minus; V&#8321;)</div><div class="v">' + vWater.toFixed(1) + ' cm<sup>3</sup></div></div>';
+
       calOut.innerHTML =
-        '<h3>Calibration Readout (Orange Marker)</h3>' +
-        '<p style="margin-top:4px">At Absorbance = <span class="mono">' + abs.toFixed(2) + '</span>, interpolating from the linear best-fit line gives:<br>' +
-        '<span class="formula-pill">[CuSO<sub>4</sub>]<sub>unknown</sub> = ' + cUnknown.toFixed(3) + ' mol dm<sup>&minus;3</sup></span></p>' +
-        '<p class="muted" style="margin-top:6px;font-size:14.5px"><strong>Linear-range rule:</strong> If an unknown has an absorbance above your highest standard (0.90), dilute it quantitatively rather than extrapolating, because Beer&ndash;Lambert linearity breaks down at high concentration.</p>' +
-        '<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">' +
-        '<h3>Diluted Standard (Green Ring &middot; <i>C</i><sub>1</sub><i>V</i><sub>1</sub> = <i>C</i><sub>2</sub><i>V</i><sub>2</sub>)</h3>' +
-        '<p style="margin-top:4px;font-size:15.5px">Pipetting <strong>' + v1.toFixed(1) + ' cm<sup>3</sup></strong> of 0.500 mol dm<sup>&minus;3</sup> stock into a 100.0 cm<sup>3</sup> volumetric flask (adding <strong>' + vWater.toFixed(1) + ' cm<sup>3</sup></strong> of distilled water) produces a standard of:<br>' +
-        '<span class="mono"><i>C</i><sub>2</sub> = (0.500 &times; ' + v1.toFixed(1) + ') / 100.0 = <strong>' + c2.toFixed(3) + ' mol dm<sup>&minus;3</sup></strong></span> (expected <i>A</i> = ' + a2.toFixed(2) + ')</p>';
+        '<h3>Calibration &amp; Dilution Explanation</h3>' +
+        '<p style="margin-top:4px"><strong>Orange marker (unknown):</strong> At absorbance <span class="mono">' + abs.toFixed(2) + '</span>, interpolating from the linear Beer&ndash;Lambert line (slope 2.00 dm<sup>3</sup> mol<sup>&minus;1</sup>) gives <span class="mono">[CuSO<sub>4</sub>] = ' + cUnknown.toFixed(3) + ' mol dm<sup>&minus;3</sup></span>. If an unknown exceeds the highest standard (0.90), dilute it quantitatively rather than extrapolating, because Beer&ndash;Lambert linearity breaks down at high concentration.</p>' +
+        '<p style="margin-top:6px"><strong>Green ring (diluted standard):</strong> Pipetting <strong>' + v1.toFixed(1) + ' cm<sup>3</sup></strong> of 0.500 mol dm<sup>&minus;3</sup> stock into a 100.0 cm<sup>3</sup> volumetric flask (adding <strong>' + vWater.toFixed(1) + ' cm<sup>3</sup></strong> of distilled water) conserves moles of solute (<span class="mono"><i>C</i><sub>1</sub><i>V</i><sub>1</sub> = <i>C</i><sub>2</sub><i>V</i><sub>2</sub></span>), giving <span class="mono"><i>C</i><sub>2</sub> = ' + c2.toFixed(3) + ' mol dm<sup>&minus;3</sup></span> and expected absorbance <span class="mono">' + a2.toFixed(2) + '</span>.</p>';
+
+      const wrongC2 = (0.500 * v1) / (100.0 + v1);
+      calTrap.innerHTML =
+        '<strong>Without Subtracting <i>V</i><sub>1</sub> (Dilution Trap):</strong> Adding 100.0 cm<sup>3</sup> of water directly to ' + v1.toFixed(1) + ' cm<sup>3</sup> of stock gives a total volume of <strong>' + (100.0 + v1).toFixed(1) + ' cm<sup>3</sup></strong>, producing a wrong concentration of <span class="mono">' + wrongC2.toFixed(3) + ' mol dm<sup>&minus;3</sup></span> instead of <span class="mono">' + c2.toFixed(3) + ' mol dm<sup>&minus;3</sup></span>!';
     }
 
     calAbs.addEventListener("input", updateCal);

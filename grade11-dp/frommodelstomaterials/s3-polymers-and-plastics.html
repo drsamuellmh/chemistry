@@ -122,11 +122,14 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Natural vs Synthetic Polymer Explorer</h3>
+            <div>
+              <span class="bench-kicker">Interactive Polymer Explorer &middot; Structure, IMF &amp; Biodegradability</span>
+              <h3>Natural vs Synthetic Polymer Explorer</h3>
+            </div>
             <span class="badge sl">Select a polymer</span>
           </div>
 
-          <div class="btn-row" id="poly-pick" role="group" aria-label="Select polymer to inspect" style="margin-bottom:14px">
+          <div class="btn-row" id="poly-pick" role="group" aria-label="Select polymer to inspect" style="margin-bottom:10px">
             <button class="btn active" type="button" data-poly="pe" aria-pressed="true">Poly(ethene) (Synthetic)</button>
             <button class="btn" type="button" data-poly="pvc" aria-pressed="false">PVC (Synthetic)</button>
             <button class="btn" type="button" data-poly="dna" aria-pressed="false">DNA (Natural)</button>
@@ -134,18 +137,27 @@
             <button class="btn" type="button" data-poly="starch" aria-pressed="false">Starch (Natural)</button>
           </div>
 
+          <div class="ctrl-row" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <span style="font-weight:700;font-size:14px;color:var(--muted)">Environment test:</span>
+            <div class="btn-row" id="poly-env" role="group" aria-label="Select polymer test condition" style="margin:0">
+              <button class="btn active" type="button" data-env="room" aria-pressed="true">Room Temp (25 &deg;C)</button>
+              <button class="btn" type="button" data-env="water" aria-pressed="false">Add Water &amp; Enzymes (Hydrolysis)</button>
+            </div>
+            <button class="btn" type="button" id="poly-play" aria-pressed="true">Pause motion</button>
+          </div>
+
           <div class="svg-stage">
-            <svg id="poly-svg" viewBox="0 0 760 260" role="img" aria-label="Schematic chain diagram of selected synthetic or natural polymer" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto"></svg>
+            <canvas id="poly-canvas" width="760" height="270" role="img" aria-label="Animated polymer chain simulation showing chain linkages, intermolecular forces, and response to water and enzymes" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:10px"></canvas>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px">
-            <div class="ro-card"><span class="ro-k">Origin</span><span class="ro-v" id="po-orig">Synthetic</span></div>
-            <div class="ro-card"><span class="ro-k">Monomer(s)</span><span class="ro-v" id="po-mono">Ethene (1 type)</span></div>
-            <div class="ro-card"><span class="ro-k">Linkage / IMF</span><span class="ro-v" id="po-link">C&minus;C / London</span></div>
-            <div class="ro-card"><span class="ro-k">Biodegradable?</span><span class="ro-v" id="po-bio">No (inert C&minus;C)</span></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Origin</div><div class="v" id="po-orig">Synthetic</div></div>
+            <div class="stat"><div class="k">Monomer(s)</div><div class="v" id="po-mono">Ethene (1 type)</div></div>
+            <div class="stat"><div class="k">Linkage / IMF</div><div class="v" id="po-link">C&minus;C / London</div></div>
+            <div class="stat"><div class="k">Biodegradable?</div><div class="v" id="po-bio">No (inert C&minus;C)</div></div>
           </div>
 
-          <div id="poly-detail" class="readout" aria-live="polite" style="margin-top:12px"></div>
+          <div id="poly-detail" class="callout wide" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -218,6 +230,44 @@
             </ol>
           </div>
         </details>
+        <h3 style="margin-top:22px">3-Step Causal Chain: Why Polyalkenes Persist While Natural Polymers Degrade</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <span class="sn">1</span>
+            <div>
+              <h4>Check the polarity of the backbone bonds</h4>
+              <p>Poly(ethene), poly(propene), and PVC have backbones made solely of strong, non-polar C&minus;C single bonds, whereas proteins, starch, DNA, and polyesters contain polar amide, glycosidic, phosphodiester, or ester linkages.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">2</span>
+            <div>
+              <h4>Match bond polarity to water and enzyme attack</h4>
+              <p>Polar linkages carry partial charges (&delta;<sup>+</sup>/&delta;<sup>&minus;</sup>) that attract water molecules and microbial enzyme active sites, enabling hydrolysis back into small monomers. Non-polar C&minus;C chains offer no site for hydrolysis.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="sn">3</span>
+            <div>
+              <h4>Connect chemical stability to environmental persistence</h4>
+              <p>Because natural microbes cannot hydrolyse saturated hydrocarbon backbones, discarded polyalkenes remain intact in landfills, soils, and oceans for centuries, fragmenting mechanically into microplastics.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 1</span>
+            <p class="m-wrong">&ldquo;Plastics are tough because intermolecular forces between chains are stronger than covalent bonds.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Individual intermolecular forces are much weaker than covalent bonds, but polymer chains are so long that thousands of London dispersion (or dipole&ndash;dipole) forces add up cumulatively alongside physical chain entanglement.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Trap 2</span>
+            <p class="m-wrong">&ldquo;All synthetic plastics are permanently non-biodegradable.&rdquo;</p>
+            <p class="m-right"><strong>Mark-scheme reality:</strong> Addition polyalkenes resist biodegradation because of their non-polar C&minus;C backbone, whereas synthetic condensation polyesters such as PLA contain polar ester links that microbes can hydrolyse.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -247,146 +297,340 @@
         orig: "Synthetic (homopolymer)",
         mono: "Ethene (1 type)",
         link: "C\u2212C / London forces",
-        bio: "No (non-biodegradable)",
-        detail: "<strong>Poly(ethene):</strong> Saturated hydrocarbon chains packed loosely with non-polar C&minus;C and C&minus;H bonds. Lightweight, hydrophobic, chemically unreactive, and electrically insulating. Used in bottles, films, and bags.",
-        draw: function () {
-          let s = '<text x="380" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1F5A96">Poly(ethene): Repeating &minus;CH\u2082&minus;CH\u2082&minus; Homopolymer Chains</text>';
-          [92, 168].forEach(function (y) {
-            s += '<line x1="65" y1="' + y + '" x2="695" y2="' + y + '" stroke="#1F5A96" stroke-width="4" stroke-linecap="round"/>';
-            for (let i = 0; i < 6; i++) {
-              const x = 110 + i * 105;
-              s += '<rect x="' + (x - 36) + '" y="' + (y - 20) + '" width="72" height="40" rx="8" fill="#EAF2FB" stroke="#1F5A96" stroke-width="2"/>';
-              s += '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1B2430">CH\u2082\u2212CH\u2082</text>';
-            }
-          });
-          for (let i = 0; i < 6; i++) {
-            const x = 110 + i * 105;
-            s += '<line x1="' + x + '" y1="114" x2="' + x + '" y2="146" stroke="#5A6573" stroke-width="1.6" stroke-dasharray="3 3"/>';
-          }
-          s += '<text x="380" y="232" text-anchor="middle" font-size="12.5" fill="#44505E">Non-polar chains held together by cumulative London dispersion forces (dashed lines)</text>';
-          return s;
-        }
+        bio: "No (inert C\u2212C)",
+        biodeg: false,
+        color: "#1F5A96",
+        fill: "#EAF2FB",
+        unit: "CH\u2082\u2212CH\u2082",
+        imfLabel: "Non-polar chains held together by cumulative London dispersion forces",
+        roomDetail: "<strong>Poly(ethene) at 25 &deg;C:</strong> Saturated hydrocarbon chains packed loosely with non-polar C&minus;C and C&minus;H bonds. Lightweight, chemically unreactive, and electrically insulating.",
+        waterDetail: "<strong>Poly(ethene) + Water &amp; Enzymes:</strong> Water molecules bounce away because non-polar hydrocarbon chains are hydrophobic (cannot form H-bonds with water), and microbes have no polar bond to hydrolyse. Poly(ethene) persists in landfills."
       },
       pvc: {
         orig: "Synthetic (homopolymer)",
         mono: "Chloroethene (1 type)",
         link: "C\u2212C / dipole\u2013dipole",
-        bio: "No (non-biodegradable)",
-        detail: "<strong>Poly(chloroethene) (PVC):</strong> Each repeat unit carries a polar C&minus;Cl bond. Permanent dipole&ndash;dipole attractions between chains make rigid PVC stiffer and stronger than poly(ethene), ideal for window frames and water pipes.",
-        draw: function () {
-          let s = '<text x="380" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1D7A56">Poly(chloroethene) (PVC): Polar C&minus;Cl Side Groups</text>';
-          [92, 168].forEach(function (y) {
-            s += '<line x1="65" y1="' + y + '" x2="695" y2="' + y + '" stroke="#1D7A56" stroke-width="4" stroke-linecap="round"/>';
-            for (let i = 0; i < 6; i++) {
-              const x = 110 + i * 105;
-              s += '<rect x="' + (x - 38) + '" y="' + (y - 20) + '" width="76" height="40" rx="8" fill="#E6F6EE" stroke="#1D7A56" stroke-width="2"/>';
-              s += '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">CH\u2082\u2212CHCl</text>';
-            }
-          });
-          for (let i = 0; i < 6; i++) {
-            const x = 110 + i * 105;
-            s += '<line x1="' + x + '" y1="114" x2="' + x + '" y2="146" stroke="#1D7A56" stroke-width="2" stroke-dasharray="4 3"/>';
-          }
-          s += '<text x="380" y="232" text-anchor="middle" font-size="12.5" fill="#44505E">Polar C(\u03B4\u207A)&minus;Cl(\u03B4\u207B) groups create permanent dipole&ndash;dipole attractions between chains</text>';
-          return s;
-        }
+        bio: "No (inert C\u2212C)",
+        biodeg: false,
+        color: "#1D7A56",
+        fill: "#E6F6EE",
+        unit: "CH\u2082\u2212CHCl",
+        imfLabel: "Polar C(\u03B4\u207A)\u2212Cl(\u03B4\u207B) side groups create permanent dipole\u2013dipole attractions between chains",
+        roomDetail: "<strong>Poly(chloroethene) (PVC) at 25 &deg;C:</strong> Polar C&minus;Cl side groups create permanent dipole&ndash;dipole attractions between chains, making rigid PVC stiffer and stronger than poly(ethene) for pipes and window frames.",
+        waterDetail: "<strong>PVC + Water &amp; Enzymes:</strong> Despite polar C&minus;Cl side groups, the main backbone is still purely non-polar C&minus;C single bonds. Water and enzymes cannot hydrolyse the backbone, so PVC is non-biodegradable."
       },
       dna: {
         orig: "Natural (copolymer)",
-        mono: "4 nucleotides (A, T, C, G)",
+        mono: "4 nucleotides (A,T,C,G)",
         link: "Sugar\u2013phosphate / H-bonds",
         bio: "Yes (enzymatic)",
-        detail: "<strong>DNA (Deoxyribonucleic acid):</strong> A natural copolymer made from four nucleotide monomers linked by sugar&ndash;phosphate (phosphodiester) bonds into two complementary strands twisted into a 3D double helix held together by hydrogen bonds between base pairs.",
-        draw: function () {
-          let s = '<text x="380" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#6B3FA0">DNA: Natural Copolymer Double Helix (4 Nucleotide Monomers)</text>';
-          let p1 = "M 90 135", p2 = "M 90 135";
-          for (let x = 90; x <= 670; x += 10) {
-            const rad = (x - 90) * 0.022;
-            const y1 = 135 - Math.sin(rad) * 34;
-            const y2 = 135 + Math.sin(rad) * 34;
-            p1 += " L " + x + " " + y1.toFixed(1);
-            p2 += " L " + x + " " + y2.toFixed(1);
-          }
-          const bases = ["A\u2013T", "G\u2013C", "C\u2013G", "T\u2013A", "A\u2013T", "G\u2013C", "T\u2013A", "C\u2013G"];
-          for (let i = 0; i < bases.length; i++) {
-            const x = 130 + i * 72;
-            const rad = (x - 90) * 0.022;
-            const y1 = 135 - Math.sin(rad) * 34;
-            const y2 = 135 + Math.sin(rad) * 34;
-            s += '<line x1="' + x + '" y1="' + y1.toFixed(1) + '" x2="' + x + '" y2="' + y2.toFixed(1) + '" stroke="#9C5B00" stroke-width="2.2" stroke-dasharray="3 2"/>';
-            s += '<text x="' + x + '" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B3FA0">' + bases[i] + '</text>';
-          }
-          s += '<path d="' + p1 + '" fill="none" stroke="#6B3FA0" stroke-width="4"/>';
-          s += '<path d="' + p2 + '" fill="none" stroke="#1F5A96" stroke-width="4"/>';
-          s += '<text x="380" y="234" text-anchor="middle" font-size="12.5" fill="#44505E">Sugar&ndash;phosphate backbones linked by hydrogen-bonded complementary base pairs</text>';
-          return s;
-        }
+        biodeg: true,
+        color: "#6B3FA0",
+        fill: "#F4EFFA",
+        unit: "DNA",
+        imfLabel: "Sugar\u2013phosphate (phosphodiester) backbones linked by hydrogen-bonded base pairs",
+        roomDetail: "<strong>DNA at 25 &deg;C:</strong> A natural copolymer of four nucleotide monomers twisted into a 3D double helix held together by hydrogen bonds between complementary A&ndash;T and G&ndash;C base pairs.",
+        waterDetail: "<strong>DNA + Water &amp; Enzymes:</strong> Polar sugar&ndash;phosphate (phosphodiester) linkages allow nuclease enzymes to catalyse hydrolysis, breaking the polynucleotide strand cleanly back into individual nucleotides."
       },
       protein: {
         orig: "Natural (copolymer)",
         mono: "20 amino acids",
-        link: "Amide (peptide) / H-bonds",
+        link: "Amide / H-bonds",
         bio: "Yes (hydrolysis)",
-        detail: "<strong>Proteins:</strong> Natural polyamides formed by condensation of different amino acid monomers joined by amide (peptide) links (&minus;CONH&minus;). Enzymes readily hydrolyse peptide links during digestion and decomposition.",
-        draw: function () {
-          let s = '<text x="380" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#B83B5E">Proteins: Polypeptide Chains Linked by Amide (Peptide) Bonds</text>';
-          const aas = [{ n: "Gly", c: "#EAF2FB", b: "#1F5A96" }, { n: "Ala", c: "#FCE8EE", b: "#B83B5E" }, { n: "Ser", c: "#E6F6EE", b: "#1D7A56" }, { n: "Val", c: "#FFF6E5", b: "#9C5B00" }, { n: "Lys", c: "#F4EFFA", b: "#6B3FA0" }];
-          s += '<line x1="75" y1="130" x2="685" y2="130" stroke="#B83B5E" stroke-width="3.5"/>';
-          aas.forEach(function (a, i) {
-            const x = 128 + i * 126;
-            s += '<rect x="' + (x - 34) + '" y="102" width="68" height="56" rx="12" fill="' + a.c + '" stroke="' + a.b + '" stroke-width="2.4"/>';
-            s += '<text x="' + x + '" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2430">' + a.n + '</text>';
-            if (i < aas.length - 1) {
-              s += '<text x="' + (x + 63) + '" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B83B5E">CONH</text>';
-            }
-          });
-          s += '<text x="380" y="210" text-anchor="middle" font-size="12.5" fill="#44505E">Polar amide (&minus;CONH&minus;) linkages can be hydrolysed by enzymes back into amino acids</text>';
-          s += '<text x="380" y="232" text-anchor="middle" font-size="11" fill="#5A6573">(Gly, Ala, Ser, Val, Lys are standard abbreviations for five different amino acid monomers)</text>';
-          return s;
-        }
+        biodeg: true,
+        color: "#B83B5E",
+        fill: "#FCE8EE",
+        unit: "AA",
+        imfLabel: "Polar amide (\u2212CONH\u2212) linkages connect amino acids (Gly, Ala, Ser, Val, Lys)",
+        roomDetail: "<strong>Proteins at 25 &deg;C:</strong> Natural polyamides built from different amino acid monomers joined by polar amide (peptide) links (&minus;CONH&minus;), folded into 3D shapes by hydrogen bonding.",
+        waterDetail: "<strong>Proteins + Water &amp; Enzymes:</strong> Water molecules and protease enzymes attack the polar amide (&minus;CONH&minus;) bonds, hydrolysing the polypeptide chain back into free amino acids during digestion and decomposition."
       },
       starch: {
         orig: "Natural (homopolymer)",
         mono: "Glucose (1 type)",
         link: "Glycosidic (\u2212O\u2212) / H-bonds",
         bio: "Yes (hydrolysis)",
-        detail: "<strong>Starch:</strong> Natural energy-storage polymer in plants built by condensation of glucose monomers joined by oxygen-bridge (glycosidic, &minus;C&minus;O&minus;C&minus;) links. Amylase enzymes hydrolyse starch rapidly back into glucose.",
-        draw: function () {
-          let s = '<text x="380" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#9C5B00">Starch: Polysaccharide Chain of Glucose Units</text>';
-          s += '<line x1="75" y1="130" x2="685" y2="130" stroke="#9C5B00" stroke-width="3.5"/>';
-          for (let i = 0; i < 5; i++) {
-            const x = 128 + i * 126;
-            s += '<polygon points="' + (x - 28) + ',130 ' + (x - 14) + ',104 ' + (x + 14) + ',104 ' + (x + 28) + ',130 ' + (x + 14) + ',156 ' + (x - 14) + ',156" fill="#FFF6E5" stroke="#9C5B00" stroke-width="2.4"/>';
-            s += '<text x="' + x + '" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">Glc</text>';
-            if (i < 4) {
-              s += '<circle cx="' + (x + 63) + '" cy="130" r="11" fill="#FFFFFF" stroke="#9C5B00" stroke-width="2"/>';
-              s += '<text x="' + (x + 63) + '" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9C5B00">O</text>';
-            }
-          }
-          s += '<text x="380" y="218" text-anchor="middle" font-size="12.5" fill="#44505E">Oxygen bridges (glycosidic links) are broken (cleaved) by water and enzymes during digestion</text>';
-          return s;
-        }
+        biodeg: true,
+        color: "#9C5B00",
+        fill: "#FFF6E5",
+        unit: "Glc",
+        imfLabel: "Oxygen-bridge (glycosidic, \u2212C\u2212O\u2212C\u2212) links connect glucose rings",
+        roomDetail: "<strong>Starch at 25 &deg;C:</strong> Natural plant energy-storage polymer built by condensation of glucose monomers linked by polar oxygen-bridge (glycosidic) bonds.",
+        waterDetail: "<strong>Starch + Water &amp; Enzymes:</strong> Amylase enzymes catalyse the addition of water across the polar glycosidic (&minus;C&minus;O&minus;C&minus;) bridges, rapidly hydrolysing starch back into soluble glucose monomers."
       }
     };
 
-    function showPoly(key) {
-      const p = POLYS[key];
-      byId("poly-svg").innerHTML = '<rect x="0" y="0" width="760" height="260" fill="#FFFFFF" rx="10"/>' + p.draw();
+    let curPoly = "pe";
+    let curPolyEnv = "room";
+    const reduceMotionP = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let polyRunning = !reduceMotionP;
+    let polyTick = 0;
+
+    const pCanvas = byId("poly-canvas");
+    const pctx = pCanvas.getContext("2d");
+    const pdpr = Math.min(window.devicePixelRatio || 1, 2);
+    pCanvas.width = 760 * pdpr;
+    pCanvas.height = 270 * pdpr;
+    pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
+
+    const waterDrops = [];
+    for (let i = 0; i < 10; i++) {
+      waterDrops.push({ x: 95 + i * 64, y: 48 + (i % 3) * 14, vy: 1.1 + (i % 3) * 0.25, phase: i * 0.7 });
+    }
+
+    function updatePolyReadout() {
+      const p = POLYS[curPoly];
       byId("po-orig").textContent = p.orig;
       byId("po-mono").textContent = p.mono;
       byId("po-link").textContent = p.link;
       byId("po-bio").textContent = p.bio;
-      byId("poly-detail").innerHTML = p.detail;
-      document.querySelectorAll("#poly-pick button").forEach(function (b) {
-        const act = b.dataset.poly === key;
-        b.classList.toggle("active", act);
-        b.setAttribute("aria-pressed", act ? "true" : "false");
-      });
+      const det = byId("poly-detail");
+      if (curPolyEnv === "water") {
+        det.className = p.biodeg ? "callout wide good" : "callout wide trap";
+        det.innerHTML = p.waterDetail;
+      } else {
+        det.className = "callout wide";
+        det.innerHTML = p.roomDetail;
+      }
     }
-    document.querySelectorAll("#poly-pick button").forEach(function (b) {
-      b.addEventListener("click", function () { showPoly(b.dataset.poly); });
+
+    function renderPolyFrame() {
+      const p = POLYS[curPoly];
+      if (polyRunning) polyTick += 0.045;
+      const vib = Math.sin(polyTick) * 2.2;
+      const cleaveSplit = (curPolyEnv === "water" && p.biodeg) ? (0.5 + 0.5 * Math.sin(polyTick * 0.9)) * 18 : 0;
+
+      pctx.clearRect(0, 0, 760, 270);
+      pctx.fillStyle = "#FFFFFF";
+      pctx.fillRect(0, 0, 760, 270);
+
+      pctx.fillStyle = p.color;
+      pctx.font = "700 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      pctx.textAlign = "center";
+      const envTag = curPolyEnv === "water" ? (p.biodeg ? " (Hydrolysis: polar links cleaved by H\u2082O)" : " (Hydrophobic: H\u2082O repelled, C\u2212C intact)") : " (Room temp 25 \u00B0C)";
+      pctx.fillText(p.orig + " \u00B7 " + p.mono + envTag, 380, 28);
+
+      if (curPoly === "pe" || curPoly === "pvc") {
+        [98, 174].forEach(function (baseY, rowIdx) {
+          const y = baseY + (rowIdx === 0 ? vib : -vib);
+          pctx.strokeStyle = p.color;
+          pctx.lineWidth = 4;
+          pctx.beginPath();
+          pctx.moveTo(62, y);
+          pctx.lineTo(698, y);
+          pctx.stroke();
+          for (let i = 0; i < 6; i++) {
+            const x = 110 + i * 108;
+            pctx.fillStyle = p.fill;
+            pctx.strokeStyle = p.color;
+            pctx.lineWidth = 2;
+            pctx.beginPath();
+            pctx.roundRect(x - 38, y - 19, 76, 38, 8);
+            pctx.fill();
+            pctx.stroke();
+            pctx.fillStyle = "#1B2430";
+            pctx.font = "700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+            pctx.textAlign = "center";
+            pctx.fillText(p.unit, x, y + 4.5);
+          }
+        });
+        // IMF dashed lines
+        pctx.setLineDash([4, 4]);
+        pctx.strokeStyle = curPoly === "pvc" ? "#1D7A56" : "#5A6573";
+        pctx.lineWidth = 1.8;
+        for (let i = 0; i < 6; i++) {
+          const x = 110 + i * 108;
+          pctx.beginPath();
+          pctx.moveTo(x, 118 + vib);
+          pctx.lineTo(x, 154 - vib);
+          pctx.stroke();
+        }
+        pctx.setLineDash([]);
+      } else if (curPoly === "dna") {
+        const bases = ["A\u2013T", "G\u2013C", "C\u2013G", "T\u2013A", "A\u2013T", "G\u2013C", "T\u2013A", "C\u2013G"];
+        for (let i = 0; i < bases.length; i++) {
+          const x = 128 + i * 72;
+          const rad = (x - 90) * 0.022 + polyTick * 0.25;
+          const y1 = 138 - Math.sin(rad) * 32 - cleaveSplit * 0.6;
+          const y2 = 138 + Math.sin(rad) * 32 + cleaveSplit * 0.6;
+          pctx.setLineDash([3, 3]);
+          pctx.strokeStyle = "#9C5B00";
+          pctx.lineWidth = 2;
+          pctx.beginPath();
+          pctx.moveTo(x, y1);
+          pctx.lineTo(x, y2);
+          pctx.stroke();
+          pctx.setLineDash([]);
+          pctx.fillStyle = "#6B3FA0";
+          pctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          pctx.textAlign = "center";
+          pctx.fillText(bases[i], x, 206);
+        }
+        [1, -1].forEach(function (dir) {
+          pctx.strokeStyle = dir === 1 ? "#6B3FA0" : "#1F5A96";
+          pctx.lineWidth = 4;
+          pctx.beginPath();
+          for (let x = 90; x <= 670; x += 8) {
+            const rad = (x - 90) * 0.022 + polyTick * 0.25;
+            const y = 138 - dir * Math.sin(rad) * 32 - dir * cleaveSplit * 0.6;
+            if (x === 90) pctx.moveTo(x, y);
+            else pctx.lineTo(x, y);
+          }
+          pctx.stroke();
+        });
+      } else if (curPoly === "protein") {
+        const aas = [
+          { n: "Gly", c: "#EAF2FB", b: "#1F5A96" },
+          { n: "Ala", c: "#FCE8EE", b: "#B83B5E" },
+          { n: "Ser", c: "#E6F6EE", b: "#1D7A56" },
+          { n: "Val", c: "#FFF6E5", b: "#9C5B00" },
+          { n: "Lys", c: "#F4EFFA", b: "#6B3FA0" }
+        ];
+        aas.forEach(function (a, i) {
+          const x = 128 + i * 126 + (i - 2) * (cleaveSplit * 0.7);
+          const y = 136 + (i % 2 === 0 ? vib : -vib);
+          if (i < aas.length - 1) {
+            const nx = 128 + (i + 1) * 126 + (i - 1) * (cleaveSplit * 0.7);
+            if (cleaveSplit < 8) {
+              pctx.strokeStyle = "#B83B5E";
+              pctx.lineWidth = 3.5;
+              pctx.beginPath();
+              pctx.moveTo(x + 34, y);
+              pctx.lineTo(nx - 34, 136 + ((i + 1) % 2 === 0 ? vib : -vib));
+              pctx.stroke();
+            }
+            pctx.fillStyle = cleaveSplit >= 8 ? "#1D7A56" : "#B83B5E";
+            pctx.font = "700 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+            pctx.textAlign = "center";
+            pctx.fillText(cleaveSplit >= 8 ? "Cleaved" : "CONH", (x + nx) / 2, 112);
+          }
+          pctx.fillStyle = a.c;
+          pctx.strokeStyle = a.b;
+          pctx.lineWidth = 2.4;
+          pctx.beginPath();
+          pctx.roundRect(x - 32, y - 26, 64, 52, 12);
+          pctx.fill();
+          pctx.stroke();
+          pctx.fillStyle = "#1B2430";
+          pctx.font = "700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          pctx.textAlign = "center";
+          pctx.fillText(a.n, x, y + 5);
+        });
+      } else if (curPoly === "starch") {
+        for (let i = 0; i < 5; i++) {
+          const x = 128 + i * 126 + (i - 2) * (cleaveSplit * 0.7);
+          const y = 136 + (i % 2 === 0 ? vib : -vib);
+          if (i < 4) {
+            const nx = 128 + (i + 1) * 126 + (i - 1) * (cleaveSplit * 0.7);
+            if (cleaveSplit < 8) {
+              pctx.strokeStyle = "#9C5B00";
+              pctx.lineWidth = 3.5;
+              pctx.beginPath();
+              pctx.moveTo(x + 28, y);
+              pctx.lineTo(nx - 28, 136 + ((i + 1) % 2 === 0 ? vib : -vib));
+              pctx.stroke();
+            }
+            pctx.fillStyle = "#FFFFFF";
+            pctx.strokeStyle = cleaveSplit >= 8 ? "#1D7A56" : "#9C5B00";
+            pctx.lineWidth = 2;
+            pctx.beginPath();
+            pctx.arc((x + nx) / 2, 136, 11, 0, Math.PI * 2);
+            pctx.fill();
+            pctx.stroke();
+            pctx.fillStyle = cleaveSplit >= 8 ? "#1D7A56" : "#9C5B00";
+            pctx.font = "700 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+            pctx.textAlign = "center";
+            pctx.fillText(cleaveSplit >= 8 ? "OH" : "O", (x + nx) / 2, 140);
+          }
+          pctx.fillStyle = "#FFF6E5";
+          pctx.strokeStyle = "#9C5B00";
+          pctx.lineWidth = 2.4;
+          pctx.beginPath();
+          pctx.moveTo(x - 28, y);
+          pctx.lineTo(x - 14, y - 24);
+          pctx.lineTo(x + 14, y - 24);
+          pctx.lineTo(x + 28, y);
+          pctx.lineTo(x + 14, y + 24);
+          pctx.lineTo(x - 14, y + 24);
+          pctx.closePath();
+          pctx.fill();
+          pctx.stroke();
+          pctx.fillStyle = "#1B2430";
+          pctx.font = "700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          pctx.textAlign = "center";
+          pctx.fillText("Glc", x, y + 4.5);
+        }
+      }
+
+      // Draw animated H2O molecules in Water & Enzymes mode
+      if (curPolyEnv === "water") {
+        waterDrops.forEach(function (w) {
+          const bounceY = p.biodeg
+            ? 84 + Math.abs(Math.sin(polyTick + w.phase)) * 52
+            : 46 + Math.abs(Math.sin(polyTick * 1.4 + w.phase)) * 26;
+          pctx.fillStyle = p.biodeg ? "#0E7490" : "#3B82F6";
+          pctx.beginPath();
+          pctx.arc(w.x, bounceY, 8, 0, Math.PI * 2);
+          pctx.fill();
+          pctx.fillStyle = "#FFFFFF";
+          pctx.font = "700 8px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+          pctx.textAlign = "center";
+          pctx.fillText("H\u2082O", w.x, bounceY + 3);
+        });
+      }
+
+      pctx.fillStyle = "#44505E";
+      pctx.font = "600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+      pctx.textAlign = "center";
+      pctx.fillText(p.imfLabel, 380, 248);
+    }
+
+    function polyLoop() {
+      renderPolyFrame();
+      if (polyRunning) requestAnimationFrame(polyLoop);
+    }
+
+    const polyPlayBtn = byId("poly-play");
+    if (!polyRunning) {
+      polyPlayBtn.setAttribute("aria-pressed", "false");
+      polyPlayBtn.textContent = "Play motion";
+    }
+    polyPlayBtn.addEventListener("click", function () {
+      polyRunning = !polyRunning;
+      polyPlayBtn.setAttribute("aria-pressed", polyRunning ? "true" : "false");
+      polyPlayBtn.textContent = polyRunning ? "Pause motion" : "Play motion";
+      if (polyRunning) requestAnimationFrame(polyLoop);
+      else renderPolyFrame();
     });
-    showPoly("pe");
+
+    document.querySelectorAll("#poly-pick button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curPoly = b.dataset.poly;
+        document.querySelectorAll("#poly-pick button").forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        updatePolyReadout();
+        if (!polyRunning) renderPolyFrame();
+      });
+    });
+
+    document.querySelectorAll("#poly-env button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        curPolyEnv = b.dataset.env;
+        document.querySelectorAll("#poly-env button").forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        updatePolyReadout();
+        if (!polyRunning) renderPolyFrame();
+      });
+    });
+
+    updatePolyReadout();
+    polyLoop();
 
     quickCheck(byId("qc-s3"), [
       {

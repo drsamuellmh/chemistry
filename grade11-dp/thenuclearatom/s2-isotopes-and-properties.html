@@ -87,7 +87,13 @@
           <div class="scroll-x" style="margin-top:16px">
             <svg id="h-iso-svg" viewBox="0 0 720 225" style="width:100%;min-width:560px;display:block" role="img" aria-label="Comparison of hydrogen isotopes: protium, deuterium, and tritium"></svg>
           </div>
-          <div class="callout" id="h-iso-note" aria-live="polite" style="margin-top:14px"></div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Selected View</div><div class="v" id="st-h-name" style="color:var(--blue)">Protium (¹H)</div></div>
+            <div class="stat"><div class="k">Nucleus (p⁺ / n⁰)</div><div class="v" id="st-h-nuc">1p⁺, 0n⁰</div></div>
+            <div class="stat"><div class="k">Electrons</div><div class="v" id="st-h-e">1e⁻ (same)</div></div>
+          </div>
+          <div class="callout wide" id="h-iso-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -132,7 +138,23 @@
             <button class="btn" type="button" data-prop="uf6" aria-pressed="false"><sup>235</sup>UF<sub>6</sub> vs <sup>238</sup>UF<sub>6</sub> gaseous diffusion</button>
           </div>
 
-          <div id="prop-panel" aria-live="polite" style="margin-top:16px"></div>
+          <div id="prop-panel" style="margin-top:16px"></div>
+
+          <div class="card" style="margin-top:14px;padding:14px;background:#f7f9fc">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <strong id="diff-title" style="font-size:15px">Live Particle Speed Model (Fixed <i>T</i> &rArr; Same Average KE = &frac12;<i>mv</i><sup>2</sup>)</strong>
+              <button class="btn" type="button" id="diff-anim-btn" aria-pressed="true" style="padding:4px 11px;font-size:13.5px">Pause particles</button>
+            </div>
+            <canvas id="diff-canvas" width="700" height="170" style="width:100%;max-width:700px;height:auto;display:block;margin:0 auto;border-radius:8px;background:#fff;border:1px solid #d5dae1" aria-label="Animated side-by-side gas chamber showing lighter isotope molecules moving faster than heavier isotope molecules at the same temperature"></canvas>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Property Tested</div><div class="v" id="st-p-prop" style="color:var(--blue)">Gas Density &amp; bp</div></div>
+            <div class="stat"><div class="k">Key Numeric Shift</div><div class="v" id="st-p-val">0.089 &rarr; 0.266 g dm⁻³</div></div>
+            <div class="stat"><div class="k">Relative Speed (v₁ / v₂)</div><div class="v" id="st-p-spd" style="color:var(--purple)">1.73 &times; faster</div></div>
+            <div class="stat"><div class="k">Chemical Behaviour</div><div class="v" id="st-p-chem" style="color:var(--green)">Identical</div></div>
+          </div>
+          <div class="callout wide" id="prop-explain" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -166,7 +188,13 @@
           <div class="scroll-x" style="margin-top:16px">
             <svg id="tracer-svg" viewBox="0 0 740 165" style="width:100%;min-width:580px;display:block" role="img" aria-label="Oxygen-18 isotope tracer diagram for esterification"></svg>
           </div>
-          <div class="callout teal" id="tracer-note" aria-live="polite" style="margin-top:14px"></div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Bond Tested</div><div class="v" id="st-tr-bond" style="color:var(--blue)">Alcohol C&ndash;O</div></div>
+            <div class="stat"><div class="k">Where ¹⁸O Goes</div><div class="v" id="st-tr-loc">Water (mass 20)</div></div>
+            <div class="stat"><div class="k">Evidence Status</div><div class="v" id="st-tr-stat">Hypothesis</div></div>
+          </div>
+          <div class="callout wide teal" id="tracer-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -175,33 +203,57 @@
     <section class="block" id="markscheme">
       <div class="wrap">
         <p class="sec-label sl">Step 4 of 5 &middot; Exam Technique</p>
-        <h2>Examiner Markscheme Wording &amp; Common Traps</h2>
+        <h2>3-Step IB Markscheme Chain &amp; Examiner Myth-Busters</h2>
 
-        <div class="grid-2">
-          <div class="card top-brick">
-            <h3>Trap 1: Incomplete Isotope Definition</h3>
-            <p><strong>Weak answer (0/1):</strong> "Atoms with different numbers of neutrons."</p>
-            <p><strong>Why it fails:</strong> <sup>12</sup>C (6n) and <sup>16</sup>O (8n), or <sup>12</sup>C (6n) and <sup>14</sup>N (7n), have different numbers of neutrons without being isotopes.</p>
-            <p><strong>Full-mark wording:</strong> "Atoms of the <strong>same element</strong> (or same number of protons) with <strong>different numbers of neutrons</strong>."</p>
+        <div class="steps">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>State the complete definition of isotopes</h4>
+              <p>Always include <strong>both</strong> halves: atoms of the <strong>same element</strong> (same number of protons, <i>Z</i>) with <strong>different numbers of neutrons</strong> (different mass numbers, <i>A</i>).</p>
+            </div>
           </div>
-
-          <div class="card top-brick">
-            <h3>Trap 2: Confusing Mass with Chemical Reactivity</h3>
-            <p><strong>Weak answer (0/2):</strong> "Isotopes have different properties because they have different masses."</p>
-            <p><strong>Full-mark wording:</strong> Split your answer cleanly into two sentences: (1) <strong>identical chemical properties</strong> because they have the same electron configuration / number of valence electrons; (2) <strong>different physical properties</strong> (e.g. density, boiling point, rate of diffusion) because they have different masses due to different numbers of neutrons.</p>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Explain why chemical properties are identical</h4>
+              <p>Link directly to electrons: isotopes have the <strong>same number and arrangement of electrons</strong> (same valence electrons), and chemical reactions depend on electron configuration.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Explain why physical properties differ</h4>
+              <p>Link extra neutrons to <strong>greater mass</strong>, then name specific physical properties that change: higher <strong>density</strong>, slightly higher <strong>melting/boiling point</strong>, and slower <strong>rate of diffusion</strong> (at fixed temperature, same average KE = &frac12;<i>mv</i><sup>2</sup> means heavier particles move more slowly).</p>
+            </div>
           </div>
         </div>
 
-        <div class="card top-brick" style="margin-top:18px">
-          <h3>Trap 3: Confusing Isotopes with Ions or Same-Mass-Number Elements</h3>
-          <ul>
-            <li><strong><sup>14</sup><sub>6</sub>C and <sup>14</sup><sub>7</sub>N are NOT isotopes:</strong> they share the same mass number (14), but have different numbers of protons (6 vs 7), so they are different elements.</li>
-            <li><strong><sup>23</sup><sub>11</sub>Na and <sup>23</sup><sub>11</sub>Na<sup>+</sup> are NOT isotopes:</strong> both have the exact same nucleus (11p, 12n); only the electron count changed.</li>
-            <li><strong><sup>35</sup><sub>17</sub>Cl and <sup>37</sup><sub>17</sub>Cl ARE isotopes:</strong> same proton count (17), different neutron counts (18 vs 20).</li>
-          </ul>
+        <h3 style="margin-top:28px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:14px">
+          <div class="myth">
+            <span class="badge trap">Myth 1</span>
+            <p><strong>&ldquo;Isotopes are just atoms with different numbers of neutrons.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Incomplete (0/1). <sup>12</sup>C (6n) and <sup>16</sup>O (8n), or <sup>12</sup>C (6n) and <sup>14</sup>N (7n), have different neutron counts without being isotopes. You must specify <strong>same element / same number of protons</strong>.</p>
+          </div>
+          <div class="myth">
+            <span class="badge trap">Myth 2</span>
+            <p><strong>&ldquo;Isotopes have different chemical properties because they have different masses.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Mass changes <strong>physical</strong> properties (density, boiling point, diffusion rate), not chemical reactivity. Because both isotopes share the same electron configuration, their chemical reactions are identical.</p>
+          </div>
+          <div class="myth">
+            <span class="badge trap">Myth 3</span>
+            <p><strong>&ldquo;<sup>14</sup><sub>6</sub>C and <sup>14</sup><sub>7</sub>N are isotopes because both have mass number 14.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> They have different numbers of protons (6 vs 7), so they are completely different elements (carbon vs nitrogen), not isotopes.</p>
+          </div>
+          <div class="myth">
+            <span class="badge trap">Myth 4</span>
+            <p><strong>&ldquo;<sup>23</sup><sub>11</sub>Na and <sup>23</sup><sub>11</sub>Na<sup>+</sup> are isotopes of sodium.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Both have the exact same nucleus (11p<sup>+</sup>, 12n<sup>0</sup>). Only the electron count changed (11 vs 10), so one is a neutral atom and the other is a cation, not isotopes.</p>
+          </div>
         </div>
 
-        <div class="callout" style="margin-top:18px">
+        <div class="callout wide" style="margin-top:20px">
           <strong>Guiding Question Check (How do the nuclei of atoms differ?):</strong> Nuclei differ in <strong>proton number (<i>Z</i>)</strong>, which changes the element, and in <strong>neutron number (<i>A</i> &minus; <i>Z</i>)</strong>, which creates isotopes of the same element with different masses and physical properties.
         </div>
       </div>
@@ -283,12 +335,19 @@
         out += drawOneH(124, H_ISOS[0], true);
         out += drawOneH(360, H_ISOS[1], true);
         out += drawOneH(596, H_ISOS[2], true);
-        note.innerHTML = "<strong>All three isotopes compared:</strong> Red = proton (always 1) &middot; Blue = neutron (0, 1, or 2) &middot; Green = electron (always 1). Same atomic number <i>Z</i> = 1 means all three are hydrogen, so they share identical chemical properties.";
+        byId("st-h-name").textContent = "All 3 (¹H, ²H, ³H)";
+        byId("st-h-nuc").textContent = "1p⁺ with 0, 1, or 2n⁰";
+        byId("st-h-e").textContent = "1e⁻ (all identical)";
+        note.innerHTML = "<strong>All three hydrogen isotopes compared:</strong> Red = proton (always 1) &middot; Blue = neutron (0, 1, or 2) &middot; Green = electron (always 1). Because all three share atomic number <i>Z</i> = 1 and 1 valence electron, they have identical chemical bonding while mass triples from <i>A</i> = 1 to <i>A</i> = 3.";
       } else {
+        const iso = H_ISOS[mode];
         out += drawOneH(124, H_ISOS[0], mode === 0);
         out += drawOneH(360, H_ISOS[1], mode === 1);
         out += drawOneH(596, H_ISOS[2], mode === 2);
-        note.innerHTML = H_ISOS[mode].note;
+        byId("st-h-name").textContent = iso.name + " (A = " + iso.A + ")";
+        byId("st-h-nuc").textContent = "1p⁺, " + iso.n + "n⁰";
+        byId("st-h-e").textContent = "1e⁻ (neutral)";
+        note.innerHTML = iso.note;
       }
       svg.innerHTML = out;
     }
@@ -306,29 +365,166 @@
     });
     renderHIso(0);
 
-    /* Physical Property Comparator */
-    const PROP_HTML = {
-      h2:
-        '<div class="table-wrap"><table><thead><tr><th>Diatomic Gas</th><th>Molar Mass (g mol<sup>&minus;1</sup>)</th><th>Boiling Point (K)</th><th>Gas Density at STP (g dm<sup>&minus;3</sup>)</th><th>Chemical Reaction with O<sub>2</sub></th></tr></thead>' +
-        '<tbody>' +
-        '<tr><td><strong>H<sub>2</sub></strong> (<sup>1</sup>H<sub>2</sub>)</td><td>2.02</td><td>20.4 K</td><td>0.089 g dm<sup>&minus;3</sup></td><td>Burns to form H<sub>2</sub>O</td></tr>' +
-        '<tr><td><strong>D<sub>2</sub></strong> (<sup>2</sup>H<sub>2</sub>)</td><td>4.03</td><td>23.7 K</td><td>0.178 g dm<sup>&minus;3</sup></td><td>Burns to form D<sub>2</sub>O (same chemistry)</td></tr>' +
-        '<tr><td><strong>T<sub>2</sub></strong> (<sup>3</sup>H<sub>2</sub>)</td><td>6.03</td><td>25.0 K</td><td>0.266 g dm<sup>&minus;3</sup></td><td>Burns to form T<sub>2</sub>O (same chemistry)</td></tr>' +
-        '</tbody></table></div>' +
-        '<p class="muted" style="margin-top:10px;margin-bottom:0">STP (273 K, 100 kPa) gas density uses the 2025 IB molar volume of 22.7 dm<sup>3</sup> mol<sup>&minus;1</sup> (e.g. 6.03 / 22.7 = 0.266 g dm<sup>&minus;3</sup>). Greater mass directly increases density at identical temperature and pressure.</p>',
-      water:
-        '<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Molar Mass (g mol<sup>&minus;1</sup>)</th><th>Melting Point (&deg;C)</th><th>Boiling Point (&deg;C)</th><th>Liquid Density at 20 &deg;C</th></tr></thead>' +
-        '<tbody>' +
-        '<tr><td><strong>Ordinary water (H<sub>2</sub>O)</strong></td><td>18.02</td><td>0.0 &deg;C</td><td>100.0 &deg;C</td><td>1.00 g cm<sup>&minus;3</sup></td></tr>' +
-        '<tr><td><strong>Heavy water (D<sub>2</sub>O)</strong></td><td>20.03</td><td>3.8 &deg;C</td><td>101.4 &deg;C</td><td>1.11 g cm<sup>&minus;3</sup></td></tr>' +
-        '</tbody></table></div>' +
-        '<p class="muted" style="margin-top:10px;margin-bottom:0">Because solid D<sub>2</sub>O is denser than liquid H<sub>2</sub>O, a heavy-water ice cube sinks in ordinary water, even though D<sub>2</sub>O and H<sub>2</sub>O undergo the same chemical reactions.</p>',
-      uf6:
-        '<div class="callout" style="margin-top:0"><strong>Uranium Enrichment via Gaseous Diffusion:</strong> Natural uranium contains 99.3% <sup>238</sup>U and 0.7% <sup>235</sup>U. Both isotopes react identically with fluorine to form UF<sub>6</sub>(g), so chemical separation is impossible. Instead, engineers exploit a <strong>physical property difference</strong>: <sup>235</sup>UF<sub>6</sub> (<i>M</i> = 349 g mol<sup>&minus;1</sup>) is slightly lighter than <sup>238</sup>UF<sub>6</sub> (<i>M</i> = 352 g mol<sup>&minus;1</sup>), so at the same temperature it has a slightly higher average molecular speed and diffuses faster through porous barriers (barriers with microscopic holes).</div>'
+    /* Physical Property Comparator + Live Graham's Law Speed Canvas */
+    const PROP_DATA = {
+      h2: {
+        prop: "Gas Density & bp",
+        val: "0.089 → 0.266 g dm⁻³",
+        spd: "1.73 × faster (H₂ vs T₂)",
+        chem: "Identical (burns → water)",
+        leftLbl: "H₂ (M = 2.02 g mol⁻¹)",
+        rightLbl: "T₂ (M = 6.03 g mol⁻¹)",
+        m1: 2.02, m2: 6.03,
+        html:
+          '<div class="table-wrap"><table><thead><tr><th>Diatomic Gas</th><th>Molar Mass (g mol<sup>&minus;1</sup>)</th><th>Boiling Point (K)</th><th>Gas Density at STP (g dm<sup>&minus;3</sup>)</th><th>Chemical Reaction with O<sub>2</sub></th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td><strong>H<sub>2</sub></strong> (<sup>1</sup>H<sub>2</sub>)</td><td>2.02</td><td>20.4 K</td><td>0.089 g dm<sup>&minus;3</sup></td><td>Burns to form H<sub>2</sub>O</td></tr>' +
+          '<tr><td><strong>D<sub>2</sub></strong> (<sup>2</sup>H<sub>2</sub>)</td><td>4.03</td><td>23.7 K</td><td>0.178 g dm<sup>&minus;3</sup></td><td>Burns to form D<sub>2</sub>O (same chemistry)</td></tr>' +
+          '<tr><td><strong>T<sub>2</sub></strong> (<sup>3</sup>H<sub>2</sub>)</td><td>6.03</td><td>25.0 K</td><td>0.266 g dm<sup>&minus;3</sup></td><td>Burns to form T<sub>2</sub>O (same chemistry)</td></tr>' +
+          '</tbody></table></div>',
+        explain: "<strong>Why H<sub>2</sub>, D<sub>2</sub>, and T<sub>2</sub> differ physically:</strong> At STP (273 K, 100 kPa), 1 mole of any ideal gas occupies 22.7 dm<sup>3</sup> (IB Data Booklet &sect;2). Adding 1 or 2 neutrons per atom doubles and triples the molar mass (2.02 &rarr; 4.03 &rarr; 6.03 g mol<sup>&minus;1</sup>), so STP gas density scales directly (6.03 / 22.7 = <strong>0.266 g dm<sup>&minus;3</sup></strong>) and boiling point rises from 20.4 K to 25.0 K. At the same temperature, average kinetic energy (<span class='mono'>&frac12;<i>mv</i><sup>2</sup></span>) is identical, so H<sub>2</sub> molecules move <span class='mono'>&radic;(6.03 / 2.02) = <strong>1.73&times;</strong></span> faster on average than T<sub>2</sub>, yet all three burn identically in O<sub>2</sub> because their electron configurations are unchanged."
+      },
+      water: {
+        prop: "mp, bp & Liquid Density",
+        val: "100.0 → 101.4 °C",
+        spd: "1.05 × faster (H₂O vapour)",
+        chem: "Identical reactions",
+        leftLbl: "H₂O vapour (M = 18.02)",
+        rightLbl: "D₂O vapour (M = 20.03)",
+        m1: 18.02, m2: 20.03,
+        html:
+          '<div class="table-wrap"><table><thead><tr><th>Liquid</th><th>Molar Mass (g mol<sup>&minus;1</sup>)</th><th>Melting Point (&deg;C)</th><th>Boiling Point (&deg;C)</th><th>Liquid Density at 20 &deg;C</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td><strong>Ordinary water (H<sub>2</sub>O)</strong></td><td>18.02</td><td>0.0 &deg;C</td><td>100.0 &deg;C</td><td>1.00 g cm<sup>&minus;3</sup></td></tr>' +
+          '<tr><td><strong>Heavy water (D<sub>2</sub>O)</strong></td><td>20.03</td><td>3.8 &deg;C</td><td>101.4 &deg;C</td><td>1.11 g cm<sup>&minus;3</sup></td></tr>' +
+          '</tbody></table></div>',
+        explain: "<strong>Why heavy water (D<sub>2</sub>O) differs physically from H<sub>2</sub>O:</strong> Replacing each <sup>1</sup>H atom with <sup>2</sup>H adds two neutrons per molecule, raising molar mass by ~11% (18.02 &rarr; 20.03 g mol<sup>&minus;1</sup>). That extra mass raises density from 1.00 to 1.11 g cm<sup>&minus;3</sup> (a D<sub>2</sub>O ice cube sinks in ordinary water!) and raises boiling point to 101.4 &deg;C, while H<sub>2</sub>O vapour molecules move <span class='mono'>&radic;(20.03 / 18.02) = 1.05&times;</span> faster at the same temperature. Both liquids have identical electron configurations and undergo the same chemical reactions."
+      },
+      uf6: {
+        prop: "Gaseous Diffusion Rate",
+        val: "M = 349 vs 352 g mol⁻¹",
+        spd: "1.0043 × faster (²³⁵UF₆)",
+        chem: "Identical with F₂",
+        leftLbl: "²³⁵UF₆ (M = 349 g mol⁻¹)",
+        rightLbl: "²³⁸UF₆ (M = 352 g mol⁻¹)",
+        m1: 349, m2: 352,
+        html:
+          '<div class="table-wrap"><table><thead><tr><th>Gas Molecule</th><th>Molar Mass (g mol<sup>&minus;1</sup>)</th><th>Average KE at Same <i>T</i></th><th>Mean Molecular Speed &amp; Diffusion</th><th>Chemical Separation Possible?</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td><strong><sup>235</sup>UF<sub>6</sub>(g)</strong></td><td>349</td><td>Identical</td><td>Slightly faster (lighter)</td><td>No (identical chemistry)</td></tr>' +
+          '<tr><td><strong><sup>238</sup>UF<sub>6</sub>(g)</strong></td><td>352</td><td>Identical</td><td>Slightly slower (heavier)</td><td>No (identical chemistry)</td></tr>' +
+          '</tbody></table></div>',
+        explain: "<strong>Why gaseous diffusion separates <sup>235</sup>U from <sup>238</sup>U:</strong> Both isotopes have 92 protons and 92 electrons, so they react identically with fluorine to form UF<sub>6</sub>(g) and cannot be separated chemically. At the same temperature, both gases have the same average kinetic energy (<span class='mono'>KE = &frac12;<i>mv</i><sup>2</sup></span>), so the lighter <sup>235</sup>UF<sub>6</sub> molecules move <span class='mono'>&radic;(352 / 349) = 1.0043&times;</span> faster on average and diffuse slightly faster through porous barriers (barriers with microscopic holes). Passing the gas through thousands of stages enriches <sup>235</sup>U."
+      }
     };
 
     const propPanel = byId("prop-panel");
-    function showProp(key) { propPanel.innerHTML = PROP_HTML[key]; }
+    const propExplain = byId("prop-explain");
+    const diffCanvas = byId("diff-canvas");
+    const diffCtx = diffCanvas.getContext("2d");
+    const diffAnimBtn = byId("diff-anim-btn");
+    const diffReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let diffPlaying = !diffReduced;
+    let curPropKey = "h2";
+
+    if (diffReduced) {
+      diffAnimBtn.textContent = "Play particles";
+      diffAnimBtn.setAttribute("aria-pressed", "false");
+    }
+
+    /* Deterministic particle cloud (14 left lighter, 14 right heavier) */
+    const leftPts = [], rightPts = [];
+    for (let i = 0; i < 14; i++) {
+      const a1 = (i * 2.39996) % (Math.PI * 2);
+      const a2 = ((i + 5) * 2.39996) % (Math.PI * 2);
+      leftPts.push({ x: 35 + (i * 21) % 280, y: 42 + (i * 37) % 108, dx: Math.cos(a1), dy: Math.sin(a1) });
+      rightPts.push({ x: 385 + (i * 23) % 280, y: 42 + (i * 31) % 108, dx: Math.cos(a2), dy: Math.sin(a2) });
+    }
+
+    function drawDiffFrame(step) {
+      const d = PROP_DATA[curPropKey];
+      const ctx = diffCtx;
+      const W = 700, H = 170;
+      const vRatio = Math.sqrt(d.m2 / d.m1);
+      const vSlow = 1.55;
+      const vFast = vSlow * vRatio;
+
+      ctx.clearRect(0, 0, W, H);
+      /* Two chambers */
+      ctx.fillStyle = "#f4f8fd";
+      ctx.fillRect(10, 28, 330, 132);
+      ctx.fillStyle = "#f9f5fc";
+      ctx.fillRect(360, 28, 330, 132);
+      ctx.strokeStyle = "#1f5a96";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(10, 28, 330, 132);
+      ctx.strokeStyle = "#643899";
+      ctx.strokeRect(360, 28, 330, 132);
+
+      /* Headers */
+      ctx.font = "700 12.5px -apple-system, 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#1f5a96";
+      ctx.fillText(d.leftLbl + "  \u00b7  v = " + vRatio.toFixed(2) + "\u00d7", 175, 19);
+      ctx.fillStyle = "#643899";
+      ctx.fillText(d.rightLbl + "  \u00b7  v = 1.00\u00d7", 525, 19);
+
+      /* Update & draw left (lighter, faster) */
+      leftPts.forEach(function (pt) {
+        if (step) {
+          pt.x += pt.dx * vFast;
+          pt.y += pt.dy * vFast;
+          if (pt.x < 18) { pt.x = 18; pt.dx = Math.abs(pt.dx); }
+          if (pt.x > 332) { pt.x = 332; pt.dx = -Math.abs(pt.dx); }
+          if (pt.y < 36) { pt.y = 36; pt.dy = Math.abs(pt.dy); }
+          if (pt.y > 152) { pt.y = 152; pt.dy = -Math.abs(pt.dy); }
+        }
+        ctx.fillStyle = "#1f5a96";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      /* Update & draw right (heavier, slower) */
+      rightPts.forEach(function (pt) {
+        if (step) {
+          pt.x += pt.dx * vSlow;
+          pt.y += pt.dy * vSlow;
+          if (pt.x < 368) { pt.x = 368; pt.dx = Math.abs(pt.dx); }
+          if (pt.x > 682) { pt.x = 682; pt.dx = -Math.abs(pt.dx); }
+          if (pt.y < 36) { pt.y = 36; pt.dy = Math.abs(pt.dy); }
+          if (pt.y > 152) { pt.y = 152; pt.dy = -Math.abs(pt.dy); }
+        }
+        ctx.fillStyle = "#643899";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function tickDiff() {
+      if (diffPlaying) drawDiffFrame(true);
+      requestAnimationFrame(tickDiff);
+    }
+
+    diffAnimBtn.addEventListener("click", function () {
+      diffPlaying = !diffPlaying;
+      diffAnimBtn.textContent = diffPlaying ? "Pause particles" : "Play particles";
+      diffAnimBtn.setAttribute("aria-pressed", diffPlaying ? "true" : "false");
+      drawDiffFrame(false);
+    });
+
+    function showProp(key) {
+      curPropKey = key;
+      const d = PROP_DATA[key];
+      propPanel.innerHTML = d.html;
+      byId("st-p-prop").textContent = d.prop;
+      byId("st-p-val").textContent = d.val;
+      byId("st-p-spd").textContent = d.spd;
+      byId("st-p-chem").textContent = d.chem;
+      propExplain.innerHTML = d.explain;
+      drawDiffFrame(false);
+    }
     document.querySelectorAll("#prop-btns .btn").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("#prop-btns .btn").forEach(function (x) {
@@ -341,6 +537,7 @@
       });
     });
     showProp("h2");
+    requestAnimationFrame(tickDiff);
 
     /* Isotope Tracer Interactive Diagram */
     function renderTracer(mode) {
@@ -360,7 +557,10 @@
         s += '<text x="564" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c0392b">PREDICTED PRODUCTS (HYPOTHESIS A)</text>';
         s += '<text x="564" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">CH&#8323;COO&ndash;CH&#8323; &nbsp;+&nbsp; H&#8322;<tspan fill="#c0392b">&#185;&#8312;O</tspan></text>';
         s += '<text x="564" y="114" text-anchor="middle" font-size="11.5" fill="#4f5b6b">Heavy oxygen would end up in WATER (mass = 20)</text>';
-        note.className = "callout amber";
+        byId("st-tr-bond").textContent = "Alcohol C–O";
+        byId("st-tr-loc").textContent = "Water (mass 20)";
+        byId("st-tr-stat").textContent = "Falsified by data";
+        note.className = "callout wide amber";
         note.innerHTML = "<strong>Hypothesis A prediction:</strong> If the alcohol's C&ndash;<sup>18</sup>O bond broke, the <sup>18</sup>O atom would leave inside the water molecule (H<sub>2</sub><sup>18</sup>O, mass 20), and the ester would contain only normal <sup>16</sup>O.";
       } else if (mode === "hypB") {
         s += '<line x1="111" y1="68" x2="111" y2="100" stroke="#1b7f4b" stroke-width="2.5" stroke-dasharray="4 3"/>';
@@ -370,7 +570,10 @@
         s += '<text x="564" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b7f4b">PREDICTED PRODUCTS (HYPOTHESIS B)</text>';
         s += '<text x="564" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">CH&#8323;CO&ndash;<tspan fill="#c0392b">&#185;&#8312;O</tspan>&ndash;CH&#8323; &nbsp;+&nbsp; H&#8322;O</text>';
         s += '<text x="564" y="114" text-anchor="middle" font-size="11.5" fill="#4f5b6b">Heavy oxygen would end up in ESTER (mass = 76)</text>';
-        note.className = "callout teal";
+        byId("st-tr-bond").textContent = "Acid C–O";
+        byId("st-tr-loc").textContent = "Ester (mass 76)";
+        byId("st-tr-stat").textContent = "Matches experiment";
+        note.className = "callout wide teal";
         note.innerHTML = "<strong>Hypothesis B prediction:</strong> If the carboxylic acid's C&ndash;O bond broke instead, the alcohol's <sup>18</sup>O stays attached to the methyl group and ends up inside the ester (mass 76 instead of 74), while water is ordinary H<sub>2</sub><sup>16</sup>O (mass 18).";
       } else {
         s += '<line x1="111" y1="68" x2="111" y2="100" stroke="#1b7f4b" stroke-width="3"/>';
@@ -380,7 +583,10 @@
         s += '<text x="564" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b7f4b">OBSERVED BY MASS SPECTROMETRY</text>';
         s += '<text x="564" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2430">CH&#8323;CO&ndash;<tspan fill="#c0392b">&#185;&#8312;O</tspan>&ndash;CH&#8323; &nbsp;+&nbsp; H&#8322;O</text>';
         s += '<text x="564" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b7f4b">100% &#185;&#8312;O in ester &middot; Water is ordinary H&#8322;&#185;&#8310;O</text>';
-        note.className = "callout teal";
+        byId("st-tr-bond").textContent = "Acid C–O (proven)";
+        byId("st-tr-loc").textContent = "100% in ester";
+        byId("st-tr-stat").textContent = "Hypothesis B confirmed";
+        note.className = "callout wide teal";
         note.innerHTML = "<strong>Nature of Science takeaway:</strong> Mass spectrometry detects <sup>18</sup>O exclusively in the ester (CH<sub>3</sub>CO<sup>18</sup>OCH<sub>3</sub>) and ordinary H<sub>2</sub><sup>16</sup>O in water. This falsifies Hypothesis A and proves that the C&ndash;O bond in the carboxylic acid breaks (not the one in the alcohol). You will meet the full mechanism later in Reactivity 3.4.";
       }
       svg.innerHTML = s;

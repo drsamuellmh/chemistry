@@ -94,7 +94,8 @@
             <svg id="aq-svg" viewBox="0 0 860 265" style="width:100%;min-width:640px;display:block" role="img" aria-label="Aqueous electrolysis competing half-reactions diagram"></svg>
           </div>
 
-          <div class="readout" id="aq-readout" aria-live="polite"></div>
+          <div class="stat-row" id="aq-stats" aria-live="polite"></div>
+          <div class="callout wide hl" id="aq-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -103,6 +104,12 @@
       <div class="wrap">
         <p class="sec-label hl">Step 3 of 4 · Summary Table &amp; Copper Refining (R3.2.15)</p>
         <h2>Products of IB-Specified Aqueous Electrolytes</h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step hl-step"><div class="sn">1</div><div><h4>At the Cathode (&minus;), Pick the Most Positive <i>E</i><sup>&theta;</sup></h4><p>Compare the aqueous cation against water (<span class="mono">&minus;0.83 V</span>) or <span class="mono">H<sup>+</sup></span> (<span class="mono">0.00 V</span>). Reactive Group 1/2 ions (<span class="mono">Na<sup>+</sup> &minus;2.71 V</span>) lose to water (forming <span class="mono">H<sub>2</sub></span>), while less reactive ions (<span class="mono">Cu<sup>2+</sup> +0.34 V</span>) win and plate out.</p></div></div>
+          <div class="step hl-step"><div class="sn">2</div><div><h4>At the Anode (+), Check Active Electrode First, Then Concentration, Then <i>E</i><sup>&theta;</sup></h4><p>An active metal anode (<span class="mono">Cu +0.34 V</span>) oxidises before water (<span class="mono">+1.23 V</span>). With inert electrodes, high <span class="mono">[Cl<sup>&minus;</sup>]</span> in concentrated brine overrides <span class="mono">+1.36 V</span> vs <span class="mono">+1.23 V</span> to produce <span class="mono">Cl<sub>2</sub>(g)</span>; otherwise pick the least positive <span class="mono"><i>E</i><sup>&theta;</sup><sub>red</sub></span>.</p></div></div>
+          <div class="step hl-step"><div class="sn">3</div><div><h4>Deduce Solution pH &amp; Colour Changes</h4><p>Check what remains in solution: removing <span class="mono">H<sup>+</sup></span> or producing <span class="mono">OH<sup>&minus;</sup></span> raises pH (brine &rarr; <span class="mono">NaOH</span>); producing <span class="mono">H<sup>+</sup></span> lowers pH (inert <span class="mono">CuSO<sub>4</sub></span>); removing <span class="mono">Cu<sup>2+</sup></span> without an active Cu anode fades the blue colour.</p></div></div>
+        </div>
 
         <div class="scroll-x" style="margin-bottom:20px">
           <table class="data hl-table">
@@ -151,6 +158,19 @@
 
         <div class="callout hl">
           <strong>Why does pure water need a little acid or alkali?</strong> Pure water has a tiny ion concentration (<span class="mono">10<sup>&minus;7</sup> mol dm<sup>&minus;3</sup></span>) so it conducts almost no current. Adding dilute <span class="mono">H<sub>2</sub>SO<sub>4</sub></span> or <span class="mono">NaOH</span> increases ion conductivity while still yielding <span class="mono">2H<sub>2</sub>(g) + O<sub>2</sub>(g)</span> overall.
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Thinking Na(s) Forms from Aqueous NaCl(aq)</p>
+            <p class="m-wrong">Predicting sodium metal at the cathode during electrolysis of brine.</p>
+            <p class="m-right"><strong>Fix:</strong> Water (<span class="mono">&minus;0.83 V</span>) has a far more positive reduction potential than <span class="mono">Na<sup>+</sup></span> (<span class="mono">&minus;2.71 V</span>), so <span class="mono">H<sub>2</sub>(g)</span> always forms at the cathode in aqueous NaCl. Only <em>molten</em> <span class="mono">NaCl(l)</span> produces Na.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Forgetting That Active Cu Anodes Keep Blue Colour Constant</p>
+            <p class="m-wrong">Stating that <span class="mono">CuSO<sub>4</sub>(aq)</span> fades during electrolysis with copper electrodes.</p>
+            <p class="m-right"><strong>Fix:</strong> Only inert C/Pt electrodes deplete <span class="mono">[Cu<sup>2+</sup>]</span> and fade the blue colour. Active Cu anodes dissolve at the same rate Cu plates on the cathode, keeping <span class="mono">[Cu<sup>2+</sup>]</span> constant.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -270,9 +290,14 @@
         '<text x="470" y="169" font-size="11.5" fill="#5a6573">' + a.anAltTag + '</text>' +
         '<text x="458" y="218" font-size="12.5" font-weight="700" fill="#1b2430">Product: ' + a.anProd + '</text>';
 
-      byId("aq-readout").innerHTML =
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Overall equation / net effect</span><span class="v mono">' + a.overall + '</span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + a.obs + '</p>';
+      const domFactor = idx === 3 ? "High [Cl⁻] concentration" : (idx === 5 ? "Active Cu electrode" : "Standard E° values");
+      byId("aq-stats").innerHTML =
+        '<div class="stat"><div class="k">Cathode (&minus;) product</div><div class="v">' + a.cathProd.split(" (")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Anode (+) product</div><div class="v">' + a.anProd.split(" (")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Deciding factor</div><div class="v">' + domFactor + '</div></div>';
+      byId("aq-explain").innerHTML =
+        '<p><strong>Overall equation / net effect:</strong> <span class="mono">' + a.overall + '</span>.</p>' +
+        '<p><strong>Why these products win:</strong> ' + a.obs + '</p>';
     }
 
     document.querySelectorAll("#aq-btns button").forEach(function (b) {

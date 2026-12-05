@@ -110,7 +110,32 @@
             <svg id="kw-svg" viewBox="0 0 840 190" style="width:100%;min-width:600px;display:block" role="img" aria-label="Logarithmic concentration bars for H plus and OH minus ions"></svg>
           </div>
 
-          <div class="readout" id="kw-readout" aria-live="polite"></div>
+          <div class="stat-row" id="kw-stats"></div>
+          <div class="callout wide" id="kw-note" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Water auto-ionisation is endothermic (&Delta;<i>H</i> &gt; 0)</h4>
+              <p>Breaking the O&ndash;H bond in <span class="mono">H<sub>2</sub>O(l) &#8652; H<sup>+</sup>(aq) + OH<sup>&minus;</sup>(aq)</span> absorbs thermal energy.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Raising temperature shifts equilibrium right</h4>
+              <p>By Le Chatelier's principle, heating produces more <span class="mono">H<sup>+</sup>(aq)</span> and <span class="mono">OH<sup>&minus;</sup>(aq)</span> in a strict 1 : 1 ratio, so <i>K</i><sub>w</sub> increases and pH decreases.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Pure water remains strictly neutral</h4>
+              <p>Because <span class="mono">[H<sup>+</sup>] = [OH<sup>&minus;</sup>]</span> at every temperature, hot pure water (e.g. pH 6.14 at 100 &deg;C) is neutral, never acidic.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -181,7 +206,8 @@
     const phVal = byId("ph-val");
     const kwTitle = byId("kw-title");
     const kwSvg = byId("kw-svg");
-    const kwReadout = byId("kw-readout");
+    const kwStats = byId("kw-stats");
+    const kwNote = byId("kw-note");
     const pureBtn = byId("pure-water-btn");
 
     function renderKw() {
@@ -245,11 +271,30 @@
         '<text x="460" y="172" text-anchor="middle" font-size="11.5" fill="#5a6573">10⁻⁷</text>' +
         '<text x="710" y="172" text-anchor="middle" font-size="11.5" fill="#5a6573">1.0 mol dm⁻³</text>';
 
-      kwReadout.innerHTML =
-        '<div class="kv"><span class="k">[H<sup>+</sup>(aq)]</span><span class="v mono">' + fmtSciHTML(hConc, 3) + ' mol dm<sup>&minus;3</sup></span></div>' +
-        '<div class="kv"><span class="k">[OH<sup>&minus;</sup>(aq)]</span><span class="v mono">' + fmtSciHTML(ohConc, 3) + ' mol dm<sup>&minus;3</sup></span></div>' +
-        '<div class="kv"><span class="k"><i>K</i><sub>w</sub> at ' + curTemp + ' &deg;C</span><span class="v mono">' + fmtSciHTML(tObj.kw, 3) + '</span></div>' +
-        '<div class="kv"><span class="k">Classification</span><span class="v" style="color:' + natColor + '">' + nature + '</span></div>';
+      let natShort = "Neutral";
+      let noteCls = "callout wide good";
+      let noteExplain = "";
+      if (Math.abs(pH - pHNeutral) < 0.015) {
+        natShort = "Neutral";
+        noteCls = "callout wide good";
+        noteExplain = "<strong>Neutral solution at " + curTemp + " &deg;C:</strong> [H<sup>+</sup>] equals [OH<sup>&minus;</sup>] (" + fmtSciHTML(hConc, 3) + " mol dm<sup>&minus;3</sup>), so the solution is strictly neutral at pH " + pHNeutral.toFixed(2) + " even when pH &ne; 7.00.";
+      } else if (pH < pHNeutral) {
+        natShort = "Acidic";
+        noteCls = "callout wide trap";
+        noteExplain = "<strong>Acidic solution at " + curTemp + " &deg;C:</strong> Because pH (" + pH.toFixed(2) + ") is below the neutral point (" + pHNeutral.toFixed(2) + "), [H<sup>+</sup>] exceeds [OH<sup>&minus;</sup>] while their product stays locked at <i>K</i><sub>w</sub> = " + fmtSciHTML(tObj.kw, 3) + ".";
+      } else {
+        natShort = "Alkaline";
+        noteCls = "callout wide";
+        noteExplain = "<strong>Alkaline solution at " + curTemp + " &deg;C:</strong> Because pH (" + pH.toFixed(2) + ") is above the neutral point (" + pHNeutral.toFixed(2) + "), [OH<sup>&minus;</sup>] exceeds [H<sup>+</sup>] while their product stays locked at <i>K</i><sub>w</sub> = " + fmtSciHTML(tObj.kw, 3) + ".";
+      }
+
+      kwStats.innerHTML =
+        '<div class="stat"><div class="k">[H<sup>+</sup>(aq)]</div><div class="v">' + fmtSciHTML(hConc, 3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k">[OH<sup>&minus;</sup>(aq)]</div><div class="v">' + fmtSciHTML(ohConc, 3) + ' mol dm<sup>&minus;3</sup></div></div>' +
+        '<div class="stat"><div class="k"><i>K</i><sub>w</sub> (' + curTemp + ' &deg;C)</div><div class="v">' + fmtSciHTML(tObj.kw, 3) + '</div></div>' +
+        '<div class="stat"><div class="k">Nature</div><div class="v" style="color:' + natColor + '">' + natShort + '</div></div>';
+      kwNote.className = noteCls;
+      kwNote.innerHTML = noteExplain;
     }
 
     tempBtns.forEach(function (b) {

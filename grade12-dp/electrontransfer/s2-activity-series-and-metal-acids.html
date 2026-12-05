@@ -144,7 +144,14 @@
             <svg id="disp-svg" viewBox="0 0 860 215" style="width:100%;min-width:640px;display:block" role="img" aria-label="Metal displacement beaker and activity ranking diagram"></svg>
           </div>
 
-          <div class="readout" id="disp-readout" aria-live="polite"></div>
+          <div class="stat-row" id="disp-stats" aria-live="polite"></div>
+          <div class="callout wide" id="disp-explain" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:18px;margin-bottom:18px">
+          <div class="step"><div class="sn">1</div><div><h4>Spot Which Metal Displaces Which Ion</h4><p>A visible reaction (colour fade or metallic deposit) proves the solid metal is <strong>more easily oxidised</strong> (stronger reducing agent) than the metal whose ion is in solution.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Chain the Inequalities</h4><p>Write one inequality per test (e.g. <span class="mono">Zn &gt; Sn</span>, <span class="mono">Sn &gt; Cu</span>, <span class="mono">Cu &gt; Ag</span>), then merge them into a single activity series from strongest to weakest reducing agent.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Drop Spectator Anions for Net Ionic Equations</h4><p>Remove unchanging anions (<span class="mono">Cl<sup>&minus;</sup>, SO<sub>4</sub><sup>2&minus;</sup>, NO<sub>3</sub><sup>&minus;</sup></span>) and verify that both atoms and total charges balance.</p></div></div>
         </div>
 
         <details class="reveal" style="margin-top:18px">
@@ -192,6 +199,19 @@
             <div class="callout warn" style="margin-top:14px">
               <strong>R3.1 vs R3.2 check:</strong> Acid + metal is a <strong>redox</strong> reaction (electron transfer, <span class="mono">H<sub>2</sub></span> formed), <em>not</em> an acid&ndash;base neutralisation.
             </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Calling Ag a "Weak Oxidising Agent"</p>
+            <p class="m-wrong">Describing unreactive silver metal Ag(s) as a weak oxidising agent.</p>
+            <p class="m-right"><strong>Fix:</strong> Metals lose electrons, so they act as <strong>reducing agents</strong>. Ag(s) is a <strong>weak reducing agent</strong> (hard to oxidise), whereas Ag<sup>+</sup>(aq) is a strong oxidising agent.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Expecting Halide Ions to Displace Halogens</p>
+            <p class="m-wrong">Writing <span class="mono">I<sub>2</sub>(aq) + 2NaCl(aq) &rarr; Cl<sub>2</sub>(aq) + 2NaI(aq)</span>.</p>
+            <p class="m-right"><strong>Fix:</strong> Oxidising power increases <em>up</em> Group 17 (<span class="mono">F<sub>2</sub> &gt; Cl<sub>2</sub> &gt; Br<sub>2</sub> &gt; I<sub>2</sub></span>), so iodine cannot oxidise Cl<sup>&minus;</sup> or Br<sup>&minus;</sup>.</p>
           </div>
         </div>
       </div>
@@ -290,10 +310,15 @@
         '<text x="520" y="28" font-size="11.5" font-weight="700" fill="#1f5a96">ACTIVITY LADDER (TOP = MOST REACTIVE)</text>' +
         ladder;
 
-      byId("disp-readout").innerHTML =
-        '<div class="kv"><span class="k">Outcome</span><span class="v">' + (reacts ? "Spontaneous displacement" : "No net reaction") + '</span></div>' +
-        '<div class="kv"><span class="k">Net ionic equation</span><span class="v mono">' + eq + '</span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + obs + '</p>';
+      byId("disp-stats").innerHTML =
+        '<div class="stat"><div class="k">Outcome</div><div class="v">' + (reacts ? "Spontaneous" : "No reaction") + '</div></div>' +
+        '<div class="stat"><div class="k">Stronger reducing agent</div><div class="v">' + (same ? m.sym + "(s) = " + ion.sym + "(s)" : (reacts ? m.sym + "(s)" : ion.sym + "(s)")) + '</div></div>' +
+        '<div class="stat"><div class="k">Electron transfer</div><div class="v">' + (reacts ? m.sym + ' &rarr; ' + ion.ion : "None") + '</div></div>';
+      const dispExp = byId("disp-explain");
+      dispExp.className = "callout wide " + (reacts ? "good" : "warn");
+      dispExp.innerHTML =
+        '<p><strong>Net ionic equation:</strong> <span class="mono">' + eq + '</span>' + (reacts ? ' &nbsp;|&nbsp; Oxidation: <span class="mono">' + oxH + '</span> &nbsp;|&nbsp; Reduction: <span class="mono">' + redH + '</span>.' : '.') + '</p>' +
+        '<p><strong>Why this happens:</strong> ' + obs + '</p>';
     }
 
     document.querySelectorAll("#metal-btns button").forEach(function (b) {

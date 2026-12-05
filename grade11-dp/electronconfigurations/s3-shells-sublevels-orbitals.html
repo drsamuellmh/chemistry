@@ -122,26 +122,44 @@
         <p class="sec-label sl">Step 2 of 5 &middot; Structure 1.3.4</p>
         <h2>Sublevels (s, p, d, f), Atomic Orbitals &amp; Degeneracy</h2>
 
-        <div class="grid-2">
-          <div class="card top-blue">
-            <h3>Hierarchy: Shell &rarr; Sublevel &rarr; Orbital</h3>
-            <ul>
-              <li><strong>Sublevels (subshells):</strong> Every main energy level <i>n</i> is split into <i>n</i> sublevels labelled <strong>s, p, d, and f</strong>. Within the same shell, sublevel energies increase in the order: <span class="mono"><strong>s &lt; p &lt; d &lt; f</strong></span>. (Elements with more than 57 electrons also populate f sublevels.)</li>
-              <li><strong>Atomic orbital:</strong> A <strong>region of space around the nucleus where there is a high probability of finding an electron</strong>. Each orbital has a <strong>defined energy state for a given electron configuration and chemical environment</strong> (for example, orbital energies shift when 3d fills or when ligands surround a metal ion in AHL S3.1), and holds a maximum of <strong>2 electrons of opposite spin</strong>.</li>
-              <li><strong>Degenerate orbitals:</strong> In an isolated ground-state atom, all orbitals within the same sublevel have the <strong>exact same energy</strong>. For example, 2p<sub>x</sub>, 2p<sub>y</sub>, and 2p<sub>z</sub> are three degenerate orbitals; the five 3d orbitals are degenerate.</li>
-            </ul>
+        <div class="steps" style="margin-bottom:18px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Main energy level (shell <i>n</i>) sets size and overall energy</h4>
+              <p>Each principal quantum shell <i>n</i> holds up to <span class="mono">2<i>n</i><sup>2</sup></span> electrons across <span class="mono"><i>n</i><sup>2</sup></span> orbitals.</p>
+            </div>
           </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Sublevels (s, p, d, f) split each shell by shape and energy</h4>
+              <p>Within any main shell, sublevel energy rises in the order <span class="mono"><strong>s &lt; p &lt; d &lt; f</strong></span> (elements with &gt;57 electrons also populate f sublevels).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Degenerate atomic orbitals hold up to 2 opposite-spin electrons</h4>
+              <p>An <strong>atomic orbital</strong> is a region of space with a high probability of finding an electron. Each orbital has a <strong>defined energy state for a given electron configuration and chemical environment</strong> (for example, energies shift when 3d fills or when ligands surround a metal ion in AHL S3.1). Orbitals in the same sublevel (e.g. 2p<sub>x</sub>, 2p<sub>y</sub>, 2p<sub>z</sub>) are <strong>degenerate</strong> (equal energy).</p>
+            </div>
+          </div>
+        </div>
 
-          <div class="card top-teal">
-            <h3>Interactive Shell &rarr; Sublevel Breakdown</h3>
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Shell &rarr; Sublevel Explorer</span>
+              <h3>Inspect Orbital Boxes &amp; Electron Capacity for <i>n</i> = 1 to 4</h3>
+            </div>
             <div class="btn-row" role="group" aria-label="Choose main energy level n">
               <button class="btn" type="button" data-n="1"><i>n</i> = 1</button>
               <button class="btn" type="button" data-n="2"><i>n</i> = 2</button>
               <button class="btn active" type="button" data-n="3"><i>n</i> = 3</button>
               <button class="btn" type="button" data-n="4"><i>n</i> = 4</button>
             </div>
-            <div id="shell-breakdown" style="margin-top:14px"></div>
           </div>
+          <div id="shell-breakdown" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -170,12 +188,12 @@
           </div>
 
           <div class="grid-2" style="margin-top:14px;align-items:center">
-            <div>
-              <svg id="orb-svg" viewBox="0 0 380 280" style="width:100%;height:auto;display:block;border-radius:10px;background:#f7f9fc;border:1px solid #d7e0ea" role="img" aria-label="3D projected diagram of selected s or p atomic orbital"></svg>
+            <div style="display:grid;justify-items:center;gap:6px">
+              <canvas id="orb-canvas" width="380" height="290" style="width:100%;max-width:380px;height:auto;display:block;border-radius:10px;background:#0d1320;border:1px solid #243044" aria-label="Real quantum mechanical probability density plot of the selected s or p atomic orbital"></canvas>
+              <p class="muted" style="font-size:12.5px;text-align:center;margin:0">Computed from real hydrogenic wavefunctions |&psi;(<i>r</i>, &theta;)|<sup>2</sup>: brighter regions = higher probability of finding the electron.</p>
             </div>
             <div>
-              <div class="callout" id="orb-info" style="margin-top:0"></div>
-              <div class="card top-teal" style="margin-top:14px">
+              <div class="card top-teal" style="margin-top:0">
                 <h3>Must-Know Orbital Shape Rules</h3>
                 <ul>
                   <li><strong>s orbitals:</strong> <strong>spherical</strong> (symmetrical around the nucleus in all directions). As <i>n</i> increases (1s &rarr; 2s &rarr; 3s), the sphere becomes <strong>larger</strong>.</li>
@@ -186,6 +204,8 @@
               </div>
             </div>
           </div>
+          <div class="stat-row" id="orb-stats"></div>
+          <div class="callout wide" id="orb-info" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -272,6 +292,19 @@
             </svg>
           </div>
         </div>
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"An atomic orbital is a flat circular orbit (track) that an electron runs around."</h4>
+            <p><strong>Correction:</strong> That is Bohr's outdated picture. An atomic orbital is a <strong>3D region of space where there is a high probability of finding an electron</strong>, and each orbital holds at most 2 electrons of opposite spin.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Every shell contains s, p, and d sublevels (such as 2d or 1p)."</h4>
+            <p><strong>Correction:</strong> Shell <i>n</i> contains only <i>n</i> sublevels: <i>n</i> = 1 has only 1s; <i>n</i> = 2 has 2s and 2p (no 2d); 3d first appears in <i>n</i> = 3; 4f first appears in <i>n</i> = 4.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -311,86 +344,151 @@
       nBtns.forEach(function (b) { b.classList.toggle("active", Number(b.dataset.n) === n); });
       const s = SHELLS[n];
       shellHost.innerHTML =
-        '<div class="stat-strip" style="margin-top:0">' +
-          '<div class="stat-box"><span class="sk">Total Orbitals (<i>n</i><sup>2</sup>)</span><span class="sv">' + s.totalOrb + '</span></div>' +
-          '<div class="stat-box"><span class="sk">Max Electrons (2<i>n</i><sup>2</sup>)</span><span class="sv">' + s.totalE + '</span></div>' +
+        '<div class="stat-row" style="margin-top:0">' +
+          '<div class="stat"><div class="k">Main Shell (<i>n</i>)</div><div class="v"><i>n</i> = ' + n + '</div></div>' +
+          '<div class="stat"><div class="k">Sublevels Present</div><div class="v">' + s.subs.map(function (x) { return x.label; }).join(", ") + '</div></div>' +
+          '<div class="stat"><div class="k">Total Orbitals (<i>n</i><sup>2</sup>)</div><div class="v">' + s.totalOrb + '</div></div>' +
+          '<div class="stat"><div class="k">Max Electrons (2<i>n</i><sup>2</sup>)</div><div class="v">' + s.totalE + '</div></div>' +
         '</div>' +
         renderOrbitalBoxes(s.subs) +
-        '<p class="muted" style="margin:8px 0 0;font-size:14.5px">' + s.note + '</p>';
+        '<div class="callout wide" aria-live="polite" style="margin-top:12px"><div class="callout-title">Shell <i>n</i> = ' + n + ' Breakdown</div><p>' + s.note + '</p></div>';
     }
     nBtns.forEach(function (b) { b.addEventListener("click", function () { renderShell(Number(b.dataset.n)); }); });
     renderShell(3);
 
-    /* 3D-Projected Orbital Shape Viewer */
-    const orbSvg = byId("orb-svg");
+    /* Real Quantum Probability-Density |psi|^2 Canvas Viewer */
+    const orbCv = byId("orb-canvas");
+    const orbCtx = orbCv.getContext("2d");
+    const orbStats = byId("orb-stats");
     const orbInfo = byId("orb-info");
     const orbBtns = document.querySelectorAll("[data-orb]");
 
-    function axesSVG() {
-      return '' +
-        '<line x1="190" y1="255" x2="190" y2="25" stroke="#94a3b8" stroke-width="1.4"/>' +
-        '<polygon points="190,18 186,28 194,28" fill="#94a3b8"/>' +
-        '<text x="200" y="28" font-size="12" font-weight="700" fill="#64748b">y</text>' +
-        '<line x1="45" y1="140" x2="335" y2="140" stroke="#94a3b8" stroke-width="1.4"/>' +
-        '<polygon points="342,140 332,136 332,144" fill="#94a3b8"/>' +
-        '<text x="346" y="144" font-size="12" font-weight="700" fill="#64748b">x</text>' +
-        '<line x1="105" y1="215" x2="275" y2="65" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-        '<text x="95" y="228" font-size="12" font-weight="700" fill="#64748b">z</text>';
+    const ORB_META = {
+      "1s":   { name:"1s orbital",   shape:"Spherical", orient:"Non-directional", maxE:"2 e⁻ (opposite spin)", title:"1s Orbital · Ground-State Spherical Cloud", text:"Electron probability density |&psi;<sub>1s</sub>|<sup>2</sup> &prop; e<sup>&minus;2r</sup> peaks at the nucleus and falls smoothly in every direction. It has zero nodes and holds up to 2 electrons of opposite spin." },
+      "2s":   { name:"2s orbital",   shape:"Spherical (larger)", orient:"1 spherical node", maxE:"2 e⁻ (opposite spin)", title:"2s Orbital · Larger Sphere with Radial Node", text:"Computed from &psi;<sub>2s</sub> &prop; (2 &minus; r) e<sup>&minus;r/2</sup>: still spherical, but much larger and higher in energy than 1s, with a dark circular radial node separating the inner core from the outer shell." },
+      "3s":   { name:"3s orbital",   shape:"Spherical (largest)", orient:"2 spherical nodes", maxE:"2 e⁻ (opposite spin)", title:"3s Orbital · Expanding Spherical Shells", text:"Computed from &psi;<sub>3s</sub> &prop; (27 &minus; 18r + 2r<sup>2</sup>) e<sup>&minus;r/3</sup>: stays spherically symmetrical while expanding further from the nucleus as principal quantum number <i>n</i> increases." },
+      "2px":  { name:"2pₓ orbital",  shape:"Dumbbell (2 lobes)", orient:"Along x-axis", maxE:"2 e⁻ (opposite spin)", title:"2pₓ Orbital · Dumbbell Aligned Along x-Axis", text:"Computed from |&psi;<sub>2px</sub>|<sup>2</sup> &prop; x<sup>2</sup> e<sup>&minus;r</sup>: two high-probability lobes lie along the x-axis, separated by a vertical nodal plane (zero probability) through the nucleus." },
+      "2py":  { name:"2pᵧ orbital",  shape:"Dumbbell (2 lobes)", orient:"Along y-axis (90°)", maxE:"2 e⁻ (opposite spin)", title:"2pᵧ Orbital · Degenerate Dumbbell Along y-Axis", text:"Computed from |&psi;<sub>2py</sub>|<sup>2</sup> &prop; y<sup>2</sup> e<sup>&minus;r</sup>: identical dumbbell shape and energy (degenerate with 2p<sub>x</sub> and 2p<sub>z</sub>), oriented at 90&deg; along the y-axis." },
+      "2pz":  { name:"2p_z orbital", shape:"Dumbbell (2 lobes)", orient:"Along z-axis (90°)", maxE:"2 e⁻ (opposite spin)", title:"2p_z Orbital · Degenerate Dumbbell Along z-Axis", text:"Projected along the diagonal z-axis (coming out of and into the screen): identical dumbbell shape and energy, perpendicular to both 2p<sub>x</sub> and 2p<sub>y</sub>." },
+      "2pall":{ name:"2p sublevel (3)", shape:"3 dumbbells (90°)", orient:"x, y, z axes", maxE:"6 e⁻ total (3 × 2)", title:"Complete 2p Sublevel · Three Mutually Perpendicular Orbitals", text:"Superimposing 2p<sub>x</sub> (teal), 2p<sub>y</sub> (blue), and 2p<sub>z</sub> (purple) fills 3D space symmetrically around the nucleus. Together these 3 degenerate orbitals hold up to 6 electrons." }
+    };
+
+    function psi2(key, x, y) {
+      const r = Math.hypot(x, y);
+      if (key === "1s") {
+        const v = Math.exp(-r * 1.15);
+        return v * v;
+      } else if (key === "2s") {
+        const u = r * 1.55;
+        const v = (2 - u) * Math.exp(-u / 2);
+        return v * v * 0.45;
+      } else if (key === "3s") {
+        const u = r * 2.15;
+        const v = (27 - 18 * u + 2 * u * u) * Math.exp(-u / 3) / 14;
+        return v * v * 0.55;
+      } else if (key === "2px") {
+        const u = r * 1.25;
+        const v = (x * 1.25) * Math.exp(-u / 2);
+        return v * v * 1.6;
+      } else if (key === "2py") {
+        const u = r * 1.25;
+        const v = (y * 1.25) * Math.exp(-u / 2);
+        return v * v * 1.6;
+      } else if (key === "2pz") {
+        const zr = (x * 0.72 - y * 0.69) * 1.25;
+        const u = r * 1.25;
+        const v = zr * Math.exp(-u / 2);
+        return v * v * 1.6;
+      }
+      return 0;
     }
 
     function renderOrb(key) {
-      orbBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.orb === key); });
-      let s = '<defs><radialGradient id="sGrad" cx="38%" cy="35%" r="65%">' +
-        '<stop offset="0%" stop-color="#93c5fd" stop-opacity="0.9"/>' +
-        '<stop offset="100%" stop-color="#1f5a96" stop-opacity="0.72"/>' +
-      '</radialGradient></defs>' + axesSVG();
+      orbBtns.forEach(function (b) {
+        const act = b.dataset.orb === key;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
 
-      if (key === "1s") {
-        s += '<circle cx="190" cy="140" r="42" fill="url(#sGrad)" stroke="#1f5a96" stroke-width="2"/>';
-        s += '<circle cx="190" cy="140" r="4.5" fill="#c0392b"/>';
-        orbInfo.innerHTML = '<strong>1s orbital:</strong> Smallest spherical orbital, centred on the nucleus (red dot). Holds up to 2 electrons of opposite spin.';
-      } else if (key === "2s") {
-        s += '<circle cx="190" cy="140" r="76" fill="#93c5fd" fill-opacity="0.35" stroke="#1f5a96" stroke-width="2"/>';
-        s += '<circle cx="190" cy="140" r="40" fill="#1f5a96" fill-opacity="0.28" stroke="#1f5a96" stroke-width="1.5" stroke-dasharray="4 3"/>';
-        s += '<circle cx="190" cy="140" r="4.5" fill="#c0392b"/>';
-        s += '<text x="134" y="84" font-size="11.5" font-weight="700" fill="#1f5a96">2s</text>';
-        s += '<text x="158" y="114" font-size="11" font-weight="700" fill="#1f5a96">1s</text>';
-        orbInfo.innerHTML = '<strong>2s vs 1s orbital:</strong> Both are spherical, but 2s has a larger radius and higher energy than 1s because its principal quantum number <i>n</i> = 2 is larger.';
-      } else if (key === "3s") {
-        s += '<circle cx="190" cy="140" r="106" fill="#93c5fd" fill-opacity="0.24" stroke="#1f5a96" stroke-width="2"/>';
-        s += '<circle cx="190" cy="140" r="70" fill="#93c5fd" fill-opacity="0.25" stroke="#1f5a96" stroke-width="1.4" stroke-dasharray="4 3"/>';
-        s += '<circle cx="190" cy="140" r="36" fill="#1f5a96" fill-opacity="0.3" stroke="#1f5a96" stroke-width="1.4" stroke-dasharray="3 3"/>';
-        s += '<circle cx="190" cy="140" r="4.5" fill="#c0392b"/>';
-        s += '<text x="108" y="64" font-size="11.5" font-weight="700" fill="#1f5a96">3s</text>';
-        s += '<text x="136" y="92" font-size="11" font-weight="700" fill="#1f5a96">2s</text>';
-        s += '<text x="160" y="118" font-size="10.5" font-weight="700" fill="#1f5a96">1s</text>';
-        orbInfo.innerHTML = '<strong>3s vs 2s vs 1s:</strong> The s orbitals stay spherical in every shell and grow progressively larger as principal quantum number <i>n</i> increases.';
-      } else if (key === "2px") {
-        s += '<ellipse cx="122" cy="140" rx="64" ry="30" fill="#137a6f" fill-opacity="0.45" stroke="#137a6f" stroke-width="2"/>';
-        s += '<ellipse cx="258" cy="140" rx="64" ry="30" fill="#137a6f" fill-opacity="0.65" stroke="#137a6f" stroke-width="2"/>';
-        s += '<circle cx="190" cy="140" r="5" fill="#c0392b"/>';
-        orbInfo.innerHTML = '<strong>2p<sub>x</sub> orbital:</strong> Dumbbell-shaped with two lobes aligned along the <strong>x-axis</strong>, meeting at a nodal plane (a flat plane of zero electron probability) through the nucleus.';
-      } else if (key === "2py") {
-        s += '<ellipse cx="190" cy="78" rx="30" ry="58" fill="#1f5a96" fill-opacity="0.65" stroke="#1f5a96" stroke-width="2"/>';
-        s += '<ellipse cx="190" cy="202" rx="30" ry="58" fill="#1f5a96" fill-opacity="0.45" stroke="#1f5a96" stroke-width="2"/>';
-        s += '<circle cx="190" cy="140" r="5" fill="#c0392b"/>';
-        orbInfo.innerHTML = '<strong>2p<sub>y</sub> orbital:</strong> Identical dumbbell shape and energy (degenerate with 2p<sub>x</sub> and 2p<sub>z</sub>), oriented along the <strong>y-axis</strong> at 90&deg; to 2p<sub>x</sub>.';
-      } else if (key === "2pz") {
-        s += '<ellipse cx="144" cy="180" rx="56" ry="26" transform="rotate(-41 144 180)" fill="#643899" fill-opacity="0.65" stroke="#643899" stroke-width="2"/>';
-        s += '<ellipse cx="236" cy="100" rx="56" ry="26" transform="rotate(-41 236 100)" fill="#643899" fill-opacity="0.45" stroke="#643899" stroke-width="2"/>';
-        s += '<circle cx="190" cy="140" r="5" fill="#c0392b"/>';
-        orbInfo.innerHTML = '<strong>2p<sub>z</sub> orbital:</strong> Identical dumbbell shape and energy, oriented along the <strong>z-axis</strong> (coming out of and into the page, perpendicular to both x and y).';
-      } else {
-        s += '<ellipse cx="126" cy="140" rx="60" ry="24" fill="#137a6f" fill-opacity="0.35" stroke="#137a6f" stroke-width="1.8"/>';
-        s += '<ellipse cx="254" cy="140" rx="60" ry="24" fill="#137a6f" fill-opacity="0.35" stroke="#137a6f" stroke-width="1.8"/>';
-        s += '<ellipse cx="190" cy="80" rx="24" ry="56" fill="#1f5a96" fill-opacity="0.35" stroke="#1f5a96" stroke-width="1.8"/>';
-        s += '<ellipse cx="190" cy="200" rx="24" ry="56" fill="#1f5a96" fill-opacity="0.35" stroke="#1f5a96" stroke-width="1.8"/>';
-        s += '<ellipse cx="146" cy="178" rx="50" ry="22" transform="rotate(-41 146 178)" fill="#643899" fill-opacity="0.35" stroke="#643899" stroke-width="1.8"/>';
-        s += '<ellipse cx="234" cy="102" rx="50" ry="22" transform="rotate(-41 234 102)" fill="#643899" fill-opacity="0.35" stroke="#643899" stroke-width="1.8"/>';
-        s += '<circle cx="190" cy="140" r="5" fill="#c0392b"/>';
-        orbInfo.innerHTML = '<strong>All three p orbitals (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>):</strong> Mutually perpendicular (90&deg; apart) along the x, y, and z axes. Together they form one p sublevel holding up to 3 &times; 2 = 6 electrons.';
+      const W = 380, H = 290, cx = W / 2, cy = H / 2;
+      const img = orbCtx.createImageData(W, H);
+      const data = img.data;
+      const scale = 26; /* pixels per Bohr unit */
+
+      for (let py = 0; py < H; py++) {
+        const y = (cy - py) / scale;
+        for (let px = 0; px < W; px++) {
+          const x = (px - cx) / scale;
+          const idx = (py * W + px) * 4;
+          let rCol = 13, gCol = 19, bCol = 32;
+          if (key === "2pall") {
+            const pX = Math.min(1, Math.pow(psi2("2px", x, y), 0.52));
+            const pY = Math.min(1, Math.pow(psi2("2py", x, y), 0.52));
+            const pZ = Math.min(1, Math.pow(psi2("2pz", x, y), 0.52));
+            rCol = Math.min(255, Math.round(13 + 30 * pX + 55 * pY + 150 * pZ));
+            gCol = Math.min(255, Math.round(19 + 195 * pX + 130 * pY + 85 * pZ));
+            bCol = Math.min(255, Math.round(32 + 165 * pX + 225 * pY + 220 * pZ));
+          } else {
+            const val = Math.min(1, Math.pow(psi2(key, x, y), 0.48));
+            if (key.indexOf("s") >= 0) {
+              rCol = Math.round(13 + 95 * val);
+              gCol = Math.round(19 + 175 * val);
+              bCol = Math.round(32 + 223 * val);
+            } else if (key === "2px") {
+              rCol = Math.round(13 + 32 * val);
+              gCol = Math.round(19 + 210 * val);
+              bCol = Math.round(32 + 175 * val);
+            } else if (key === "2py") {
+              rCol = Math.round(13 + 70 * val);
+              gCol = Math.round(19 + 155 * val);
+              bCol = Math.round(32 + 223 * val);
+            } else {
+              rCol = Math.round(13 + 175 * val);
+              gCol = Math.round(19 + 100 * val);
+              bCol = Math.round(32 + 223 * val);
+            }
+          }
+          data[idx] = rCol;
+          data[idx + 1] = gCol;
+          data[idx + 2] = bCol;
+          data[idx + 3] = 255;
+        }
       }
-      orbSvg.innerHTML = s;
+      orbCtx.putImageData(img, 0, 0);
+
+      /* Overlay clean x, y, z axes & nucleus */
+      orbCtx.save();
+      orbCtx.strokeStyle = "rgba(148, 163, 184, 0.55)";
+      orbCtx.lineWidth = 1.2;
+      orbCtx.beginPath();
+      orbCtx.moveTo(cx, 24); orbCtx.lineTo(cx, H - 24);
+      orbCtx.moveTo(34, cy); orbCtx.lineTo(W - 34, cy);
+      orbCtx.stroke();
+      orbCtx.setLineDash([4, 3]);
+      orbCtx.beginPath();
+      orbCtx.moveTo(cx - 88, cy + 84); orbCtx.lineTo(cx + 88, cy - 84);
+      orbCtx.stroke();
+      orbCtx.restore();
+
+      orbCtx.fillStyle = "#cbd5e1";
+      orbCtx.font = "700 12px -apple-system, sans-serif";
+      orbCtx.fillText("y", cx + 7, 26);
+      orbCtx.fillText("x", W - 28, cy + 4);
+      orbCtx.fillText("z", cx - 98, cy + 94);
+
+      /* Nucleus dot */
+      orbCtx.fillStyle = "#ef4444";
+      orbCtx.beginPath();
+      orbCtx.arc(cx, cy, 4, 0, Math.PI * 2);
+      orbCtx.fill();
+
+      const m = ORB_META[key];
+      orbStats.innerHTML =
+        '<div class="stat"><div class="k">Orbital</div><div class="v">' + m.name + '</div></div>' +
+        '<div class="stat"><div class="k">3D Shape</div><div class="v">' + m.shape + '</div></div>' +
+        '<div class="stat"><div class="k">Orientation / Nodes</div><div class="v">' + m.orient + '</div></div>' +
+        '<div class="stat"><div class="k">Capacity</div><div class="v">' + m.maxE + '</div></div>';
+      orbInfo.innerHTML = '<div class="callout-title">' + m.title + '</div><p>' + m.text + '</p>';
     }
 
     orbBtns.forEach(function (b) { b.addEventListener("click", function () { renderOrb(b.dataset.orb); }); });

@@ -110,7 +110,13 @@
         <p>When separating a mixture of solids or recovering a pure solid from a solution, IB Chemistry expects you to know the exact practical steps, apparatus choices, and reasons behind each step.</p>
 
         <div class="bench">
-          <div class="try-prompt"><strong>Interactive Solid &amp; Solution Purification Bench:</strong> Select each of the five techniques below to inspect the apparatus diagram, exact procedure, and key IB examiner points.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Apparatus Lab</span>
+              <h3>Solid &amp; Solution Purification Bench (5 Techniques)</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Select each of the five techniques below to inspect the apparatus diagram, compact properties, and exact IB lab procedure.</div>
 
           <div class="btn-row" id="sol-btns" role="group" aria-label="Select a solid or solution separation technique">
             <button class="btn active" type="button" data-tech="filt" aria-pressed="true">1. Solvation &amp; Gravity Filtration</button>
@@ -120,11 +126,42 @@
             <button class="btn" type="button" data-tech="recrys" aria-pressed="false">5. Recrystallisation</button>
           </div>
 
-          <div class="grid-2" style="margin-top:16px;align-items:start">
-            <div style="text-align:center">
-              <svg id="sol-svg" viewBox="0 0 380 270" style="width:100%;max-width:380px;display:inline-block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Purification apparatus diagram"></svg>
+          <div style="text-align:center;margin-top:16px">
+            <svg id="sol-svg" viewBox="0 0 380 270" style="width:100%;max-width:380px;display:inline-block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Purification apparatus diagram"></svg>
+          </div>
+          <div class="stat-row" id="sol-stats" style="margin-top:14px"></div>
+          <div class="callout wide" id="sol-detail" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Four-Step IB Recrystallisation Protocol</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Dissolve in the minimum volume of hot solvent</h4>
+              <p>Both the impure organic solid and soluble impurities dissolve while minimising how much product remains trapped in solution on cooling.</p>
             </div>
-            <div id="sol-detail" aria-live="polite"></div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Hot-filter if insoluble solid impurities remain</h4>
+              <p>Filter the hot mixture rapidly so insoluble grit stays on the paper before the desired product begins to crystallise prematurely.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Cool slowly to room temperature</h4>
+              <p>Slow cooling lets pure product particles pack into a regular crystal lattice while soluble impurities remain dissolved in the cold solvent (mother liquor).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Recover via B&uuml;chner vacuum filtration, cold-wash &amp; dry</h4>
+              <p>Draw off the solvent under reduced pressure, rinse crystals with <strong>fresh cold solvent</strong> so they do not redissolve, and dry on filter paper.</p>
+            </div>
           </div>
         </div>
 
@@ -167,32 +204,81 @@
         <p>To separate liquids from dissolved solids, separate miscible liquids with close boiling points, or resolve trace mixtures of coloured dyes, chemists use distillation and chromatography.</p>
 
         <div class="bench">
-          <div class="try-prompt"><strong>Interactive Distillation Apparatus Comparator:</strong> Switch between Simple Distillation and Fractional Distillation to compare the apparatus, temperature profile, safety controls, and industrial context.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Apparatus Comparator</span>
+              <h3>Simple Distillation vs Fractional Distillation</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Switch between Simple Distillation and Fractional Distillation to compare the apparatus, temperature profile, safety controls, and industrial context.</div>
           <div class="btn-row" id="dist-btns" role="group" aria-label="Compare distillation methods">
             <button class="btn active" type="button" data-dmode="simple" aria-pressed="true">Simple Distillation (Saltwater)</button>
             <button class="btn" type="button" data-dmode="frac" aria-pressed="false">Fractional Distillation (Ethanol 78 &deg;C + Water 100 &deg;C)</button>
           </div>
-          <div class="grid-2" style="margin-top:16px;align-items:start">
-            <div style="text-align:center">
-              <svg id="dist-svg" viewBox="0 0 420 270" style="width:100%;max-width:420px;display:inline-block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Distillation apparatus diagram"></svg>
-            </div>
-            <div id="dist-detail" aria-live="polite"></div>
+          <div style="text-align:center;margin-top:16px">
+            <svg id="dist-svg" viewBox="0 0 420 270" style="width:100%;max-width:420px;display:inline-block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Distillation apparatus diagram"></svg>
           </div>
+          <div class="stat-row" id="dist-stats" style="margin-top:14px"></div>
+          <div class="callout wide" id="dist-detail" aria-live="polite" style="margin-top:12px"></div>
         </div>
 
         <div class="bench" style="margin-top:24px">
-          <div class="try-prompt"><strong>Interactive Paper Chromatography &amp; <i>R</i><sub>f</sub> Simulator:</strong> Inspect why the baseline is drawn in pencil above the solvent level, and click each ink sample to see how solubility and adsorption on cellulose separate the spots and determine their <i>R</i><sub>f</sub> values.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Chromatogram Lab</span>
+              <h3>Paper Chromatography &amp; <i>R</i><sub>f</sub> Simulator</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Inspect why the baseline is drawn in pencil above the solvent level, and click each ink sample to see how solubility and adsorption on cellulose separate the spots and determine their <i>R</i><sub>f</sub> values.</div>
           <div class="btn-row" id="chrom-btns" role="group" aria-label="Choose a chromatography sample">
             <button class="btn active" type="button" data-sample="black" aria-pressed="true">Black Ink (3-dye mixture)</button>
             <button class="btn" type="button" data-sample="pure" aria-pressed="false">Pure Yellow Food Dye</button>
             <button class="btn" type="button" data-sample="trap" aria-pressed="false">Common Lab Mistake (Ink baseline / submerged)</button>
           </div>
-          <div class="grid-2" style="margin-top:16px;align-items:center">
-            <div style="text-align:center">
-              <svg id="chrom-svg" viewBox="0 0 400 270" style="width:100%;max-width:400px;display:inline-block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Paper chromatography tank and chromatogram"></svg>
-            </div>
-            <div id="chrom-detail" aria-live="polite"></div>
+          <div style="text-align:center;margin-top:16px">
+            <svg id="chrom-svg" viewBox="0 0 400 270" style="width:100%;max-width:400px;display:inline-block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Paper chromatography tank and chromatogram"></svg>
           </div>
+          <div class="stat-row" id="chrom-stats" style="margin-top:14px"></div>
+          <div class="callout wide" id="chrom-detail" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <div class="bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Tool 1 Calculator &amp; Unit-Trap Checker</span>
+              <h3>Live <i>R</i><sub>f</sub> Calculator (Spot Distance vs Solvent Front)</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Test the mixed-unit preset (spot in <strong>mm</strong>, solvent front in <strong>cm</strong>) or adjust the inputs to see the exact dimensionless <i>R</i><sub>f</sub> value and what happens if you forget to convert units or invert the fraction.</div>
+          <div class="btn-row" id="rf-presets" role="group" aria-label="Load Rf calculation presets">
+            <button class="btn active" type="button" data-sp="6.4" data-spu="cm" data-sf="8.0" data-sfu="cm" aria-pressed="true">Blue dye (6.4 cm / 8.0 cm)</button>
+            <button class="btn" type="button" data-sp="32" data-spu="mm" data-sf="8.0" data-sfu="cm" aria-pressed="false">Unit trap (32 mm / 8.0 cm)</button>
+            <button class="btn" type="button" data-sp="20" data-spu="mm" data-sf="80" data-sfu="mm" aria-pressed="false">Yellow dye (20 mm / 80 mm)</button>
+          </div>
+          <div class="grid-2 no-print" style="margin-top:12px">
+            <div class="card">
+              <label for="rf-sp" style="font-weight:600;display:block;margin-bottom:6px">Distance moved by spot centre</label>
+              <div style="display:flex;gap:6px">
+                <input id="rf-sp" type="number" step="0.1" min="0.1" value="6.4" style="flex:1;min-width:0">
+                <select id="rf-spu" aria-label="Spot distance unit">
+                  <option value="cm" selected>cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+            <div class="card">
+              <label for="rf-sf" style="font-weight:600;display:block;margin-bottom:6px">Distance moved by solvent front</label>
+              <div style="display:flex;gap:6px">
+                <input id="rf-sf" type="number" step="0.1" min="0.1" value="8.0" style="flex:1;min-width:0">
+                <select id="rf-sfu" aria-label="Solvent front unit">
+                  <option value="cm" selected>cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="stat-row" id="rf-stats" style="margin-top:14px"></div>
+          <div class="callout wide" id="rf-note" aria-live="polite" style="margin-top:12px"></div>
         </div>
 
         <div class="grid-2" style="margin-top:18px">
@@ -207,6 +293,19 @@
             <p style="margin:6px 0 0">Placing a lid over the beaker stops volatile solvent from evaporating off the paper and keeps the air inside saturated with solvent vapour, giving a straight, reproducible solvent front.</p>
           </div>
         </div>
+        <h3 style="margin-top:24px">Examiner Myth-Buster</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster</span>
+            <p class="m-wrong">&ldquo;Heating copper(II) sulfate solution to dryness gives pure blue CuSO<sub>4</sub>&middot;5H<sub>2</sub>O crystals.&rdquo;</p>
+            <p class="m-right"><strong>IB Fix:</strong> Strong heating to dryness drives off water of crystallisation, leaving white anhydrous CuSO<sub>4</sub> powder. Use <strong>crystallisation</strong> (heat to saturation, test with cold dry glass rod, cool slowly) to grow pure blue hydrated crystals.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster</span>
+            <p class="m-wrong">&ldquo;A single spot on a chromatogram proves with 100% certainty that a sample is pure.&rdquo;</p>
+            <p class="m-right"><strong>IB Fix:</strong> A single spot is <strong>consistent with</strong> purity, but two different substances can occasionally share the same <i>R</i><sub>f</sub> in one solvent. Confirm purity by running a second chromatogram in a different solvent.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -217,7 +316,13 @@
         <h2>Interactive Separation Strategy Selector &amp; Quick Check</h2>
 
         <div class="bench">
-          <div class="try-prompt"><strong>Pick a mixture below</strong> to reveal the exact multi-step IB lab procedure and the physical property exploited at each stage.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Decision Bench</span>
+              <h3>Six Real IB Separation Mixtures</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Pick a mixture below to reveal the exact multi-step IB lab procedure and the physical property exploited at each stage.</div>
           <div class="btn-row" id="strat-btns" role="group" aria-label="Select a mixture to separate">
             <button class="btn active" type="button" data-st="0" aria-pressed="true">Sand + Table Salt</button>
             <button class="btn" type="button" data-st="1" aria-pressed="false">Ethanol + Water</button>
@@ -226,7 +331,7 @@
             <button class="btn" type="button" data-st="4" aria-pressed="false">Food Colouring Dyes</button>
             <button class="btn" type="button" data-st="5" aria-pressed="false">Iron Filings + Sulfur</button>
           </div>
-          <div class="callout" id="strat-out" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="strat-out" aria-live="polite" style="margin-top:14px"></div>
         </div>
 
         <div id="qc-s2" style="margin-top:28px"></div>
@@ -376,11 +481,21 @@
     };
 
     const solSvg = byId("sol-svg");
+    const solStats = byId("sol-stats");
     const solDetail = byId("sol-detail");
     const solBtns = Array.prototype.slice.call(document.querySelectorAll("#sol-btns button"));
 
+    const SOL_META = {
+      filt:   { mix: "Insoluble solid + liquid", prop: "Particle size / solubility", out: "Residue & filtrate" },
+      vac:    { mix: "Fine precipitate + liquid", prop: "Reduced-pressure suction", out: "Dry crystals (fast)" },
+      evap:   { mix: "Thermally stable salt(aq)", prop: "Solvent volatility", out: "Dry solid (no solvent)" },
+      crys:   { mix: "Hot-soluble salt(aq)", prop: "Temp-dependent solubility", out: "Large hydrated crystals" },
+      recrys: { mix: "Impure organic solid", prop: "Hot vs cold solubility", out: "Purified organic crystals" }
+    };
+
     function renderSol(tech) {
       const d = SOL_DATA[tech];
+      const m = SOL_META[tech];
       solBtns.forEach(function (b) {
         const act = b.dataset.tech === tech;
         b.classList.toggle("active", act);
@@ -388,10 +503,13 @@
       });
       solSvg.innerHTML = d.svg;
       solSvg.setAttribute("aria-label", d.aria);
+      solStats.innerHTML =
+        '<div class="stat"><div class="k">Target Mixture</div><div class="v">' + m.mix + '</div></div>' +
+        '<div class="stat"><div class="k">Property Used</div><div class="v">' + m.prop + '</div></div>' +
+        '<div class="stat"><div class="k">Output</div><div class="v">' + m.out + '</div></div>';
       solDetail.innerHTML =
-        '<h3 style="margin-top:0">' + d.title + '</h3>' +
-        '<p><strong>Best for:</strong> ' + d.use + '</p>' +
-        '<ul>' + d.steps.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul>';
+        '<strong>' + d.title + '</strong> &middot; ' + d.use +
+        '<ul style="margin:8px 0 0 18px">' + d.steps.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul>';
     }
     solBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderSol(b.dataset.tech); });
@@ -460,11 +578,18 @@
     };
 
     const distSvg = byId("dist-svg");
+    const distStats = byId("dist-stats");
     const distDetail = byId("dist-detail");
     const distBtns = Array.prototype.slice.call(document.querySelectorAll("#dist-btns button"));
 
+    const DIST_META = {
+      simple: { gap: "Large b.p. gap / non-volatile solid", heat: "Bunsen or heater", col: "Liebig condenser only" },
+      frac:   { gap: "Close b.p. (78 &deg;C vs 100 &deg;C)", heat: "Electric heater (flammable)", col: "Fractionating column + condenser" }
+    };
+
     function renderDist(mode) {
       const d = DIST_DATA[mode];
+      const m = DIST_META[mode];
       distBtns.forEach(function (b) {
         const act = b.dataset.dmode === mode;
         b.classList.toggle("active", act);
@@ -472,10 +597,13 @@
       });
       distSvg.innerHTML = d.svg;
       distSvg.setAttribute("aria-label", d.aria);
+      distStats.innerHTML =
+        '<div class="stat"><div class="k">Boiling-Point Gap</div><div class="v">' + m.gap + '</div></div>' +
+        '<div class="stat"><div class="k">Heat Source</div><div class="v">' + m.heat + '</div></div>' +
+        '<div class="stat"><div class="k">Key Apparatus</div><div class="v">' + m.col + '</div></div>';
       distDetail.innerHTML =
-        '<h3 style="margin-top:0">' + d.title + '</h3>' +
-        '<p>' + d.summary + '</p>' +
-        '<ul>' + d.bullets.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul>';
+        '<strong>' + d.title + ':</strong> ' + d.summary +
+        '<ul style="margin:8px 0 0 18px">' + d.bullets.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul>';
     }
     distBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderDist(b.dataset.dmode); });
@@ -543,11 +671,19 @@
     };
 
     const chromSvg = byId("chrom-svg");
+    const chromStats = byId("chrom-stats");
     const chromDetail = byId("chrom-detail");
     const chromBtns = Array.prototype.slice.call(document.querySelectorAll("#chrom-btns button"));
 
+    const CHROM_META = {
+      black: { spots: "3 spots", rf: "0.25 / 0.50 / 0.80", verdict: "Mixture of 3 dyes" },
+      pure:  { spots: "1 spot", rf: "0.45", verdict: "Consistent with pure dye" },
+      trap:  { spots: "0 valid spots", rf: "Invalid (washed out)", verdict: "Submerged / pen baseline" }
+    };
+
     function renderChrom(s) {
       const d = CHROM_DATA[s];
+      const m = CHROM_META[s];
       chromBtns.forEach(function (b) {
         const act = b.dataset.sample === s;
         b.classList.toggle("active", act);
@@ -555,12 +691,73 @@
       });
       chromSvg.innerHTML = d.svg;
       chromSvg.setAttribute("aria-label", d.aria);
-      chromDetail.innerHTML = '<h3 style="margin-top:0">' + d.title + '</h3>' + d.html;
+      chromStats.innerHTML =
+        '<div class="stat"><div class="k">Spots Seen</div><div class="v">' + m.spots + '</div></div>' +
+        '<div class="stat"><div class="k"><i>R</i><sub>f</sub> Value(s)</div><div class="v mono">' + m.rf + '</div></div>' +
+        '<div class="stat"><div class="k">Conclusion</div><div class="v">' + m.verdict + '</div></div>';
+      chromDetail.className = s === "trap" ? "callout bad wide" : (s === "pure" ? "callout good wide" : "callout wide");
+      chromDetail.innerHTML = '<strong>' + d.title + '</strong>' + d.html;
     }
     chromBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderChrom(b.dataset.sample); });
     });
     renderChrom("black");
+
+    /* Live Rf Calculator + Unit-Trap Checker */
+    const rfSp = byId("rf-sp");
+    const rfSpu = byId("rf-spu");
+    const rfSf = byId("rf-sf");
+    const rfSfu = byId("rf-sfu");
+    const rfStats = byId("rf-stats");
+    const rfNote = byId("rf-note");
+    const rfPreBtns = Array.prototype.slice.call(document.querySelectorAll("#rf-presets button"));
+
+    function renderRf() {
+      const spRaw = Math.max(0.01, Number(rfSp.value) || 0.01);
+      const sfRaw = Math.max(0.01, Number(rfSf.value) || 0.01);
+      const spCm = rfSpu.value === "mm" ? spRaw / 10 : spRaw;
+      const sfCm = rfSfu.value === "mm" ? sfRaw / 10 : sfRaw;
+      const rfVal = spCm / sfCm;
+      const rawTrap = spRaw / sfRaw;
+      const invTrap = sfCm / spCm;
+      const mismatch = rfSpu.value !== rfSfu.value;
+
+      if (rfVal > 1) {
+        rfStats.innerHTML =
+          '<div class="stat"><div class="k">Spot (in cm)</div><div class="v mono">' + spCm.toFixed(2) + ' cm</div></div>' +
+          '<div class="stat"><div class="k">Solvent Front (cm)</div><div class="v mono">' + sfCm.toFixed(2) + ' cm</div></div>' +
+          '<div class="stat"><div class="k">Computed Ratio</div><div class="v mono" style="color:var(--bad)">' + rfVal.toFixed(2) + ' (&gt; 1)</div></div>';
+        rfNote.className = "callout bad wide";
+        rfNote.innerHTML = '<strong>Impossible <i>R</i><sub>f</sub> &gt; 1:</strong> A spot cannot travel further than the solvent front carrying it. Check whether you swapped the spot distance and solvent front distance (or misread mm vs cm).';
+        return;
+      }
+
+      rfStats.innerHTML =
+        '<div class="stat"><div class="k">True <i>R</i><sub>f</sub> (no units)</div><div class="v mono" style="color:var(--good)">' + rfVal.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Converted Ratio</div><div class="v mono">' + spCm.toFixed(2) + ' / ' + sfCm.toFixed(2) + ' cm</div></div>' +
+        '<div class="stat"><div class="k">Without Converting Units</div><div class="v mono" style="color:' + (mismatch ? "var(--bad)" : "var(--ink)") + '">' + rawTrap.toFixed(2) + (mismatch ? ' (off 10&times;)' : ' (same units)') + '</div></div>' +
+        '<div class="stat"><div class="k">Inverted Ratio Trap</div><div class="v mono" style="color:var(--bad)">' + invTrap.toFixed(2) + ' (&gt; 1)</div></div>';
+
+      if (mismatch) {
+        rfNote.className = "callout warn wide";
+        rfNote.innerHTML = '<strong>Unit-trap caught:</strong> Converting both measurements to cm gives <span class="mono">' + spCm.toFixed(2) + ' cm / ' + sfCm.toFixed(2) + ' cm = <strong>' + rfVal.toFixed(2) + '</strong></span> (dimensionless). Dividing raw numbers without converting (' + spRaw + ' / ' + sfRaw + ' = ' + rawTrap.toFixed(2) + ') is off by a factor of 10.';
+      } else {
+        rfNote.className = "callout good wide";
+        rfNote.innerHTML = '<strong>Valid <i>R</i><sub>f</sub> = ' + rfVal.toFixed(2) + ' (no units):</strong> Both distances are measured from the <strong>pencil baseline</strong> in the same unit (' + rfSpu.value + '), so units cancel cleanly. Because 0 &lt; <i>R</i><sub>f</sub> &lt; 1, inverting the fraction (' + invTrap.toFixed(2) + ') immediately flags an error.';
+      }
+    }
+    rfPreBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        rfPreBtns.forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        rfSp.value = b.dataset.sp;
+        rfSpu.value = b.dataset.spu;
+        rfSf.value = b.dataset.sf;
+        rfSfu.value = b.dataset.sfu;
+        renderRf();
+      });
+    });
+    [rfSp, rfSpu, rfSf, rfSfu].forEach(function (x) { x.addEventListener("input", renderRf); x.addEventListener("change", renderRf); });
+    renderRf();
 
     const STRATS = [
       {

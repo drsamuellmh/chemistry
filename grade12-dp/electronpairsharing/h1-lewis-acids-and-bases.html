@@ -198,7 +198,13 @@
         <h2>5-Reaction Lewis Acid&ndash;Base Lab (Inorganic &amp; Organic)</h2>
         <p>You must identify Lewis acids and Lewis bases in both inorganic and organic reactions. Watch out for Reaction 5 (methanoate ion + water): just as water is <strong>amphiprotic</strong> (able to both donate and accept H<sup>+</sup>) under Br&oslash;nsted&ndash;Lowry theory, water can act as a <strong>Lewis acid</strong> or a <strong>Lewis base</strong> depending on its partner.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lewis Acid&ndash;Base Lab &middot; R3.4.6 &ndash; 3.4.7</span>
+              <h3>Identify the electron-pair acceptor and donor across five key reactions</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click any reaction below</strong> to see the Lewis acid, Lewis base, donor-to-acceptor electron-pair arrow, and product structure.</div>
           <div class="btn-row" id="la-btns" role="group" aria-label="Select Lewis acid-base reaction">
             <button class="btn active" type="button" data-r="0" aria-pressed="true">1. H<sup>+</sup> + OH<sup>&minus;</sup></button>
@@ -210,17 +216,32 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="la-svg" viewBox="0 0 740 160" style="width:100%;min-width:560px;display:block" role="img" aria-label="Lewis acid-base reaction diagram"></svg>
           </div>
-          <div class="readout" id="la-readout" aria-live="polite"></div>
+          <div class="stat-row" id="la-stats"></div>
+          <div class="callout wide hl" id="la-note" aria-live="polite"></div>
         </div>
 
         <div class="card" style="margin-top:20px">
           <h3>Worked Example &middot; Identifying the Lewis Acid &amp; Base in HCOO<sup>&minus;</sup> + H<sub>2</sub>O</h3>
           <p><strong>Question:</strong> Identify the Lewis acid and Lewis base in the equilibrium <code>HCOO<sup>&minus;</sup>(aq) + H<sub>2</sub>O(l) &rightleftharpoons; HCOOH(aq) + OH<sup>&minus;</sup>(aq)</code>, and justify your answer.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>Locate the lone pair that forms the new bond:</strong> The methanoate ion (HCOO<sup>&minus;</sup>) has lone pairs on its negatively charged oxygen atom. One lone pair forms a new O&ndash;H bond to produce HCOOH, so <strong>HCOO<sup>&minus;</sup> is the Lewis base</strong> (electron-pair donor).</li>
-            <li><strong>Locate what accepts the pair:</strong> One of the &delta;+ hydrogen atoms in H<sub>2</sub>O accepts that electron pair as the O&ndash;H bond breaks heterolytically, leaving OH<sup>&minus;</sup> behind. Therefore, <strong>H<sub>2</sub>O is the Lewis acid</strong> (electron-pair acceptor).</li>
-            <li><strong>Sense check:</strong> Water is flexible: it acts as a Lewis base when donating an O lone pair to Cu<sup>2+</sup>, and as a Lewis acid when accepting an electron pair at H from a stronger base like HCOO<sup>&minus;</sup>.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Locate the lone pair that forms the new bond</h4><p>The methanoate ion (HCOO<sup>&minus;</sup>) has lone pairs on its negatively charged oxygen atom. One lone pair forms a new O&ndash;H bond to produce HCOOH, so <strong>HCOO<sup>&minus;</sup> is the Lewis base</strong> (electron-pair donor).</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Locate what accepts the pair</h4><p>One of the &delta;+ hydrogen atoms in H<sub>2</sub>O accepts that electron pair as the O&ndash;H bond breaks heterolytically, leaving OH<sup>&minus;</sup> behind. Therefore, <strong>H<sub>2</sub>O is the Lewis acid</strong> (electron-pair acceptor).</p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Sense check</h4><p>Water is flexible: it acts as a Lewis base when donating an O lone pair to Cu<sup>2+</sup>, and as a Lewis acid when accepting an electron pair at H from a stronger base like HCOO<sup>&minus;</sup>.</p></div></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Lewis Acids &amp; Bases</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"BF<sub>3</sub> and Cu<sup>2+</sup> cannot be acids because they contain no H<sup>+</sup>."</p>
+            <p class="m-right"><strong>Correction:</strong> Under Lewis theory, any <strong>electron-pair acceptor</strong> is a Lewis acid. BF<sub>3</sub> (vacant 2p orbital) and Cu<sup>2+</sup> (empty metal orbitals) are classic Lewis acids.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"A coordination bond is permanently weaker than an ordinary covalent bond."</p>
+            <p class="m-right"><strong>Correction:</strong> Once formed, a coordination bond has the <strong>exact same bond length and strength</strong> as other covalent bonds between the same two atoms (e.g. all four N&ndash;H bonds in NH<sub>4</sub><sup>+</sup> are identical).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -322,7 +343,15 @@
 
     const laBtns = Array.prototype.slice.call(document.querySelectorAll("#la-btns button"));
     const laSvg = byId("la-svg");
-    const laOut = byId("la-readout");
+    const laStats = byId("la-stats");
+    const laNote = byId("la-note");
+    const LA_META = [
+      { acid: "H<sup>+</sup>", base: ":OH<sup>&minus;</sup>", scope: "Lewis + Br&oslash;nsted&ndash;Lowry" },
+      { acid: "H<sup>+</sup>", base: ":NH<sub>3</sub>", scope: "Lewis + Br&oslash;nsted&ndash;Lowry" },
+      { acid: "BF<sub>3</sub>", base: ":NH<sub>3</sub>", scope: "Lewis ONLY (no H<sup>+</sup>)" },
+      { acid: "(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup>", base: ":Br<sup>&minus;</sup>", scope: "Lewis ONLY (organic)" },
+      { acid: "H<sub>2</sub>O (at H)", base: "HCOO<sup>&minus;</sup>", scope: "Lewis + Br&oslash;nsted&ndash;Lowry" }
+    ];
     function showLa(idx) {
       laBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -330,12 +359,16 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const r = LA_RXNS[idx];
+      const m = LA_META[idx];
       laSvg.setAttribute("aria-label", r.label);
       laSvg.innerHTML = r.svg;
-      laOut.innerHTML =
-        '<div class="ro-k">' + r.bl + '</div>' +
-        '<div class="ro-v">' + r.title + '</div>' +
-        '<p style="margin:6px 0 0"><strong>Lewis acid:</strong> ' + r.acid + ' &nbsp;|&nbsp; <strong>Lewis base:</strong> ' + r.base + '<br>' + r.note + '</p>';
+      laStats.innerHTML =
+        '<div class="stat"><div class="k">Lewis Acid (Acceptor)</div><div class="v">' + m.acid + '</div></div>' +
+        '<div class="stat"><div class="k">Lewis Base (Donor)</div><div class="v">' + m.base + '</div></div>' +
+        '<div class="stat"><div class="k">Classification</div><div class="v">' + m.scope + '</div></div>';
+      laNote.innerHTML =
+        '<div class="callout-title">' + r.title + '</div>' +
+        '<p style="margin:6px 0 0">' + r.note + '</p>';
     }
     laBtns.forEach(function (b) {
       b.addEventListener("click", function () { showLa(Number(b.dataset.r)); });
@@ -377,15 +410,15 @@
         e: "Each water molecule donates a lone pair from oxygen (Lewis base) into empty orbitals on the Cu<sup>2+</sup> cation (Lewis acid), forming six coordination bonds."
       },
       {
-        q: "In the equilibrium HCOO<sup>&minus;</sup>(aq) + H<sub>2</sub>O(l) &rightleftharpoons; HCOOH(aq) + OH<sup>&minus;</sup>(aq), which species is the Lewis acid?",
+        q: "In the equilibrium CH<sub>3</sub>COO<sup>&minus;</sup>(aq) + H<sub>2</sub>O(l) &rightleftharpoons; CH<sub>3</sub>COOH(aq) + OH<sup>&minus;</sup>(aq), which species is the Lewis acid?",
         o: [
-          "HCOO<sup>&minus;</sup>, because it carries a negative charge.",
+          "CH<sub>3</sub>COO<sup>&minus;</sup>, because it carries a negative charge.",
           "H<sub>2</sub>O, because its H atom accepts an electron pair.",
           "OH<sup>&minus;</sup>, because it is produced on the right-hand side.",
           "Neither reactant, because water is neutral."
         ],
         a: 1,
-        e: "HCOO<sup>&minus;</sup> donates a lone pair (Lewis base) to a hydrogen atom of H<sub>2</sub>O, which accepts the pair and leaves OH<sup>&minus;</sup> behind, so H<sub>2</sub>O is the Lewis acid."
+        e: "CH<sub>3</sub>COO<sup>&minus;</sup> donates a lone pair (Lewis base) to a &delta;+ hydrogen atom of H<sub>2</sub>O, which accepts the pair and leaves OH<sup>&minus;</sup> behind, so H<sub>2</sub>O is the Lewis acid."
       },
       {
         q: "Which statement correctly links Lewis theory to organic reaction mechanisms?",

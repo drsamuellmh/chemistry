@@ -108,6 +108,30 @@
             </ul>
           </div>
         </div>
+        <h3 style="margin-top:24px">3-Step IB Markscheme Protocol for Explaining Any IE<sub>1</sub> Comparison</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Compare nuclear charge (protons)</h4>
+              <p>State which element has more protons (higher nuclear charge).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Compare main shell distance and inner-shell shielding</h4>
+              <p>Across a period: same main shell, so shielding stays roughly constant and radius shrinks. Down a group (or across a period boundary): new main shell increases both distance and shielding, outweighing higher nuclear charge.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Check subshell (s vs p) or spin-pair repulsion if there is a dip</h4>
+              <p>For Group 2 &rarr; 13, cite the higher-energy, slightly more shielded p subshell; for Group 15 &rarr; 16, cite spin-pair repulsion in a doubly occupied p orbital.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -148,6 +172,19 @@
         <div class="callout amber" style="margin-top:16px">
           <strong>Examiner Warning &middot; Avoid Circular Answers:</strong> Never write simply <em>"because a half-filled or full subshell is extra stable"</em> without giving the physical cause. IB markschemes specifically reward: <strong>(1) Be&rarr;B / Mg&rarr;Al:</strong> electron removed from higher-energy p subshell (further from nucleus / shielded by s electrons); <strong>(2) N&rarr;O / P&rarr;S:</strong> electron removed from a doubly occupied p orbital experiencing <strong>spin-pair (electron-electron) repulsion</strong>.
         </div>
+        <h3 style="margin-top:24px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Boron has lower IE<sub>1</sub> than beryllium simply because beryllium has a 'full 2s subshell'."</h4>
+            <p><strong>Correction:</strong> Calling a subshell "extra stable" without physical cause rarely earns full marks. State that boron's outer electron is in a <strong>higher-energy 2p subshell</strong>, further from the nucleus and slightly shielded by the 2s electrons.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Oxygen has lower IE<sub>1</sub> than nitrogen because oxygen has more inner-shell shielding."</h4>
+            <p><strong>Correction:</strong> Both N and O have the exact same inner shell (1s<sup>2</sup>). Oxygen's dip is caused by <strong>spin-pair repulsion</strong> between the two electrons forced to share one 2p orbital (<span class="mono">2p<sub>x</sub><sup>2</sup></span>).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -179,8 +216,9 @@
             <svg id="ie-plot-svg" viewBox="0 0 780 310" style="width:100%;min-width:640px;display:block;border-radius:10px;background:#ffffff;border:1px solid #d7e0ea" role="group" aria-label="First ionisation energy versus atomic number Z from hydrogen to calcium"></svg>
           </div>
 
-          <div class="callout hl" id="ie-feat-detail" style="margin-top:14px"></div>
-          <div id="ie-feat-boxes" style="margin-top:8px"></div>
+          <div class="stat-row" id="ie-feat-stats"></div>
+          <div class="callout wide hl" id="ie-feat-detail" aria-live="polite" style="margin-top:14px"></div>
+          <div id="ie-feat-boxes" style="margin-top:10px"></div>
         </div>
       </div>
     </section>
@@ -316,7 +354,13 @@
         featBtns.forEach(function (b) { b.classList.remove("active"); });
         activeZs = [z];
         const d = IE_DATA[z - 1];
-        featDetail.innerHTML = '<strong>' + d.s + ' (<i>Z</i> = ' + d.z + ') &middot; IE<sub>1</sub> = ' + d.ie + ' kJ mol<sup>&minus;1</sup> &middot; Configuration: <span class="mono">' + d.cfg + '</span></strong>';
+        const per = z <= 2 ? 1 : (z <= 10 ? 2 : (z <= 18 ? 3 : 4));
+        byId("ie-feat-stats").innerHTML =
+          '<div class="stat hl-stat"><div class="k">Element</div><div class="v">' + d.s + ' (<i>Z</i> = ' + d.z + ')</div></div>' +
+          '<div class="stat hl-stat"><div class="k">First IE<sub>1</sub></div><div class="v">' + d.ie + ' kJ mol<sup>&minus;1</sup></div></div>' +
+          '<div class="stat hl-stat"><div class="k">Configuration</div><div class="v">' + d.cfg + '</div></div>' +
+          '<div class="stat hl-stat"><div class="k">Period</div><div class="v">Period ' + per + ' (<i>n</i> = ' + per + ')</div></div>';
+        featDetail.innerHTML = '<div class="callout-title">Single-Element Inspection &middot; ' + d.s + ' (<i>Z</i> = ' + d.z + ')</div><p>Removing one mole of outermost electrons from gaseous ' + d.s + ' atoms requires <strong>' + d.ie + ' kJ mol<sup>&minus;1</sup></strong>. Inspect its valence orbital box diagram below, or select a trend/dip preset above to compare neighbouring elements.</p>';
         featBoxes.innerHTML = renderOrbitalBoxes(d.subs);
         renderIEPlot(z);
         if (restoreFocus) {
@@ -348,7 +392,14 @@
       featBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.ieFeat === key); });
       const f = FEATS[key];
       activeZs = f.zs;
-      featDetail.innerHTML = '<strong>' + f.title + ':</strong> ' + f.text;
+      const elems = f.zs.map(function (z) { return IE_DATA[z - 1]; });
+      const ieSummary = elems.map(function (e) { return e.s + ": " + e.ie; }).join(" &rarr; ");
+      const causeTag = (key === "beb" || key === "mgal") ? "Higher-energy p subshell" : ((key === "no" || key === "ps") ? "Spin-pair repulsion" : "New main shell + shielding");
+      byId("ie-feat-stats").innerHTML =
+        '<div class="stat hl-stat"><div class="k">Elements Compared</div><div class="v">' + elems.map(function (e) { return e.s; }).join(" &rarr; ") + '</div></div>' +
+        '<div class="stat hl-stat"><div class="k">IE<sub>1</sub> (kJ mol<sup>&minus;1</sup>)</div><div class="v">' + ieSummary + '</div></div>' +
+        '<div class="stat hl-stat"><div class="k">Primary Cause</div><div class="v">' + causeTag + '</div></div>';
+      featDetail.innerHTML = '<div class="callout-title">' + f.title + '</div><p>' + f.text + '</p>';
       renderIEPlot();
     }
 

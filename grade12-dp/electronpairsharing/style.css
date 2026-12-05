@@ -470,6 +470,9 @@ section.block > .wrap {
 }
 .callout > p + p { margin-top: 8px; }
 .callout p, .callout li { max-width: 74ch; }
+.callout.wide { width: 100%; max-width: 100%; margin-top: 14px; }
+.callout.wide p, .callout.wide li { max-width: none; }
+.stat-row { margin-top: 14px; }
 .callout.hl { background: var(--purple-soft); border-left-color: var(--purple); }
 .callout.warn { background: var(--amber-soft); border-left-color: #c98a00; }
 .callout.trap { background: var(--bad-soft); border-left-color: var(--bad); }
@@ -1021,7 +1024,7 @@ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, 
 @page { size: A4; margin: 15mm; }
 @media print {
   body { background: #ffffff; color: #000000; font-size: 10.5pt; line-height: 1.45; }
-  .site-head, .step-bar-wrap, .step-pager, .lesson-foot, .site-foot, .foot-nav, .toc, .btn-row, .slider-row, .try-prompt, .readout a.btn, .skip-link, button:not(.qc-opt) { display: none !important; }
+  .site-head, .step-bar-wrap, .step-pager, .lesson-foot, .site-foot, .foot-nav, .toc, .btn-row, .slider-row, .try-prompt, .readout a.btn, .callout.wide a.btn, .skip-link, button:not(.qc-opt) { display: none !important; }
   section.block[hidden] { display: block !important; }
   .qc-opts { display: grid !important; }
   .qc-opt { border: 1px solid #999 !important; background: #fff !important; padding: 6px 10px !important; }

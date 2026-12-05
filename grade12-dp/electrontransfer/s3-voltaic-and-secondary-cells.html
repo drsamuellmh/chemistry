@@ -125,10 +125,11 @@
           </div>
 
           <div class="scroll-x" style="margin-top:16px">
-            <svg id="cell-svg" viewBox="0 0 860 255" style="width:100%;min-width:640px;display:block" role="img" aria-label="Electrochemical cell diagram showing electrodes, electron flow, and ion movement"></svg>
+            <canvas id="cell-canvas" width="860" height="255" style="width:100%;max-width:860px;min-width:640px;height:auto;display:block;border-radius:12px" role="img" aria-label="Animated electrochemical cell showing external electron flow and mobile ion migration"></canvas>
           </div>
 
-          <div class="readout" id="cell-readout" aria-live="polite"></div>
+          <div class="stat-row" id="cell-stats" aria-live="polite"></div>
+          <div class="callout wide" id="cell-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -181,6 +182,12 @@
           </table>
         </div>
 
+        <div class="steps" style="margin-top:20px">
+          <div class="step"><div class="sn">1</div><div><h4>Identify the More Reactive Metal (Anode, &minus;)</h4><p>The more easily oxidised species loses electrons at the negative anode, sending electrons out through the external wire.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Trace External Electrons &amp; Salt Bridge Ions</h4><p>Electrons travel anode &rarr; cathode through the wire. Inside the salt bridge, <strong>anions</strong> move toward the anode and <strong>cations</strong> move toward the cathode to keep both solutions electrically neutral.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Reverse Every Arrow When Charging a Secondary Cell</h4><p>Applying a DC voltage greater than the cell EMF forces electrons backwards: each discharge half-equation reverses, and anode/cathode labels swap while terminal signs stay fixed.</p></div></div>
+        </div>
+
         <details class="reveal" style="margin-top:20px">
           <summary>Worked Example: Deducing Charging Equations from Discharge (NiCad Secondary Cell)</summary>
           <div class="reveal-body">
@@ -198,6 +205,19 @@
             </ol>
           </div>
         </details>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Electrons in the Salt Bridge</p>
+            <p class="m-wrong">Writing that electrons flow through the salt bridge to complete the circuit.</p>
+            <p class="m-right"><strong>Fix:</strong> Only <strong>mobile ions</strong> (<span class="mono">K<sup>+</sup></span> and <span class="mono">NO<sub>3</sub><sup>&minus;</sup></span>) move through the salt bridge; electrons move strictly through the external wire and electrodes.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Keeping Anode/Cathode Labels Fixed While Charging</p>
+            <p class="m-wrong">Calling the negative plate of a lead&ndash;acid battery the "anode" during charging.</p>
+            <p class="m-right"><strong>Fix:</strong> During charging, the negative plate gains electrons (reduction), so it becomes the <strong>cathode (&minus;)</strong>, while the positive plate becomes the <strong>anode (+)</strong>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -305,59 +325,163 @@
       }
     ];
 
+    const cellCv = byId("cell-canvas");
+    const cellCtx = cellCv.getContext("2d");
+    const cellReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let curCellIdx = 0;
+    let cellPhase = 0;
+    (function initCellCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      cellCv.width = 860 * dpr;
+      cellCv.height = 255 * dpr;
+      cellCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    })();
+
+    function drawCellFrame() {
+      const c = CELL_MODES[curCellIdx];
+      const ctx = cellCtx;
+      ctx.clearRect(0, 0, 860, 255);
+
+      ctx.fillStyle = "#fbfcfe";
+      ctx.strokeStyle = "#d5dae1";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(14, 10, 832, 234, 12); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = c.badgeCol;
+      ctx.font = "700 12.5px -apple-system, 'Segoe UI', Calibri, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(c.badge.replace(/&amp;/g, "&").replace(/&gt;/g, ">"), 430, 34);
+
+      /* External wire */
+      ctx.strokeStyle = "#1b2430";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(210, 115); ctx.lineTo(210, 62); ctx.lineTo(650, 62); ctx.lineTo(650, 115);
+      ctx.stroke();
+
+      /* Animated delocalised electrons along external wire */
+      const wirePts = [
+        [210, 108], [210, 62], [320, 62], [540, 62], [650, 62], [650, 108]
+      ];
+      for (let i = 0; i < 8; i++) {
+        let u = (i / 8 + (c.eDir === "right" ? cellPhase : (1 - cellPhase))) % 1;
+        let px, py;
+        if (u < 0.12) { px = 210; py = 108 - (u / 0.12) * 46; }
+        else if (u < 0.88) { px = 210 + ((u - 0.12) / 0.76) * 440; py = 62; }
+        else { px = 650; py = 62 + ((u - 0.88) / 0.12) * 46; }
+        if (px > 314 && px < 546 && Math.abs(py - 62) < 4) continue;
+        ctx.fillStyle = "#a23b1e";
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 8.5px monospace";
+        ctx.fillText("e-", px, py + 3);
+      }
+
+      /* Top load / voltmeter / charger box */
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = c.eDir === "right" ? "#1f5a96" : "#a23b1e";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(320, 45, 220, 34, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1b2430";
+      ctx.font = "700 11.5px -apple-system, 'Segoe UI', Calibri, sans-serif";
+      ctx.fillText(c.topBox.replace(/&gt;/g, ">"), 430, 66);
+
+      /* Tanks & Electrodes */
+      if (c.sharedTank) {
+        ctx.fillStyle = c.leftSol;
+        ctx.strokeStyle = "#5a6573";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(135, 128, 590, 86, 8); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = "#9aa5b1"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(430, 128); ctx.lineTo(430, 214); ctx.stroke(); ctx.restore();
+      } else {
+        ctx.fillStyle = c.leftSol; ctx.strokeStyle = "#5a6573"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(135, 128, 150, 86, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = c.rightSol;
+        ctx.beginPath(); ctx.roundRect(575, 128, 150, 86, 6); ctx.fill(); ctx.stroke();
+        /* Salt bridge U-tube */
+        ctx.strokeStyle = "#9aa5b1"; ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(262, 162); ctx.lineTo(262, 114); ctx.lineTo(598, 114); ctx.lineTo(598, 162); ctx.stroke();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.moveTo(262, 162); ctx.lineTo(262, 114); ctx.lineTo(598, 114); ctx.lineTo(598, 162); ctx.stroke();
+      }
+
+      /* Left & Right Electrodes */
+      ctx.fillStyle = c.leftCol; ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(197, 105, 26, 92, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.rightCol;
+      ctx.beginPath(); ctx.roundRect(637, 105, 26, 92, 3); ctx.fill(); ctx.stroke();
+
+      /* Animated mobile ions (cations -> cathode, anions -> anode) */
+      for (let j = 0; j < 4; j++) {
+        const uCat = (j / 4 + (c.eDir === "right" ? cellPhase : (1 - cellPhase))) % 1;
+        const uAn  = (j / 4 + (c.eDir === "right" ? (1 - cellPhase) : cellPhase)) % 1;
+        if (c.sharedTank) {
+          const cx = 250 + uCat * 360, cy = 196;
+          ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.font = "700 8px monospace"; ctx.fillText("+", cx, cy + 2.8);
+          const ax = 250 + uAn * 360, ay = 142;
+          ctx.fillStyle = "#a23b1e"; ctx.beginPath(); ctx.arc(ax, ay, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.fillText("−", ax, ay + 2.8);
+        } else {
+          const cx = 266 + uCat * 328;
+          ctx.fillStyle = "#1f5a96"; ctx.beginPath(); ctx.arc(cx, 110, 4.5, 0, Math.PI * 2); ctx.fill();
+          const ax = 266 + uAn * 328;
+          ctx.fillStyle = "#a23b1e"; ctx.beginPath(); ctx.arc(ax, 118, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      /* Bridge / Electrolyte label badge */
+      const by = c.sharedTank ? 154 : 100;
+      ctx.fillStyle = "#fff4d6"; ctx.strokeStyle = "#c88a1e"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(265, by, 330, 28, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1b2430"; ctx.font = "700 11.5px -apple-system, 'Segoe UI', Calibri, sans-serif";
+      ctx.fillText(c.bridge.replace(/&amp;/g, "&"), 430, by + 18);
+
+      /* Electrode bottom labels */
+      ctx.font = "700 12.5px -apple-system, 'Segoe UI', Calibri, sans-serif";
+      ctx.fillText(c.leftLabel, 210, 232);
+      ctx.fillText(c.rightLabel, 650, 232);
+    }
+
     function renderCell(idx) {
+      curCellIdx = idx;
       const c = CELL_MODES[idx];
       byId("cell-title").textContent = c.title;
       document.querySelectorAll("#cell-btns button").forEach(function (b, bi) {
         b.classList.toggle("active", bi === idx);
         b.setAttribute("aria-pressed", bi === idx ? "true" : "false");
       });
+      drawCellFrame();
 
-      const arrowPath = c.eDir === "right"
-        ? '<line x1="230" y1="62" x2="310" y2="62" stroke="#a23b1e" stroke-width="2.4" marker-end="url(#arr-e)"/><line x1="550" y1="62" x2="630" y2="62" stroke="#a23b1e" stroke-width="2.4" marker-end="url(#arr-e)"/>'
-        : '<line x1="630" y1="62" x2="550" y2="62" stroke="#a23b1e" stroke-width="2.4" marker-end="url(#arr-e)"/><line x1="310" y1="62" x2="230" y2="62" stroke="#a23b1e" stroke-width="2.4" marker-end="url(#arr-e)"/>';
+      const modeTag = c.eDir === "right" ? "Voltaic (spontaneous)" : "Electrolytic (charging)";
+      const flowTag = c.eDir === "right" ? "Left &rarr; Right" : "Right &rarr; Left";
+      byId("cell-stats").innerHTML =
+        '<div class="stat"><div class="k">Operating mode</div><div class="v">' + modeTag + '</div></div>' +
+        '<div class="stat"><div class="k">External e<sup>&minus;</sup> flow</div><div class="v">' + flowTag + '</div></div>' +
+        '<div class="stat"><div class="k">Left electrode</div><div class="v">' + c.leftLabel.split(" · ")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Right electrode</div><div class="v">' + c.rightLabel.split(" · ")[0] + '</div></div>';
+      const expEl = byId("cell-explain");
+      expEl.className = "callout wide" + (c.eDir === "left" ? " warn" : "");
+      expEl.innerHTML =
+        '<p><strong>Half-equations:</strong> Left: <span class="mono">' + c.leftEq + '</span> &nbsp;|&nbsp; Right: <span class="mono">' + c.rightEq + '</span>. <strong>Overall:</strong> <span class="mono">' + c.overall + '</span>.</p>' +
+        '<p><strong>Causal explanation:</strong> ' + c.obs + '</p>';
+    }
 
-      const bodyMarkup = c.sharedTank
-        ? '<rect x="135" y="128" width="590" height="86" rx="8" fill="' + c.leftSol + '" stroke="#5a6573" stroke-width="1.8"/>' +
-          '<line x1="430" y1="128" x2="430" y2="214" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="5 4"/>' +
-          '<rect x="197" y="105" width="26" height="92" rx="3" fill="' + c.leftCol + '" stroke="#1b2430" stroke-width="1.4"/>' +
-          '<rect x="637" y="105" width="26" height="92" rx="3" fill="' + c.rightCol + '" stroke="#1b2430" stroke-width="1.4"/>' +
-          '<rect x="260" y="154" width="340" height="30" rx="6" fill="#fff4d6" stroke="#c88a1e" stroke-width="1.2"/>' +
-          '<text x="430" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">' + c.bridge + '</text>'
-        : '<rect x="135" y="128" width="150" height="86" rx="6" fill="' + c.leftSol + '" stroke="#5a6573" stroke-width="1.8"/>' +
-          '<rect x="197" y="105" width="26" height="92" rx="3" fill="' + c.leftCol + '" stroke="#1b2430" stroke-width="1.4"/>' +
-          '<rect x="575" y="128" width="150" height="86" rx="6" fill="' + c.rightSol + '" stroke="#5a6573" stroke-width="1.8"/>' +
-          '<rect x="637" y="105" width="26" height="92" rx="3" fill="' + c.rightCol + '" stroke="#1b2430" stroke-width="1.4"/>' +
-          '<path d="M 262 162 L 262 114 L 598 114 L 598 162" fill="none" stroke="#9aa5b1" stroke-width="16" stroke-linecap="round"/>' +
-          '<path d="M 262 162 L 262 114 L 598 114 L 598 162" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>' +
-          '<rect x="265" y="100" width="330" height="28" rx="6" fill="#fff4d6" stroke="#c88a1e" stroke-width="1.2"/>' +
-          '<text x="430" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">' + c.bridge + '</text>';
-
-      byId("cell-svg").innerHTML =
-        '<defs><marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#a23b1e"/></marker></defs>' +
-        '<rect x="14" y="10" width="832" height="234" rx="12" fill="#fbfcfe" stroke="#d5dae1" stroke-width="1.5"/>' +
-        '<text x="430" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + c.badgeCol + '">' + c.badge + '</text>' +
-        '<polyline points="210,115 210,62 650,62 650,115" fill="none" stroke="#1b2430" stroke-width="2.2"/>' +
-        arrowPath +
-        '<rect x="320" y="45" width="220" height="34" rx="8" fill="#ffffff" stroke="#1f5a96" stroke-width="2"/>' +
-        '<text x="430" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">' + c.topBox + '</text>' +
-        '<text x="270" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">e⁻</text>' +
-        '<text x="590" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">e⁻</text>' +
-        bodyMarkup +
-        '<text x="210" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">' + c.leftLabel + '</text>' +
-        '<text x="650" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">' + c.rightLabel + '</text>';
-
-      byId("cell-readout").innerHTML =
-        '<div class="kv"><span class="k">Left electrode</span><span class="v mono">' + c.leftEq + '</span></div>' +
-        '<div class="kv"><span class="k">Right electrode</span><span class="v mono">' + c.rightEq + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Overall equation</span><span class="v mono">' + c.overall + '</span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + c.obs + '</p>';
+    let cellLastTs = 0;
+    function cellLoop(ts) {
+      const dt = Math.min(40, ts - (cellLastTs || ts));
+      cellLastTs = ts;
+      cellPhase = (cellPhase + dt * 0.00018) % 1;
+      drawCellFrame();
+      requestAnimationFrame(cellLoop);
     }
 
     document.querySelectorAll("#cell-btns button").forEach(function (b) {
       b.addEventListener("click", function () { renderCell(Number(b.dataset.mode)); });
     });
     renderCell(0);
+    if (!cellReduceMotion) requestAnimationFrame(cellLoop);
 
     quickCheck(byId("qc-s3"), [
       {

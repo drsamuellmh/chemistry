@@ -246,13 +246,38 @@
         <p class="sec-label sl">Step 4 · Exam Method &amp; Worked Examples (S3.2.6)</p>
         <h2>Deducing All Structural Isomers from a Molecular Formula</h2>
 
-        <p>When an IB question asks you to deduce all structural isomers of a given molecular formula, follow a disciplined four-step checklist so you neither miss an isomer nor draw duplicates:</p>
-        <ol style="margin-top:8px;padding-left:22px">
-          <li><strong>Draw the straight-chain structure first</strong> and check the molecular formula matches.</li>
-          <li><strong>Test functional group isomerism:</strong> Could the formula form another family (alkene/cycloalkane, alcohol/ether, aldehyde/ketone, carboxylic acid/ester)?</li>
-          <li><strong>Test positional isomerism:</strong> Move any functional group or multiple bond to every non-equivalent position along the straight chain.</li>
-          <li><strong>Test branched-chain isomerism:</strong> Shorten the parent chain by 1 carbon at a time, attach methyl/ethyl branches to interior carbons, and re-test positions. <strong>Name every candidate with IUPAC rules</strong> and cross out duplicates.</li>
-        </ol>
+        <p>When an IB question asks you to deduce all structural isomers of a given molecular formula and classify alcohols, halogenoalkanes, or amines, follow this disciplined four-step protocol so you neither miss an isomer nor draw duplicates:</p>
+
+        <div class="steps" style="margin-top:14px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Draw the Straight-Chain Base &amp; Verify the Formula</h4>
+              <p>Sketch the unbranched carbon backbone first and check that every carbon has 4 covalent bonds and the exact atom count matches the given molecular formula.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Test Functional Group &amp; Positional Isomerism</h4>
+              <p>Check whether the formula can form a second functional group family (alkene/cycloalkane, alcohol/ether, aldehyde/ketone, carboxylic acid/ester), then move any functional group or multiple bond to every non-equivalent carbon on the straight chain.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Shorten &amp; Branch, Then Deduplicate Using IUPAC Names</h4>
+              <p>Shorten the parent chain by 1 carbon at a time, attach methyl or ethyl branches only to interior carbons, and re-test positions. Write the IUPAC name of every candidate and cross out any identical names caused by bent or flipped drawings.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Classify 1&deg;, 2&deg; or 3&deg; Using the Right Anchor Atom</h4>
+              <p>For alcohols and halogenoalkanes, count carbon atoms attached to the carbon bearing <code>&ndash;OH</code> or <code>&ndash;X</code>. For amines, switch anchor atoms and count carbon atoms bonded directly to the nitrogen atom (<code>N</code>).</p>
+            </div>
+          </div>
+        </div>
 
         <div class="grid-2" style="margin-top:16px">
           <div class="step-worked">
@@ -280,6 +305,20 @@
           <p><strong>Alcohol isomers (4):</strong> Start with the 4-carbon chain: <code>butan-1-ol</code> (1&deg;) and <code>butan-2-ol</code> (2&deg;). Shorten to a 3-carbon chain with a methyl branch at C-2: <code>2-methylpropan-1-ol</code> (1&deg;) and <code>2-methylpropan-2-ol</code> (3&deg;).<br>
           <strong>Ether functional group isomers (3):</strong> Split the 4 carbons across <code>&ndash;O&ndash;</code> as 2+2 (<code>ethoxyethane</code>) or 1+3 (<code>1-methoxypropane</code> and <code>2-methoxypropane</code>). Total structural isomers of C<sub>4</sub>H<sub>10</sub>O = <strong>7</strong>.</p>
         </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong"><strong>Myth:</strong> &ldquo;A 90&deg; bend in a drawn carbon chain creates a new branched-chain isomer.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Single C&ndash;C bonds rotate freely, so bending a chain into an L-shape or U-shape never changes atom connectivity. Always trace the longest continuous carbon path and write the IUPAC name: a bent 4-carbon chain is still <code>butane</code>.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong"><strong>Myth:</strong> &ldquo;<code>Propan-2-amine</code> is a secondary (2&deg;) amine just like <code>propan-2-ol</code> is a secondary alcohol.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Amines are classified by counting carbon atoms bonded directly to <strong>nitrogen</strong>, not to the adjacent carbon. In <code>(CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub></code>, nitrogen bonds to only <strong>1 carbon</strong> (and 2 hydrogens), making it a <strong>primary (1&deg;) amine</strong>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -291,7 +330,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>S5 Two-Mode Isomer &amp; Classification Workbench</h3>
+            <div>
+              <div class="bench-kicker">Interactive Workbench · Structure 3.2.6</div>
+              <h3>S5 Two-Mode Isomer &amp; Classification Workbench</h3>
+            </div>
             <span class="badge sl">Mode A: 7 Formulae · Mode B: 8 Classifier Cards</span>
           </div>
 
@@ -302,7 +344,12 @@
 
           <div id="panel-mode-a" role="tabpanel" aria-labelledby="tab-mode-a">
             <div class="btn-row" id="formula-btns" role="group" aria-label="Choose a molecular formula"></div>
-            <div class="callout" style="margin-top:12px" id="fam-summary" aria-live="polite"></div>
+            <div class="stat-row" style="margin-top:14px">
+              <div class="stat"><div class="k">Molecular Formula</div><div class="v" id="fam-formula"></div></div>
+              <div class="stat"><div class="k">Total Isomers</div><div class="v" id="fam-count"></div></div>
+              <div class="stat"><div class="k">Isomer Types</div><div class="v" id="fam-types"></div></div>
+            </div>
+            <div class="callout wide" style="margin-top:14px" id="fam-summary" aria-live="polite"></div>
             <div class="iso-grid" id="iso-cards"></div>
             <div class="pair-list" id="pair-notes"></div>
           </div>
@@ -312,19 +359,19 @@
               <div class="btn-row" id="cls-nav" role="group" aria-label="Select compound to classify"></div>
               <span class="badge sl" id="cls-score" aria-live="polite">Score: 0 / 8</span>
             </div>
-            <div class="ro-grid">
-              <div class="ro-card"><span class="ro-k">Compound Name</span><span class="ro-v" id="cls-name"></span></div>
-              <div class="ro-card"><span class="ro-k">Class / Family</span><span class="ro-v" id="cls-fam"></span></div>
-              <div class="ro-card"><span class="ro-k">Condensed Formula</span><span class="ro-v mono" id="cls-cond"></span></div>
-              <div class="ro-card"><span class="ro-k">Rule to Apply</span><span class="ro-v" id="cls-rule"></span></div>
+            <div class="stat-row" style="margin-top:12px">
+              <div class="stat"><div class="k">Compound</div><div class="v" id="cls-name"></div></div>
+              <div class="stat"><div class="k">Family</div><div class="v" id="cls-fam"></div></div>
+              <div class="stat"><div class="k">Classification</div><div class="v" id="cls-deg-stat">Unanswered</div></div>
+              <div class="stat"><div class="k">Score</div><div class="v" id="cls-score-stat">0 / 8</div></div>
             </div>
+            <div class="callout wide" id="cls-fb" aria-live="polite" style="margin-top:14px"></div>
             <div class="cls-stage" id="cls-svg" role="img" aria-label="Compound diagram with highlighted central atom"></div>
             <div class="cls-choices" role="group" aria-label="Classify as primary, secondary, or tertiary">
               <button class="cls-btn" type="button" data-deg="1">Primary (1&deg;)</button>
               <button class="cls-btn" type="button" data-deg="2">Secondary (2&deg;)</button>
               <button class="cls-btn" type="button" data-deg="3">Tertiary (3&deg;)</button>
             </div>
-            <div class="cls-fb" id="cls-fb" aria-live="polite">Select Primary (1&deg;), Secondary (2&deg;), or Tertiary (3&deg;) to check your classification.</div>
             <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
               <button class="btn" type="button" id="cls-next">Next compound &rarr;</button>
               <button class="btn" type="button" id="cls-reset">Reset classifier score</button>
@@ -391,6 +438,9 @@
       {
         key: "C4H10",
         label: "C<sub>4</sub>H<sub>10</sub>",
+        formula: "C<sub>4</sub>H<sub>10</sub>",
+        count: "2 isomers",
+        types: "Chain",
         summary: "<strong>C<sub>4</sub>H<sub>10</sub> (2 structural isomers):</strong> The smallest alkane capable of <strong>branched-chain isomerism</strong>. No functional groups exist, so neither positional nor functional group isomerism occurs.",
         pairs: [
           "<strong>butane</strong> vs <strong>2-methylpropane</strong>: <span class='badge sl'>Chain isomers</span> (longest chain 4 carbons vs 3 carbons)."
@@ -413,6 +463,9 @@
       {
         key: "C5H12",
         label: "C<sub>5</sub>H<sub>12</sub>",
+        formula: "C<sub>5</sub>H<sub>12</sub>",
+        count: "3 isomers",
+        types: "Chain",
         summary: "<strong>C<sub>5</sub>H<sub>12</sub> (3 structural isomers):</strong> Classic alkane series illustrating progressive branching (longest chains of 5, 4, and 3 carbons). Boiling point drops as branching increases.",
         pairs: [
           "<strong>pentane</strong> vs <strong>2-methylbutane</strong> vs <strong>2,2-dimethylpropane</strong>: <span class='badge sl'>Chain isomers</span> (longest chain 5 vs 4 vs 3)."
@@ -441,6 +494,9 @@
       {
         key: "C4H8",
         label: "C<sub>4</sub>H<sub>8</sub>",
+        formula: "C<sub>4</sub>H<sub>8</sub>",
+        count: "5 isomers",
+        types: "Chain + Pos + FG",
         summary: "<strong>C<sub>4</sub>H<sub>8</sub> (5 structural isomers; 4 key types shown):</strong> Displays all three structural isomer types: positional (but-1-ene vs but-2-ene), branched-chain (methylpropene), and functional group (cyclobutane / methylcyclopropane).",
         pairs: [
           "<strong>but-1-ene</strong> vs <strong>but-2-ene</strong>: <span class='badge good'>Position isomers</span> (C=C moves from C-1 to C-2).",
@@ -477,6 +533,9 @@
       {
         key: "C3H8O",
         label: "C<sub>3</sub>H<sub>8</sub>O",
+        formula: "C<sub>3</sub>H<sub>8</sub>O",
+        count: "3 isomers",
+        types: "Position + FG",
         summary: "<strong>C<sub>3</sub>H<sub>8</sub>O (3 structural isomers):</strong> Shows both positional isomerism within alcohols (1&deg; vs 2&deg;) and functional group isomerism between alcohols and ethers.",
         pairs: [
           "<strong>propan-1-ol</strong> vs <strong>propan-2-ol</strong>: <span class='badge good'>Position isomers</span> (-OH on C-1 vs C-2).",
@@ -506,6 +565,9 @@
       {
         key: "C3H6O",
         label: "C<sub>3</sub>H<sub>6</sub>O",
+        formula: "C<sub>3</sub>H<sub>6</sub>O",
+        count: "2 carbonyls",
+        types: "Functional group",
         summary: "<strong>C<sub>3</sub>H<sub>6</sub>O (carbonyl functional group isomers):</strong> The classic IB aldehyde/ketone pair. Both share a C=O carbonyl group, placed terminally in propanal and internally in propanone.",
         pairs: [
           "<strong>propanal</strong> vs <strong>propanone</strong>: <span class='badge rxn'>Functional group isomers</span> (aldehyde vs ketone)."
@@ -528,6 +590,9 @@
       {
         key: "C3H6O2",
         label: "C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>",
+        formula: "C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>",
+        count: "3 isomers",
+        types: "Functional group",
         summary: "<strong>C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> (carboxylic acid &amp; ester functional group isomers):</strong> Carboxylic acids hydrogen-bond strongly (high boiling point, acidic), whereas their ester isomers lack O&ndash;H bonds (volatile, fruity odour).",
         pairs: [
           "<strong>propanoic acid</strong> vs <strong>methyl ethanoate</strong> / <strong>ethyl methanoate</strong>: <span class='badge rxn'>Functional group isomers</span> (carboxylic acid vs ester).",
@@ -557,6 +622,9 @@
       {
         key: "C4H9OH",
         label: "C<sub>4</sub>H<sub>9</sub>OH (Alcohols)",
+        formula: "C<sub>4</sub>H<sub>9</sub>OH",
+        count: "4 alcohols",
+        types: "Chain + Position",
         summary: "<strong>C<sub>4</sub>H<sub>9</sub>OH (4 alcohol isomers):</strong> Demonstrates 1&deg;, 2&deg;, and 3&deg; alcohols alongside the key distinction between positional and branched-chain isomerism.",
         pairs: [
           "<strong>butan-1-ol</strong> vs <strong>butan-2-ol</strong>: <span class='badge good'>Position isomers</span> (same C4 chain; -OH moves C-1 to C-2).",
@@ -609,7 +677,10 @@
         b.classList.toggle("active", i === curFam);
         b.setAttribute("aria-pressed", i === curFam ? "true" : "false");
       });
-      byId("fam-summary").innerHTML = f.summary;
+      byId("fam-formula").innerHTML = f.formula;
+      byId("fam-count").textContent = f.count;
+      byId("fam-types").textContent = f.types;
+      byId("fam-summary").innerHTML = '<div class="callout-title">Isomer Family Breakdown</div><p>' + f.summary + '</p>';
       const host = byId("iso-cards");
       host.innerHTML = "";
       f.items.forEach(function (it) {
@@ -722,7 +793,10 @@
         if (clsAnswered[k] === CLS_ITEMS[Number(k)].deg) right += 1;
       });
       byId("cls-score").textContent = "Score: " + right + " / " + CLS_ITEMS.length;
+      byId("cls-score-stat").textContent = right + " / " + CLS_ITEMS.length;
     }
+
+    const DEG_LABELS = { 1: "Primary (1°)", 2: "Secondary (2°)", 3: "Tertiary (3°)" };
 
     function renderModeB() {
       const it = CLS_ITEMS[curCls];
@@ -732,12 +806,19 @@
       });
       byId("cls-name").textContent = it.name;
       byId("cls-fam").textContent = it.fam;
-      byId("cls-cond").innerHTML = it.cond;
-      byId("cls-rule").textContent = it.rule;
       byId("cls-svg").innerHTML = buildMolSvg(it.svg, 440, 165);
       byId("cls-svg").setAttribute("aria-label", "Structural diagram of " + it.name);
 
       const picked = clsAnswered[curCls];
+      const degStat = byId("cls-deg-stat");
+      if (picked === undefined) {
+        degStat.textContent = "Unanswered";
+        degStat.style.color = "var(--muted)";
+      } else {
+        degStat.textContent = DEG_LABELS[it.deg];
+        degStat.style.color = picked === it.deg ? "var(--good)" : "var(--bad)";
+      }
+
       const btns = document.querySelectorAll(".cls-btn");
       btns.forEach(function (b) {
         const d = Number(b.dataset.deg);
@@ -751,14 +832,20 @@
 
       const fb = byId("cls-fb");
       if (picked === undefined) {
-        fb.className = "cls-fb";
-        fb.innerHTML = "Select Primary (1&deg;), Secondary (2&deg;), or Tertiary (3&deg;) to check your classification.";
+        fb.className = "callout wide";
+        fb.innerHTML =
+          '<div class="callout-title">Classify ' + escHtml(it.name) + ' · ' + it.cond + '</div>' +
+          '<p>' + escHtml(it.rule) + '. Select Primary (1&deg;), Secondary (2&deg;), or Tertiary (3&deg;) below to check your answer.</p>';
       } else if (picked === it.deg) {
-        fb.className = "cls-fb right";
-        fb.innerHTML = "<strong>Correct.</strong> " + escHtml(it.why);
+        fb.className = "callout wide good";
+        fb.innerHTML =
+          '<div class="callout-title">Correct · ' + DEG_LABELS[it.deg] + ' (' + it.cond + ')</div>' +
+          '<p>' + escHtml(it.why) + '</p>';
       } else {
-        fb.className = "cls-fb wrong";
-        fb.innerHTML = "<strong>Check the rule:</strong> " + escHtml(it.why);
+        fb.className = "callout wide trap";
+        fb.innerHTML =
+          '<div class="callout-title">Check the Rule · ' + DEG_LABELS[it.deg] + ' (' + it.cond + ')</div>' +
+          '<p>' + escHtml(it.why) + '</p>';
       }
       updateClsScore();
     }
@@ -810,7 +897,7 @@
     /* Quick Check: 8 questions, balanced keys [1, 3, 0, 2, 0, 1, 3, 2] */
     quickCheck(byId("qc-s5"), [
       {
-        q: "How many structural isomers exist for the molecular formula C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>?",
+        q: "How many structural isomers exist for the halogenoalkane C<sub>4</sub>H<sub>9</sub>Cl?",
         o: [
           "3",
           "4",
@@ -818,7 +905,7 @@
           "2"
         ],
         a: 1,
-        e: "A 3-carbon chain cannot branch, so only positional isomers exist: 1,1-dibromopropane, 1,2-dibromopropane, 1,3-dibromopropane, and 2,2-dibromopropane (4 isomers total)."
+        e: "C<sub>4</sub>H<sub>9</sub>Cl has 4 structural isomers: two on a straight 4-carbon chain (1-chlorobutane and 2-chlorobutane) and two on a branched 3-carbon chain (1-chloro-2-methylpropane and 2-chloro-2-methylpropane)."
       },
       {
         q: "Which pair of compounds are <strong>functional group isomers</strong> of each other?",

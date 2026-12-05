@@ -113,11 +113,11 @@
         <div class="card">
           <h3>Worked Example &middot; Choosing Between S<sub>N</sub>1 and S<sub>N</sub>2 (Paper 2)</h3>
           <p><strong>Question:</strong> Two structural isomers of C<sub>4</sub>H<sub>9</sub>Br are warmed with aqueous NaOH: <strong>Isomer A</strong> is 1-bromobutane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br) and <strong>Isomer B</strong> is 2-bromo-2-methylpropane ((CH<sub>3</sub>)<sub>3</sub>CBr). State the predominant mechanism, rate equation, and two structural reasons for Isomer B.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>Isomer A (1-bromobutane):</strong> The C&ndash;Br carbon is bonded to 1 carbon &rarr; <strong>primary (1&deg;)</strong> &rarr; reacts by concerted <strong>S<sub>N</sub>2</strong>. Rate equation: <code>Rate = <i>k</i>[C<sub>4</sub>H<sub>9</sub>Br][OH<sup>&minus;</sup>]</code>. Little steric hindrance allows backside attack; a primary carbocation would be too unstable.</li>
-            <li><strong>Isomer B (2-bromo-2-methylpropane):</strong> The C&ndash;Br carbon is bonded to 3 carbons &rarr; <strong>tertiary (3&deg;)</strong> &rarr; reacts by two-step <strong>S<sub>N</sub>1</strong>. Rate equation: <code>Rate = <i>k</i>[C<sub>4</sub>H<sub>9</sub>Br]</code>.</li>
-            <li><strong>Two reasons Isomer B favours S<sub>N</sub>1:</strong> (i) Three methyl groups stabilise the planar tertiary carbocation intermediate via the positive inductive effect (+I); (ii) the bulky methyl groups sterically block backside attack, preventing S<sub>N</sub>2.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Isomer A: 1-bromobutane (1&deg; &rarr; S<sub>N</sub>2)</h4><p>The C&ndash;Br carbon is bonded to 1 carbon &rarr; <strong>primary (1&deg;)</strong> &rarr; reacts by concerted <strong>S<sub>N</sub>2</strong>. Rate equation: <code>Rate = <i>k</i>[C<sub>4</sub>H<sub>9</sub>Br][OH<sup>&minus;</sup>]</code>. Low steric hindrance allows backside attack; a primary carbocation would be too unstable.</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Isomer B: 2-bromo-2-methylpropane (3&deg; &rarr; S<sub>N</sub>1)</h4><p>The C&ndash;Br carbon is bonded to 3 carbons &rarr; <strong>tertiary (3&deg;)</strong> &rarr; reacts by two-step <strong>S<sub>N</sub>1</strong>. Rate equation: <code>Rate = <i>k</i>[C<sub>4</sub>H<sub>9</sub>Br]</code>.</p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Two structural reasons Isomer B favours S<sub>N</sub>1</h4><p>(i) Three methyl groups stabilise the planar tertiary carbocation intermediate via the positive inductive effect (+I); (ii) the bulky methyl groups sterically block backside attack, preventing S<sub>N</sub>2.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -129,7 +129,13 @@
         <h2>S<sub>N</sub>1 vs S<sub>N</sub>2 Mechanism &amp; Energy Profile Simulator</h2>
         <p>Switch between S<sub>N</sub>1, S<sub>N</sub>2 (with transition state and umbrella inversion), and the side-by-side energy profiles to see every exam-required feature: partial charges, double-headed curly arrows, dotted transition-state bonds, wedge/dash 3D bonds, and R2.2 energy profiles.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Mechanism &amp; Energy Profile Lab &middot; R3.4.9 &amp; R2.2</span>
+              <h3>Compare S<sub>N</sub>1, S<sub>N</sub>2 transition state &amp; inversion, and energy profiles</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a view below</strong> to inspect the S<sub>N</sub>1 mechanism, the S<sub>N</sub>2 transition state and inversion, or the S<sub>N</sub>1 vs S<sub>N</sub>2 energy profiles.</div>
           <div class="btn-row" id="sn-btns" role="group" aria-label="Select SN1 or SN2 mechanism view">
             <button class="btn active" type="button" data-m="0" aria-pressed="true">S<sub>N</sub>1: 2-Bromo-2-methylpropane + OH<sup>&minus;</sup></button>
@@ -139,7 +145,52 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="sn-svg" viewBox="0 0 780 250" style="width:100%;min-width:600px;display:block" role="img" aria-label="SN1 and SN2 mechanism diagram"></svg>
           </div>
-          <div class="readout" id="sn-readout" aria-live="polite"></div>
+          <div class="stat-row" id="sn-stats"></div>
+          <div class="callout wide hl" id="sn-note" aria-live="polite"></div>
+        </div>
+
+        <div class="bench hl-bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Live Molecular Collision &amp; Reaction-Coordinate Simulation &middot; R3.4.9</span>
+              <h3>Watch S<sub>N</sub>2 umbrella inversion vs S<sub>N</sub>1 carbocation formation synced to a real energy profile</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Switch between <strong>S<sub>N</sub>2 (Backside Inversion)</strong> and <strong>S<sub>N</sub>1 (Two-Step Carbocation)</strong>, click <strong>Play / Pause</strong>, or drag the <strong>Reaction Progress (&xi;)</strong> slider to freeze the exact transition state or carbocation intermediate.</div>
+          <div class="btn-row" id="sn-sim-btns" role="group" aria-label="Select live simulation mechanism">
+            <button class="btn active" type="button" data-sim="sn2" aria-pressed="true">S<sub>N</sub>2: Backside Attack &amp; Umbrella Flip</button>
+            <button class="btn" type="button" data-sim="sn1" aria-pressed="false">S<sub>N</sub>1: Heterolytic C&ndash;Br Break &rarr; Planar C<sup>+</sup></button>
+            <button class="btn" type="button" id="sn-play-btn">Pause animation</button>
+          </div>
+          <div class="slider-row" style="margin-top:12px">
+            <label for="sn-xi">Reaction coordinate (&xi;):</label>
+            <input id="sn-xi" type="range" min="0" max="100" step="1" value="0">
+            <output id="sn-xi-out">0%</output>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card" style="padding:14px">
+              <canvas id="sn-mol-cv" width="380" height="230" style="width:100%;height:auto;display:block" aria-label="Animated molecular collision showing SN2 umbrella inversion or SN1 carbocation formation"></canvas>
+            </div>
+            <div class="card" style="padding:14px">
+              <canvas id="sn-en-cv" width="380" height="230" style="width:100%;height:auto;display:block" aria-label="Real mathematical potential energy profile synced to reaction progress"></canvas>
+            </div>
+          </div>
+          <div class="stat-row" id="sn-sim-stats"></div>
+          <div class="callout wide hl" id="sn-sim-note" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; S<sub>N</sub>1 vs S<sub>N</sub>2</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"The S<sub>N</sub>2 transition state is a stable carbocation intermediate."</p>
+            <p class="m-right"><strong>Correction:</strong> S<sub>N</sub>2 has <strong>no intermediate</strong>. The five-coordinate structure at the peak is a high-energy <strong>transition state</strong> with dotted partial bonds that cannot be isolated.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Doubling [OH<sup>&minus;</sup>] doubles the rate of every halogenoalkane hydrolysis."</p>
+            <p class="m-right"><strong>Correction:</strong> Only <strong>S<sub>N</sub>2</strong> (1&deg;) doubles. In <strong>S<sub>N</sub>1</strong> (3&deg;), OH<sup>&minus;</sup> enters after the slow C&ndash;X breaking step, so Rate = <i>k</i>[RX] is unchanged.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -285,7 +336,13 @@
 
     const snBtns = Array.prototype.slice.call(document.querySelectorAll("#sn-btns button"));
     const snSvg = byId("sn-svg");
-    const snOut = byId("sn-readout");
+    const snStats = byId("sn-stats");
+    const snNote = byId("sn-note");
+    const SN_META = [
+      { mech: "S<sub>N</sub>1 (2 steps, 3&deg;)", rate: "<i>k</i>[(CH<sub>3</sub>)<sub>3</sub>CBr]", stereo: "Racemic (if chiral)" },
+      { mech: "S<sub>N</sub>2 (1 step, 1&deg;)", rate: "<i>k</i>[RX][OH<sup>&minus;</sup>]", stereo: "Inversion (stereospecific)" },
+      { mech: "S<sub>N</sub>1 vs S<sub>N</sub>2", rate: "2 peaks vs 1 peak", stereo: "Intermediate vs TS only" }
+    ];
     function showSn(idx) {
       snBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -293,17 +350,235 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const v = SN_VIEWS[idx];
+      const sm = SN_META[idx];
       snSvg.setAttribute("aria-label", v.label);
       snSvg.innerHTML = v.svg;
-      snOut.innerHTML =
-        '<div class="ro-k">' + v.title + '</div>' +
-        '<div class="ro-v">' + v.eq + '</div>' +
+      snStats.innerHTML =
+        '<div class="stat"><div class="k">Pathway</div><div class="v">' + sm.mech + '</div></div>' +
+        '<div class="stat"><div class="k">Kinetics / Peaks</div><div class="v">' + sm.rate + '</div></div>' +
+        '<div class="stat"><div class="k">Key Feature</div><div class="v">' + sm.stereo + '</div></div>';
+      snNote.innerHTML =
+        '<div class="callout-title">' + v.title + '</div>' +
         '<p style="margin:6px 0 0">' + v.note + '</p>';
     }
     snBtns.forEach(function (b) {
       b.addEventListener("click", function () { showSn(Number(b.dataset.m)); });
     });
     showSn(0);
+
+    /* Live Animated Canvas: SN2 Umbrella Inversion & SN1 Carbocation + Mathematical Energy Profile */
+    (function () {
+      const molCv = byId("sn-mol-cv"), enCv = byId("sn-en-cv");
+      if (!molCv || !enCv) return;
+      const mCtx = molCv.getContext("2d"), eCtx = enCv.getContext("2d");
+      const MW = 380, MH = 230, EW = 380, EH = 230;
+      const dpr = window.devicePixelRatio || 1;
+      molCv.width = MW * dpr; molCv.height = MH * dpr; mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      enCv.width = EW * dpr; enCv.height = EH * dpr; eCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let mode = "sn2";
+      let xi = reduceMotion ? 0.50 : 0.0;
+      let playing = !reduceMotion;
+      const xiSlider = byId("sn-xi"), xiOut = byId("sn-xi-out"), playBtn = byId("sn-play-btn");
+      const simBtns = Array.prototype.slice.call(document.querySelectorAll("#sn-sim-btns [data-sim]"));
+      const simStats = byId("sn-sim-stats"), simNote = byId("sn-sim-note");
+      if (reduceMotion) { xiSlider.value = "50"; playBtn.textContent = "Play animation"; }
+
+      /* Continuous Gaussian-sum reaction-coordinate potential energy models (kJ mol^-1 relative) */
+      function energyAt(m, x) {
+        const base = -22 * x; // exothermic hydrolysis overall
+        if (m === "sn2") {
+          return base + 84 * Math.exp(-Math.pow((x - 0.50) / 0.16, 2));
+        }
+        return base + 96 * Math.exp(-Math.pow((x - 0.34) / 0.12, 2)) + 52 * Math.exp(-Math.pow((x - 0.74) / 0.11, 2)) + 26 * Math.exp(-Math.pow((x - 0.54) / 0.16, 2));
+      }
+
+      function drawEnergy() {
+        eCtx.clearRect(0, 0, EW, EH);
+        eCtx.fillStyle = "#fafbfc"; eCtx.fillRect(0, 0, EW, EH);
+        const padL = 44, padR = 16, padT = 24, padB = 34;
+        const pw = EW - padL - padR, ph = EH - padT - padB;
+        eCtx.strokeStyle = "#4f5b6b"; eCtx.lineWidth = 1.6;
+        eCtx.beginPath(); eCtx.moveTo(padL, padT); eCtx.lineTo(padL, EH - padB); eCtx.lineTo(EW - padR, EH - padB); eCtx.stroke();
+
+        eCtx.fillStyle = "#4f5b6b"; eCtx.font = "600 11px -apple-system, sans-serif";
+        eCtx.save(); eCtx.translate(15, EH / 2); eCtx.rotate(-Math.PI / 2); eCtx.textAlign = "center"; eCtx.fillText("Potential Energy", 0, 0); eCtx.restore();
+        eCtx.textAlign = "center"; eCtx.fillText("Reaction coordinate (\u03be)", padL + pw / 2, EH - 10);
+
+        function toX(x) { return padL + x * pw; }
+        function toY(E) { return (EH - padB) - ((E + 32) / 140) * ph; }
+
+        eCtx.strokeStyle = mode === "sn2" ? "#1f5a96" : "#643899"; eCtx.lineWidth = 2.8;
+        eCtx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const x = i / 100, y = toY(energyAt(mode, x));
+          if (i === 0) eCtx.moveTo(toX(x), y); else eCtx.lineTo(toX(x), y);
+        }
+        eCtx.stroke();
+
+        eCtx.fillStyle = "#1b2430"; eCtx.font = "700 11px -apple-system, sans-serif";
+        if (mode === "sn2") {
+          eCtx.fillText("TS (partial bonds)", toX(0.50), toY(energyAt("sn2", 0.50)) - 10);
+        } else {
+          eCtx.fillText("TS 1 (RDS)", toX(0.34), toY(energyAt("sn1", 0.34)) - 10);
+          eCtx.fillStyle = "#b45309"; eCtx.fillText("3\u00b0 C+", toX(0.55), toY(energyAt("sn1", 0.55)) + 16);
+          eCtx.fillStyle = "#643899"; eCtx.fillText("TS 2", toX(0.74), toY(energyAt("sn1", 0.74)) - 10);
+        }
+
+        const cx = toX(xi), cy = toY(energyAt(mode, xi));
+        eCtx.fillStyle = "#b42318"; eCtx.beginPath(); eCtx.arc(cx, cy, 6, 0, Math.PI * 2); eCtx.fill();
+        eCtx.strokeStyle = "#ffffff"; eCtx.lineWidth = 2; eCtx.stroke();
+      }
+
+      function drawAtom(x, y, r, fill, label, textCol) {
+        mCtx.fillStyle = fill; mCtx.beginPath(); mCtx.arc(x, y, r, 0, Math.PI * 2); mCtx.fill();
+        mCtx.strokeStyle = "#1b2430"; mCtx.lineWidth = 1.4; mCtx.stroke();
+        mCtx.fillStyle = textCol || "#ffffff"; mCtx.font = "700 12px -apple-system, sans-serif";
+        mCtx.textAlign = "center"; mCtx.textBaseline = "middle"; mCtx.fillText(label, x, y);
+      }
+
+      function drawMolecule() {
+        mCtx.clearRect(0, 0, MW, MH);
+        mCtx.fillStyle = "#fafbfc"; mCtx.fillRect(0, 0, MW, MH);
+        const cx = 190, cy = 118;
+
+        if (mode === "sn2") {
+          const ohX = 48 + Math.min(1, xi * 1.15) * 86; // approaches from left to cx-56
+          const brX = cx + 56 + Math.max(0, (xi - 0.15) / 0.85) * 96; // departs right
+          const flip = -1 + 2 * Math.max(0, Math.min(1, (xi - 0.18) / 0.64)); // -1 left -> 0 planar -> +1 right
+          const tipX = cx + flip * 24;
+
+          /* Forming C--OH bond */
+          if (xi > 0.18) {
+            mCtx.save();
+            mCtx.strokeStyle = "#b42318"; mCtx.lineWidth = xi > 0.78 ? 3 : 2.2;
+            if (xi < 0.78) mCtx.setLineDash([5, 4]);
+            mCtx.beginPath(); mCtx.moveTo(ohX + 18, cy); mCtx.lineTo(cx - 18, cy); mCtx.stroke();
+            mCtx.restore();
+          }
+          /* Breaking C--Br bond */
+          if (xi < 0.82) {
+            mCtx.save();
+            mCtx.strokeStyle = "#0f766e"; mCtx.lineWidth = xi < 0.22 ? 3 : 2.2;
+            if (xi > 0.22) mCtx.setLineDash([5, 4]);
+            mCtx.beginPath(); mCtx.moveTo(cx + 18, cy); mCtx.lineTo(brX - 18, cy); mCtx.stroke();
+            mCtx.restore();
+          }
+          /* Umbrella 3 substituent arms flipping from left to right */
+          mCtx.strokeStyle = "#1b2430"; mCtx.lineWidth = 2.4;
+          [[tipX, cy - 58, "H"], [tipX - flip * 6, cy + 56, "CH3"], [tipX + flip * 10, cy + 28, "H"]].forEach(function (g) {
+            mCtx.beginPath(); mCtx.moveTo(cx, cy); mCtx.lineTo(g[0], g[1]); mCtx.stroke();
+            drawAtom(g[0], g[1], 13, "#4f5b6b", g[2], "#ffffff");
+          });
+          drawAtom(cx, cy, 18, "#1f5a96", "C", "#ffffff");
+          drawAtom(ohX, cy, 18, "#b42318", xi < 0.75 ? "OH-" : "OH", "#ffffff");
+          drawAtom(brX, cy, 18, "#0f766e", xi > 0.25 ? "Br-" : "Br", "#ffffff");
+          mCtx.fillStyle = "#1b2430"; mCtx.font = "700 12px -apple-system, sans-serif"; mCtx.textAlign = "center";
+          mCtx.fillText(xi < 0.3 ? "Backside approach of :OH\u2212" : xi < 0.7 ? "Planar Transition State (umbrella halfway)" : "Configuration Inverted (stereospecific)", MW / 2, 20);
+        } else {
+          /* SN1: Step 1 (0..0.52) C-Br breaks -> planar carbocation; Step 2 (0.52..1.0) OH- attacks */
+          const brX = cx + 56 + Math.min(1, xi / 0.52) * 102;
+          const flat = Math.min(1, xi / 0.48); // 0 -> 1 planar
+          const ohY = xi < 0.52 ? 26 : 26 + ((xi - 0.52) / 0.48) * (cy - 68);
+          if (xi < 0.44) {
+            mCtx.save(); mCtx.strokeStyle = "#0f766e"; mCtx.lineWidth = 2.5;
+            if (xi > 0.14) mCtx.setLineDash([5, 4]);
+            mCtx.beginPath(); mCtx.moveTo(cx + 18, cy); mCtx.lineTo(brX - 18, cy); mCtx.stroke(); mCtx.restore();
+          }
+          if (xi > 0.66) {
+            mCtx.save(); mCtx.strokeStyle = "#b42318"; mCtx.lineWidth = xi > 0.88 ? 3 : 2.2;
+            if (xi < 0.88) mCtx.setLineDash([5, 4]);
+            mCtx.beginPath(); mCtx.moveTo(cx, ohY + 18); mCtx.lineTo(cx, cy - 18); mCtx.stroke(); mCtx.restore();
+          }
+          const shiftX = (1 - flat) * -18;
+          mCtx.strokeStyle = "#1b2430"; mCtx.lineWidth = 2.4;
+          [[cx - 50, cy - 30, "CH3"], [cx - 50, cy + 44, "CH3"], [cx + shiftX + 32, cy + 56, "CH3"]].forEach(function (g) {
+            mCtx.beginPath(); mCtx.moveTo(cx, cy); mCtx.lineTo(g[0], g[1]); mCtx.stroke();
+            drawAtom(g[0], g[1], 14, "#4f5b6b", g[2], "#ffffff");
+          });
+          const isCarb = xi > 0.38 && xi < 0.82;
+          drawAtom(cx, cy, 19, isCarb ? "#b45309" : "#643899", isCarb ? "C+" : "C", "#ffffff");
+          drawAtom(brX, cy, 18, "#0f766e", xi > 0.2 ? "Br-" : "Br", "#ffffff");
+          drawAtom(cx, ohY, 17, "#b42318", xi < 0.86 ? "OH-" : "OH", "#ffffff");
+          mCtx.fillStyle = "#1b2430"; mCtx.font = "700 12px -apple-system, sans-serif"; mCtx.textAlign = "center";
+          mCtx.fillText(xi < 0.36 ? "Step 1 (SLOW): C\u2013Br breaks heterolytically" : xi < 0.66 ? "Planar 3\u00b0 Carbocation (attack from top OR bottom)" : "Step 2 (FAST): :OH\u2212 attacks carbocation", MW / 2, 214);
+        }
+      }
+
+      function updateReadout() {
+        const pct = Math.round(xi * 100);
+        xiOut.textContent = pct + "%";
+        let phase = "", explain = "";
+        if (mode === "sn2") {
+          if (xi < 0.30) {
+            phase = "Reactants (backside approach)";
+            explain = "In S<sub>N</sub>2, steric hindrance from Br prevents frontal attack, so :OH<sup>&minus;</sup> approaches the &delta;+ carbon from 180&deg; behind. Both [RX] and [OH<sup>&minus;</sup>] collide in this single rate-determining step.";
+          } else if (xi < 0.70) {
+            phase = "Transition state (single peak)";
+            explain = "At the single energy peak, the C&ndash;&ndash;OH bond is half-formed and C&ndash;&ndash;Br is half-broken (dotted partial bonds). The three remaining groups flatten transiently as they flip like an umbrella in the wind.";
+          } else {
+            phase = "Inverted product (+ Br&minus;)";
+            explain = "The C&ndash;OH bond is complete and :Br<sup>&minus;</sup> has departed with both bonding electrons. The 3D arrangement has inverted cleanly (stereospecific: one pure enantiomer yields only the opposite enantiomer).";
+          }
+        } else {
+          if (xi < 0.38) {
+            phase = "Step 1 (slow RDS, TS 1)";
+            explain = "In S<sub>N</sub>1, three bulky methyl groups block backside attack, so C&ndash;Br breaks heterolytically on its own first. Because :OH<sup>&minus;</sup> is not involved in this highest-barrier step, Rate = <i>k</i>[RX].";
+          } else if (xi < 0.68) {
+            phase = "Carbocation intermediate (valley)";
+            explain = "The local energy minimum represents the planar sp<sup>2</sup> tertiary carbocation stabilised by three electron-donating methyl groups (+I effect). If chiral, :OH<sup>&minus;</sup> can attack equally from top or bottom, giving a racemic mixture.";
+          } else {
+            phase = "Step 2 (fast capture, TS 2)";
+            explain = "Once the carbocation has formed, :OH<sup>&minus;</sup> rapidly donates a lone pair over the much smaller second barrier (TS 2) to form 2-methylpropan-2-ol.";
+          }
+        }
+        simStats.innerHTML =
+          '<div class="stat"><div class="k">Active Mode</div><div class="v">' + (mode === "sn2" ? "S<sub>N</sub>2 (1 step)" : "S<sub>N</sub>1 (2 steps)") + '</div></div>' +
+          '<div class="stat"><div class="k">Progress (&xi;)</div><div class="v">' + pct + '%</div></div>' +
+          '<div class="stat"><div class="k">Current Stage</div><div class="v">' + phase + '</div></div>';
+        simNote.innerHTML = '<div class="callout-title">' + (mode === "sn2" ? "S<sub>N</sub>2 Causal Chain" : "S<sub>N</sub>1 Causal Chain") + '</div><p style="margin:6px 0 0">' + explain + '</p>';
+      }
+
+      function renderAll() { drawMolecule(); drawEnergy(); updateReadout(); }
+      let lastT = 0;
+      function tick(ts) {
+        if (playing) {
+          const dt = lastT ? Math.min(0.05, (ts - lastT) / 1000) : 0;
+          xi = (xi + dt * 0.22) % 1.0;
+          xiSlider.value = String(Math.round(xi * 100));
+          renderAll();
+        }
+        lastT = ts;
+        requestAnimationFrame(tick);
+      }
+
+      simBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          mode = b.dataset.sim;
+          simBtns.forEach(function (x) {
+            const act = x.dataset.sim === mode;
+            x.classList.toggle("active", act);
+            x.setAttribute("aria-pressed", act ? "true" : "false");
+          });
+          xi = reduceMotion ? 0.50 : 0.0;
+          xiSlider.value = String(Math.round(xi * 100));
+          renderAll();
+        });
+      });
+      playBtn.addEventListener("click", function () {
+        playing = !playing;
+        playBtn.textContent = playing ? "Pause animation" : "Play animation";
+      });
+      xiSlider.addEventListener("input", function () {
+        playing = false;
+        playBtn.textContent = "Play animation";
+        xi = Number(xiSlider.value) / 100;
+        renderAll();
+      });
+      renderAll();
+      requestAnimationFrame(tick);
+    })();
 
     quickCheck(byId("qc-h3"), [
       {

@@ -136,7 +136,8 @@
             <svg id="rx-svg" viewBox="0 0 860 225" style="width:100%;min-width:640px;display:block" role="img" aria-label="Oxidation state change diagram for selected redox reaction"></svg>
           </div>
 
-          <div class="readout" id="rx-readout" aria-live="polite"></div>
+          <div class="stat-row" id="rx-stats" aria-live="polite"></div>
+          <div class="callout wide" id="rx-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -145,6 +146,12 @@
       <div class="wrap">
         <p class="sec-label sl">Step 3 of 4 · Balancing Method &amp; Redox Titrations (R3.2.2)</p>
         <h2>Balancing Half-Equations in Acidic Solution &amp; Redox Titrations</h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step"><div class="sn">1</div><div><h4>Split &amp; Balance Non-O/H Atoms</h4><p>Write separate oxidation and reduction half-equations. Balance all atoms other than oxygen and hydrogen first (for example, write <span class="mono">2Cr<sup>3+</sup></span> on the right when starting from <span class="mono">Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup></span>).</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Balance O with H<sub>2</sub>O(l), then H with H<sup>+</sup>(aq)</h4><p>Add <span class="mono">H<sub>2</sub>O(l)</span> to the oxygen-deficient side, then add <span class="mono">H<sup>+</sup>(aq)</span> to the opposite side to restore hydrogen balance.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Balance Charge with e<sup>&minus;</sup> &amp; Cancel Electrons</h4><p>Add <span class="mono">e<sup>&minus;</sup></span> to the more positive side until both sides carry equal total charge. Scale both half-equations so electrons transferred match, then add them and cancel common species.</p></div></div>
+        </div>
 
         <div class="grid-2">
           <div class="card top-blue">
@@ -183,6 +190,19 @@
             </ol>
           </div>
         </details>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Agent vs Process Flip</p>
+            <p class="m-wrong">Calling the oxidised species the "oxidising agent".</p>
+            <p class="m-right"><strong>Fix:</strong> An <strong>oxidising agent</strong> causes another species to lose electrons by taking those electrons itself, so the oxidising agent is <em>itself reduced</em> (oxidation state drops).</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Forgetting Multipliers Before H<sub>2</sub>O/H<sup>+</sup></p>
+            <p class="m-wrong">Balancing <span class="mono">Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> &rarr; Cr<sup>3+</sup></span> without putting <span class="mono">2</span> in front of <span class="mono">Cr<sup>3+</sup></span>.</p>
+            <p class="m-right"><strong>Fix:</strong> Always balance the main element first (<span class="mono">2Cr<sup>3+</sup></span>) so total charge on the right is <span class="mono">+6</span> and you add the correct <span class="mono">6e<sup>&minus;</sup></span> on the left.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -297,12 +317,14 @@
         '<text x="652" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5a96">' + r.redTo + '</text>' +
         '<text x="464" y="194" font-size="12.5" fill="#5a6573">Change: ' + r.redDelta + '</text>';
 
-      byId("rx-readout").innerHTML =
-        '<div class="kv"><span class="k">Oxidation half-equation</span><span class="v mono">' + r.oxHalf + '</span></div>' +
-        '<div class="kv"><span class="k">Reduction half-equation</span><span class="v mono">' + r.redHalf + '</span></div>' +
-        '<div class="kv"><span class="k">Oxidising agent</span><span class="v">' + r.oxAgent + '</span></div>' +
-        '<div class="kv"><span class="k">Reducing agent</span><span class="v">' + r.redAgent + '</span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + r.note + '</p>';
+      byId("rx-stats").innerHTML =
+        '<div class="stat"><div class="k">Oxidising agent</div><div class="v">' + r.oxAgent.split(" (")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Reducing agent</div><div class="v">' + r.redAgent.split(" (")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Oxidation shift</div><div class="v">' + r.oxFrom + ' &rarr; ' + r.oxTo + '</div></div>' +
+        '<div class="stat"><div class="k">Reduction shift</div><div class="v">' + r.redFrom + ' &rarr; ' + r.redTo + '</div></div>';
+      byId("rx-explain").innerHTML =
+        '<p><strong>Balanced half-equations:</strong> Oxidation: <span class="mono">' + r.oxHalf + '</span> &nbsp;|&nbsp; Reduction: <span class="mono">' + r.redHalf + '</span>.</p>' +
+        '<p><strong>Causal explanation:</strong> ' + r.redAgent + ', donating electrons to ' + r.oxAgent + '. ' + r.note + '</p>';
     }
 
     document.querySelectorAll("#rx-btns button").forEach(function (b) {

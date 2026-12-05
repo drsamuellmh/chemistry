@@ -423,6 +423,52 @@
             <p class="muted" style="font-size:14.5px">Place the two in-plane bonds at a wide angle (~109.5&deg;) and keep the solid wedge and dashed wedge side-by-side on the outside of that angle.</p>
           </div>
         </div>
+
+        <h3>4-Step IB Exam Protocol: Interconverting Organic Formulas</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Count the carbon skeleton and deduce the molecular formula</h4>
+              <p>Mark every line end and vertex as one carbon atom, then count implicit hydrogen atoms so each carbon has exactly 4 covalent bonds. Tally every element to write the molecular formula.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Divide by the greatest common divisor for the empirical formula</h4>
+              <p>Divide all subscripts in the molecular formula by their greatest common divisor (GCD). Whenever any element has a subscript of 1 (such as a single O or Cl), the empirical formula equals the molecular formula.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Write connectivity carbon by carbon for the condensed formula</h4>
+              <p>List each carbon with its attached hydrogens in sequence, using brackets for repeating (CH<sub>2</sub>)<sub><em>n</em></sub> segments or side branches. If bond lines are omitted, verify carbon's valency of 4 to spot hidden C=C or C&equiv;C multiple bonds.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Expand all bonds for full structural, or strip C&ndash;H bonds for skeletal</h4>
+              <p>For a full structural (displayed) formula, draw every C&ndash;C, C&ndash;H, and heteroatom bond (including O&ndash;H and N&ndash;H) explicitly. For a skeletal formula, draw only the zig-zag carbon backbone, heteroatoms, and hydrogen atoms bonded directly to heteroatoms.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Examiner Myth-Busters</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <h4>"You can abbreviate &ndash;OH in a full structural formula, or draw a single dot for methane's skeletal formula."</h4>
+            <p><strong>Examiner reality:</strong> Full structural formulas must display every single covalent bond, including the O&ndash;H bond in alcohols and carboxylic acids. Meanwhile, methane (CH<sub>4</sub>) has no skeletal formula because skeletal lines represent C&ndash;C bonds; a single dot denotes an unpaired radical electron.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <h4>"If a condensed formula like CH<sub>3</sub>CHCHCH<sub>3</sub> has no '=' symbol, all carbon-carbon bonds must be single."</h4>
+            <p><strong>Examiner reality:</strong> IB exam papers routinely omit double and triple bond lines in condensed formulas. Counting bonds around C2 and C3 shows each carbon has only one H and two neighbouring carbons, proving a C=C double bond sits between them (but-2-ene).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -435,7 +481,7 @@
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Workbench · S3.2.1</span>
+              <div class="bench-kicker">Interactive Workbench · S3.2.1</div>
               <h3>Compare All 6 Formula Representations</h3>
             </div>
             <span class="badge sl">6 IB organic molecules</span>
@@ -450,12 +496,14 @@
             <button class="btn" type="button" data-mol="dce" aria-pressed="false">1,2-Dichloroethane</button>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Molecular Formula</span><span class="ro-v" id="ro-mol"></span></div>
-            <div class="ro-card"><span class="ro-k">Empirical Formula</span><span class="ro-v" id="ro-emp"></span></div>
-            <div class="ro-card"><span class="ro-k">Condensed Structural</span><span class="ro-v" id="ro-cond"></span></div>
-            <div class="ro-card"><span class="ro-k">Class &amp; Saturation</span><span class="ro-v" id="ro-cls"></span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Molecular Formula</div><div class="v" id="ro-mol"></div></div>
+            <div class="stat"><div class="k">Empirical Formula</div><div class="v" id="ro-emp"></div></div>
+            <div class="stat"><div class="k">Condensed Formula</div><div class="v" id="ro-cond"></div></div>
+            <div class="stat"><div class="k">Class &amp; Saturation</div><div class="v" id="ro-cls"></div></div>
           </div>
+
+          <div class="callout wide" id="ro-check" aria-live="polite" style="margin-top:14px"></div>
 
           <div class="mol-svg-grid">
             <div class="mol-panel">
@@ -474,8 +522,6 @@
               <div class="mol-panel-cap" id="cap-stereo"></div>
             </div>
           </div>
-
-          <div class="callout info" id="ro-check" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -505,9 +551,9 @@
         name: "Butane",
         mol: "C<sub>4</sub>H<sub>10</sub>",
         emp: "C<sub>2</sub>H<sub>5</sub>",
-        cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> or CH<sub>3</sub>(CH<sub>2</sub>)<sub>2</sub>CH<sub>3</sub>",
+        cond: "CH<sub>3</sub>(CH<sub>2</sub>)<sub>2</sub>CH<sub>3</sub>",
         cls: "Alkane (saturated)",
-        check: "<strong>Atom-count &amp; ratio check:</strong> 4 C atoms + 10 H atoms = C<sub>4</sub>H<sub>10</sub>. Greatest common divisor of (4, 10) is 2, so empirical formula = C<sub>2</sub>H<sub>5</sub>. Every carbon has 4 single bonds (tetrahedral, 109.5&deg;).",
+        check: "<strong>Atom-count &amp; ratio check (Butane):</strong> 4 C atoms + 10 H atoms = C<sub>4</sub>H<sub>10</sub> (also written CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>). Greatest common divisor of (4, 10) is 2, so the empirical formula is C<sub>2</sub>H<sub>5</sub>. Every carbon forms 4 single bonds (tetrahedral, 109.5&deg;).",
         capFull: "All 3 C&ndash;C single bonds and 10 C&ndash;H single bonds drawn explicitly.",
         capSkel: "3 zig-zag lines meet at 2 vertices with 2 ends (4 carbons total); all 10 H atoms omitted.",
         capStereo: "3D view centred on C2: two C&ndash;C bonds in-plane, one H coming forward (solid wedge), one H going back (dashed wedge).",
@@ -564,9 +610,9 @@
         name: "But-1-ene",
         mol: "C<sub>4</sub>H<sub>8</sub>",
         emp: "CH<sub>2</sub>",
-        cond: "CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub> or CH<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub>",
+        cond: "CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>",
         cls: "Alkene (unsaturated)",
-        check: "<strong>Atom-count &amp; ratio check:</strong> 4 C atoms + 8 H atoms = C<sub>4</sub>H<sub>8</sub>. Greatest common divisor of (4, 8) is 4, giving empirical formula CH<sub>2</sub>. C1 and C2 share a C=C double bond (trigonal planar, 120&deg;).",
+        check: "<strong>Atom-count &amp; ratio check (But-1-ene):</strong> 4 C atoms + 8 H atoms = C<sub>4</sub>H<sub>8</sub> (IB papers may also write CH<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub> without the '=' line). Greatest common divisor of (4, 8) is 4, giving empirical formula CH<sub>2</sub>. C1 and C2 share a C=C double bond (trigonal planar, 120&deg;).",
         capFull: "C1=C2 double bond shown as two parallel lines; C1 carries 2 H atoms and C2 carries 1 H atom.",
         capSkel: "Double line on the terminal C1&ndash;C2 segment identifies but-1-ene immediately.",
         capStereo: "C1=C2 is trigonal planar (120&deg;, flat in-plane) while C3 is tetrahedral (109.5&deg;) with wedge and dash H atoms.",
@@ -626,7 +672,7 @@
         mol: "C<sub>5</sub>H<sub>12</sub>",
         emp: "C<sub>5</sub>H<sub>12</sub>",
         cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>",
-        cls: "Branched alkane (saturated)",
+        cls: "Alkane (saturated)",
         check: "<strong>Atom-count &amp; ratio check:</strong> 5 C atoms + 12 H atoms = C<sub>5</sub>H<sub>12</sub>. Since 5 and 12 share no common factor greater than 1, the empirical formula is also C<sub>5</sub>H<sub>12</sub>. The branch on C2 appears in brackets: (CH<sub>3</sub>).",
         capFull: "Four-carbon main chain with a &ndash;CH<sub>3</sub> branch attached to C2; 12 C&ndash;H bonds in total.",
         capSkel: "4-carbon zig-zag backbone with one vertical branch line at C2 representing the methyl group.",
@@ -742,7 +788,7 @@
         mol: "C<sub>3</sub>H<sub>6</sub>O",
         emp: "C<sub>3</sub>H<sub>6</sub>O",
         cond: "CH<sub>3</sub>COCH<sub>3</sub>",
-        cls: "Ketone (carbonyl C=O)",
+        cls: "Ketone (saturated)",
         check: "<strong>Atom-count &amp; ratio check:</strong> 3 C + 6 H + 1 O = C<sub>3</sub>H<sub>6</sub>O. Single oxygen atom means empirical formula is also C<sub>3</sub>H<sub>6</sub>O. Note: C2 has no H atoms because it forms a C=O double bond and two C&ndash;C single bonds.",
         capFull: "Central carbonyl carbon (C=O) joined to two methyl groups; 6 C&ndash;H bonds in total.",
         capSkel: "Two angled C&ndash;C bonds meeting at the central vertex with a vertical double bond to O.",

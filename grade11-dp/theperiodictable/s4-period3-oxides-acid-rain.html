@@ -149,6 +149,36 @@
             <p><strong>Ecological consequence:</strong> Lower [CO<sub>3</sub><sup>2&minus;</sup>] makes it harder for corals, molluscs, and plankton to build and maintain calcium carbonate (CaCO<sub>3</sub>) shells and reefs.</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">3-Step Causal Chain: How Atmospheric CO<sub>2</sub> Drives Ocean Acidification</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div><h4>Dissolving CO<sub>2</sub> forms carbonic acid</h4><p><code>CO<sub>2</sub>(g) + H<sub>2</sub>O(l) &rightleftharpoons; H<sub>2</sub>CO<sub>3</sub>(aq)</code> increases dissolved carbonic acid as atmospheric CO<sub>2</sub> rises.</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div><h4>Carbonic acid dissociates, raising [H<sup>+</sup>]</h4><p><code>H<sub>2</sub>CO<sub>3</sub>(aq) &rightleftharpoons; H<sup>+</sup>(aq) + HCO<sub>3</sub><sup>&minus;</sup>(aq)</code> lowers seawater pH (from ~8.2 towards ~8.1).</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div><h4>Extra H<sup>+</sup> consumes carbonate ions needed for shells</h4><p><code>H<sup>+</sup>(aq) + CO<sub>3</sub><sup>2&minus;</sup>(aq) &rightleftharpoons; HCO<sub>3</sub><sup>&minus;</sup>(aq)</code> depletes dissolved CO<sub>3</sub><sup>2&minus;</sup>, slowing CaCO<sub>3</sub> shell and coral reef formation.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Al<sub>2</sub>O<sub>3</sub> and SiO<sub>2</sub> are neutral oxides because distilled water stays at pH 7."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Water stays pH 7 only because both oxides are <strong>insoluble</strong> (very high lattice enthalpy / giant covalent network). Chemically, Al<sub>2</sub>O<sub>3</sub> is <strong>amphoteric</strong> and SiO<sub>2</sub> is <strong>weakly acidic</strong> (reacts with hot conc. NaOH).</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Clean rainwater is pH 7.0, and CO<sub>2</sub> is the main cause of acid rain."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Unpolluted rainwater is naturally <strong>pH &approx; 5.6</strong> due to dissolved CO<sub>2</sub> (H<sub>2</sub>CO<sub>3</sub>). <strong>Acid rain</strong> means <strong>pH &lt; 5.6</strong>, caused primarily by gaseous sulfur oxides (SO<sub>2</sub>/SO<sub>3</sub>) and nitrogen oxides (NO<sub>2</sub>).</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -160,8 +190,11 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Period 3 Oxide Continuum Workbench</h3>
-            <span class="badge sl">Click an oxide</span>
+            <div>
+              <span class="bench-kicker">Interactive Period 3 Oxide Continuum · S3.1.5</span>
+              <h3>Compare bonding, &Delta;&chi;, aqueous pH, and balanced equations from Na<sub>2</sub>O to SO<sub>3</sub></h3>
+            </div>
+            <span class="badge sl">7 oxides</span>
           </div>
           <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Select Period 3 oxide">
             <button class="btn active" type="button" data-ox="Na2O" aria-pressed="true">Na<sub>2</sub>O</button>
@@ -177,11 +210,13 @@
             <svg id="ox-svg" viewBox="0 0 840 190" role="img" aria-label="pH scale indicator for selected Period 3 oxide" style="width:100%;max-width:840px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid" style="margin-top:12px">
-            <div class="ro-card"><span class="ro-k">Structure &amp; &Delta;&chi;</span><span class="ro-v" id="ox-struct">Giant ionic · Δχ = 2.5</span></div>
-            <div class="ro-card"><span class="ro-k">Acid&ndash;Base Character</span><span class="ro-v" id="ox-nature">Strongly basic (pH 13–14)</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Structure</div><div class="v" id="ox-struct">Giant ionic</div></div>
+            <div class="stat"><div class="k">&Delta;&chi; with O</div><div class="v" id="ox-dx">2.5</div></div>
+            <div class="stat"><div class="k">Water pH</div><div class="v" id="ox-ph">13–14</div></div>
+            <div class="stat"><div class="k">Classification</div><div class="v" id="ox-nature">Strongly basic</div></div>
           </div>
-          <div id="ox-detail" class="callout" style="margin-top:12px" aria-live="polite"></div>
+          <div id="ox-detail" class="callout wide" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -242,9 +277,13 @@
       out += '<text x="420" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1B2430">' + escHtml(o.eq) + '</text>';
       svg.innerHTML = out;
 
-      byId("ox-struct").textContent = o.struct + " · Δχ = " + o.dx;
-      byId("ox-nature").textContent = o.nature;
-      byId("ox-detail").innerHTML = "<strong>Why " + escHtml(o.f) + " behaves this way:</strong> " + escHtml(o.why);
+      byId("ox-struct").textContent = o.struct;
+      byId("ox-dx").textContent = "Δχ = " + o.dx;
+      byId("ox-ph").textContent = "pH " + o.ph + " (" + o.sol + ")";
+      byId("ox-nature").textContent = o.nature.split(" (")[0];
+      const oxBox = byId("ox-detail");
+      oxBox.className = o.ph > 7 ? "callout wide" : (o.ph === 7 ? "callout wide warn" : "callout wide trap");
+      oxBox.innerHTML = "<strong>" + escHtml(o.f) + " equation:</strong> <code>" + escHtml(o.eq) + "</code><br><strong>Bonding &amp; acid&ndash;base cause:</strong> " + escHtml(o.why);
     }
 
     document.querySelectorAll("[data-ox]").forEach(function (b) {

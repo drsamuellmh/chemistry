@@ -184,7 +184,8 @@
             <svg id="org-svg" viewBox="0 0 860 215" style="width:100%;min-width:640px;display:block" role="img" aria-label="Organic redox transformation and carbon oxidation state diagram"></svg>
           </div>
 
-          <div class="readout" id="org-readout" aria-live="polite"></div>
+          <div class="stat-row" id="org-stats" aria-live="polite"></div>
+          <div class="callout wide" id="org-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -193,6 +194,12 @@
       <div class="wrap">
         <p class="sec-label sl">Step 3 of 4 · Carbonyl Reduction &amp; Hydrogenation (R3.2.10 &ndash; R3.2.11)</p>
         <h2>Reducing Carbonyls with Hydride Ions &amp; Hydrogenating Multiple Bonds</h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step"><div class="sn">1</div><div><h4>Classify the Carbon Functional Group</h4><p>Count carbons attached to the C&ndash;OH carbon (1&deg;, 2&deg;, or 3&deg; alcohol), or identify whether the starting molecule is a carboxylic acid, aldehyde, ketone, alkene, or alkyne.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Match Apparatus or Reagent Role</h4><p>Use <strong>distillation</strong> to isolate a volatile aldehyde from a 1&deg; alcohol, <strong>reflux</strong> for full oxidation to a carboxylic acid or ketone, nucleophilic <strong>H<sup>&minus;</sup></strong> (<span class="mono">[H]</span>) to reduce carbonyls, and <strong>H<sub>2</sub> / Ni or Pt</strong> to hydrogenate multiple bonds.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Balance with [O], [H], or H<sub>2</sub> &amp; Check H<sub>2</sub>O</h4><p>Remember that oxidising an alcohol or reducing a carboxylic acid produces <span class="mono">H<sub>2</sub>O</span> as a by-product, whereas reducing an aldehyde or ketone with <span class="mono">2[H]</span> produces only the alcohol.</p></div></div>
+        </div>
 
         <div class="grid-2">
           <div class="card top-blue">
@@ -220,6 +227,19 @@
         <div class="callout info" style="margin-top:18px">
           <strong>2025 IB Guide Linking Ladder (Oxidation State of Carbon):</strong> Notice how adding oxygen or removing hydrogen increases the oxidation state of carbon in steady +2 steps:<br>
           <span class="mono">CH<sub>4</sub> (&minus;4) &rarr; CH<sub>3</sub>OH (&minus;2) &rarr; HCHO (0) &rarr; HCOOH (+2) &rarr; CO<sub>2</sub> (+4)</span>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <p class="m-tag">Trap 1 · Stopping Carboxylic Acid Reduction at the Aldehyde</p>
+            <p class="m-wrong">Writing <span class="mono">RCOOH + 2[H] &rarr; RCHO + H<sub>2</sub>O</span> as an isolable direct reduction.</p>
+            <p class="m-right"><strong>Fix:</strong> Strong hydride reduction cannot stop at the aldehyde; it continues all the way to the 1&deg; alcohol (<span class="mono">+4[H]</span>). To make an aldehyde, reduce to the 1&deg; alcohol then oxidise back with distillation.</p>
+          </div>
+          <div class="myth">
+            <p class="m-tag">Trap 2 · Sealing the Top of a Reflux Condenser</p>
+            <p class="m-wrong">Drawing a stopper in the top of a reflux condenser to keep vapours from escaping.</p>
+            <p class="m-right"><strong>Fix:</strong> Heating a sealed system causes dangerous pressure build-up. A reflux condenser must always have an <strong>open top</strong>, with cold water entering at the bottom.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -335,9 +355,14 @@
         '<rect x="30" y="152" width="800" height="34" rx="8" fill="#eef5fc" stroke="#d5dae1" stroke-width="1"/>' +
         '<text x="430" y="174" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f5a96">' + p.oxShift + '</text>';
 
-      byId("org-readout").innerHTML =
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Conditions / mechanism role</span><span class="v">' + p.cond + '</span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + p.note + '</p>';
+      byId("org-stats").innerHTML =
+        '<div class="stat"><div class="k">Reaction type</div><div class="v">' + p.kind.split(" · ")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Starting class</div><div class="v">' + sLine1 + '</div></div>' +
+        '<div class="stat"><div class="k">Product</div><div class="v">' + eLine1 + '</div></div>' +
+        '<div class="stat"><div class="k">Reagent / step</div><div class="v">' + p.arrow.split(" · ")[0] + '</div></div>';
+      byId("org-explain").innerHTML =
+        '<p><strong>Conditions &amp; carbon oxidation shift:</strong> ' + p.cond + ' (' + p.oxShift + '.)</p>' +
+        '<p><strong>Why this pathway occurs:</strong> ' + p.note + '</p>';
     }
 
     document.querySelectorAll("#org-btns button").forEach(function (b) {

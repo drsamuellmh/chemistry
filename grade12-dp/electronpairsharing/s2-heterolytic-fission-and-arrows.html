@@ -127,11 +127,11 @@
         <p class="sec-label sl">Step 2 of 4 &middot; Arrow Rules &amp; Coordination Bonds</p>
         <h2>Double-Headed Curly Arrows &amp; The Reverse Reaction</h2>
         <p>Every mechanism in R3.4 uses <strong>double-headed curly arrows</strong> to track the movement of an <strong>electron pair</strong>. Examiners deduct marks immediately if an arrow starts in empty space or points the wrong way. Follow three strict rules:</p>
-        <ol style="margin:8px 0 14px 20px">
-          <li><strong>Tail (start):</strong> Always start at a source of two electrons &ndash; either a <strong>covalent bond</strong> or a <strong>lone pair</strong> (never at a positive charge or atom nucleus).</li>
-          <li><strong>Head (end):</strong> Always point to the atom receiving the pair (during bond breaking) or to the electron-deficient atom forming a new bond (during bond making).</li>
-          <li><strong>Double-headed vs fish-hook:</strong> Use a full double-headed arrow for 2 electrons (R3.4); reserve single-barbed fish-hooks strictly for 1 electron (R3.3 radicals).</li>
-        </ol>
+        <div class="steps" style="margin:14px 0 18px">
+          <div class="step"><div class="sn">1</div><div><h4>Tail (start) at electron density</h4><p>Always start at a source of two electrons &ndash; either a <strong>covalent bond</strong> or a <strong>lone pair</strong> (never at a positive charge or atom nucleus).</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Head (end) at the acceptor</h4><p>Always point to the atom receiving the pair (during bond breaking) or to the electron-deficient atom forming a new bond (during bond making).</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Match the arrowhead to electron count</h4><p>Use a full <strong>double-headed</strong> arrow for 2 electrons (R3.4); reserve single-barbed <strong>fish-hook</strong> arrows strictly for 1 electron (R3.3 radicals).</p></div></div>
+        </div>
 
         <div class="card">
           <h3>The Opposite of Heterolytic Fission: Forming a Coordination Bond</h3>
@@ -178,6 +178,12 @@
         <p>Switch between heterolytic fission, coordination bond formation, and homolytic fission (R3.3 contrast) to see exactly how the arrow shape and products change.</p>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Bond Fission &amp; Arrow Simulator &middot; R3.4.3 vs R3.3</span>
+              <h3>Compare heterolytic fission, coordination bond formation, and homolytic contrast</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Click a mode below</strong> to inspect the exact arrow type, electron movement, and products formed.</div>
           <div class="btn-row" id="fis-btns" role="group" aria-label="Select bond fission or formation mode">
             <button class="btn active" type="button" data-f="0" aria-pressed="true">H&ndash;Cl (Heterolytic)</button>
@@ -188,17 +194,32 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="fis-svg" viewBox="0 0 740 190" style="width:100%;min-width:560px;display:block" role="img" aria-label="Bond fission and arrow diagram"></svg>
           </div>
-          <div class="readout" id="fis-readout" aria-live="polite"></div>
+          <div class="stat-row" id="fis-stats"></div>
+          <div class="callout wide" id="fis-note" aria-live="polite"></div>
         </div>
 
         <div class="card" style="margin-top:20px">
           <h3>Worked Example &middot; Contrasting Heterolytic vs Homolytic Fission (Paper 2)</h3>
           <p><strong>Question:</strong> Compare the bond fission of H&ndash;Cl in aqueous solution with the bond fission of Cl&ndash;Cl under UV light. Include equations, arrow types, and the species produced.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>H&ndash;Cl (heterolytic fission):</strong> <code>H&ndash;Cl &rarr; H<sup>+</sup> + :Cl<sup>&minus;</sup></code>. Drawn with <strong>one double-headed curly arrow</strong> from the H&ndash;Cl bond to the more electronegative Cl atom. Produces oppositely charged <strong>ions</strong> (an electrophile and a nucleophile).</li>
-            <li><strong>Cl&ndash;Cl + UV (homolytic fission, R3.3):</strong> <code>Cl&ndash;Cl &rarr; Cl&bull; + Cl&bull;</code>. Drawn with <strong>two single-barbed fish-hook arrows</strong> from the Cl&ndash;Cl bond, one to each Cl atom. Produces two uncharged <strong>free radicals</strong>.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0">
+            <div class="step"><div class="sn">1</div><div><h4>H&ndash;Cl (heterolytic fission &middot; R3.4)</h4><p><code>H&ndash;Cl &rarr; H<sup>+</sup> + :Cl<sup>&minus;</sup></code>. Drawn with <strong>one double-headed curly arrow</strong> from the H&ndash;Cl bond to the more electronegative Cl atom. Produces oppositely charged <strong>ions</strong> (an electrophile and a nucleophile).</p></div></div>
+            <div class="step"><div class="sn">2</div><div><h4>Cl&ndash;Cl + UV (homolytic fission &middot; R3.3)</h4><p><code>Cl&ndash;Cl &rarr; Cl&bull; + Cl&bull;</code>. Drawn with <strong>two single-barbed fish-hook arrows</strong> from the Cl&ndash;Cl bond, one to each Cl atom. Produces two uncharged <strong>free radicals</strong>.</p></div></div>
+          </div>
           <p style="margin:0"><strong>Exam check:</strong> Always match the arrow head to the electron count (double-headed = 2 e<sup>&minus;</sup>; fish-hook = 1 e<sup>&minus;</sup>) and never write radicals as products of heterolytic fission.</p>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Heterolytic Fission &amp; Curly Arrows</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Draw the curly arrow from H<sup>+</sup> towards the lone pair on :NH<sub>3</sub>."</p>
+            <p class="m-right"><strong>Correction:</strong> Curly arrows always track <strong>electron movement</strong>, never positive charges. Start on the :NH<sub>3</sub> lone pair and point towards H<sup>+</sup>.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap</span>
+            <p class="m-wrong">"Heterolytic fission of H&ndash;Cl forms H&bull; and Cl&bull; radicals."</p>
+            <p class="m-right"><strong>Correction:</strong> Heterolytic fission moves <strong>both</strong> bonding electrons to the more electronegative atom, forming oppositely charged <strong>ions</strong> (H<sup>+</sup> + :Cl<sup>&minus;</sup>), never radicals.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -296,7 +317,14 @@
 
     const fisBtns = Array.prototype.slice.call(document.querySelectorAll("#fis-btns button"));
     const fisSvg = byId("fis-svg");
-    const fisOut = byId("fis-readout");
+    const fisStats = byId("fis-stats");
+    const fisNote = byId("fis-note");
+    const FIS_META = [
+      { proc: "Heterolytic fission", arrow: "Double-headed (2 e<sup>&minus;</sup>)", prod: "Ions (H<sup>+</sup> + Cl<sup>&minus;</sup>)" },
+      { proc: "Heterolytic fission", arrow: "Double-headed (2 e<sup>&minus;</sup>)", prod: "3&deg; C<sup>+</sup> + Br<sup>&minus;</sup>" },
+      { proc: "Coordination bond", arrow: "Double-headed (2 e<sup>&minus;</sup>)", prod: "Neutral H<sub>2</sub>O" },
+      { proc: "Homolytic (R3.3)", arrow: "2 fish-hooks (1 e<sup>&minus;</sup> each)", prod: "Radicals (2 Cl&bull;)" }
+    ];
     function showFis(idx) {
       fisBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -304,12 +332,18 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const m = MODES[idx];
+      const fm = FIS_META[idx];
       fisSvg.setAttribute("aria-label", m.label);
       fisSvg.innerHTML = m.svg;
-      fisOut.innerHTML =
-        '<div class="ro-k">' + m.title + '</div>' +
-        '<div class="ro-v">' + m.eq + '</div>' +
-        '<p style="margin:6px 0 0">' + m.note + '</p>';
+      fisStats.innerHTML =
+        '<div class="stat"><div class="k">Process</div><div class="v">' + fm.proc + '</div></div>' +
+        '<div class="stat"><div class="k">Arrow Convention</div><div class="v">' + fm.arrow + '</div></div>' +
+        '<div class="stat"><div class="k">Products Formed</div><div class="v">' + fm.prod + '</div></div>';
+      fisNote.className = "callout wide" + (idx === 3 ? " hl" : idx === 2 ? " good" : "");
+      fisNote.innerHTML =
+        '<div class="callout-title">' + m.title + '</div>' +
+        '<p style="margin:6px 0 4px"><strong>Equation:</strong> ' + m.eq + '</p>' +
+        '<p style="margin:0">' + m.note + '</p>';
     }
     fisBtns.forEach(function (b) {
       b.addEventListener("click", function () { showFis(Number(b.dataset.f)); });

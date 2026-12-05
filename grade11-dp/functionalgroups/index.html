@@ -169,7 +169,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Interactive S3.2 Concept Pathway</h3>
+            <div>
+              <div class="bench-kicker">Interactive Logic Map · Structure 3.2</div>
+              <h3>Interactive S3.2 Concept Pathway</h3>
+            </div>
             <span class="badge sl">Click or Tab + Enter a stage</span>
           </div>
           <div class="svg-stage">
@@ -402,7 +405,7 @@
         if (rect) rect.setAttribute("stroke-width", on ? "3.2" : "2");
       });
       const isHL = key.startsWith("h");
-      mapDetail.className = "callout" + (isHL ? " hl-note" : "");
+      mapDetail.className = "callout wide" + (isHL ? " hl" : "");
       mapDetail.innerHTML =
         '<strong>' + escHtml(st.title) + '</strong>' +
         '<p style="margin:6px 0 10px">' + escHtml(st.body) + '</p>' +

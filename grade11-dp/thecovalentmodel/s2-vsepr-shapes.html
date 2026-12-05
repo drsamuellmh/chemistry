@@ -59,12 +59,12 @@
           </div>
         </div>
 
-        <div class="callout" style="margin-top:16px">
-          <div class="callout-title">4-Step VSEPR Deduction Method (Worked Example: H<sub>3</sub>O<sup>+</sup>)</div>
-          <p><strong>Step 1 (Lewis formula):</strong> O (6) + 3 &times; H (3) &minus; charge (1) = 8 e<sup>&minus;</sup> &rarr; 3 O&minus;H single bonds + <strong>1 lone pair</strong> on O.<br>
-          <strong>Step 2 (Count electron domains):</strong> 3 bonding domains + 1 lone pair = <strong>4 electron domains</strong>.<br>
-          <strong>Step 3 (Name electron domain geometry):</strong> 4 domains &rarr; <strong>tetrahedral</strong> (ideal angle 109.5&deg;).<br>
-          <strong>Step 4 (Ignore lone pairs for molecular geometry &amp; adjust angle):</strong> 3 bonded atoms + 1 lone pair &rarr; <strong>trigonal pyramidal</strong>, angle compressed by lone-pair repulsion to <strong>~107&deg;</strong>.</p>
+        <h3 style="margin-top:22px">4-Step VSEPR Deduction Method (Worked Example: H<sub>3</sub>O<sup>+</sup>)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step"><div class="sn">1</div><div><h4>Draw the Lewis formula</h4><p>O (6) + 3 &times; H (3) &minus; charge (1) = 8 e<sup>&minus;</sup> &rarr; 3 O&minus;H single bonds + <strong>1 lone pair</strong> on oxygen.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Count total electron domains</h4><p>3 bonding domains + 1 lone pair = <strong>4 electron domains</strong> around the central O atom.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Name the electron domain geometry</h4><p>4 electron domains arrange in a <strong>tetrahedral</strong> geometry (ideal angle 109.5&deg;).</p></div></div>
+          <div class="step"><div class="sn">4</div><div><h4>Ignore lone pairs for molecular geometry &amp; adjust angle</h4><p>3 bonded atoms + 1 lone pair &rarr; <strong>trigonal pyramidal</strong>; stronger LP&ndash;BP repulsion compresses the H&minus;O&minus;H angle to <strong>~107&deg;</strong>.</p></div></div>
         </div>
       </div>
     </section>
@@ -76,15 +76,20 @@
         <p>Always separate <strong>electron domain geometry</strong> (counting <em>all</em> domains, including lone pairs) from <strong>molecular geometry</strong> (the arrangement of <em>atoms only</em>).</p>
 
         <div class="bench" id="vsepr-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive 2&ndash;4 Domain VSEPR Explorer &middot; Structure 2.2.4</span>
+              <h3>Separate electron domain geometry from molecular geometry and track angle compression</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Select any of the 6 Core VSEPR cases</strong> to compare its electron domain geometry, molecular geometry, bond angle, and classic IB examples.</div>
           <div class="btn-row" id="vsepr-btns" role="group" aria-label="Select 2 to 4 domain VSEPR geometry"></div>
 
-          <div class="grid-2" style="margin-top:18px;align-items:center">
-            <div class="svg-stage">
-              <svg id="vsepr-svg" viewBox="0 0 420 250" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="3D VSEPR molecular geometry diagram"></svg>
-            </div>
-            <div class="readout" id="vsepr-readout" aria-live="polite"></div>
+          <div class="svg-stage" style="margin-top:16px">
+            <svg id="vsepr-svg" viewBox="0 0 420 250" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="3D VSEPR molecular geometry diagram"></svg>
           </div>
+          <div class="stat-row" id="vsepr-stats"></div>
+          <div class="callout wide" id="vsepr-explain" aria-live="polite"></div>
         </div>
 
         <details class="reveal" style="margin-top:18px">
@@ -260,21 +265,21 @@
 
     const vBtns = byId("vsepr-btns");
     const vSvg = byId("vsepr-svg");
-    const vRead = byId("vsepr-readout");
+    const vStats = byId("vsepr-stats");
+    const vExplain = byId("vsepr-explain");
 
     function renderVsepr(idx) {
       const s = SHAPES[idx];
       Array.prototype.forEach.call(vBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
       vSvg.innerHTML = s.svg;
-      vRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Electron domains</span><strong>' + s.domains + '</strong></div>' +
-          '<div class="kv"><span>Electron domain geometry</span><strong>' + s.edg + '</strong></div>' +
-          '<div class="kv"><span>Molecular geometry</span><strong>' + s.mg + '</strong></div>' +
-          '<div class="kv"><span>Bond angle</span><strong>' + s.angle + '</strong></div>' +
-          '<div class="kv"><span>Key examples</span><strong>' + s.ex + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + s.why + '</p>';
+      vStats.innerHTML =
+        '<div class="stat"><div class="k">Electron Domains</div><div class="v">' + s.domains + '</div></div>' +
+        '<div class="stat"><div class="k">Domain Geometry</div><div class="v">' + s.edg + '</div></div>' +
+        '<div class="stat"><div class="k">Molecular Geometry</div><div class="v" style="color:var(--blue)">' + s.mg + '</div></div>' +
+        '<div class="stat"><div class="k">Bond Angle</div><div class="v">' + s.angle + '</div></div>';
+      vExplain.innerHTML =
+        '<div class="callout-title">' + s.mg + ' &middot; Causal Repulsion Explanation</div>' +
+        '<p>' + s.why + ' <strong>Key IB examples:</strong> ' + s.ex + '.</p>';
     }
 
     SHAPES.forEach(function (s, idx) {
@@ -294,7 +299,7 @@
         e: "Carbon has two C&minus;H single bonds and one C=O double bond (0 lone pairs). A double bond counts as 1 electron domain, giving 3 domains total."
       },
       {
-        q: "What are the electron domain geometry and molecular geometry of the hydronium ion, H<sub>3</sub>O<sup>+</sup>?",
+        q: "What are the electron domain geometry and molecular geometry of phosphorus trichloride, PCl<sub>3</sub>?",
         o: [
           "Trigonal planar / trigonal planar",
           "Trigonal planar / bent",
@@ -302,7 +307,7 @@
           "Tetrahedral / trigonal pyramidal"
         ],
         a: 3,
-        e: "Oxygen in H<sub>3</sub>O<sup>+</sup> has 3 bonding pairs and 1 lone pair (4 electron domains): tetrahedral electron domain geometry and trigonal pyramidal molecular geometry (~107&deg;)."
+        e: "Phosphorus in PCl<sub>3</sub> has 3 bonding pairs and 1 lone pair (4 electron domains): tetrahedral electron domain geometry and trigonal pyramidal molecular geometry (~107&deg;)."
       },
       {
         q: "Why is the H&minus;O&minus;H bond angle in H<sub>2</sub>O (104.5&deg;) smaller than the H&minus;N&minus;H bond angle in NH<sub>3</sub> (107&deg;)?",

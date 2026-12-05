@@ -40,6 +40,12 @@
         <p style="max-width:var(--read)">In IB Paper 2, you must connect each <strong>macroscopic</strong> (visible, lab-scale) observation to the <strong>particles</strong> and <strong>forces</strong> inside the lattice. Switch between the four property modes below to see the particle-level mechanism and the exact wording examiners look for.</p>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Particle Model Lab · S2.1.3</span>
+              <h3>Four Physical Properties of Giant Ionic Lattices</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Select a physical property below</strong> to inspect the particle model and the markscheme explanation. Compare the left and right panels in each view to link particle arrangement to the lab observation.</div>
           <div class="btn-row" id="prop-btns" role="group" aria-label="Choose an ionic physical property">
             <button class="btn active" type="button" data-prop="mp" aria-pressed="true">1. Melting Point &amp; Volatility</button>
@@ -48,10 +54,17 @@
             <button class="btn" type="button" data-prop="brit" aria-pressed="false">4. Brittleness</button>
           </div>
 
-          <div class="scroll-x" style="margin-top:14px">
-            <svg id="prop-svg" viewBox="0 0 860 250" style="width:100%;min-width:640px;display:block" role="img" aria-label="Particle model of ionic compound physical properties"></svg>
+          <div id="prop-subctrl" class="no-print" style="margin-top:12px"></div>
+
+          <div style="margin-top:14px;display:grid;gap:8px;justify-items:center">
+            <canvas id="prop-canvas" width="840" height="270" style="width:100%;max-width:840px;aspect-ratio:840/270;display:block;background:#f8fafc;border:1.5px solid #c4cddb;border-radius:12px" aria-label="Live animated particle simulation of ionic lattice properties"></canvas>
+            <div class="btn-row no-print" style="margin-top:0">
+              <button class="btn" type="button" id="prop-play-btn" aria-pressed="false">Pause animation</button>
+            </div>
           </div>
-          <div class="readout" id="prop-readout" aria-live="polite"></div>
+
+          <div class="stat-row" id="prop-stats"></div>
+          <div class="callout wide" id="prop-explain" aria-live="polite"></div>
         </div>
 
         <div class="table-wrap" style="margin-top:20px">
@@ -161,8 +174,38 @@
           </table>
         </div>
 
+        <div class="steps" style="margin-top:20px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <strong>Check melting point first (low vs high)</strong>
+              <p>A low melting point (&lt; 250 &deg;C) immediately signals <strong>simple covalent</strong> (weak intermolecular forces). High melting points (&gt; 600 &deg;C) narrow the choice to giant ionic, giant metallic, or giant covalent.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <strong>Use solid vs molten/aqueous conductivity to separate the three giant lattices</strong>
+              <p>Conducts when <strong>solid and molten</strong> &rarr; <strong>giant metallic</strong> (or graphite). Conducts <strong>only when molten or aqueous</strong> &rarr; <strong>giant ionic</strong>. Does <strong>not conduct</strong> in either state &rarr; <strong>giant covalent</strong> (e.g. SiO<sub>2</sub>, diamond).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <strong>Confirm with solubility in water and mechanical behaviour</strong>
+              <p>Giant ionic solids are hard, brittle, and often soluble in polar water (insoluble in hexane); metals are malleable and insoluble in water; giant covalent networks are insoluble.</p>
+            </div>
+          </div>
+        </div>
+
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive Unknown Substance Classifier:</strong> Pick a dataset below, deduce each unknown substance&rsquo;s structure using the table above, then click <em>Reveal classification &amp; reasoning</em> to check your work.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Diagnostic Bench · IB Paper 1A &amp; Paper 2 Practice</span>
+              <h3>Unknown Substance Structure Classifier</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Pick a dataset below</strong>, deduce each unknown substance&rsquo;s structure using the table above, then click <em>Reveal classification &amp; reasoning</em> to check your work.</div>
           <div class="btn-row" id="cls-btns" role="group" aria-label="Choose an unknown substances dataset">
             <button class="btn active" type="button" data-ds="0" aria-pressed="true">Dataset 1 (X, Y, Z)</button>
             <button class="btn" type="button" data-ds="1" aria-pressed="false">Dataset 2 (P, Q, R)</button>
@@ -173,7 +216,7 @@
             <button class="btn primary" type="button" id="cls-reveal-btn" aria-expanded="false" aria-controls="cls-readout">Reveal classification &amp; reasoning</button>
           </div>
           <div aria-live="polite">
-            <div class="readout" id="cls-readout" hidden style="margin-top:12px"></div>
+            <div class="callout wide" id="cls-readout" hidden></div>
           </div>
         </div>
       </div>
@@ -181,44 +224,41 @@
 
     <section class="block" id="s4-step3">
       <div class="wrap">
-        <p class="sec-label sl">Step 3 of 4 · Examiner Pitfalls</p>
-        <h2>Five Classic S2.1 Misconceptions &amp; Exam Checks</h2>
-        <p style="max-width:var(--read)">Test yourself before opening each check: these five traps account for most lost marks on Structure 2.1 questions.</p>
+        <p class="sec-label sl">Step 3 of 4 · Examiner Myth-Busters &amp; Lab Evidence</p>
+        <h2>Examiner Myth-Busters: Five Classic S2.1 Traps</h2>
+        <p style="max-width:var(--read)">These five misconceptions account for most lost marks on Structure 2.1 questions. Compare the wrong claim with the exact IB markscheme wording.</p>
 
-        <details class="reveal" style="margin-top:14px">
-          <summary>Check 1: &ldquo;Ionic compounds are made of molecules.&rdquo;</summary>
-          <div class="reveal-body">
-            <strong>Correction:</strong> Ionic compounds exist as <strong>giant 3D lattice structures</strong>, never discrete molecules. Always refer to the <strong>empirical formula</strong> or <strong>formula unit</strong>, never &ldquo;a molecule of NaCl&rdquo;.
+        <div class="myth-grid" style="margin-top:18px">
+          <div class="myth">
+            <span class="m-tag">Examiner Trap #1</span>
+            <h3>&ldquo;Ionic compounds are made of molecules.&rdquo;</h3>
+            <p><strong>Markscheme fix:</strong> Ionic compounds exist as <strong>giant 3D lattice structures</strong>, never discrete molecules. Always refer to the <strong>empirical formula</strong> or <strong>formula unit</strong>, never &ldquo;a molecule of NaCl&rdquo;.</p>
           </div>
-        </details>
 
-        <details class="reveal" style="margin-top:12px">
-          <summary>Check 2: &ldquo;Solid ionic compounds conduct electricity because they contain ions.&rdquo;</summary>
-          <div class="reveal-body">
-            <strong>Correction:</strong> Containing charged particles is not enough. In the solid state, ions are <strong>fixed in lattice positions</strong> and cannot move. Electrical conductivity requires <strong>mobile (free-moving) ions</strong>, which only exist when the ionic compound is <strong>molten</strong> or <strong>dissolved in aqueous solution</strong>.
+          <div class="myth">
+            <span class="m-tag">Examiner Trap #2</span>
+            <h3>&ldquo;Solid ionic compounds conduct because they contain ions.&rdquo;</h3>
+            <p><strong>Markscheme fix:</strong> Having charged particles is not enough. In the solid state, ions are <strong>fixed in lattice positions</strong>. Conductivity requires <strong>mobile (free-moving) ions</strong>, which only exist when <strong>molten</strong> or <strong>aqueous</strong>.</p>
           </div>
-        </details>
 
-        <details class="reveal" style="margin-top:12px">
-          <summary>Check 3: &ldquo;Molten NaCl conducts electricity because of free electrons.&rdquo;</summary>
-          <div class="reveal-body">
-            <strong>Correction:</strong> Free (delocalised) electrons carry current in <em>metals</em> and <em>graphite</em>, NOT in ionic liquids or solutions. In molten or aqueous ionic compounds, current is carried by <strong>mobile cations and anions</strong>. Saying &ldquo;electrons&rdquo; loses the mark.
+          <div class="myth">
+            <span class="m-tag">Examiner Trap #3</span>
+            <h3>&ldquo;Molten NaCl conducts because of free electrons.&rdquo;</h3>
+            <p><strong>Markscheme fix:</strong> Delocalised electrons carry current in <em>metals</em> and <em>graphite</em>, never in ionic liquids or solutions. In molten or aqueous ionic compounds, current is carried by <strong>mobile cations and anions</strong>.</p>
           </div>
-        </details>
 
-        <details class="reveal" style="margin-top:12px">
-          <summary>Check 4: &ldquo;&lsquo;Salt&rsquo; only means sodium chloride, NaCl.&rdquo;</summary>
-          <div class="reveal-body">
-            <strong>Correction:</strong> In chemistry, a <strong>salt</strong> is any ionic compound formed when the H<sup>+</sup> of an acid is replaced by a metal cation or ammonium ion (e.g. KNO<sub>3</sub>, CuSO<sub>4</sub>, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>). Table salt (NaCl) is just one example.
+          <div class="myth">
+            <span class="m-tag">Examiner Trap #4</span>
+            <h3>&ldquo;&lsquo;Salt&rsquo; only means sodium chloride, NaCl.&rdquo;</h3>
+            <p><strong>Markscheme fix:</strong> In chemistry, a <strong>salt</strong> is any ionic compound formed when the H<sup>+</sup> of an acid is replaced by a metal cation or ammonium ion (e.g. KNO<sub>3</sub>, CuSO<sub>4</sub>, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>). Table salt (NaCl) is just one example.</p>
           </div>
-        </details>
 
-        <details class="reveal" style="margin-top:12px">
-          <summary>Check 5: &ldquo;All ionic compounds are soluble in water.&rdquo;</summary>
-          <div class="reveal-body">
-            <strong>Correction:</strong> Many ionic compounds dissolve in water because ion&ndash;dipole attractions with polar water molecules overcome the lattice enthalpy. However, some ionic compounds with very high lattice enthalpies (such as AgCl, BaSO<sub>4</sub>, CaCO<sub>3</sub>, and MgO) are sparingly soluble (barely dissolve) or effectively insoluble in water.
+          <div class="myth" style="grid-column:1 / -1">
+            <span class="m-tag">Examiner Trap #5</span>
+            <h3>&ldquo;All ionic compounds are soluble in water.&rdquo;</h3>
+            <p><strong>Markscheme fix:</strong> Many ionic compounds dissolve in water because ion&ndash;dipole attractions with polar water molecules overcome lattice enthalpy. However, salts with very high lattice enthalpies (such as AgCl, BaSO<sub>4</sub>, CaCO<sub>3</sub>, and MgO) are sparingly soluble (barely dissolve) or effectively insoluble in water.</p>
           </div>
-        </details>
+        </div>
 
         <div class="card" style="margin-top:20px">
           <h3>Tool 1, Inquiry 2 &middot; In the Lab: Experimental Evidence for Ionic Properties</h3>
@@ -253,138 +293,425 @@
   <script>
     mountChrome("s4-properties-and-structure-comparison.html");
 
-    const PROP_DATA = {
-      mp: {
-        title: "High Melting & Boiling Points · Low Volatility",
-        body: "Volatility is the tendency of a substance to vapourise (turn into a gas). Because strong electrostatic forces of attraction act between oppositely charged ions in all three dimensions, a large amount of thermal energy is needed to overcome them. Ionic compounds therefore have high melting/boiling points and are non-volatile at room temperature.",
-        aria: "Comparison of strong 3D ionic lattice attractions in NaCl (801 C) and MgO (2852 C) explaining high melting points and low volatility.",
-        svg: function () {
-          return '<rect x="16" y="16" width="400" height="218" rx="12" fill="#f8fafc" stroke="#dce2ec" stroke-width="1.5"/>' +
-            '<text x="216" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5a96">STRONG 3D ELECTROSTATIC FORCES</text>' +
-            '<circle cx="136" cy="108" r="22" fill="#1f5a96"/><text x="136" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="216" cy="108" r="26" fill="#1e7e46"/><text x="216" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<circle cx="296" cy="108" r="22" fill="#1f5a96"/><text x="296" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="136" cy="178" r="26" fill="#1e7e46"/><text x="136" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<circle cx="216" cy="178" r="22" fill="#1f5a96"/><text x="216" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="296" cy="178" r="26" fill="#1e7e46"/><text x="296" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<text x="216" y="222" text-anchor="middle" font-size="12.5" fill="#374252">Attractions act in all directions &rarr; hard to vapourise</text>' +
-            '<rect x="436" y="16" width="408" height="218" rx="12" fill="#ffffff" stroke="#dce2ec" stroke-width="1.5"/>' +
-            '<text x="460" y="46" font-size="13" font-weight="700" fill="#1b2430">MELTING POINT VS CHARGE DENSITY</text>' +
-            '<text x="460" y="88" font-size="14" font-weight="700" fill="#1f5a96">NaCl (1+/1&minus;)</text>' +
-            '<rect x="460" y="96" width="350" height="24" rx="6" fill="#e6ebf2"/>' +
-            '<rect x="460" y="96" width="98" height="24" rx="6" fill="#1f5a96"/>' +
-            '<text x="568" y="113" font-size="13" font-weight="700" fill="#1f5a96">801 &deg;C</text>' +
-            '<text x="460" y="156" font-size="14" font-weight="700" fill="#b33a2b">MgO (2+/2&minus;)</text>' +
-            '<rect x="460" y="164" width="350" height="24" rx="6" fill="#e6ebf2"/>' +
-            '<rect x="460" y="164" width="340" height="24" rx="6" fill="#b33a2b"/>' +
-            '<text x="790" y="181" text-anchor="end" font-size="13" font-weight="700" fill="#ffffff">2852 &deg;C</text>' +
-            '<text x="640" y="216" text-anchor="middle" font-size="12" fill="#5a6573">Higher charge + smaller radius &rarr; stronger lattice</text>';
-        }
-      },
-      cond: {
-        title: "Electrical Conductivity: Solid (OFF) vs Molten / Aqueous (ON)",
-        body: "Solid ionic compounds do NOT conduct electricity because their ions are held in fixed lattice positions and cannot move. When melted (molten) or dissolved in water (aqueous), the lattice breaks down and the ions become mobile (free to move) to carry electrical charge to the electrodes. Always name mobile ions, never free electrons.",
-        aria: "Solid ionic lattice with fixed ions does not conduct electricity; molten or aqueous solution with mobile ions conducts electricity.",
-        svg: function () {
-          return '<rect x="16" y="16" width="400" height="218" rx="12" fill="#fdf1ef" stroke="#b33a2b" stroke-width="1.6"/>' +
-            '<text x="216" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#9a2c1f">SOLID NaCl(s) · DOES NOT CONDUCT</text>' +
-            '<rect x="96" y="64" width="240" height="114" rx="10" fill="#ffffff" stroke="#c4cddb" stroke-width="1.5"/>' +
-            '<circle cx="146" cy="98" r="17" fill="#1f5a96"/><text x="146" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="216" cy="98" r="20" fill="#1e7e46"/><text x="216" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<circle cx="286" cy="98" r="17" fill="#1f5a96"/><text x="286" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="146" cy="148" r="20" fill="#1e7e46"/><text x="146" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<circle cx="216" cy="148" r="17" fill="#1f5a96"/><text x="216" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="286" cy="148" r="20" fill="#1e7e46"/><text x="286" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<text x="216" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#9a2c1f">Ions are FIXED in lattice positions</text>' +
-            '<rect x="440" y="16" width="404" height="218" rx="12" fill="#e6f4ea" stroke="#1e7e46" stroke-width="1.6"/>' +
-            '<text x="642" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#166035">MOLTEN / AQUEOUS NaCl · CONDUCTS</text>' +
-            '<rect x="480" y="64" width="324" height="114" rx="10" fill="#ffffff" stroke="#1e7e46" stroke-width="1.5"/>' +
-            '<rect x="492" y="76" width="16" height="90" rx="4" fill="#1f5a96"/><text x="500" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">&minus;</text>' +
-            '<text x="500" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f5a96">&minus; electrode</text>' +
-            '<rect x="776" y="76" width="16" height="90" rx="4" fill="#b33a2b"/><text x="784" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">+</text>' +
-            '<text x="784" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a2c1f">+ electrode</text>' +
-            '<circle cx="585" cy="96" r="16" fill="#1f5a96"/><text x="585" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<text x="546" y="101" font-size="16" font-weight="700" fill="#1f5a96">&larr;</text>' +
-            '<circle cx="696" cy="146" r="19" fill="#1e7e46"/><text x="696" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<text x="738" y="151" font-size="16" font-weight="700" fill="#1e7e46">&rarr;</text>' +
-            '<circle cx="660" cy="94" r="16" fill="#1f5a96"/><text x="660" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<circle cx="595" cy="148" r="19" fill="#1e7e46"/><text x="595" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<text x="642" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#166035">MOBILE IONS move freely to carry charge</text>';
-        }
-      },
-      sol: {
-        title: "Solubility: Polar Water (Ion\u2013Dipole Hydration) vs Non-Polar Hexane",
-        body: "Water is a polar solvent: its oxygen end carries a partial negative charge (\u03b4\u2212) and its hydrogen ends carry partial positive charges (\u03b4+). Water molecules surround surface ions and form ion\u2013dipole attractions (attractions between ions and molecules with slight +/\u2212 ends), a process called hydration (surrounding each ion with water molecules). When these attractions compensate for the lattice enthalpy, the salt dissolves. Non-polar solvents such as hexane cannot form ion\u2013dipole attractions, so ionic compounds are insoluble in them.",
-        aria: "Polar water molecules orient their delta-minus oxygen towards Na+ and delta-plus hydrogens towards Cl- via ion-dipole attractions, while non-polar hexane cannot dissolve the lattice.",
-        svg: function () {
-          return '<rect x="16" y="16" width="520" height="218" rx="12" fill="#eaf2fb" stroke="#1f5a96" stroke-width="1.6"/>' +
-            '<text x="276" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5a96">IN POLAR WATER · ION&ndash;DIPOLE HYDRATION</text>' +
-            '<circle cx="152" cy="134" r="24" fill="#1f5a96"/><text x="152" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Na⁺</text>' +
-            '<text x="152" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#b33a2b">O(&delta;&minus;) of H₂O</text>' +
-            '<text x="152" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#b33a2b">O(&delta;&minus;) of H₂O</text>' +
-            '<text x="68" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b33a2b">O(&delta;&minus;) H₂O</text>' +
-            '<circle cx="388" cy="134" r="26" fill="#1e7e46"/><text x="388" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Cl⁻</text>' +
-            '<text x="388" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">H(&delta;+) of H₂O</text>' +
-            '<text x="388" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">H(&delta;+) of H₂O</text>' +
-            '<text x="476" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">H(&delta;+) H₂O</text>' +
-            '<text x="276" y="220" text-anchor="middle" font-size="12.5" fill="#374252">Opposite partial charges attract &amp; pull ions into aqueous solution</text>' +
-            '<rect x="556" y="16" width="288" height="218" rx="12" fill="#f8fafc" stroke="#c4cddb" stroke-width="1.5"/>' +
-            '<text x="700" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6573">IN NON-POLAR HEXANE</text>' +
-            '<rect x="616" y="76" width="168" height="84" rx="10" fill="#ffffff" stroke="#c4cddb" stroke-width="1.5"/>' +
-            '<text x="700" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">Crystal stays intact</text>' +
-            '<text x="700" y="138" text-anchor="middle" font-size="12" fill="#5a6573">No dipoles to attract ions</text>' +
-            '<text x="700" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a2c1f">INSOLUBLE in non-polar solvents</text>';
-        }
-      },
-      brit: {
-        title: "Brittleness: Why Ionic Crystals Shatter Instead of Bending",
-        body: "Unlike metals (which are malleable, meaning they can bend or be hammered into sheets), ionic crystals are brittle. When a sharp mechanical force shifts one layer of ions by a single position, cations align directly next to cations and anions align directly next to anions. The sudden strong electrostatic repulsion pushes the layers apart and cleaves (splits) the crystal cleanly.",
-        aria: "A mechanical blow shifts one layer of the ionic lattice so like charges align, causing repulsion and crystal cleavage.",
-        svg: function () {
-          return '<rect x="16" y="16" width="380" height="218" rx="12" fill="#f8fafc" stroke="#dce2ec" stroke-width="1.5"/>' +
-            '<text x="206" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5a96">BEFORE IMPACT (ALTERNATING)</text>' +
-            '<circle cx="116" cy="102" r="20" fill="#1f5a96"/><text x="116" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<circle cx="176" cy="102" r="20" fill="#1e7e46"/><text x="176" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="236" cy="102" r="20" fill="#1f5a96"/><text x="236" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<circle cx="296" cy="102" r="20" fill="#1e7e46"/><text x="296" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="116" cy="154" r="20" fill="#1e7e46"/><text x="116" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="176" cy="154" r="20" fill="#1f5a96"/><text x="176" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<circle cx="236" cy="154" r="20" fill="#1e7e46"/><text x="236" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="296" cy="154" r="20" fill="#1f5a96"/><text x="296" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<text x="206" y="210" text-anchor="middle" font-size="12.5" fill="#374252">Opposite charges face each other (stable attraction)</text>' +
-            '<text x="424" y="132" text-anchor="middle" font-size="24" font-weight="700" fill="#b33a2b">&rarr;</text>' +
-            '<rect x="452" y="16" width="392" height="218" rx="12" fill="#fdf1ef" stroke="#b33a2b" stroke-width="1.6"/>' +
-            '<text x="648" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#9a2c1f">LAYER SHIFTS &rarr; LIKE CHARGES REPEL</text>' +
-            '<circle cx="520" cy="96" r="20" fill="#1f5a96"/><text x="520" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<circle cx="580" cy="96" r="20" fill="#1e7e46"/><text x="580" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="640" cy="96" r="20" fill="#1f5a96"/><text x="640" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<circle cx="700" cy="96" r="20" fill="#1e7e46"/><text x="700" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<line x1="490" y1="128" x2="790" y2="128" stroke="#b33a2b" stroke-width="2.4" stroke-dasharray="6 4"/>' +
-            '<circle cx="580" cy="160" r="20" fill="#1e7e46"/><text x="580" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="640" cy="160" r="20" fill="#1f5a96"/><text x="640" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<circle cx="700" cy="160" r="20" fill="#1e7e46"/><text x="700" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">&minus;</text>' +
-            '<circle cx="760" cy="160" r="20" fill="#1f5a96"/><text x="760" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">+</text>' +
-            '<text x="648" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a2c1f">+ faces + and &minus; faces &minus; &rarr; crystal splits apart</text>';
-        }
-      }
-    };
+    /* Live Animated 2D Ionic Particle Physics Simulator (<canvas>) */
+    const cv = byId("prop-canvas");
+    const ctx = cv.getContext("2d");
+    const CW = 840, CH = 270;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = CW * dpr;
+    cv.height = CH * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let animPaused = reduceMotion;
+    const playBtn = byId("prop-play-btn");
+    if (reduceMotion) {
+      playBtn.textContent = "Play animation";
+      playBtn.setAttribute("aria-pressed", "true");
+    }
 
     const propBtns = Array.prototype.slice.call(document.querySelectorAll("#prop-btns button"));
-    const propSvg = byId("prop-svg");
-    const propReadout = byId("prop-readout");
-    function renderProp(key) {
-      const p = PROP_DATA[key];
+    const propSub = byId("prop-subctrl");
+    const propStats = byId("prop-stats");
+    const propExplain = byId("prop-explain");
+
+    let curMode = "mp";
+    let mpSalt = "nacl";      // nacl (1074 K) | mgo (3125 K)
+    let mpTemp = 600;         // 300 .. 3300 K
+    let condState = "solid";  // solid | molten | aqueous
+    let solSolvent = "water"; // water | hexane
+    let britStruck = false;
+    let britProg = 0;         // 0 .. 1 shear animation
+    let simT = 0;
+
+    // Pre-seed deterministic ion grid & solvent particles
+    const gridIons = [];
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 6; c++) {
+        gridIons.push({
+          row: r, col: c,
+          isCat: (r + c) % 2 === 0,
+          phase: (r * 1.7 + c * 2.3),
+          vx: ((r * 3 + c * 5) % 7 - 3) * 0.45,
+          vy: ((r * 5 + c * 2) % 7 - 3) * 0.45,
+          fx: 190 + c * 74,
+          fy: 66 + r * 52
+        });
+      }
+    }
+    const solventMols = [];
+    for (let i = 0; i < 16; i++) {
+      solventMols.push({
+        x: 60 + ((i * 113) % 720),
+        y: 38 + ((i * 67) % 194),
+        vx: ((i % 2 === 0 ? 1 : -1) * (0.6 + (i % 4) * 0.2)),
+        vy: ((i % 3 === 0 ? 1 : -1) * (0.5 + (i % 3) * 0.25)),
+        ang: (i * 0.9) % (Math.PI * 2)
+      });
+    }
+
+    function drawIon(x, y, r, isCat, catLbl, anLbl) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = isCat ? "#1f5a96" : "#1e7e46";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 12px -apple-system, 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(isCat ? catLbl : anLbl, x, y + 0.5);
+    }
+
+    function buildSubControls() {
+      if (curMode === "mp") {
+        propSub.innerHTML =
+          '<div class="btn-row" style="margin-bottom:8px" role="group" aria-label="Choose ionic salt">' +
+            '<button class="btn ' + (mpSalt === "nacl" ? "active" : "") + '" type="button" data-salt="nacl" aria-pressed="' + (mpSalt === "nacl") + '">NaCl (MP = 1074 K / 801 &deg;C)</button>' +
+            '<button class="btn ' + (mpSalt === "mgo" ? "active" : "") + '" type="button" data-salt="mgo" aria-pressed="' + (mpSalt === "mgo") + '">MgO (MP = 3125 K / 2852 &deg;C)</button>' +
+          '</div>' +
+          '<div class="slider-row">' +
+            '<label for="mp-slider"><strong>Temperature (<i>T</i>)</strong></label>' +
+            '<span class="val" id="mp-t-val">' + mpTemp + ' K (' + (mpTemp - 273) + ' &deg;C)</span>' +
+            '<input id="mp-slider" type="range" min="300" max="3300" step="50" value="' + mpTemp + '">' +
+          '</div>';
+        Array.prototype.forEach.call(propSub.querySelectorAll("[data-salt]"), function (b) {
+          b.addEventListener("click", function () { mpSalt = b.dataset.salt; buildSubControls(); updatePropReadout(); });
+        });
+        byId("mp-slider").addEventListener("input", function (ev) {
+          mpTemp = Number(ev.target.value);
+          byId("mp-t-val").innerHTML = mpTemp + " K (" + (mpTemp - 273) + " &deg;C)";
+          updatePropReadout();
+        });
+      } else if (curMode === "cond") {
+        propSub.innerHTML =
+          '<div class="btn-row" role="group" aria-label="Choose physical state for conductivity test">' +
+            '<button class="btn ' + (condState === "solid" ? "active" : "") + '" type="button" data-st="solid" aria-pressed="' + (condState === "solid") + '">Solid NaCl(s)</button>' +
+            '<button class="btn ' + (condState === "molten" ? "active" : "") + '" type="button" data-st="molten" aria-pressed="' + (condState === "molten") + '">Molten NaCl(l)</button>' +
+            '<button class="btn ' + (condState === "aqueous" ? "active" : "") + '" type="button" data-st="aqueous" aria-pressed="' + (condState === "aqueous") + '">Aqueous NaCl(aq)</button>' +
+          '</div>';
+        Array.prototype.forEach.call(propSub.querySelectorAll("[data-st]"), function (b) {
+          b.addEventListener("click", function () { condState = b.dataset.st; buildSubControls(); updatePropReadout(); });
+        });
+      } else if (curMode === "sol") {
+        propSub.innerHTML =
+          '<div class="btn-row" role="group" aria-label="Choose solvent">' +
+            '<button class="btn ' + (solSolvent === "water" ? "active" : "") + '" type="button" data-solv="water" aria-pressed="' + (solSolvent === "water") + '">Polar Water (H<sub>2</sub>O)</button>' +
+            '<button class="btn ' + (solSolvent === "hexane" ? "active" : "") + '" type="button" data-solv="hexane" aria-pressed="' + (solSolvent === "hexane") + '">Non-Polar Hexane (C<sub>6</sub>H<sub>14</sub>)</button>' +
+          '</div>';
+        Array.prototype.forEach.call(propSub.querySelectorAll("[data-solv]"), function (b) {
+          b.addEventListener("click", function () { solSolvent = b.dataset.solv; buildSubControls(); updatePropReadout(); });
+        });
+      } else {
+        propSub.innerHTML =
+          '<div class="btn-row" role="group" aria-label="Apply shear force to crystal">' +
+            '<button class="btn primary" type="button" id="brit-strike-btn">' + (britStruck ? "Reset intact lattice" : "Strike crystal (apply shear force)") + '</button>' +
+          '</div>';
+        byId("brit-strike-btn").addEventListener("click", function () {
+          britStruck = !britStruck;
+          if (reduceMotion) britProg = britStruck ? 1 : 0;
+          buildSubControls();
+          updatePropReadout();
+        });
+      }
+    }
+
+    function updatePropReadout() {
+      if (curMode === "mp") {
+        const isMgO = mpSalt === "mgo";
+        const mpK = isMgO ? 3125 : 1074;
+        const melted = mpTemp >= mpK;
+        const saltLbl = isMgO ? "MgO (2+/2&minus;)" : "NaCl (1+/1&minus;)";
+        propStats.innerHTML =
+          '<div class="stat"><div class="k">Compound</div><div class="v">' + saltLbl + '</div></div>' +
+          '<div class="stat"><div class="k">Temperature / MP</div><div class="v">' + mpTemp + ' K / ' + mpK + ' K</div></div>' +
+          '<div class="stat"><div class="k">Physical state</div><div class="v" style="color:' + (melted ? "var(--bad)" : "var(--blue)") + '">' + (melted ? "Molten liquid" : "Solid lattice") + '</div></div>';
+        propExplain.className = "callout wide " + (melted ? "warn" : "");
+        propExplain.innerHTML =
+          '<div class="callout-title">' + (melted ? "Lattice Overcome &middot; Molten State" : "Strong 3D Electrostatic Forces &middot; Non-Volatile Solid") + '</div>' +
+          '<p>' + (melted
+            ? 'At ' + mpTemp + ' K (above the ' + mpK + ' K melting point), thermal kinetic energy finally overcomes the strong 3D electrostatic attractions between ' + (isMgO ? 'Mg<sup>2+</sup> and O<sup>2&minus;</sup>' : 'Na<sup>+</sup> and Cl<sup>&minus;</sup>') + ' ions, so the rigid lattice collapses into mobile liquid ions.'
+            : 'At ' + mpTemp + ' K (below ' + mpK + ' K), ions vibrate around fixed lattice positions without escaping. ' + (isMgO ? 'Because Mg<sup>2+</sup> and O<sup>2&minus;</sup> carry 2+/2&minus; charges and have smaller radii than Na<sup>+</sup>/Cl<sup>&minus;</sup>, MgO remains solid even at 2500 K.' : 'Strong electrostatic forces act in all directions, giving NaCl a high melting point (1074 K) and low volatility at room temperature.')) + '</p>';
+      } else if (curMode === "cond") {
+        const conducts = condState !== "solid";
+        const stateLbl = condState === "solid" ? "Solid NaCl(s)" : (condState === "molten" ? "Molten NaCl(l)" : "Aqueous NaCl(aq)");
+        propStats.innerHTML =
+          '<div class="stat"><div class="k">Sample state</div><div class="v">' + stateLbl + '</div></div>' +
+          '<div class="stat"><div class="k">Circuit bulb</div><div class="v" style="color:' + (conducts ? "var(--good)" : "var(--bad)") + '">' + (conducts ? "ON (conducts)" : "OFF (no current)") + '</div></div>' +
+          '<div class="stat"><div class="k">Charge carriers</div><div class="v">' + (conducts ? "Mobile Na⁺ &amp; Cl⁻" : "Fixed ions (0 mobile)") + '</div></div>';
+        propExplain.className = "callout wide " + (conducts ? "good" : "trap");
+        propExplain.innerHTML =
+          '<div class="callout-title">' + (conducts ? "Conducts Electricity via Mobile Ions" : "Does NOT Conduct in the Solid State") + '</div>' +
+          '<p>' + (condState === "solid"
+            ? 'Solid NaCl contains charged Na<sup>+</sup> and Cl<sup>&minus;</sup> ions, but they are locked in fixed lattice positions and cannot move towards the electrodes. Without mobile charge carriers, no current flows.'
+            : (condState === "molten"
+              ? 'Melting breaks down the rigid lattice so Na<sup>+</sup> cations migrate to the negative cathode (&minus;) and Cl<sup>&minus;</sup> anions migrate to the positive anode (+). Always name <strong>mobile ions</strong>, never free electrons.'
+              : 'Dissolving in water separates the lattice into hydrated, mobile Na<sup>+</sup>(aq) and Cl<sup>&minus;</sup>(aq) ions that drift towards oppositely charged electrodes and complete the circuit.')) + '</p>';
+      } else if (curMode === "sol") {
+        const isWater = solSolvent === "water";
+        propStats.innerHTML =
+          '<div class="stat"><div class="k">Solvent</div><div class="v">' + (isWater ? "Polar H₂O" : "Non-polar hexane") + '</div></div>' +
+          '<div class="stat"><div class="k">Interparticle force</div><div class="v">' + (isWater ? "Ion&ndash;dipole" : "None strong enough") + '</div></div>' +
+          '<div class="stat"><div class="k">Outcome</div><div class="v" style="color:' + (isWater ? "var(--good)" : "var(--bad)") + '">' + (isWater ? "Dissolves (hydrates)" : "Insoluble") + '</div></div>';
+        propExplain.className = "callout wide " + (isWater ? "good" : "trap");
+        propExplain.innerHTML =
+          '<div class="callout-title">' + (isWater ? "Ion&ndash;Dipole Hydration Pulls Ions into Solution" : "Insoluble in Non-Polar Solvents") + '</div>' +
+          '<p>' + (isWater
+            ? 'Water is a polar solvent with a partial negative charge on oxygen (&delta;&minus;) and partial positive charges on hydrogen (&delta;+). Water molecules orient O(&delta;&minus;) towards Na<sup>+</sup> and H(&delta;+) towards Cl<sup>&minus;</sup>, forming <strong>ion&ndash;dipole attractions</strong> (hydration) that compensate for the lattice enthalpy of NaCl. (Salts with very high lattice enthalpies such as AgCl or MgO remain insoluble.)'
+            : 'Hexane (C<sub>6</sub>H<sub>14</sub>) is non-polar and has no permanent dipoles to attract Na<sup>+</sup> or Cl<sup>&minus;</sup>. Weak London dispersion forces cannot overcome the strong 3D ionic lattice, so the crystal stays intact.') + '</p>';
+      } else {
+        propStats.innerHTML =
+          '<div class="stat"><div class="k">Lattice state</div><div class="v">' + (britStruck ? "Shifted by 1 ion" : "Alternating (+/&minus;)") + '</div></div>' +
+          '<div class="stat"><div class="k">Interlayer force</div><div class="v" style="color:' + (britStruck ? "var(--bad)" : "var(--blue)") + '">' + (britStruck ? "Like-charge repulsion" : "Opposite attraction") + '</div></div>' +
+          '<div class="stat"><div class="k">Mechanical result</div><div class="v">' + (britStruck ? "Crystal cleaves" : "Rigid &amp; hard") + '</div></div>';
+        propExplain.className = "callout wide " + (britStruck ? "trap" : "");
+        propExplain.innerHTML =
+          '<div class="callout-title">' + (britStruck ? "Like Charges Align &rarr; Strong Electrostatic Repulsion Cleaves Crystal" : "Intact Ionic Lattice (Click Strike Crystal Above)") + '</div>' +
+          '<p>' + (britStruck
+            ? 'Shifting the upper layers by a single ion spacing forces cations directly next to cations (+/+) and anions directly next to anions (&minus;/&minus;). Sudden strong electrostatic repulsion pushes the planes apart, causing the crystal to shatter cleanly (brittleness).'
+            : 'In an undisturbed ionic crystal, every cation sits next to anions in an alternating pattern. Unlike metals (which are malleable because delocalised electrons cushion sliding layers), ionic crystals shatter if a layer is displaced.') + '</p>';
+      }
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, CW, CH);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, CW, CH);
+
+      if (curMode === "mp") {
+        const isMgO = mpSalt === "mgo";
+        const mpK = isMgO ? 3125 : 1074;
+        const melted = mpTemp >= mpK;
+        const vib = melted ? 0 : Math.min(8, (mpTemp / mpK) * 7.5);
+        const catLbl = isMgO ? "Mg²⁺" : "Na⁺";
+        const anLbl = isMgO ? "O²⁻" : "Cl⁻";
+        const rCat = isMgO ? 15 : 17;
+        const rAn = isMgO ? 19 : 21;
+
+        ctx.fillStyle = "#1f5a96";
+        ctx.font = "700 12.5px -apple-system, 'Segoe UI', Arial, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText((isMgO ? "MgO (2+/2\u2212, MP 3125 K)" : "NaCl (1+/1\u2212, MP 1074 K)") + "  \u00b7  T = " + mpTemp + " K", 22, 24);
+
+        // Draw faint lattice grid bonds when solid
+        if (!melted) {
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.6;
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 6; c++) {
+              const bx = 215 + c * 82, by = 64 + r * 54;
+              if (c < 5) { ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 82, by); ctx.stroke(); }
+              if (r < 3) { ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + 54); ctx.stroke(); }
+            }
+          }
+        }
+        gridIons.forEach(function (ion) {
+          let x, y;
+          if (!melted) {
+            x = 215 + ion.col * 82 + Math.sin(simT * 0.14 + ion.phase) * vib;
+            y = 64 + ion.row * 54 + Math.cos(simT * 0.17 + ion.phase * 1.3) * vib;
+          } else {
+            if (!animPaused) {
+              ion.fx += ion.vx * 2.2;
+              ion.fy += ion.vy * 2.2;
+              if (ion.fx < 48 || ion.fx > CW - 48) ion.vx *= -1;
+              if (ion.fy < 46 || ion.fy > CH - 28) ion.vy *= -1;
+            }
+            x = ion.fx;
+            y = ion.fy;
+          }
+          drawIon(x, y, ion.isCat ? rCat : rAn, ion.isCat, catLbl, anLbl);
+        });
+      } else if (curMode === "cond") {
+        const conducts = condState !== "solid";
+        // Electrodes
+        ctx.fillStyle = "#1f5a96";
+        ctx.fillRect(24, 52, 26, 176);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 18px -apple-system, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("\u2212", 37, 140);
+        ctx.fillStyle = "#1f5a96";
+        ctx.font = "700 11px -apple-system, Arial, sans-serif";
+        ctx.fillText("Cathode (\u2212)", 46, 40);
+
+        ctx.fillStyle = "#b33a2b";
+        ctx.fillRect(CW - 50, 52, 26, 176);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 18px -apple-system, Arial, sans-serif";
+        ctx.fillText("+", CW - 37, 140);
+        ctx.fillStyle = "#9a2c1f";
+        ctx.font = "700 11px -apple-system, Arial, sans-serif";
+        ctx.fillText("Anode (+)", CW - 46, 40);
+
+        // Top circuit bulb badge
+        ctx.fillStyle = conducts ? "#e6f4ea" : "#fdf1ef";
+        ctx.strokeStyle = conducts ? "#1e7e46" : "#b33a2b";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(CW / 2 - 140, 14, 280, 30, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = conducts ? "#166035" : "#9a2c1f";
+        ctx.font = "700 12.5px -apple-system, Arial, sans-serif";
+        ctx.fillText(conducts ? "CIRCUIT BULB: ON (MOBILE IONS FLOW)" : "CIRCUIT BULB: OFF (IONS FIXED)", CW / 2, 29);
+
+        // Aqueous water background tint + faint H2O markers
+        if (condState === "aqueous") {
+          ctx.fillStyle = "rgba(31, 90, 150, 0.06)";
+          ctx.fillRect(54, 52, CW - 108, 176);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 11px -apple-system, Arial, sans-serif";
+          for (let w = 0; w < 10; w++) {
+            const wx = 110 + ((w * 73 + simT * 0.4) % 620);
+            const wy = 78 + (w % 4) * 40;
+            ctx.fillText("H\u2082O", wx, wy);
+          }
+        }
+
+        if (condState === "solid") {
+          gridIons.forEach(function (ion) {
+            const x = 235 + ion.col * 74 + Math.sin(simT * 0.14 + ion.phase) * 2.2;
+            const y = 78 + ion.row * 44 + Math.cos(simT * 0.16 + ion.phase) * 2.2;
+            drawIon(x, y, ion.isCat ? 15 : 19, ion.isCat, "Na⁺", "Cl⁻");
+          });
+        } else {
+          gridIons.slice(0, 14).forEach(function (ion, idx) {
+            const dir = ion.isCat ? -1 : 1;
+            const span = CW - 160;
+            const raw = ((idx * 97 + dir * simT * 1.15) % span + span) % span;
+            const x = 80 + raw;
+            const y = 76 + (idx % 4) * 44 + Math.sin(simT * 0.08 + idx) * 6;
+            drawIon(x, y, ion.isCat ? 16 : 19, ion.isCat, "Na⁺", "Cl⁻");
+            ctx.fillStyle = ion.isCat ? "#1f5a96" : "#1e7e46";
+            ctx.font = "700 13px -apple-system, Arial, sans-serif";
+            ctx.fillText(ion.isCat ? "\u2190" : "\u2192", x + (ion.isCat ? -26 : 26), y);
+          });
+        }
+      } else if (curMode === "sol") {
+        const isWater = solSolvent === "water";
+        ctx.fillStyle = isWater ? "#eaf2fb" : "#f1f5f9";
+        ctx.fillRect(14, 14, CW - 28, CH - 28);
+        ctx.fillStyle = isWater ? "#1f5a96" : "#475569";
+        ctx.font = "700 12.5px -apple-system, Arial, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(isWater ? "POLAR WATER (H\u2082O): O(\u03b4\u2212) ATTRACTS Na\u207a \u00b7 H(\u03b4+) ATTRACTS Cl\u207b" : "NON-POLAR HEXANE (C\u2086H\u2081\u2084): NO DIPOLES \u2192 CRYSTAL STAYS INTACT", 28, 34);
+
+        // Crystal block on left
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const isCat = (r + c) % 2 === 0;
+            drawIon(120 + c * 54, 92 + r * 54, isCat ? 15 : 19, isCat, "Na⁺", "Cl⁻");
+          }
+        }
+        if (isWater) {
+          // Two hydrated ions pulled off into solution on the right
+          const drift = Math.sin(simT * 0.04) * 14;
+          const naX = 430 + drift, naY = 126;
+          drawIon(naX, naY, 18, true, "Na⁺", "Cl⁻");
+          [[0,-42],[0,42],[-46,0],[46,0]].forEach(function (off) {
+            ctx.fillStyle = "#b33a2b";
+            ctx.font = "700 11px -apple-system, Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("O(\u03b4\u2212) H\u2082O", naX + off[0], naY + off[1]);
+          });
+          const clX = 670 - drift, clY = 152;
+          drawIon(clX, clY, 21, false, "Na⁺", "Cl⁻");
+          [[0,-44],[0,44],[-48,0],[48,0]].forEach(function (off) {
+            ctx.fillStyle = "#1f5a96";
+            ctx.font = "700 11px -apple-system, Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("H(\u03b4+) H\u2082O", clX + off[0], clY + off[1]);
+          });
+        } else {
+          solventMols.slice(0, 10).forEach(function (m, idx) {
+            if (!animPaused) {
+              m.x += m.vx * 1.4;
+              m.y += m.vy * 1.4;
+              if (m.x < 300 || m.x > CW - 40) m.vx *= -1;
+              if (m.y < 54 || m.y > CH - 34) m.vy *= -1;
+            }
+            const mx = Math.max(305, m.x);
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(mx - 28, m.y - 11, 56, 22, 10);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#475569";
+            ctx.font = "600 10.5px -apple-system, Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("C\u2086H\u2081\u2084", mx, m.y + 1);
+          });
+        }
+      } else {
+        // Brittleness shear animation
+        if (!animPaused) {
+          if (britStruck && britProg < 1) britProg = Math.min(1, britProg + 0.04);
+          if (!britStruck && britProg > 0) britProg = Math.max(0, britProg - 0.06);
+        }
+        const shiftX = britProg * 68;
+        const splitY = britProg > 0.65 ? ((britProg - 0.65) / 0.35) * 28 : 0;
+
+        ctx.fillStyle = britStruck ? "#9a2c1f" : "#1f5a96";
+        ctx.font = "700 12.5px -apple-system, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(britStruck ? "LAYER SHIFTED \u2192 + FACES + AND \u2212 FACES \u2212 \u2192 STRONG REPULSION CLEAVES CRYSTAL" : "INTACT ALTERNATING LATTICE (CLICK STRIKE CRYSTAL ABOVE)", CW / 2, 26);
+
+        // Draw 4x6 grid; top 2 rows shift right and cleave upward
+        for (let r = 0; r < 4; r++) {
+          const isTop = r < 2;
+          const dx = isTop ? shiftX : 0;
+          const dy = isTop ? -splitY : 0;
+          for (let c = 0; c < 6; c++) {
+            const isCat = (r + c) % 2 === 0;
+            const x = 225 + c * 68 + dx;
+            const y = 78 + r * 48 + dy;
+            drawIon(x, y, isCat ? 16 : 19, isCat, "+", "\u2212");
+          }
+        }
+        if (britProg > 0.5) {
+          ctx.strokeStyle = "#b33a2b";
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(200, 146 - splitY / 2);
+          ctx.lineTo(680, 146 - splitY / 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+    }
+
+    function tick() {
+      if (!animPaused) simT += 1;
+      drawFrame();
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", function () {
+      animPaused = !animPaused;
+      playBtn.setAttribute("aria-pressed", animPaused ? "true" : "false");
+      playBtn.textContent = animPaused ? "Play animation" : "Pause animation";
+    });
+
+    function selectPropMode(key) {
+      curMode = key;
       propBtns.forEach(function (b) {
         const isAct = b.dataset.prop === key;
         b.classList.toggle("active", isAct);
         b.setAttribute("aria-pressed", isAct ? "true" : "false");
       });
-      propSvg.innerHTML = p.svg();
-      propSvg.setAttribute("aria-label", p.aria);
-      propReadout.innerHTML = '<strong>' + p.title + '</strong><p style="margin:8px 0 0">' + p.body + '</p>';
+      buildSubControls();
+      updatePropReadout();
+      drawFrame();
     }
-    propBtns.forEach(function (b) { b.addEventListener("click", function () { renderProp(b.dataset.prop); }); });
-    renderProp("mp");
+    propBtns.forEach(function (b) { b.addEventListener("click", function () { selectPropMode(b.dataset.prop); }); });
+    selectPropMode("mp");
+    requestAnimationFrame(tick);
 
     /* Unknown Substance Classifier */
     const DATASETS = [
@@ -494,10 +821,10 @@
         e: "Displacing one plane of ions aligns cations beside cations and anions beside anions; electrostatic repulsion cleaves (splits) the crystal."
       },
       {
-        q: "A white crystalline solid has a melting point of 770 &deg;C, does not conduct electricity when solid, conducts well when molten, and dissolves in water. What is its structure?",
+        q: "A white crystalline solid has a melting point of 993 &deg;C, does not conduct electricity when solid, conducts well when molten, and dissolves in water. What is its structure?",
         o: ["Giant ionic lattice", "Giant covalent network", "Giant metallic lattice", "Simple molecular covalent"],
         a: 0,
-        e: "High melting point + non-conducting solid + conducting molten state + water solubility is the classic diagnostic fingerprint of a giant ionic lattice."
+        e: "High melting point (993 &deg;C, e.g. NaF) + non-conducting solid + conducting molten state + water solubility is the classic diagnostic fingerprint of a giant ionic lattice."
       },
       {
         q: "Why are ionic compounds described as non-volatile at room temperature?",

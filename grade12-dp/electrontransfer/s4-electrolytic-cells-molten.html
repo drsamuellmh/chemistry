@@ -93,10 +93,11 @@
           </div>
 
           <div class="scroll-x" style="margin-top:16px">
-            <svg id="mol-svg" viewBox="0 0 860 250" style="width:100%;min-width:640px;display:block" role="img" aria-label="Molten salt electrolytic cell diagram"></svg>
+            <canvas id="mol-canvas" width="860" height="250" style="width:100%;max-width:860px;min-width:640px;height:auto;display:block;border-radius:12px" role="img" aria-label="Animated molten salt electrolytic cell showing cation and anion migration and gas evolution"></canvas>
           </div>
 
-          <div class="readout" id="mol-readout" aria-live="polite"></div>
+          <div class="stat-row" id="mol-stats" aria-live="polite"></div>
+          <div class="callout wide" id="mol-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -105,6 +106,12 @@
       <div class="wrap">
         <p class="sec-label sl">Step 3 of 4 · Predicting Products &amp; Examiner Traps (R3.2.8)</p>
         <h2>Golden Rule for Molten Binary Salts</h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step"><div class="sn">1</div><div><h4>List the Two Molten Ions Present</h4><p>Split the binary formula into its molten metal cation (e.g. <span class="mono">Pb<sup>2+</sup>(l)</span>) and non-metal anion (e.g. <span class="mono">Br<sup>&minus;</sup>(l)</span>). Because no water is present, there are no competing ions.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Send Cations to Cathode (&minus;) &amp; Anions to Anode (+)</h4><p>Opposite charges attract: metal cations gain electrons (reduction) at the negative cathode to form the metal; non-metal anions lose electrons (oxidation) at the positive anode to form the non-metal.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Check State Symbols at Melting Temperature</h4><p>Write <span class="mono">(l)</span> for molten ions and metals melted at the cell temperature (such as <span class="mono">Pb(l)</span>, <span class="mono">Na(l)</span>), and <span class="mono">(g)</span> for volatile halogen vapours (<span class="mono">Cl<sub>2</sub>(g)</span>, <span class="mono">Br<sub>2</sub>(g)</span>, <span class="mono">I<sub>2</sub>(g)</span>).</p></div></div>
+        </div>
 
         <div class="card top-blue" style="margin-bottom:20px">
           <h3>Metals at the Cathode, Non-Metals at the Anode</h3>
@@ -207,68 +214,134 @@
       }
     ];
 
+    const molCv = byId("mol-canvas");
+    const molCtx = molCv.getContext("2d");
+    const molReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let curSaltIdx = 0;
+    let molPhase = 0;
+    (function initMolCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      molCv.width = 860 * dpr;
+      molCv.height = 250 * dpr;
+      molCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    })();
+
+    function drawMolFrame() {
+      const s = SALTS[curSaltIdx];
+      const ctx = molCtx;
+      ctx.clearRect(0, 0, 860, 250);
+
+      ctx.fillStyle = "#fbfcfe"; ctx.strokeStyle = "#d5dae1"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(14, 10, 832, 230, 12); ctx.fill(); ctx.stroke();
+
+      /* External DC wire */
+      ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(290, 104); ctx.lineTo(290, 46); ctx.lineTo(570, 46); ctx.lineTo(570, 104); ctx.stroke();
+
+      /* Animated electrons: positive anode (570) -> DC supply -> negative cathode (290) */
+      for (let i = 0; i < 6; i++) {
+        const u = (i / 6 + molPhase) % 1;
+        let px, py;
+        if (u < 0.16) { px = 570; py = 100 - (u / 0.16) * 54; }
+        else if (u < 0.84) { px = 570 - ((u - 0.16) / 0.68) * 280; py = 46; }
+        else { px = 290; py = 46 + ((u - 0.84) / 0.16) * 54; }
+        if (px > 366 && px < 494 && Math.abs(py - 46) < 4) continue;
+        ctx.fillStyle = "#a23b1e"; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "700 8px monospace"; ctx.textAlign = "center"; ctx.fillText("e-", px, py + 2.8);
+      }
+
+      /* DC supply box */
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#a23b1e"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(372, 28, 116, 36, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#a23b1e"; ctx.font = "700 13px -apple-system, 'Segoe UI', Calibri, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("−  DC Supply  +", 430, 51);
+
+      /* Crucible with molten salt */
+      ctx.fillStyle = "#fef3e2"; ctx.strokeStyle = "#5a6573"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(215, 110, 430, 106, 10); ctx.fill(); ctx.stroke();
+
+      /* Inert graphite electrodes */
+      ctx.fillStyle = "#374151"; ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(278, 96, 24, 96, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(558, 96, 24, 96, 3); ctx.fill(); ctx.stroke();
+
+      /* Molten metal pool at cathode */
+      ctx.fillStyle = s.metalCol; ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(290, 204, 24, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      /* Rising halogen gas bubbles at anode */
+      for (let b = 0; b < 4; b++) {
+        const ub = (b / 4 + molPhase * 1.4) % 1;
+        const bx = 588 + Math.sin(ub * 8 + b) * 7;
+        const by = 165 - ub * 90;
+        ctx.fillStyle = s.gasCol; ctx.globalAlpha = 0.85 - ub * 0.5;
+        ctx.beginPath(); ctx.arc(bx, by, 5 + ub * 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      /* Migrating cations (→ left cathode) & anions (→ right anode) */
+      const catSym = s.cation.replace("(l)", ""), anSym = s.anion.replace("(l)", "");
+      for (let k = 0; k < 3; k++) {
+        const uk = (k / 3 + molPhase) % 1;
+        const cx = 420 - uk * 105, cy = 142 + (k - 1) * 18;
+        ctx.fillStyle = "#eef5fc"; ctx.strokeStyle = "#1f5a96"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#1f5a96"; ctx.font = "700 10.5px -apple-system, sans-serif"; ctx.fillText(catSym, cx, cy + 3.5);
+
+        const ax = 440 + uk * 105, ay = 178 + (k - 1) * 14;
+        ctx.fillStyle = "#fdf3ef"; ctx.strokeStyle = "#a23b1e"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(ax, ay, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#a23b1e"; ctx.fillText(anSym, ax, ay + 3.5);
+      }
+
+      /* Side labels */
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#1f5a96"; ctx.font = "700 12.5px -apple-system, sans-serif"; ctx.fillText("CATHODE (−)", 115, 138);
+      ctx.fillStyle = "#1b2430"; ctx.font = "400 12px -apple-system, sans-serif"; ctx.fillText("Reduction", 115, 158);
+      ctx.fillStyle = "#5a6573"; ctx.font = "400 11.5px -apple-system, sans-serif"; ctx.fillText("Metal forms", 115, 178);
+
+      ctx.fillStyle = "#a23b1e"; ctx.font = "700 12.5px -apple-system, sans-serif"; ctx.fillText("ANODE (+)", 745, 138);
+      ctx.fillStyle = "#1b2430"; ctx.font = "400 12px -apple-system, sans-serif"; ctx.fillText("Oxidation", 745, 158);
+      ctx.fillStyle = "#5a6573"; ctx.font = "400 11.5px -apple-system, sans-serif"; ctx.fillText("Non-metal forms", 745, 178);
+
+      ctx.fillStyle = "#5a6573"; ctx.font = "700 11.5px -apple-system, sans-serif";
+      ctx.fillText("HEAT (molten electrolyte · mobile ions carry charge)", 430, 232);
+    }
+
     function renderSalt(idx) {
+      curSaltIdx = idx;
       const s = SALTS[idx];
       byId("mol-title").textContent = s.title;
       document.querySelectorAll("#mol-btns button").forEach(function (b, bi) {
         b.classList.toggle("active", bi === idx);
         b.setAttribute("aria-pressed", bi === idx ? "true" : "false");
       });
+      drawMolFrame();
 
-      byId("mol-svg").innerHTML =
-        '<defs>' +
-          '<marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#a23b1e"/></marker>' +
-          '<marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1f5a96"/></marker>' +
-        '</defs>' +
-        '<rect x="14" y="10" width="832" height="230" rx="12" fill="#fbfcfe" stroke="#d5dae1" stroke-width="1.5"/>' +
-        '<polyline points="290,104 290,46 570,46 570,104" fill="none" stroke="#1b2430" stroke-width="2.2"/>' +
-        '<rect x="372" y="28" width="116" height="36" rx="8" fill="#ffffff" stroke="#a23b1e" stroke-width="2"/>' +
-        '<text x="430" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#a23b1e">−  DC Supply  +</text>' +
-        '<line x1="358" y1="46" x2="310" y2="46" stroke="#a23b1e" stroke-width="2.4" marker-end="url(#arr-m)"/>' +
-        '<line x1="550" y1="46" x2="500" y2="46" stroke="#a23b1e" stroke-width="2.4" marker-end="url(#arr-m)"/>' +
-        '<text x="334" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a23b1e">e⁻</text>' +
-        '<text x="525" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a23b1e">e⁻</text>' +
+      byId("mol-stats").innerHTML =
+        '<div class="stat"><div class="k">Cathode (&minus;) ion</div><div class="v">' + s.cation + '</div></div>' +
+        '<div class="stat"><div class="k">Anode (+) ion</div><div class="v">' + s.anion + '</div></div>' +
+        '<div class="stat"><div class="k">Cathode product</div><div class="v">' + s.cathodeProd.split(" (")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Anode product</div><div class="v">' + s.anodeProd.split(" (")[0] + '</div></div>';
+      byId("mol-explain").innerHTML =
+        '<p><strong>Half-equations:</strong> Cathode (&minus;, reduction): <span class="mono">' + s.cathodeEq + '</span> &nbsp;|&nbsp; Anode (+, oxidation): <span class="mono">' + s.anodeEq + '</span>. <strong>Overall:</strong> <span class="mono">' + s.overall + '</span>.</p>' +
+        '<p><strong>Observations &amp; state symbols:</strong> Cathode yields ' + s.cathodeProd + '; anode yields ' + s.anodeProd + '. ' + s.note + '</p>';
+    }
 
-        '<path d="M 215 110 L 215 206 Q 215 216 227 216 L 633 216 Q 645 216 645 206 L 645 110" fill="#fef3e2" stroke="#5a6573" stroke-width="2.2"/>' +
-        '<rect x="278" y="96" width="24" height="96" rx="3" fill="#374151" stroke="#1b2430" stroke-width="1.4"/>' +
-        '<rect x="558" y="96" width="24" height="96" rx="3" fill="#374151" stroke="#1b2430" stroke-width="1.4"/>' +
-
-        '<ellipse cx="290" cy="204" rx="22" ry="7" fill="' + s.metalCol + '" stroke="#1b2430" stroke-width="1"/>' +
-        '<circle cx="592" cy="116" r="7" fill="' + s.gasCol + '" opacity="0.75"/>' +
-        '<circle cx="604" cy="96" r="5" fill="' + s.gasCol + '" opacity="0.6"/>' +
-        '<circle cx="585" cy="84" r="6" fill="' + s.gasCol + '" opacity="0.5"/>' +
-
-        '<circle cx="384" cy="162" r="21" fill="#eef5fc" stroke="#1f5a96" stroke-width="1.6"/>' +
-        '<text x="384" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">' + s.cation.replace("(l)", "") + '</text>' +
-        '<line x1="360" y1="162" x2="314" y2="162" stroke="#1f5a96" stroke-width="2" marker-end="url(#arr-b)"/>' +
-
-        '<circle cx="476" cy="162" r="21" fill="#fdf3ef" stroke="#a23b1e" stroke-width="1.6"/>' +
-        '<text x="476" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a23b1e">' + s.anion.replace("(l)", "") + '</text>' +
-        '<line x1="500" y1="162" x2="546" y2="162" stroke="#a23b1e" stroke-width="2" marker-end="url(#arr-m)"/>' +
-
-        '<text x="115" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5a96">CATHODE (−)</text>' +
-        '<text x="115" y="158" text-anchor="middle" font-size="12" fill="#1b2430">Reduction</text>' +
-        '<text x="115" y="178" text-anchor="middle" font-size="11.5" fill="#5a6573">Metal forms</text>' +
-
-        '<text x="745" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a23b1e">ANODE (+)</text>' +
-        '<text x="745" y="158" text-anchor="middle" font-size="12" fill="#1b2430">Oxidation</text>' +
-        '<text x="745" y="178" text-anchor="middle" font-size="11.5" fill="#5a6573">Non-metal forms</text>' +
-
-        '<text x="430" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5a6573">HEAT (molten electrolyte · mobile ions carry charge)</text>';
-
-      byId("mol-readout").innerHTML =
-        '<div class="kv"><span class="k">Cathode (&minus;, reduction)</span><span class="v mono">' + s.cathodeEq + '</span></div>' +
-        '<div class="kv"><span class="k">Anode (+, oxidation)</span><span class="v mono">' + s.anodeEq + '</span></div>' +
-        '<div class="kv"><span class="k">Cathode observation</span><span class="v">' + s.cathodeProd + '</span></div>' +
-        '<div class="kv"><span class="k">Anode observation</span><span class="v">' + s.anodeProd + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Overall equation</span><span class="v mono">' + s.overall + '</span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + s.note + '</p>';
+    let molLastTs = 0;
+    function molLoop(ts) {
+      const dt = Math.min(40, ts - (molLastTs || ts));
+      molLastTs = ts;
+      molPhase = (molPhase + dt * 0.00022) % 1;
+      drawMolFrame();
+      requestAnimationFrame(molLoop);
     }
 
     document.querySelectorAll("#mol-btns button").forEach(function (b) {
       b.addEventListener("click", function () { renderSalt(Number(b.dataset.idx)); });
     });
     renderSalt(0);
+    if (!molReduceMotion) requestAnimationFrame(molLoop);
 
     quickCheck(byId("qc-s4"), [
       {
@@ -302,10 +375,10 @@
         e: "The DC supply makes the cathode negative (&minus;), attracting positive cations that undergo reduction (gain electrons)."
       },
       {
-        q: "When 2.00 mol of electrons pass through molten NaCl(l), what amounts of sodium and chlorine gas are produced?",
-        o: ["1.00 mol Na(l) and 1.00 mol Cl<sub>2</sub>(g)", "2.00 mol Na(l) and 1.00 mol Cl<sub>2</sub>(g)", "2.00 mol Na(l) and 2.00 mol Cl<sub>2</sub>(g)", "1.00 mol Na(l) and 0.50 mol Cl<sub>2</sub>(g)"],
+        q: "When 4.00 mol of electrons pass through molten potassium bromide, KBr(l), what amounts of potassium and bromine gas are produced?",
+        o: ["2.00 mol K(l) and 2.00 mol Br<sub>2</sub>(g)", "4.00 mol K(l) and 2.00 mol Br<sub>2</sub>(g)", "4.00 mol K(l) and 4.00 mol Br<sub>2</sub>(g)", "2.00 mol K(l) and 1.00 mol Br<sub>2</sub>(g)"],
         a: 1,
-        e: "From Na<sup>+</sup> + e<sup>&minus;</sup> &rarr; Na, 2.00 mol e<sup>&minus;</sup> yields 2.00 mol Na(l). From 2Cl<sup>&minus;</sup> &rarr; Cl<sub>2</sub> + 2e<sup>&minus;</sup>, 2.00 mol e<sup>&minus;</sup> yields 1.00 mol Cl<sub>2</sub>(g)."
+        e: "From K<sup>+</sup> + e<sup>&minus;</sup> &rarr; K, 4.00 mol e<sup>&minus;</sup> yields 4.00 mol K(l). From 2Br<sup>&minus;</sup> &rarr; Br<sub>2</sub> + 2e<sup>&minus;</sup>, 4.00 mol e<sup>&minus;</sup> yields 2.00 mol Br<sub>2</sub>(g)."
       }
     ], { title: "S4 Quick Check · Electrolytic Cells & Molten Salts" });
   </script>

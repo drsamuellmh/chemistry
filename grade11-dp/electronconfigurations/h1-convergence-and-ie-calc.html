@@ -77,7 +77,31 @@
 
         <p>Every IB convergence-limit calculation follows the same four steps. Keep unrounded values in your calculator until the very end to avoid rounding errors:</p>
 
-        <div class="grid-2" style="margin-top:14px">
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Convert wavelength to metres (if given &lambda;) and find frequency</h4>
+              <p>Multiply nanometres by <span class="mono">10<sup>&minus;9</sup></span>, then apply <span class="mono"><i>f</i> = <i>c</i> / <i>&lambda;</i></span> using <span class="mono"><i>c</i> = 3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup></span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Calculate energy per single atom (J atom<sup>&minus;1</sup>)</h4>
+              <p>Apply <span class="mono">&Delta;<i>E</i> = <i>hf</i></span> with <span class="mono"><i>h</i> = 6.63 &times; 10<sup>&minus;34</sup> J s</span>. This gives the ionisation energy of <strong>one</strong> atom.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Scale to one mole (&times; <i>N</i><sub>A</sub>) and convert J to kJ (&divide; 1000)</h4>
+              <p>Multiply by <span class="mono"><i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup></span> for J mol<sup>&minus;1</sup>, then divide by 1000 for <strong>kJ mol<sup>&minus;1</sup></strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
           <div class="card top-purple">
             <h3>Worked Example 1: Sodium (Given Frequency)</h3>
             <p><strong>Question:</strong> The convergence limit for the sodium atom has a frequency of <span class="mono">1.24 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span>. Calculate the first ionisation energy of sodium in kJ mol<sup>&minus;1</sup>.</p>
@@ -137,6 +161,19 @@
             <li><strong>Premature rounding:</strong> Keep full calculator digits through Steps 1&ndash;3 and round only at the final line.</li>
           </ul>
         </div>
+        <h3 style="margin-top:24px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"<i>E</i> = <i>hf</i> gives the first ionisation energy in kJ mol<sup>&minus;1</sup> directly."</h4>
+            <p><strong>Correction:</strong> <i>E</i> = <i>hf</i> gives energy in <strong>joules for a single photon/atom</strong> (order 10<sup>&minus;18</sup> J). You must multiply by <i>N</i><sub>A</sub> and divide by 1000 to reach kJ mol<sup>&minus;1</sup>.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Myth</span>
+            <h4>"Any series convergence limit (such as the visible <i>n</i> &rarr; 2 limit) gives IE<sub>1</sub> of hydrogen."</h4>
+            <p><strong>Correction:</strong> Ionisation removes the electron from the <strong>ground state (<i>n</i> = 1)</strong> to <i>n</i> = &infin;. Only the UV convergence limit (<i>n</i> = &infin; &rarr; <i>n</i> = 1) gives IE<sub>1</sub>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -178,7 +215,9 @@
 
           <svg id="conv-svg" viewBox="0 0 760 112" style="width:100%;height:auto;display:block;margin-top:14px;border-radius:10px;background:#0d1320" role="img" aria-label="Converging spectral lines approaching the ionisation convergence limit"></svg>
 
-          <div class="stat-strip" id="ie-stats"></div>
+          <div class="stat-row" id="ie-stats"></div>
+          <div class="callout wide hl" id="ie-live-note" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout warn wide" id="ie-trap" aria-live="polite" style="margin-top:12px"></div>
           <div class="step-calc hl-calc" id="ie-steps"></div>
           <p class="muted" style="font-size:13.5px;margin:8px 0 0">Note: Using 3 s.f. Data Booklet constants gives 1313 kJ mol<sup>&minus;1</sup> for hydrogen (Booklet &sect;9 lists 1312 kJ mol<sup>&minus;1</sup> from unrounded constants).</p>
         </div>
@@ -269,10 +308,25 @@
       }
 
       ieStats.innerHTML =
-        '<div class="stat-box hl-box"><span class="sk">Wavelength (&lambda;)</span><span class="sv">' + lamNm.toFixed(2) + ' nm</span></div>' +
-        '<div class="stat-box hl-box"><span class="sk">Frequency (f)</span><span class="sv">' + (freqHz / 1e15).toFixed(2) + ' &times; 10<sup>15</sup> s<sup>&minus;1</sup></span></div>' +
-        '<div class="stat-box hl-box"><span class="sk">Photon Energy (E)</span><span class="sv">' + fmtSci(eAtom, 2) + ' J</span></div>' +
-        '<div class="stat-box hl-box"><span class="sk">First IE<sub>1</sub> (' + region + ')</span><span class="sv">' + ieKj.toFixed(0) + ' kJ mol<sup>&minus;1</sup></span></div>';
+        '<div class="stat hl-stat"><div class="k">Wavelength (&lambda;)</div><div class="v">' + lamNm.toFixed(2) + ' nm</div></div>' +
+        '<div class="stat hl-stat"><div class="k">Frequency (f)</div><div class="v">' + (freqHz / 1e15).toFixed(2) + ' &times; 10<sup>15</sup> s<sup>&minus;1</sup></div></div>' +
+        '<div class="stat hl-stat"><div class="k">Photon Energy (E)</div><div class="v">' + fmtSci(eAtom, 2) + ' J</div></div>' +
+        '<div class="stat hl-stat"><div class="k">First IE<sub>1</sub> (' + region + ')</div><div class="v">' + ieKj.toFixed(0) + ' kJ mol<sup>&minus;1</sup></div></div>';
+
+      const modeTitle = source === "ie"
+        ? "Reverse Mode (IE&#8321; &rarr; Convergence f &amp; &lambda;)"
+        : (source === "freq" ? "Forward Mode (Frequency f &rarr; IE&#8321;)" : "Forward Mode (Wavelength &lambda; &rarr; IE&#8321;)");
+      const modeExplain = source === "ie"
+        ? "Starting from IE<sub>1</sub> = " + ieKj.toFixed(1) + " kJ mol<sup>&minus;1</sup>, dividing by <i>N</i><sub>A</sub> yields one atom's ionisation energy (" + fmtSci(eAtom, 2) + " J). Dividing by Planck's constant <i>h</i> locates the convergence frequency in the <strong>" + region + "</strong> region at &lambda; = " + lamNm.toFixed(2) + " nm."
+        : "At the high-frequency limit of convergence (<i>n</i> = &infin; &rarr; <i>n</i> = 1, " + region + "), each emitted photon carries " + fmtSci(eAtom, 2) + " J. Multiplying by Avogadro's constant <i>N</i><sub>A</sub> and dividing by 1000 gives the molar first ionisation energy: <strong>" + ieKj.toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>.";
+      byId("ie-live-note").innerHTML = '<div class="callout-title">' + modeTitle + '</div><p>' + modeExplain + '</p>';
+
+      /* Live "Without converting" Unit-Trap Mistake Feedback (R2.2 / S1.5 Benchmark) */
+      const noNmConvertKj = ieKj * 1e-9;
+      const noDiv1000 = Math.round(ieKj * 1000);
+      byId("ie-trap").innerHTML =
+        '<div class="callout-title">Without Converting &middot; Common Exam Mistake Check</div>' +
+        '<p>If you plug <strong>' + lamNm.toFixed(2) + ' nm</strong> straight into <i>c</i> / &lambda; without converting nm &rarr; m (&times; 10<sup>&minus;9</sup>), you get <strong>' + fmtSci(noNmConvertKj, 2) + ' kJ mol<sup>&minus;1</sup></strong> (off by a factor of <strong>10<sup>9</sup></strong>!). Stopping at <i>E</i> = <i>hf</i> without &times; <i>N</i><sub>A</sub> leaves <strong>' + fmtSci(eAtom, 2) + ' J atom<sup>&minus;1</sup></strong>, and forgetting &divide; 1000 gives <strong>' + noDiv1000.toLocaleString() + ' J mol<sup>&minus;1</sup></strong> instead of <strong>' + ieKj.toFixed(0) + ' kJ mol<sup>&minus;1</sup></strong>.</p>';
 
       ieSteps.innerHTML =
         '<strong>Live 4-Step Working (using Booklet &sect;2: <i>h</i> = 6.63 &times; 10<sup>&minus;34</sup> J s, <i>c</i> = 3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>, <i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>):</strong>' +
@@ -319,15 +373,15 @@
         e: "First ionisation energy removes 1 mol of electrons from 1 mol of gaseous atoms to form 1 mol of gaseous 1+ ions. State symbols (g) are essential."
       },
       {
-        q: "The convergence limit in the emission spectrum of an element occurs at a frequency of <span class=\"mono\">1.24 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span>. What is its first ionisation energy in kJ mol<sup>&minus;1</sup>? (<i>h</i> = 6.63 &times; 10<sup>&minus;34</sup> J s, <i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>)",
+        q: "The convergence limit in the emission spectrum of potassium occurs at a frequency of <span class=\"mono\">1.05 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span>. What is its first ionisation energy in kJ mol<sup>&minus;1</sup>? (<i>h</i> = 6.63 &times; 10<sup>&minus;34</sup> J s, <i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>)",
         o: [
-          "8.22 &times; 10<sup>&minus;19</sup> kJ mol<sup>&minus;1</sup>",
-          "495 000 kJ mol<sup>&minus;1</sup>",
-          "495 kJ mol<sup>&minus;1</sup>",
-          "1313 kJ mol<sup>&minus;1</sup>"
+          "6.96 &times; 10<sup>&minus;19</sup> kJ mol<sup>&minus;1</sup>",
+          "419 000 kJ mol<sup>&minus;1</sup>",
+          "419 kJ mol<sup>&minus;1</sup>",
+          "1050 kJ mol<sup>&minus;1</sup>"
         ],
         a: 2,
-        e: "<i>E</i> = 6.63 &times; 10<sup>&minus;34</sup> &times; 1.24 &times; 10<sup>15</sup> = 8.221 &times; 10<sup>&minus;19</sup> J atom<sup>&minus;1</sup>. Multiply by 6.02 &times; 10<sup>23</sup> and divide by 1000 &rarr; 495 kJ mol<sup>&minus;1</sup>."
+        e: "<i>E</i> = 6.63 &times; 10<sup>&minus;34</sup> &times; 1.05 &times; 10<sup>15</sup> = 6.962 &times; 10<sup>&minus;19</sup> J atom<sup>&minus;1</sup>. Multiply by 6.02 &times; 10<sup>23</sup> and divide by 1000 &rarr; 419 kJ mol<sup>&minus;1</sup>."
       },
       {
         q: "Why must the wavelength of the convergence limit be taken from the series falling to <strong><i>n</i> = 1</strong> (not <i>n</i> = 2) when calculating the first ionisation energy of hydrogen?",
@@ -341,7 +395,7 @@
         e: "The ground state of hydrogen is <i>n</i> = 1. The convergence limit to <i>n</i> = 2 only gives the energy from <i>n</i> = 2 to <i>n</i> = &infin;, which is one-quarter of IE<sub>1</sub>."
       },
       {
-        q: "A student calculates the convergence frequency of hydrogen as <span class=\"mono\">3.29 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span> and multiplies by <i>h</i> to get <span class=\"mono\">2.18 &times; 10<sup>&minus;18</sup></span>. What are the units of this intermediate number, and what must they do next?",
+        q: "A student calculates the convergence frequency of an unknown element as <span class=\"mono\">2.00 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span> and multiplies by <i>h</i> to get <span class=\"mono\">1.33 &times; 10<sup>&minus;18</sup></span>. What are the units of this intermediate number, and what must they do next?",
         o: [
           "kJ mol<sup>&minus;1</sup>; nothing else needed",
           "J atom<sup>&minus;1</sup>; multiply by <i>N</i><sub>A</sub> (6.02 &times; 10<sup>23</sup>) and divide by 1000 to obtain kJ mol<sup>&minus;1</sup>",
@@ -349,7 +403,7 @@
           "kJ atom<sup>&minus;1</sup>; divide by <i>N</i><sub>A</sub>"
         ],
         a: 1,
-        e: "<i>E</i> = <i>hf</i> gives energy in joules for one single photon (one atom). Scaling to one mole requires &times; <i>N</i><sub>A</sub>, and converting J to kJ requires &divide; 1000."
+        e: "<i>E</i> = <i>hf</i> gives energy in joules for one single photon (one atom). Scaling to one mole requires &times; <i>N</i><sub>A</sub>, and converting J to kJ requires &divide; 1000 (giving 798 kJ mol<sup>&minus;1</sup>)."
       },
       {
         q: "The first ionisation energy of helium is 2372 kJ mol<sup>&minus;1</sup>. Which expression gives the wavelength (in metres) at helium's convergence limit?",

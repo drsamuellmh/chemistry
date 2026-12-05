@@ -81,6 +81,13 @@
         <p class="sec-label sl">Step 2 of 4 &middot; Worked Examples &amp; Limiting Reactant</p>
         <h2>Reacting Gas Volumes, State-Symbol Traps &amp; "Lowest Is Limiting"</h2>
 
+        <div class="steps" style="margin-bottom:18px">
+          <div class="step"><div class="sn">1</div><div><h4>Check state symbols and exclude liquids &amp; solids</h4><p>Only species marked <span class="mono">(g)</span> contribute to gas volume. Liquid water <span class="mono">H<sub>2</sub>O(l)</span> has negligible volume compared to gases and must be excluded.</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Run "lowest is limiting" (divide volume by coefficient)</h4><p>Divide each reactant gas's starting volume by its balanced stoichiometric coefficient. The smaller quotient identifies the limiting reactant.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Scale reacted and product gas volumes from the limiting gas</h4><p>Multiply the limiting quotient by each gaseous coefficient to find the volume of excess reactant consumed and product gas formed.</p></div></div>
+          <div class="step"><div class="sn">4</div><div><h4>Sum product gas + leftover excess gas for total final volume</h4><p>Total remaining gas = volume of gaseous products formed + (initial excess gas &minus; excess gas consumed).</p></div></div>
+        </div>
+
         <div class="card">
           <h3>Example 1: Direct Stoichiometric Gas Ratios (Propane Combustion)</h3>
           <p>Consider the complete combustion of 50 cm<sup>3</sup> of propane at constant temperature and pressure (with water condensed to liquid):</p>
@@ -134,6 +141,12 @@
         <h2>Interactive Reacting Gas Volume &amp; "Lowest Is Limiting" Bench</h2>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Gas Lab &middot; S1.4.6 Avogadro's Law</span>
+              <h3>Compare before-and-after gas volumes and test "lowest is limiting" live</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a gas reaction and drag the starting volume sliders.</strong> Watch the "lowest is limiting" test run automatically, compare initial vs final gas volumes on the SVG bar chart, and see the STP mole equivalents (using <i>V</i><sub>m</sub> = 22.7 dm<sup>3</sup> mol<sup>&minus;1</sup>).</div>
 
           <div class="controls">
@@ -157,11 +170,27 @@
             </div>
           </div>
 
-          <div class="grid-2" style="margin-top:16px;align-items:start">
-            <div class="card">
-              <svg id="gas-svg" viewBox="0 0 460 245" style="width:100%;display:block" role="img" aria-label="Before and after reacting gas volumes bar chart"></svg>
-            </div>
-            <div class="callout" id="gas-out" aria-live="polite"></div>
+          <div class="canvas-stage">
+            <canvas id="gas-canvas" width="540" height="190" aria-label="Animated gas syringe showing final gas molecules pushing the plunger and condensed liquid water droplets at the bottom"></canvas>
+            <span class="canvas-cap" id="gas-canvas-cap">Live gas syringe: plunger position scales with final gas volume; condensed H<sub>2</sub>O(l) droplets sit at the base and do not push the plunger.</span>
+          </div>
+
+          <svg id="gas-svg" viewBox="0 0 460 245" style="width:100%;max-width:600px;display:block;margin:14px auto 0" role="img" aria-label="Before and after reacting gas volumes bar chart"></svg>
+          <div class="stat-row" id="gas-stats" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="gas-out" aria-live="polite"></div>
+          <div class="callout warn wide" id="gas-trap" aria-live="polite" style="margin-top:10px"></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"Include H<sub>2</sub>O(l) when summing total final gas volume."</h3>
+            <p><strong>Trap!</strong> Liquid water occupies roughly 1000&times; less volume than the same moles of gas. Unless a question specifies steam <span class="mono">H<sub>2</sub>O(g)</span> above 100 &deg;C, exclude H<sub>2</sub>O(l) from the total gas volume.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"At IB STP, 1 mol of an ideal gas occupies 22.4 dm<sup>3</sup> or 24.0 dm<sup>3</sup>."</h3>
+            <p><strong>Outdated!</strong> The 2025 IB Chemistry Data Booklet (&sect;2) defines STP as 273 K (0 &deg;C) and <strong>100 kPa</strong>, giving <strong>22.7 dm<sup>3</sup> mol<sup>&minus;1</sup></strong>. Only use 24.0 dm<sup>3</sup> if a question explicitly states RTP (298 K).</p>
           </div>
         </div>
       </div>
@@ -189,17 +218,82 @@
     mountChrome("s5-avogadros-law-and-gas-volumes.html");
 
     const GAS_RXNS = {
-      nh3:  { r1: "NH<sub>3</sub>", r1Plain: "NH\u2083", c1: 4, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 5, p1: "NO", p1Plain: "NO", cp: 4, liq: "6H\u2082O(l) excluded (liquid)", def1: 70, def2: 50 },
-      c3h8: { r1: "C<sub>3</sub>H<sub>8</sub>", r1Plain: "C\u2083H\u2088", c1: 1, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 5, p1: "CO<sub>2</sub>", p1Plain: "CO\u2082", cp: 3, liq: "4H\u2082O(l) excluded (liquid)", def1: 50, def2: 250 },
-      co:   { r1: "CO", r1Plain: "CO", c1: 2, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 1, p1: "CO<sub>2</sub>", p1Plain: "CO\u2082", cp: 2, liq: "All species are gases", def1: 60, def2: 40 },
-      haber:{ r1: "N<sub>2</sub>", r1Plain: "N\u2082", c1: 1, r2: "H<sub>2</sub>", r2Plain: "H\u2082", c2: 3, p1: "NH<sub>3</sub>", p1Plain: "NH\u2083", cp: 2, liq: "All species are gases", def1: 40, def2: 90 },
-      ch4:  { r1: "CH<sub>4</sub>", r1Plain: "CH\u2084", c1: 1, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 2, p1: "CO<sub>2</sub>", p1Plain: "CO\u2082", cp: 1, liq: "2H\u2082O(l) excluded (liquid)", def1: 50, def2: 120 }
+      nh3:  { r1: "NH<sub>3</sub>", r1Plain: "NH\u2083", c1: 4, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 5, p1: "NO", p1Plain: "NO", cp: 4, liqCoef: 6, liq: "6H\u2082O(l) excluded (liquid)", def1: 70, def2: 50 },
+      c3h8: { r1: "C<sub>3</sub>H<sub>8</sub>", r1Plain: "C\u2083H\u2088", c1: 1, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 5, p1: "CO<sub>2</sub>", p1Plain: "CO\u2082", cp: 3, liqCoef: 4, liq: "4H\u2082O(l) excluded (liquid)", def1: 50, def2: 250 },
+      co:   { r1: "CO", r1Plain: "CO", c1: 2, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 1, p1: "CO<sub>2</sub>", p1Plain: "CO\u2082", cp: 2, liqCoef: 0, liq: "All species are gases", def1: 60, def2: 40 },
+      haber:{ r1: "N<sub>2</sub>", r1Plain: "N\u2082", c1: 1, r2: "H<sub>2</sub>", r2Plain: "H\u2082", c2: 3, p1: "NH<sub>3</sub>", p1Plain: "NH\u2083", cp: 2, liqCoef: 0, liq: "All species are gases", def1: 40, def2: 90 },
+      ch4:  { r1: "CH<sub>4</sub>", r1Plain: "CH\u2084", c1: 1, r2: "O<sub>2</sub>", r2Plain: "O\u2082", c2: 2, p1: "CO<sub>2</sub>", p1Plain: "CO\u2082", cp: 1, liqCoef: 2, liq: "2H\u2082O(l) excluded (liquid)", def1: 50, def2: 120 }
     };
 
     const gasRxn = byId("gas-rxn");
     const gasV1 = byId("gas-v1"), gasV2 = byId("gas-v2");
     const gasV1Lbl = byId("gas-v1-lbl"), gasV2Lbl = byId("gas-v2-lbl");
-    const gasSvg = byId("gas-svg"), gasOut = byId("gas-out");
+    const gasSvg = byId("gas-svg"), gasStats = byId("gas-stats"), gasOut = byId("gas-out"), gasTrap = byId("gas-trap");
+    const gasCanvas = byId("gas-canvas");
+    const reduceMotionS5 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let gasMols = [], gasPlungerX = 300, gasHasLiq = true;
+
+    function seedGasSyringe(left1, left2, prod, maxV, hasLiq) {
+      gasPlungerX = 90 + Math.min(1, (left1 + left2 + prod) / Math.max(maxV, 50)) * 370;
+      gasHasLiq = hasLiq;
+      gasMols = [];
+      function addMols(vol, col) {
+        const count = Math.round((vol / Math.max(maxV, 50)) * 28);
+        for (let i = 0; i < count; i++) {
+          gasMols.push({
+            x: 34 + Math.random() * Math.max(20, gasPlungerX - 52),
+            y: 42 + Math.random() * 102,
+            vx: (Math.random() - 0.5) * 2.0,
+            vy: (Math.random() - 0.5) * 2.0,
+            col: col
+          });
+        }
+      }
+      addMols(left1, "#1f5a96");
+      addMols(left2, "#643899");
+      addMols(prod, "#266939");
+    }
+
+    function renderGasFrame() {
+      if (!gasCanvas) return;
+      const ctx = gasCanvas.getContext("2d");
+      ctx.clearRect(0, 0, gasCanvas.width, gasCanvas.height);
+      // Syringe barrel
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#1f3a5f";
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(20, 26, 460, 134);
+      ctx.strokeRect(20, 26, 460, 134);
+      // Condensed liquid H2O(l) pool at bottom if present
+      if (gasHasLiq) {
+        ctx.fillStyle = "#cfe4fa";
+        ctx.fillRect(22, 146, Math.max(20, gasPlungerX - 24), 12);
+        ctx.fillStyle = "#1f5a96";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText("H₂O(l) condensed (negligible volume)", 30, 174);
+      } else {
+        ctx.fillStyle = "#5a6573";
+        ctx.font = "10.5px sans-serif";
+        ctx.fillText("All products are gaseous (no liquid condensed)", 30, 174);
+      }
+      // Plunger & rod
+      ctx.fillStyle = "#374252";
+      ctx.fillRect(gasPlungerX, 27, 14, 132);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(gasPlungerX + 14, 86, 515 - gasPlungerX, 14);
+      // Moving gas molecules inside chamber
+      gasMols.forEach(function (m) {
+        if (!reduceMotionS5) {
+          m.x += m.vx; m.y += m.vy;
+          if (m.x < 30 || m.x > gasPlungerX - 10) m.vx *= -1;
+          if (m.y < 36 || m.y > (gasHasLiq ? 138 : 150)) m.vy *= -1;
+          if (m.x > gasPlungerX - 10) m.x = gasPlungerX - 12;
+        }
+        ctx.fillStyle = m.col;
+        ctx.beginPath(); ctx.arc(m.x, m.y, 5, 0, 6.283); ctx.fill();
+      });
+      if (!reduceMotionS5) requestAnimationFrame(renderGasFrame);
+    }
 
     function updateGasBench() {
       const rx = GAS_RXNS[gasRxn.value];
@@ -223,6 +317,8 @@
       const molFinalSTP = (finalTot / 1000) / V_MOLAR_STP;
 
       const maxV = Math.max(initTot, finalTot, 50);
+      seedGasSyringe(left1, left2, prod, maxV, rx.liqCoef > 0);
+      if (reduceMotionS5) renderGasFrame();
       function bw(val) { return Math.max(0, (val / maxV) * 320); }
 
       const w1 = bw(v1), w2 = bw(v2);
@@ -246,19 +342,26 @@
         '<text x="34" y="210" font-size="12" fill="#374252">' + rx.p1Plain + ' (' + prod.toFixed(1) + ' cm&#179; formed)</text>' +
         '<text x="236" y="210" font-size="11.5" fill="#5a6573">' + rx.liq + '</text>';
 
+      const limShort = Math.abs(q1 - q2) < 1e-9 ? "Stoichiometric" : (q1 < q2 ? rx.r1 : rx.r2);
+      gasStats.innerHTML =
+        '<div class="stat"><div class="k">Limiting Gas</div><div class="v" style="color:var(--brick)">' + limShort + '</div></div>' +
+        '<div class="stat"><div class="k">Product (' + rx.p1 + ')</div><div class="v" style="color:var(--green)">' + prod.toFixed(1) + ' cm<sup>3</sup></div></div>' +
+        '<div class="stat"><div class="k">Total Final Gas</div><div class="v">' + finalTot.toFixed(1) + ' cm<sup>3</sup></div></div>' +
+        '<div class="stat"><div class="k">Final Moles (STP)</div><div class="v">' + fmtSciHTML(molFinalSTP, 3) + ' mol</div></div>';
+
       gasOut.innerHTML =
-        '<h3>"Lowest Is Limiting" Test</h3>' +
-        '<p style="margin-top:4px;font-size:15.5px">' +
-          rx.r1 + ': <span class="mono">' + v1 + ' / ' + rx.c1 + ' = ' + q1.toFixed(1) + '</span> &nbsp;|&nbsp; ' +
-          rx.r2 + ': <span class="mono">' + v2 + ' / ' + rx.c2 + ' = ' + q2.toFixed(1) + '</span><br>' +
-          '<strong>Result:</strong> ' + lim +
-        '</p>' +
-        '<ul style="margin:8px 0 0;padding-left:18px;font-size:15.5px">' +
-          '<li>Product gas ' + rx.p1 + ' formed: <strong>' + prod.toFixed(1) + ' cm<sup>3</sup></strong></li>' +
-          '<li>Unreacted excess gas: <strong>' + (left1 + left2).toFixed(1) + ' cm<sup>3</sup></strong> (' + (left1 > 0.05 ? rx.r1 : (left2 > 0.05 ? rx.r2 : 'none')) + ')</li>' +
-          '<li><strong>Total remaining gas volume:</strong> <span class="formula-pill">' + finalTot.toFixed(1) + ' cm<sup>3</sup></span></li>' +
-          '<li>At STP (22.7 dm<sup>3</sup> mol<sup>&minus;1</sup>), total final gas = <span class="mono">' + fmtSciHTML(molFinalSTP, 3) + ' mol</span></li>' +
-        '</ul>';
+        '<h3>"Lowest Is Limiting" Causal Breakdown</h3>' +
+        '<p style="margin-top:4px">' +
+          'Divide each volume by its coefficient: ' + rx.r1 + ' = <span class="mono">' + v1 + ' / ' + rx.c1 + ' = ' + q1.toFixed(1) + '</span>; ' +
+          rx.r2 + ' = <span class="mono">' + v2 + ' / ' + rx.c2 + ' = ' + q2.toFixed(1) + '</span> &rarr; <strong>' + lim + '</strong>. ' +
+          'The reaction consumes <strong>' + used1.toFixed(1) + ' cm<sup>3</sup></strong> of ' + rx.r1 + ' and <strong>' + used2.toFixed(1) + ' cm<sup>3</sup></strong> of ' + rx.r2 + ', producing <strong>' + prod.toFixed(1) + ' cm<sup>3</sup></strong> of ' + rx.p1 + ' and leaving <strong>' + (left1 + left2).toFixed(1) + ' cm<sup>3</sup></strong> of unreacted excess gas (' + (left1 > 0.05 ? rx.r1 : (left2 > 0.05 ? rx.r2 : 'none')) + '). ' +
+          'Total remaining gas = <strong>' + finalTot.toFixed(1) + ' cm<sup>3</sup></strong> (' + rx.liq + '), which equals <span class="mono">' + fmtSciHTML(molFinalSTP, 3) + ' mol</span> at STP (22.7 dm<sup>3</sup> mol<sup>&minus;1</sup>).' +
+        '</p>';
+      const wrongSTPMol = finalTot / V_MOLAR_STP;
+      const liqVolMistake = extent * rx.liqCoef;
+      gasTrap.innerHTML =
+        '<strong>Without Converting cm<sup>3</sup> &rarr; dm<sup>3</sup> (STP Trap):</strong> Dividing ' + finalTot.toFixed(1) + ' cm<sup>3</sup> directly by 22.7 dm<sup>3</sup> mol<sup>&minus;1</sup> gives <span class="mono">' + fmtSciHTML(wrongSTPMol, 3) + ' mol</span> &ndash; <strong>1000&times; too large!</strong>' +
+        (rx.liqCoef > 0 ? '<br><strong>State-Symbol Trap:</strong> Mistakenly counting liquid H<sub>2</sub>O(l) as a gas adds an extra ' + liqVolMistake.toFixed(1) + ' cm<sup>3</sup>, giving a wrong total of <strong>' + (finalTot + liqVolMistake).toFixed(1) + ' cm<sup>3</sup></strong> instead of ' + finalTot.toFixed(1) + ' cm<sup>3</sup>.' : '');
     }
 
     gasRxn.addEventListener("change", function () {
@@ -270,6 +373,7 @@
     gasV1.addEventListener("input", updateGasBench);
     gasV2.addEventListener("input", updateGasBench);
     updateGasBench();
+    if (!reduceMotionS5) requestAnimationFrame(renderGasFrame);
 
     /* --- Quick Check S5 (8 Qs, keys balanced: 0,2,3,1,2,0,1,3) --- */
     quickCheck(byId("qc-s5"), [

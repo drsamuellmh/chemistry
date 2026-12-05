@@ -101,10 +101,12 @@
           </div>
 
           <div class="scroll-x" style="margin-top:16px">
-            <svg id="pl-svg" viewBox="0 0 860 235" style="width:100%;min-width:640px;display:block" role="img" aria-label="Electroplating cell diagram showing active anode dissolving and cathode spoon being coated"></svg>
+            <canvas id="pl-canvas" width="860" height="235" style="width:100%;max-width:860px;min-width:640px;height:auto;display:block;border-radius:12px" role="img" aria-label="Animated electroplating cell showing active anode dissolving and cathode spoon being coated"></canvas>
           </div>
 
-          <div class="readout" id="pl-readout" aria-live="polite"></div>
+          <div class="stat-row" id="pl-stats" aria-live="polite"></div>
+          <div class="callout wide hl" id="pl-explain" aria-live="polite"></div>
+          <div class="callout warn wide" id="pl-trap" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -113,6 +115,12 @@
       <div class="wrap">
         <p class="sec-label hl">Step 3 of 4 · Electrode Equations &amp; Deposit Quality (R3.2.16)</p>
         <h2>Writing Electroplating Equations &amp; Controlling Thickness</h2>
+
+        <div class="steps" style="margin-bottom:20px">
+          <div class="step hl-step"><div class="sn">1</div><div><h4>Wire the Object as Cathode (&minus;) &amp; Plating Metal as Active Anode (+)</h4><p>Electrons enter the object at the negative cathode so cations reduce onto its surface; the pure plating-metal anode oxidises at the same rate.</p></div></div>
+          <div class="step hl-step"><div class="sn">2</div><div><h4>Choose an Electrolyte Containing the Plating Metal Ion</h4><p>Match the solution to the anode metal (<span class="mono">CuSO<sub>4</sub>(aq)</span> for Cu, <span class="mono">NiSO<sub>4</sub>(aq)</span> for Ni, or <span class="mono">Na[Ag(CN)<sub>2</sub>](aq)</span> for smooth industrial Ag plating) so <span class="mono">[M<sup>n+</sup>]</span> stays constant.</p></div></div>
+          <div class="step hl-step"><div class="sn">3</div><div><h4>Control Coat Smoothness &amp; Thickness</h4><p>Keep current low and steady for a smooth, adherent finish; increase total time or charge (<span class="mono"><i>Q = It</i></span>) to build a thicker layer.</p></div></div>
+        </div>
 
         <div class="grid-2">
           <div class="card top-purple">
@@ -218,6 +226,82 @@
     ];
 
     let plIdx = 0;
+    const plCv = byId("pl-canvas");
+    const plCtx = plCv.getContext("2d");
+    const plReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let plPhase = 0;
+    let plState = { I: 0.5, Q: 600, coatStroke: 2.0, anodeWNum: 26 };
+    (function initPlCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      plCv.width = 860 * dpr;
+      plCv.height = 235 * dpr;
+      plCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    })();
+
+    function drawPlatingFrame() {
+      const m = METALS_PL[plIdx];
+      const ctx = plCtx;
+      ctx.clearRect(0, 0, 860, 235);
+
+      ctx.fillStyle = "#fbfcfe"; ctx.strokeStyle = "#d5dae1"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(14, 10, 832, 215, 12); ctx.fill(); ctx.stroke();
+
+      /* External DC circuit */
+      ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(295, 100); ctx.lineTo(295, 44); ctx.lineTo(565, 44); ctx.lineTo(565, 100); ctx.stroke();
+
+      /* Animated electrons: active anode (295) -> DC supply -> cathode spoon (565) */
+      for (let i = 0; i < 6; i++) {
+        const u = (i / 6 + plPhase) % 1;
+        let px, py;
+        if (u < 0.16) { px = 295; py = 96 - (u / 0.16) * 52; }
+        else if (u < 0.84) { px = 295 + ((u - 0.16) / 0.68) * 270; py = 44; }
+        else { px = 565; py = 44 + ((u - 0.84) / 0.16) * 52; }
+        if (px > 366 && px < 494 && Math.abs(py - 44) < 4) continue;
+        ctx.fillStyle = "#643899"; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "700 8px monospace"; ctx.textAlign = "center"; ctx.fillText("e-", px, py + 2.8);
+      }
+
+      ctx.fillStyle = "#f4effb"; ctx.strokeStyle = "#643899"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(372, 26, 116, 36, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#643899"; ctx.font = "700 12.5px -apple-system, 'Segoe UI', Calibri, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("+  DC Supply  −", 430, 49);
+
+      /* Electrolyte bath */
+      ctx.fillStyle = m.solCol; ctx.strokeStyle = "#5a6573"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(225, 104, 410, 104, 10); ctx.fill(); ctx.stroke();
+
+      /* Active anode shrinking with Q */
+      ctx.fillStyle = m.col; ctx.strokeStyle = "#1b2430"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(295 - plState.anodeWNum / 2, 94, plState.anodeWNum, 92, 3); ctx.fill(); ctx.stroke();
+
+      /* Cathode spoon with growing plated layer */
+      ctx.strokeStyle = "#4b5563"; ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(565, 94); ctx.lineTo(565, 146); ctx.stroke();
+      ctx.fillStyle = "#6b7280"; ctx.strokeStyle = m.col; ctx.lineWidth = plState.coatStroke;
+      ctx.beginPath(); ctx.ellipse(565, 166, 16, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      /* Migrating metal cations from anode -> cathode spoon */
+      for (let k = 0; k < 3; k++) {
+        const uk = (k / 3 + plPhase) % 1;
+        const ix = 322 + uk * 212;
+        const iy = 148 + (k - 1) * 18;
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#643899"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(ix, iy, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#643899"; ctx.font = "700 11px -apple-system, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(m.ion, ix, iy + 3.8);
+      }
+
+      /* Side labels */
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#a23b1e"; ctx.font = "700 12.5px -apple-system, sans-serif"; ctx.fillText("ACTIVE ANODE (+)", 118, 130);
+      ctx.fillStyle = "#1b2430"; ctx.font = "400 12px -apple-system, sans-serif"; ctx.fillText("Pure " + m.sym + "(s) strip", 118, 150);
+      ctx.fillStyle = "#5a6573"; ctx.font = "400 11.5px -apple-system, sans-serif"; ctx.fillText("Oxidises & shrinks", 118, 170);
+
+      ctx.fillStyle = "#1f5a96"; ctx.font = "700 12.5px -apple-system, sans-serif"; ctx.fillText("CATHODE (−)", 742, 130);
+      ctx.fillStyle = "#1b2430"; ctx.font = "400 12px -apple-system, sans-serif"; ctx.fillText("Spoon to be plated", 742, 150);
+      ctx.fillStyle = "#5a6573"; ctx.font = "400 11.5px -apple-system, sans-serif"; ctx.fillText("Coated with " + m.sym + "(s)", 742, 170);
+    }
 
     function renderPlating() {
       const m = METALS_PL[plIdx];
@@ -241,45 +325,37 @@
       const nE = Q / FARADAY;
       const nM = nE / m.z;
       const massG = nM * m.mr;
-      const coatStroke = Math.min(7, 1.5 + (Q / 7200) * 5.5).toFixed(1);
-      const anodeWNum = Math.max(12, 28 - (Q / 7200) * 14);
-      const anodeW = anodeWNum.toFixed(1);
+      plState = {
+        I: I, Q: Q,
+        coatStroke: Math.min(7, 1.5 + (Q / 7200) * 5.5),
+        anodeWNum: Math.max(12, 28 - (Q / 7200) * 14)
+      };
+      drawPlatingFrame();
 
-      byId("pl-svg").innerHTML =
-        '<defs><marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#643899"/></marker></defs>' +
-        '<rect x="14" y="10" width="832" height="215" rx="12" fill="#fbfcfe" stroke="#d5dae1" stroke-width="1.5"/>' +
-        '<polyline points="295,100 295,44 565,44 565,100" fill="none" stroke="#1b2430" stroke-width="2.2"/>' +
-        '<rect x="372" y="26" width="116" height="36" rx="8" fill="#f4effb" stroke="#643899" stroke-width="2"/>' +
-        '<text x="430" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="#643899">+  DC Supply  −</text>' +
-        '<line x1="312" y1="44" x2="362" y2="44" stroke="#643899" stroke-width="2.2" marker-end="url(#arr-p)"/>' +
-        '<line x1="498" y1="44" x2="548" y2="44" stroke="#643899" stroke-width="2.2" marker-end="url(#arr-p)"/>' +
-        '<text x="336" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">e⁻</text>' +
-        '<text x="524" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">e⁻</text>' +
+      byId("pl-stats").innerHTML =
+        '<div class="stat"><div class="k">Electrolyte</div><div class="v">' + m.electrolyte.split(" or ")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Charge (<i>Q = It</i>)</div><div class="v">' + Q.toFixed(0) + ' C</div></div>' +
+        '<div class="stat"><div class="k">Illustrative mass</div><div class="v">' + massG.toFixed(3) + ' g ' + m.sym + '</div></div>' +
+        '<div class="stat"><div class="k">[' + m.ion + '] in solution</div><div class="v">Constant</div></div>';
+      byId("pl-explain").innerHTML =
+        '<p><strong>Half-equations:</strong> Active anode (+, oxidation): <span class="mono">' + m.anEq + '</span> &nbsp;|&nbsp; Cathode spoon (&minus;, reduction): <span class="mono">' + m.caEq + '</span>.</p>' +
+        '<p><strong>How this setup works:</strong> Every mole of ' + m.sym + ' reduced onto the cathode spoon is replaced by one mole oxidised from the active ' + m.sym + ' anode, keeping [' + m.ion + '] constant in ' + m.electrolyte + '. Typical use: ' + m.use + '</p>';
 
-        '<path d="M 225 104 L 225 198 Q 225 208 237 208 L 623 208 Q 635 208 635 198 L 635 104" fill="' + m.solCol + '" stroke="#5a6573" stroke-width="2.2"/>' +
-        '<rect x="' + (295 - anodeWNum / 2).toFixed(1) + '" y="94" width="' + anodeW + '" height="92" rx="3" fill="' + m.col + '" stroke="#1b2430" stroke-width="1.4"/>' +
+      const wrongMinMass = (I * tMin / FARADAY / m.z) * m.mr;
+      let plTrapHtml = '<strong>Unit Trap (without converting min &rarr; s):</strong> Multiplying <span class="mono">' + I.toFixed(1) + ' A &times; ' + tMin.toFixed(0) + ' min</span> without <span class="mono">&times; 60</span> gives only <span class="mono">' + (I * tMin).toFixed(1) + ' C</span> and <span class="mono">' + wrongMinMass.toFixed(4) + ' g</span> (60&times; too small).';
+      if (m.z > 1) {
+        plTrapHtml += '<br><strong>Electron-Ratio Trap:</strong> Because ' + m.ion + ' requires <strong>' + m.z + ' mol e<sup>&minus;</sup></strong> per mole of ' + m.sym + ', forgetting to divide <i>n</i>(e<sup>&minus;</sup>) by ' + m.z + ' doubles the predicted mass to <span class="mono">' + (massG * m.z).toFixed(3) + ' g</span>.';
+      }
+      byId("pl-trap").innerHTML = plTrapHtml;
+    }
 
-        '<line x1="565" y1="94" x2="565" y2="146" stroke="#4b5563" stroke-width="5" stroke-linecap="round"/>' +
-        '<ellipse cx="565" cy="166" rx="16" ry="24" fill="#6b7280" stroke="' + m.col + '" stroke-width="' + coatStroke + '"/>' +
-
-        '<circle cx="430" cy="154" r="20" fill="#ffffff" stroke="#643899" stroke-width="1.6"/>' +
-        '<text x="430" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">' + m.ion + '</text>' +
-        '<line x1="454" y1="154" x2="532" y2="154" stroke="#643899" stroke-width="2" marker-end="url(#arr-p)"/>' +
-
-        '<text x="118" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a23b1e">ACTIVE ANODE (+)</text>' +
-        '<text x="118" y="150" text-anchor="middle" font-size="12" fill="#1b2430">Pure ' + m.sym + '(s) strip</text>' +
-        '<text x="118" y="170" text-anchor="middle" font-size="11.5" fill="#5a6573">Oxidises &amp; shrinks</text>' +
-
-        '<text x="742" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5a96">CATHODE (−)</text>' +
-        '<text x="742" y="150" text-anchor="middle" font-size="12" fill="#1b2430">Spoon to be plated</text>' +
-        '<text x="742" y="170" text-anchor="middle" font-size="11.5" fill="#5a6573">Coated with ' + m.sym + '(s)</text>';
-
-      byId("pl-readout").innerHTML =
-        '<div class="kv"><span class="k">Anode (+, oxidation)</span><span class="v mono">' + m.anEq + '</span></div>' +
-        '<div class="kv"><span class="k">Cathode (&minus;, reduction)</span><span class="v mono">' + m.caEq + '</span></div>' +
-        '<div class="kv"><span class="k">Electrolyte (constant [' + m.ion + '])</span><span class="v">' + m.electrolyte + '</span></div>' +
-        '<div class="kv"><span class="k">Illustrative mass plated (<i>Q = It</i>)</span><span class="v mono">' + Q.toFixed(0) + ' C &rarr; <strong>' + massG.toFixed(3) + ' g ' + m.sym + '</strong></span></div>' +
-        '<p class="muted" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">Typical use: ' + m.use + '</p>';
+    let plLastTs = 0;
+    function plLoop(ts) {
+      const dt = Math.min(40, ts - (plLastTs || ts));
+      plLastTs = ts;
+      plPhase = (plPhase + dt * (0.00010 + plState.I * 0.00014)) % 1;
+      drawPlatingFrame();
+      requestAnimationFrame(plLoop);
     }
 
     document.querySelectorAll("#pl-btns button").forEach(function (b) {
@@ -288,6 +364,7 @@
     byId("pl-curr").addEventListener("input", renderPlating);
     byId("pl-time").addEventListener("input", renderPlating);
     renderPlating();
+    if (!plReduceMotion) requestAnimationFrame(plLoop);
 
     quickCheck(byId("qc-h4"), [
       {

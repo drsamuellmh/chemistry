@@ -74,6 +74,13 @@
         <p class="sec-label sl">Step 2 of 4 &middot; Worked Examples &amp; Non-Integer Multipliers</p>
         <h2>Finding Empirical &amp; Molecular Formulae Step by Step</h2>
 
+        <div class="steps" style="margin-bottom:18px">
+          <div class="step"><div class="sn">1</div><div><h4>Convert mass (or % in 100 g) to moles</h4><p>Divide each element's mass or percentage by its 2 d.p. IB Data Booklet <i>A</i><sub>r</sub> (<span class="mono"><i>n</i> = <i>m</i> / <i>A</i><sub>r</sub></span>).</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Divide every mole value by the smallest</h4><p>This anchors the least abundant element to 1.00 and reveals the relative molar ratio of every other element.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Clear genuine fractions (never round .50 or .33)</h4><p>Only round directly if within &plusmn;0.05 of a whole number; otherwise multiply ALL ratios by 2 (.50), 3 (.33/.67), 4 (.25/.75), or 5 (.20/.40/.60/.80) to get the empirical formula.</p></div></div>
+          <div class="step"><div class="sn">4</div><div><h4>Scale to molecular formula using <i>k</i> = <i>M</i><sub>r</sub> / <i>M</i><sub>emp</sub></h4><p>For covalent molecules, divide the given molar mass by the empirical formula mass and multiply every empirical subscript by the integer <i>k</i>.</p></div></div>
+        </div>
+
         <div class="grid-2">
           <div class="card">
             <h3>Example 1: Empirical Formula from Masses</h3>
@@ -165,7 +172,13 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive Empirical &amp; Molecular Formula Solver:</strong> Load any preset below (including the Fe<sub>2</sub>O<sub>3</sub> <span class="mono">.50</span> multiplier trap and C<sub>4</sub>H<sub>10</sub>S molecular formula), or edit the masses/% and <i>M</i><sub>r</sub> yourself to see the full 4-step table and reverse % composition.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Solver &middot; S1.4.4 Empirical &amp; Molecular Formulae</span>
+              <h3>Deduce empirical and molecular formulae from mass, percentage, or lab data</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Load any preset below (including the Fe<sub>2</sub>O<sub>3</sub> <span class="mono">.50</span> multiplier trap and C<sub>4</sub>H<sub>10</sub>S molecular formula), or edit the masses/% and <i>M</i><sub>r</sub> yourself to see the full 4-step table and reverse % composition.</div>
 
           <div class="btn-row" id="ef-presets">
             <button class="btn active" type="button" data-ef="ho" aria-pressed="true">10 g H, 80 g O</button>
@@ -209,7 +222,23 @@
             </div>
           </div>
 
-          <div id="ef-out" style="margin-top:16px" aria-live="polite"></div>
+          <div class="stat-row" id="ef-stats" aria-live="polite" style="margin-top:14px"></div>
+          <div id="ef-out" style="margin-top:14px" aria-live="polite"></div>
+          <div class="callout wide" id="ef-note" aria-live="polite"></div>
+          <div class="callout warn wide" id="ef-trap" aria-live="polite" style="margin-top:10px;display:none"></div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"Round 1.50 up to 2 when finding an empirical formula."</h3>
+            <p><strong>Wrong!</strong> A ratio of 1.00 : 1.50 is an exact 2 : 3 ratio (like Fe<sub>2</sub>O<sub>3</sub>), not experimental noise. Always multiply all elements in the ratio by 2, 3, 4, or 5 to clear genuine fractions.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Myth-Buster</span>
+            <h3>"Ionic compounds like NaCl or MgO have a molecular formula."</h3>
+            <p><strong>Wrong!</strong> Ionic solids are giant 3D lattices with no discrete molecules, so their formula is <strong>always</strong> an empirical formula showing the simplest whole-number ratio of ions.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -247,7 +276,7 @@
     const el1 = byId("ef-el1"), m1 = byId("ef-m1");
     const el2 = byId("ef-el2"), m2 = byId("ef-m2");
     const el3 = byId("ef-el3"), m3 = byId("ef-m3");
-    const efMr = byId("ef-mr"), efOut = byId("ef-out");
+    const efMr = byId("ef-mr"), efStats = byId("ef-stats"), efOut = byId("ef-out"), efNote = byId("ef-note"), efTrap = byId("ef-trap");
     let currentNote = EF_PRESETS.ho.note;
 
     function findMultiplier(ratios) {
@@ -272,18 +301,24 @@
         { sym: el3.value, mass: parseFloat(m3.value) }
       ];
       if (inputs.some(function (x) { return isFinite(x.mass) && x.mass < 0; })) {
-        efOut.innerHTML = '<div class="callout warn">Masses and percentages cannot be negative. Enter 0 to omit Element 3.</div>';
+        efStats.innerHTML = "";
+        efOut.innerHTML = "";
+        efNote.innerHTML = '<h3>Invalid input</h3><p>Masses and percentages cannot be negative. Enter 0 to omit Element 3.</p>';
         return;
       }
       const raw = inputs.filter(function (x) { return isFinite(x.mass) && x.mass > 0; });
 
       if (raw.length < 2) {
-        efOut.innerHTML = '<div class="callout warn">Enter positive masses (or percentages) for at least two elements.</div>';
+        efStats.innerHTML = "";
+        efOut.innerHTML = "";
+        efNote.innerHTML = '<h3>Need at least two elements</h3><p>Enter positive masses (or percentages) for at least two elements.</p>';
         return;
       }
       const syms = raw.map(function (x) { return x.sym; });
       if (new Set(syms).size !== syms.length) {
-        efOut.innerHTML = '<div class="callout warn">Choose distinct elements in each active column.</div>';
+        efStats.innerHTML = "";
+        efOut.innerHTML = "";
+        efNote.innerHTML = '<h3>Duplicate element</h3><p>Choose distinct elements in each active column.</p>';
         return;
       }
 
@@ -303,14 +338,16 @@
       const empMass = raw.reduce(function (s, x) { return s + x.intRatio * x.ar; }, 0);
       const givenMr = parseFloat(efMr.value);
 
-      let molHtml = '<p class="muted" style="margin-top:8px">No molecular <i>M</i><sub>r</sub> entered (or ionic compound): stop at the empirical formula <strong>' + empFormula + '</strong>.</p>';
+      let molStat = "Empirical only";
+      let molHtml = '<p style="margin-top:6px">No molecular <i>M</i><sub>r</sub> entered (or ionic compound): stop at the empirical formula <strong>' + empFormula + '</strong>.</p>';
       if (isFinite(givenMr) && givenMr > 0) {
         const factorRaw = givenMr / empMass;
         const factor = Math.max(1, Math.round(factorRaw));
         const molFormula = fmtFormula(raw, factor);
+        molStat = molFormula + " (&times;" + factor + ")";
         const mismatch = Math.abs(factorRaw - factor) > 0.15;
         molHtml =
-          '<p style="margin-top:8px"><strong>Molecular Formula Check:</strong> <i>M</i><sub>emp</sub> = <span class="mono">' + empMass.toFixed(2) + '</span> &rarr; multiple = ' +
+          '<p style="margin-top:6px"><strong>Molecular Formula Step:</strong> <i>M</i><sub>emp</sub> = <span class="mono">' + empMass.toFixed(2) + '</span> &rarr; multiple = ' +
           givenMr.toFixed(2) + ' / ' + empMass.toFixed(2) + ' = <span class="mono">' + factorRaw.toFixed(2) + '</span> (&approx; <strong>' + factor + '</strong>) &rarr; Molecular formula: <span class="formula-pill">' + molFormula + '</span>' +
           (mismatch ? ' <span class="muted">(Note: given <i>M</i><sub>r</sub> is not an exact integer multiple of <i>M</i><sub>emp</sub>.)</span>' : '') + '</p>';
       }
@@ -321,18 +358,45 @@
       const rowRat  = raw.map(function (x) { return '<td class="mono">' + x.ratio.toFixed(2) + '</td>'; }).join("");
       const rowInt  = raw.map(function (x) { return '<td class="mono"><strong>' + x.intRatio + '</strong></td>'; }).join("");
 
+      efStats.innerHTML =
+        '<div class="stat"><div class="k">Empirical Formula</div><div class="v">' + empFormula + '</div></div>' +
+        '<div class="stat"><div class="k">Empirical Mass (M<sub>emp</sub>)</div><div class="v">' + empMass.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Ratio Scaling</div><div class="v">' + (k > 1 ? '&times; ' + k + ' (clear fraction)' : '&times; 1 (already integer)') + '</div></div>' +
+        '<div class="stat"><div class="k">Molecular Formula</div><div class="v">' + molStat + '</div></div>';
+
       efOut.innerHTML =
-        '<div class="card">' +
-          '<p class="muted" style="font-size:15.5px;margin-bottom:10px">' + currentNote + '</p>' +
-          '<div class="scroll-x"><table class="data"><thead><tr><th>Step</th>' + headers + '</tr></thead><tbody>' +
-            '<tr><td>1. Mass / % by mass</td>' + rowMass + '</tr>' +
-            '<tr><td>2. Moles (mass &divide; <i>A</i><sub>r</sub>)</td>' + rowMol + '</tr>' +
-            '<tr><td>3. Divide by smallest (' + minMol.toFixed(3) + ')</td>' + rowRat + '</tr>' +
-            '<tr><td>4. Simplest whole-number ratio' + (k > 1 ? ' (&times; ' + k + ')' : '') + '</td>' + rowInt + '</tr>' +
-          '</tbody></table></div>' +
-          '<p style="margin-top:12px"><strong>Empirical Formula:</strong> <span class="formula-pill">' + empFormula + '</span> &nbsp;(<i>M</i><sub>emp</sub> = ' + empMass.toFixed(2) + ')</p>' +
-          molHtml +
-        '</div>';
+        '<div class="scroll-x"><table class="data"><thead><tr><th>Step</th>' + headers + '</tr></thead><tbody>' +
+          '<tr><td>1. Mass / % by mass</td>' + rowMass + '</tr>' +
+          '<tr><td>2. Moles (mass &divide; <i>A</i><sub>r</sub>)</td>' + rowMol + '</tr>' +
+          '<tr><td>3. Divide by smallest (' + minMol.toFixed(3) + ')</td>' + rowRat + '</tr>' +
+          '<tr><td>4. Simplest whole-number ratio' + (k > 1 ? ' (&times; ' + k + ')' : '') + '</td>' + rowInt + '</tr>' +
+        '</tbody></table></div>';
+
+      efNote.innerHTML =
+        '<h3>Causal Summary &middot; ' + empFormula + '</h3>' +
+        '<p style="margin-top:4px">' + currentNote + '</p>' + molHtml;
+
+      const trapMsgs = [];
+      if (k > 1) {
+        const wrongRound = raw.map(function (x) {
+          const r = Math.max(1, Math.round(x.ratio));
+          return x.sym + (r > 1 ? "<sub>" + r + "</sub>" : "");
+        }).join("");
+        trapMsgs.push("<strong>Without multiplying by " + k + ":</strong> prematurely rounding the decimal mole ratio to the nearest whole number gives the WRONG formula <strong>" + wrongRound + "</strong> instead of <strong>" + empFormula + "</strong>!");
+      }
+      if (isFinite(givenMr) && givenMr > 0) {
+        const fac = Math.max(1, Math.round(givenMr / empMass));
+        if (fac > 1) {
+          trapMsgs.push("<strong>Without scaling by <i>k</i> = " + fac + ":</strong> stopping at the empirical formula " + empFormula + " gives <i>M</i><sub>emp</sub> = " + empMass.toFixed(2) + " instead of the actual molar mass " + givenMr.toFixed(2) + " g mol<sup>&minus;1</sup>.");
+        }
+      }
+      if (trapMsgs.length) {
+        efTrap.style.display = "block";
+        efTrap.innerHTML = trapMsgs.join("<br>");
+      } else {
+        efTrap.style.display = "none";
+        efTrap.innerHTML = "";
+      }
     }
 
     document.querySelectorAll("#ef-presets button").forEach(function (b) {

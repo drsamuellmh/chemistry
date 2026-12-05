@@ -112,8 +112,38 @@
           Each CN<sup>&minus;</sup> is monodentate (1 bond each, charge &minus;1), so coordination number = <strong>6</strong>. For the metal oxidation state: <em>x</em> + 6(&minus;1) = &minus;3 &rarr; <em>x</em> = <strong>+3</strong> (Fe<sup>3+</sup>).
         </div>
 
-        <div class="callout hl-note" style="margin-top:16px">
+        <div class="callout hl" style="margin-top:16px">
           <strong>Biological Complex Ion (Haemoglobin, Hb):</strong> Each haem unit contains an <strong>Fe<sup>2+</sup></strong> ion at the centre of a planar heterocyclic <strong>porphyrin ring</strong> (coordinated to four nitrogen atoms, square planar, plus a protein histidine ligand and a reversible O<sub>2</sub> binding site). Because each haemoglobin molecule contains <strong>four</strong> haem/porphyrin rings, each Hb molecule transports up to <strong>four O<sub>2</sub> molecules</strong>. Carbon monoxide (CO) binds far more strongly than O<sub>2</sub>, which is why CO is toxic.
+        </div>
+
+        <h3 style="margin-top:26px">3-Step Protocol: Finding Metal Oxidation State &amp; Coordination Number</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div><h4>Classify each ligand as neutral (0) or anionic (&minus;1)</h4><p>Common neutral ligands: H<sub>2</sub>O, NH<sub>3</sub>, CO (charge 0). Common anionic ligands: Cl<sup>&minus;</sup>, CN<sup>&minus;</sup>, OH<sup>&minus;</sup> (charge &minus;1).</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div><h4>Count coordination bonds for the coordination number</h4><p>For monodentate ligands (1 lone pair donated per ligand), coordination number equals the total number of ligands attached to the central metal ion.</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div><h4>Balance metal OS + ligand charges = overall complex charge</h4><p>Solve <code>OS(metal) + &Sigma;(ligand charges) = complex charge</code>, keeping the sign first (e.g. <code>+3</code>).</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Every element in the d-block is a transition element."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Zinc (Zn and Zn<sup>2+</sup> both <code>3d<sup>10</sup></code>) has a full d-sublevel and is <strong>not</strong> a transition element. Scandium is debated because Sc<sup>3+</sup> is <code>3d<sup>0</sup></code>.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"You must memorise diamagnetism, paramagnetism, and ferromagnetism for HL Paper 2."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> The 2025 IB Chemistry Guide states that knowledge of different types of magnetism is <strong>not assessed</strong>; simply link magnetic behaviour to <strong>unpaired d-electrons</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -124,9 +154,12 @@
         <h2>Complex Ion Charge &amp; Coordination Number Builder</h2>
         <p>Select any classic IB transition-metal complex below to inspect the central metal ion, its oxidation state, its ligands, its coordination number, and how the overall complex charge is calculated.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>IB Complex Ion Inspector</h3>
+            <div>
+              <span class="bench-kicker">Interactive Complex Ion Inspector · S3.1.8</span>
+              <h3>Inspect metal oxidation state, ligands, coordination number, and charge balance</h3>
+            </div>
             <span class="badge hl">6 classic complexes</span>
           </div>
 
@@ -144,14 +177,14 @@
           </div>
           <p class="muted" style="font-size:13.5px;margin-top:6px">Note: 2D connectivity diagram only (shows coordination number and ligand count, not 3D bond angles).</p>
 
-          <div class="ro-grid" style="margin-top:12px">
-            <div class="ro-card"><span class="ro-k">Metal Ion &amp; OS</span><span class="ro-v" id="cx-metal">Fe³⁺ (+3)</span></div>
-            <div class="ro-card"><span class="ro-k">Ligands</span><span class="ro-v" id="cx-lig">6 × H₂O (charge 0)</span></div>
-            <div class="ro-card"><span class="ro-k">Coordination Number</span><span class="ro-v" id="cx-cn">6 (octahedral)</span></div>
-            <div class="ro-card"><span class="ro-k">Overall Charge</span><span class="ro-v" id="cx-chg">(+3) + 6(0) = +3</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Central Ion</div><div class="v" id="cx-metal">Fe³⁺ (+3)</div></div>
+            <div class="stat"><div class="k">Ligands</div><div class="v" id="cx-lig">6 × H₂O (0)</div></div>
+            <div class="stat"><div class="k">Coord. Number</div><div class="v" id="cx-cn">6 (Octahedral)</div></div>
+            <div class="stat"><div class="k">Net Charge</div><div class="v" id="cx-chg">+3</div></div>
           </div>
 
-          <div id="cx-note" class="callout hl-note" style="margin-top:12px" aria-live="polite"></div>
+          <div id="cx-note" class="callout wide hl" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -214,8 +247,8 @@
       byId("cx-metal").textContent = c.m + " (" + c.os + ")";
       byId("cx-lig").textContent = c.lig;
       byId("cx-cn").textContent = c.cn + " (" + c.geom + ")";
-      byId("cx-chg").textContent = c.chg;
-      byId("cx-note").innerHTML = "<strong>" + escHtml(c.f) + ":</strong> " + escHtml(c.note);
+      byId("cx-chg").textContent = c.chg.split(" = ")[1] || c.chg;
+      byId("cx-note").innerHTML = "<strong>" + escHtml(c.f) + " charge balance:</strong> <code>" + escHtml(c.chg) + "</code><br>" + escHtml(c.note);
     }
 
     document.querySelectorAll("[data-cx]").forEach(function (b) {
@@ -253,15 +286,15 @@
         e: "Sc has an incomplete 3d<sup>1</sup> atom, so IUPAC includes it, but chemically Sc<sup>3+</sup> (3d<sup>0</sup>) behaves like a main-group metal."
       },
       {
-        q: "What is the oxidation state of iron and the coordination number in [Fe(CN)<sub>6</sub>]<sup>3&minus;</sup>?",
+        q: "What is the oxidation state of cobalt and the coordination number in [Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup>?",
         o: [
-          "Fe = +3; coordination number = 3",
-          "Fe = +2; coordination number = 6",
-          "Fe = &minus;3; coordination number = 6",
-          "Fe = +3; coordination number = 6"
+          "Co = +3; coordination number = 4",
+          "Co = +1; coordination number = 6",
+          "Co = +2; coordination number = 6",
+          "Co = +3; coordination number = 6"
         ],
         a: 3,
-        e: "Six CN<sup>&minus;</sup> ligands (each &minus;1) give <em>x</em> + 6(&minus;1) = &minus;3 &rarr; Fe = +3, with 6 monodentate coordination bonds."
+        e: "Four neutral NH<sub>3</sub> ligands (0) and two Cl<sup>&minus;</sup> ligands (&minus;1 each) give <em>x</em> + 4(0) + 2(&minus;1) = +1 &rarr; Co = +3, with 4 + 2 = 6 monodentate coordination bonds."
       },
       {
         q: "Which type of bond forms between a ligand and the central transition-metal ion in a complex ion?",

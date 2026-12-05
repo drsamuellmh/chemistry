@@ -41,21 +41,26 @@
       opacity: 0.48;
       text-decoration: line-through;
     }
-    .iso-grid {
-      display: grid;
-      grid-template-columns: minmax(260px, 1.1fr) minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 780px) {
-      .iso-grid { grid-template-columns: minmax(0, 1fr); }
-    }
     .iso-svg-box {
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: var(--r-sm);
       padding: 14px;
       text-align: center;
+    }
+    .iso-canvas-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      text-align: center;
+    }
+    .iso-canvas-box canvas {
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
     }
     .chem-code {
       font-family: var(--f-mono);
@@ -240,6 +245,52 @@
           <span class="callout-title">Exam Trap · Covalent Bonds Do Not Break During Boiling</span>
           <p>Never write that longer carbon chains have "more covalent bonds to break" when explaining higher boiling points. Boiling a molecular liquid overcomes <strong>intermolecular forces</strong> (London dispersion, dipole-dipole, or hydrogen bonds) <em>between</em> intact molecules; the intramolecular covalent bonds remain unbroken.</p>
         </div>
+
+        <h3>4-Step IB Paper 2 Causal Chain: Comparing Boiling Points</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Identify the strongest intermolecular force from the functional group</h4>
+              <p>Rank intermolecular forces for molecules of comparable <em>M</em><sub>r</sub>: non-polar alkanes (London dispersion only) &lt; polar aldehydes, ketones, halogenoalkanes, ethers, and esters (permanent dipole-dipole + London) &lt; alcohols and primary amines (hydrogen bonding) &lt; carboxylic acids (hydrogen-bonded dimers with two H-bonds per pair).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Compare chain length and electron count within the same series</h4>
+              <p>Each additional &ndash;CH<sub>2</sub>&ndash; homologous increment adds 8 electrons (6 from C and 2 from H), increasing electron cloud size and polarisability. This strengthens temporary instantaneous-induced dipole attractions (London dispersion forces).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Compare molecular shape and surface contact area for structural isomers</h4>
+              <p>Isomers share the same molecular formula and electron count, so compare branching: more branching produces a more compact, spherical shape with a smaller surface area of contact between neighbouring molecules, weakening London dispersion forces.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Link intermolecular force strength to thermal energy and boiling point</h4>
+              <p>State explicitly that stronger intermolecular forces require more thermal energy to overcome between intact molecules, producing a higher boiling point (and lower volatility).</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Examiner Myth-Busters</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <h4>"Hexane boils at a higher temperature than butane because it has more C&ndash;C covalent bonds to break."</h4>
+            <p><strong>Examiner reality:</strong> Covalent bonds do not break during boiling. Hexane has 16 more electrons and a larger surface area than butane, producing stronger <strong>intermolecular</strong> London dispersion forces that require more thermal energy to separate intact molecules.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <h4>"Ethanoic acid and propan-1-ol both form hydrogen bonds, so their boiling points should be nearly identical."</h4>
+            <p><strong>Examiner reality:</strong> Despite almost identical molar masses (<em>M</em><sub>r</sub> &approx; 60), ethanoic acid (118 &deg;C) boils 21 &deg;C higher than propan-1-ol (97 &deg;C) because carboxylic acids pair up into stable <strong>hydrogen-bonded dimers</strong> held by two hydrogen bonds per pair.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -252,7 +303,7 @@
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Part A · Chain Length &amp; Functional Group Plotter</span>
+              <div class="bench-kicker">Part A · Chain Length &amp; Functional Group Plotter</div>
               <h3>Boiling Points Across Four Homologous Series (C<sub>1</sub>&ndash;C<sub>6</sub>)</h3>
             </div>
             <span class="badge sl">Toggle series &amp; select carbon count</span>
@@ -273,14 +324,14 @@
 
           <div class="svg-stage" id="bp-chart-host"></div>
 
-          <div class="ro-grid" id="bp-cards"></div>
-          <div class="callout info" id="bp-explain" aria-live="polite"></div>
+          <div class="stat-row" id="bp-cards"></div>
+          <div class="callout wide" id="bp-explain" aria-live="polite" style="margin-top:14px"></div>
         </div>
 
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Part B · Chain Branching Comparator</span>
+              <div class="bench-kicker">Part B · Chain Branching Comparator</div>
               <h3>Isomers of C<sub>5</sub>H<sub>12</sub> (Same M<sub>r</sub> = 72.17, Different Surface Contact)</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Select C5H12 isomer" id="iso-picker">
@@ -290,21 +341,24 @@
             </div>
           </div>
 
-          <div class="iso-grid">
+          <div class="grid-2">
             <div class="iso-svg-box">
               <div id="iso-svg"></div>
-              <p class="muted" style="font-size:13.5px;margin-top:8px">Shaded blue region illustrates intermolecular surface-contact area between two neighbouring molecules.</p>
+              <p class="muted" style="font-size:13.5px;margin-top:8px">Skeletal view: shaded blue zone shows surface-contact area between neighbouring molecules.</p>
             </div>
-            <div>
-              <div class="ro-grid">
-                <div class="ro-card"><span class="ro-k">Boiling Point</span><span class="ro-v" id="iso-bp"></span></div>
-                <div class="ro-card"><span class="ro-k">3D Shape</span><span class="ro-v" id="iso-shape"></span></div>
-                <div class="ro-card"><span class="ro-k">Surface Contact</span><span class="ro-v" id="iso-contact"></span></div>
-                <div class="ro-card"><span class="ro-k">London Forces</span><span class="ro-v" id="iso-imf"></span></div>
-              </div>
-              <div class="callout info" style="margin-top:14px" id="iso-note" aria-live="polite"></div>
+            <div class="iso-canvas-box">
+              <canvas id="iso-canvas" width="320" height="240" role="img" aria-label="Live thermal vibration simulation of C5H12 isomers showing London dispersion contact lines"></canvas>
+              <p class="muted" style="font-size:13.5px;margin-top:8px">Live molecular view: two pairs of C<sub>5</sub>H<sub>12</sub> molecules vibrating thermally with dashed blue London dispersion contact lines.</p>
             </div>
           </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Isomer</div><div class="v" id="iso-name"></div></div>
+            <div class="stat"><div class="k">Formula</div><div class="v" id="iso-form"></div></div>
+            <div class="stat"><div class="k">Boiling Point</div><div class="v" id="iso-bp"></div></div>
+            <div class="stat"><div class="k">Surface Contact</div><div class="v" id="iso-contact"></div></div>
+          </div>
+          <div class="callout wide" id="iso-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -420,34 +474,51 @@
       svg += '</svg>';
       byId("bp-chart-host").innerHTML = svg;
 
-      /* Readout cards for activeN */
+      /* Compact stat tiles for visible series at activeN */
       var cardsHost = byId("bp-cards");
       cardsHost.innerHTML = "";
       var idx = activeN - 1;
-      Object.keys(SERIES).forEach(function (k) {
-        if (!serVisible[k]) return;
+      var visKeys = Object.keys(SERIES).filter(function (k) { return serVisible[k]; });
+      function fmtBp(val) {
+        return (val < 0 ? "&minus;" + Math.abs(val) : String(val)) + " &deg;C";
+      }
+      visKeys.forEach(function (k) {
         var s = SERIES[k];
-        var val = s.bp[idx];
-        var bpStr = (val < 0 ? "&minus;" + Math.abs(val) : String(val)) + " &deg;C";
         var card = document.createElement("div");
-        card.className = "ro-card";
+        card.className = "stat";
         card.style.borderTop = "4px solid " + s.color;
         card.innerHTML =
-          '<span class="ro-k">' + escHtml(s.label) + ' (C' + activeN + ')</span>' +
-          '<span class="ro-v">' + escHtml(s.names[idx]) + ' &middot; ' + bpStr + '</span>' +
-          '<span class="muted" style="font-size:13px">' + s.forms[idx] + ' &middot; ' + escHtml(s.imf) + '</span>';
+          '<div class="k">' + escHtml(s.label) + ' &middot; C<sub>' + activeN + '</sub></div>' +
+          '<div class="v">' + fmtBp(s.bp[idx]) + '</div>';
         cardsHost.appendChild(card);
       });
 
-      var alkBp = SERIES.alkane.bp[idx];
-      var acidBp = SERIES.acid.bp[idx];
       var stepFrom = activeN === 6 ? 5 : activeN;
       var stepTo = activeN === 6 ? 6 : activeN + 1;
-      byId("bp-explain").innerHTML =
-        "<strong>At n = " + activeN + " carbons:</strong> Moving vertically from " +
-        escHtml(SERIES.alkane.names[idx]) + " (" + (alkBp < 0 ? "&minus;" + Math.abs(alkBp) : alkBp) + " &deg;C, London forces only) to " +
-        escHtml(SERIES.acid.names[idx]) + " (" + acidBp + " &deg;C, hydrogen-bonded dimers) raises the boiling point by <strong>" + (acidBp - alkBp) + " &deg;C</strong>. " +
-        "Moving horizontally from C<sub>" + stepFrom + "</sub> to C<sub>" + stepTo + "</sub> adds one &ndash;CH<sub>2</sub>&ndash; unit (+8 electrons), strengthening London dispersion forces across every series.";
+      var sortedVis = visKeys.slice().sort(function (a, b) {
+        return SERIES[a].bp[idx] - SERIES[b].bp[idx];
+      });
+      var explainHtml = "";
+      if (sortedVis.length >= 2) {
+        var lowS = SERIES[sortedVis[0]];
+        var highS = SERIES[sortedVis[sortedVis.length - 1]];
+        var gap = highS.bp[idx] - lowS.bp[idx];
+        var summaryList = sortedVis.map(function (k) {
+          var s = SERIES[k];
+          return escHtml(s.names[idx]) + " (" + s.forms[idx] + ", " + fmtBp(s.bp[idx]) + ", " + escHtml(s.imf.toLowerCase()) + ")";
+        }).join("; ");
+        explainHtml =
+          "<strong>At C<sub>" + activeN + "</sub> (visible series):</strong> " + summaryList + ". " +
+          "Moving vertically from <strong>" + escHtml(lowS.names[idx]) + "</strong> (" + escHtml(lowS.imf.toLowerCase()) + ") to <strong>" + escHtml(highS.names[idx]) + "</strong> (" + escHtml(highS.imf.toLowerCase()) + ") raises the boiling point by <strong>" + gap + " &deg;C</strong> because stronger intermolecular forces require more thermal energy to separate intact molecules. " +
+          "Moving horizontally from C<sub>" + stepFrom + "</sub> to C<sub>" + stepTo + "</sub> adds one &ndash;CH<sub>2</sub>&ndash; unit (+8 e<sup>&minus;</sup>), enlarging the electron cloud and strengthening London dispersion forces across every visible series.";
+      } else if (sortedVis.length === 1) {
+        var onlyS = SERIES[sortedVis[0]];
+        var deltaStep = onlyS.bp[stepTo - 1] - onlyS.bp[stepFrom - 1];
+        explainHtml =
+          "<strong>" + escHtml(onlyS.label) + " at C<sub>" + activeN + "</sub>:</strong> <strong>" + escHtml(onlyS.names[idx]) + "</strong> (" + onlyS.forms[idx] + ") boils at <strong>" + fmtBp(onlyS.bp[idx]) + "</strong> with " + escHtml(onlyS.imf.toLowerCase()) + ". " +
+          "Stepping along this series from C<sub>" + stepFrom + "</sub> (" + escHtml(onlyS.names[stepFrom - 1]) + ") to C<sub>" + stepTo + "</sub> (" + escHtml(onlyS.names[stepTo - 1]) + ") adds one &ndash;CH<sub>2</sub>&ndash; unit (+8 e<sup>&minus;</sup>), increasing electron-cloud polarisability and strengthening London dispersion forces so the boiling point rises by <strong>" + deltaStep + " &deg;C</strong>.";
+      }
+      byId("bp-explain").innerHTML = explainHtml;
     }
 
     document.querySelectorAll("#ser-toggles [data-ser]").forEach(function (btn) {
@@ -471,11 +542,13 @@
     /* Part B: Branching Isomer Comparator */
     var ISOS = {
       pentane: {
-        bp: "36 &deg;C (liquid at 25 &deg;C)",
-        shape: "Long, unbranched zig-zag chain",
-        contact: "Maximum surface contact",
-        imf: "Strongest London dispersion forces",
-        note: "<strong>Pentane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>):</strong> Neighbouring chains lie closely along their entire length, maximising temporary induced dipole attractions and producing the highest boiling point of the three C<sub>5</sub>H<sub>12</sub> isomers.",
+        name: "Pentane",
+        form: "C<sub>5</sub>H<sub>12</sub>",
+        bp: "36 &deg;C",
+        bpText: "36 \u00b0C",
+        contact: "Maximum",
+        canvasLabel: "Two pairs of unbranched pentane rods vibrating thermally with 5 or more dashed blue London dispersion contact lines per pair",
+        note: "<strong>Causal chain for Pentane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, liquid at 25 &deg;C):</strong> Unbranched rod-like chain &rarr; neighbouring molecules pack closely along their length &rarr; largest surface area of contact (5+ London contact points per pair) &rarr; strongest London dispersion forces &rarr; most thermal energy needed to separate intact molecules &rarr; highest boiling point (36 &deg;C).",
         svg: '<svg viewBox="0 0 320 155" width="310" height="150" role="img" aria-label="Two pentane molecules with large surface contact">' +
           '<rect x="44" y="64" width="232" height="28" rx="14" fill="#eaf2fb" stroke="#7fa9d9" stroke-width="1.5" stroke-dasharray="4,3"/>' +
           '<text x="160" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">Large contact zone (strong London forces)</text>' +
@@ -484,11 +557,13 @@
           '</svg>'
       },
       isopentane: {
-        bp: "28 &deg;C (volatile liquid)",
-        shape: "4-carbon chain with 1 methyl branch",
-        contact: "Intermediate surface contact",
-        imf: "Moderate London dispersion forces",
-        note: "<strong>2-Methylbutane (CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>):</strong> The single methyl branch prevents neighbouring molecules from packing as closely as straight pentane chains, reducing London dispersion forces and lowering the boiling point by 8 &deg;C.",
+        name: "2-Methylbutane",
+        form: "C<sub>5</sub>H<sub>12</sub>",
+        bp: "28 &deg;C",
+        bpText: "28 \u00b0C",
+        contact: "Intermediate",
+        canvasLabel: "Two pairs of branched 2-methylbutane L-shaped molecules vibrating thermally with about 3 dashed blue London dispersion contact lines per pair",
+        note: "<strong>Causal chain for 2-Methylbutane (CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>, volatile liquid):</strong> One methyl branch &rarr; wider, more compact shape than straight-chain pentane &rarr; smaller surface area of contact (around 3 London contact points per pair) &rarr; weaker London dispersion forces &rarr; less thermal energy needed to separate molecules &rarr; lower boiling point (28 &deg;C).",
         svg: '<svg viewBox="0 0 320 155" width="310" height="150" role="img" aria-label="Two 2-methylbutane molecules with moderate surface contact">' +
           '<ellipse cx="165" cy="78" rx="76" ry="15" fill="#eaf2fb" stroke="#7fa9d9" stroke-width="1.5" stroke-dasharray="4,3"/>' +
           '<text x="165" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">Moderate contact zone</text>' +
@@ -499,11 +574,13 @@
           '</svg>'
       },
       neopentane: {
-        bp: "10 &deg;C (gas at 25 &deg;C)",
-        shape: "Compact, nearly spherical (2 branches)",
-        contact: "Minimal point-like contact",
-        imf: "Weakest London dispersion forces",
-        note: "<strong>2,2-Dimethylpropane (C(CH<sub>3</sub>)<sub>4</sub>):</strong> Double branching produces a nearly spherical shape that touches neighbouring molecules at only a tiny contact zone. Weak London dispersion forces mean it boils at just 10 &deg;C.",
+        name: "2,2-Dimethylpropane",
+        form: "C<sub>5</sub>H<sub>12</sub>",
+        bp: "10 &deg;C",
+        bpText: "10 \u00b0C",
+        contact: "Minimal",
+        canvasLabel: "Two pairs of compact spherical 2,2-dimethylpropane molecules vibrating thermally with only 1 to 2 dashed blue London dispersion contact lines per pair",
+        note: "<strong>Causal chain for 2,2-Dimethylpropane (C(CH<sub>3</sub>)<sub>4</sub>, gas at 25 &deg;C):</strong> Two methyl branches &rarr; compact, nearly spherical molecular shape &rarr; smallest surface area of contact (only 1&ndash;2 point contacts per pair) &rarr; weakest London dispersion forces &rarr; least thermal energy needed to separate molecules &rarr; lowest boiling point (10 &deg;C).",
         svg: '<svg viewBox="0 0 320 155" width="310" height="150" role="img" aria-label="Two 2,2-dimethylpropane molecules with small spherical contact">' +
           '<circle cx="96" cy="78" r="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
           '<circle cx="224" cy="78" r="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
@@ -517,19 +594,256 @@
       }
     };
 
+    /* Live C5H12 thermal vibration & London dispersion contact canvas */
+    var activeIsoKey = "pentane";
+    var isoCanvas = byId("iso-canvas");
+    var isoCtx = isoCanvas ? isoCanvas.getContext("2d") : null;
+    var isoStep4 = byId("step-4");
+    var isoReduceMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var isoRafId = null;
+    var isoStartTs = 0;
+
+    function buildIsoPairs(key, t) {
+      var pairs = [];
+      if (key === "pentane") {
+        var pNodes = [[-80, -4], [-40, 4], [0, -4], [40, 4], [80, -4]];
+        var pBonds = [[0, 1], [1, 2], [2, 3], [3, 4]];
+        [68, 166].forEach(function (baseY, pi) {
+          var ph = pi * 1.9;
+          var dyA = Math.sin(t * 2.4 + ph) * 2.4;
+          var dxA = Math.cos(t * 1.7 + ph) * 3.0;
+          var angA = Math.sin(t * 1.5 + ph) * 0.025;
+          var dyB = Math.cos(t * 2.2 + ph + 1.1) * 2.4;
+          var dxB = Math.sin(t * 1.9 + ph + 0.7) * 3.0;
+          var angB = Math.cos(t * 1.4 + ph + 0.9) * 0.025;
+          pairs.push({
+            a: { cx: 160 + dxA, cy: baseY - 16 + dyA, ang: angA, nodes: pNodes, bonds: pBonds, branchIdx: -1, cloud: "rod" },
+            b: { cx: 160 + dxB, cy: baseY + 16 + dyB, ang: angB, nodes: pNodes, bonds: pBonds, branchIdx: -1, cloud: "rod" }
+          });
+        });
+      } else if (key === "isopentane") {
+        var iNodesA = [[-51, 3], [-17, -4], [17, 4], [51, -3], [-17, -25]];
+        var iNodesB = [[-51, -3], [-17, 4], [17, -4], [51, 3], [17, 25]];
+        var iBonds = [[0, 1], [1, 2], [2, 3], [1, 4]];
+        var iBondsB = [[0, 1], [1, 2], [2, 3], [2, 4]];
+        [72, 170].forEach(function (baseY, pi) {
+          var ph = pi * 2.2;
+          var dyA = Math.sin(t * 2.6 + ph) * 2.6;
+          var dxA = Math.cos(t * 1.8 + ph) * 3.4;
+          var angA = Math.sin(t * 1.6 + ph) * 0.04;
+          var dyB = Math.cos(t * 2.3 + ph + 0.8) * 2.6;
+          var dxB = Math.sin(t * 2.0 + ph + 1.3) * 3.4;
+          var angB = Math.cos(t * 1.5 + ph + 1.1) * 0.04;
+          pairs.push({
+            a: { cx: 150 + dxA, cy: baseY - 21 + dyA, ang: angA, nodes: iNodesA, bonds: iBonds, branchIdx: 4, cloud: "branched" },
+            b: { cx: 170 + dxB, cy: baseY + 21 + dyB, ang: angB, nodes: iNodesB, bonds: iBondsB, branchIdx: 4, cloud: "branched" }
+          });
+        });
+      } else {
+        var nNodes = [[0, 0], [-14, -14], [14, -14], [14, 14], [-14, 14]];
+        var nBonds = [[0, 1], [0, 2], [0, 3], [0, 4]];
+        [72, 168].forEach(function (baseY, pi) {
+          var ph = pi * 2.4;
+          var dxA = Math.sin(t * 2.5 + ph) * 2.8;
+          var dyA = Math.cos(t * 2.1 + ph) * 2.8;
+          var angA = Math.sin(t * 1.4 + ph) * 0.28;
+          var dxB = Math.cos(t * 2.4 + ph + 1.2) * 2.8;
+          var dyB = Math.sin(t * 2.0 + ph + 0.9) * 2.8;
+          var angB = Math.cos(t * 1.3 + ph + 0.8) * 0.28;
+          pairs.push({
+            a: { cx: 126 + dxA, cy: baseY + dyA, ang: angA, nodes: nNodes, bonds: nBonds, branchIdx: 2, cloud: "sphere" },
+            b: { cx: 194 + dxB, cy: baseY + dyB, ang: angB, nodes: nNodes, bonds: nBonds, branchIdx: 2, cloud: "sphere" }
+          });
+        });
+      }
+      return pairs;
+    }
+
+    function worldNodes(mol) {
+      var c = Math.cos(mol.ang), s = Math.sin(mol.ang);
+      return mol.nodes.map(function (pt) {
+        return [
+          mol.cx + pt[0] * c - pt[1] * s,
+          mol.cy + pt[0] * s + pt[1] * c
+        ];
+      });
+    }
+
+    function drawIsoMolecule(ctx, mol, pts) {
+      ctx.save();
+      if (mol.cloud === "sphere") {
+        ctx.beginPath();
+        ctx.arc(mol.cx, mol.cy, 29, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(31, 90, 150, 0.08)";
+        ctx.strokeStyle = "rgba(31, 90, 150, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.translate(mol.cx, mol.cy);
+        ctx.rotate(mol.ang);
+        ctx.beginPath();
+        var hw = mol.cloud === "rod" ? 94 : 65;
+        var hh = mol.cloud === "rod" ? 13 : 16;
+        ctx.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(31, 90, 150, 0.07)";
+        ctx.strokeStyle = "rgba(31, 90, 150, 0.22)";
+        ctx.lineWidth = 1.1;
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      mol.bonds.forEach(function (b) {
+        var p1 = pts[b[0]], p2 = pts[b[1]];
+        var isBranch = mol.branchIdx >= 0 && (b[1] === mol.branchIdx || (mol.cloud === "sphere" && (b[1] === 1 || b[1] === 3)));
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.strokeStyle = isBranch ? "#a23b1e" : "#1f3a5f";
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+
+      pts.forEach(function (p, idx) {
+        var isBranchNode = (mol.cloud === "branched" && idx === 4) || (mol.cloud === "sphere" && (idx === 1 || idx === 3));
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = isBranchNode ? "#a23b1e" : "#1f3a5f";
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+    }
+
+    function drawIsoFrame(t) {
+      if (!isoCtx) return;
+      var W = isoCanvas.width, H = isoCanvas.height;
+      isoCtx.clearRect(0, 0, W, H);
+      isoCtx.fillStyle = "#f8fafc";
+      isoCtx.fillRect(0, 0, W, H);
+
+      var pairs = buildIsoPairs(activeIsoKey, t);
+      var contactDist = 44;
+      var totalContacts = 0;
+
+      pairs.forEach(function (pair) {
+        var ptsA = worldNodes(pair.a);
+        var ptsB = worldNodes(pair.b);
+        var pairContacts = [];
+
+        for (var i = 0; i < ptsA.length; i++) {
+          for (var j = 0; j < ptsB.length; j++) {
+            var dx = ptsA[i][0] - ptsB[j][0];
+            var dy = ptsA[i][1] - ptsB[j][1];
+            var d = Math.hypot(dx, dy);
+            if (d <= contactDist) {
+              pairContacts.push({ p1: ptsA[i], p2: ptsB[j], d: d });
+            }
+          }
+        }
+
+        totalContacts += pairContacts.length;
+
+        /* Draw live dashed blue London dispersion contact lines */
+        isoCtx.save();
+        isoCtx.setLineDash([4, 3]);
+        isoCtx.lineWidth = 2;
+        pairContacts.forEach(function (c) {
+          var alpha = Math.max(0.35, Math.min(0.95, 1.15 - c.d / contactDist));
+          isoCtx.strokeStyle = "rgba(31, 90, 150, " + alpha.toFixed(2) + ")";
+          isoCtx.beginPath();
+          isoCtx.moveTo(c.p1[0], c.p1[1]);
+          isoCtx.lineTo(c.p2[0], c.p2[1]);
+          isoCtx.stroke();
+        });
+        isoCtx.restore();
+
+        drawIsoMolecule(isoCtx, pair.a, ptsA);
+        drawIsoMolecule(isoCtx, pair.b, ptsB);
+      });
+
+      /* Header badge & footer legend */
+      var info = ISOS[activeIsoKey] || ISOS.pentane;
+      var avgPerPair = Math.round(totalContacts / pairs.length);
+      isoCtx.fillStyle = "#1f3a5f";
+      isoCtx.font = "700 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      isoCtx.textAlign = "left";
+      isoCtx.fillText(info.name + " (" + info.bpText + ")", 10, 18);
+      isoCtx.fillStyle = "#1f5a96";
+      isoCtx.textAlign = "right";
+      isoCtx.fillText("~" + avgPerPair + " contacts / pair", W - 10, 18);
+
+      isoCtx.fillStyle = "#5a6573";
+      isoCtx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      isoCtx.textAlign = "center";
+      isoCtx.fillText("Dashed blue lines = transient London dispersion contacts", W / 2, H - 8);
+    }
+
+    function isoStepVisible() {
+      return !document.hidden && (!isoStep4 || !isoStep4.hidden);
+    }
+
+    function stopIsoAnim() {
+      if (isoRafId !== null) {
+        cancelAnimationFrame(isoRafId);
+        isoRafId = null;
+      }
+    }
+
+    function isoTick(ts) {
+      if (!isoStepVisible() || isoReduceMotion) {
+        isoRafId = null;
+        return;
+      }
+      if (!isoStartTs) isoStartTs = ts;
+      drawIsoFrame((ts - isoStartTs) / 1000);
+      isoRafId = requestAnimationFrame(isoTick);
+    }
+
+    function syncIsoAnim() {
+      if (!isoCtx) return;
+      if (isoReduceMotion) {
+        stopIsoAnim();
+        drawIsoFrame(0.6);
+        return;
+      }
+      if (isoStepVisible()) {
+        if (isoRafId === null) {
+          isoRafId = requestAnimationFrame(isoTick);
+        }
+      } else {
+        stopIsoAnim();
+      }
+    }
+
+    if (isoStep4 && typeof MutationObserver !== "undefined") {
+      new MutationObserver(syncIsoAnim).observe(isoStep4, {
+        attributes: true,
+        attributeFilter: ["hidden"]
+      });
+    }
+    document.addEventListener("visibilitychange", syncIsoAnim);
+
     function pickIso(key) {
-      var d = ISOS[key] || ISOS.pentane;
+      activeIsoKey = ISOS[key] ? key : "pentane";
+      var d = ISOS[activeIsoKey];
       document.querySelectorAll("#iso-picker [data-iso]").forEach(function (b) {
-        var on = b.dataset.iso === key;
+        var on = b.dataset.iso === activeIsoKey;
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
       byId("iso-svg").innerHTML = d.svg;
+      if (isoCanvas) isoCanvas.setAttribute("aria-label", d.canvasLabel);
+      byId("iso-name").textContent = d.name;
+      byId("iso-form").innerHTML = d.form;
       byId("iso-bp").innerHTML = d.bp;
-      byId("iso-shape").textContent = d.shape;
       byId("iso-contact").textContent = d.contact;
-      byId("iso-imf").textContent = d.imf;
       byId("iso-note").innerHTML = d.note;
+      drawIsoFrame(0.6);
+      syncIsoAnim();
     }
 
     document.querySelectorAll("#iso-picker [data-iso]").forEach(function (b) {

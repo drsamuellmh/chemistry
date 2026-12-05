@@ -154,27 +154,51 @@
             <button class="btn hl-btn" type="button" data-i="7" aria-pressed="false">CH<sub>3</sub>COONH<sub>4</sub>(aq)</button>
           </div>
 
-          <div class="readout" id="sh-readout" aria-live="polite" style="margin-top:16px"></div>
+          <div class="stat-row" id="sh-stats"></div>
+          <div class="callout wide hl" id="sh-note" aria-live="polite"></div>
         </div>
 
-        <div class="grid-2" style="margin-top:20px">
-          <div class="card top-purple">
-            <h3>3-Step Paper 2 Salt-pH Checklist</h3>
-            <ol>
-              <li><strong>Split the salt</strong> into its aqueous cation and anion (ignore spectators from strong parents: Group 1/2 cations, <span class="mono">Cl<sup>&minus;</sup></span>, <span class="mono">Br<sup>&minus;</sup></span>, <span class="mono">I<sup>&minus;</sup></span>, <span class="mono">NO<sub>3</sub><sup>&minus;</sup></span>).</li>
-              <li><strong>Write the hydrolysis equilibrium</strong> for the active ion with <span class="mono">H<sub>2</sub>O(l)</span> (cation donates H<sup>+</sup> &rarr; <span class="mono">H<sub>3</sub>O<sup>+</sup></span>; anion accepts H<sup>+</sup> &rarr; <span class="mono">OH<sup>&minus;</sup></span>).</li>
-              <li><strong>State the pH conclusion</strong> explicitly (<span class="mono">[H<sub>3</sub>O<sup>+</sup>] &gt; [OH<sup>&minus;</sup>]</span> so pH &lt; 7, or <span class="mono">[OH<sup>&minus;</sup>] &gt; [H<sub>3</sub>O<sup>+</sup>]</span> so pH &gt; 7).</li>
-            </ol>
+        <div class="steps" style="margin-top:20px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Split the salt into aqueous cation and anion</h4>
+              <p>Cross out spectator ions derived from strong parents (Group 1/2 metal cations, <span class="mono">Cl<sup>&minus;</sup></span>, <span class="mono">Br<sup>&minus;</sup></span>, <span class="mono">I<sup>&minus;</sup></span>, <span class="mono">NO<sub>3</sub><sup>&minus;</sup></span>).</p>
+            </div>
           </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Write the hydrolysis equilibrium with H<sub>2</sub>O(l)</h4>
+              <p>A conjugate acid cation (e.g. <span class="mono">NH<sub>4</sub><sup>+</sup></span>) donates H<sup>+</sup> to form <span class="mono">H<sub>3</sub>O<sup>+</sup>(aq)</span>; a conjugate base anion (e.g. <span class="mono">RCOO<sup>&minus;</sup></span>, <span class="mono">CO<sub>3</sub><sup>2&minus;</sup></span>, <span class="mono">HCO<sub>3</sub><sup>&minus;</sup></span>) accepts H<sup>+</sup> to form <span class="mono">OH<sup>&minus;</sup>(aq)</span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>State the pH conclusion explicitly</h4>
+              <p>Link the ion produced directly to pH: excess <span class="mono">H<sub>3</sub>O<sup>+</sup></span> gives pH &lt; 7 (acidic); excess <span class="mono">OH<sup>&minus;</sup></span> gives pH &gt; 7 (alkaline).</p>
+            </div>
+          </div>
+        </div>
 
-          <div class="card top-blue">
-            <h3>Worked Example · Calculating Exact Salt pH</h3>
-            <p>Find the pH of <span class="mono">0.100 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COONa(aq)</span> at 298 K (<span class="mono">K<sub>a</sub>(CH<sub>3</sub>COOH) = 1.74 &times; 10<sup>&minus;5</sup></span>).</p>
-            <ol>
-              <li><span class="mono">K<sub>b</sub>(CH<sub>3</sub>COO<sup>&minus;</sup>) = K<sub>w</sub> / K<sub>a</sub> = 1.00 &times; 10<sup>&minus;14</sup> / (1.74 &times; 10<sup>&minus;5</sup>) = 5.75 &times; 10<sup>&minus;10</sup></span>.</li>
-              <li><span class="mono">[OH<sup>&minus;</sup>] = &radic;(K<sub>b</sub> &times; c) = &radic;(5.75 &times; 10<sup>&minus;10</sup> &times; 0.100) = 7.58 &times; 10<sup>&minus;6</sup> mol dm<sup>&minus;3</sup></span>.</li>
-              <li><span class="mono">pOH = &minus;log<sub>10</sub>(7.58 &times; 10<sup>&minus;6</sup>) = 5.12</span> &rArr; <span class="mono">pH = 14.00 &minus; 5.12 = <strong>8.88</strong></span>.</li>
-            </ol>
+        <div class="callout hl" style="margin-top:20px">
+          <strong>Worked Example &middot; Calculating Exact Salt pH:</strong> Find the pH of <span class="mono">0.100 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COONa(aq)</span> at 298 K (<span class="mono">K<sub>a</sub>(CH<sub>3</sub>COOH) = 1.74 &times; 10<sup>&minus;5</sup></span>).<br>
+          <span class="mono">1.</span> <span class="mono">K<sub>b</sub>(CH<sub>3</sub>COO<sup>&minus;</sup>) = K<sub>w</sub> / K<sub>a</sub> = 1.00 &times; 10<sup>&minus;14</sup> / (1.74 &times; 10<sup>&minus;5</sup>) = 5.75 &times; 10<sup>&minus;10</sup></span>.<br>
+          <span class="mono">2.</span> <span class="mono">[OH<sup>&minus;</sup>] = &radic;(K<sub>b</sub> &times; c) = &radic;(5.75 &times; 10<sup>&minus;10</sup> &times; 0.100) = 7.58 &times; 10<sup>&minus;6</sup> mol dm<sup>&minus;3</sup></span>.<br>
+          <span class="mono">3.</span> <span class="mono">pOH = &minus;log<sub>10</sub>(7.58 &times; 10<sup>&minus;6</sup>) = 5.12</span> &rArr; <span class="mono">pH = 14.00 &minus; 5.12 = <strong>8.88</strong></span>.
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"All salts are neutral (pH 7) because they come from neutralisation."</h4>
+            <p><strong>False.</strong> Only a salt of a <em>strong acid + strong base</em> is guaranteed neutral. Whenever a parent acid or base is weak, its conjugate ion hydrolyses water and shifts pH away from 7.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"NaHCO<sub>3</sub>(aq) is acidic because HCO<sub>3</sub><sup>&minus;</sup> still has an H atom."</h4>
+            <p><strong>False.</strong> Although <span class="mono">HCO<sub>3</sub><sup>&minus;</sup></span> is amphiprotic, its base hydrolysis (<span class="mono">K<sub>b</sub> = 2.3 &times; 10<sup>&minus;8</sup></span>) beats its acid dissociation (<span class="mono">K<sub>a</sub> = 4.7 &times; 10<sup>&minus;11</sup></span>), making baking soda mildly alkaline (pH &approx; 8.3).</p>
           </div>
         </div>
       </div>
@@ -265,7 +289,8 @@
 
     const shBtns = document.querySelectorAll("#sh-btns button");
     const shTitle = byId("sh-title");
-    const shReadout = byId("sh-readout");
+    const shStats = byId("sh-stats");
+    const shNote = byId("sh-note");
 
     function renderSaltHydro(i) {
       const s = HYDRO_SALTS[i];
@@ -275,11 +300,14 @@
         b.classList.toggle("active", act);
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
-      shReadout.innerHTML =
-        '<div class="kv"><span class="k">Parent acid &amp; base</span><span class="v">' + s.parents + '</span></div>' +
-        '<div class="kv"><span class="k">Predicted pH (298 K)</span><span class="v" style="color:' + s.color + '">' + s.ph + '</span></div>' +
-        '<div class="kv"><span class="k">Hydrolysing ion</span><span class="v">' + s.active + '</span></div>' +
-        '<div class="kv"><span class="k">Hydrolysis equilibrium</span><span class="v mono" style="font-size:15px">' + s.eq + '</span></div>';
+      shStats.innerHTML =
+        '<div class="stat"><div class="k">Predicted pH (298 K)</div><div class="v" style="color:' + s.color + '">' + s.ph + '</div></div>' +
+        '<div class="stat"><div class="k">Hydrolysing ion</div><div class="v">' + s.active.split(" (")[0] + '</div></div>';
+      shNote.className = s.color === "#266939" ? "callout wide good" : (s.color === "#a23b1e" ? "callout wide trap" : (s.color === "#1f5a96" ? "callout wide" : "callout wide hl"));
+      shNote.innerHTML =
+        '<strong>Parents:</strong> ' + s.parents + '. ' +
+        '<strong>Active ion:</strong> ' + s.active + '.<br>' +
+        '<strong>Hydrolysis equilibrium:</strong> <span class="mono">' + s.eq + '</span>';
     }
     shBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderSaltHydro(Number(b.dataset.i)); });

@@ -121,7 +121,13 @@
         <h2>How Structure 1.3 Connects &amp; 2025 Data Booklet Reference</h2>
 
         <div class="bench">
-          <div class="try-prompt"><strong>Click any stage below</strong> (swipe sideways on phones) to see how experimental light spectra build the complete quantum model and HL ionisation-energy evidence, with a direct link to open that lesson.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Course Roadmap &middot; Structure 1.3</span>
+              <h3>From Light Spectra to Quantum Orbitals &amp; Ionisation Energy</h3>
+            </div>
+          </div>
+          <div class="try-prompt" style="margin-top:12px"><strong>Click any stage below</strong> (swipe sideways on phones) to see how experimental light spectra build the complete quantum model and HL ionisation-energy evidence, with a direct link to open that lesson.</div>
 
           <div class="scroll-x">
             <svg id="map-svg" viewBox="0 0 980 170" style="width:100%;min-width:780px;display:block" role="group" aria-label="Seven-stage Structure 1.3 electron configurations logic map">
@@ -198,7 +204,7 @@
             </svg>
           </div>
 
-          <div class="callout" id="map-detail" style="margin-top:16px">
+          <div class="callout wide" id="map-detail" aria-live="polite" style="margin-top:16px">
             <strong>Stage 1 &middot; Electromagnetic Spectrum &amp; Spectra (S1.3.1):</strong> All electromagnetic waves travel at <i>c</i> = 3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>. Higher frequency means shorter wavelength and higher photon energy. Atoms emit discrete line spectra (quanta), never a continuous rainbow.
             <div style="margin-top:10px"><a class="btn active" href="s1-em-spectrum-and-spectra.html">Open Lesson S1 &rarr;</a></div>
           </div>
@@ -378,7 +384,7 @@
         const r = n.querySelector("rect");
         r.setAttribute("stroke-width", i === idx ? "3.2" : "1.8");
       });
-      detail.className = "callout" + (s.hl ? " hl" : "");
+      detail.className = "callout wide" + (s.hl ? " hl" : "");
       detail.innerHTML =
         "<strong>" + s.title + "</strong> " + s.body +
         '<div style="margin-top:10px"><a class="btn active' + (s.hl ? " hl-btn" : "") + '" href="' + s.href + '">' + s.label + "</a></div>";

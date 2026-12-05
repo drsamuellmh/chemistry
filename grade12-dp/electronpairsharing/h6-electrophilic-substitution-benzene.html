@@ -97,12 +97,12 @@
         <div class="card">
           <h3>Worked Example &middot; Earning All 4 Marks on Paper 2 Benzene Nitration</h3>
           <p><strong>Question:</strong> Draw and explain the mechanism of the electrophilic substitution of benzene with the nitronium ion, NO<sub>2</sub><sup>+</sup>.</p>
-          <ol style="margin:8px 0 8px 20px">
-            <li><strong>Mark 1 (Step 1 curly arrow):</strong> Draw a double-headed curly arrow starting from the inner delocalised ring of benzene and pointing to the N of NO<sub>2</sub><sup>+</sup>.</li>
-            <li><strong>Mark 2 (Carbocation intermediate):</strong> Draw the hexagon with both &ndash;NO<sub>2</sub> and &ndash;H bonded to one carbon, an open horseshoe spanning the other five carbons (opening towards the C&ndash;NO<sub>2</sub>/H carbon), and a <strong>+</strong> charge inside.</li>
-            <li><strong>Mark 3 (Step 2 curly arrow):</strong> Draw a double-headed curly arrow from the <strong>C&ndash;H bond</strong> back into the ring (heterolytic fission of C&ndash;H).</li>
-            <li><strong>Mark 4 (Products &amp; explanation):</strong> Draw nitrobenzene (full inner circle restored) + H<sup>+</sup>, stating that returning the C&ndash;H electron pair restores the stable delocalised 6 &pi; aromatic ring.</li>
-          </ol>
+          <div class="steps" style="margin:12px 0 0">
+            <div class="step hl-step"><div class="sn">1</div><div><h4>Step 1 curly arrow (1 mark)</h4><p>Draw a double-headed curly arrow starting from the inner delocalised ring of benzene and pointing to the N of NO<sub>2</sub><sup>+</sup>.</p></div></div>
+            <div class="step hl-step"><div class="sn">2</div><div><h4>Carbocation intermediate (1 mark)</h4><p>Draw the hexagon with both &ndash;NO<sub>2</sub> and &ndash;H bonded to one carbon, an open horseshoe spanning the other five carbons (opening towards the C&ndash;NO<sub>2</sub>/H carbon), and a <strong>+</strong> charge inside.</p></div></div>
+            <div class="step hl-step"><div class="sn">3</div><div><h4>Step 2 curly arrow (1 mark)</h4><p>Draw a double-headed curly arrow from the <strong>C&ndash;H bond</strong> back into the ring (heterolytic fission of C&ndash;H).</p></div></div>
+            <div class="step hl-step"><div class="sn">4</div><div><h4>Products &amp; aromaticity explanation (1 mark)</h4><p>Draw nitrobenzene (full inner circle restored) + H<sup>+</sup>, stating that returning the C&ndash;H electron pair restores the stable delocalised 6 &pi; aromatic ring.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -113,7 +113,13 @@
         <p class="sec-label hl">Step 3 of 4 &middot; Interactive Benzene Simulator &amp; Common Misconceptions</p>
         <h2>Benzene Mechanism Simulator &amp; 6 Common Exam Misconceptions</h2>
 
-        <div class="bench">
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Benzene Mechanism Simulator &middot; R3.4.13</span>
+              <h3>Step through &pi;-ring attack, the 5-carbon horseshoe intermediate, and aromaticity restoration</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Switch between General E<sup>+</sup> and Nitration (NO<sub>2</sub><sup>+</sup>)</strong> to inspect every curly arrow and the 5-carbon horseshoe intermediate.</div>
           <div class="btn-row" id="bz-btns" role="group" aria-label="Select benzene electrophilic substitution example">
             <button class="btn active" type="button" data-bz="0" aria-pressed="true">General Electrophile (E<sup>+</sup>)</button>
@@ -122,36 +128,42 @@
           <div class="scroll-x" style="margin-top:14px">
             <svg id="bz-svg" viewBox="0 0 780 215" style="width:100%;min-width:600px;display:block" role="img" aria-label="Electrophilic substitution mechanism of benzene"></svg>
           </div>
-          <div class="readout" id="bz-readout" aria-live="polite"></div>
+          <div class="stat-row" id="bz-stats"></div>
+          <div class="callout wide hl" id="bz-note" aria-live="polite"></div>
         </div>
 
-        <h3 style="margin-top:26px">Common Exam Misconceptions in R3.4</h3>
-        <p class="muted">Click any statement below to reveal the exact IB explanation.</p>
-        <div style="display:grid;gap:10px">
-          <details class="reveal hl">
-            <summary>Misconception 1: "Nucleophiles are always negatively charged."</summary>
-            <p style="margin:8px 0 0"><strong>Correction:</strong> Neutral molecules with lone pairs (H<sub>2</sub>O, NH<sub>3</sub>, ROH, RNH<sub>2</sub>) are nucleophiles too. A negative charge makes a nucleophile stronger, but an available lone pair is the true requirement.</p>
-          </details>
-          <details class="reveal hl">
-            <summary>Misconception 2: "Electrophiles must be positive ions."</summary>
-            <p style="margin:8px 0 0"><strong>Correction:</strong> Neutral molecules with a &delta;+ end also act as electrophiles: HX has a permanent dipole, RX has a &delta;+ carbon, and Br<sub>2</sub> develops a temporary induced dipole near a C=C bond.</p>
-          </details>
-          <details class="reveal hl">
-            <summary>Misconception 3: "S<sub>N</sub>1 and S<sub>N</sub>2 are both two-step reactions."</summary>
-            <p style="margin:8px 0 0"><strong>Correction:</strong> Only S<sub>N</sub>1 is two-step (with a carbocation intermediate). S<sub>N</sub>2 is concerted (one single step passing through one transition state with partial bonds).</p>
-          </details>
-          <details class="reveal hl">
-            <summary>Misconception 4: "All halogenoalkanes react at the same rate (or fluoroalkanes react fastest)."</summary>
-            <p style="margin:8px 0 0"><strong>Correction:</strong> C&ndash;X bond enthalpy controls the rate: C&ndash;I (228) is weakest and reacts fastest; C&ndash;F (492 kJ mol<sup>&minus;1</sup>) is strongest and barely reacts at all. Order: RI &gt; RBr &gt; RCl &#8811; RF.</p>
-          </details>
-          <details class="reveal hl">
-            <summary>Misconception 5: "Benzene decolourises bromine water like an alkene because it adds across double bonds."</summary>
-            <p style="margin:8px 0 0"><strong>Correction:</strong> Benzene's delocalised 6 &pi; electron ring is too stable to break by addition. It undergoes electrophilic substitution to preserve aromaticity, and bromine water stays orange with benzene.</p>
-          </details>
-          <details class="reveal hl">
-            <summary>Misconception 6: "A Lewis acid must contain H<sup>+</sup>."</summary>
-            <p style="margin:8px 0 0"><strong>Correction:</strong> Any electron-pair acceptor is a Lewis acid. BF<sub>3</sub>, AlCl<sub>3</sub>, and transition-metal cations like Cu<sup>2+</sup> and Fe<sup>3+</sup> are Lewis acids with no transferable proton at all.</p>
-          </details>
+        <h3 style="margin-top:26px">Examiner Myth-Busters &middot; Six Common R3.4 Misconceptions</h3>
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="m-tag">Misconception 1</span>
+            <p class="m-wrong">"Nucleophiles are always negatively charged."</p>
+            <p class="m-right"><strong>Correction:</strong> Neutral molecules with lone pairs (H<sub>2</sub>O, NH<sub>3</sub>, ROH, RNH<sub>2</sub>) are nucleophiles too. A negative charge makes a nucleophile stronger, but an available lone pair is the true requirement.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Misconception 2</span>
+            <p class="m-wrong">"Electrophiles must be positive ions."</p>
+            <p class="m-right"><strong>Correction:</strong> Neutral molecules with a &delta;+ end also act as electrophiles: HX has a permanent dipole, RX has a &delta;+ carbon, and Br<sub>2</sub> develops a temporary induced dipole near a C=C bond.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Misconception 3</span>
+            <p class="m-wrong">"S<sub>N</sub>1 and S<sub>N</sub>2 are both two-step reactions."</p>
+            <p class="m-right"><strong>Correction:</strong> Only S<sub>N</sub>1 is two-step (with a carbocation intermediate). S<sub>N</sub>2 is concerted (one single step passing through one transition state with partial bonds).</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Misconception 4</span>
+            <p class="m-wrong">"All halogenoalkanes react at the same rate (or fluoroalkanes react fastest)."</p>
+            <p class="m-right"><strong>Correction:</strong> C&ndash;X bond enthalpy controls the rate: C&ndash;I (228) is weakest and reacts fastest; C&ndash;F (492 kJ mol<sup>&minus;1</sup>) is strongest and barely reacts at all. Order: RI &gt; RBr &gt; RCl &#8811; RF.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Misconception 5</span>
+            <p class="m-wrong">"Benzene decolourises bromine water like an alkene because it adds across double bonds."</p>
+            <p class="m-right"><strong>Correction:</strong> Benzene's delocalised 6 &pi; electron ring is too stable to break by addition. It undergoes electrophilic substitution to preserve aromaticity, and bromine water stays orange with benzene.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Misconception 6</span>
+            <p class="m-wrong">"A Lewis acid must contain H<sup>+</sup>."</p>
+            <p class="m-right"><strong>Correction:</strong> Any electron-pair acceptor is a Lewis acid. BF<sub>3</sub>, AlCl<sub>3</sub>, and transition-metal cations like Cu<sup>2+</sup> and Fe<sup>3+</sup> are Lewis acids with no transferable proton at all.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -236,7 +248,12 @@
 
     const bzBtns = Array.prototype.slice.call(document.querySelectorAll("#bz-btns button"));
     const bzSvg = byId("bz-svg");
-    const bzOut = byId("bz-readout");
+    const bzStats = byId("bz-stats");
+    const bzNote = byId("bz-note");
+    const BZ_META = [
+      { elec: "General E<sup>+</sup>", inter: "4 &pi; e<sup>&minus;</sup> over 5 C", prod: "C<sub>6</sub>H<sub>5</sub>E + H<sup>+</sup>" },
+      { elec: "NO<sub>2</sub><sup>+</sup> (nitronium)", inter: "4 &pi; e<sup>&minus;</sup> over 5 C", prod: "C<sub>6</sub>H<sub>5</sub>NO<sub>2</sub> + H<sup>+</sup>" }
+    ];
     function showBz(idx) {
       bzBtns.forEach(function (b, i) {
         const act = i === idx;
@@ -244,12 +261,17 @@
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
       const m = BZ_MODES[idx];
+      const bm = BZ_META[idx];
       bzSvg.setAttribute("aria-label", m.label);
       bzSvg.innerHTML = m.svg;
-      bzOut.innerHTML =
-        '<div class="ro-k">' + m.title + '</div>' +
-        '<div class="ro-v">' + m.eq + '</div>' +
-        '<p style="margin:6px 0 0">' + m.note + '</p>';
+      bzStats.innerHTML =
+        '<div class="stat"><div class="k">Electrophile</div><div class="v">' + bm.elec + '</div></div>' +
+        '<div class="stat"><div class="k">Horseshoe Intermediate</div><div class="v">' + bm.inter + '</div></div>' +
+        '<div class="stat"><div class="k">Products</div><div class="v">' + bm.prod + '</div></div>';
+      bzNote.innerHTML =
+        '<div class="callout-title">' + m.title + '</div>' +
+        '<p style="margin:6px 0 4px"><strong>Pathway:</strong> ' + m.eq + '</p>' +
+        '<p style="margin:0">' + m.note + '</p>';
     }
     bzBtns.forEach(function (b) {
       b.addEventListener("click", function () { showBz(Number(b.dataset.bz)); });

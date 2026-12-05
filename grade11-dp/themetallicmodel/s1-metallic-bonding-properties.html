@@ -118,8 +118,14 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Interactive Metallic Bonding &amp; Properties Lab</h3>
-            <span class="badge sl" id="prop-badge">Mode 1: Lattice &amp; Electron Sea</span>
+            <div>
+              <span class="bench-kicker">Live Physics Simulation &middot; 4 Interactive Modes</span>
+              <h3>Metallic Bonding &amp; Properties Lab</h3>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge sl" id="prop-badge">Mode 1: Lattice &amp; Electron Sea</span>
+              <button class="btn" type="button" id="sim-pause-btn" aria-pressed="false" style="padding:5px 12px;font-size:13.5px">Pause motion</button>
+            </div>
           </div>
 
           <div class="btn-row" role="group" aria-label="Choose metallic property mode">
@@ -132,13 +138,16 @@
           <div id="prop-subcontrols" class="btn-row" style="margin-top:12px" role="group" aria-label="Mode controls"></div>
 
           <div class="svg-stage" style="margin-top:14px">
-            <svg id="prop-svg" viewBox="0 0 680 280" role="img" aria-label="Interactive metallic lattice and properties diagram" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto"></svg>
+            <canvas id="prop-canvas" width="680" height="280" style="width:100%;max-width:680px;aspect-ratio:680/280;display:block;margin:0 auto;border-radius:10px" aria-label="Live animated metallic lattice and delocalised electron sea simulation"></canvas>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px" aria-live="polite">
-            <div class="ro-card"><span class="ro-k">Particle Picture</span><span class="ro-v" id="ro-particle">Select a mode above.</span></div>
-            <div class="ro-card"><span class="ro-k">IB Exam Explanation</span><span class="ro-v" id="ro-exam">Select a mode above.</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k" id="st-k1">Cation Charge</div><div class="v" id="st-v1">1+</div></div>
+            <div class="stat"><div class="k" id="st-k2">Delocalised e<sup>&minus;</sup> / Atom</div><div class="v" id="st-v2">1</div></div>
+            <div class="stat"><div class="k" id="st-k3">Ionic Radius (&sect;10)</div><div class="v" id="st-v3">102 pm</div></div>
           </div>
+
+          <div class="callout wide" id="ro-explain" aria-live="polite"></div>
         </div>
 
         <div class="table-wrap" style="margin-top:20px">
@@ -178,6 +187,31 @@
         <div class="callout tip" style="margin-top:16px">
           <strong>Contrast with ionic compounds (S2.1 link):</strong> Why does NaCl shatter when hammered, whereas Na bends? In NaCl, shifting one layer aligns like charges (Na<sup>+</sup> next to Na<sup>+</sup>, Cl<sup>&minus;</sup> next to Cl<sup>&minus;</sup>), causing repulsion that splits the crystal. In a metal, the mobile electron sea cushions the cations in every direction, so the layers slide smoothly. Also, ionic solids do <em>not</em> conduct electricity because their ions are fixed; metals conduct as solids because their <strong>delocalised electrons</strong> are mobile.
         </div>
+
+        <h3 style="margin-top:24px">How to Write a Full-Mark Metallic Property Explanation</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Name Both Halves of the Metallic Lattice</h4>
+              <p>Always identify the regular <strong>lattice of metal cations</strong> and the <strong>sea of delocalised valence electrons</strong> held together by non-directional electrostatic attraction.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>State Exactly What Moves (and What Stays Put)</h4>
+              <p>For <strong>malleability</strong>, cation layers slide while attraction reforms in all directions. For <strong>electrical conductivity</strong>, delocalised electrons drift towards the positive terminal while cations stay vibrating in place. For <strong>thermal conductivity</strong>, both vibrating cations and fast-moving delocalised electrons transfer kinetic energy.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Link Directly to the Observable Property</h4>
+              <p>Close the causal chain: because metallic bonds reform without shattering, the metal bends; because mobile electrons carry charge in both solid and molten states, current flows; because strong electrostatic forces act throughout the giant lattice, large thermal energy is needed to melt it.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -190,7 +224,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Metal Selection &amp; Uses Bench</h3>
+            <div>
+              <span class="bench-kicker">Interactive Application Matcher &middot; 5 Metals</span>
+              <h3>Metal Selection &amp; Uses Bench</h3>
+            </div>
             <span class="badge sl">Click an application</span>
           </div>
           <div class="btn-row" role="group" aria-label="Choose a metal application">
@@ -201,7 +238,13 @@
             <button class="btn" type="button" data-use="au" aria-pressed="false">Gold (Micro-Contacts)</button>
           </div>
 
-          <div id="use-panel" class="readout" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Standout Property</div><div class="v" id="use-v1">Conductivity &amp; Ductility</div></div>
+            <div class="stat"><div class="k">Melting Point (&sect;8)</div><div class="v" id="use-v2">1085 &deg;C</div></div>
+            <div class="stat"><div class="k">Key Practical Factor</div><div class="v" id="use-v3">Affordable Cost</div></div>
+          </div>
+
+          <div id="use-panel" class="callout wide" aria-live="polite"></div>
         </div>
 
         <div class="table-wrap" style="margin-top:20px">
@@ -265,6 +308,20 @@
             <text x="507" y="192" text-anchor="middle" font-size="11" fill="#5A6573">Amber solute atoms distort layers &rarr; harder &amp; stronger</text>
           </svg>
         </div>
+
+        <h3 style="margin-top:24px">Examiner Myth-Busters (S2.3.1)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Paper 2 Mistake</span>
+            <p class="m-wrong">&ldquo;Pure copper is a metallic compound made of copper molecules.&rdquo;</p>
+            <p class="m-right"><strong>IB Reality:</strong> A pure metal is an <strong>element</strong> with a <strong>giant metallic lattice</strong> of cations and delocalised electrons. Never use &ldquo;compound&rdquo; or &ldquo;molecule&rdquo; for a pure metal.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Paper 2 Mistake</span>
+            <p class="m-wrong">&ldquo;Solid metals conduct electricity because their metal ions are free to move.&rdquo;</p>
+            <p class="m-right"><strong>IB Reality:</strong> In a solid metal, the <strong>cations stay in fixed lattice positions</strong> (vibrating in place). Electric current is carried solely by the mobile <strong>delocalised electrons</strong> drifting towards the positive terminal.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -290,211 +347,367 @@
   <script>
     mountChrome("s1-metallic-bonding-properties.html");
 
-    /* Interactive Metallic Bonding & Properties Lab */
+    /* Live Animated Metallic Bonding & Properties Canvas Simulator */
     (function () {
-      const svg = byId("prop-svg");
+      const canvas = byId("prop-canvas");
+      const ctx = canvas.getContext("2d");
       const sub = byId("prop-subcontrols");
       const badge = byId("prop-badge");
-      const roPart = byId("ro-particle");
-      const roExam = byId("ro-exam");
+      const pauseBtn = byId("sim-pause-btn");
+      const stK1 = byId("st-k1"), stV1 = byId("st-v1");
+      const stK2 = byId("st-k2"), stV2 = byId("st-v2");
+      const stK3 = byId("st-k3"), stV3 = byId("st-v3");
+      const roExplain = byId("ro-explain");
       const modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-pmode]"));
 
+      const W = 680, H = 280;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let paused = reduceMotion;
+      if (paused) {
+        pauseBtn.textContent = "Play motion";
+        pauseBtn.setAttribute("aria-pressed", "true");
+      }
+
       let mode = "lattice";
-      let state = { metal: "Na", sheared: false, voltOn: false, heated: false };
+      let state = { metal: "Na", shear: 0, volt: 0, temp: 25 };
+      let simTime = 0;
 
-      // Interstitial electron positions safely clear of 3x4 cations at cx=(145,275,405,535), cy=(82,142,202)
-      const INTERSTITIAL = [
-        [80, 74], [210, 74], [340, 74], [470, 74], [600, 74],
-        [80, 112], [210, 112], [340, 112], [470, 112], [600, 112],
-        [80, 172], [210, 172], [340, 172], [470, 172], [600, 172],
-        [80, 212], [210, 212], [340, 212], [470, 212], [600, 212],
-        [145, 112], [275, 112], [405, 112], [535, 112],
-        [145, 172], [275, 172], [405, 172], [535, 172],
-        [108, 142], [242, 142], [372, 142], [502, 142],
-        [108, 88], [242, 196], [372, 88], [502, 196]
-      ];
-
-      function drawLattice(metalKey) {
-        const cfg = {
-          Na: {
-            sym: "Na\u207A", r: 22, eCount: 12,
-            svgTitle: "Sodium (Na): 1+ cations, 1 delocalised e\u207B per atom",
-            part: "Sodium (Na): 1+ cations in regular lattice positions with 1 delocalised e<sup>&minus;</sup> per atom (12 e<sup>&minus;</sup> shown for 12 cations).",
-            exam: "Each Na atom delocalises 1 valence electron (3s<sup>1</sup>), giving a 1+ cation lattice and a relatively sparse electron sea."
-          },
-          Mg: {
-            sym: "Mg\u00B2\u207A", r: 19, eCount: 24,
-            svgTitle: "Magnesium (Mg): 2+ cations, 2 delocalised e\u207B per atom",
-            part: "Magnesium (Mg): smaller 2+ cations with 2 delocalised e<sup>&minus;</sup> per atom (24 e<sup>&minus;</sup> shown for 12 cations).",
-            exam: "Each Mg atom delocalises 2 valence electrons (3s<sup>2</sup>), creating a smaller 2+ cation and double the delocalised electron density."
-          },
-          Al: {
-            sym: "Al\u00B3\u207A", r: 16, eCount: 36,
-            svgTitle: "Aluminium (Al): 3+ cations, 3 delocalised e\u207B per atom",
-            part: "Aluminium (Al): small 3+ cations with 3 delocalised e<sup>&minus;</sup> per atom (36 e<sup>&minus;</sup> shown for 12 cations).",
-            exam: "Each Al atom delocalises 3 valence electrons (3s<sup>2</sup> 3p<sup>1</sup>), creating a small 3+ cation and a dense electron sea with stronger metallic bonding."
-          }
-        }[metalKey];
-
-        let out = '<rect x="16" y="14" width="648" height="252" rx="12" fill="#F6F9FD" stroke="#D5DAE1" stroke-width="1.5"/>';
-        out += '<text x="340" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3A5F">' + cfg.svgTitle + '</text>';
-
-        // Draw electrons first in clean interstitial gaps
-        for (let i = 0; i < cfg.eCount; i++) {
-          const p = INTERSTITIAL[i];
-          out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#D97706" stroke="#92400E" stroke-width="1"/>';
-          out += '<text x="' + p[0] + '" y="' + (p[1] + 3) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">e\u207B</text>';
-        }
-        // 3 rows x 4 cols of cations (cy = 82, 142, 202 -> max bottom 224)
-        for (let row = 0; row < 3; row++) {
-          for (let col = 0; col < 4; col++) {
-            const cx = 145 + col * 130;
-            const cy = 82 + row * 60;
-            out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + cfg.r + '" fill="#1F5A96" stroke="#163E68" stroke-width="2"/>';
-            out += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">' + cfg.sym + '</text>';
-          }
-        }
-        out += '<text x="340" y="252" text-anchor="middle" font-size="11.5" fill="#5A6573">Blue spheres: metal cations vibrating about fixed lattice positions &middot; Amber dots: mobile delocalised electrons</text>';
-        svg.innerHTML = out;
-        roPart.innerHTML = cfg.part;
-        roExam.innerHTML = cfg.exam;
+      // Deterministic pseudo-random electrons (36 max)
+      const electrons = [];
+      for (let i = 0; i < 36; i++) {
+        const ang = ((i * 137.5) % 360) * Math.PI / 180;
+        electrons.push({
+          x: 96 + ((i * 53 + (i % 4) * 23) % 488),
+          y: 56 + ((i * 37 + (i % 5) * 19) % 168),
+          vx: Math.cos(ang) * 1.45,
+          vy: Math.sin(ang) * 1.45
+        });
       }
 
-      function drawMalleable(sheared) {
-        const shift = sheared ? 52 : 0;
-        let out = '<rect x="16" y="14" width="648" height="252" rx="12" fill="#F6F9FD" stroke="#D5DAE1" stroke-width="1.5"/>';
-        out += '<text x="340" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3A5F">' +
-          (sheared ? "Sideways force applied: top cation layer slides without breaking the lattice" : "Rest state: regular layers of cations surrounded by delocalised electrons") + '</text>';
-
-        // Force arrow
-        out += '<line x1="36" y1="82" x2="105" y2="82" stroke="#B91C1C" stroke-width="4"/>';
-        out += '<polygon points="105,74 121,82 105,90" fill="#B91C1C"/>';
-        out += '<text x="72" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">' + (sheared ? "Sideways force" : "Ready") + '</text>';
-
-        // Interstitial electron sea drawn behind cations
-        const ePts = [
-          [140, 112], [215, 112], [305, 112], [395, 112], [485, 112], [575, 112],
-          [140, 172], [215, 172], [305, 172], [395, 172], [485, 172], [575, 172],
-          [180, 62], [290, 62], [400, 62], [510, 62], [235, 224], [435, 224]
-        ];
-        ePts.forEach(function (p) {
-          const ex = p[0] + (sheared && p[1] < 130 ? 22 : 0);
-          out += '<circle cx="' + ex + '" cy="' + p[1] + '" r="5" fill="#D97706"/>';
-        });
-
-        for (let row = 0; row < 3; row++) {
-          const dx = row === 0 ? shift : (row === 1 ? Math.round(shift * 0.35) : 0);
-          for (let col = 0; col < 5; col++) {
-            const cx = 165 + col * 92 + dx;
-            const cy = 82 + row * 60;
-            out += '<circle cx="' + cx + '" cy="' + cy + '" r="19" fill="#1F5A96" stroke="#163E68" stroke-width="2"/>';
-            out += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">M\u207A</text>';
-          }
-        }
-        out += '<text x="340" y="252" text-anchor="middle" font-size="11.5" fill="#5A6573">' +
-          (sheared ? "Non-directional electrostatic attraction reforms immediately between shifted cations and the electron sea." : "Click Apply shear (sideways) force to slide the layers.") + '</text>';
-        svg.innerHTML = out;
-        roPart.innerHTML = sheared
-          ? "Top layer shifts sideways; the delocalised electron sea adjusts around every cation (<em>malleable</em> = hammered into sheets; <em>ductile</em> = drawn into wires)."
-          : "Uniform layers of identical metal cations held in a non-directional electron sea (<em>malleable</em> = hammered into sheets; <em>ductile</em> = drawn into wires).";
-        roExam.innerHTML = "Metals are malleable and ductile because layers of cations can slide over each other while non-directional electrostatic attraction between cations and delocalised electrons reforms without shattering the lattice.";
+      function setStats(k1, v1, k2, v2, k3, v3, tone, html) {
+        stK1.innerHTML = k1; stV1.innerHTML = v1;
+        stK2.innerHTML = k2; stV2.innerHTML = v2;
+        stK3.innerHTML = k3; stV3.innerHTML = v3;
+        roExplain.className = "callout wide" + (tone ? " " + tone : "");
+        roExplain.innerHTML = html;
       }
 
-      function drawElectric(voltOn) {
-        let out = '<defs><marker id="e-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#D97706"/></marker></defs>';
-        out += '<rect x="16" y="14" width="648" height="252" rx="12" fill="#F6F9FD" stroke="#D5DAE1" stroke-width="1.5"/>';
-        out += '<text x="340" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3A5F">' +
-          (voltOn ? "Potential difference ON: delocalised electrons drift towards the positive terminal" : "Potential difference OFF: delocalised electrons move randomly in all directions") + '</text>';
-
-        // Terminals (height 146 -> bottom 208, label at 226, caption at 252 -> zero collision)
-        out += '<rect x="34" y="62" width="44" height="146" rx="8" fill="' + (voltOn ? "#1F5A96" : "#CBD5E1") + '"/>';
-        out += '<text x="56" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="' + (voltOn ? "#FFFFFF" : "#475569") + '">&minus;</text>';
-        out += '<text x="56" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Negative</text>';
-
-        out += '<rect x="602" y="62" width="44" height="146" rx="8" fill="' + (voltOn ? "#B91C1C" : "#CBD5E1") + '"/>';
-        out += '<text x="624" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="' + (voltOn ? "#FFFFFF" : "#475569") + '">+</text>';
-        out += '<text x="624" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Positive</text>';
-
-        // Fixed cations
-        for (let row = 0; row < 3; row++) {
-          for (let col = 0; col < 5; col++) {
-            const cx = 148 + col * 96;
-            const cy = 86 + row * 52;
-            out += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#1F5A96" stroke="#163E68" stroke-width="1.5"/>';
-            out += '<text x="' + cx + '" y="' + (cy + 4.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">M\u207A</text>';
-          }
-        }
-        // Electrons with arrowheads
-        const ePos = [
-          [112, 64], [202, 64], [308, 64], [412, 64], [516, 64],
-          [116, 112], [224, 112], [336, 112], [442, 112], [536, 112],
-          [118, 166], [218, 166], [326, 166], [434, 166], [532, 166]
-        ];
-        const randDirs = [[14,-10],[-12,12],[10,14],[-14,-8],[12,10],[-10,-12],[14,8],[-12,10],[10,-14],[-14,8],[12,-10],[-10,14],[14,-6],[-12,-12],[8,14]];
-        ePos.forEach(function (p, i) {
-          const ex = p[0], ey = p[1];
-          const dx = voltOn ? 24 : randDirs[i][0];
-          const dy = voltOn ? 0 : randDirs[i][1];
-          out += '<line x1="' + ex + '" y1="' + ey + '" x2="' + (ex + dx) + '" y2="' + (ey + dy) + '" stroke="#D97706" stroke-width="2" marker-end="url(#e-arr)"/>';
-          out += '<circle cx="' + ex + '" cy="' + ey + '" r="4.5" fill="#D97706"/>';
-        });
-        out += '<text x="340" y="252" text-anchor="middle" font-size="11.5" fill="#5A6573">' +
-          (voltOn ? "Cations vibrate in place; net drift of mobile delocalised electrons produces electric current." : "With no voltage, random electron motion cancels out (zero net current).") + '</text>';
-        svg.innerHTML = out;
-        roPart.innerHTML = voltOn
-          ? "Delocalised electrons are repelled by the negative terminal and drift towards the positive terminal."
-          : "Delocalised electrons move rapidly in random directions; net current is zero.";
-        roExam.innerHTML = "Metals conduct electricity in both solid and molten states because delocalised electrons are free to move and carry charge towards the positive terminal when a potential difference (voltage) is applied. Across Period 3 (Na &rarr; Mg &rarr; Al), more delocalised electrons per atom increase conductivity.";
-      }
-
-      function drawThermal(heated) {
-        let out = '<rect x="16" y="14" width="648" height="252" rx="12" fill="#F6F9FD" stroke="#D5DAE1" stroke-width="1.5"/>';
-        out += '<text x="340" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3A5F">' +
-          (heated ? "Heat applied on left: vibrating cations + fast delocalised electrons transfer kinetic energy" : "Room temperature: cations vibrate gently about fixed lattice positions") + '</text>';
-
-        if (heated) {
-          out += '<rect x="32" y="68" width="48" height="142" rx="8" fill="#DC2626"/>';
-          out += '<text x="56" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">HOT</text>';
-          out += '<text x="56" y="154" text-anchor="middle" font-size="11" fill="#FEE2E2">End</text>';
-          out += '<rect x="600" y="68" width="48" height="142" rx="8" fill="#3B82F6"/>';
-          out += '<text x="624" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">COOL</text>';
-          out += '<text x="624" y="154" text-anchor="middle" font-size="11" fill="#DBEAFE">End</text>';
-        }
-
-        // Subtle delocalised electron dots visible in both states
-        const tElecs = [[116, 114], [198, 114], [294, 114], [390, 114], [486, 114], [198, 166], [294, 166], [390, 166], [486, 166]];
-        tElecs.forEach(function (p) {
-          out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#D97706" opacity="' + (heated ? "0.95" : "0.6") + '"/>';
-        });
-
-        const heatCols = ["#DC2626", "#EA580C", "#D97706", "#2563EB", "#1F5A96"];
-        for (let row = 0; row < 3; row++) {
-          for (let col = 0; col < 5; col++) {
-            const cx = 148 + col * 96;
-            const cy = 88 + row * 52;
-            const fill = heated ? heatCols[col] : "#1F5A96";
-            if (heated && col <= 2) {
-              out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (22 - col * 2) + '" fill="none" stroke="' + fill + '" stroke-width="1.5" stroke-dasharray="3 3"/>';
-            }
-            out += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + fill + '"/>';
-            out += '<text x="' + cx + '" y="' + (cy + 4.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">M\u207A</text>';
-          }
-        }
-        if (heated) {
-          out += '<path d="M 110 64 Q 270 48 490 64" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="5 3"/>';
-          out += '<polygon points="490,58 504,64 490,70" fill="#B45309"/>';
-          out += '<text x="340" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">Fast delocalised e\u207B carry heat</text>';
-          out += '<text x="148" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">Stronger vibration</text>';
-          out += '<text x="340" y="252" text-anchor="middle" font-size="11.5" fill="#5A6573">Fast-moving delocalised electrons carry kinetic energy across the metal much faster than cation vibrations alone.</text>';
+      function updateReadout() {
+        if (mode === "lattice") {
+          const cfg = {
+            Na: { q: "1+", e: "1 (3s<sup>1</sup>)", r: "102 pm", tone: "", html: "<p><strong>Lattice picture (Sodium):</strong> Each Na atom delocalises 1 valence electron (3s<sup>1</sup>), leaving a regular lattice of relatively large Na<sup>+</sup> cations (102 pm) in a sparse sea of mobile electrons (12 e<sup>&minus;</sup> shown for 12 cations). Because the electrostatic attraction is comparatively weak, Na is soft and melts at 97.79 &deg;C.</p>" },
+            Mg: { q: "2+", e: "2 (3s<sup>2</sup>)", r: "72 pm",  tone: "", html: "<p><strong>Lattice picture (Magnesium):</strong> Each Mg atom delocalises 2 valence electrons (3s<sup>2</sup>), forming smaller Mg<sup>2+</sup> cations (72 pm) surrounded by double the delocalised electron density (24 e<sup>&minus;</sup> shown for 12 cations). The stronger electrostatic attraction raises the melting point to 650.0 &deg;C.</p>" },
+            Al: { q: "3+", e: "3 (3s<sup>2</sup> 3p<sup>1</sup>)", r: "54 pm", tone: "good", html: "<p><strong>Lattice picture (Aluminium):</strong> Each Al atom delocalises 3 valence electrons (3s<sup>2</sup> 3p<sup>1</sup>), creating small Al<sup>3+</sup> cations (54 pm) in a dense sea of mobile electrons (36 e<sup>&minus;</sup> shown for 12 cations). Higher charge density and more mobile electrons strengthen metallic bonding and boost electrical conductivity.</p>" }
+          }[state.metal];
+          setStats("Cation Charge", cfg.q, "Delocalised e<sup>&minus;</sup> / Atom", cfg.e, "Ionic Radius (&sect;10)", cfg.r, cfg.tone, cfg.html);
+        } else if (mode === "malleable") {
+          const s = state.shear;
+          setStats(
+            "Shear Force", s + "%",
+            "Bond Direction", "Non-directional",
+            "Lattice State", s === 0 ? "Regular Rows" : "Slides Intact",
+            s > 0 ? "good" : "",
+            s > 0
+              ? "<p><strong>Malleability &amp; ductility (" + s + "% sideways shear):</strong> The upper cation layers slide smoothly sideways while the mobile sea of delocalised electrons flows continuously around every cation. Because electrostatic attraction acts equally in all directions (non-directional), metallic bonds reform immediately in the new positions without shattering the lattice (<em>malleable</em> = hammered into sheets; <em>ductile</em> = drawn into wires).</p>"
+              : "<p><strong>Rest state (0% shear):</strong> Identical metal cations vibrate gently in evenly spaced layers surrounded by a non-directional electron sea. Drag the <strong>Shear force</strong> slider above to slide the layers and see why metals bend rather than shatter like ionic crystals.</p>"
+          );
+        } else if (mode === "electric") {
+          const v = state.volt;
+          setStats(
+            "Potential Difference", v + " V",
+            "Mobile Charge Carriers", "Delocalised e<sup>&minus;</sup>",
+            "Net Drift Speed", v === 0 ? "0 (Random)" : (v * 0.4).toFixed(1) + " rel. units",
+            v > 0 ? "good" : "",
+            v > 0
+              ? "<p><strong>Electrical conduction (" + v + " V applied):</strong> Delocalised electrons are repelled by the negative (&minus;) terminal and acquire a net drift velocity towards the positive (+) terminal, carrying electric current while cations remain vibrating in fixed lattice positions. Higher voltage increases the net drift rate; metals conduct in both solid and molten states because delocalised electrons remain mobile in both.</p>"
+              : "<p><strong>Zero potential difference (0 V):</strong> Delocalised electrons still zip rapidly throughout the lattice, but their motion is random in all directions so opposing motions cancel out (zero net current). Increase the <strong>Voltage</strong> slider above to drive net electron drift towards the positive terminal.</p>"
+          );
         } else {
-          out += '<text x="340" y="252" text-anchor="middle" font-size="11.5" fill="#5A6573">Click Apply heat on left to see both lattice vibration and heat transfer by moving electrons.</text>';
+          const t = state.temp;
+          const tk = (t + 273.15).toFixed(0);
+          setStats(
+            "Hot-End Temp", t + " &deg;C (" + tk + " K)",
+            "Energy Carriers", "Cations + e<sup>&minus;</sup>",
+            "Thermal Flow", t <= 30 ? "Equilibrium" : "Rapid Left &rarr; Right",
+            t > 150 ? "warn" : (t > 30 ? "good" : ""),
+            t > 30
+              ? "<p><strong>Thermal conduction (left end at " + t + " &deg;C / " + tk + " K):</strong> Two mechanisms transfer kinetic energy from left to right: (1) hot-end cations vibrate with larger amplitude (red/orange rings) and collide with neighbouring cations; (2) fast-moving delocalised electrons absorb kinetic energy in the hot zone and zip rapidly across the lattice to the cool end, conducting heat much faster than vibrations alone.</p>"
+              : "<p><strong>Room temperature (25 &deg;C / 298 K):</strong> All metal cations vibrate with the same gentle amplitude and delocalised electrons move randomly with no net heat flow. Drag the <strong>Hot-end temperature</strong> slider above to heat the left end.</p>"
+          );
         }
-        svg.innerHTML = out;
-        roPart.innerHTML = heated
-          ? "Hot-end cations vibrate vigorously (red rings) and collide with neighbours while delocalised electrons carry kinetic energy rapidly towards the cool end."
-          : "All cations vibrate equally at room temperature with no net heat flow.";
-        roExam.innerHTML = "Metals are good thermal conductors for two reasons: (1) vibrating cations transfer kinetic energy to neighbouring cations; (2) delocalised electrons absorb kinetic energy from vibrating cations and move rapidly through the lattice.";
       }
+
+      function rrect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, W, H);
+        // Card background
+        rrect(12, 10, W - 24, H - 20, 12);
+        ctx.fillStyle = "#F6F9FD";
+        ctx.fill();
+        ctx.strokeStyle = "#D5DAE1";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = "700 13.5px -apple-system, Segoe UI, Arial, sans-serif";
+        ctx.fillStyle = "#1F3A5F";
+        ctx.textAlign = "center";
+
+        const activeE = mode === "lattice"
+          ? (state.metal === "Na" ? 12 : state.metal === "Mg" ? 24 : 36)
+          : 22;
+
+        // Update & draw electrons
+        const minX = (mode === "electric" || mode === "thermal") ? 88 : 54;
+        const maxX = (mode === "electric" || mode === "thermal") ? 592 : 626;
+        const minY = 54, maxY = 232;
+
+        for (let i = 0; i < activeE; i++) {
+          const e = electrons[i];
+          if (!paused) {
+            let dvx = 0;
+            let speedMult = 1;
+            if (mode === "electric" && state.volt > 0) {
+              dvx = (state.volt / 12) * 2.6;
+            } else if (mode === "thermal" && state.temp > 25) {
+              const hotBoost = Math.max(0, 1 - (e.x - minX) / (maxX - minX));
+              speedMult = 1 + hotBoost * ((state.temp - 25) / 300);
+            }
+            e.x += (e.vx * speedMult + dvx);
+            e.y += e.vy * speedMult;
+            if (mode === "electric" && state.volt > 0) {
+              if (e.x > maxX) e.x = minX;
+              if (e.x < minX) e.x = maxX;
+            } else {
+              if (e.x < minX) { e.x = minX; e.vx = Math.abs(e.vx); }
+              if (e.x > maxX) { e.x = maxX; e.vx = -Math.abs(e.vx); }
+            }
+            if (e.y < minY) { e.y = minY; e.vy = Math.abs(e.vy); }
+            if (e.y > maxY) { e.y = maxY; e.vy = -Math.abs(e.vy); }
+          }
+
+          // Drift vector tail in electric mode
+          if (mode === "electric" && state.volt > 0) {
+            const tail = 8 + (state.volt / 12) * 14;
+            ctx.beginPath();
+            ctx.moveTo(e.x, e.y);
+            ctx.lineTo(Math.min(maxX, e.x + tail), e.y);
+            ctx.strokeStyle = "#D97706";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = (mode === "thermal" && state.temp > 100 && e.x < 300) ? "#EA580C" : "#D97706";
+          ctx.fill();
+          ctx.strokeStyle = "#92400E";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Mode-specific title, terminals, and cations
+        ctx.fillStyle = "#1F3A5F";
+        ctx.font = "700 13.5px -apple-system, Segoe UI, Arial, sans-serif";
+        ctx.textAlign = "center";
+        if (mode === "lattice") {
+          const sym = state.metal === "Na" ? "Na\u207A" : state.metal === "Mg" ? "Mg\u00B2\u207A" : "Al\u00B3\u207A";
+          const rad = state.metal === "Na" ? 22 : state.metal === "Mg" ? 19 : 16;
+          ctx.fillText(state.metal + " Lattice: " + (state.metal === "Na" ? "1+" : state.metal === "Mg" ? "2+" : "3+") + " cations vibrating in a mobile sea of " + activeE + " delocalised e\u207B", W / 2, 34);
+          for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 4; col++) {
+              const phase = simTime * 0.08 + row * 1.7 + col * 2.3;
+              const jx = paused ? 0 : Math.sin(phase) * 1.6;
+              const jy = paused ? 0 : Math.cos(phase * 1.2) * 1.6;
+              const cx = 145 + col * 130 + jx;
+              const cy = 84 + row * 58 + jy;
+              ctx.beginPath();
+              ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+              ctx.fillStyle = "#1F5A96";
+              ctx.fill();
+              ctx.strokeStyle = "#163E68";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.fillStyle = "#FFFFFF";
+              ctx.font = "700 12.5px -apple-system, Segoe UI, Arial, sans-serif";
+              ctx.fillText(sym, cx, cy + 4.5);
+            }
+          }
+          ctx.fillStyle = "#5A6573";
+          ctx.font = "11.5px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("Blue spheres: cations vibrating about lattice positions \u00B7 Amber particles: mobile delocalised electrons", W / 2, 256);
+        } else if (mode === "malleable") {
+          const shift = (state.shear / 100) * 62;
+          ctx.fillText(state.shear > 0 ? "Sideways Shear (" + state.shear + "%): Layers slide smoothly while electron sea holds lattice intact" : "Rest State (0% Shear): Regular layers of cations in a non-directional electron sea", W / 2, 34);
+          // Shear force arrow
+          ctx.strokeStyle = "#B91C1C";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(32, 84);
+          ctx.lineTo(86 + (state.shear / 100) * 18, 84);
+          ctx.stroke();
+          const tipX = 96 + (state.shear / 100) * 18;
+          ctx.fillStyle = "#B91C1C";
+          ctx.beginPath();
+          ctx.moveTo(tipX, 84);
+          ctx.lineTo(tipX - 12, 76);
+          ctx.lineTo(tipX - 12, 92);
+          ctx.closePath();
+          ctx.fill();
+          ctx.font = "700 11px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText(state.shear > 0 ? "Shear " + state.shear + "%" : "Ready", 66, 68);
+
+          for (let row = 0; row < 3; row++) {
+            const dx = row === 0 ? shift : (row === 1 ? shift * 0.4 : 0);
+            for (let col = 0; col < 5; col++) {
+              const phase = simTime * 0.08 + row * 1.9 + col * 2.1;
+              const jx = paused ? 0 : Math.sin(phase) * 1.2;
+              const jy = paused ? 0 : Math.cos(phase) * 1.2;
+              const cx = 158 + col * 92 + dx + jx;
+              const cy = 84 + row * 58 + jy;
+              ctx.beginPath();
+              ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+              ctx.fillStyle = "#1F5A96";
+              ctx.fill();
+              ctx.strokeStyle = "#163E68";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.fillStyle = "#FFFFFF";
+              ctx.font = "700 12px -apple-system, Segoe UI, Arial, sans-serif";
+              ctx.fillText("M\u207A", cx, cy + 4);
+            }
+          }
+          ctx.fillStyle = "#5A6573";
+          ctx.font = "11.5px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("Non-directional attraction reforms around shifted cations so the lattice bends without shattering.", W / 2, 256);
+        } else if (mode === "electric") {
+          ctx.fillText(state.volt > 0 ? "Potential Difference = " + state.volt + " V: Delocalised e\u207B drift towards (+) terminal" : "Potential Difference = 0 V: Random electron motion cancels out (zero net current)", W / 2, 34);
+          // Terminals
+          rrect(32, 62, 44, 148, 8);
+          ctx.fillStyle = state.volt > 0 ? "#1F5A96" : "#CBD5E1";
+          ctx.fill();
+          ctx.fillStyle = state.volt > 0 ? "#FFFFFF" : "#475569";
+          ctx.font = "700 22px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("\u2212", 54, 143);
+          ctx.fillStyle = "#475569";
+          ctx.font = "700 11px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("Negative", 54, 226);
+
+          rrect(604, 62, 44, 148, 8);
+          ctx.fillStyle = state.volt > 0 ? "#B91C1C" : "#CBD5E1";
+          ctx.fill();
+          ctx.fillStyle = state.volt > 0 ? "#FFFFFF" : "#475569";
+          ctx.font = "700 22px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("+", 626, 143);
+          ctx.fillStyle = "#475569";
+          ctx.font = "700 11px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("Positive", 626, 226);
+
+          for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 5; col++) {
+              const phase = simTime * 0.08 + row * 1.5 + col * 2.4;
+              const jx = paused ? 0 : Math.sin(phase) * 1.3;
+              const jy = paused ? 0 : Math.cos(phase) * 1.3;
+              const cx = 148 + col * 96 + jx;
+              const cy = 86 + row * 52 + jy;
+              ctx.beginPath();
+              ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+              ctx.fillStyle = "#1F5A96";
+              ctx.fill();
+              ctx.strokeStyle = "#163E68";
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.fillStyle = "#FFFFFF";
+              ctx.font = "700 12px -apple-system, Segoe UI, Arial, sans-serif";
+              ctx.fillText("M\u207A", cx, cy + 4);
+            }
+          }
+          ctx.fillStyle = "#5A6573";
+          ctx.font = "11.5px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText(state.volt > 0 ? "Cations stay vibrating in fixed positions; mobile delocalised electrons carry the current." : "Increase voltage to drive net electron drift towards the positive terminal.", W / 2, 256);
+        } else {
+          const hotFrac = (state.temp - 25) / 575;
+          ctx.fillText(state.temp > 30 ? "Hot Left End (" + state.temp + " \u00B0C): Vigorous cation vibrations + fast delocalised e\u207B conduct heat" : "Room Temperature (25 \u00B0C): Uniform gentle cation vibration, zero net heat flow", W / 2, 34);
+          if (state.temp > 30) {
+            rrect(32, 66, 46, 144, 8);
+            ctx.fillStyle = "#DC2626";
+            ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "700 12.5px -apple-system, Segoe UI, Arial, sans-serif";
+            ctx.fillText("HOT", 55, 134);
+            ctx.font = "10.5px -apple-system, Segoe UI, Arial, sans-serif";
+            ctx.fillText(state.temp + "\u00B0C", 55, 152);
+
+            rrect(602, 66, 46, 144, 8);
+            ctx.fillStyle = "#2563EB";
+            ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "700 12.5px -apple-system, Segoe UI, Arial, sans-serif";
+            ctx.fillText("COOL", 625, 134);
+            ctx.font = "10.5px -apple-system, Segoe UI, Arial, sans-serif";
+            ctx.fillText("25\u00B0C", 625, 152);
+          }
+          const heatCols = ["#DC2626", "#EA580C", "#D97706", "#2563EB", "#1F5A96"];
+          for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 5; col++) {
+              const colHeat = Math.max(0, 1 - col * 0.25) * hotFrac;
+              const amp = 1.2 + colHeat * 6.5;
+              const freq = 0.08 + colHeat * 0.16;
+              const phase = simTime * freq + row * 1.9 + col * 2.5;
+              const jx = paused ? 0 : Math.sin(phase) * amp;
+              const jy = paused ? 0 : Math.cos(phase * 1.3) * amp;
+              const cx = 148 + col * 96 + jx;
+              const cy = 88 + row * 52 + jy;
+              const fill = state.temp > 30 ? heatCols[col] : "#1F5A96";
+              if (state.temp > 60 && col <= 2) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 20 + colHeat * 4, 0, Math.PI * 2);
+                ctx.strokeStyle = fill;
+                ctx.lineWidth = 1.3;
+                ctx.setLineDash([3, 3]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+              }
+              ctx.beginPath();
+              ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+              ctx.fillStyle = fill;
+              ctx.fill();
+              ctx.fillStyle = "#FFFFFF";
+              ctx.font = "700 12px -apple-system, Segoe UI, Arial, sans-serif";
+              ctx.fillText("M\u207A", cx, cy + 4);
+            }
+          }
+          ctx.fillStyle = "#5A6573";
+          ctx.font = "11.5px -apple-system, Segoe UI, Arial, sans-serif";
+          ctx.fillText("Fast delocalised electrons carry kinetic energy across the metal much faster than cation vibrations alone.", W / 2, 256);
+        }
+      }
+
+      function tick() {
+        if (!paused) simTime += 1;
+        drawFrame();
+        requestAnimationFrame(tick);
+      }
+
+      pauseBtn.addEventListener("click", function () {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
+        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        drawFrame();
+      });
 
       function buildSubControls() {
         sub.innerHTML = "";
@@ -504,66 +717,71 @@
           lbl.textContent = "Choose metal:";
           sub.appendChild(lbl);
           ["Na", "Mg", "Al"].forEach(function (m) {
-            const b = el("button", "btn", m + (m === "Na" ? " (1+)" : m === "Mg" ? " (2+)" : " (3+)"));
+            const b = el("button", "btn" + (state.metal === m ? " active" : ""), m + (m === "Na" ? " (1+)" : m === "Mg" ? " (2+)" : " (3+)"));
             b.type = "button";
             b.dataset.subval = m;
-            b.addEventListener("click", function () { state.metal = m; syncSubButtons(); drawCurrent(); });
+            b.setAttribute("aria-pressed", state.metal === m ? "true" : "false");
+            b.addEventListener("click", function () {
+              state.metal = m;
+              Array.prototype.forEach.call(sub.querySelectorAll("button[data-subval]"), function (x) {
+                const on = x.dataset.subval === m;
+                x.classList.toggle("active", on);
+                x.setAttribute("aria-pressed", on ? "true" : "false");
+              });
+              updateReadout();
+              drawFrame();
+            });
             sub.appendChild(b);
           });
         } else if (mode === "malleable") {
           badge.textContent = "Mode 2: Malleability & Ductility";
-          lbl.textContent = "Test state:";
+          lbl.textContent = "Shear force:";
           sub.appendChild(lbl);
-          [["0", "Rest state"], ["1", "Apply shear (sideways) force"]].forEach(function (pair) {
-            const b = el("button", "btn", pair[1]);
-            b.type = "button";
-            b.dataset.subval = pair[0];
-            b.addEventListener("click", function () { state.sheared = pair[0] === "1"; syncSubButtons(); drawCurrent(); });
-            sub.appendChild(b);
+          const rng = document.createElement("input");
+          rng.type = "range"; rng.min = "0"; rng.max = "100"; rng.step = "5"; rng.value = String(state.shear);
+          rng.setAttribute("aria-label", "Sideways shear force percentage");
+          rng.style.width = "200px";
+          const out = el("span", "badge sl", state.shear + "%");
+          rng.addEventListener("input", function () {
+            state.shear = Number(rng.value);
+            out.textContent = state.shear + "%";
+            updateReadout();
+            drawFrame();
           });
+          sub.appendChild(rng); sub.appendChild(out);
         } else if (mode === "electric") {
           badge.textContent = "Mode 3: Electrical Conductivity";
-          lbl.textContent = "Test state:";
+          lbl.textContent = "Voltage (V):";
           sub.appendChild(lbl);
-          [["0", "Potential difference (voltage) OFF"], ["1", "Potential difference (voltage) ON"]].forEach(function (pair) {
-            const b = el("button", "btn", pair[1]);
-            b.type = "button";
-            b.dataset.subval = pair[0];
-            b.addEventListener("click", function () { state.voltOn = pair[0] === "1"; syncSubButtons(); drawCurrent(); });
-            sub.appendChild(b);
+          const rng = document.createElement("input");
+          rng.type = "range"; rng.min = "0"; rng.max = "12"; rng.step = "1"; rng.value = String(state.volt);
+          rng.setAttribute("aria-label", "Applied potential difference in volts");
+          rng.style.width = "200px";
+          const out = el("span", "badge sl", state.volt + " V");
+          rng.addEventListener("input", function () {
+            state.volt = Number(rng.value);
+            out.textContent = state.volt + " V";
+            updateReadout();
+            drawFrame();
           });
+          sub.appendChild(rng); sub.appendChild(out);
         } else {
           badge.textContent = "Mode 4: Thermal Conductivity";
-          lbl.textContent = "Test state:";
+          lbl.textContent = "Hot-end temp:";
           sub.appendChild(lbl);
-          [["0", "Room temperature"], ["1", "Apply heat on left"]].forEach(function (pair) {
-            const b = el("button", "btn", pair[1]);
-            b.type = "button";
-            b.dataset.subval = pair[0];
-            b.addEventListener("click", function () { state.heated = pair[0] === "1"; syncSubButtons(); drawCurrent(); });
-            sub.appendChild(b);
+          const rng = document.createElement("input");
+          rng.type = "range"; rng.min = "25"; rng.max = "600"; rng.step = "25"; rng.value = String(state.temp);
+          rng.setAttribute("aria-label", "Left-end temperature in degrees Celsius");
+          rng.style.width = "200px";
+          const out = el("span", "badge sl", state.temp + " \u00B0C");
+          rng.addEventListener("input", function () {
+            state.temp = Number(rng.value);
+            out.textContent = state.temp + " \u00B0C";
+            updateReadout();
+            drawFrame();
           });
+          sub.appendChild(rng); sub.appendChild(out);
         }
-        syncSubButtons();
-      }
-
-      function syncSubButtons() {
-        const curVal = mode === "lattice" ? state.metal
-          : mode === "malleable" ? (state.sheared ? "1" : "0")
-          : mode === "electric" ? (state.voltOn ? "1" : "0")
-          : (state.heated ? "1" : "0");
-        Array.prototype.forEach.call(sub.querySelectorAll("button[data-subval]"), function (b) {
-          const on = b.dataset.subval === curVal;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-      }
-
-      function drawCurrent() {
-        if (mode === "lattice") drawLattice(state.metal);
-        else if (mode === "malleable") drawMalleable(state.sheared);
-        else if (mode === "electric") drawElectric(state.voltOn);
-        else drawThermal(state.heated);
       }
 
       modeBtns.forEach(function (b) {
@@ -575,27 +793,48 @@
             x.setAttribute("aria-pressed", on ? "true" : "false");
           });
           buildSubControls();
-          drawCurrent();
+          updateReadout();
+          drawFrame();
         });
       });
 
       buildSubControls();
-      drawCurrent();
+      updateReadout();
+      drawFrame();
+      requestAnimationFrame(tick);
     })();
 
     /* Metal Selection & Uses Bench */
     (function () {
       const data = {
-        cu: '<strong>Copper (Electrical Wiring &amp; Cables):</strong> Chosen for its <strong>very high electrical conductivity</strong> (second only to silver, at a fraction of the cost), <strong>ductility</strong> (easily drawn into thin, flexible wires), and good corrosion resistance.',
-        al: '<strong>Aluminium (Food Cans, Aircraft Frames &amp; Overhead Power Lines):</strong> Chosen because it is <strong>non-toxic</strong>, <strong>malleable</strong>, has a <strong>high strength-to-weight ratio (low density)</strong>, and forms a thin <strong>passive oxide layer</strong> (a thin, unreactive Al<sub>2</sub>O<sub>3</sub> coating that seals and protects the metal) in air and water. Drinks cans add an internal polymer lining for acidic beverages, and aircraft frames use stronger aluminium alloys.',
-        steel: '<strong>Stainless Steel (Cutlery, Surgical Tools &amp; Kitchen Sinks):</strong> An alloy of <strong>iron, carbon, and chromium</strong> (and often nickel). Chosen for its <strong>high strength and hardness</strong> (disrupted lattice layers resist sliding), <strong>lustre</strong> (shiny surface), and strong <strong>corrosion resistance</strong>.',
-        w: '<strong>Tungsten (Incandescent Lamp Filaments &amp; Heating Coils):</strong> Chosen for its <strong>very high melting point</strong> (3414 &deg;C, Data Booklet Section 8) and high <strong>tensile strength</strong> (resistance to snapping when stretched) at white-hot temperatures, while still conducting electricity.',
-        au: '<strong>Gold (High-Precision Electronic Connectors):</strong> Chosen for its <strong>high electrical conductivity</strong>, high <strong>malleability</strong> (can be plated into ultra-thin layers), and <strong>chemical unreactivity</strong> (does not <em>tarnish</em>, meaning it does not dull or corrode in air on circuit contacts).'
+        cu: {
+          v1: "Conductivity &amp; Ductility", v2: "1085 &deg;C", v3: "Affordable Cost",
+          html: '<p><strong>Copper (Electrical Wiring &amp; Cables):</strong> Chosen for its <strong>very high electrical conductivity</strong> (second only to silver, at a fraction of the cost), <strong>ductility</strong> (easily drawn into thin, flexible wires), and good corrosion resistance.</p>'
+        },
+        al: {
+          v1: "Low Density &amp; Malleable", v2: "660.3 &deg;C", v3: "Passive Al<sub>2</sub>O<sub>3</sub> Layer",
+          html: '<p><strong>Aluminium (Food Cans, Aircraft Frames &amp; Overhead Power Lines):</strong> Chosen because it is <strong>non-toxic</strong>, <strong>malleable</strong>, has a <strong>high strength-to-weight ratio (low density)</strong>, and forms a thin <strong>passive oxide layer</strong> (a thin, unreactive Al<sub>2</sub>O<sub>3</sub> coating that seals and protects the metal) in air and water. Drinks cans add an internal polymer lining for acidic beverages, and aircraft frames use stronger aluminium alloys.</p>'
+        },
+        steel: {
+          v1: "Hardness &amp; Strength", v2: "~1400&ndash;1510 &deg;C", v3: "Corrosion Resistant",
+          html: '<p><strong>Stainless Steel (Cutlery, Surgical Tools &amp; Kitchen Sinks):</strong> An alloy of <strong>iron, carbon, and chromium</strong> (and often nickel). Chosen for its <strong>high strength and hardness</strong> (disrupted lattice layers resist sliding), <strong>lustre</strong> (shiny surface), and strong <strong>corrosion resistance</strong>.</p>'
+        },
+        w: {
+          v1: "Highest Metal mp", v2: "3414 &deg;C", v3: "High Tensile Strength",
+          html: '<p><strong>Tungsten (Incandescent Lamp Filaments &amp; Heating Coils):</strong> Chosen for its <strong>very high melting point</strong> (3414 &deg;C, Data Booklet Section 8) and high <strong>tensile strength</strong> (resistance to snapping when stretched) at white-hot temperatures, while still conducting electricity.</p>'
+        },
+        au: {
+          v1: "Zero Tarnish / Corrosion", v2: "1064 &deg;C", v3: "Ultra-Thin Plating",
+          html: '<p><strong>Gold (High-Precision Electronic Connectors):</strong> Chosen for its <strong>high electrical conductivity</strong>, high <strong>malleability</strong> (can be plated into ultra-thin layers), and <strong>chemical unreactivity</strong> (does not <em>tarnish</em>, meaning it does not dull or corrode in air on circuit contacts).</p>'
+        }
       };
       const panel = byId("use-panel");
+      const u1 = byId("use-v1"), u2 = byId("use-v2"), u3 = byId("use-v3");
       const btns = Array.prototype.slice.call(document.querySelectorAll("[data-use]"));
       function setUse(k) {
-        panel.innerHTML = data[k];
+        const d = data[k];
+        u1.innerHTML = d.v1; u2.innerHTML = d.v2; u3.innerHTML = d.v3;
+        panel.innerHTML = d.html;
         btns.forEach(function (x) {
           const on = x.dataset.use === k;
           x.classList.toggle("active", on);

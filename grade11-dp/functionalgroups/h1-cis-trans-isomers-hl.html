@@ -16,7 +16,7 @@
       <div class="wrap">
         <div class="tile hl">
           <span class="z">H1</span>
-          <span class="s">cis/trans</span>
+          <span class="s">C=C</span>
           <span class="n">S3.2.7</span>
         </div>
         <div>
@@ -293,8 +293,49 @@
           </table>
         </div>
 
-        <div class="callout trap">
-          <strong>Common Exam Trap:</strong> Students often assume that because the cis isomer has a higher boiling point, it must also have a higher melting point. In fact, for symmetrical disubstituted alkenes like 1,2-dichloroethene and but-2-ene, <strong>cis has the higher boiling point</strong> (stronger polarity/dipole&ndash;dipole forces), whereas <strong>trans has the higher melting point</strong> (better crystal lattice packing due to higher molecular symmetry).
+        <h3 style="margin-top:26px">4-Step Cis&ndash;Trans &amp; Polarity Check Protocol</h3>
+        <div class="steps">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Check for Restricted Rotation</h4>
+              <p>Confirm whether the molecule contains a <strong>C=C &pi;-bond</strong> or a <strong>rigid C<sub>3</sub>/C<sub>4</sub> cycloalkane ring</strong>. If only acyclic C&ndash;C &sigma;-bonds are present, free rotation prevents cis&ndash;trans isomerism.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Inspect Both Restricted Carbons for Two Different Groups</h4>
+              <p>Check each restricted carbon separately. Both carbons must carry <strong>two different atoms or groups</strong> (e.g. &minus;CH<sub>3</sub> and &minus;H). If either carbon carries two identical groups (such as two &minus;H atoms in propene), cis&ndash;trans isomerism is impossible.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Sum Bond-Dipole Vectors to Predict Polarity &amp; Boiling Point</h4>
+              <p>In the <strong>cis</strong> isomer, polar bond dipoles point toward the same side and reinforce to give a net molecular dipole (dipole&ndash;dipole forces + London forces &rarr; higher boiling point). In a symmetrical <strong>trans</strong> isomer, equal opposing dipoles cancel to zero (London forces only &rarr; lower boiling point).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Assess Molecular Symmetry to Predict Packing &amp; Melting Point</h4>
+              <p>Compare 3D shape in the solid state: the straighter, more symmetrical <strong>trans</strong> isomer packs more closely into a crystal lattice than the bent U-shaped <strong>cis</strong> isomer, so trans usually has the <strong>higher melting point</strong> despite its lower boiling point.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:22px">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;Because cis-1,2-dichloroethene has a higher boiling point, it must also have a higher melting point.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Boiling point tracks liquid-state intermolecular attractions (cis is polar, so dipole&ndash;dipole forces raise bp to 60 &deg;C vs 48 &deg;C), whereas melting point depends strongly on solid crystal lattice packing. The more symmetrical trans isomer packs more tightly and has the higher melting point (&minus;50 &deg;C vs &minus;80 &deg;C).</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;Any alkene with a C=C double bond shows cis&ndash;trans isomerism, and alkanes never do.&rdquo;</p>
+            <p class="m-right"><strong>Correction:</strong> Restricted rotation alone is not enough: propene, but-1-ene, and 2-methylpropene all have C=C bonds yet cannot form cis&ndash;trans isomers because at least one C=C carbon holds two identical groups. Conversely, rigid C<sub>3</sub> and C<sub>4</sub> cycloalkanes (such as 1,2-dimethylcyclopropane) have only C&ndash;C single bonds yet DO show cis&ndash;trans isomerism.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -308,7 +349,7 @@
         <div class="bench hl-bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Workbench &middot; S3.2.7</span>
+              <div class="bench-kicker">Interactive Workbench &middot; S3.2.7</div>
               <h3>Cis&ndash;Trans Structure &amp; Dipole Visualiser</h3>
             </div>
             <span class="badge hl">Alkenes &amp; C<sub>3</sub>/C<sub>4</sub> Cycloalkanes</span>
@@ -338,14 +379,61 @@
             <svg id="ct-svg" viewBox="0 0 860 320" role="img" aria-label="Interactive cis-trans isomer structure and dipole diagram" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Selected Structure</span><span class="ro-v" id="ro-name">cis-But-2-ene</span></div>
-            <div class="ro-card"><span class="ro-k">Cis&ndash;Trans Status</span><span class="ro-v" id="ro-status">Shows cis&ndash;trans isomerism</span></div>
-            <div class="ro-card"><span class="ro-k">Net Dipole</span><span class="ro-v" id="ro-pol">Weakly polar</span></div>
-            <div class="ro-card"><span class="ro-k">Physical Properties</span><span class="ro-v" id="ro-prop">bp 3.7 &deg;C &middot; mp &minus;139 &deg;C</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Isomerism?</div><div class="v" id="st-iso">Yes (Cis&ndash;Trans)</div></div>
+            <div class="stat"><div class="k">Net Dipole</div><div class="v" id="st-dip">Weakly polar</div></div>
+            <div class="stat"><div class="k">Boiling Point</div><div class="v" id="st-bp">3.7 &deg;C</div></div>
+            <div class="stat"><div class="k">Melting Point / Packing</div><div class="v" id="st-mp">&minus;139 &deg;C (poor)</div></div>
           </div>
 
-          <div id="ct-note" class="callout hl-note" aria-live="polite"></div>
+          <div class="callout hl wide" id="ct-note" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+
+        <div class="bench hl-bench" style="margin-top:22px">
+          <div class="bench-head">
+            <div>
+              <div class="bench-kicker">Part B &middot; Live Orbital Physics Simulator</div>
+              <h3>Live Bond-Rotation &amp; &pi;-Orbital Overlap Simulator</h3>
+            </div>
+            <span class="badge hl">&sigma;-Bond vs &sigma; + &pi; Barrier</span>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="row-label">Bond Type:</span>
+            <div class="btn-row" role="group" aria-label="Choose bond type" id="rot-bond-btns">
+              <button class="btn hl-btn" type="button" data-bond="single" aria-pressed="false">Single C&ndash;C &sigma;-bond (Free 360&deg; Rotation)</button>
+              <button class="btn hl-btn active" type="button" data-bond="double" aria-pressed="true">Double C=C &sigma; + &pi; Bond (Restricted Rotation)</button>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <label for="rot-slider">Twist Angle (&theta;)</label>
+            <input type="range" id="rot-slider" min="0" max="180" step="1" value="0">
+            <output id="rot-out" for="rot-slider">0&deg;</output>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="row-label">Simulation:</span>
+            <div class="btn-row" role="group" aria-label="Animation controls">
+              <button class="btn hl-btn active" type="button" id="rot-anim-btn" aria-pressed="true">Pause</button>
+              <button class="btn hl-btn" type="button" id="rot-snap-0">0&deg; (Planar)</button>
+              <button class="btn hl-btn" type="button" id="rot-snap-90">90&deg; (Perpendicular)</button>
+              <button class="btn hl-btn" type="button" id="rot-snap-180">180&deg; (Flipped)</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <canvas id="rot-canvas" width="520" height="240" role="img" aria-label="Live animated bond rotation and pi-orbital overlap simulator showing sigma-bond, p-orbital lobes, and rotation energy barrier" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto"></canvas>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><div class="k">Bond Type</div><div class="v" id="rot-st-bond">Double C=C (&sigma; + &pi;)</div></div>
+            <div class="stat"><div class="k">Twist Angle &theta;</div><div class="v" id="rot-st-ang">0&deg;</div></div>
+            <div class="stat"><div class="k">&pi;-Overlap</div><div class="v" id="rot-st-ov">cos&sup2;(&theta;) = 100%</div></div>
+            <div class="stat"><div class="k">Rotation Barrier</div><div class="v" id="rot-st-bar">~264 kJ mol<sup>&minus;1</sup></div></div>
+          </div>
+
+          <div class="callout hl wide" id="rot-note" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -381,12 +469,15 @@
         c2TopCis: "CH₃", c2BotCis: "H",
         c2TopTrans: "H", c2BotTrans: "CH₃",
         polarBonds: false,
-        polCis: "Very weakly polar (small net dipole)",
-        polTrans: "Non-polar (net dipole = 0)",
-        propCis: "bp 3.7 °C · mp −139 °C",
-        propTrans: "bp 0.9 °C · mp −106 °C",
-        noteCis: "<strong>cis-But-2-ene:</strong> Both methyl (−CH₃) groups sit on the same side of the C=C π-bond. The slight electron-donating effect of both CH₃ groups points upward, giving a very weak net dipole and a slightly higher boiling point (3.7 °C vs 0.9 °C), while poorer solid packing lowers the melting point (−139 °C).",
-        noteTrans: "<strong>trans-But-2-ene:</strong> The two methyl (−CH₃) groups sit on opposite sides of the C=C π-bond. Symmetry cancels all bond polarity (non-polar, bp 0.9 °C) and allows tight crystal packing, raising the melting point to −106 °C."
+        isoText: "Yes (Cis–Trans)",
+        dipCis: "Weakly polar",
+        dipTrans: "Non-polar (0)",
+        bpCis: "3.7 °C",
+        bpTrans: "0.9 °C",
+        mpCis: "−139 °C (poor)",
+        mpTrans: "−106 °C (tight)",
+        noteCis: "<strong>cis-But-2-ene (C<sub>4</sub>H<sub>8</sub>):</strong> The C=C &pi;-bond restricts rotation, and both C2 and C3 carry two different groups (&minus;CH<sub>3</sub> and &minus;H), locking both methyl groups on the same side. Their slight electron-donating bond dipoles add to produce a weak net dipole, adding weak dipole&ndash;dipole attractions to London dispersion forces and raising the boiling point (3.7 &deg;C vs 0.9 &deg;C). However, the bent U-shape packs less efficiently in a solid crystal lattice, lowering the melting point to &minus;139 &deg;C.",
+        noteTrans: "<strong>trans-But-2-ene (C<sub>4</sub>H<sub>8</sub>):</strong> The C=C &pi;-bond locks the two &minus;CH<sub>3</sub> groups on opposite sides of the double bond. Because equal bond dipoles point in directly opposite directions, their vector sum cancels to zero (non-polar, London dispersion forces only), lowering the boiling point to 0.9 &deg;C. The straighter, more symmetrical shape packs tightly in the solid lattice, raising the melting point by 33 &deg;C to &minus;106 &deg;C."
       },
       dce: {
         kind: "alkene",
@@ -398,12 +489,15 @@
         c2TopCis: "Cl", c2BotCis: "H",
         c2TopTrans: "H", c2BotTrans: "Cl",
         polarBonds: true,
-        polCis: "Polar (C−Cl dipoles add upward)",
-        polTrans: "Non-polar (C−Cl dipoles cancel)",
-        propCis: "bp 60 °C · mp −80 °C",
-        propTrans: "bp 48 °C · mp −50 °C",
-        noteCis: "<strong>cis-1,2-Dichloroethene:</strong> Both polar C−Cl bonds point to the same side of the C=C bond, creating a clear net molecular dipole. Dipole–dipole attractions plus London forces give a higher boiling point (60 °C), whereas the less symmetrical shape lowers the melting point (−80 °C).",
-        noteTrans: "<strong>trans-1,2-Dichloroethene:</strong> The two equal C−Cl dipoles point in exact opposite directions and cancel to zero. With only London dispersion forces, the boiling point drops to 48 °C, but efficient crystal packing raises the melting point to −50 °C."
+        isoText: "Yes (Cis–Trans)",
+        dipCis: "Polar (adds)",
+        dipTrans: "Non-polar (0)",
+        bpCis: "60 °C",
+        bpTrans: "48 °C",
+        mpCis: "−80 °C (poor)",
+        mpTrans: "−50 °C (tight)",
+        noteCis: "<strong>cis-1,2-Dichloroethene (C<sub>2</sub>H<sub>2</sub>Cl<sub>2</sub>):</strong> The C=C &pi;-bond restricts rotation and each carbon holds &minus;Cl and &minus;H, locking both polar C&minus;Cl bonds on the same side. Their bond-dipole vectors add upward to create a strong net molecular dipole, so permanent dipole&ndash;dipole attractions act alongside London dispersion forces and raise the boiling point to 60 &deg;C. Because the bent shape packs poorly in a crystal lattice, its melting point is lower (&minus;80 &deg;C).",
+        noteTrans: "<strong>trans-1,2-Dichloroethene (C<sub>2</sub>H<sub>2</sub>Cl<sub>2</sub>):</strong> Restricted rotation locks the two polar C&minus;Cl bonds on opposite sides of the C=C bond. The two equal C&minus;Cl bond-dipole vectors point in directly opposite directions and cancel to zero, leaving a non-polar molecule held together only by weaker London dispersion forces (lower bp, 48 &deg;C). Higher symmetry lets molecules pack closely in the solid state, raising the melting point to &minus;50 &deg;C."
       },
       propene: {
         kind: "alkene",
@@ -415,12 +509,15 @@
         c2TopCis: "CH₃", c2BotCis: "H",
         c2TopTrans: "H", c2BotTrans: "CH₃",
         polarBonds: false,
-        polCis: "Very weakly polar",
-        polTrans: "Very weakly polar",
-        propCis: "bp −47.6 °C · single isomer only",
-        propTrans: "bp −47.6 °C · single isomer only",
-        noteCis: "<strong>Why propene has NO cis–trans isomers:</strong> Although the C=C π-bond restricts rotation, the left-hand carbon (C1) is bonded to <strong>two identical H atoms</strong>. Flipping the right-hand groups produces the exact same molecule rotated by 180°.",
-        noteTrans: "<strong>Identical molecule:</strong> Turning this drawing upside down gives the exact same structure as before because C1 holds two identical H atoms. Both conditions for cis–trans isomerism must be met."
+        isoText: "No (Identical)",
+        dipCis: "Weakly polar",
+        dipTrans: "Weakly polar",
+        bpCis: "−47.6 °C",
+        bpTrans: "−47.6 °C",
+        mpCis: "Single isomer",
+        mpTrans: "Single isomer",
+        noteCis: "<strong>Why propene (C<sub>3</sub>H<sub>6</sub>) has NO cis&ndash;trans isomers:</strong> Although the C=C &pi;-bond satisfies condition 1 (restricted rotation), C1 is bonded to <strong>two identical &minus;H atoms</strong>, failing condition 2. Rotating the structure by 180&deg; superimposes both drawings, so only one compound exists with a single boiling point (&minus;47.6 &deg;C) and melting point (&minus;185 &deg;C).",
+        noteTrans: "<strong>Identical structure (propene, C<sub>3</sub>H<sub>6</sub>):</strong> Turning this drawing upside down gives the exact same molecule because C1 carries two identical &minus;H atoms. Without two different groups on BOTH C=C carbons, no cis&ndash;trans isomer pair exists and all physical properties remain identical (bp &minus;47.6 &deg;C)."
       },
       dmcp: {
         kind: "ring3",
@@ -430,12 +527,15 @@
         formula: "C₅H₁₀",
         g1: "CH₃", g2: "CH₃",
         polarBonds: false,
-        polCis: "Very weakly polar (both CH₃ on top face)",
-        polTrans: "Non-polar (CH₃ on opposite faces)",
-        propCis: "bp 37 °C · higher steric crowding (bulky groups pushing against each other)",
-        propTrans: "bp 28 °C · less steric crowding",
-        noteCis: "<strong>cis-1,2-Dimethylcyclopropane:</strong> Even with only C−C single bonds, the rigid 3-membered cyclopropane ring prevents bond rotation. Both −CH₃ groups lie on the same face (above the ring plane), increasing steric crowding and raising the boiling point to 37 °C.",
-        noteTrans: "<strong>trans-1,2-Dimethylcyclopropane:</strong> One −CH₃ group points above the ring plane (solid wedge) and the other points below (dashed wedge). They cannot interconvert without breaking a ring bond; lower steric crowding gives a lower boiling point (28 °C)."
+        isoText: "Yes (Cis–Trans)",
+        dipCis: "Weakly polar",
+        dipTrans: "Non-polar (0)",
+        bpCis: "37 °C",
+        bpTrans: "28 °C",
+        mpCis: "More crowded",
+        mpTrans: "Less crowded",
+        noteCis: "<strong>cis-1,2-Dimethylcyclopropane (C<sub>5</sub>H<sub>10</sub>):</strong> Even though the molecule has only C&minus;C &sigma;-bonds, the rigid 3-membered cyclopropane ring prevents free rotation, and both C1 and C2 carry two different groups (&minus;CH<sub>3</sub> and &minus;H). Both methyl groups sit on the same face of the ring, producing a small net dipole and greater steric crowding, which gives a higher boiling point (37 &deg;C vs 28 &deg;C).",
+        noteTrans: "<strong>trans-1,2-Dimethylcyclopropane (C<sub>5</sub>H<sub>10</sub>):</strong> The rigid C<sub>3</sub> ring locks one &minus;CH<sub>3</sub> group above the ring plane (solid wedge) and the other below (dashed wedge), so interconversion requires breaking a ring bond. Opposing bond dipoles cancel and steric crowding is reduced, giving a lower boiling point (28 &deg;C) and more symmetrical packing."
       },
       dccb: {
         kind: "ring4",
@@ -445,12 +545,15 @@
         formula: "C₄H₆Cl₂",
         g1: "Cl", g2: "Cl",
         polarBonds: true,
-        polCis: "Polar (both C−Cl dipoles point up)",
-        polTrans: "Lower net dipole (C−Cl bonds oppose)",
-        propCis: "Higher boiling point (stronger dipole–dipole)",
-        propTrans: "Lower boiling point (partial dipole cancellation)",
-        noteCis: "<strong>cis-1,2-Dichlorocyclobutane:</strong> The rigid 4-membered cyclobutane ring locks both C−Cl bonds on the same face of the ring. Their bond dipoles reinforce, making the cis isomer significantly more polar with a higher boiling point.",
-        noteTrans: "<strong>trans-1,2-Dichlorocyclobutane:</strong> One −Cl sits above the ring plane and the other below it. The opposing C−Cl bond dipoles largely offset one another, reducing molecular polarity and lowering the boiling point."
+        isoText: "Yes (Cis–Trans)",
+        dipCis: "Polar (adds)",
+        dipTrans: "Lower dipole",
+        bpCis: "Higher bp",
+        bpTrans: "Lower bp",
+        mpCis: "Less symmetric",
+        mpTrans: "More symmetric",
+        noteCis: "<strong>cis-1,2-Dichlorocyclobutane (C<sub>4</sub>H<sub>6</sub>Cl<sub>2</sub>):</strong> The rigid 4-membered cyclobutane ring prevents bond rotation, and both C1 and C2 carry &minus;Cl and &minus;H. With both polar C&minus;Cl bonds locked on the same face of the ring, their bond-dipole vectors reinforce, creating a larger net dipole, stronger dipole&ndash;dipole attractions, and a higher boiling point than the trans isomer.",
+        noteTrans: "<strong>trans-1,2-Dichlorocyclobutane (C<sub>4</sub>H<sub>6</sub>Cl<sub>2</sub>):</strong> The rigid C<sub>4</sub> ring locks one &minus;Cl above the ring plane and the other below it. Because the two polar C&minus;Cl bond dipoles point to opposite faces, they largely cancel each other, weakening dipole&ndash;dipole attractions (lower boiling point) while giving a more symmetrical shape that packs more efficiently."
       },
       pent2ene: {
         kind: "alkene",
@@ -462,12 +565,15 @@
         c2TopCis: "C₂H₅", c2BotCis: "H",
         c2TopTrans: "H", c2BotTrans: "C₂H₅",
         polarBonds: false,
-        polCis: "Weakly polar (CH₃ and C₂H₅ on same side)",
-        polTrans: "Nearly non-polar (alkyl groups opposite)",
-        propCis: "bp 36.9 °C · mp −151 °C",
-        propTrans: "bp 36.4 °C · mp −140 °C",
-        noteCis: "<strong>cis-Pent-2-ene:</strong> The two carbons of the C=C bond do not need identical alkyl groups. C2 holds −CH₃ and −H, while C3 holds −C₂H₅ and −H. Both alkyl groups (and both H atoms) lie on the same side of the double bond.",
-        noteTrans: "<strong>trans-Pent-2-ene:</strong> The −CH₃ and −C₂H₅ groups sit on opposite sides of the C=C bond (as do the two H atoms). Better packing in the solid state gives a higher melting point (−140 °C vs −151 °C)."
+        isoText: "Yes (Cis–Trans)",
+        dipCis: "Weakly polar",
+        dipTrans: "Nearly 0",
+        bpCis: "36.9 °C",
+        bpTrans: "36.4 °C",
+        mpCis: "−151 °C (poor)",
+        mpTrans: "−140 °C (tight)",
+        noteCis: "<strong>cis-Pent-2-ene (C<sub>5</sub>H<sub>10</sub>):</strong> The C=C &pi;-bond restricts rotation, and each C=C carbon holds two different groups (C2 has &minus;CH<sub>3</sub> and &minus;H; C3 has &minus;C<sub>2</sub>H<sub>5</sub> and &minus;H). Both alkyl groups sit on the same side of the double bond, giving a small net dipole (slightly higher bp, 36.9 &deg;C vs 36.4 &deg;C) and a bent shape that packs less tightly in the solid lattice (lower mp, &minus;151 &deg;C).",
+        noteTrans: "<strong>trans-Pent-2-ene (C<sub>5</sub>H<sub>10</sub>):</strong> The &minus;CH<sub>3</sub> and &minus;C<sub>2</sub>H<sub>5</sub> groups lie on opposite sides of the locked C=C &pi;-bond (and the two &minus;H atoms are also trans). Opposing alkyl bond dipoles nearly cancel (slightly lower bp, 36.4 &deg;C), while the straighter, more symmetrical trans chain packs more efficiently in the solid state, raising the melting point to &minus;140 &deg;C."
       }
     };
 
@@ -624,10 +730,10 @@
 
       svg.innerHTML = out;
 
-      byId("ro-name").textContent = isCis ? m.labelCis : m.labelTrans;
-      byId("ro-status").textContent = m.canCT ? "Shows cis–trans isomerism" : "Cannot show cis–trans";
-      byId("ro-pol").textContent = isCis ? m.polCis : m.polTrans;
-      byId("ro-prop").textContent = isCis ? m.propCis : m.propTrans;
+      byId("st-iso").textContent = m.isoText;
+      byId("st-dip").textContent = isCis ? m.dipCis : m.dipTrans;
+      byId("st-bp").textContent = isCis ? m.bpCis : m.bpTrans;
+      byId("st-mp").textContent = isCis ? m.mpCis : m.mpTrans;
       byId("ct-note").innerHTML = isCis ? m.noteCis : m.noteTrans;
     }
 
@@ -661,6 +767,432 @@
     });
 
     renderCT();
+
+    /* Live Bond-Rotation & pi-Orbital Overlap Simulator */
+    (function () {
+      const cv = byId("rot-canvas");
+      const ctx = cv.getContext("2d");
+      const W = 520, H = 240;
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stepSec = byId("step-4");
+      const slider = byId("rot-slider");
+      const outEl = byId("rot-out");
+      const animBtn = byId("rot-anim-btn");
+      const bondBtns = Array.prototype.slice.call(document.querySelectorAll("#rot-bond-btns [data-bond]"));
+
+      let bondType = "double";
+      let angleDeg = 0;
+      let animDir = 1;
+      let playing = !reduceMotion;
+
+      function rrect(x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function syncAnimBtn() {
+        animBtn.textContent = playing ? "Pause" : "Animate";
+        animBtn.classList.toggle("active", playing);
+        animBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+      }
+
+      function drawLobe(cx, cy, dx, dy, fill, stroke, alpha) {
+        const len = Math.hypot(dx, dy);
+        if (len < 3) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+        const ang = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * 0.35, -len * 0.42, len * 1.05, -len * 0.36, len, 0);
+        ctx.bezierCurveTo(len * 1.05, len * 0.36, len * 0.35, len * 0.42, 0, 0);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSubGroup(cx, cy, tx, ty, label, isHighlight, depthScale) {
+        ctx.save();
+        ctx.strokeStyle = "#1F3A5F";
+        ctx.lineWidth = 2.4 * depthScale;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        const r = 13.5 * depthScale;
+        ctx.beginPath();
+        ctx.arc(tx, ty, r, 0, Math.PI * 2);
+        ctx.fillStyle = isHighlight ? "#F4EFFB" : "#F1F4F9";
+        ctx.fill();
+        ctx.strokeStyle = isHighlight ? "#643899" : "#64748B";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = isHighlight ? "#643899" : "#1B2430";
+        ctx.font = "700 " + Math.round(11 * depthScale) + "px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, tx, ty + 0.5);
+        ctx.restore();
+      }
+
+      function updateReadouts() {
+        const rad = angleDeg * Math.PI / 180;
+        const cosT = Math.cos(rad);
+        const sinT = Math.sin(rad);
+        const overlapPct = Math.round(cosT * cosT * 100);
+        const isDouble = bondType === "double";
+        const curE = isDouble
+          ? Math.round(264 * sinT * sinT)
+          : Math.round(12 * (0.5 - 0.5 * Math.cos(3 * rad)));
+
+        outEl.textContent = Math.round(angleDeg) + "\u00B0";
+        byId("rot-st-bond").textContent = isDouble ? "Double C=C (\u03C3 + \u03C0)" : "Single C\u2013C (\u03C3 only)";
+        byId("rot-st-ang").textContent = Math.round(angleDeg) + "\u00B0";
+        byId("rot-st-ov").innerHTML = isDouble
+          ? "cos&sup2;(&theta;) = " + overlapPct + "%"
+          : "None (&sigma; only)";
+        byId("rot-st-bar").innerHTML = isDouble
+          ? curE + " / 264 kJ mol<sup>&minus;1</sup>"
+          : curE + " / ~12 kJ mol<sup>&minus;1</sup>";
+
+        const noteEl = byId("rot-note");
+        if (!isDouble) {
+          noteEl.className = "callout good wide";
+          noteEl.innerHTML =
+            "<strong>Free Rotation Around a Single C&ndash;C &sigma;-Bond (Barrier ~12 kJ mol<sup>&minus;1</sup>):</strong> " +
+            "Because a &sigma;-bond has cylindrical head-on overlap along the internuclear axis, twisting one carbon through any angle (&theta; = " + Math.round(angleDeg) + "&deg;) leaves &sigma;-overlap completely intact. " +
+            "Normal thermal collisions at room temperature easily overcome the tiny ~12 kJ mol<sup>&minus;1</sup> torsional barrier, so conformers interconvert rapidly and cis&ndash;trans isomers cannot be isolated.";
+        } else if (overlapPct <= 10) {
+          noteEl.className = "callout trap wide";
+          noteEl.innerHTML =
+            "<strong>&pi;-Bond Broken at &theta; = " + Math.round(angleDeg) + "&deg; (Overlap " + overlapPct + "%, Energy ~" + curE + " kJ mol<sup>&minus;1</sup>):</strong> " +
+            "When the right-hand carbon is twisted to 90&deg;, the two unhybridised 2p-orbitals lie perpendicular to each other, dropping sideways &pi;-overlap to <strong>cos&sup2;(90&deg;) = 0%</strong>. " +
+            "Breaking the &pi;-bond requires ~264 kJ mol<sup>&minus;1</sup>, over 100 times greater than average room-temperature thermal energy (~2.5 kJ mol<sup>&minus;1</sup>). That is why cis and trans alkenes are locked apart as distinct configurational isomers.";
+        } else if (overlapPct < 85) {
+          noteEl.className = "callout warn wide";
+          noteEl.innerHTML =
+            "<strong>Partial Twist (&theta; = " + Math.round(angleDeg) + "&deg;, &pi;-Overlap = " + overlapPct + "%):</strong> " +
+            "Although the cylindrical axial &sigma;-bond is unaffected, twisting the C=C bond pulls the two parallel 2p-orbitals out of alignment, weakening sideways &pi;-overlap to " + overlapPct + "% and raising potential energy to <strong>" + curE + " kJ mol<sup>&minus;1</sup></strong>. " +
+            "At room temperature (~2.5 kJ mol<sup>&minus;1</sup>), molecules lack the energy to climb this steep barrier and spring back to planar geometry.";
+        } else {
+          noteEl.className = "callout hl wide";
+          noteEl.innerHTML =
+            "<strong>Planar C=C Geometry (&theta; = " + Math.round(angleDeg) + "&deg;, &pi;-Overlap = " + overlapPct + "%):</strong> " +
+            "Both unhybridised 2p-orbitals align parallel above and below the internuclear axis, giving maximum sideways &pi;-overlap (cos&sup2;&theta; &approx; " + overlapPct + "%) and lowest energy (~" + curE + " kJ mol<sup>&minus;1</sup>). " +
+            "Any attempt to twist towards 90&deg; destroys this &pi;-overlap and hits a ~264 kJ mol<sup>&minus;1</sup> energy wall, locking cis and trans substituents in place.";
+        }
+      }
+
+      function drawRot() {
+        const rad = angleDeg * Math.PI / 180;
+        const cosT = Math.cos(rad);
+        const sinT = Math.sin(rad);
+        const overlap = cosT * cosT;
+        const isDouble = bondType === "double";
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Background
+        ctx.fillStyle = "#FAFBFD";
+        ctx.fillRect(0, 0, W, H);
+
+        // Title
+        ctx.fillStyle = isDouble ? "#643899" : "#266939";
+        ctx.font = "700 12.5px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(
+          isDouble ? "C=C DOUBLE BOND (\u03C3 + \u03C0 RESTRICTED)" : "C\u2013C SINGLE BOND (FREE \u03C3 ROTATION)",
+          14, 22
+        );
+
+        const c1x = 126, c2x = 258, cy = 128;
+
+        // If double bond, draw pi-overlap clouds behind carbons/sigma bond
+        if (isDouble && overlap > 0.03) {
+          ctx.save();
+          const gradTop = ctx.createLinearGradient(c1x, cy - 68, c2x, cy - 68);
+          gradTop.addColorStop(0, "rgba(100, 56, 153, " + (0.34 * overlap).toFixed(3) + ")");
+          gradTop.addColorStop(0.5, "rgba(100, 56, 153, " + (0.48 * overlap).toFixed(3) + ")");
+          gradTop.addColorStop(1, "rgba(100, 56, 153, " + (0.34 * overlap).toFixed(3) + ")");
+          ctx.fillStyle = gradTop;
+          ctx.beginPath();
+          ctx.ellipse((c1x + c2x) / 2, cy - 52, 74, 18 * (0.45 + 0.55 * overlap), 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const gradBot = ctx.createLinearGradient(c1x, cy + 52, c2x, cy + 52);
+          gradBot.addColorStop(0, "rgba(31, 90, 150, " + (0.30 * overlap).toFixed(3) + ")");
+          gradBot.addColorStop(0.5, "rgba(31, 90, 150, " + (0.42 * overlap).toFixed(3) + ")");
+          gradBot.addColorStop(1, "rgba(31, 90, 150, " + (0.30 * overlap).toFixed(3) + ")");
+          ctx.fillStyle = gradBot;
+          ctx.beginPath();
+          ctx.ellipse((c1x + c2x) / 2, cy + 52, 74, 18 * (0.45 + 0.55 * overlap), 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Fixed C1 substituents
+        drawSubGroup(c1x, cy, c1x - 54, cy - 42, "CH\u2083", true, 1.0);
+        drawSubGroup(c1x, cy, c1x - 54, cy + 44, "H", false, 0.96);
+
+        // Rotating C2 substituents (3D oblique projection around C-C axis)
+        const rSub = 48;
+        const rTopY = -rSub * cosT;
+        const rTopZ = rSub * sinT;
+        const rTopXOff = 50 + rTopZ * 0.28;
+        const rBotY = rSub * cosT;
+        const rBotZ = -rSub * sinT;
+        const rBotXOff = 50 + rBotZ * 0.28;
+
+        const sub1 = { x: c2x + rTopXOff, y: cy + rTopY, z: rTopZ, lbl: "CH\u2083", hl: true };
+        const sub2 = { x: c2x + rBotXOff, y: cy + rBotY, z: rBotZ, lbl: "H", hl: false };
+
+        const backSub = sub1.z < sub2.z ? sub1 : sub2;
+        const frontSub = sub1.z < sub2.z ? sub2 : sub1;
+        drawSubGroup(c2x, cy, backSub.x, backSub.y, backSub.lbl, backSub.hl, Math.max(0.76, 0.96 + backSub.z * 0.003));
+
+        // Cylindrical axial sigma-bond (unchanged at all twist angles)
+        const sigGrad = ctx.createLinearGradient(c1x, cy - 9, c1x, cy + 9);
+        sigGrad.addColorStop(0, "#94A3B8");
+        sigGrad.addColorStop(0.45, "#E2E8F0");
+        sigGrad.addColorStop(1, "#475569");
+        ctx.fillStyle = sigGrad;
+        ctx.strokeStyle = "#1F3A5F";
+        ctx.lineWidth = 1.6;
+        rrect(c1x + 12, cy - 8, c2x - c1x - 24, 16, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1F3A5F";
+        ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("\u03C3-bond (axial)", (c1x + c2x) / 2, cy + 0.5);
+
+        // If single bond, draw free-rotation circular arrow
+        if (!isDouble) {
+          ctx.save();
+          ctx.strokeStyle = "#266939";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse((c1x + c2x) / 2, cy, 18, 32, 0, -Math.PI * 0.72, Math.PI * 0.72);
+          ctx.stroke();
+          const ax = (c1x + c2x) / 2 + 18 * Math.cos(Math.PI * 0.72);
+          const ay = cy + 32 * Math.sin(Math.PI * 0.72);
+          ctx.fillStyle = "#266939";
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(ax + 7, ay - 3);
+          ctx.lineTo(ax + 1, ay - 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.font = "700 11px system-ui, -apple-system, sans-serif";
+          ctx.fillText("Free 360\u00B0 rotation", (c1x + c2x) / 2, cy - 46);
+          ctx.fillStyle = "#5A6573";
+          ctx.font = "600 10.5px system-ui, -apple-system, sans-serif";
+          ctx.fillText("Cylindrical \u03C3-overlap unchanged", (c1x + c2x) / 2, cy + 54);
+          ctx.restore();
+        }
+
+        // If double bond, draw 2p-orbitals on C1 and C2
+        if (isDouble) {
+          drawLobe(c1x, cy, 0, -76, "rgba(100, 56, 153, 0.42)", "#643899", 0.95);
+          drawLobe(c1x, cy, 0, 76, "rgba(31, 90, 150, 0.36)", "#1F5A96", 0.95);
+
+          const pLen = 76;
+          const pTopDx = pLen * sinT * 0.42;
+          const pTopDy = -pLen * cosT;
+          const pBotDx = -pTopDx;
+          const pBotDy = -pTopDy;
+
+          if (sinT >= 0) {
+            drawLobe(c2x, cy, pBotDx, pBotDy, "rgba(31, 90, 150, 0.30)", "#1F5A96", 0.85);
+            drawLobe(c2x, cy, pTopDx, pTopDy, "rgba(100, 56, 153, 0.46)", "#643899", 0.95);
+          } else {
+            drawLobe(c2x, cy, pTopDx, pTopDy, "rgba(100, 56, 153, 0.36)", "#643899", 0.85);
+            drawLobe(c2x, cy, pBotDx, pBotDy, "rgba(31, 90, 150, 0.42)", "#1F5A96", 0.95);
+          }
+
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.font = "700 11px system-ui, -apple-system, sans-serif";
+          if (overlap <= 0.08) {
+            ctx.fillStyle = "#C02626";
+            ctx.fillText("\u03C0-bond broken (p-orbitals perpendicular)", (c1x + c2x) / 2, 218);
+          } else {
+            ctx.fillStyle = "#643899";
+            ctx.fillText("\u03C0-overlap = " + Math.round(overlap * 100) + "% (sideways p\u2013p)", (c1x + c2x) / 2, 218);
+          }
+          ctx.restore();
+        }
+
+        // Carbon atom circles
+        [c1x, c2x].forEach(function (cx, idx) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fill();
+          ctx.strokeStyle = "#1F3A5F";
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.fillStyle = "#1F3A5F";
+          ctx.font = "700 13px system-ui, -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(idx === 0 ? "C1" : "C2", cx, cy + 0.5);
+        });
+
+        // Front-facing substituent on C2
+        drawSubGroup(c2x, cy, frontSub.x, frontSub.y, frontSub.lbl, frontSub.hl, Math.min(1.12, 0.96 + frontSub.z * 0.003));
+
+        // Right-hand Energy Barrier Gauge
+        const gx = 388, gy = 34, gw = 118, gh = 188;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#DCE2EC";
+        ctx.lineWidth = 1.4;
+        rrect(gx, gy, gw, gh, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1F3A5F";
+        ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText("ENERGY BARRIER", gx + gw / 2, gy + 18);
+
+        const barX = gx + 38, barY = gy + 30, barW = 42, barH = 118;
+        const maxE = 300;
+        const curE = isDouble
+          ? 264 * sinT * sinT
+          : 12 * (0.5 - 0.5 * Math.cos(3 * rad));
+
+        ctx.fillStyle = "#F1F5F9";
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.lineWidth = 1.2;
+        rrect(barX, barY, barW, barH, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        const fillH = Math.max(2, (curE / maxE) * barH);
+        const barCol = !isDouble ? "#266939" : (curE > 180 ? "#C02626" : (curE > 60 ? "#C98A00" : "#643899"));
+        ctx.fillStyle = barCol;
+        rrect(barX + 1, barY + barH - fillH, barW - 2, fillH, 4);
+        ctx.fill();
+
+        const rtY = barY + barH - 7;
+        ctx.save();
+        ctx.strokeStyle = "#266939";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(gx + 10, rtY);
+        ctx.lineTo(gx + gw - 10, rtY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = "#266939";
+        ctx.font = "700 9.5px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("RT ~2.5 kJ mol\u207B\u00B9", gx + gw / 2, barY + barH + 14);
+
+        ctx.fillStyle = barCol;
+        ctx.font = "700 12px ui-monospace, Menlo, monospace";
+        ctx.fillText(Math.round(curE) + " kJ mol\u207B\u00B9", gx + gw / 2, barY + barH + 31);
+      }
+
+      function renderRotAll() {
+        slider.value = String(Math.round(angleDeg));
+        drawRot();
+        updateReadouts();
+      }
+
+      bondBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          bondType = btn.dataset.bond;
+          bondBtns.forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderRotAll();
+        });
+      });
+
+      slider.addEventListener("input", function (ev) {
+        playing = false;
+        syncAnimBtn();
+        angleDeg = Number(ev.target.value);
+        renderRotAll();
+      });
+
+      animBtn.addEventListener("click", function () {
+        playing = !playing;
+        syncAnimBtn();
+      });
+
+      byId("rot-snap-0").addEventListener("click", function () {
+        playing = false; syncAnimBtn(); angleDeg = 0; renderRotAll();
+      });
+      byId("rot-snap-90").addEventListener("click", function () {
+        playing = false; syncAnimBtn(); angleDeg = 90; renderRotAll();
+      });
+      byId("rot-snap-180").addEventListener("click", function () {
+        playing = false; syncAnimBtn(); angleDeg = 180; renderRotAll();
+      });
+
+      syncAnimBtn();
+      renderRotAll();
+
+      let lastTs = 0;
+      function loop(ts) {
+        const dt = Math.min(50, ts - (lastTs || ts));
+        lastTs = ts;
+        if (playing && !reduceMotion && !document.hidden && stepSec && stepSec.offsetParent !== null) {
+          const speed = bondType === "single" ? 0.055 : 0.035;
+          angleDeg += animDir * speed * dt;
+          if (angleDeg >= 180) {
+            angleDeg = 180;
+            animDir = -1;
+          } else if (angleDeg <= 0) {
+            angleDeg = 0;
+            animDir = 1;
+          }
+          renderRotAll();
+        }
+        requestAnimationFrame(loop);
+      }
+      if (!reduceMotion) requestAnimationFrame(loop);
+    })();
 
     quickCheck(byId("qc-h1"), [
       {

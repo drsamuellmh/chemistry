@@ -196,6 +196,38 @@
           </div>
         </div>
 
+        <h3 style="margin-top:28px">4-Step IB Particle-Counting Protocol</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Read or look up the atomic number (<i>Z</i>)</h4>
+              <p><i>Z</i> is always the number of <strong>protons</strong>. If <i>Z</i> is omitted (e.g. <sup>37</sup>Cl<sup>&minus;</sup>), look up the element symbol in Data Booklet &sect;7. If given <i>A</i> and neutrons, calculate <span class="mono"><i>Z</i> = <i>A</i> &minus; neutrons</span> first to identify the element.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Subtract to find neutrons: <span class="mono">n<sup>0</sup> = <i>A</i> &minus; <i>Z</i></span></h4>
+              <p>The mass number <i>A</i> counts total nucleons (protons + neutrons). Charge has zero effect on neutron count.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Start with neutral electrons = <i>Z</i></h4>
+              <p>In an uncharged atom, positive protons and negative electrons balance exactly, so <span class="mono">e<sup>&minus;</sup> = <i>Z</i></span>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Adjust electrons for ionic charge (never change <i>Z</i>)</h4>
+              <p>A positive charge (+<i>q</i>) means <i>q</i> electrons were <strong>lost</strong> (<span class="mono">e<sup>&minus;</sup> = <i>Z</i> &minus; <i>q</i></span>). A negative charge (&minus;<i>q</i>) means <i>q</i> electrons were <strong>gained</strong> (<span class="mono">e<sup>&minus;</sup> = <i>Z</i> + <i>q</i></span>).</p>
+            </div>
+          </div>
+        </div>
+
         <h3 style="margin-top:28px">Worked Examples (Atoms, Cations, Anions &amp; Unknown Element)</h3>
         <p class="muted" style="max-width:var(--read)">Every example below follows the exact IB Paper 1A / Paper 2 deduction routine. Watch the reverse calculation in Example 3, where you deduce <i>Z</i> first to identify the element.</p>
 
@@ -298,18 +330,29 @@
                 <input type="range" id="sl-e" min="0" max="20" value="10">
               </div>
 
-              <div class="card" aria-live="polite" style="margin-top:16px;text-align:center;background:#fff">
+              <div class="card" style="margin-top:16px;text-align:center;background:#fff">
                 <div id="live-nuclide" style="margin:6px 0"></div>
-                <p id="live-name" style="margin:6px 0 4px;font-weight:700;font-size:18px"></p>
-                <p id="live-summary" class="muted" style="margin:0;font-size:15px"></p>
+                <p id="live-name" style="margin:6px 0 0;font-weight:700;font-size:18px"></p>
               </div>
             </div>
 
             <div style="text-align:center">
-              <svg id="atom-svg" viewBox="0 0 300 300" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="Interactive Bohr-style nuclear atom diagram"></svg>
-              <p class="muted" style="font-size:14px;margin-top:6px;margin-bottom:0">Red = protons &middot; Grey = neutrons (inside nucleus) &middot; Blue = electrons in shells (2, 8, 8, 2)</p>
+              <canvas id="atom-canvas" width="320" height="320" style="width:100%;max-width:310px;aspect-ratio:1/1;display:block;margin:0 auto;border-radius:12px" aria-label="Animated nuclear atom model with orbiting electrons in Bohr shells and central nucleus of protons and neutrons"></canvas>
+              <div style="margin-top:8px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap">
+                <button class="btn" type="button" id="atom-anim-btn" aria-pressed="true" style="padding:5px 12px;font-size:13.5px">Pause orbit</button>
+                <span class="muted" style="font-size:13.5px">Red = p<sup>+</sup> &middot; Grey = n<sup>0</sup> &middot; Blue = e<sup>&minus;</sup> (2, 8, 8, 2)</span>
+              </div>
             </div>
           </div>
+
+          <div class="stat-row" style="margin-top:18px">
+            <div class="stat"><div class="k">Element (Z)</div><div class="v" id="st-el" style="color:var(--blue)">Mg (Z = 12)</div></div>
+            <div class="stat"><div class="k">Mass Number (A)</div><div class="v" id="st-a">24 nucleons</div></div>
+            <div class="stat"><div class="k">Net Charge</div><div class="v" id="st-chg" style="color:var(--purple)">+2 (cation)</div></div>
+            <div class="stat"><div class="k">Shell Config</div><div class="v" id="st-cfg">2, 8</div></div>
+          </div>
+
+          <div class="callout wide" id="atom-explain" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -343,6 +386,20 @@
               <li><strong>Structure 1.3 (Chemical properties &amp; emission spectra):</strong> Chemical behaviour is governed by the number and arrangement of <strong>electrons</strong> (especially outer valence electrons). Also, each element's unique nuclear charge (<i>Z</i>) creates unique electron energy levels, so its <strong>line emission spectrum</strong> acts as an elemental fingerprint (NOS, S1.3.2).</li>
               <li><strong>Structure 3.1 (Periodic Table order &amp; discovering elements):</strong> Elements are arranged in order of increasing <strong>atomic number (<i>Z</i>)</strong>, not <i>A</i><sub>r</sub> (e.g. Ar <i>Z</i> = 18, <i>A</i><sub>r</sub> = 39.95 precedes K <i>Z</i> = 19, <i>A</i><sub>r</sub> = 39.10). Ordering by <i>Z</i> revealed exact missing gaps, guiding chemists to predict and discover new elements (NOS, S3.1.2).</li>
             </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:14px">
+          <div class="myth">
+            <span class="badge trap">Myth 1</span>
+            <p><strong>&ldquo;An Mg<sup>2+</sup> ion formed by gaining 2 extra protons.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Protons live locked inside the nucleus and never change in chemical reactions. Changing protons from 12 to 14 would turn magnesium into silicon! Mg<sup>2+</sup> has 12 protons and 10 electrons because the neutral atom <strong>lost 2 negative electrons</strong>.</p>
+          </div>
+          <div class="myth">
+            <span class="badge trap">Myth 2</span>
+            <p><strong>&ldquo;Electrons have zero mass, and the top number on the IB Periodic Table is the mass number A.&rdquo;</strong></p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Electrons have a tiny, <strong>negligible</strong> mass (1/1836 of a proton, not zero). And on Data Booklet &sect;7, the <strong>top</strong> number is the atomic number <i>Z</i> and the bottom number is <i>A</i><sub>r</sub>, which is the reverse of nuclide notation <span class="mono"><sup>A</sup><sub>Z</sub>X</span>.</p>
           </div>
         </div>
       </div>
@@ -403,8 +460,20 @@
     const valP = byId("val-p"), valN = byId("val-n"), valE = byId("val-e");
     const liveNuclide = byId("live-nuclide");
     const liveName = byId("live-name");
-    const liveSummary = byId("live-summary");
-    const atomSvg = byId("atom-svg");
+    const stEl = byId("st-el"), stA = byId("st-a"), stChg = byId("st-chg"), stCfg = byId("st-cfg");
+    const atomExplain = byId("atom-explain");
+    const atomCanvas = byId("atom-canvas");
+    const atomCtx = atomCanvas.getContext("2d");
+    const atomAnimBtn = byId("atom-anim-btn");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let atomPlaying = !reducedMotion;
+    let atomAngle = 0;
+    let atomState = { p: 12, n: 12, e: 10, shellCounts: [2, 8] };
+
+    if (reducedMotion) {
+      atomAnimBtn.textContent = "Play orbit";
+      atomAnimBtn.setAttribute("aria-pressed", "false");
+    }
 
     function formatCharge(q) {
       if (q === 0) return "";
@@ -412,6 +481,109 @@
       if (q === -1) return "&minus;";
       return q > 0 ? (q + "+") : (Math.abs(q) + "&minus;");
     }
+
+    function drawAtomFrame() {
+      const W = 320, H = 320, cx = 160, cy = 148;
+      const radii = [48, 76, 104, 130];
+      const speeds = [1.45, 0.95, 0.62, 0.42];
+      const ctx = atomCtx;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#f7f9fc";
+      ctx.fillRect(0, 0, W, H);
+
+      const p = atomState.p, n = atomState.n, e = atomState.e;
+      const shellCounts = atomState.shellCounts;
+
+      if (shellCounts.length === 0) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#d5dae1";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        shellCounts.forEach(function (cnt, si) {
+          const r = radii[si];
+          ctx.strokeStyle = "#9db2c9";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          for (let k = 0; k < cnt; k++) {
+            const ang = (-Math.PI / 2) + (2 * Math.PI * k / cnt) + atomAngle * speeds[si] * (si % 2 === 0 ? 1 : -1);
+            const ex = cx + r * Math.cos(ang);
+            const ey = cy + r * Math.sin(ang);
+            if (si === shellCounts.length - 1 && k === 0) {
+              ctx.save();
+              ctx.setLineDash([3, 3]);
+              ctx.strokeStyle = "rgba(192, 57, 43, 0.35)";
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(ex, ey);
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.fillStyle = "#1f5a96";
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(ex, ey, 5.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        });
+      }
+
+      ctx.fillStyle = "#fceee9";
+      ctx.strokeStyle = "#d9b2a8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 27, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      const totalNuc = p + n;
+      const drawCount = Math.min(totalNuc, 28);
+      const pDraw = Math.round(drawCount * (p / Math.max(1, totalNuc)));
+      for (let idx = 0; idx < drawCount; idx++) {
+        const rr = idx === 0 ? 0 : Math.min(19.5, 4.4 * Math.sqrt(idx));
+        const theta = idx * 2.39996 + atomAngle * 0.08;
+        const nx = cx + rr * Math.cos(theta);
+        const ny = cy + rr * Math.sin(theta);
+        const isProton = (idx % 2 === 0 && Math.floor(idx / 2) < pDraw) || (idx >= (drawCount - pDraw) * 2);
+        ctx.fillStyle = isProton ? "#c0392b" : "#6c7886";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#1b2430";
+      ctx.font = "700 12.5px -apple-system, 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Nucleus: " + p + " p\u207a, " + n + " n\u2070  \u00b7  Cloud: " + e + " e\u207b", cx, 304);
+    }
+
+    function tickAtom() {
+      if (atomPlaying) {
+        atomAngle += 0.016;
+        drawAtomFrame();
+      }
+      requestAnimationFrame(tickAtom);
+    }
+
+    atomAnimBtn.addEventListener("click", function () {
+      atomPlaying = !atomPlaying;
+      atomAnimBtn.textContent = atomPlaying ? "Pause orbit" : "Play orbit";
+      atomAnimBtn.setAttribute("aria-pressed", atomPlaying ? "true" : "false");
+      drawAtomFrame();
+    });
 
     function renderAtom() {
       const p = Number(slP.value);
@@ -428,18 +600,9 @@
       liveNuclide.innerHTML = nuclideHTML(A, p, elInfo[0], formatCharge(q), true);
       const speciesType = q === 0 ? "neutral atom" : (q > 0 ? "positive ion (cation)" : "negative ion (anion)");
       liveName.textContent = elInfo[1] + "-" + A + " (" + speciesType + ")";
-      liveSummary.innerHTML =
-        "Mass number <i>A</i> = " + A + " nucleons &middot; Atomic number <i>Z</i> = " + p +
-        " &middot; Net charge = " + (q === 0 ? "0" : (q > 0 ? "+" + q : "&minus;" + Math.abs(q)));
 
-      /* Draw SVG */
-      const cx = 150, cy = 136;
       const shells = [2, 8, 8, 2];
-      const radii = [46, 72, 98, 122];
       let rem = e;
-      let svg = '<rect x="0" y="0" width="300" height="300" rx="12" fill="#f7f9fc"/>';
-
-      /* Draw shells */
       let shellCounts = [];
       for (let i = 0; i < shells.length; i++) {
         if (rem <= 0) break;
@@ -447,37 +610,29 @@
         shellCounts.push(count);
         rem -= count;
       }
-      if (shellCounts.length === 0) {
-        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="46" fill="none" stroke="#d5dae1" stroke-width="1.2" stroke-dasharray="4 4"/>';
+
+      atomState = { p: p, n: n, e: e, shellCounts: shellCounts };
+
+      stEl.textContent = elInfo[0] + " (Z = " + p + ")";
+      stA.textContent = A + " nucleons";
+      stChg.innerHTML = q === 0 ? "0 (neutral)" : (q > 0 ? ("+" + q + " (cation)") : ("&minus;" + Math.abs(q) + " (anion)"));
+      stCfg.textContent = shellCounts.length ? shellCounts.join(", ") : "0 e-";
+
+      if (q === 0) {
+        atomExplain.className = "callout wide";
+        atomExplain.innerHTML =
+          "<strong>Neutral " + elInfo[1] + "-" + A + " atom:</strong> Because there are <strong>" + p + " protons</strong>, the element is fixed as " + elInfo[1] + " (<i>Z</i> = " + p + "). Adding <strong>" + n + " neutrons</strong> gives mass number <i>A</i> = " + p + " + " + n + " = <strong>" + A + "</strong>. Because electron count (" + e + ") equals proton count (" + p + "), the positive and negative charges cancel exactly to <strong>0</strong>.";
+      } else if (q > 0) {
+        atomExplain.className = "callout wide purple";
+        atomExplain.innerHTML =
+          "<strong>Positive ion (cation), " + elInfo[0] + "<sup>" + formatCharge(q) + "</sup>:</strong> The nucleus still has <strong>" + p + " protons</strong> (fixing the element as " + elInfo[1] + ") and <strong>" + n + " neutrons</strong> (<i>A</i> = " + A + "). However, the atom has <strong>lost " + q + " electron" + (q === 1 ? "" : "s") + "</strong>, leaving " + e + " electrons (" + p + " &minus; " + e + " = <strong>+" + q + "</strong> net charge). Protons never change when an ion forms.";
       } else {
-        shellCounts.forEach(function (cnt, si) {
-          const r = radii[si];
-          svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#9db2c9" stroke-width="1.5"/>';
-          for (let k = 0; k < cnt; k++) {
-            const ang = (-Math.PI / 2) + (2 * Math.PI * k / cnt);
-            const ex = cx + r * Math.cos(ang);
-            const ey = cy + r * Math.sin(ang);
-            svg += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="5.5" fill="#1f5a96" stroke="#fff" stroke-width="1.3"/>';
-          }
-        });
+        atomExplain.className = "callout wide teal";
+        atomExplain.innerHTML =
+          "<strong>Negative ion (anion), " + elInfo[0] + "<sup>" + formatCharge(q) + "</sup>:</strong> The nucleus still has <strong>" + p + " protons</strong> (fixing the element as " + elInfo[1] + ") and <strong>" + n + " neutrons</strong> (<i>A</i> = " + A + "). However, the atom has <strong>gained " + Math.abs(q) + " electron" + (Math.abs(q) === 1 ? "" : "s") + "</strong>, giving " + e + " electrons (" + p + " &minus; " + e + " = <strong>&minus;" + Math.abs(q) + "</strong> net charge).";
       }
 
-      /* Draw dense central nucleus (interleaved spiral of protons + neutrons) */
-      const totalNuc = p + n;
-      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="26" fill="#fceee9" stroke="#d9b2a8" stroke-width="1.4"/>';
-      const drawCount = Math.min(totalNuc, 28);
-      const pDraw = Math.round(drawCount * (p / Math.max(1, totalNuc)));
-      for (let idx = 0; idx < drawCount; idx++) {
-        const rr = idx === 0 ? 0 : Math.min(18.5, 4.3 * Math.sqrt(idx));
-        const theta = idx * 2.39996;
-        const nx = cx + rr * Math.cos(theta);
-        const ny = cy + rr * Math.sin(theta);
-        const isProton = (idx % 2 === 0 && Math.floor(idx / 2) < pDraw) || (idx >= (drawCount - pDraw) * 2);
-        const fill = isProton ? "#c0392b" : "#6c7886";
-        svg += '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="4.1" fill="' + fill + '" stroke="#fff" stroke-width="0.9"/>';
-      }
-      svg += '<text x="150" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">Nucleus: ' + p + ' p&#8314;, ' + n + ' n&#8304; &middot; Cloud: ' + e + ' e&#8315;</text>';
-      atomSvg.innerHTML = svg;
+      drawAtomFrame();
     }
 
     [slP, slN, slE].forEach(function (inp) {
@@ -505,6 +660,7 @@
       });
     });
     renderAtom();
+    requestAnimationFrame(tickAtom);
 
     /* Quick Check (6 Qs, non-cyclic answer keys: 2, 0, 3, 1, 0, 1) */
     quickCheck(byId("qc-s1"), [

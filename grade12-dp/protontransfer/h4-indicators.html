@@ -193,7 +193,45 @@
             <svg id="ind-svg" viewBox="0 0 820 320" style="width:100%;min-width:600px;display:block" role="img" aria-label="Titration pH curve with indicator colour change range band"></svg>
           </div>
 
-          <div class="readout" id="ind-readout" aria-live="polite"></div>
+          <div class="stat-row" id="ind-stats"></div>
+          <div class="callout wide hl" id="ind-note" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Identify the salt formed at equivalence</h4>
+              <p>Use H2 salt hydrolysis to predict whether the equivalence point is neutral (pH 7), acidic (pH &lt; 7), or alkaline (pH &gt; 7).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Locate the steep vertical pH jump</h4>
+              <p>Strong&ndash;strong jumps across ~3&ndash;11; weak acid + strong base jumps across ~7&ndash;11; weak base + strong acid jumps across ~3&ndash;7; weak&ndash;weak has no steep jump.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Match a Section 18 indicator range inside that jump</h4>
+              <p>Choose an indicator whose entire pH colour-change range (<span class="mono">pK<sub>a</sub> &plusmn; 1</span>) falls within the vertical section so one drop triggers a sharp colour switch right at equivalence.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"End point and equivalence point mean the same thing."</h4>
+            <p><strong>No.</strong> The <strong>equivalence point</strong> is the stoichiometric volume where acid and base have reacted completely; the <strong>end point</strong> is where the chosen indicator visibly changes colour.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"Universal indicator is the best titration indicator because it covers pH 1&ndash;14."</h4>
+            <p><strong>False.</strong> Because it blends several indicators, universal indicator changes colour gradually across the whole pH scale and cannot signal a single sharp end point.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -255,7 +293,8 @@
     const indBtns = document.querySelectorAll("#ind-pick-btns button");
     const indTitle = byId("ind-title");
     const indSvg = byId("ind-svg");
-    const indReadout = byId("ind-readout");
+    const indStats = byId("ind-stats");
+    const indNote = byId("ind-note");
 
     function renderInd() {
       const ti = TIT_INFO[curTit];
@@ -323,10 +362,12 @@
         '<text x="20" y="' + (padT + H / 2) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430" transform="rotate(-90 20 ' + (padT + H / 2) + ')">pH</text>' +
         '<text x="' + (padL + W / 2) + '" y="308" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b2430">Volume of titrant added / cm³</text>';
 
-      indReadout.innerHTML =
-        '<div class="kv"><span class="k">Indicator p<i>K</i><sub>a</sub> &amp; colours</span><span class="v">p<i>K</i><sub>a</sub> = ' + ind.pka.toFixed(1) + ' &middot; ' + ind.colours + '</span></div>' +
-        '<div class="kv"><span class="k">Equivalence point pH</span><span class="v mono">' + ti.eqPH.toFixed(2) + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Match verdict</span><span class="v" style="font-size:15.5px;color:' + vColor + '">' + verdict + '</span></div>';
+      indStats.innerHTML =
+        '<div class="stat"><div class="k">Indicator p<i>K</i><sub>a</sub></div><div class="v">' + ind.pka.toFixed(1) + ' (' + rng + ')</div></div>' +
+        '<div class="stat"><div class="k">Equivalence pH</div><div class="v">' + ti.eqPH.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Verdict</div><div class="v" style="color:' + vColor + '">' + (suitable ? "Suitable" : "Not suitable") + '</div></div>';
+      indNote.className = suitable ? "callout wide good" : "callout wide trap";
+      indNote.innerHTML = '<strong>' + ind.name + ' (' + ind.colours + '):</strong> ' + verdict;
     }
 
     titBtns.forEach(function (b) {

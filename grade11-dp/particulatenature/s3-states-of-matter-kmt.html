@@ -47,7 +47,13 @@
         </ul>
 
         <div class="bench" style="margin-top:18px">
-          <div class="try-prompt"><strong>Interactive KMT States of Matter Simulator:</strong> Switch between Solid, Liquid, and Gas to inspect the 2D particle arrangement, particle motion, density, compressibility, and energy level.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive KMT Model</span>
+              <h3>States of Matter Particle &amp; Property Simulator</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Switch between Solid, Liquid, and Gas to inspect the 2D particle arrangement, compact physical properties, and causal particle explanation.</div>
 
           <div class="btn-row" id="kmt-btns" role="group" aria-label="Select a state of matter">
             <button class="btn active" type="button" data-state="solid" aria-pressed="true">Solid (s)</button>
@@ -55,12 +61,14 @@
             <button class="btn" type="button" data-state="gas" aria-pressed="false">Gas (g)</button>
           </div>
 
-          <div class="grid-2" style="margin-top:16px;align-items:center">
-            <div style="text-align:center">
-              <svg id="kmt-svg" viewBox="0 0 340 240" style="width:100%;max-width:340px;display:inline-block;background:#f8fafc;border:2px solid #1f3a5f;border-radius:12px" role="img" aria-label="2D particle model of state of matter"></svg>
+          <div style="text-align:center;margin-top:16px">
+            <canvas id="kmt-cv" width="380" height="240" style="width:100%;max-width:380px;display:inline-block;background:#f8fafc;border:2px solid #1f3a5f;border-radius:12px" role="img" aria-label="Animated KMT particle model of solid, liquid, and gas"></canvas>
+            <div class="no-print" style="margin-top:8px">
+              <button class="btn" type="button" id="kmt-toggle" aria-pressed="false" style="font-size:13.5px;padding:5px 12px">Pause motion</button>
             </div>
-            <div class="ro-grid" id="kmt-out" aria-live="polite"></div>
           </div>
+          <div class="stat-row" id="kmt-stats" style="margin-top:14px"></div>
+          <div class="callout wide" id="kmt-note" aria-live="polite" style="margin-top:12px"></div>
         </div>
 
         <div class="scroll-x" style="margin-top:22px">
@@ -129,7 +137,13 @@
         <p>Changes of state are <strong>reversible physical changes</strong>. They change particle spacing, order, and energy, <strong>never</strong> the chemical makeup or chemical identity of the substance (H<sub>2</sub>O remains H<sub>2</sub>O whether ice, liquid water, or steam).</p>
 
         <div class="bench">
-          <div class="try-prompt"><strong>Interactive Six Changes of State Explorer:</strong> Click any of the six transition buttons below to highlight the change on the state-change diagram and inspect whether energy is absorbed (endothermic) or released (exothermic).</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Phase-Change Diagram</span>
+              <h3>Six Named Changes of State &amp; Energy Flow</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Click any of the six transition buttons below to highlight the change on the state-change diagram and inspect whether energy is absorbed (endothermic) or released (exothermic).</div>
 
           <div class="btn-row" id="chg-btns" role="group" aria-label="Select a change of state">
             <button class="btn active" type="button" data-ch="melt" aria-pressed="true">Melting (s &rarr; l)</button>
@@ -143,7 +157,33 @@
           <div class="scroll-x" style="margin-top:16px">
             <svg id="tri-svg" viewBox="0 0 760 220" style="width:100%;min-width:600px;display:block;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px" role="img" aria-label="Diagram of six changes of state between solid, liquid, and gas"></svg>
           </div>
-          <div class="callout" id="chg-out" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row" id="chg-stats" style="margin-top:14px"></div>
+          <div class="callout wide" id="chg-out" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Why Evaporation Cools a Liquid: 3-Step Causal Chain</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Particles have a distribution of kinetic energies</h4>
+              <p>Even below the boiling point, a liquid contains some fast-moving particles with kinetic energy well above the average.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>The highest-energy surface particles escape</h4>
+              <p>Fast particles at the liquid surface overcome intermolecular attractions and escape into the gas phase as vapour.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Average kinetic energy of the remaining liquid drops</h4>
+              <p>Because the highest-energy particles have left, the remaining liquid particles have a lower average kinetic energy, so the temperature of the liquid falls.</p>
+            </div>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-top:22px">
@@ -168,6 +208,19 @@
         <div class="callout warn" style="margin-top:18px">
           <strong>Nature of Science Link (S2.2.8 &amp; S1.1) &middot; &ldquo;Bonds&rdquo; vs &ldquo;Forces&rdquo; During State Changes:</strong>
           <p style="margin:6px 0 0">Be careful with wording in IB Paper 2. When boiling molecular water (H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(g)), you overcome <strong>intermolecular forces</strong> (hydrogen bonds) <em>between</em> molecules; you do <strong>not</strong> break the strong intramolecular O&ndash;H covalent bonds inside each molecule. Only giant structures (ionic lattices like NaCl, metallic lattices like Fe, or covalent networks like diamond) require overcoming chemical bonds on melting.</p>
+        </div>
+        <h3 style="margin-top:24px">Examiner Myth-Buster</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster</span>
+            <p class="m-wrong">&ldquo;Boiling liquid water breaks the covalent O&ndash;H bonds inside water molecules.&rdquo;</p>
+            <p class="m-right"><strong>IB Fix:</strong> Boiling is a physical change: H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(g). Energy overcomes <strong>intermolecular forces</strong> (hydrogen bonds) <em>between</em> intact H<sub>2</sub>O molecules; covalent O&ndash;H bonds stay completely intact.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Examiner Myth-Buster</span>
+            <p class="m-wrong">&ldquo;Water formed in an aqueous neutralisation reaction should be written as H<sub>2</sub>O(aq).&rdquo;</p>
+            <p class="m-right"><strong>IB Fix:</strong> &ldquo;(aq)&rdquo; means dissolved <em>in</em> water. Pure liquid water is the solvent itself, so it is always written <strong>H<sub>2</sub>O(l)</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -230,7 +283,13 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive State-Symbol Equation Checker:</strong> Click each equation below to verify why its state symbols are written that way and spot the classic student mistake.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Equation Check</span>
+              <h3>State-Symbol Equation Checker (5 IB Equations)</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Try this:</strong> Click each equation below to verify why its state symbols are written that way and spot the classic student mistake.</div>
           <div class="btn-row" id="sym-btns" role="group" aria-label="Select a chemical equation to inspect state symbols">
             <button class="btn active" type="button" data-eq="0" aria-pressed="true">Neutralisation</button>
             <button class="btn" type="button" data-eq="1" aria-pressed="false">Ionisation Energy</button>
@@ -238,7 +297,7 @@
             <button class="btn" type="button" data-eq="3" aria-pressed="false">Precipitation</button>
             <button class="btn" type="button" data-eq="4" aria-pressed="false">Sublimation of I<sub>2</sub></button>
           </div>
-          <div class="callout" id="sym-out" aria-live="polite" style="margin-top:14px"></div>
+          <div class="callout wide" id="sym-out" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -270,72 +329,206 @@
         mov: "Vibrate around fixed positions; cannot change location",
         den: "High (virtually incompressible)",
         en: "Lowest energy; fixed volume and fixed shape",
-        draw: function () {
-          let s = "";
-          for (let r = 0; r < 4; r++) {
-            for (let c = 0; c < 6; c++) {
-              const cx = 70 + c * 40;
-              const cy = 60 + r * 40;
-              s += '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>';
-            }
-          }
-          return s;
-        }
+        tone: "callout wide"
       },
       liquid: {
         arr: "Close together, randomly arranged (irregular)",
         mov: "Move and slide past each other, allowing flow",
         den: "Medium (usually less dense than solid; water/ice is an exception)",
         en: "Greater energy; fixed volume, adopts container shape",
-        draw: function () {
-          const pts = [[52,202],[88,206],[125,199],[163,205],[199,198],[236,204],[274,199],
-                       [66,168],[104,173],[141,164],[179,172],[217,165],[254,171],[291,166],
-                       [56,133],[94,139],[132,129],[169,138],[208,131],[246,137],[281,132]];
-          return '<line x1="20" y1="106" x2="320" y2="106" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>' +
-                 pts.map(function (p) {
-                   return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="17" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>';
-                 }).join("");
-        }
+        tone: "callout good wide"
       },
       gas: {
         arr: "Far apart, randomly arranged throughout container",
-        mov: "Random, rapid motion (~500 m s⁻¹) colliding with walls (pressure)",
+        mov: "Random, rapid motion (~500 m s⁻¹) colliding with walls (creating gas pressure)",
         den: "Very low (easily compressed into much smaller volume)",
         en: "Highest energy; fills whole container (no fixed shape or volume)",
-        draw: function () {
-          const pts = [[62,56,34,-16],[240,52,-28,22],[150,118,36,14],[280,152,-32,-20],[85,185,26,-28],[205,196,-20,-28]];
-          return '<defs><marker id="g-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#b91c1c"/></marker></defs>' +
-                 pts.map(function (p) {
-                   return '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + (p[0] + p[2]) + '" y2="' + (p[1] + p[3]) + '" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#g-arr)"/>' +
-                          '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>';
-                 }).join("");
-        }
+        tone: "callout warn wide"
       }
     };
 
-    const kmtSvg = byId("kmt-svg");
-    const kmtOut = byId("kmt-out");
+    const kmtCv = byId("kmt-cv");
+    const kmtToggle = byId("kmt-toggle");
+    const kmtStats = byId("kmt-stats");
+    const kmtNote = byId("kmt-note");
     const kmtBtns = Array.prototype.slice.call(document.querySelectorAll("#kmt-btns button"));
+    const kmtCtx = kmtCv.getContext("2d");
+    const KW = 380, KH = 240;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let kmtPaused = reduceMotion;
+    let kmtState = "solid";
+    let kmtParts = [];
+    let kmtFlashes = [];
+    let kmtTick = 0;
+
+    (function initKmtCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      kmtCv.width = KW * dpr;
+      kmtCv.height = KH * dpr;
+      kmtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (kmtPaused) {
+        kmtToggle.textContent = "Resume motion";
+        kmtToggle.setAttribute("aria-pressed", "true");
+      }
+    })();
+
+    function seedKmt(st) {
+      kmtParts = [];
+      kmtFlashes = [];
+      if (st === "solid") {
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 6; c++) {
+            kmtParts.push({ bx: 88 + c * 40, by: 62 + r * 40, ph: (r * 6 + c) * 0.9, r: 16 });
+          }
+        }
+      } else if (st === "liquid") {
+        const pts = [[55,204],[92,208],[130,201],[168,207],[206,200],[244,206],[282,201],[320,205],
+                     [70,170],[110,175],[148,166],[188,174],[226,167],[265,173],[304,168],
+                     [62,136],[102,141],[142,132],[182,140],[222,133],[262,139],[300,134]];
+        pts.forEach(function (p, i) {
+          const ang = (i * 2.1) % (Math.PI * 2);
+          kmtParts.push({ x: p[0], y: p[1], vx: Math.cos(ang) * 0.55, vy: Math.sin(ang) * 0.35, r: 15 });
+        });
+      } else {
+        for (let i = 0; i < 10; i++) {
+          const ang = (i * 1.37 + 0.4) % (Math.PI * 2);
+          const spd = 2.6 + (i % 3) * 0.85;
+          kmtParts.push({
+            x: 45 + (i % 5) * 72,
+            y: 48 + Math.floor(i / 5) * 115,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 12
+          });
+        }
+      }
+    }
+
+    function drawKmtFrame() {
+      kmtCtx.clearRect(0, 0, KW, KH);
+      if (kmtState === "solid") {
+        kmtParts.forEach(function (p) {
+          const dx = Math.sin(kmtTick * 0.28 + p.ph) * 2.4;
+          const dy = Math.cos(kmtTick * 0.31 + p.ph * 1.3) * 2.4;
+          kmtCtx.beginPath();
+          kmtCtx.arc(p.bx + dx, p.by + dy, p.r, 0, Math.PI * 2);
+          kmtCtx.fillStyle = "#1d4ed8";
+          kmtCtx.fill();
+          kmtCtx.lineWidth = 2;
+          kmtCtx.strokeStyle = "#1e3a8a";
+          kmtCtx.stroke();
+        });
+      } else if (kmtState === "liquid") {
+        kmtCtx.save();
+        kmtCtx.setLineDash([6, 4]);
+        kmtCtx.beginPath();
+        kmtCtx.moveTo(12, 112);
+        kmtCtx.lineTo(KW - 12, 112);
+        kmtCtx.strokeStyle = "#0369a1";
+        kmtCtx.lineWidth = 1.8;
+        kmtCtx.stroke();
+        kmtCtx.restore();
+        kmtParts.forEach(function (p) {
+          kmtCtx.beginPath();
+          kmtCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          kmtCtx.fillStyle = "#0284c7";
+          kmtCtx.fill();
+          kmtCtx.lineWidth = 2;
+          kmtCtx.strokeStyle = "#0c4a6e";
+          kmtCtx.stroke();
+        });
+      } else {
+        kmtFlashes.forEach(function (f) {
+          kmtCtx.beginPath();
+          kmtCtx.arc(f.x, f.y, 6 + (1 - f.alpha) * 14, 0, Math.PI * 2);
+          kmtCtx.strokeStyle = "rgba(220, 38, 38, " + f.alpha.toFixed(2) + ")";
+          kmtCtx.lineWidth = 2;
+          kmtCtx.stroke();
+        });
+        kmtParts.forEach(function (p) {
+          kmtCtx.beginPath();
+          kmtCtx.moveTo(p.x, p.y);
+          kmtCtx.lineTo(p.x + p.vx * 6.5, p.y + p.vy * 6.5);
+          kmtCtx.strokeStyle = "#b91c1c";
+          kmtCtx.lineWidth = 2;
+          kmtCtx.stroke();
+          kmtCtx.beginPath();
+          kmtCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          kmtCtx.fillStyle = "#ef4444";
+          kmtCtx.fill();
+          kmtCtx.lineWidth = 2;
+          kmtCtx.strokeStyle = "#7f1d1d";
+          kmtCtx.stroke();
+        });
+      }
+    }
+
+    function stepKmt() {
+      if (!kmtPaused) {
+        kmtTick += 1;
+        if (kmtState === "liquid") {
+          kmtParts.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 22) { p.x = 22; p.vx = Math.abs(p.vx); }
+            if (p.x > KW - 22) { p.x = KW - 22; p.vx = -Math.abs(p.vx); }
+            if (p.y < 128) { p.y = 128; p.vy = Math.abs(p.vy); }
+            if (p.y > KH - 20) { p.y = KH - 20; p.vy = -Math.abs(p.vy); }
+          });
+        } else if (kmtState === "gas") {
+          kmtParts.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 16) { p.x = 16; p.vx = Math.abs(p.vx); kmtFlashes.push({ x: 4, y: p.y, alpha: 0.85 }); }
+            if (p.x > KW - 16) { p.x = KW - 16; p.vx = -Math.abs(p.vx); kmtFlashes.push({ x: KW - 4, y: p.y, alpha: 0.85 }); }
+            if (p.y < 16) { p.y = 16; p.vy = Math.abs(p.vy); kmtFlashes.push({ x: p.x, y: 4, alpha: 0.85 }); }
+            if (p.y > KH - 16) { p.y = KH - 16; p.vy = -Math.abs(p.vy); kmtFlashes.push({ x: p.x, y: KH - 4, alpha: 0.85 }); }
+          });
+          kmtFlashes = kmtFlashes.filter(function (f) { f.alpha -= 0.06; return f.alpha > 0.05; });
+        }
+        drawKmtFrame();
+      }
+      requestAnimationFrame(stepKmt);
+    }
+
+    const KMT_SHORT = {
+      solid:  { arr: "Regular lattice", den: "High", comp: "No (touching)", en: "Lowest" },
+      liquid: { arr: "Close, random",   den: "Medium*", comp: "No (touching)", en: "Medium" },
+      gas:    { arr: "Far apart, random", den: "Very low", comp: "Yes (large gaps)", en: "Highest" }
+    };
 
     function renderKmt(st) {
+      kmtState = st;
       const d = KMT_DATA[st];
+      const s = KMT_SHORT[st];
       kmtBtns.forEach(function (b) {
         const act = b.dataset.state === st;
         b.classList.toggle("active", act);
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
-      kmtSvg.innerHTML = d.draw();
-      kmtSvg.setAttribute("aria-label", st + " particle arrangement diagram");
-      kmtOut.innerHTML =
-        '<div class="ro-card"><span class="ro-k">Arrangement</span><span class="ro-v">' + d.arr + '</span></div>' +
-        '<div class="ro-card"><span class="ro-k">Particle Motion</span><span class="ro-v">' + d.mov + '</span></div>' +
-        '<div class="ro-card"><span class="ro-k">Density &amp; Compression</span><span class="ro-v">' + d.den + '</span></div>' +
-        '<div class="ro-card"><span class="ro-k">Energy &amp; Shape</span><span class="ro-v">' + d.en + '</span></div>';
+      seedKmt(st);
+      drawKmtFrame();
+      kmtCv.setAttribute("aria-label", st + " animated KMT particle model");
+      kmtStats.innerHTML =
+        '<div class="stat"><div class="k">Arrangement</div><div class="v">' + s.arr + '</div></div>' +
+        '<div class="stat"><div class="k">Density</div><div class="v">' + s.den + '</div></div>' +
+        '<div class="stat"><div class="k">Compressible?</div><div class="v">' + s.comp + '</div></div>' +
+        '<div class="stat"><div class="k">Particle Energy</div><div class="v">' + s.en + '</div></div>';
+      kmtNote.className = d.tone;
+      kmtNote.innerHTML =
+        '<strong>' + st.charAt(0).toUpperCase() + st.slice(1) + ' state (KMT particle explanation):</strong> ' +
+        d.arr + '. Particles ' + d.mov.toLowerCase() + '. Macroscopic result: ' + d.en + '; density is ' + d.den.toLowerCase() + '.';
     }
     kmtBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderKmt(b.dataset.state); });
     });
+    kmtToggle.addEventListener("click", function () {
+      kmtPaused = !kmtPaused;
+      kmtToggle.textContent = kmtPaused ? "Resume motion" : "Pause motion";
+      kmtToggle.setAttribute("aria-pressed", kmtPaused ? "true" : "false");
+    });
     renderKmt("solid");
+    if (!reduceMotion) requestAnimationFrame(stepKmt);
 
     const CHG_DATA = {
       melt:   { name: "Melting (s &rarr; l)",      exo: "Endothermic (energy absorbed)", desc: "Particles absorb energy to partially overcome strong interparticle attractions in the rigid lattice, allowing them to slide past each other as a liquid." },
@@ -347,8 +540,18 @@
     };
 
     const triSvg = byId("tri-svg");
+    const chgStats = byId("chg-stats");
     const chgOut = byId("chg-out");
     const chgBtns = Array.prototype.slice.call(document.querySelectorAll("#chg-btns button"));
+
+    const CHG_SHORT = {
+      melt:   { tr: "s &rarr; l", dh: "&Delta;H &gt; 0 (Endo)", ds: "&Delta;S &gt; 0 (Increases)" },
+      freeze: { tr: "l &rarr; s", dh: "&Delta;H &lt; 0 (Exo)",  ds: "&Delta;S &lt; 0 (Decreases)" },
+      vap:    { tr: "l &rarr; g", dh: "&Delta;H &gt; 0 (Endo)", ds: "&Delta;S &gt; 0 (Increases)" },
+      cond:   { tr: "g &rarr; l", dh: "&Delta;H &lt; 0 (Exo)",  ds: "&Delta;S &lt; 0 (Decreases)" },
+      sub:    { tr: "s &rarr; g", dh: "&Delta;H &gt; 0 (Endo)", ds: "&Delta;S &gt; 0 (Increases)" },
+      dep:    { tr: "g &rarr; s", dh: "&Delta;H &lt; 0 (Exo)",  ds: "&Delta;S &lt; 0 (Decreases)" }
+    };
 
     function renderTri(ch) {
       chgBtns.forEach(function (b) {
@@ -396,6 +599,13 @@
         '<text x="380" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="' + hiEx("dep", "#1e40af") + '">&larr; Deposition (exothermic)</text>';
 
       const d = CHG_DATA[ch];
+      const cs = CHG_SHORT[ch];
+      chgStats.innerHTML =
+        '<div class="stat"><div class="k">State Transition</div><div class="v mono">' + cs.tr + '</div></div>' +
+        '<div class="stat"><div class="k">Enthalpy (&Delta;<i>H</i>)</div><div class="v">' + cs.dh + '</div></div>' +
+        '<div class="stat"><div class="k">Entropy (&Delta;<i>S</i>)</div><div class="v">' + cs.ds + '</div></div>';
+      const isEndo = ch === "melt" || ch === "vap" || ch === "sub";
+      chgOut.className = isEndo ? "callout warn wide" : "callout wide";
       chgOut.innerHTML = '<strong>' + d.name + ' &middot; ' + d.exo + '</strong><p style="margin:6px 0 0">' + d.desc + '</p>';
     }
     chgBtns.forEach(function (b) {

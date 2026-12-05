@@ -50,9 +50,11 @@
           </div>
         </div>
 
-        <div class="callout" style="margin-top:16px">
-          <div class="callout-title">How to Write a Full-Mark IB Paper 2 Explanation (3-Link Chain)</div>
-          <p>Never jump straight from formula to property. Always state: <strong>(1) Structure type</strong> (giant 3D/2D covalent network vs simple molecular) &rarr; <strong>(2) Bonds or forces broken / mobile charge carriers</strong> (strong covalent bonds vs weak LDF; delocalised e<sup>&minus;</sup> vs all valence e<sup>&minus;</sup> localised) &rarr; <strong>(3) Resulting property &amp; real use</strong> (e.g. diamond drill tips, graphite electrodes/lubricant, graphene flexible electronics, C<sub>60</sub> nanoscale drug-delivery cages, Si microchips/solar cells, SiO<sub>2</sub> glass/optical fibres).</p>
+        <h3 style="margin-top:22px">How to Write a Full-Mark IB Paper 2 Explanation (3-Link Chain)</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step"><div class="sn">1</div><div><h4>Identify the structure type</h4><p>State explicitly whether the substance is a <strong>giant 3D covalent network</strong> (diamond, Si, SiO<sub>2</sub>), a <strong>giant 2D layered network</strong> (graphite, graphene), or <strong>simple molecular</strong> (C<sub>60</sub>, CO<sub>2</sub>).</p></div></div>
+          <div class="step"><div class="sn">2</div><div><h4>Name the bonds/forces broken or mobile charge carriers</h4><p>Specify <strong>strong covalent bonds</strong> vs <strong>weak London dispersion forces</strong> for melting/hardness, and <strong>delocalised electrons</strong> vs <strong>all valence electrons localised</strong> for electrical conductivity.</p></div></div>
+          <div class="step"><div class="sn">3</div><div><h4>Link directly to energy needed, physical property &amp; real use</h4><p>Connect to high/low melting point, hardness, or conductivity (e.g. diamond drill tips, graphite electrodes/lubricant, graphene flexible electronics, C<sub>60</sub> drug-delivery cages, Si microchips/solar cells, SiO<sub>2</sub> glass/optical fibres).</p></div></div>
         </div>
       </div>
     </section>
@@ -63,15 +65,20 @@
         <h2>Interactive Carbon Allotropes &amp; Silicon Explorer</h2>
 
         <div class="bench" id="net-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Allotropes &amp; Covalent Networks Explorer &middot; Structure 2.2.7</span>
+              <h3>Connect bonding geometry and delocalised electrons directly to properties</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Select any of the 6 syllabus structures</strong> to inspect its bonding pattern, bond angle, electrical conductivity, and IB markscheme explanation.</div>
           <div class="btn-row" id="net-btns" role="group" aria-label="Select covalent network or carbon allotrope"></div>
 
-          <div class="grid-2" style="margin-top:18px;align-items:center">
-            <div class="svg-stage">
-              <svg id="net-svg" viewBox="0 0 420 250" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Covalent structure schematic"></svg>
-            </div>
-            <div class="readout" id="net-readout" aria-live="polite"></div>
+          <div class="svg-stage" style="margin-top:16px">
+            <svg id="net-svg" viewBox="0 0 420 250" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Covalent structure schematic"></svg>
           </div>
+          <div class="stat-row" id="net-stats"></div>
+          <div class="callout wide" id="net-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -269,20 +276,20 @@
 
     const nBtns = byId("net-btns");
     const nSvg = byId("net-svg");
-    const nRead = byId("net-readout");
+    const nStats = byId("net-stats");
+    const nExplain = byId("net-explain");
 
     function renderNet(idx) {
       const s = NET_DATA[idx];
       Array.prototype.forEach.call(nBtns.children, function (b, i) { b.classList.toggle("active", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
       nSvg.innerHTML = s.svg;
-      nRead.innerHTML =
-        '<div class="kv-list">' +
-          '<div class="kv"><span>Structure type</span><strong>' + s.type + '</strong></div>' +
-          '<div class="kv"><span>Bonding &amp; angle</span><strong>' + s.bonding + '</strong></div>' +
-          '<div class="kv"><span>Conductivity</span><strong>' + s.cond + '</strong></div>' +
-          '<div class="kv"><span>Key properties</span><strong>' + s.props + '</strong></div>' +
-        '</div>' +
-        '<p style="margin-top:12px">' + s.why + '</p>';
+      nStats.innerHTML =
+        '<div class="stat"><div class="k">Structure Type</div><div class="v">' + s.type + '</div></div>' +
+        '<div class="stat"><div class="k">Bonding &amp; Angle</div><div class="v">' + s.bonding + '</div></div>' +
+        '<div class="stat"><div class="k">Conductivity</div><div class="v">' + s.cond + '</div></div>';
+      nExplain.innerHTML =
+        '<div class="callout-title">' + s.btn + ' &middot; Structure-to-Property Explanation</div>' +
+        '<p><strong>Key properties:</strong> ' + s.props + '. ' + s.why + '</p>';
     }
 
     NET_DATA.forEach(function (s, idx) {

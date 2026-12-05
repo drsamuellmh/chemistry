@@ -40,12 +40,38 @@
 
         <p><strong>Crystal Field Theory (CFT)</strong> models ligands as electrostatic point charges whose lone pairs interact with the central metal's d-electrons. In an isolated gaseous transition-metal ion, all five 3d orbitals have the exact same energy (they are <strong>degenerate</strong>). When ligands approach to form coordination bonds, their lone pairs repel electrons in the 3d orbitals unequally, splitting the 3d sublevel into <strong>two non-degenerate sets</strong> separated by an energy gap <strong>&Delta;<em>E</em></strong>.</p>
 
-        <ol>
-          <li>White light (containing all visible wavelengths from 400 to 700 nm) passes through the transition-metal complex solution.</li>
-          <li>An electron in a lower-energy d-orbital absorbs a photon whose energy exactly matches the splitting gap: <strong>&Delta;<em>E</em> = <em>hf</em> = <em>hc</em> / &lambda;</strong>.</li>
-          <li>The electron is promoted to a vacant or half-filled higher-energy d-orbital (a <strong>d&ndash;d transition</strong>).</li>
-          <li>The remaining unabsorbed wavelengths pass through to our eyes, so we observe the <strong>complementary colour</strong> (directly opposite the absorbed colour on the colour wheel).</li>
-        </ol>
+        <div class="steps" style="margin-top:14px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div><h4>Ligands split the five degenerate 3d orbitals</h4><p>White light (400&ndash;700 nm) enters the complex ion solution, where ligand lone-pair repulsion has split the 3d sublevel into two sets separated by <strong>&Delta;<em>E</em></strong>.</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div><h4>Visible photon matching &Delta;<em>E</em> is absorbed</h4><p>An electron in a lower-energy d-orbital absorbs a photon whose energy equals the gap: <strong>&Delta;<em>E</em> = <em>hf</em> = <em>hc</em> / &lambda;</strong>.</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div><h4>d&ndash;d electron promotion occurs</h4><p>The absorbed energy promotes the electron into a vacant or half-filled higher-energy d-orbital (requires an incomplete <code>3d<sup>1</sup></code>&ndash;<code>3d<sup>9</sup></code> sublevel).</p></div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">4</div>
+            <div><h4>Complementary colour is transmitted to our eyes</h4><p>All unabsorbed visible wavelengths pass through the solution, so we observe the <strong>complementary colour</strong> directly opposite the absorbed colour on Data Booklet Section 15.</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"[Ni(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> looks green because its d-electrons absorb green light or emit green photons."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Solution colour is caused by <strong>absorption</strong>, not emission. Green Ni<sup>2+</sup> absorbs <strong>red</strong> light (647&ndash;700 nm) and transmits the complementary green light.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Orange Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> and purple MnO<sub>4</sub><sup>&minus;</sup> are coloured by d&ndash;d transitions."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Both Cr(+6) and Mn(+7) are <strong>3d<sup>0</sup></strong> (zero d-electrons), so no d&ndash;d transition is possible. Their intense colours arise from ligand-to-metal charge transfer.</p>
+          </div>
+        </div>
 
         <div class="grid-2" style="margin-top:16px">
           <div class="callout hl-note">
@@ -115,10 +141,13 @@
         <h2>Data Booklet Section 15 Colour Wheel &amp; &Delta;<em>E</em> Photonic Calculator</h2>
         <p>Click any wedge on the <strong>Data Booklet Section 15 colour wheel</strong> (as the <em>observed</em> solution colour) or pick a classic IB complex preset to inspect the complementary <em>absorbed</em> colour, d-orbital splitting &Delta;<em>E</em>, midpoint frequency <em>f</em>, and photon energy <em>E</em>.</p>
 
-        <div class="bench">
+        <div class="bench hl-bench">
           <div class="bench-head">
-            <h3>Interactive Colour Wheel &amp; d-Splitting Simulator</h3>
-            <span class="badge hl">Data Booklet §1, §2 &amp; §15</span>
+            <div>
+              <span class="bench-kicker">Interactive Data Booklet §15 Colour Wheel &amp; &Delta;E Calculator</span>
+              <h3>Click any observed colour wedge to inspect absorbed &lambda;, d-splitting &Delta;E, and frequency</h3>
+            </div>
+            <span class="badge hl">Booklet §1, §2 &amp; §15</span>
           </div>
 
           <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Complex presets">
@@ -130,18 +159,29 @@
             <button class="btn hl-btn" type="button" data-cw="red" aria-pressed="false">[Co(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> (Pink-Red)</button>
           </div>
 
+          <div class="slider-row" style="margin-bottom:14px">
+            <label for="cw-lam"><strong>Absorbed wavelength (&lambda;):</strong></label>
+            <input id="cw-lam" type="range" min="400" max="700" step="1" value="616">
+            <output id="cw-lam-out" class="val">616 nm (Orange absorbed)</output>
+          </div>
+
           <div class="svg-stage">
             <svg id="cw-svg" viewBox="0 0 860 300" role="group" aria-label="Interactive Data Booklet Section 15 colour wheel and d-orbital splitting diagram" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid" style="margin-top:14px">
-            <div class="ro-card"><span class="ro-k">Observed Solution Colour</span><span class="ro-v" id="cw-obs">Blue</span></div>
-            <div class="ro-card"><span class="ro-k">Absorbed Complementary Colour</span><span class="ro-v" id="cw-abs">Orange (585–647 nm)</span></div>
-            <div class="ro-card"><span class="ro-k">Midpoint Frequency (f = c / &lambda;)</span><span class="ro-v" id="cw-freq">4.87 × 10¹⁴ s⁻¹</span></div>
-            <div class="ro-card"><span class="ro-k">Photon Energy (&Delta;E = hf)</span><span class="ro-v" id="cw-en">3.23 × 10⁻¹⁹ J</span></div>
+          <div class="svg-stage" style="margin-top:12px">
+            <canvas id="cw-wave" width="860" height="110" role="img" aria-label="Live electromagnetic wave of absorbed photon frequency and transmitted complementary beam" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;border-radius:10px;border:1.5px solid #cbd5e1;background:#FAFBFD"></canvas>
           </div>
 
-          <div id="cw-note" class="callout hl-note" style="margin-top:12px" aria-live="polite"></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Observed Colour</div><div class="v" id="cw-obs">Blue</div></div>
+            <div class="stat"><div class="k">Absorbed (&lambda;)</div><div class="v" id="cw-abs">616 nm (Orange)</div></div>
+            <div class="stat"><div class="k">Frequency (c / &lambda;)</div><div class="v" id="cw-freq">4.87 × 10¹⁴ s⁻¹</div></div>
+            <div class="stat"><div class="k">Energy (&Delta;E = hf)</div><div class="v" id="cw-en">3.23 × 10⁻¹⁹ J</div></div>
+          </div>
+
+          <div id="cw-note" class="callout wide hl" aria-live="polite"></div>
+          <div id="cw-trap" class="callout wide trap" style="margin-top:10px" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -167,22 +207,111 @@
     mountChrome("h4-coloured-complexes-hl.html");
 
     const SECTORS = [
-      { id:"violet", name:"Violet", range:"400–424 nm", mid:412, fill:"#7C3AED", txt:"#fff",    ink:"#6D28D9", opp:"yellow", gap:74,  ex:"[Ti(H₂O)₆]³⁺ (3d¹, purple)" },
-      { id:"blue",   name:"Blue",   range:"424–491 nm", mid:458, fill:"#2563EB", txt:"#fff",    ink:"#1D4ED8", opp:"orange", gap:62,  ex:"[Cu(H₂O)₆]²⁺ (3d⁹, pale blue)" },
-      { id:"green",  name:"Green",  range:"491–575 nm", mid:533, fill:"#22C55E", txt:"#1B2430", ink:"#15803D", opp:"red",    gap:48,  ex:"[Ni(H₂O)₆]²⁺ (3d⁸, green)" },
-      { id:"yellow", name:"Yellow", range:"575–585 nm", mid:580, fill:"#FACC15", txt:"#1B2430", ink:"#92400E", opp:"violet", gap:128, ex:"[Fe(H₂O)₆]³⁺ (3d⁵, yellow)" },
-      { id:"orange", name:"Orange", range:"585–647 nm", mid:616, fill:"#FB923C", txt:"#1B2430", ink:"#C2410C", opp:"blue",   gap:104, ex:"[Co(NH₃)₆]³⁺ (3d⁶, orange)" },
-      { id:"red",    name:"Red",    range:"647–700 nm", mid:674, fill:"#DC2626", txt:"#fff",    ink:"#B91C1C", opp:"green",  gap:86,  ex:"[Co(H₂O)₆]²⁺ (3d⁷, pink-red)" }
+      { id:"violet", name:"Violet", min:400, max:424, range:"400–424 nm", mid:412, fill:"#7C3AED", txt:"#fff",    ink:"#6D28D9", opp:"yellow", ex:"[Ti(H₂O)₆]³⁺ (3d¹, purple)" },
+      { id:"blue",   name:"Blue",   min:424, max:491, range:"424–491 nm", mid:458, fill:"#2563EB", txt:"#fff",    ink:"#1D4ED8", opp:"orange", ex:"[Cu(H₂O)₆]²⁺ (3d⁹, pale blue)" },
+      { id:"green",  name:"Green",  min:491, max:575, range:"491–575 nm", mid:533, fill:"#22C55E", txt:"#1B2430", ink:"#15803D", opp:"red",    ex:"[Ni(H₂O)₆]²⁺ (3d⁸, green)" },
+      { id:"yellow", name:"Yellow", min:575, max:585, range:"575–585 nm", mid:580, fill:"#FACC15", txt:"#1B2430", ink:"#92400E", opp:"violet", ex:"[Fe(H₂O)₆]³⁺ (3d⁵, yellow)" },
+      { id:"orange", name:"Orange", min:585, max:647, range:"585–647 nm", mid:616, fill:"#FB923C", txt:"#1B2430", ink:"#C2410C", opp:"blue",   ex:"[Co(NH₃)₆]³⁺ (3d⁶, orange)" },
+      { id:"red",    name:"Red",    min:647, max:700, range:"647–700 nm", mid:674, fill:"#DC2626", txt:"#fff",    ink:"#B91C1C", opp:"green",  ex:"[Co(H₂O)₆]²⁺ (3d⁷, pink-red)" }
     ];
 
-    let curObs = "blue";
+    let curLam = 616;
+    const waveCv = byId("cw-wave");
+    const waveCtx = waveCv.getContext("2d");
+    const cwReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cwPhase = 0;
+
+    (function initWaveCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      waveCv.width = 860 * dpr;
+      waveCv.height = 110 * dpr;
+      waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    })();
+
+    function sectorForLam(lam) {
+      return SECTORS.find(function (s) { return lam >= s.min && lam <= s.max; }) || SECTORS[4];
+    }
+
+    function drawWaveFrame() {
+      const abs = sectorForLam(curLam);
+      const obs = SECTORS.find(function (s) { return s.id === abs.opp; });
+      const ctx = waveCtx;
+      ctx.clearRect(0, 0, 860, 110);
+      ctx.fillStyle = "#FAFBFD";
+      ctx.fillRect(0, 0, 860, 110);
+
+      // Left absorbed photon wave (real inverse-wavelength k proportional to 1/lam)
+      ctx.strokeStyle = abs.ink;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      const k = 22000 / curLam;
+      for (let x = 24; x <= 380; x += 2) {
+        const y = 60 + Math.sin((x * 0.004 * k) - cwPhase) * 20;
+        if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.fillStyle = abs.ink;
+      ctx.font = "700 12px -apple-system, 'Segoe UI', Calibri, Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Absorbed photon wave: λ = " + curLam + " nm (" + abs.name + ")", 24, 22);
+
+      // Sample cuvette in middle
+      ctx.fillStyle = obs.fill;
+      ctx.globalAlpha = 0.28;
+      ctx.fillRect(402, 22, 68, 72);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = obs.ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(402, 22, 68, 72);
+      ctx.fillStyle = "#1B2430";
+      ctx.font = "700 11px -apple-system, 'Segoe UI', Calibri, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Complex", 436, 54);
+      ctx.fillText("solution", 436, 69);
+
+      // Right transmitted complementary beam
+      ctx.strokeStyle = obs.ink;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(486, 60);
+      ctx.lineTo(818, 60);
+      ctx.stroke();
+      ctx.fillStyle = obs.ink;
+      ctx.beginPath();
+      ctx.moveTo(830, 60);
+      ctx.lineTo(814, 52);
+      ctx.lineTo(814, 68);
+      ctx.closePath();
+      ctx.fill();
+      ctx.font = "700 12px -apple-system, 'Segoe UI', Calibri, Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Transmitted complementary colour observed: " + obs.name, 488, 22);
+      ctx.fillStyle = "#44505E";
+      ctx.font = "600 11px -apple-system, 'Segoe UI', Calibri, Arial, sans-serif";
+      ctx.fillText("Shorter λ → tighter waves, higher frequency f, larger ΔE", 488, 96);
+
+      if (!cwReduce) {
+        cwPhase += 0.14 * (600 / curLam);
+        requestAnimationFrame(drawWaveFrame);
+      }
+    }
 
     function renderWheel(restoreFocus) {
-      const obs = SECTORS.find(function (s) { return s.id === curObs; }) || SECTORS[1];
-      const abs = SECTORS.find(function (s) { return s.id === obs.opp; });
-      const lamM = abs.mid * 1e-9;
+      const abs = sectorForLam(curLam);
+      const obs = SECTORS.find(function (s) { return s.id === abs.opp; });
+      const lamM = curLam * 1e-9;
       const freq = 3.00e8 / lamM;
       const energy = 6.63e-34 * freq;
+      // Continuous physical gap proportional to ΔE (E spans 2.84e-19 to 4.97e-19 J)
+      const gapPx = Math.round(44 + ((energy - 2.84e-19) / (4.97e-19 - 2.84e-19)) * 88);
+
+      byId("cw-lam").value = String(curLam);
+      byId("cw-lam-out").textContent = curLam + " nm (" + abs.name + " absorbed)";
+      document.querySelectorAll("[data-cw]").forEach(function (b) {
+        const on = b.dataset.cw === obs.id;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
 
       const svg = byId("cw-svg");
       let out = '<rect x="0" y="0" width="860" height="300" rx="10" fill="#FAFBFD"/>';
@@ -215,28 +344,24 @@
 
       // Right: d-orbital splitting & photon promotion diagram
       out += '<rect x="370" y="34" width="465" height="236" rx="10" fill="#fff" stroke="#CBD5E1" stroke-width="1.6"/>';
-      out += '<text x="602" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6B3FA0">d-Orbital Splitting &amp; d–d Promotion (ΔE = hf)</text>';
+      out += '<text x="602" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6B3FA0">d-Orbital Splitting &amp; d–d Promotion (ΔE = hc / λ)</text>';
 
       const botY = 212;
-      const topY = botY - obs.gap;
-      // Upper d-orbitals (2 bars)
+      const topY = botY - gapPx;
       out += '<line x1="455" y1="' + topY + '" x2="525" y2="' + topY + '" stroke="#6B3FA0" stroke-width="3.2"/>';
       out += '<line x1="545" y1="' + topY + '" x2="615" y2="' + topY + '" stroke="#6B3FA0" stroke-width="3.2"/>';
       out += '<text x="632" y="' + (topY + 4) + '" font-size="11.5" font-weight="700" fill="#6B3FA0">Higher-energy d set</text>';
 
-      // Lower d-orbitals (3 bars)
       out += '<line x1="425" y1="' + botY + '" x2="480" y2="' + botY + '" stroke="#1F5A96" stroke-width="3.2"/>';
       out += '<line x1="505" y1="' + botY + '" x2="560" y2="' + botY + '" stroke="#1F5A96" stroke-width="3.2"/>';
       out += '<line x1="585" y1="' + botY + '" x2="640" y2="' + botY + '" stroke="#1F5A96" stroke-width="3.2"/>';
       out += '<text x="652" y="' + (botY + 4) + '" font-size="11.5" font-weight="700" fill="#1F5A96">Lower-energy d set</text>';
 
-      // Electron promotion arrow
       out += '<line x1="532" y1="' + (botY - 6) + '" x2="532" y2="' + (topY + 10) + '" stroke="' + abs.ink + '" stroke-width="3.2"/>';
       out += '<polygon points="525,' + (topY + 14) + ' 539,' + (topY + 14) + ' 532,' + (topY + 2) + '" fill="' + abs.ink + '"/>';
       out += '<text x="532" y="' + ((topY + botY) / 2 + 4).toFixed(1) + '" text-anchor="end" dx="-12" font-size="12" font-weight="700" fill="' + abs.ink + '">Absorbs ' + abs.name + '</text>';
       out += '<text x="532" y="' + ((topY + botY) / 2 + 4).toFixed(1) + '" text-anchor="start" dx="12" font-size="12" font-weight="700" fill="#1B2430">ΔE = ' + (energy * 1e19).toFixed(2) + ' × 10⁻¹⁹ J</text>';
 
-      // Observed swatch bar
       out += '<rect x="390" y="232" width="425" height="26" rx="6" fill="' + obs.fill + '" opacity="0.22" stroke="' + obs.ink + '" stroke-width="1.4"/>';
       out += '<text x="602" y="249" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B2430">Observed: ' + obs.name + ' · ' + escHtml(obs.ex) + '</text>';
 
@@ -248,31 +373,38 @@
         });
       });
       if (restoreFocus) {
-        const focusEl = svg.querySelector('.cw-sec[data-id="' + curObs + '"]');
+        const focusEl = svg.querySelector('.cw-sec[data-id="' + obs.id + '"]');
         if (focusEl) focusEl.focus();
       }
 
-      byId("cw-obs").textContent = obs.name + " (" + obs.ex + ")";
-      byId("cw-abs").textContent = abs.name + " (" + abs.range + ")";
+      byId("cw-obs").textContent = obs.name;
+      byId("cw-abs").textContent = curLam + " nm (" + abs.name + ")";
       byId("cw-freq").textContent = (freq / 1e14).toFixed(2) + " × 10¹⁴ s⁻¹";
       byId("cw-en").textContent = (energy * 1e19).toFixed(2) + " × 10⁻¹⁹ J";
-      byId("cw-note").innerHTML = "<strong>How this colour arises:</strong> White light enters the solution. A d-electron absorbs <strong>" + abs.name.toLowerCase() + " light (" + abs.range + ")</strong> to jump across &Delta;<em>E</em>, so the complementary <strong>" + obs.name.toLowerCase() + "</strong> light is transmitted to your eyes.";
+      byId("cw-note").innerHTML = "<strong>Example (" + escHtml(obs.ex) + "):</strong> White light enters the solution. A d-electron absorbs a <strong>" + curLam + " nm (" + abs.name.toLowerCase() + ")</strong> photon (<em>f</em> = " + (freq / 1e14).toFixed(2) + " &times; 10<sup>14</sup> s<sup>&minus;1</sup>, &Delta;<em>E</em> = " + (energy * 1e19).toFixed(2) + " &times; 10<sup>&minus;19</sup> J) to jump across the split 3d gap, so the complementary <strong>" + obs.name.toLowerCase() + "</strong> light is transmitted to your eyes.";
+
+      const wrongFreq = (3.00e8 / curLam) / 1e5;
+      byId("cw-trap").innerHTML = "<strong>Unit-Conversion Trap (Without converting nm &rarr; m):</strong> Plugging <code>" + curLam + "</code> directly into <code>f = 3.00 &times; 10<sup>8</sup> / " + curLam + "</code> gives <code>" + wrongFreq.toFixed(2) + " &times; 10<sup>5</sup> s<sup>&minus;1</sup></code> (off by a factor of <strong>10<sup>9</sup></strong>). Always multiply nanometres by <code>10<sup>&minus;9</sup></code> first: <code>&lambda; = " + curLam + " &times; 10<sup>&minus;9</sup> m</code>.";
+
+      if (cwReduce) drawWaveFrame();
     }
 
     function setObs(id, restoreFocus) {
-      curObs = id;
-      document.querySelectorAll("[data-cw]").forEach(function (b) {
-        const on = b.dataset.cw === id;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+      const obs = SECTORS.find(function (s) { return s.id === id; }) || SECTORS[1];
+      const abs = SECTORS.find(function (s) { return s.id === obs.opp; });
+      curLam = abs.mid;
       renderWheel(restoreFocus);
     }
 
     document.querySelectorAll("[data-cw]").forEach(function (b) {
       b.addEventListener("click", function () { setObs(b.dataset.cw, false); });
     });
+    byId("cw-lam").addEventListener("input", function (ev) {
+      curLam = Number(ev.target.value);
+      renderWheel(false);
+    });
     renderWheel(false);
+    if (!cwReduce) requestAnimationFrame(drawWaveFrame);
 
     quickCheck(byId("qc-h4"), [
       {

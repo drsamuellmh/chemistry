@@ -1466,11 +1466,20 @@ details.fold[open] > summary::before { content: "\25BE  "; }
 .orb-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
 
 @media (max-width: 640px) {
-  html, body { overflow-x: clip; }
+  html, body { overflow-x: clip; max-width: 100vw; }
+  main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   .wrap, .hero .wrap, .home-grid, .lesson-card, .bench { max-width: 100%; min-width: 0; width: 100%; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
   .wrap > *, .hero .wrap > *, .home-grid > *, .lesson-card > * { min-width: 0; max-width: 100%; }
   .bench { overflow: hidden; }
-  .svg-stage { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .svg-stage > svg { min-width: 560px; }
+  .svg-stage { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .svg-stage > svg { min-width: 520px; }
   .ctrl-row select, .ctrl-row input[type="text"] { width: 100%; }
 }
+
+/* R2.2 Upgrade: Full-width interactive callout & compact stat-row tiles */
+.callout.wide { width: 100%; max-width: none; margin-top: 14px; }
+.callout.wide p, .callout.wide li { max-width: none; }
+.stat-row { margin-top: 14px; }
+.stat .v { font-size: 1.06rem; line-height: 1.32; word-break: break-word; }
+.bench.hl-bench .stat .v { color: var(--purple); }

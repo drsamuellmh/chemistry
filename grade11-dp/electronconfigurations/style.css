@@ -746,14 +746,19 @@ select, input[type="text"], input[type="number"] {
 /* Stat readouts */
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
   gap: 14px;
+  margin-top: 14px;
 }
 .stat {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   padding: 14px 16px;
+}
+.stat.hl-stat {
+  background: #f6f2fb;
+  border-color: #d6c5ec;
 }
 .stat .k {
   font-family: var(--f-mono);
@@ -764,11 +769,13 @@ select, input[type="text"], input[type="number"] {
 }
 .stat .v {
   font-family: var(--f-mono);
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin-top: 6px;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
+.stat.hl-stat .v { color: #4c2678; }
 
 /* ---------- Spacious Data Tables ---------- */
 .scroll-x > table.data {

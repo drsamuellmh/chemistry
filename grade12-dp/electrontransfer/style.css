@@ -469,6 +469,8 @@ section.block > .wrap {
   display: block;
 }
 .callout > * + * { margin-top: 8px; }
+.callout.wide { margin-top: 14px; width: 100%; }
+.callout.wide p, .callout.wide li { max-width: none; }
 .callout p, .callout li { max-width: 74ch; }
 .callout.hl { background: var(--purple-soft); border-left-color: var(--purple); }
 .callout.warn { background: var(--amber-soft); border-left-color: #c98a00; }
@@ -743,14 +745,16 @@ select, input[type="text"], input[type="number"] {
 /* Stat readouts */
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
   gap: 14px;
+  margin-top: 14px;
 }
 .stat {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   padding: 14px 16px;
+  min-width: 0;
 }
 .stat .k {
   font-family: var(--f-mono);
@@ -761,10 +765,11 @@ select, input[type="text"], input[type="number"] {
 }
 .stat .v {
   font-family: var(--f-mono);
-  font-size: 1.2rem;
+  font-size: 1.06rem;
   font-weight: 700;
   margin-top: 6px;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Spacious Data Tables ---------- */
@@ -1031,7 +1036,6 @@ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, 
     min-width: 0;
   }
 }
-
 @media print {
   body { background: #ffffff; color: #000000; font-size: 10.5pt; line-height: 1.45; }
   .site-head, .step-bar-wrap, .step-pager, .lesson-foot, .toc, .btn-row, .slider-row, .try-prompt, button:not(.qc-opt) { display: none !important; }
@@ -1176,8 +1180,13 @@ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, 
 }
 
 @media (max-width: 480px) {
-  .wrap { padding-left: 16px; padding-right: 16px; }
-  .brand { font-size: 16px; }
+  html, body { overflow-x: clip; }
+  .wrap { padding-left: 16px; padding-right: 16px; max-width: 100%; }
+  .brand-group { width: 100%; flex-wrap: wrap; gap: 6px 8px; }
+  .brand { font-size: 14.5px; white-space: normal; flex: 1 1 180px; }
+  .hero h1 { font-size: 26px; overflow-wrap: break-word; }
+  .bench, .card, .callout { min-width: 0; max-width: 100%; }
+  .scroll-x { max-width: 100%; }
   .lesson-card { padding: 16px; gap: 12px; }
   .lesson-card .tile { width: 72px; height: auto; aspect-ratio: 1; }
   .lesson-card .tile .s { font-size: 16.5px; }
@@ -1188,8 +1197,8 @@ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, 
 @media print {
   .wrap { padding-inline: 0 !important; max-width: none !important; }
   .scroll-x { overflow: visible !important; }
-  .scroll-x > table.data, svg { min-width: 0 !important; width: 100% !important; }
+  .scroll-x > table.data, svg, canvas { min-width: 0 !important; width: 100% !important; }
   .qc-score, .qc-foot { display: none !important; }
   h2, h3 { break-after: avoid; }
-  svg, table.data tr { break-inside: avoid; }
+  svg, canvas, table.data tr { break-inside: avoid; }
 }

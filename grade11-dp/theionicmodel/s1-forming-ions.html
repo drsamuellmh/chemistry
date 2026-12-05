@@ -55,12 +55,33 @@
           </div>
         </div>
 
-        <div class="callout" style="margin-top:20px">
-          <strong>Link to Reactivity 3.2 (Redox):</strong> Forming an ionic compound from its elements is always a <strong>redox reaction</strong>. The metal is <strong>oxidised</strong> (loses electrons) and the non-metal is <strong>reduced</strong> (gains electrons). Remember <em>OIL RIG</em>: Oxidation Is Loss, Reduction Is Gain.
+        <div class="steps" style="margin-top:20px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <strong>Count the valence electrons from the electron configuration or group number</strong>
+              <p>Metals in Groups 1, 2, and 13 have 1, 2, or 3 valence electrons; non-metals in Groups 15, 16, and 17 have 5, 6, or 7 valence electrons.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <strong>Determine electron loss (metals) or gain (non-metals) to reach a noble-gas shell</strong>
+              <p>Metals lose all valence electrons to form cations (+); non-metals gain enough electrons to complete their outer p sublevel and form anions (&minus;). For d-block transition metals, remove <strong>4s electrons before 3d electrons</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <strong>Check proton&ndash;electron balance and write IB ionic notation</strong>
+              <p>Charge = (protons) &minus; (electrons). Always put the number before the sign (<strong>Mg<sup>2+</sup></strong>, <strong>O<sup>2&minus;</sup></strong>) and omit 1 for single charges (<strong>Na<sup>+</sup></strong>, <strong>Cl<sup>&minus;</sup></strong>).</p>
+            </div>
+          </div>
         </div>
 
-        <div class="callout warn" style="margin-top:16px">
-          <strong>Ionic notation check:</strong> In IB Chemistry, always write the number <em>before</em> the sign in superscripts: write <strong>Mg<sup>2+</sup></strong> and <strong>O<sup>2&minus;</sup></strong>, never Mg<sup>+2</sup> or O<sup>&minus;2</sup>. For single charges, omit the 1: write <strong>Na<sup>+</sup></strong> and <strong>Cl<sup>&minus;</sup></strong>.
+        <div class="callout wide" style="margin-top:20px">
+          <div class="callout-title">Link to Reactivity 3.2 (Redox)</div>
+          <p>Forming an ionic compound from its elements is always a <strong>redox reaction</strong>. The metal is <strong>oxidised</strong> (loses electrons) and the non-metal is <strong>reduced</strong> (gains electrons). Remember <em>OIL RIG</em>: Oxidation Is Loss, Reduction Is Gain.</p>
         </div>
       </div>
     </section>
@@ -72,6 +93,12 @@
         <p style="max-width:var(--read)">Select a single atom or the paired Na + Cl reaction below to inspect the valence shell before and after electron transfer, including square-bracket ion notation and the full s, p, d configuration.</p>
 
         <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Dot-and-Cross Shell Lab · S2.1.1</span>
+              <h3>Electron-Transfer &amp; Shell Diagram Simulator</h3>
+            </div>
+          </div>
           <div class="try-prompt"><strong>Choose a species below</strong> (including <strong>Na + Cl</strong>) to compare the neutral atom (left) with the ion formed (right). Blue dots (&bull;) show metal electrons and red crosses (&times;) show non-metal electrons; empty brackets on cations mean the original outer shell is emptied, exposing the full inner shell.</div>
           <div class="btn-row" id="ion-sim-btns" role="group" aria-label="Choose an atom or reaction to simulate">
             <button class="btn active" type="button" data-sim="na" aria-pressed="true">Na &rarr; Na<sup>+</sup></button>
@@ -87,7 +114,8 @@
             <svg id="ion-svg" viewBox="0 0 860 280" style="width:100%;min-width:640px;display:block" role="img" aria-label="Electron transfer diagram"></svg>
           </div>
 
-          <div class="readout" id="ion-readout" aria-live="polite"></div>
+          <div class="stat-row" id="ion-stats"></div>
+          <div class="callout wide" id="ion-explain" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -99,6 +127,12 @@
         <p style="max-width:var(--read)">For main-group elements, the periodic table group tells you the number of valence electrons and therefore the predictable ion charge. <strong>Transition elements</strong> (d-block metals) behave differently: because their 4s and 3d sublevels are very close in energy, they can lose different numbers of electrons to form ions with <strong>variable charges</strong> (also linked to gradual successive ionisation energies in AHL S1.3).</p>
 
         <div class="bench" style="margin-top:18px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Visual Reference · Periodic Trends (S3.1 Link)</span>
+              <h3>Common Ion Charges on the Periodic Table</h3>
+            </div>
+          </div>
           <div class="scroll-x">
             <svg viewBox="0 0 860 235" style="width:100%;min-width:640px;display:block" role="img" aria-label="Mini periodic table showing common ion charges by group: Group 1 is 1+, Group 2 is 2+, Group 13 is 3+, transition elements have variable charge, Groups 15 to 17 are 3-, 2-, 1-, and Group 18 forms no ions">
               <rect x="8" y="8" width="844" height="219" rx="12" fill="#f8fafc" stroke="#dce2ec" stroke-width="1.5"/>
@@ -261,7 +295,13 @@
         </div>
 
         <div class="bench" style="margin-top:20px">
-          <div class="try-prompt"><strong>Interactive Ion Charge Predictor:</strong> Click any element below to inspect its atomic electron configuration, which electrons leave or enter, and its resulting ion formula. Compare <strong>Fe &rarr; iron(II)</strong> and <strong>Fe &rarr; iron(III)</strong> to see 4s electrons removed before 3d.</div>
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Configuration Checker · Main Groups &amp; Transition Metals</span>
+              <h3>Ion Charge &amp; Configuration Predictor</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Click any element below</strong> to inspect its atomic electron configuration, which electrons leave or enter, and its resulting ion formula. Compare <strong>Fe &rarr; iron(II)</strong> and <strong>Fe &rarr; iron(III)</strong> to see 4s electrons removed before 3d.</div>
           <div class="btn-row" id="pred-btns" role="group" aria-label="Select an element to predict its ion">
             <button class="btn active" type="button" data-el="K" aria-pressed="true">K (Group 1)</button>
             <button class="btn" type="button" data-el="Ca" aria-pressed="false">Ca (Group 2)</button>
@@ -273,7 +313,22 @@
             <button class="btn" type="button" data-el="Fe3" aria-pressed="false">Fe &rarr; iron(III)</button>
             <button class="btn" type="button" data-el="Cu2" aria-pressed="false">Cu &rarr; copper(II)</button>
           </div>
-          <div class="readout" id="pred-readout" aria-live="polite" style="margin-top:14px"></div>
+          <div class="stat-row" id="pred-stats"></div>
+          <div class="callout wide" id="pred-explain" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters (S2.1.1 · Ion Formation)</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Trap 1</span>
+            <p class="m-wrong">&ldquo;Magnesium forms Mg<sup>2+</sup> by gaining two protons.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Chemical reactions never change the nucleus. Mg keeps all 12 protons and <strong>loses two 3s valence electrons</strong>, leaving 12 protons and 10 electrons (net 2+).</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Trap 2</span>
+            <p class="m-wrong">&ldquo;Fe ([Ar]3d<sup>6</sup>4s<sup>2</sup>) loses three 3d electrons to give Fe<sup>3+</sup> = [Ar]3d<sup>3</sup>4s<sup>2</sup>.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Transition metals always lose <strong>4s electrons before 3d electrons</strong>. Removing 3 electrons takes both 4s<sup>2</sup> electrons plus one 3d electron, giving <span class="mono">Fe<sup>3+</sup> = [Ar]3d<sup>5</sup></span>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -422,7 +477,8 @@
     }
 
     const ionSvg = byId("ion-svg");
-    const ionReadout = byId("ion-readout");
+    const ionStats = byId("ion-stats");
+    const ionExplain = byId("ion-explain");
     const simBtns = Array.prototype.slice.call(document.querySelectorAll("#ion-sim-btns button"));
 
     function renderSim(key) {
@@ -491,13 +547,17 @@
       }
 
       ionSvg.innerHTML = svg;
-      ionReadout.innerHTML =
-        '<div class="ro-grid">' +
-          '<div><span class="ro-k">Before transfer</span><span class="ro-v">' + d.atomCfg + '</span></div>' +
-          '<div><span class="ro-k">After transfer</span><span class="ro-v">' + d.ionCfg + '</span></div>' +
-          '<div><span class="ro-k">Proton / electron balance</span><span class="ro-v">' + d.protons + ' &rarr; ' + d.ionCount + '</span></div>' +
-        '</div>' +
-        '<p style="margin:10px 0 0">' + d.note + '</p>';
+      const beforeShort = d.atomCfg.split("·")[0].trim();
+      const afterShort = d.ionCfg.split("·")[0].trim();
+      const chargeShort = d.mode === "pair" ? "Na⁺Cl⁻ (net 0)" : (d.ionSym + d.ionCharge);
+      ionStats.innerHTML =
+        '<div class="stat"><div class="k">Before transfer</div><div class="v">' + beforeShort + '</div></div>' +
+        '<div class="stat"><div class="k">After transfer</div><div class="v">' + afterShort + '</div></div>' +
+        '<div class="stat"><div class="k">Ion formed</div><div class="v" style="color:var(--blue)">' + chargeShort + '</div></div>';
+      ionExplain.innerHTML =
+        '<div class="callout-title">Particle &amp; Configuration Explanation</div>' +
+        '<p><strong>Electron configurations:</strong> ' + d.atomCfg + ' &rarr; ' + d.ionCfg + '.</p>' +
+        '<p><strong>Proton / electron balance:</strong> ' + d.protons + ' &rarr; ' + d.ionCount + '. ' + d.note + '</p>';
     }
 
     simBtns.forEach(function (b) {
@@ -563,7 +623,8 @@
     };
 
     const predBtns = Array.prototype.slice.call(document.querySelectorAll("#pred-btns button"));
-    const predReadout = byId("pred-readout");
+    const predStats = byId("pred-stats");
+    const predExplain = byId("pred-explain");
     function renderPred(k) {
       const p = PRED_DATA[k];
       predBtns.forEach(function (b) {
@@ -571,13 +632,15 @@
         b.classList.toggle("active", isAct);
         b.setAttribute("aria-pressed", isAct ? "true" : "false");
       });
-      predReadout.innerHTML =
-        '<div class="ro-grid">' +
-          '<div><span class="ro-k">Element</span><span class="ro-v">' + p.name + '</span></div>' +
-          '<div><span class="ro-k">Neutral atom</span><span class="ro-v mono">' + p.atom + '</span></div>' +
-          '<div><span class="ro-k">Ion formed</span><span class="ro-v mono">' + p.ion + '</span></div>' +
-        '</div>' +
-        '<p style="margin:10px 0 0">' + p.explain + '</p>';
+      const ionTok = p.ion.split(" ")[0];
+      predStats.innerHTML =
+        '<div class="stat"><div class="k">Element</div><div class="v">' + p.name.split(" (")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Neutral atom</div><div class="v">' + p.atom.split("  ")[0] + '</div></div>' +
+        '<div class="stat"><div class="k">Ion formed</div><div class="v" style="color:var(--blue)">' + ionTok + '</div></div>';
+      predExplain.innerHTML =
+        '<div class="callout-title">' + p.name + '</div>' +
+        '<p><strong>Full transition:</strong> <span class="mono">' + p.atom + '</span> &rarr; <span class="mono">' + p.ion + '</span>.</p>' +
+        '<p>' + p.explain + '</p>';
     }
     predBtns.forEach(function (b) {
       b.addEventListener("click", function () { renderPred(b.dataset.el); });

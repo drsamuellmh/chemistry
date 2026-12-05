@@ -210,6 +210,49 @@
             </ol>
           </div>
         </details>
+        <div class="steps">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Count Distinct Signal Groups (Molecular Symmetry)</h4>
+              <p>Identify which hydrogen atoms are interchangeable by symmetry. Chemically equivalent protons share one signal, so the total number of peaks equals the number of distinct proton chemical environments.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Read the Integration Trace (Relative Proton Ratio)</h4>
+              <p>Measure the vertical step height over each peak and simplify to the smallest whole-number ratio. Remember that integration gives a <strong>relative ratio</strong> (e.g. 1 : 1 for 3H : 3H in methyl ethanoate); multiply by the molecular formula to get exact proton counts.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Assign Chemical Shifts (&delta;) via Data Booklet Section 21</h4>
+              <p>Use shielding and deshielding: alkyl protons far from electronegative atoms sit upfield (0.9&ndash;1.4 ppm), protons next to C=O sit around 2.0&ndash;2.7 ppm, protons bonded to C&ndash;O or C&ndash;Hal sit around 3.3&ndash;4.4 ppm, and aldehyde (&minus;CHO) or acid (&minus;COOH) protons sit far downfield (9.0&ndash;13.0 ppm).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Confirm with Splitting (Lesson H6) &amp; IR / MS</h4>
+              <p>Because several Section 21 ranges overlap (especially variable &minus;OH signals from 0.5&ndash;6.0 ppm), always cross-check your low-resolution <sup>1</sup>H NMR deduction against high-resolution splitting patterns, IR bands (Section 20), and mass fragments (Section 22).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-grid">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;The vertical height of an NMR peak tells you how many protons are in that environment.&rdquo;</p>
+            <p class="m-right"><strong>Examiner Reality:</strong> Proton count is proportional to the <strong>area under the peak</strong> (measured by the vertical step height of the integration trace), not peak height, because broad or split peaks are shorter. Integration also gives only a <em>relative ratio</em> unless the molecular formula is known.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong">&ldquo;All &minus;CH<sub>3</sub> groups in a molecule are chemically equivalent and produce one combined peak.&rdquo;</p>
+            <p class="m-right"><strong>Examiner Reality:</strong> Equivalence depends on <strong>molecular symmetry</strong>, not just having the same formula fragment. In methyl ethanoate (CH<sub>3</sub>COOCH<sub>3</sub>), one &minus;CH<sub>3</sub> is bonded to C=O (~2.0 ppm) and the other to &minus;O&minus; (~3.7 ppm), producing <strong>two separate peaks</strong> in a 1 : 1 ratio.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -221,7 +264,7 @@
         <div class="bench hl-bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Lab · Low-Resolution ¹H NMR</span>
+              <div class="bench-kicker">Interactive Lab · Low-Resolution ¹H NMR</div>
               <h3>Chemical Environment Colour-Mapper &amp; Integration Trace</h3>
             </div>
             <span class="badge hl">Data Booklet Section 21</span>
@@ -246,14 +289,14 @@
             <svg id="nmr-svg" viewBox="0 0 860 310" role="group" aria-label="Low-resolution proton NMR spectrum with chemical shift axis and TMS peak" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto"></svg>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Chemical Environments</span><span class="ro-v" id="nmr-envs">3 environments</span></div>
-            <div class="ro-card"><span class="ro-k">Integration Ratio</span><span class="ro-v" id="nmr-ratio">3 : 2 : 1</span></div>
-            <div class="ro-card"><span class="ro-k">Selected Peak &delta;</span><span class="ro-v" id="nmr-sel-d">3.7 ppm</span></div>
-            <div class="ro-card"><span class="ro-k">Environment &amp; Section 21</span><span class="ro-v" id="nmr-sel-env">–CH₂–O (3.3–4.4 ppm)</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Chemical Shift (δ)</div><div class="v" id="nmr-sel-d">5.4 ppm</div></div>
+            <div class="stat"><div class="k">Relative Area</div><div class="v" id="nmr-sel-area">1H (3:2:1)</div></div>
+            <div class="stat"><div class="k">Environment</div><div class="v" id="nmr-sel-env">–OH (alcohol)</div></div>
+            <div class="stat"><div class="k">Booklet §21 Range</div><div class="v" id="nmr-sel-s21">0.5–6.0 ppm</div></div>
           </div>
 
-          <div id="nmr-note" class="callout hl-note" aria-live="polite"></div>
+          <div id="nmr-note" class="callout hl wide" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -281,54 +324,54 @@
     const NMR_MOLS = {
       ethanol: {
         name: "Ethanol (CH₃CH₂OH)",
-        ratio: "3 : 2 : 1",
+        ratio: "3:2:1",
         structHtml: '<span style="color:#1F5A96">CH<sub>3</sub></span>&ndash;<span style="color:#643899">CH<sub>2</sub></span>&ndash;<span style="color:#A23B1E">OH</span>',
-        summary: "Three non-equivalent proton environments give 3 peaks. The –CH₂– protons are closer to electronegative oxygen than the –CH₃ protons, so they are more deshielded (3.7 ppm vs 1.2 ppm).",
+        summary: "Three non-equivalent proton environments give 3 peaks (ratio 3 : 2 : 1). The –CH₂– protons are closer to electronegative oxygen than the –CH₃ protons, so they are more deshielded (3.7 ppm vs 1.2 ppm).",
         peaks: [
-          { d: 5.4, h: 1, col: "#A23B1E", lbl: "H(c): –OH (1H)", sec21: "R–OH (0.5–6.0 ppm)", note: "Hydroxyl proton (1H). Strongly affected by hydrogen bonding, so its shift varies widely across 0.5–6.0 ppm." },
-          { d: 3.7, h: 2, col: "#643899", lbl: "H(b): –CH₂–O (2H)", sec21: "R–CH₂–O– (3.3–4.4 ppm)", note: "Methylene protons (2H) directly attached to the carbon bearing electronegative oxygen, causing strong deshielding." },
-          { d: 1.2, h: 3, col: "#1F5A96", lbl: "H(a): –CH₃ (3H)", sec21: "R–CH₃ (0.9–1.0 ppm)", note: "Terminal methyl protons (3H) further from oxygen, so they remain relatively shielded near 1.2 ppm." }
+          { d: 5.4, h: 1, col: "#A23B1E", lbl: "H(c): –OH (1H)", env: "–OH (alcohol)", s21: "0.5–6.0 ppm", note: "Hydroxyl proton (1H). Strongly affected by hydrogen bonding, so its chemical shift varies widely across 0.5–6.0 ppm." },
+          { d: 3.7, h: 2, col: "#643899", lbl: "H(b): –CH₂–O (2H)", env: "–CH₂–O", s21: "3.3–4.4 ppm", note: "Methylene protons (2H) directly attached to the carbon bearing electronegative oxygen, which withdraws electron density and causes strong deshielding." },
+          { d: 1.2, h: 3, col: "#1F5A96", lbl: "H(a): –CH₃ (3H)", env: "R–CH₃", s21: "0.9–1.0 ppm", note: "Terminal methyl protons (3H) are further from oxygen, so they retain greater electron shielding and resonate upfield near 1.2 ppm." }
         ]
       },
       propanone: {
         name: "Propanone (CH₃COCH₃)",
-        ratio: "6 (single environment)",
+        ratio: "6H (1 env)",
         structHtml: '<span style="color:#643899">CH<sub>3</sub></span>&ndash;CO&ndash;<span style="color:#643899">CH<sub>3</sub></span>',
-        summary: "Symmetry makes both –CH₃ groups completely equivalent, so propanone produces only ONE signal (6H) at 2.1 ppm, deshielded moderately by the adjacent carbonyl group.",
+        summary: "Molecular symmetry makes both –CH₃ groups completely equivalent, so propanone produces only ONE signal (6H) at 2.1 ppm, deshielded moderately by the adjacent carbonyl group.",
         peaks: [
-          { d: 2.1, h: 6, col: "#643899", lbl: "H(a): both –CH₃ (6H)", sec21: "CH₃–CO–R (2.0–2.7 ppm)", note: "All 6 protons are chemically identical by molecular symmetry. The adjacent C=O group deshields them from ~0.9 ppm up to 2.1 ppm." }
+          { d: 2.1, h: 6, col: "#643899", lbl: "H(a): both –CH₃ (6H)", env: "CH₃–CO–R", s21: "2.0–2.7 ppm", note: "All 6 protons are chemically identical by molecular symmetry. The electron-withdrawing C=O group deshields them from ~0.9 ppm downfield to 2.1 ppm." }
         ]
       },
       methyleth: {
         name: "Methyl ethanoate (CH₃COOCH₃)",
-        ratio: "3 : 3 (simplifies to 1 : 1)",
+        ratio: "1:1 (3H:3H)",
         structHtml: '<span style="color:#1F5A96">CH<sub>3</sub></span>&ndash;COO&ndash;<span style="color:#A23B1E">CH<sub>3</sub></span>',
-        summary: "Although both groups are –CH₃, they are NOT equivalent: one is bonded to C=O (2.0 ppm) and the other is bonded directly to the single-bonded oxygen atom (3.7 ppm).",
+        summary: "Although both groups are –CH₃, they are NOT equivalent: one is bonded to C=O (2.0 ppm) and the other is bonded directly to the single-bonded oxygen atom (3.7 ppm), giving 2 peaks in a 1 : 1 ratio.",
         peaks: [
-          { d: 3.7, h: 3, col: "#A23B1E", lbl: "H(b): –O–CH₃ (3H)", sec21: "R–COO–CH₃ (3.7–4.1 ppm)", note: "Methyl protons attached directly to the electronegative ester oxygen are strongly deshielded to ~3.7 ppm." },
-          { d: 2.0, h: 3, col: "#1F5A96", lbl: "H(a): CH₃–CO– (3H)", sec21: "CH₃–COOR (2.0–2.5 ppm)", note: "Methyl protons adjacent to the carbonyl carbon resonate at ~2.0 ppm, less deshielded than –O–CH₃." }
+          { d: 3.7, h: 3, col: "#A23B1E", lbl: "H(b): –O–CH₃ (3H)", env: "–COO–CH₃", s21: "3.7–4.1 ppm", note: "Methyl protons attached directly to the electronegative ester oxygen lose electron density and are strongly deshielded to ~3.7 ppm." },
+          { d: 2.0, h: 3, col: "#1F5A96", lbl: "H(a): CH₃–CO– (3H)", env: "CH₃–COOR", s21: "2.0–2.5 ppm", note: "Methyl protons adjacent to the carbonyl carbon resonate at ~2.0 ppm, less deshielded than –O–CH₃ because oxygen is one bond further away." }
         ]
       },
       ethyleth: {
         name: "Ethyl ethanoate (CH₃COOCH₂CH₃)",
-        ratio: "3 : 2 : 3",
+        ratio: "3:2:3",
         structHtml: '<span style="color:#266939">CH<sub>3</sub></span>&ndash;COO&ndash;<span style="color:#A23B1E">CH<sub>2</sub></span>&ndash;<span style="color:#1F5A96">CH<sub>3</sub></span>',
-        summary: "Three distinct environments: the –CH₂– bonded to oxygen is most deshielded (4.1 ppm), the CH₃–CO– sits at 2.0 ppm, and the terminal –CH₃ of the ethyl group sits at 1.3 ppm.",
+        summary: "Three distinct environments (ratio 3 : 2 : 3): the –CH₂– bonded to oxygen is most deshielded (4.1 ppm), the CH₃–CO– sits at 2.0 ppm, and the terminal –CH₃ of the ethyl group sits at 1.3 ppm.",
         peaks: [
-          { d: 4.1, h: 2, col: "#A23B1E", lbl: "H(c): –O–CH₂– (2H)", sec21: "R–COO–CH₂–R (3.7–4.4 ppm)", note: "Directly bonded to the ester oxygen atom, producing the highest chemical shift (4.1 ppm) with area 2H." },
-          { d: 2.0, h: 3, col: "#266939", lbl: "H(b): CH₃–CO– (3H)", sec21: "CH₃–COOR (2.0–2.5 ppm)", note: "Methyl protons next to the carbonyl group resonate at 2.0 ppm with area 3H." },
-          { d: 1.3, h: 3, col: "#1F5A96", lbl: "H(a): –CH₂–CH₃ (3H)", sec21: "R–CH₃ (0.9–1.3 ppm)", note: "Terminal ethyl methyl protons are furthest from oxygen, resonating upfield at 1.3 ppm with area 3H." }
+          { d: 4.1, h: 2, col: "#A23B1E", lbl: "H(c): –O–CH₂– (2H)", env: "–COO–CH₂–", s21: "3.7–4.4 ppm", note: "Directly bonded to the ester oxygen atom, producing the strongest deshielding and highest chemical shift (4.1 ppm) with relative area 2H." },
+          { d: 2.0, h: 3, col: "#266939", lbl: "H(b): CH₃–CO– (3H)", env: "CH₃–COOR", s21: "2.0–2.5 ppm", note: "Methyl protons next to the carbonyl group resonate at 2.0 ppm with relative area 3H." },
+          { d: 1.3, h: 3, col: "#1F5A96", lbl: "H(a): –CH₂–CH₃ (3H)", env: "R–CH₃", s21: "0.9–1.3 ppm", note: "Terminal ethyl methyl protons are furthest from oxygen, retaining shielding and resonating upfield at 1.3 ppm with relative area 3H." }
         ]
       },
       chloroprop: {
         name: "1-Chloropropane (CH₃CH₂CH₂Cl)",
-        ratio: "3 : 2 : 2",
+        ratio: "3:2:2",
         structHtml: '<span style="color:#1F5A96">CH<sub>3</sub></span>&ndash;<span style="color:#643899">CH<sub>2</sub></span>&ndash;<span style="color:#A23B1E">CH<sub>2</sub></span>Cl',
-        summary: "Three environments show the distance-dependent deshielding effect of chlorine: C1 protons (–CH₂Cl) are shifted furthest downfield (3.5 ppm), C2 protons moderately (1.8 ppm), and C3 protons least (1.0 ppm).",
+        summary: "Three environments (ratio 3 : 2 : 2) show the distance-dependent inductive deshielding of chlorine: C1 protons (–CH₂Cl) sit furthest downfield (3.5 ppm), C2 protons moderately (1.8 ppm), and C3 protons least (1.0 ppm).",
         peaks: [
-          { d: 3.5, h: 2, col: "#A23B1E", lbl: "H(c): –CH₂Cl (2H)", sec21: "R–CH₂–Hal (3.3–4.4 ppm)", note: "Closest to electronegative chlorine, so strongly deshielded to 3.5 ppm." },
-          { d: 1.8, h: 2, col: "#643899", lbl: "H(b): –CH₂– (2H)", sec21: "R–CH₂–R (1.3–1.8 ppm)", note: "One carbon further from chlorine, experiencing moderate inductive deshielding (electron-pulling through σ bonds) to 1.8 ppm." },
-          { d: 1.0, h: 3, col: "#1F5A96", lbl: "H(a): –CH₃ (3H)", sec21: "R–CH₃ (0.9–1.0 ppm)", note: "Two carbons away from chlorine; inductive effect has largely faded, leaving these protons shielded at 1.0 ppm." }
+          { d: 3.5, h: 2, col: "#A23B1E", lbl: "H(c): –CH₂Cl (2H)", env: "–CH₂–Hal", s21: "3.3–4.4 ppm", note: "Closest to electronegative chlorine, so electron density is pulled strongly away, deshielding these 2H protons to 3.5 ppm." },
+          { d: 1.8, h: 2, col: "#643899", lbl: "H(b): –CH₂– (2H)", env: "R–CH₂–R", s21: "1.3–1.8 ppm", note: "One carbon further from chlorine, experiencing moderate inductive deshielding (electron-pulling through σ bonds) to 1.8 ppm." },
+          { d: 1.0, h: 3, col: "#1F5A96", lbl: "H(a): –CH₃ (3H)", env: "R–CH₃", s21: "0.9–1.0 ppm", note: "Two carbons away from chlorine; the inductive effect has largely faded, leaving these 3H protons shielded at 1.0 ppm." }
         ]
       }
     };
@@ -429,10 +472,10 @@
       }
 
       const pk = m.peaks[curNmrPeak] || m.peaks[0];
-      byId("nmr-envs").textContent = m.peaks.length + (m.peaks.length === 1 ? " environment" : " environments");
-      byId("nmr-ratio").textContent = m.ratio;
-      byId("nmr-sel-d").textContent = pk.d + " ppm (" + pk.h + "H)";
-      byId("nmr-sel-env").textContent = pk.sec21;
+      byId("nmr-sel-d").textContent = pk.d + " ppm";
+      byId("nmr-sel-area").textContent = pk.h + "H (" + m.ratio + ")";
+      byId("nmr-sel-env").textContent = pk.env;
+      byId("nmr-sel-s21").textContent = pk.s21;
       byId("nmr-note").innerHTML = "<strong>" + escHtml(pk.lbl) + ":</strong> " + escHtml(pk.note) + "<br><span class=\"muted\">" + escHtml(m.summary) + "</span>";
     }
 
@@ -482,15 +525,15 @@
         e: "Silicon is less electronegative than carbon, so TMS protons are strongly <em>shielded</em> and appear at the far right (&delta; = 0.0 ppm), not deshielded at 12 ppm."
       },
       {
-        q: "How many peaks appear in the low-resolution <sup>1</sup>H NMR spectrum of propanone (CH<sub>3</sub>COCH<sub>3</sub>)?",
+        q: "How many peaks appear in the low-resolution <sup>1</sup>H NMR spectrum of 2,2-dimethylpropane (C(CH<sub>3</sub>)<sub>4</sub>)?",
         o: [
           "1 peak",
           "2 peaks",
           "3 peaks",
-          "6 peaks"
+          "4 peaks"
         ],
         a: 0,
-        e: "By symmetry, all six hydrogen atoms in propanone occupy the exact same chemical environment, giving a single peak around 2.1 ppm."
+        e: "By tetrahedral symmetry, all four &minus;CH<sub>3</sub> groups (12 hydrogen atoms) in 2,2-dimethylpropane occupy the exact same chemical environment, giving a single peak near 0.9 ppm."
       },
       {
         q: "What does the vertical step height of an integration trace on a <sup>1</sup>H NMR spectrum represent?",

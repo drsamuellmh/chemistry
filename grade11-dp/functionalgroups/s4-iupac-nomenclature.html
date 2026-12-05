@@ -469,6 +469,52 @@
             4. Add hydrogens: <code>CH<sub>3</sub>COCHClCH<sub>2</sub>CH<sub>3</sub></code>.</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">4-Step Systematic IUPAC Naming Protocol</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Identify the Principal Functional Group &amp; Longest Chain</h4>
+              <p>Locate the highest-priority functional group (<code>&ndash;COOH</code>, <code>&ndash;CHO</code>, <code>&gt;C=O</code>, <code>&ndash;OH</code>, or <code>C=C</code>/<code>C&equiv;C</code>) and trace the longest continuous carbon chain containing it (<code>meth-</code> to <code>hex-</code>), tracing around corners where needed.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Number from the Priority End for the Lowest Locant</h4>
+              <p>Anchor terminal <code>&ndash;COOH</code> and <code>&ndash;CHO</code> carbons automatically as C-1. Otherwise, number from whichever end gives the principal functional group (or first point of difference for substituents) the lowest locant; break exact ties alphabetically.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Group Identical Substituents &amp; Alphabetise Prefixes</h4>
+              <p>Combine repeated alkyl branches or halogens with <code>di-</code>, <code>tri-</code>, or <code>tetra-</code> and assign one locant per group. List different substituents alphabetically by root name (<code>bromo</code>, <code>chloro</code>, <code>ethyl</code>, <code>iodo</code>, <code>methyl</code>), ignoring multiplicative prefixes.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Assemble with Exact IUPAC Punctuation</h4>
+              <p>Join prefixes, stem, saturation infix, and suffix without spaces (except before <code>acid</code>). Use commas between adjacent numbers (<code>2,2-</code>, <code>1,1,2-</code>) and hyphens between numbers and letters (<code>pentan-2-ol</code>, <code>but-1-ene</code>).</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong"><strong>Myth:</strong> &ldquo;Alphabetical order includes <code>di-</code> and <code>tri-</code>, so <code>2,2-dimethyl</code> comes before <code>3-ethyl</code>.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Multiplicative prefixes (<code>di-</code>, <code>tri-</code>, <code>tetra-</code>) are always ignored when alphabetising. Compare <strong>e</strong>thyl against <strong>m</strong>ethyl, giving <code>3-ethyl-2,2-dimethylpentane</code>.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Common Exam Trap</span>
+            <p class="m-wrong"><strong>Myth:</strong> &ldquo;Always number the carbon chain from left to right as drawn on the page.&rdquo;</p>
+            <p class="m-right"><strong>Reality:</strong> Molecules rotate freely in space, so left-to-right drawing is arbitrary. Always number from whichever end gives the principal functional group or first substituent the lowest locant, e.g. <code>CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub></code> is <code>but-1-ene</code>, not <code>but-3-ene</code>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -480,7 +526,10 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>IUPAC Numbering &amp; Naming Workbench</h3>
+            <div>
+              <div class="bench-kicker">Interactive Workbench · Structure 3.2.5</div>
+              <h3>IUPAC Numbering &amp; Naming Workbench</h3>
+            </div>
             <span class="badge sl">8 Molecules · Live Locant Validator</span>
           </div>
 
@@ -500,14 +549,14 @@
 
           <div class="svg-stage" id="svg-host" role="img" aria-label="Organic molecule structure diagram"></div>
 
-          <div class="locant-banner valid" id="locant-status" aria-live="polite"></div>
-
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Condensed Formula</span><span class="ro-v mono" id="ro-cond"></span></div>
-            <div class="ro-card"><span class="ro-k">Parent Chain Stem</span><span class="ro-v" id="ro-stem"></span></div>
-            <div class="ro-card"><span class="ro-k">Principal Group / Suffix</span><span class="ro-v" id="ro-fg"></span></div>
-            <div class="ro-card"><span class="ro-k">Current Locant Set</span><span class="ro-v mono" id="ro-loc"></span></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><div class="k">Parent Stem</div><div class="v" id="ro-stem"></div></div>
+            <div class="stat"><div class="k">Principal Group</div><div class="v" id="ro-fg"></div></div>
+            <div class="stat"><div class="k">Locant Set</div><div class="v" id="ro-loc"></div></div>
+            <div class="stat"><div class="k">Direction Verdict</div><div class="v" id="ro-verdict"></div></div>
           </div>
+
+          <div class="callout wide" id="locant-status" aria-live="polite" style="margin-top:14px"></div>
 
           <div style="margin-top:14px">
             <button class="btn" type="button" id="btn-reveal" aria-expanded="false" aria-controls="breakdown-panel">Reveal rule-by-rule IUPAC name</button>
@@ -544,7 +593,7 @@
         label: "Branched Alkane",
         formula: "C<sub>5</sub>H<sub>12</sub>",
         cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>",
-        stem: "4 carbons (but-)",
+        stem: "4 C (but-)",
         fg: "Alkane (-ane)",
         name: "2-methylbutane",
         bestDir: "ltr",
@@ -574,14 +623,14 @@
         label: "Two Different Branches",
         formula: "C<sub>8</sub>H<sub>18</sub>",
         cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH(C<sub>2</sub>H<sub>5</sub>)CH<sub>2</sub>CH<sub>3</sub>",
-        stem: "5 carbons (pent-)",
+        stem: "5 C (pent-)",
         fg: "Alkane (-ane)",
         name: "3-ethyl-2-methylpentane",
         bestDir: "ltr",
-        ltrLoc: "2, 3 (methyl at 2, ethyl at 3)",
-        rtlLoc: "3, 4 (ethyl at 3, methyl at 4)",
-        ltrMsg: "Valid (Lowest Locant Set): Locants {2, 3} beat {3, 4} at the first point of difference. Then alphabetise ethyl before methyl.",
-        rtlMsg: "Invalid (Higher Locant Set): Right to left gives locants {3, 4}, which is higher than {2, 3}.",
+        ltrLoc: "{2, 3}",
+        rtlLoc: "{3, 4}",
+        ltrMsg: "Valid (Lowest Locant Set): Locants {2, 3} beat {3, 4} at the first point of difference (methyl at C-2, ethyl at C-3). Then alphabetise ethyl before methyl.",
+        rtlMsg: "Invalid (Higher Locant Set): Right to left gives locants {3, 4} (ethyl at C-3, methyl at C-4), which is higher than {2, 3}.",
         steps: [
           "Longest continuous chain has 5 carbons: stem is <code>pent-</code>, suffix <code>-ane</code>.",
           "Substituents are a methyl group and an ethyl group.",
@@ -606,14 +655,14 @@
         label: "Unsaturated Alkene",
         formula: "C<sub>4</sub>H<sub>8</sub>",
         cond: "CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub>",
-        stem: "4 carbons (but-)",
-        fg: "Alkene (-1-ene)",
+        stem: "4 C (but-)",
+        fg: "Alkene (-ene)",
         name: "but-1-ene",
         bestDir: "rtl",
-        ltrLoc: "C=C between C-3 and C-4 (but-3-ene)",
-        rtlLoc: "C=C between C-1 and C-2 (but-1-ene)",
-        ltrMsg: "Invalid (Wrong End): Numbering left to right puts the C=C double bond at C-3 instead of C-1.",
-        rtlMsg: "Valid (Lowest Locant): Numbering right to left starts closest to the C=C bond, giving locant 1.",
+        ltrLoc: "C-3 (but-3-ene)",
+        rtlLoc: "C-1 (but-1-ene)",
+        ltrMsg: "Invalid (Wrong End): Numbering left to right puts the C=C double bond between C-3 and C-4 instead of C-1 and C-2.",
+        rtlMsg: "Valid (Lowest Locant): Numbering right to left starts closest to the C=C bond, giving locant 1 (between C-1 and C-2).",
         steps: [
           "Longest chain containing the C=C double bond has 4 carbons: stem <code>but-</code>.",
           "Number from the end closest to the double bond (right to left here).",
@@ -634,12 +683,12 @@
         label: "Mixed Halogenoalkane",
         formula: "C<sub>4</sub>H<sub>8</sub>BrCl",
         cond: "CH<sub>3</sub>CHBrCHClCH<sub>3</sub>",
-        stem: "4 carbons (but-)",
-        fg: "Halogenoalkane (prefixes)",
+        stem: "4 C (but-)",
+        fg: "Halogenoalkane",
         name: "2-bromo-3-chlorobutane",
         bestDir: "ltr",
-        ltrLoc: "2-bromo, 3-chloro",
-        rtlLoc: "2-chloro, 3-bromo",
+        ltrLoc: "2-Br, 3-Cl",
+        rtlLoc: "2-Cl, 3-Br",
         ltrMsg: "Valid (Alphabetical Tie-Break): Both directions give locant set {2, 3}. In a tie, the alphabetically first substituent (bromo) gets the lower number (2).",
         rtlMsg: "Invalid (Tie-Break Rule): Both directions give {2, 3}, so bromo must receive 2 rather than chloro.",
         steps: [
@@ -665,12 +714,12 @@
         label: "Secondary Alcohol",
         formula: "C<sub>5</sub>H<sub>12</sub>O",
         cond: "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH(OH)CH<sub>3</sub>",
-        stem: "5 carbons (pent-)",
-        fg: "Alcohol (-2-ol)",
+        stem: "5 C (pent-)",
+        fg: "Alcohol (-ol)",
         name: "pentan-2-ol",
         bestDir: "rtl",
-        ltrLoc: "-OH at C-4 (pentan-4-ol)",
-        rtlLoc: "-OH at C-2 (pentan-2-ol)",
+        ltrLoc: "C-4 (-4-ol)",
+        rtlLoc: "C-2 (-2-ol)",
         ltrMsg: "Invalid (Wrong End): Numbering left to right places the hydroxyl group at C-4 instead of C-2.",
         rtlMsg: "Valid (Lowest Locant): Numbering right to left starts nearest the -OH group, giving C-2.",
         steps: [
@@ -696,12 +745,12 @@
         label: "Branched Ketone",
         formula: "C<sub>6</sub>H<sub>12</sub>O",
         cond: "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>COCH<sub>3</sub>",
-        stem: "5 carbons (pent-)",
-        fg: "Ketone (-2-one)",
+        stem: "5 C (pent-)",
+        fg: "Ketone (-one)",
         name: "4-methylpentan-2-one",
         bestDir: "rtl",
-        ltrLoc: "2-methyl, -4-one",
-        rtlLoc: "4-methyl, -2-one",
+        ltrLoc: "2-Me, -4-one",
+        rtlLoc: "4-Me, -2-one",
         ltrMsg: "Invalid (Priority Error): The principal functional group (ketone C=O) must receive the lowest locant, ahead of the methyl branch.",
         rtlMsg: "Valid (Principal Group Priority): Numbering right to left gives the ketone C=O locant 2 (beating 4), placing methyl on C-4.",
         steps: [
@@ -728,12 +777,12 @@
         label: "Branched Carboxylic Acid",
         formula: "C<sub>5</sub>H<sub>10</sub>O<sub>2</sub>",
         cond: "CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>COOH",
-        stem: "3 carbons (prop-)",
-        fg: "Carboxylic acid (-oic acid)",
+        stem: "3 C (prop-)",
+        fg: "Acid (-oic acid)",
         name: "2,2-dimethylpropanoic acid",
         bestDir: "rtl",
-        ltrLoc: "-COOH at C-3 (invalid)",
-        rtlLoc: "-COOH at C-1, methyls at 2,2",
+        ltrLoc: "-COOH at C-3",
+        rtlLoc: "C-1, 2,2-diMe",
         ltrMsg: "Invalid (C-1 Anchor Rule): A carboxylic acid carbon (-COOH) must always be numbered C-1.",
         rtlMsg: "Valid (C-1 Anchor Rule): Setting -COOH as C-1 places both methyl branches on C-2.",
         steps: [
@@ -758,12 +807,12 @@
         label: "Polyhalogenoalkane",
         formula: "C<sub>2</sub>H<sub>3</sub>Cl<sub>3</sub>",
         cond: "CHCl<sub>2</sub>CH<sub>2</sub>Cl",
-        stem: "2 carbons (eth-)",
-        fg: "Halogenoalkane (trichloro-)",
+        stem: "2 C (eth-)",
+        fg: "Halogenoalkane",
         name: "1,1,2-trichloroethane",
         bestDir: "ltr",
-        ltrLoc: "1,1,2-trichloro",
-        rtlLoc: "1,2,2-trichloro",
+        ltrLoc: "{1, 1, 2}",
+        rtlLoc: "{1, 2, 2}",
         ltrMsg: "Valid (First Point of Difference): Comparing {1, 1, 2} against {1, 2, 2}, the second locant 1 is lower than 2.",
         rtlMsg: "Invalid (Higher Locant Set): Right to left gives {1, 2, 2}, which loses to {1, 1, 2} at the second locant.",
         steps: [
@@ -896,14 +945,18 @@
       byId("svg-host").setAttribute("aria-label", "Structural diagram of " + m.label + " numbered " + (curDir === "ltr" ? "left to right" : "right to left"));
 
       const isValid = curDir === m.bestDir;
-      const banner = byId("locant-status");
-      banner.className = "locant-banner " + (isValid ? "valid" : "invalid");
-      banner.innerHTML = "<strong>" + (isValid ? "Correct numbering direction: " : "Check numbering direction: ") + "</strong>" + escHtml(curDir === "ltr" ? m.ltrMsg : m.rtlMsg);
-
-      byId("ro-cond").innerHTML = m.cond;
       byId("ro-stem").textContent = m.stem;
       byId("ro-fg").textContent = m.fg;
       byId("ro-loc").textContent = curDir === "ltr" ? m.ltrLoc : m.rtlLoc;
+      const verdictEl = byId("ro-verdict");
+      verdictEl.textContent = isValid ? "Valid (Lowest)" : "Invalid (Higher)";
+      verdictEl.style.color = isValid ? "var(--good)" : "var(--bad)";
+
+      const banner = byId("locant-status");
+      banner.className = "callout wide " + (isValid ? "good" : "trap");
+      banner.innerHTML =
+        '<div class="callout-title">' + (isValid ? "Valid Numbering Direction" : "Check Numbering Direction") + ' · ' + m.cond + '</div>' +
+        '<p>' + escHtml(curDir === "ltr" ? m.ltrMsg : m.rtlMsg) + '</p>';
 
       const revBtn = byId("btn-reveal");
       const panel = byId("breakdown-panel");
@@ -951,15 +1004,15 @@
         e: "Multiplicative prefixes such as di- and tri- are ignored when alphabetising, so ethyl (e) comes before dimethyl (m). Locants {2, 2, 3} are lower than {3, 4, 4}."
       },
       {
-        q: "What is the IUPAC name of <code>CHCl<sub>2</sub>CH<sub>2</sub>Cl</code>?",
+        q: "What is the IUPAC name of <code>CH<sub>3</sub>CHClCH<sub>2</sub>Cl</code>?",
         o: [
-          "1,2,2-trichloroethane",
-          "1,2-trichloroethane",
-          "2,2,1-trichloroethane",
-          "1,1,2-trichloroethane"
+          "2,3-dichloropropane",
+          "1,2-chloropropane",
+          "2,1-dichloropropane",
+          "1,2-dichloropropane"
         ],
         a: 3,
-        e: "Every substituent requires a locant, and comparing {1, 1, 2} with {1, 2, 2} at the first point of difference gives 1,1,2-trichloroethane."
+        e: "The longest chain has 3 carbons (propane) with two chlorine atoms (dichloro-). Numbering from the right gives the lower locant set {1, 2} rather than {2, 3}, and locants are written in ascending order: 1,2-dichloropropane."
       },
       {
         q: "Why does <code>ethanal</code> (<code>CH<sub>3</sub>CHO</code>) not require a position number such as <code>ethan-1-al</code>?",

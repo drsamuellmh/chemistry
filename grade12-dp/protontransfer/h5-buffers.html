@@ -94,11 +94,41 @@
             <button class="btn hl-btn" type="button" data-act="dilute" aria-pressed="false">Dilute 2&times; with pure water</button>
           </div>
 
-          <div class="scroll-x" style="margin-top:16px">
-            <svg id="buf-svg" viewBox="0 0 820 205" style="width:100%;min-width:600px;display:block" role="img" aria-label="Species concentrations in buffer before and after perturbation"></svg>
+          <div class="grid-2" style="margin-top:16px;align-items:center">
+            <div class="scroll-x">
+              <svg id="buf-svg" viewBox="0 0 540 205" style="width:100%;min-width:400px;display:block" role="img" aria-label="Species concentrations in buffer before and after perturbation"></svg>
+            </div>
+            <div style="text-align:center">
+              <canvas id="buf-canvas" width="320" height="205" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px;background:#f8fafc;border:1.5px solid #dce2ec" role="img" aria-label="Animated particle box showing buffer reserves of HA and A minus ions absorbing small H plus or OH minus additions"></canvas>
+            </div>
           </div>
 
-          <div class="readout" id="buf-readout" aria-live="polite"></div>
+          <div class="stat-row" id="buf-stats"></div>
+          <div class="callout wide hl" id="buf-note" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step hl-step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Maintain large reserves of both conjugate partners</h4>
+              <p>An acidic buffer holds high concentrations of both <span class="mono">HA</span> (weak acid) and <span class="mono">A<sup>&minus;</sup></span> (conjugate base from its soluble salt).</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Consume added H<sup>+</sup> or OH<sup>&minus;</sup> with the opposite reserve</h4>
+              <p>Added <span class="mono">H<sup>+</sup></span> reacts with <span class="mono">A<sup>&minus;</sup></span> to form <span class="mono">HA</span>; added <span class="mono">OH<sup>&minus;</sup></span> reacts with <span class="mono">HA</span> to form <span class="mono">A<sup>&minus;</sup> + H<sub>2</sub>O</span>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Keep the ratio [A<sup>&minus;</sup>] / [HA] nearly constant</h4>
+              <p>Because the reserves are large compared to the small addition, <span class="mono">log<sub>10</sub>([A<sup>&minus;</sup>]/[HA])</span> barely moves, keeping pH nearly constant.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -160,6 +190,18 @@
             </ol>
           </div>
         </details>
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"Diluting a buffer raises its pH towards 7."</h4>
+            <p><strong>False.</strong> Adding pure water halves both <span class="mono">[HA]</span> and <span class="mono">[A<sup>&minus;</sup>]</span> equally, so their ratio <span class="mono">[A<sup>&minus;</sup>]/[HA]</span> and <i>K</i><sub>a</sub> stay constant; pH stays essentially unchanged (only buffer capacity per dm<sup>3</sup> drops).</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"A buffer prevents any pH change, even when excess acid is added."</h4>
+            <p><strong>No.</strong> A buffer resists pH change only for <strong>small</strong> additions of acid or alkali. Once one conjugate reserve is exhausted, the buffer breaks and pH shifts sharply.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -191,7 +233,63 @@
     const bufBtns = document.querySelectorAll("#buf-btns button");
     const bufTitle = byId("buf-title");
     const bufSvg = byId("buf-svg");
-    const bufReadout = byId("buf-readout");
+    const bufCanvas = byId("buf-canvas");
+    const bufStats = byId("buf-stats");
+    const bufNote = byId("buf-note");
+    const reduceMotion5 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx5 = bufCanvas.getContext("2d");
+    let bufAct = "reset";
+    let bufParticles = [];
+
+    function rebuildBufParticles() {
+      bufParticles = [];
+      const nHA = Math.round(cHA * 40); // 8 at 0.20 M, 4 at 0.10 M
+      const nA = Math.round(cA * 40);
+      for (let i = 0; i < nHA; i++) {
+        bufParticles.push({ x: 34 + (i * 37) % 252, y: 46 + (i * 29) % 132, vx: (i % 2 ? 0.55 : -0.55), vy: (i % 3 ? 0.45 : -0.45), kind: "HA" });
+      }
+      for (let i = 0; i < nA; i++) {
+        bufParticles.push({ x: 46 + (i * 43) % 240, y: 54 + (i * 31) % 124, vx: (i % 2 ? -0.5 : 0.5), vy: (i % 3 ? -0.5 : 0.5), kind: "A-" });
+      }
+      bufParticles.push({ x: 160, y: 112, vx: 0.65, vy: -0.55, kind: "H+" });
+    }
+
+    function drawBufCanvas() {
+      ctx5.clearRect(0, 0, 320, 205);
+      ctx5.fillStyle = "#643899";
+      ctx5.font = "700 12px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+      ctx5.textAlign = "center";
+      const cap = bufAct === "dilute" ? "2× Diluted (half density, SAME ratio)" :
+                  bufAct === "addH" ? "Added H⁺ absorbed by A⁻ → HA" :
+                  bufAct === "addOH" ? "Added OH⁻ absorbed by HA → A⁻" :
+                  "Large reserves: HA + A⁻ (free H⁺ tiny)";
+      ctx5.fillText(cap, 160, 22);
+
+      bufParticles.forEach(function (p) {
+        if (!reduceMotion5) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 24 || p.x > 296) p.vx *= -1;
+          if (p.y < 40 || p.y > 186) p.vy *= -1;
+        }
+        if (p.kind === "HA") {
+          ctx5.fillStyle = "#a23b1e";
+          ctx5.beginPath(); ctx5.roundRect(p.x - 16, p.y - 10, 32, 20, 10); ctx5.fill();
+          ctx5.fillStyle = "#fff"; ctx5.font = "700 10.5px sans-serif";
+          ctx5.fillText("HA", p.x, p.y + 3.5);
+        } else if (p.kind === "A-") {
+          ctx5.fillStyle = "#643899";
+          ctx5.beginPath(); ctx5.arc(p.x, p.y, 11, 0, Math.PI * 2); ctx5.fill();
+          ctx5.fillStyle = "#fff"; ctx5.font = "700 10.5px sans-serif";
+          ctx5.fillText("A⁻", p.x, p.y + 3.5);
+        } else {
+          ctx5.fillStyle = "#266939";
+          ctx5.beginPath(); ctx5.arc(p.x, p.y, 8, 0, Math.PI * 2); ctx5.fill();
+          ctx5.fillStyle = "#fff"; ctx5.font = "700 9.5px sans-serif";
+          ctx5.fillText("H⁺", p.x, p.y + 3);
+        }
+      });
+      if (!reduceMotion5) requestAnimationFrame(drawBufCanvas);
+    }
 
     function renderBuf() {
       const ph = PKA + Math.log10(cA / cHA);
@@ -199,31 +297,37 @@
       bufTitle.textContent = "Buffer volume " + vol.toFixed(2) + " dm³ · [HA] = " + cHA.toFixed(3) + " mol dm⁻³, [A⁻] = " + cA.toFixed(3) + " mol dm⁻³";
 
       const maxC = 0.25;
-      const wHA = Math.min(380, (cHA / maxC) * 380);
-      const wA = Math.min(380, (cA / maxC) * 380);
+      const wHA = Math.min(250, (cHA / maxC) * 250);
+      const wA = Math.min(250, (cA / maxC) * 250);
 
       bufSvg.innerHTML =
-        '<rect x="210" y="22" width="520" height="142" rx="10" fill="#f8fafc" stroke="#dce2ec"/>' +
-        '<text x="196" y="68" text-anchor="end" font-size="14.5" font-weight="700" fill="#a23b1e">[CH₃COOH]</text>' +
-        '<rect x="210" y="46" width="' + wHA.toFixed(1) + '" height="34" rx="6" fill="#a23b1e" opacity="0.86"/>' +
-        '<text x="' + (220 + wHA).toFixed(1) + '" y="68" font-size="13" font-weight="700" fill="#a23b1e">' + cHA.toFixed(3) + ' mol dm⁻³</text>' +
+        '<rect x="132" y="22" width="388" height="142" rx="10" fill="#f8fafc" stroke="#dce2ec"/>' +
+        '<text x="122" y="68" text-anchor="end" font-size="13.5" font-weight="700" fill="#a23b1e">[CH₃COOH]</text>' +
+        '<rect x="132" y="46" width="' + wHA.toFixed(1) + '" height="34" rx="6" fill="#a23b1e" opacity="0.86"/>' +
+        '<text x="' + (142 + wHA).toFixed(1) + '" y="68" font-size="12.5" font-weight="700" fill="#a23b1e">' + cHA.toFixed(3) + ' mol dm⁻³</text>' +
 
-        '<text x="196" y="132" text-anchor="end" font-size="14.5" font-weight="700" fill="#643899">[CH₃COO⁻]</text>' +
-        '<rect x="210" y="110" width="' + wA.toFixed(1) + '" height="34" rx="6" fill="#643899" opacity="0.86"/>' +
-        '<text x="' + (220 + wA).toFixed(1) + '" y="132" font-size="13" font-weight="700" fill="#643899">' + cA.toFixed(3) + ' mol dm⁻³</text>' +
+        '<text x="122" y="132" text-anchor="end" font-size="13.5" font-weight="700" fill="#643899">[CH₃COO⁻]</text>' +
+        '<rect x="132" y="110" width="' + wA.toFixed(1) + '" height="34" rx="6" fill="#643899" opacity="0.86"/>' +
+        '<text x="' + (142 + wA).toFixed(1) + '" y="132" font-size="12.5" font-weight="700" fill="#643899">' + cA.toFixed(3) + ' mol dm⁻³</text>' +
 
-        '<text x="470" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">Ratio [A⁻]/[HA] = ' + ratio.toFixed(3) + '  →  pH = 4.76 + log(' + ratio.toFixed(3) + ') = ' + ph.toFixed(2) + '</text>';
+        '<text x="326" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Ratio [A⁻]/[HA] = ' + ratio.toFixed(3) + '  →  pH = 4.76 + log(' + ratio.toFixed(3) + ') = ' + ph.toFixed(2) + '</text>';
 
-      bufReadout.innerHTML =
-        '<div class="kv"><span class="k">Buffer pH</span><span class="v mono" style="color:#643899">' + ph.toFixed(2) + '</span></div>' +
-        '<div class="kv"><span class="k">Ratio [A<sup>&minus;</sup>] / [HA]</span><span class="v mono">' + ratio.toFixed(3) + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">What happened in the buffer</span><span class="v" style="font-size:15.5px;font-weight:500">' + lastEvent + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Same perturbation in 1.00 dm<sup>3</sup> pure water</span><span class="v" style="font-size:15.5px;font-weight:500;color:#a23b1e">' + waterComp + '</span></div>';
+      bufStats.innerHTML =
+        '<div class="stat"><div class="k">Buffer pH</div><div class="v" style="color:#643899">' + ph.toFixed(2) + '</div></div>' +
+        '<div class="stat"><div class="k">Ratio [A<sup>&minus;</sup>] / [HA]</div><div class="v">' + ratio.toFixed(3) + '</div></div>' +
+        '<div class="stat"><div class="k">Buffer volume</div><div class="v">' + vol.toFixed(2) + ' dm<sup>3</sup></div></div>';
+      bufNote.className = bufAct === "dilute" ? "callout wide good" : "callout wide hl";
+      bufNote.innerHTML =
+        '<strong>In the buffer:</strong> ' + lastEvent + '<br>' +
+        '<strong>Comparison (1.00 dm<sup>3</sup> pure water):</strong> ' + waterComp;
+      rebuildBufParticles();
+      if (reduceMotion5) drawBufCanvas();
     }
 
     bufBtns.forEach(function (b) {
       b.addEventListener("click", function () {
         const act = b.dataset.act;
+        bufAct = act;
         bufBtns.forEach(function (x) {
           const isA = x === b;
           x.classList.toggle("active", isA);
@@ -235,12 +339,12 @@
           waterComp = "Pure water sits at pH 7.00.";
         } else if (act === "addH") {
           cHA = 0.210; cA = 0.190; vol = 1.00;
-          lastEvent = "0.010 mol H⁺ reacted with CH₃COO⁻ to form CH₃COOH. Buffer pH dropped by only 0.04 units (4.76 → 4.72)!";
-          waterComp = "In 1.00 dm³ pure water, 0.010 mol H⁺ crashes pH from 7.00 to 2.00 (a 5.00-unit drop!).";
+          lastEvent = "0.010 mol H⁺ reacted with CH₃COO⁻ to form CH₃COOH. Buffer pH dropped by only 0.04 units (4.76 → 4.72).";
+          waterComp = "In 1.00 dm³ pure water, 0.010 mol H⁺ drops pH from 7.00 to 2.00 (a 5.00-unit swing).";
         } else if (act === "addOH") {
           cHA = 0.190; cA = 0.210; vol = 1.00;
-          lastEvent = "0.010 mol OH⁻ reacted with CH₃COOH to form CH₃COO⁻. Buffer pH rose by only 0.04 units (4.76 → 4.80)!";
-          waterComp = "In 1.00 dm³ pure water, 0.010 mol OH⁻ spikes pH from 7.00 to 12.00 (a 5.00-unit jump!).";
+          lastEvent = "0.010 mol OH⁻ reacted with CH₃COOH to form CH₃COO⁻. Buffer pH rose by only 0.04 units (4.76 → 4.80).";
+          waterComp = "In 1.00 dm³ pure water, 0.010 mol OH⁻ raises pH from 7.00 to 12.00 (a 5.00-unit swing).";
         } else if (act === "dilute") {
           cHA = 0.100; cA = 0.100; vol = 2.00;
           lastEvent = "Doubling volume to 2.00 dm³ halves BOTH [HA] and [A⁻] to 0.100 mol dm⁻³. The ratio [A⁻]/[HA] stays 1.000 so pH stays 4.76, while buffer capacity per dm³ halves.";
@@ -250,6 +354,7 @@
       });
     });
     renderBuf();
+    if (!reduceMotion5) drawBufCanvas();
 
     quickCheck(byId("qc-host"), [
       {

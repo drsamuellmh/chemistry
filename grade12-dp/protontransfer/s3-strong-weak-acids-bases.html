@@ -91,10 +91,36 @@
           </div>
 
           <div class="scroll-x" style="margin-top:16px">
-            <svg id="cmp-svg" viewBox="0 0 840 230" style="width:100%;min-width:620px;display:block" role="img" aria-label="Side by side comparison of strong hydrochloric acid and weak ethanoic acid"></svg>
+            <canvas id="cmp-canvas" width="840" height="230" style="width:100%;min-width:600px;display:block;border-radius:12px;background:#f8fafc;border:1.5px solid #dce2ec" role="img" aria-label="Animated side by side particle simulation comparing strong hydrochloric acid and weak ethanoic acid"></canvas>
+            <svg id="cmp-svg" viewBox="0 0 840 230" style="width:100%;min-width:620px;display:none" role="img" aria-label="Side by side comparison of strong hydrochloric acid and weak ethanoic acid"></svg>
           </div>
 
-          <div class="readout" id="cmp-readout" aria-live="polite"></div>
+          <div class="stat-row" id="cmp-stats"></div>
+          <div class="callout wide" id="cmp-note" aria-live="polite"></div>
+        </div>
+
+        <div class="steps" style="margin-top:20px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div>
+              <h4>Control concentration and temperature</h4>
+              <p>Always test equal concentrations (e.g. <span class="mono">0.10 mol dm<sup>&minus;3</sup></span>) at the same temperature; otherwise a dilute strong acid could have a higher pH than a concentrated weak acid.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div>
+              <h4>Measure a property that depends on [H<sup>+</sup>(aq)]</h4>
+              <p>Use a pH probe (lower pH = stronger acid), conductivity meter (higher conductivity = more mobile ions), or initial rate of gas evolution with Mg(s) or CaCO<sub>3</sub>(s).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div>
+              <h4>Avoid total-moles titration tests</h4>
+              <p>The volume of NaOH(aq) required for neutralisation (or total volume of H<sub>2</sub> with excess Mg) depends only on total moles of acid, not degree of ionisation, so it cannot distinguish strong from weak.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -167,6 +193,18 @@
             </tbody>
           </table>
         </div>
+        <div class="myth-grid" style="margin-top:20px">
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #1</span>
+            <h4>"A weak acid needs less NaOH to neutralise than a strong acid of the same volume and concentration."</h4>
+            <p><strong>False.</strong> Both solutions hold the exact same total moles of transferable H<sup>+</sup>. As OH<sup>&minus;</sup> removes H<sup>+</sup>, the weak acid equilibrium shifts completely right until every molecule has reacted.</p>
+          </div>
+          <div class="myth">
+            <span class="badge bad">Examiner Trap #2</span>
+            <h4>"Strong means concentrated, and weak means dilute."</h4>
+            <p><strong>False.</strong> Strength measures percentage ionisation (fixed by molecular structure); concentration measures <span class="mono">mol dm<sup>&minus;3</sup></span> of solute dissolved. <span class="mono">0.001 mol dm<sup>&minus;3</sup> HCl</span> is dilute yet still strong.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -189,9 +227,9 @@
     const CMP_DATA = {
       ph: {
         title: "Test 1 · Particle View & pH Meter (at 298 K)",
-        hclVal: "pH = 1.00 ([H⁺] = 0.10 mol dm⁻³)",
-        ch3Val: "pH = 2.88 ([H⁺] = 1.32 × 10⁻³ mol dm⁻³)",
-        why: "HCl ionises 100% into H⁺ and Cl⁻ ions. Only ~1.3% of CH₃COOH molecules ionise at 0.10 mol dm⁻³, so [H⁺] is ~76 times lower and pH is nearly 2 units higher.",
+        hclVal: "pH 1.00 (100% ionised)",
+        ch3Val: "pH 2.88 (~1.3% ionised)",
+        why: "HCl dissociates completely into H⁺ and Cl⁻ ions ([H⁺] = 0.10 mol dm⁻³). Only ~1.3% of CH₃COOH molecules ionise at 0.10 mol dm⁻³ ([H⁺] = 1.32 × 10⁻³ mol dm⁻³), so [H⁺] is ~76 times lower and pH is nearly 2 units higher.",
         svg:
           // Left beaker (HCl)
           '<rect x="50" y="34" width="320" height="170" rx="14" fill="#fdf0ec" stroke="#a23b1e" stroke-width="2.2"/>' +
@@ -219,9 +257,9 @@
       },
       cond: {
         title: "Test 2 · Electrical Conductivity (Mobile Ion Concentration)",
-        hclVal: "High conductivity (~39 mS cm⁻¹)",
-        ch3Val: "Low conductivity (~0.5 mS cm⁻¹)",
-        why: "Electrical current in aqueous solutions is carried by mobile ions. 0.10 mol dm⁻³ HCl contains 0.20 mol dm⁻³ of total mobile ions (H⁺ + Cl⁻), whereas 0.10 mol dm⁻³ CH₃COOH contains only ~0.0026 mol dm⁻³ of mobile ions.",
+        hclVal: "High (~39 mS cm⁻¹)",
+        ch3Val: "Low (~0.5 mS cm⁻¹)",
+        why: "Electrical current in aqueous solution is carried by mobile ions. 0.10 mol dm⁻³ HCl supplies 0.20 mol dm⁻³ of mobile ions (0.10 H⁺ + 0.10 Cl⁻), whereas 0.10 mol dm⁻³ CH₃COOH supplies only ~0.0026 mol dm⁻³ of ions because neutral molecules carry no charge.",
         svg:
           '<rect x="60" y="40" width="310" height="160" rx="14" fill="#ffffff" stroke="#a23b1e" stroke-width="2.2"/>' +
           '<text x="215" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#a23b1e">0.10 mol dm⁻³ HCl(aq)</text>' +
@@ -240,9 +278,9 @@
       },
       rate: {
         title: "Test 3 · Rate of Reaction with Mg(s) or CaCO₃(s)",
-        hclVal: "Vigorous effervescence, Mg disappears fast",
-        ch3Val: "Gentle bubbling, Mg disappears slowly (SAME total H₂ volume!)",
-        why: "Initial reaction rate depends on [H⁺(aq)] (more frequent successful collisions per second). However, if equal volumes and concentrations of HCl and CH₃COOH react with excess Mg, BOTH produce the exact same total moles of H₂(g) because as H⁺ is consumed, CH₃COOH shifts right until all acid reacts.",
+        hclVal: "Fast, vigorous bubbles",
+        ch3Val: "Slow, gentle bubbles",
+        why: "Initial rate depends on [H⁺(aq)] because higher [H⁺] means more frequent successful collisions with Mg(s) per second. However, with equal volumes and concentrations of monoprotic acid and excess Mg, both produce the exact same total volume of H₂(g) once CH₃COOH finishes dissociating.",
         svg:
           '<rect x="60" y="34" width="310" height="172" rx="14" fill="#fdf0ec" stroke="#a23b1e" stroke-width="2.2"/>' +
           '<text x="215" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#a23b1e">HCl(aq) + Mg(s) · FAST RATE</text>' +
@@ -264,9 +302,9 @@
       },
       naoh: {
         title: "Test 4 · Volume of 0.10 mol dm⁻³ NaOH(aq) Needed to Neutralise 25.0 cm³",
-        hclVal: "25.0 cm³ of NaOH(aq) (1 : 1 stoichiometry)",
-        ch3Val: "25.0 cm³ of NaOH(aq) (EXACTLY THE SAME!)",
-        why: "Volume of NaOH required for neutralisation CANNOT distinguish a strong monoprotic acid from a weak monoprotic acid! Both contain 0.00250 mol of transferable protons. As OH⁻ removes H⁺ from CH₃COOH, equilibrium shifts completely right until all 0.00250 mol has reacted.",
+        hclVal: "25.0 cm³ NaOH",
+        ch3Val: "25.0 cm³ NaOH (identical)",
+        why: "Volume of NaOH required for neutralisation cannot distinguish a strong monoprotic acid from a weak monoprotic acid. Both flasks contain 0.00250 mol of acid; as OH⁻ neutralises H⁺, Le Chatelier's principle pulls the CH₃COOH equilibrium completely right until all 0.00250 mol reacts.",
         svg:
           '<rect x="60" y="42" width="310" height="156" rx="14" fill="#eaf5ed" stroke="#266939" stroke-width="2.2"/>' +
           '<text x="215" y="72" text-anchor="middle" font-size="14.5" font-weight="700" fill="#266939">25.0 cm³ of 0.10 mol dm⁻³ HCl</text>' +
@@ -286,22 +324,128 @@
 
     const cmpBtns = document.querySelectorAll("#cmp-btns button");
     const cmpTitle = byId("cmp-title");
+    const cmpCanvas = byId("cmp-canvas");
     const cmpSvg = byId("cmp-svg");
-    const cmpReadout = byId("cmp-readout");
+    const cmpStats = byId("cmp-stats");
+    const cmpNote = byId("cmp-note");
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cmpMode = "ph";
+    let cmpRaf = null;
+
+    // Live particle simulation for Test 1 (Particle View & pH)
+    const ctx3 = cmpCanvas.getContext("2d");
+    const strongParts = [];
+    for (let i = 0; i < 12; i++) {
+      strongParts.push({
+        x: 68 + (i % 4) * 76 + (i % 2) * 14,
+        y: 102 + Math.floor(i / 4) * 38,
+        vx: (i % 2 === 0 ? 1 : -1) * (0.7 + (i % 3) * 0.25),
+        vy: (i % 3 === 0 ? 1 : -1) * (0.6 + (i % 2) * 0.25),
+        kind: i % 2 === 0 ? "H+" : "Cl-"
+      });
+    }
+    const weakParts = [];
+    for (let i = 0; i < 10; i++) {
+      weakParts.push({
+        x: 492 + (i % 3) * 95 + (i % 2) * 18,
+        y: 102 + Math.floor(i / 3) * 32,
+        vx: (i % 2 === 0 ? 1 : -1) * (0.45 + (i % 3) * 0.15),
+        vy: (i % 3 === 0 ? -1 : 1) * (0.4 + (i % 2) * 0.15),
+        kind: i < 8 ? "HA" : (i === 8 ? "H+" : "A-")
+      });
+    }
+
+    function drawParticleFrame() {
+      ctx3.clearRect(0, 0, 840, 230);
+      // Left beaker: HCl
+      ctx3.fillStyle = "#fdf0ec";
+      ctx3.strokeStyle = "#a23b1e";
+      ctx3.lineWidth = 2.2;
+      ctx3.beginPath(); ctx3.roundRect(42, 24, 344, 186, 14); ctx3.fill(); ctx3.stroke();
+      ctx3.fillStyle = "#a23b1e";
+      ctx3.font = "700 15px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+      ctx3.textAlign = "center";
+      ctx3.fillText("0.10 mol dm⁻³ HCl(aq) · STRONG", 214, 50);
+      ctx3.fillStyle = "#5a6573";
+      ctx3.font = "500 12.5px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+      ctx3.fillText("100% ionised: 6 H⁺ and 6 Cl⁻ moving freely", 214, 70);
+
+      // Right beaker: CH3COOH
+      ctx3.fillStyle = "#eaf2fb";
+      ctx3.strokeStyle = "#1f5a96";
+      ctx3.lineWidth = 2.2;
+      ctx3.beginPath(); ctx3.roundRect(454, 24, 344, 186, 14); ctx3.fill(); ctx3.stroke();
+      ctx3.fillStyle = "#1f5a96";
+      ctx3.font = "700 15px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+      ctx3.fillText("0.10 mol dm⁻³ CH₃COOH(aq) · WEAK", 626, 50);
+      ctx3.fillStyle = "#5a6573";
+      ctx3.font = "500 12.5px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+      ctx3.fillText("~98.7% intact HA molecules; very few H⁺ + A⁻", 626, 70);
+
+      strongParts.forEach(function (p) {
+        if (!reduceMotion) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 62 || p.x > 366) p.vx *= -1;
+          if (p.y < 92 || p.y > 192) p.vy *= -1;
+        }
+        ctx3.fillStyle = p.kind === "H+" ? "#a23b1e" : "#1f5a96";
+        ctx3.beginPath(); ctx3.arc(p.x, p.y, 14, 0, Math.PI * 2); ctx3.fill();
+        ctx3.fillStyle = "#ffffff";
+        ctx3.font = "700 11.5px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+        ctx3.fillText(p.kind === "H+" ? "H⁺" : "Cl⁻", p.x, p.y + 4);
+      });
+
+      weakParts.forEach(function (p) {
+        if (!reduceMotion) {
+          p.x += p.vx; p.y += p.vy;
+          const padX = p.kind === "HA" ? 28 : 16;
+          if (p.x < 454 + padX || p.x > 798 - padX) p.vx *= -1;
+          if (p.y < 92 || p.y > 192) p.vy *= -1;
+        }
+        if (p.kind === "HA") {
+          ctx3.fillStyle = "#5a6573";
+          ctx3.beginPath(); ctx3.roundRect(p.x - 24, p.y - 13, 48, 26, 13); ctx3.fill();
+          ctx3.fillStyle = "#ffffff";
+          ctx3.font = "700 11.5px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+          ctx3.fillText("HA", p.x, p.y + 4);
+        } else {
+          ctx3.fillStyle = p.kind === "H+" ? "#a23b1e" : "#266939";
+          ctx3.beginPath(); ctx3.arc(p.x, p.y, 14, 0, Math.PI * 2); ctx3.fill();
+          ctx3.fillStyle = "#ffffff";
+          ctx3.font = "700 11.5px -apple-system, BlinkMacSystemFont, Calibri, Arial, sans-serif";
+          ctx3.fillText(p.kind === "H+" ? "H⁺" : "A⁻", p.x, p.y + 4);
+        }
+      });
+
+      if (cmpMode === "ph" && !reduceMotion) {
+        cmpRaf = requestAnimationFrame(drawParticleFrame);
+      }
+    }
 
     function renderCmp(mode) {
+      cmpMode = mode;
+      if (cmpRaf) { cancelAnimationFrame(cmpRaf); cmpRaf = null; }
       const d = CMP_DATA[mode];
       cmpTitle.textContent = d.title;
-      cmpSvg.innerHTML = d.svg;
+      if (mode === "ph") {
+        cmpCanvas.style.display = "block";
+        cmpSvg.style.display = "none";
+        drawParticleFrame();
+      } else {
+        cmpCanvas.style.display = "none";
+        cmpSvg.style.display = "block";
+        cmpSvg.innerHTML = d.svg;
+      }
       cmpBtns.forEach(function (b) {
         const act = b.dataset.mode === mode;
         b.classList.toggle("active", act);
         b.setAttribute("aria-pressed", act ? "true" : "false");
       });
-      cmpReadout.innerHTML =
-        '<div class="kv"><span class="k">0.10 mol dm<sup>&minus;3</sup> HCl (strong)</span><span class="v">' + d.hclVal + '</span></div>' +
-        '<div class="kv"><span class="k">0.10 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COOH (weak)</span><span class="v">' + d.ch3Val + '</span></div>' +
-        '<div class="kv" style="grid-column:1/-1"><span class="k">Examiner explanation</span><span class="v" style="font-size:16px;font-weight:500">' + d.why + '</span></div>';
+      cmpStats.innerHTML =
+        '<div class="stat"><div class="k">0.10 mol dm<sup>&minus;3</sup> HCl (strong)</div><div class="v">' + d.hclVal + '</div></div>' +
+        '<div class="stat"><div class="k">0.10 mol dm<sup>&minus;3</sup> CH<sub>3</sub>COOH (weak)</div><div class="v">' + d.ch3Val + '</div></div>';
+      cmpNote.className = mode === "naoh" ? "callout wide warn" : "callout wide";
+      cmpNote.innerHTML = '<strong>Particle-level explanation:</strong> ' + d.why;
     }
 
     cmpBtns.forEach(function (b) {

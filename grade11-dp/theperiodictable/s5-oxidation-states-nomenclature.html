@@ -139,6 +139,40 @@
         <div class="callout" style="margin-top:16px">
           <strong>Can an Oxidation State Be a Fraction?</strong> In the tetrathionate ion (<strong>S<sub>4</sub>O<sub>6</sub><sup>2&minus;</sup></strong>, structure <code><sup>&minus;</sup>O<sub>3</sub>S&ndash;S&ndash;S&ndash;SO<sub>3</sub><sup>&minus;</sup></code>), 4<em>x</em> + 6(&minus;2) = &minus;2 gives <em>x</em> = <strong><code>+2.5</code></strong>. A single atom cannot lose half an electron; instead, <code>+2.5</code> is the <em>average</em> across four sulfur atoms in two different bonding environments (two end S atoms bonded to three oxygens at <code>+5</code> and two middle S atoms bonded only to sulfur at <code>0</code>: (5 + 5 + 0 + 0) / 4 = +2.5). The same occurs in Fe<sub>3</sub>O<sub>4</sub> (average Fe = <code>+8/3</code>: one Fe<sup>2+</sup> and two Fe<sup>3+</sup>).
         </div>
+
+        <h3 style="margin-top:26px">4-Step Exam Protocol: Deducing Any Oxidation State</h3>
+        <div class="steps" style="margin-top:12px">
+          <div class="step">
+            <div class="sn">1</div>
+            <div><h4>Check if it is an uncombined element or monatomic ion</h4><p>Uncombined elements (O<sub>2</sub>, S<sub>8</sub>, Fe) are always <strong>0</strong>. Monatomic ions equal their charge (Fe<sup>3+</sup> = <code>+3</code>).</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">2</div>
+            <div><h4>Assign fixed elements first (and check the 3 exceptions)</h4><p>Group 1 = <code>+1</code>, Group 2 = <code>+2</code>, F = <code>&minus;1</code>. Then H = <code>+1</code> (except metal hydrides = <code>&minus;1</code>) and O = <code>&minus;2</code> (except peroxides = <code>&minus;1</code>, OF<sub>2</sub> = <code>+2</code>).</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div><h4>Set the sum equal to the overall charge &amp; divide by subscript</h4><p>Write <code>n&middot;x + (known sum) = total charge</code>. Never forget to divide by the number of target atoms (e.g. 2 Cr in Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup>).</p></div>
+          </div>
+          <div class="step">
+            <div class="sn">4</div>
+            <div><h4>Format strictly with sign BEFORE Arabic numeral</h4><p>Write <code>+6</code> or <code>&minus;1</code> (never <code>6+</code> or <code>1&minus;</code>), and use Roman numerals in brackets for Stock names (e.g. dichromate(VI)).</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Examiner Myth-Busters</h3>
+        <div class="myth-grid" style="margin-top:12px">
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"Writing 6+ and +6 mean the same thing on IB Paper 2."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> <code>6+</code> denotes a real ionic charge; IB oxidation states must be written with the sign first (<code>+6</code>, <code>&minus;1</code>). Writing <code>6+</code> can lose the mark.</p>
+          </div>
+          <div class="myth">
+            <span class="m-tag">Common Myth</span>
+            <p class="m-wrong">"In S<sub>4</sub>O<sub>6</sub><sup>2&minus;</sup>, each sulfur atom physically loses 2.5 electrons."</p>
+            <p class="m-right"><strong>IB Mark-Scheme Reality:</strong> Individual atoms only have integer oxidation states. <code>+2.5</code> is the mathematical <strong>average</strong> of two terminal S(+5) atoms and two central S(0) atoms.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -150,8 +184,11 @@
 
         <div class="bench">
           <div class="bench-head">
-            <h3>Oxidation State Practice &amp; Step-by-Step Solver</h3>
-            <span class="badge sl">12 IB species</span>
+            <div>
+              <span class="bench-kicker">Interactive Oxidation State Solver · 12 IB Species</span>
+              <h3>Type your sign-first oxidation state and check your step-by-step algebra</h3>
+            </div>
+            <span class="badge sl">12 species</span>
           </div>
 
           <div class="ctrl-row" style="margin-bottom:14px">
@@ -163,12 +200,13 @@
             <button class="btn" type="button" id="os-reveal">Show working</button>
           </div>
 
-          <div class="ro-grid">
-            <div class="ro-card"><span class="ro-k">Target Atom in Species</span><span class="ro-v" id="os-target">Cr in Cr₂O₇²⁻</span></div>
-            <div class="ro-card"><span class="ro-k">Systematic / Common Name</span><span class="ro-v" id="os-name">dichromate(VI) ion</span></div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Target Atom</div><div class="v" id="os-target">Cr in Cr₂O₇²⁻</div></div>
+            <div class="stat"><div class="k">Overall Charge</div><div class="v" id="os-chg">−2</div></div>
+            <div class="stat"><div class="k">Name</div><div class="v" id="os-name">dichromate(VI)</div></div>
           </div>
 
-          <div id="os-fb" class="callout" style="margin-top:14px" aria-live="polite">Select a species above, enter your oxidation state with sign first (e.g. <code>+6</code>), and click <strong>Check answer</strong>.</div>
+          <div id="os-fb" class="callout wide" aria-live="polite">Select a species above, enter your oxidation state with sign first (e.g. <code>+6</code>), and press Enter or click <strong>Check answer</strong>.</div>
         </div>
       </div>
     </section>
@@ -198,18 +236,18 @@
     mountChrome("s5-oxidation-states-nomenclature.html");
 
     const SPECIES = [
-      { id:"Cr2O7", label:"Cr in Cr₂O₇²⁻", name:"dichromate(VI) ion", ans:"+6", eq:"2x + 7(−2) = −2  →  2x = +12  →  x = +6", tip:"Sum equals the ion charge (−2), and O is −2." },
-      { id:"MnO4",  label:"Mn in MnO₄⁻", name:"manganate(VII) / permanganate ion", ans:"+7", eq:"x + 4(−2) = −1  →  x = +7", tip:"Maximum oxidation state for Mn (3d⁵ 4s² = 7 valence electrons)." },
-      { id:"H2O2",  label:"O in H₂O₂", name:"hydrogen peroxide", ans:"-1", eq:"2(+1) + 2x = 0  →  2x = −2  →  x = −1", tip:"Peroxide exception: oxygen is −1 rather than −2." },
-      { id:"NaH",   label:"H in NaH", name:"sodium hydride", ans:"-1", eq:"(+1) + x = 0  →  x = −1", tip:"Metal hydride exception: Group 1 Na is always +1, so H is −1." },
-      { id:"OF2",   label:"O in OF₂", name:"oxygen difluoride", ans:"+2", eq:"x + 2(−1) = 0  →  x = +2", tip:"Fluorine is more electronegative than oxygen, so F is always −1 and O is +2." },
-      { id:"NO3",   label:"N in NO₃⁻", name:"nitrate(V) / nitrate ion", ans:"+5", eq:"x + 3(−2) = −1  →  x = +5", tip:"Stock Roman numeral (V) matches N = +5." },
-      { id:"NO2",   label:"N in NO₂⁻", name:"nitrate(III) / nitrite ion", ans:"+3", eq:"x + 2(−2) = −1  →  x = +3", tip:"Stock Roman numeral (III) matches N = +3." },
-      { id:"SO4",   label:"S in SO₄²⁻", name:"sulfate(VI) / sulfate ion", ans:"+6", eq:"x + 4(−2) = −2  →  x = +6", tip:"Stock Roman numeral (VI) matches S = +6." },
-      { id:"SO3",   label:"S in SO₃²⁻", name:"sulfate(IV) / sulfite ion", ans:"+4", eq:"x + 3(−2) = −2  →  x = +4", tip:"Stock Roman numeral (IV) matches S = +4." },
-      { id:"NH4",   label:"N in NH₄⁺", name:"ammonium ion", ans:"-3", eq:"x + 4(+1) = +1  →  x = −3", tip:"H is +1 with non-metals; sum equals +1." },
-      { id:"S4O6",  label:"S in S₄O₆²⁻", name:"tetrathionate ion (average OS)", ans:"+2.5", eq:"4x + 6(−2) = −2  →  4x = +10  →  x = +2.5", tip:"Average across two S(+5) and two S(0) atoms." },
-      { id:"S8",    label:"S in S₈", name:"octasulfur (elemental sulfur)", ans:"0", eq:"8x = 0  →  x = 0", tip:"All atoms in an uncombined element have oxidation state 0." }
+      { id:"Cr2O7", label:"Cr in Cr₂O₇²⁻", chg:"−2", name:"dichromate(VI)", ans:"+6", eq:"2x + 7(−2) = −2  →  2x = +12  →  x = +6", tip:"Sum equals the ion charge (−2), and O is −2." },
+      { id:"MnO4",  label:"Mn in MnO₄⁻", chg:"−1", name:"manganate(VII)", ans:"+7", eq:"x + 4(−2) = −1  →  x = +7", tip:"Maximum oxidation state for Mn (3d⁵ 4s² = 7 valence electrons)." },
+      { id:"H2O2",  label:"O in H₂O₂", chg:"0", name:"hydrogen peroxide", ans:"-1", eq:"2(+1) + 2x = 0  →  2x = −2  →  x = −1", tip:"Peroxide exception: oxygen is −1 rather than −2." },
+      { id:"NaH",   label:"H in NaH", chg:"0", name:"sodium hydride", ans:"-1", eq:"(+1) + x = 0  →  x = −1", tip:"Metal hydride exception: Group 1 Na is always +1, so H is −1." },
+      { id:"OF2",   label:"O in OF₂", chg:"0", name:"oxygen difluoride", ans:"+2", eq:"x + 2(−1) = 0  →  x = +2", tip:"Fluorine is more electronegative than oxygen, so F is always −1 and O is +2." },
+      { id:"NO3",   label:"N in NO₃⁻", chg:"−1", name:"nitrate(V)", ans:"+5", eq:"x + 3(−2) = −1  →  x = +5", tip:"Stock Roman numeral (V) matches N = +5." },
+      { id:"NO2",   label:"N in NO₂⁻", chg:"−1", name:"nitrate(III) / nitrite", ans:"+3", eq:"x + 2(−2) = −1  →  x = +3", tip:"Stock Roman numeral (III) matches N = +3." },
+      { id:"SO4",   label:"S in SO₄²⁻", chg:"−2", name:"sulfate(VI)", ans:"+6", eq:"x + 4(−2) = −2  →  x = +6", tip:"Stock Roman numeral (VI) matches S = +6." },
+      { id:"SO3",   label:"S in SO₃²⁻", chg:"−2", name:"sulfate(IV) / sulfite", ans:"+4", eq:"x + 3(−2) = −2  →  x = +4", tip:"Stock Roman numeral (IV) matches S = +4." },
+      { id:"NH4",   label:"N in NH₄⁺", chg:"+1", name:"ammonium ion", ans:"-3", eq:"x + 4(+1) = +1  →  x = −3", tip:"H is +1 with non-metals; sum equals +1." },
+      { id:"S4O6",  label:"S in S₄O₆²⁻", chg:"−2", name:"tetrathionate (avg)", ans:"+2.5", eq:"4x + 6(−2) = −2  →  4x = +10  →  x = +2.5", tip:"Average across two S(+5) and two S(0) atoms." },
+      { id:"S8",    label:"S in S₈", chg:"0", name:"elemental sulfur", ans:"0", eq:"8x = 0  →  x = 0", tip:"All atoms in an uncombined element have oxidation state 0." }
     ];
 
     const pickSel = byId("os-pick");
@@ -223,10 +261,11 @@
     function loadSpecies() {
       const sp = SPECIES[Number(pickSel.value)] || SPECIES[0];
       byId("os-target").textContent = sp.label;
+      byId("os-chg").textContent = sp.chg;
       byId("os-name").textContent = sp.name;
       byId("os-input").value = "";
-      byId("os-fb").className = "callout";
-      byId("os-fb").innerHTML = "Enter the oxidation state for <strong>" + escHtml(sp.label) + "</strong> (sign first, e.g. <code>+6</code> or <code>-1</code>), then click <strong>Check answer</strong>.";
+      byId("os-fb").className = "callout wide";
+      byId("os-fb").innerHTML = "Enter the oxidation state for <strong>" + escHtml(sp.label) + "</strong> (sign first, e.g. <code>+6</code> or <code>-1</code>), then press Enter or click <strong>Check answer</strong>.";
     }
 
     function normAns(raw) {
@@ -237,18 +276,25 @@
       const sp = SPECIES[Number(pickSel.value)] || SPECIES[0];
       const val = normAns(byId("os-input").value);
       const ok = val === sp.ans || (sp.ans === "0" && (val === "0" || val === "+0"));
+      const revSign = /^[0-9.]+[+-]$/.test(val);
       if (ok) {
-        byId("os-fb").className = "callout";
+        byId("os-fb").className = "callout wide good";
         byId("os-fb").innerHTML = "<strong>Correct (" + escHtml(sp.ans) + ").</strong> Working: <code>" + escHtml(sp.eq) + "</code>. " + escHtml(sp.tip);
+      } else if (revSign) {
+        byId("os-fb").className = "callout wide trap";
+        byId("os-fb").innerHTML = "<strong>IB Notation Trap Caught!</strong> You typed <code>" + escHtml(val) + "</code> (ionic-charge format). IB oxidation states must place the sign <strong>before</strong> the Arabic numeral (e.g. <code>" + escHtml(sp.ans) + "</code>).";
+      } else if ((sp.id === "Cr2O7" && (val === "+12" || val === "12")) || (sp.id === "S4O6" && (val === "+10" || val === "10"))) {
+        byId("os-fb").className = "callout wide trap";
+        byId("os-fb").innerHTML = "<strong>Subscript-Division Trap Caught!</strong> <code>" + escHtml(val) + "</code> is the total for <em>all</em> target atoms combined. Divide by the subscript (" + (sp.id === "Cr2O7" ? "2 Cr atoms" : "4 S atoms") + ") to get the oxidation state per atom: <code>" + escHtml(sp.ans) + "</code>.";
       } else {
-        byId("os-fb").className = "callout warn";
+        byId("os-fb").className = "callout wide warn";
         byId("os-fb").innerHTML = "<strong>Not quite.</strong> Remember to write the sign first (e.g. <code>+5</code>, <code>-1</code>). Hint: " + escHtml(sp.tip) + " Click <strong>Show working</strong> to see the full algebra.";
       }
     });
 
     byId("os-reveal").addEventListener("click", function () {
       const sp = SPECIES[Number(pickSel.value)] || SPECIES[0];
-      byId("os-fb").className = "callout";
+      byId("os-fb").className = "callout wide";
       byId("os-fb").innerHTML = "<strong>Answer: " + escHtml(sp.ans) + "</strong><br>Working: <code>" + escHtml(sp.eq) + "</code><br>" + escHtml(sp.tip);
     });
 
@@ -271,7 +317,7 @@
         e: "Calcium is in Group 2 (always +2), so (+2) + 2<em>x</em> = 0 gives H = &minus;1 in metal hydrides."
       },
       {
-        q: "What is the oxidation state of oxygen in hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>?",
+        q: "What is the oxidation state of oxygen in sodium peroxide, Na<sub>2</sub>O<sub>2</sub>?",
         o: [
           "&minus;1",
           "+2",
@@ -279,18 +325,18 @@
           "+1"
         ],
         a: 0,
-        e: "Hydrogen is +1, so 2(+1) + 2<em>x</em> = 0 gives O = &minus;1 (the peroxide exception)."
+        e: "Group 1 Na is always +1, so 2(+1) + 2<em>x</em> = 0 gives O = &minus;1 (the peroxide exception)."
       },
       {
-        q: "Which format is the correct IB way to write the oxidation state of chromium in Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup>?",
+        q: "Which format is the correct IB way to write the oxidation state of vanadium in VO<sub>2</sub><sup>+</sup>?",
         o: [
-          "6+",
-          "+6",
-          "+12",
-          "VI+"
+          "5+",
+          "+5",
+          "+3",
+          "V+"
         ],
         a: 1,
-        e: "2<em>x</em> + 7(&minus;2) = &minus;2 gives <em>x</em> = +6. IB oxidation states always place the sign before the Arabic numeral (+6, never 6+)."
+        e: "<em>x</em> + 2(&minus;2) = +1 gives <em>x</em> = +5. IB oxidation states always place the sign before the Arabic numeral (+5, never 5+)."
       },
       {
         q: "Why is the oxidation state of every atom in O<sub>2</sub>(g) equal to zero?",
