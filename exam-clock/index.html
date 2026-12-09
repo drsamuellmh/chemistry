@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#59090F" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>ISNS Exam Clock &amp; Invigilation Timer</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      /* Official ISNS House Style Palette (from isnsz.com) */
+      --navy: #5D1218;       /* Primary ISNS Maroon */
+      --navy-deep: #310004;  /* Deep ISNS Burgundy */
+      --header-bg: #59090F;  /* Official ISNS Header/Footer Maroon */
+      --crimson: #980000;    /* Official ISNS Accent Red */
+      --crimson-hover: #B10707;
+      --gold: #8A5458;       /* Muted Rose Accent */
+      --gold-soft: #FBF6F6;
+
+      --bg: #FAF8F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F4EEEE;
+      --ink: #1E1112;
+      --ink-muted: #5A4547;
+      --ink-faint: #7A6668;
+      --border: #E2D5D6;
+
+      --status-upcoming-bg: #EEF2F7;
+      --status-upcoming-fg: #374151;
+      --status-reading-bg: #FEF3C7;
+      --status-reading-fg: #92400E;
+      --status-reading-border: #F59E0B;
+      --status-active-bg: #DCFCE7;
+      --status-active-fg: #166534;
+      --status-active-border: #22C55E;
+      --status-warn30-bg: #FEF3C7;
+      --status-warn30-fg: #92400E;
+      --status-warn30-border: #D97706;
+      --status-warn5-bg: #FEE2E2;
+      --status-warn5-fg: #991B1B;
+      --status-warn5-border: #DC2626;
+      --status-ended-bg: #1F2937;
+      --status-ended-fg: #FFFFFF;
+
+      --watermark-opacity: 0.055;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, Arial, sans-serif;
+      --font-serif: Cambria, Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --header-bg: #310004;
+      --bg: #14080A;
+      --surface: #1F0D10;
+      --surface-alt: #2B1317;
+      --ink: #FAF7F7;
+      --ink-muted: #D9C8CA;
+      --ink-faint: #A88E91;
+      --border: #4B2329;
+
+      --status-upcoming-bg: #1E293B;
+      --status-upcoming-fg: #CBD5E1;
+      --status-reading-bg: #451A03;
+      --status-reading-fg: #FDE68A;
+      --status-reading-border: #F59E0B;
+      --status-active-bg: #052E16;
+      --status-active-fg: #86EFAC;
+      --status-active-border: #22C55E;
+      --status-warn30-bg: #451A03;
+      --status-warn30-fg: #FCD34D;
+      --status-warn30-border: #F59E0B;
+      --status-warn5-bg: #450A0A;
+      --status-warn5-fg: #FCA5A5;
+      --status-warn5-border: #EF4444;
+      --status-ended-bg: #9E1B32;
+      --status-ended-fg: #FFFFFF;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ISNS Background Watermark */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .watermark-inner {
+      opacity: var(--watermark-opacity);
+      width: min(56vh, 52vw);
+      height: min(56vh, 52vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .watermark-inner img,
+    .watermark-inner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    html[data-theme="dark"] .watermark-inner svg {
+      color: #FFFFFF;
+    }
+
+    html[data-theme="light"] .watermark-inner svg {
+      color: var(--navy);
+    }
+
+    /* Main Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header Bar — Official ISNS Deep Maroon */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 22px;
+      background: var(--header-bg);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--crimson);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: #F4EEEE;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .topbar .btn {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    .topbar .btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #FFFFFF;
+    }
+
+    .topbar .btn-active {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+    }
+
+    .topbar .btn-accent {
+      background: var(--crimson-hover);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--navy);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+    }
+
+    .btn-accent {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-color: var(--crimson);
+    }
+
+    .btn-accent:hover {
+      background: #801427;
+      border-color: #801427;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .locked .hide-when-locked {
+      display: none !important;
+    }
+
+    .kbd-hint {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      padding: 0 4px;
+      line-height: 1.3;
+    }
+
+    /* Main Workspace (Clock + Optional Side Instructions) */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(16px, 2.5vh, 32px) clamp(18px, 3vw, 48px);
+      gap: clamp(14px, 2vh, 26px);
+      min-width: 0;
+    }
+
+    /* Alert Banner for Invigilators */
+    .alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border-left: 6px solid var(--crimson);
+      background: var(--status-warn30-bg);
+      color: var(--status-warn30-fg);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-banner.visible {
+      display: flex;
+    }
+
+    .alert-banner.urgent {
+      background: var(--status-warn5-bg);
+      color: var(--status-warn5-fg);
+      border-left-color: #DC2626;
+    }
+
+    .alert-banner.ended {
+      background: var(--status-ended-bg);
+      color: var(--status-ended-fg);
+      border-left-color: var(--crimson);
+    }
+
+    /* Hero Wall Clock */
+    .clock-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(4px, 1.5vh, 18px) 0;
+      flex: 1 0 auto;
+    }
+
+    .clock-date {
+      font-size: clamp(1.05rem, 2vw, 1.65rem);
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .clock-digits {
+      font-size: clamp(4.8rem, 16.5vw, 14.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+    }
+
+    .multi-mode .clock-digits {
+      font-size: clamp(4rem, 12.5vw, 10.5rem);
+    }
+
+    .clock-seconds {
+      font-size: 0.38em;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin-left: 0.12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hide-seconds .clock-seconds {
+      display: none;
+    }
+
+    .clock-meta-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-nudge-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-nudge-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-faint);
+      padding-right: 4px;
+    }
+
+    /* Exam Display Area */
+    .exams-container {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    /* SINGLE EXAM HERO CARD */
+    .single-exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: clamp(16px, 2.4vh, 28px) clamp(18px, 2.5vw, 32px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .single-exam-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(14px, 2vh, 22px);
+    }
+
+    .exam-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prog-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .prog-badge.myp {
+      background: #2E6B3F;
+    }
+
+    .prog-badge.school {
+      background: var(--crimson);
+    }
+
+    .single-exam-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exam-duration-tag {
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: clamp(0.88rem, 1.3vw, 1.08rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid transparent;
+    }
+
+    .status-upcoming { background: var(--status-upcoming-bg); color: var(--status-upcoming-fg); }
+    .status-reading  { background: var(--status-reading-bg); color: var(--status-reading-fg); border-color: var(--status-reading-border); }
+    .status-active   { background: var(--status-active-bg); color: var(--status-active-fg); border-color: var(--status-active-border); }
+    .status-warn30   { background: var(--status-warn30-bg); color: var(--status-warn30-fg); border-color: var(--status-warn30-border); }
+    .status-warn5    { background: var(--status-warn5-bg); color: var(--status-warn5-fg); border-color: var(--status-warn5-border); }
+    .status-ended    { background: var(--status-ended-bg); color: var(--status-ended-fg); }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: clamp(10px, 1.2vw, 16px);
+    }
+
+    .milestone-tile {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(12px, 1.8vh, 20px) 16px;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .milestone-tile.is-current {
+      border-color: var(--navy);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(93, 18, 24, 0.16);
+    }
+
+    html[data-theme="dark"] .milestone-tile.is-current {
+      border-color: #E07A82;
+      box-shadow: 0 0 0 3px rgba(224, 122, 130, 0.24);
+    }
+
+    .milestone-tile.is-reading.is-current {
+      border-color: #D97706;
+      background: var(--status-reading-bg);
+    }
+
+    .milestone-tile.is-warn30.is-current {
+      border-color: #D97706;
+      background: var(--status-warn30-bg);
+    }
+
+    .milestone-tile.is-warn5.is-current,
+    .milestone-tile.is-end.is-current {
+      border-color: #DC2626;
+      background: var(--status-warn5-bg);
+    }
+
+    .milestone-tile.is-passed {
+      opacity: 0.62;
+    }
+
+    .milestone-label {
+      font-size: clamp(0.78rem, 1.15vw, 0.96rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .milestone-time {
+      font-size: clamp(1.5rem, 2.9vw, 2.75rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .milestone-time.range-time {
+      font-size: clamp(1.25rem, 2.3vw, 2.25rem);
+    }
+
+    .milestone-sub {
+      font-size: 0.84rem;
+      color: var(--ink-faint);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      width: 0%;
+      transition: width 0.5s linear, background 0.3s;
+    }
+
+    .progress-fill.reading { background: #D97706; }
+    .progress-fill.warn30  { background: #D97706; }
+    .progress-fill.warn5   { background: #DC2626; }
+    .progress-fill.ended   { background: var(--crimson); }
+
+    .progress-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* MULTI-EXAM TABLE BOARD */
+    .multi-board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+    }
+
+    .multi-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .multi-table th {
+      font-size: clamp(0.76rem, 1.05vw, 0.9rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 13px 16px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .multi-table th.num,
+    .multi-table td.num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .multi-table td {
+      padding: clamp(12px, 1.7vh, 20px) 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .multi-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .multi-table tr.row-reading { background: rgba(245, 158, 11, 0.08); }
+    .multi-table tr.row-warn30  { background: rgba(217, 119, 6, 0.09); }
+    .multi-table tr.row-warn5   { background: rgba(220, 38, 38, 0.10); }
+    .multi-table tr.row-ended   { background: rgba(158, 27, 50, 0.10); }
+
+    .multi-exam-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 1.65vw, 1.45rem);
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .multi-exam-sub {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .multi-time {
+      font-size: clamp(1.25rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .multi-time.end-time {
+      color: var(--crimson);
+    }
+
+    html[data-theme="dark"] .multi-time.end-time {
+      color: #FCA5A5;
+    }
+
+    .multi-time.muted {
+      color: var(--ink-faint);
+      font-weight: 500;
+    }
+
+    /* HIDEABLE INSTRUCTIONS PANEL */
+    .instructions-panel {
+      width: 390px;
+      max-width: 92vw;
+      background: var(--surface);
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      z-index: 5;
+      transition: width 0.2s ease;
+    }
+
+    .instructions-panel.hidden {
+      display: none;
+    }
+
+    .instructions-panel.fullscreen-slide {
+      position: fixed;
+      inset: 70px 0 0 0;
+      width: 100%;
+      max-width: 100%;
+      border-left: none;
+      z-index: 25;
+      padding: 20px clamp(20px, 6vw, 90px);
+      overflow-y: auto;
+    }
+
+    .instructions-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+    }
+
+    .instructions-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    html[data-theme="dark"] .instructions-head h2 {
+      color: #F8FAFC;
+    }
+
+    .instructions-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rule-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rule-chip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .rule-chip.allowed {
+      background: var(--status-active-bg);
+      color: var(--status-active-fg);
+      border-color: var(--status-active-border);
+    }
+
+    .rule-chip.prohibited {
+      background: var(--status-warn5-bg);
+      color: var(--status-warn5-fg);
+      border-color: var(--status-warn5-border);
+    }
+
+    .instructions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .instructions-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.98rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .fullscreen-slide .instructions-list li {
+      font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+      line-height: 1.6;
+      padding-left: 28px;
+    }
+
+    .instructions-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    .instructions-editor {
+      width: 100%;
+      min-height: 210px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .script-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .script-box summary {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .script-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .script-list strong {
+      color: var(--ink);
+    }
+
+    /* SETUP DRAWER MODAL */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 32, 0.55);
+      z-index: 40;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(680px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .drawer-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-alt);
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+
+    html[data-theme="dark"] .drawer-head h2 {
+      color: #F8FAFC;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .exam-editor-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .editor-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field select {
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .pill-group {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .editor-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .helper-text {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .section-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-card h3 {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .kbd-hint {
+        display: none;
+      }
+      .instructions-panel {
+        position: fixed;
+        inset: 64px 0 0 0;
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .toolbar, .quick-nudge-bar, .drawer-backdrop, .alert-banner { display: none !important; }
+      body { background: #FFFFFF; color: #000000; }
+      .single-exam-card, .multi-board { box-shadow: none; }
+      @page { size: A4 landscape; margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle ISNS Watermark Behind Screen -->
+  <div class="watermark-layer" aria-hidden="true">
+    <div class="watermark-inner" id="watermarkContainer"></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-logo" id="headerLogo" aria-label="International School of Nanshan Shenzhen"></div>
+        <div class="brand-divider"></div>
+        <div class="brand-text">
+          <div class="brand-sub" id="centreSubtitleDisplay">IB Examination Centre · Exam Hall Clock</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn hide-when-locked" id="btnSetup" title="Configure exams &amp; presets (E)">
+          Setup Exams <span class="kbd-hint">E</span>
+        </button>
+        <button class="btn" id="btnInstructions" title="Show/Hide exam instructions (I)">
+          Instructions <span class="kbd-hint">I</span>
+        </button>
+        <button class="btn hide-when-locked" id="btnSeconds" title="Toggle seconds display (S)">
+          Seconds <span class="kbd-hint">S</span>
+        </button>
+        <button class="btn" id="btnTheme" title="Switch Light / Dark mode (T)">
+          Dark Mode <span class="kbd-hint">T</span>
+        </button>
+        <button class="btn" id="btnFullscreen" title="Fullscreen display (F)">
+          Fullscreen <span class="kbd-hint">F</span>
+        </button>
+        <button class="btn" id="btnLock" title="Lock screen against accidental edits (L)">
+          Lock <span class="kbd-hint">L</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <main class="stage" id="mainStage">
+        <!-- Discreet Invigilator Announcement Banner -->
+        <div class="alert-banner" id="alertBanner" role="status" aria-live="polite">
+          <span id="alertText"></span>
+          <button class="btn btn-sm" id="btnDismissAlert">Dismiss</button>
+        </div>
+
+        <!-- Giant Hero Wall Clock -->
+        <section class="clock-hero" aria-label="Current Time">
+          <div class="clock-date" id="clockDate">Wednesday, 9 December 2026</div>
+          <div class="clock-digits" id="clockDigits">
+            <span id="clockHM">09:00</span><span class="clock-seconds" id="clockSec">:00</span>
+          </div>
+          <div class="clock-meta-row hide-when-locked">
+            <div class="quick-nudge-bar">
+              <span class="quick-nudge-label">Adjust schedule:</span>
+              <button class="btn btn-sm btn-ghost" id="btnNudgeM5">-5m</button>
+              <button class="btn btn-sm btn-ghost" id="btnNudgeM1">-1m</button>
+              <button class="btn btn-sm btn-primary" id="btnSyncNow">Sync Start to Now</button>
+              <button class="btn btn-sm btn-ghost" id="btnNudgeP1">+1m</button>
+              <button class="btn btn-sm btn-ghost" id="btnNudgeP5">+5m</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Flexible Single / Multi Exam Display -->
+        <section class="exams-container" id="examsDisplay" aria-label="Examination Schedule"></section>
+      </main>
+
+      <!-- Hideable Instructions Panel -->
+      <aside class="instructions-panel hidden" id="instructionsPanel" aria-label="Examination Instructions">
+        <div class="instructions-head">
+          <h2>Exam Instructions</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" id="btnToggleSlideMode" title="Expand to full-screen pre-exam slide">Expand</button>
+            <button class="btn btn-sm hide-when-locked" id="btnEditInstructions">Edit</button>
+            <button class="btn btn-sm" id="btnCloseInstructions">Hide</button>
+          </div>
+        </div>
+        <div class="instructions-body">
+          <div class="field hide-when-locked" style="flex-direction:row; align-items:center; gap:8px;">
+            <select id="instructionsTemplateSelect" style="flex:1; font-size:0.84rem; padding:6px 8px;">
+              <option value="ib-reading">IB DP Standard (With 5-Min Reading Time)</option>
+              <option value="ib-noreading">IB DP Paper (No Reading Time)</option>
+              <option value="myp-school">MYP / School Internal Exam</option>
+            </select>
+          </div>
+
+          <!-- Quick Toggleable Rule Badges -->
+          <div class="rule-chips" id="ruleChips"></div>
+
+          <!-- Display List vs Editable Textarea -->
+          <ul class="instructions-list" id="instructionsList"></ul>
+          <div id="instructionsEditWrap" style="display:none; flex-direction:column; gap:8px;">
+            <p class="helper-text">One instruction per line. Changes save automatically.</p>
+            <textarea class="instructions-editor" id="instructionsTextarea"></textarea>
+            <button class="btn btn-primary btn-sm" id="btnSaveInstructions" style="align-self:flex-start;">Done Editing</button>
+          </div>
+
+          <!-- Discreet Invigilator Announcement Prompts -->
+          <details class="script-box">
+            <summary>Invigilator Announcement Prompts</summary>
+            <div class="script-list">
+              <div><strong>Reading Time:</strong> "You now have 5 minutes of reading time. Do not write, highlight, or use calculators."</div>
+              <div><strong>Start:</strong> "Reading time is over. You may now begin writing."</div>
+              <div><strong>30 Min Left:</strong> "You have 30 minutes remaining."</div>
+              <div><strong>5 Min Left:</strong> "You have 5 minutes remaining."</div>
+              <div><strong>End:</strong> "Time is up. Please put your pens down immediately and remain silent."</div>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Setup & Presets Drawer -->
+  <div class="drawer-backdrop" id="setupBackdrop" role="dialog" aria-modal="true" aria-label="Exam Setup">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2>Exam Setup &amp; Presets</h2>
+        <button class="btn btn-sm" id="btnCloseSetup">Close</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button class="btn btn-sm btn-active" data-tab="exams">Exams &amp; Timings</button>
+        <button class="btn btn-sm" data-tab="schedule">Save / Share Schedule</button>
+        <button class="btn btn-sm" data-tab="branding">ISNS Branding</button>
+      </div>
+
+      <!-- TAB 1: EXAMS -->
+      <div class="drawer-body" id="tab-exams">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <p class="helper-text">Add 1 exam for a giant single-exam layout, or 2–4 exams for multi-paper / extra-time halls.</p>
+          <button class="btn btn-primary btn-sm" id="btnAddExam">+ Add Exam</button>
+        </div>
+        <div id="examEditorsList" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+
+      <!-- TAB 2: SAVE / SHARE SCHEDULE -->
+      <div class="drawer-body" id="tab-schedule" style="display:none;">
+        <div class="section-card">
+          <h3>Export / Import Exam Session (.json)</h3>
+          <p class="helper-text">Prepare a whole Mock Week or IB session in advance and hand the tiny JSON file to invigilators.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btnExportJson">Export Current Schedule (.json)</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              Import Schedule (.json)
+              <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>Your Saved Custom Presets</h3>
+          <p class="helper-text">Custom presets you save from the exam editor appear at the top of every preset dropdown.</p>
+          <div id="customPresetsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div class="section-card">
+          <h3>Display Options</h3>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; cursor:pointer;">
+            <input type="checkbox" id="chkShowRemaining" />
+            Show remaining countdown alongside progress bar
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; cursor:pointer;">
+            <input type="checkbox" id="chk24Hour" checked />
+            Use 24-hour clock format (recommended for IB exams)
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: ISNS BRANDING -->
+      <div class="drawer-body" id="tab-branding" style="display:none;">
+        <div class="section-card">
+          <h3>Header &amp; Centre Details</h3>
+          <div class="field">
+            <label for="inputSchoolTitle">School Name</label>
+            <input type="text" id="inputSchoolTitle" />
+          </div>
+          <div class="field">
+            <label for="inputCentreSub">Centre / Room Subtitle</label>
+            <input type="text" id="inputCentreSub" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>ISNS Logo &amp; Background Watermark</h3>
+          <p class="helper-text">Upload the official ISNS crest (.png or .svg with transparent background). It will be saved offline in this browser and automatically used in both the header and the subtle watermark behind the clock.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+              Upload ISNS Logo (.png / .svg)
+              <input type="file" id="inputLogoUpload" accept="image/*" style="display:none;" />
+            </label>
+            <button class="btn btn-sm" id="btnResetLogo">Use Default ISNS Crest</button>
+          </div>
+          <div class="field" style="margin-top:6px;">
+            <label for="inputWatermarkOpacity">Watermark Opacity (<span id="watermarkOpacityVal">6%</span>)</label>
+            <input type="range" id="inputWatermarkOpacity" min="0" max="15" step="1" value="6" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       ISNS EXAM CLOCK & INVIGILATION TIMER (100% OFFLINE CAPABLE)
+       ============================================================ */
+
+    // Official ISNS Logo & Crest Assets (embedded base64 from isnsz.com for 100% offline use)
+    const OFFICIAL_ISNS_LOGO_WHITE = "data:image/png;base64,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";
+    const OFFICIAL_ISNS_CREST_MAROON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABwCAYAAABIOr03AAAigklEQVR42u19d5hV1dX+2uXU26cxDDDA0KsoRUAUASXYW4I1mhg1xvJTv8+YxERj2pei0WiKiRo1UaMiGiUiiiJRRBB1EHFkaMMMZWBgyq2n771/f8wcuFzuncbEmDyu55k/5p59zj3nvXuvvda7ykHwbxIZ4ehwRfvGSEX/ZoiQEQAAAoBtsjK/2WQZ9xmc7fl33Rv6rL9Qw7j/KEW/bqSqf0tBuDjfGAbC3mIZf9hkGfdlONv1XwtKiJDho5XAjcMV7SqKkJ59zBMiE2deTQmVpmV/zkE422zzsS2W8Yc25n38XwNKMZUmj1T064Yr2pX5jtdaxm/3e847CsLFluBNpVSaMVYN3Jo7bo9rL91qm4/scqwX/2NBGSgpZ41U9WsHSMrp+Y7XO9azH5vpHyeY92l/ST5lsKwurLEyd6cY21pEpEnjtcD3BsvqwtzzUoxtq3PMv+50rBfizKv53IMSJXTcYFldOERWLwoTOrIAGM98amXubfHc9/3PhsrqJaVUnrHLtV7a6zpv+J+XUGnaWDVw62BZ/Uq+a+1znTcbHGvRHtd+NcNZw+cGlBIqTa+QlPkDJOX0Eiodn2+MJ4Sx3TYf22Ibf4wz75Pc40Nk9aIyKp+w07X+vs913swD9oSRqn7tMFn7Wq4+6ti1eJPr/LPRtV/b6zqvtzJ3/WcGCgIgMSJNKKbStDIqzSqT5BODmAwpNL6NeRu22+bjOxzzbxbn+wuN6woUX1SMy4bK2iVVinpFEZEmFRqXYF5tk+e8td913j7guWvTnNX1CSgEIS2EyfAYoRPChI4uptLkGKETdUwGdnZBg7M9Ox37hXrHfPqA567pzk10F5ScGXr8EFm9qFJWzwtgMrizsW3M29DquetbPPf9VuauTzK21Ra8uTNQUAmVpgYwGRIldGwAk8FRQicEMBmkYlzWnRuMM69mr2u/3ug6r+517RUCwOvJL9MbULKfoVyS5w6QlNMrJOXUKKETujrBEyKT5qyujXkbM4zVx5lbYwrelGSs1uBsDz03UrolRMjwntxFmrP6Fs9d1+Q5q/a7ztufpQ2RR8Q+11mxz3VWfAgpiBI6rh+VZ5dJ8qxiKk0LYTIs9wSKUCBK6IRcAAWA94GRvJV2BUias/ok82oTzKttZV51q+dW/6u2wr6QOPNq4syr2WwbfwAAiBA6pojQY4uoNDlC6OgIoWML6UEEQAdIygKab5vb4ZhPJZhXa3K+N83ZDvgPlgTzNiWYt2mHY/3N/yyIyRAN44ookcaPUwO3+r4XAECKs7ojQFmTSVzdU2397xAN43IEiOQ6jjomA5kQVmeKNM1ZfZqz+gOe+64teMvsYHSxf8zlIkHzrDft8wjCcEX7RhmVZ7lCJDwhMh2+kRsmdOR+z3mXAtJiVJrkCp6kgHRb8FYB4OmYDKp3zKd3OfZL+a7LhbCz/3eBp2gelz7W219ugKScvs02H+1rQGYEIn8ermhXbrGNB5s9Z50AEEnGatu/1y2fHYw+n+Fs59vp+MI48z5FAChKpQkBTCpHKvRbJwdjL35opL79qZW5J4/poR7moQsw6ZGDQO3NjY9RA7eMUwO3NbrOcoOz3X3sPowFANhhW09nOGsYJCvn6JjMkxAKb7PNP293zMcNzhuzdkHc6rnVreBWIwBcISnzC20oEkKRw2aK4GkqADgCwAdBge4tH4KQyoSwOs5RRqv6Te2/aviRFam2Bf7W50/1oxGTs30AEgySlXNcIVIUoYCEUIgAUiOEjiaAVAGCIwA6SQv9uFyS57Qwt/qDTPJm/9kcIdoKPUeuDZNnpiClm6YwnhuKLW1ynX8WU2kqgfbzKiTlSyMV/VvFVDrO4GzvBjN9Zx+4aAgAhMl5Y5x5NQSBKgRwCeFwint1CIEkBHgRQkdFKZ2QYN6mECZVEULHCADRlSGXQ3AZlAthkyzlSrqpaD0hDApIP04P/Sr32PGB8B8AAFanE1/tUyutfVYTGeEYRkiiCAUoQ5oQ4CoYl0gIRVo9dz0CQCnOtksIhzSE+3V2TVeIVI5OsakrRDIbCAygdPcmd7v2y/0k+eRCx/d69pt9iAnSMK6QkVREEFJcIVIBjAclGdkKAMjkvNERom2ApCywBN+vIFy8y7FeNETPuF4mhEldIVIqQL9Ca4wipGNAiiN4GwBApayeX0alEz8wUrc0ec7bhS6e4WyXyXkjAMDMQOSxdzOJr2d7u515zYWk1XPXNzjWswKAZzmzYriiXSkjFEswb1OdYz7VX1Lm+SRUlNCJXXn+OcvHpC7wdPbn9EhFixeEi1Y7QrTtc+2VlbJ6QYTQ0Qc8d3WDYy22OG9S8ZFTdLttPgYAMC8UW1YhKQsEgMeEsMsled4+11mxzkje0HOeA+EAJpUEId0TIoURKCnGtntCZDAgqYPevL/WMu7vrt0lIRQ6Qi3kKhqco2g9IdJpzuoHSMpppVSa6X9+UjD63Edm+g5b8BYVjgQlRMiwmYHI4xWSsqDD+LrKP9Zz5SuEbwtJCEUkhMNBjAYHMKnUkVchIxxxkIiHCBmhIVJuCrbPEyJlc95CfFJKAO/O7sNAWNQTIn3YcoEjma2PzPQPBkjKabmfT9KCPyn0GENl7dJCfEuDYz3XM8OQlAMATNSCdwxTtK+FMBme/TCO4G3lIJ8yWtVvzDXnFYSLOpZsed6ZAodmigDwPCHS1BUi0ZnxFsBk8DBZu6KvtCVGSB6maFfU2eZT3eVd9nvO6gxnuxEA4QDOPtdZaXLWyAHcECEj+lF5NgDwPa69LMPZLn/XUTAuBQAhIxRtY+6GfNemCAWzl44nRIY6gicOX2M4dLjZjyKFwhO9ERXh0sGyurDetp5hILoFyodG6tYu9ELYE8LoKbnV4dZEslUFE8LCrhDJXAImh8r7eFF8f2m263008l4m+a03U21nMDjcEWs3B5Dcm2u6QiR7AwgAgIRRNMvET3EAF+caLxJC4Tx7t/VOOn7pOiN5Y2/BSDJv89JEy3FbbOOPBWxWYnC2myCkFlNp8mflfStZDrDToUqOmCkSOoRcrmy2jN+9kmyZli9M0ZkVWmebf12SaB7XWejBE8IUAN78UNHKEYp2zWcISkmWwo4DAGDfKMsaVNzZRVo89/230vELus3nMrZ9dSZxhQBgnTt9vHGgpJxVQqXpu117aZjQUaeFi9eECR05NxRbGsRk6ABJOT1K6HiCkEoRCvTBn55NzttCNAMAUIvzppzYSikGJHMQTqEHKCL0WEfwNpPzJoPzXe0aHwWjhE5s8pyVMsKxACaVOsaDEAKqIFxsC97SxYxivj5zuUgQAKWEStPHqPotAyTldBXj0rmh2NIDnrtmo5n+iY7JQAGC9XaGcAGOjFFRdsjG4mx/OyjicHNbRjimYlzWGSfS5DmrXogfGJK99FSM+41S9Os2mOkf5pBPFbwbuwwGkPzrlUrSCTts66nVmcTlQ2T14jbmbQhiUrXTsV4IYDK4StEuVxEu5SDcXoMC4MoIRTGAlDVb9wIAUIOzxmxOBQFgDeN+nYHi+zTZEsF0dL5AWb6x+fSsABC+da0gXKRhXN7gWM9lGNs5QFbOGK7oV35spn+kYFw6RQ/9OohJVV/rF/9escn5XpOzxsPJXzywpxekCOm95XcFgIcAcBGlk32OAwFgJoTV5DlvfWpl7mllbvUxWvDHXAj7AyP1v82e+15fJ/T418Md5vBhYYwgplW90OLFxUSa0lueBCMkRwgd3WF3JDiAe2it8/3VRuq7ja796hBFvSTJvNoNZvrOBPM+3WRl7mvx3A/6ApQ0Z/UHQUkxtu0wZ64XU7OFuR/ucMynEQDtyXmjFP06HeOKT63Mr/370DDun49aqLEydzc41nOjVf2mRtdevtU2H7KFaFlvpr6327VfPhpALM73G9kzJdfuCBM6qjdBpw4ly7szPkzoqMl66B6MkGJy3jQnGFsyXNG+AQAwUtGvm6yH7s53XrPnvldO5bkRQkfvdKwX6h1zEQJEOr5b9Nq45N6WDp6m/VfNBSVCyJijoQy7GjNa1W9SES5t9tx1OiYVJwWjz+bqp8GyunB+uKj89WTrPN+ElxGOjlL063Y41pMyQrGOWb41xdjWMiqfcDT5NtmhYNxhkH2Y/TA6JgM7yzvprcQIPWayHroHAHgb8zYMV7SvT9FD9xUa34/KJ/kzpphKU6YHwg/HmVdjcLYne8kThLTRqn6zLXhrr0HxDiUJ0HZLjrck2qm7g1H4GJUmpZ12xdOZbREktIoAKCnezoApCBcHCBnscB5Pc1aHAEiI0OFlVJrVX1JOTTJvSymVTxgiqxd252YHyupZBue7Sqg0o8bK/LKESsenGNtuCX7AH3OMFvxRg2M9F8CkUqF4Wm9AaWGHlDXO4izezR5UTGjenaRckuf1l+RTAACChA49J1JSe2akZMMgSTkHAGCSHvzZGeHiD8+Llm73CaJzIiW1MwKRRxpde1mDYy3yhEh1ZjEfZvwhXI4AyJpM4soSKk13hUg1uvar/vFpevh3rZ5b3eBYiwKYDOqll51q9byPDpspAABNrvPWSEX/pv9/xxo9wrWfHYw+95GR/sFecN6wOW/ZahsP2Vy0NHnuWwAAexz7ZVeIJBPC8N3xGivzK3+Zxpn3yZpM4uogJlXlkjy3q2jB6nTiclfwxCQt9NM482p2OOZT/vGpeviBFGfb6h3rmXZ91juzv8Vz12X/SDTLdF8JOQl+BCGNCWEeyomlU2SEY/s6xtqCt6zNJL/pRwn9B8neHl0hktVG6jtHmtmFZ0qasx1rM4lr9rrOG+WSPLeDlPqbHz2QEY5N0UO/bvbcdT4VgQEk0kvjMTcqQbNM3H2tnltdRKXjfEK3lEozstOtfL5zghb8QZy5NRiQJAC8Map+sxDAa23jtwAAY1T95gOe+26DYy2WEYpO0kI/aWXuR9ts88/+JpXPTHeFSG0w03dusjK/kRAKTdXDD3AQ9gYjfYevQ0qoNH2cGritwbGeq3espw/tmHRMVx5+wfiUa7+eF5SOX/kfPigA7SHQw0Bp5zyh1XPXW4I3IQDCBbir04mvEYRkCaGwABBvptrOoAgFVYRLHQGt72YSX/ONOgRABADvcNNH+o7YJ1b6F7WW8QAAwLF66OdRQsc32NazdY75pP/949TAbWWSPOsTM/2LA557mA7sLCjXmdiCtzR77nsFQWlwrOcnasEfZmdNV8Ohqa9h3B8AIF9KQ54EQ9FFvsnXmRBWtZm6rdZqn2Hj1MB3KiRlfrPnvvd2Kv5ln7KMETpxghb8gSdEelU6fkluBKLD4Lu2N6Dsce1lubYVzTFgNqY42+4nz0UIHRMiZLhvE/jTMzvjYHYw+kKSsU3rzdT3/V9sfqhopS1464vx5mE+mzVU1i6tkOT5azLJqzkIxxa85eVkyzFJ5m0ZrmhXVkjKgjRnde9k4pf5LjwGkCZowTtKqDS1wbGeK5T7MlTWLo0Q2iuDc6djLc5jahwuO+xD2h0AoFJSz88Od3ZwtjZAeyZ0payeN14L3K5hXAEAUNUR71EQjmXzHaNU/foqRbs8Sui49vgP311M6JRBsnouBqS8l0leV22kvusDMkLRr5kVjD5JEdLfTscXFgJERjg2Ixj+c28A8YQw9jjOsiM8/jzhzscnasGDEbwqRbvc31IVhIs7pprwXf7NlvE7jEDx08N3OdZL/SV5fgCTyuzoo+/gqRiXliF5VgCTylZwP8quypAQCg2U1LOLKZ3MAbyPzfRP48zb2NmDnRqOrfB3vl7Mkufz7YI033Z4wHPXlFJphl+EEMBkcIazhgAmA21+KMEuwbxN2Qw/AiAyxkUvxA8MPj9aWj9BC35/o5n+WQdHM8DXS1wIlwnhZBcnRNqzuqdKCIW32Oafkszb3NVDzQvFlhUR6djemvZbbfOhvNxQvg83WZnflAajM+Bg6pZ+8wHPXa1hXCEhFDohGHmCtMdoEEFIxQASB/AkhML9qHxSinnbXogfGDI3FFs6QFJO2+Pay7bYxoP9uTLfFSJ9wHPe3eXaL07Tw7/f49pLOwL1+3c61vNeh9HXBXdTNCcUe9n/4XrJnezY7znv9Cg3f2GsrDl731+RalswWQ/9GgNI7xupm7KnPAaQBAAnCKkzA5FHPSGMJYnmcRnOGqYHwn9qY97GzZbxO/87Ryr6NY2u/Zol+P4TApEnbMGbfSOwK+kvyaeeEIj+xd8JeysfGKlbNlmZ3+Q7RjqL+Wab4RQhvUyST2xwrUW1lvFAirNtKc62JZj3aZx5G+PM+yTOvI39JHlOhvP6QbJ6Titz12+zzUeHydrlQ2T1wj2u84oAYLbgbaNU/XoGwqyxMr/sJ8mzJ2rBO2zBW5KMbS4UGp2ih++ZFgj/Njd9ojf059vp+MJsdq9boLQxd/04Lfgd1DGbIoSOQQCo0bVfafKcf0L+0rgpMsLhbbb5aBGlx8YoHS8AWK1tPBChdMwkPfizDGcNrcyr3uc6K6oU7dIiKk3+2Ez/OMm82vFq8Dvlkjw3wVmtHxJBAHS0ql8/Oxh7ritfqbuy2TJ+v9u1lxQ6TjoJATgyQrFSKk/PddIKlaxoiPSrlNULaqzMLylCuopISZCQoSFCh2+yjHvTnNUdp4X+L0zoyL2us7zJc94uodLxo1X9xlrLeKDOMZ+IUmnCUFm9aICknDlaDdxwrB76+WBZ/Up2dsDRysp02zmdZW3izk7OR/GZnO/rIo8R+5lMHggjw/kuBeHi4wPhB5tc55/Lki0zAphUnhIqWl5MpSm1lnF/g2Mv/lK46O2BsnL2RjP901Xp+CUZznYWU2mqViCvpLeyzTb/nBsA7BEorhDJT63Mfbk5YV3kHB00mTcY6R9GCR2b4Wxnm+dtmBeKvSojHFuVjl9c55hPHqeFfjVFD927y7FeXJFqWzBC0a+eqocfEABsg5m+85m2psiKVNtpu53CU72nst5Ifa8bgbnOZYOZviNbIeUrjy28BIWzNpO4dqCknAkAotYy7j8lFFs+TNG+Xmebf3091ToXAcLzQrFXB8vqV1am2s4yOWs8JVS0vFyS5wEANLr2qyvTbecsTbQct9U2HiqkHLsjNVbm7mzGrsc6JTu86AmR8nPXApgMSjO2PV/hk4ZJ/36SfLJP+viTp8GxFo3TArfJGMc2mOk7x6qBbw9RtIX1jvV0o2u/2sa89UNl7dIRqn7VFtv40z7PeXOiFvxhf0mZu89zVnIA2xR8327Xfnm7bT7GBVhhQkf2RM94QmTeSLWe2p1oA+nOBZs9d+0IRbtKQjjsp41GCR1LEQoanO/0l5ROyKByKs/OAcX3wBcPlNSzhirqJeuM5A0SQpEZgcjDrhDxvZ6zYpdrv+gIkZiohe7kAM46I3lDiSRPH68FbtcQLtvvue/4S3qf57y5xTb+aAtxIIhJlYK75lHezSSvbGPeBujLatN+VD5pfrjorXx6Z7Nl/H69mbodAeCTgtHFb6Xj53dCGVw5Rg3cst5I3Z7mbMe0QPj3NuctazPJq3w2frIe+rWCcOzdTOLKGKETx2vB78kIRRsca3EWUQVZ/tlXRyn6DbltAbLTR15JtnSb0CbQ/ThrQ4TQMVFCx+fm8pdJ8olDZHUhRSgoIRzc5eavrQEAaGXe+r2uvXxqIHyfTsjAdzOJKxSMi4/Rg3cRQGoLcz/Y6zrLB8nqeUVUmlTvWM/udKznLcH3D5G1hZWyegFq97s+zU5B22abj7R67ocYIRrEZDBGh1LFXku2znKEiMO/oi6ZAFIWxspacvPicpfasmRLt3ySKXro3mIqTXs/k7ohzVn9MVrwLk8Io4N3FWPVwK3vG8mbss8ZJCvnDJG1izgIr8G2Fu127X/kXvfL0bJG3w1Yb6S+94mV+UXPnrNn5jFrZV51laJd1lnJS42Vubs712t0ndcSzPt0oha8Q8W430dm+g5HiFaMQEIIkXJJnpNreSYZ27zTsZ7HgKRBsnpOhaws4CAsv8RvZiDyaJkkn+gvm9WZxBWfSVn/8YHwg53Rfy/GDwxPcba9R4F2Vb9eQiiyzTIftgQ/MFkP3T1QUs5+KdHcaVx7sKwurJCU+fs9ZxUAoJmByGP+rvlc2/5+uelr3REMvUz7zF7TR9CDSv5s6678kTrb+otO2gNaY9XArQzA7Oq8BsdatCaTuIoiFPQBAQBYmWo7szeA9BoUAIDXU63zChlSY1T9FtTDpemnqLd6bvU4NfAdV4hUjZn+VXdza4fI6sXZ7kmjay/v7bPho0iF2rci1XpaoX5LI9XesetBTIaOUQM3vZpsmckBPIK6rj+aG4q97Ec0dzrW8x+b6R8fjSuAj+bkfa6zYl0meX2+Y9mhkp7ICcHIX6qN1G1x5n3SHSJpih66d4CknOGHZd9Kx798tP4ROdoLtDD3fYpQIDf2TBEKmJw3tjK3urvXmqyH7vEEpDda7bxuMZEmpzjb4eVkhWf7YT7JnuFs5yvJlqlH4xv1yUzxpdpI3ZbP0jxGC97V3WsMU7Svl1H5xDWZxDU+Cd6ZPTRc0a7yc1cswQ8sS7ZM74vK1j4DBQBgTSZxVXaI08+hrVK0LosryyV5zrFa6P9WpeMX+vwNAkTU9tJ9lA+QGYHIwz4gryRapvrxos8VKADt1aW5wBynhTq1JiOEjj05GHtpVTp+oZ+d6NcdhTCpEiB4IUBswVuWJVqm9WU/pj4HxQcmu1JDw7hinBq4Ld9YHZMBp4eL33svk7g2Nx0iQuhoCeFQNks2Vg38rw9IhrOdSxMtx2UD2VdC4F8ge1x7KQag/ST5pPawhHIqE8I64Lmrs3sjnBcprfvITH9/q20+fKTdoV0YJKSqzrGe6FDCd/s6Ks68ja8mW2eaonNq9HMFCgDAPs9ZaXK+d6CsnNUBzCkaxv33tCf0oPOjpQ21lnH/J1bm55A3gzJwU51jPZFg3qaTgtFFIxT96g4m7rXlydaTPTgy8wD+UzoClkvy3NnB6GK/20aDYy0WAO4ux1qSj4zyvfEJWuAH9Y717FQ9fL8f2thiGw++l0leB/8NvSM1jCtOCkYXZdsySxLNYxPM2wQFOlXMCcWWRAkd72dPvZdJXrfFNh78LO6XfBZf4gmR2m6bj0oIBUupPNP3ijWM+yeYV5NNAIUIGTFVD98/QFJOowhpKca2rky3nbXLtf8O8F/aenWApJx+fCD8x6z0TrHbtV/OMLYzRMgwnyAHaK9G/9BIfrsvrNTPNSi+CzBVD9/v5+LnYe/WrTOS1/dVdcbncvlAnrDJbtde0uy5a2SMowFMKjFCUpqzuhorc8+7mcQV3Sye+u8VFeHSACaV8IV8IV/IF/KFfCFfyBeSx6LFANIgWT2Xg3AMzncLcXjDBoSA6JgMIgDabtdeksuHBjCpHKZoV/SX5C8hQJgLYac4q6uzzb82ec5bEkLh6YHIQ+9nkjdagh/QMRkQI3RSh5EmOr6DMiHszrKsB0rKmYAAG5zvBgEcI5ADmFS2eG51bnfUUirNHKHoV4cJHSVAeFyAt99zVu1wrKeSzNsyTNG+VkKlabmeNz300IhUyuoF/ah8op9nD0dmHuxs9dzqRtd5FeAQKKNU/fppevh3AAC7HXvJfs9erWFc3l9S5g9XtCuTzNssAHiE0DHrMu1duzSM+58UjC7K1928M494oKycXSmrF/jeMwBAmrO6NZnEVdmgnBiMPj1EVi8SAN5W23gkxdj2KKHjx6qB/5moBe9s8py3+1H5pHyRTpTnA3pKqOi13PTMPa69bGWq7czcMpBBsnruycHo3wEAliVbZjR77lo4rMJCvWRWMPoUQHtDqezGERrG5aeHiz/QMRmQex/Lk62zC/WRowjpc4Kxl8slec4GM33Xx2b6R9nHZwejiytl9YIE82qXJJqPqO44IRD5S5WiXQ4AUOeYT+Z2LsT5Em/rHPMJyJNVmAsIQUidFYg86aeS5gICALDDsf7mf2lHs06UHWV8OdFyTL6GuvPCseWFgmGeEIZfRLHNNh/JLfyslNULAAA2mum83cVWZxJX7HHtZR11kUf4f7g7DeE6HuiIlqyVknK+H5vJrjXMlTrHfLKNeRs62pDx3MqsJGNb87FvXwoVv9WdPrhweIDsloPgARTM8387Hf9Kh99V1l02Hx+Zln5kcUNJVuJxhaQsKKSLAAA2mOm7OrqDhY8sQEBF+XobhAgZMScUW5I/TR7kfCogu7Z6lKJf31liYIJ5m8o6yPU+C3FkB78lhEJnhEs+HCi1E9W5ssexX/nEzPw8X4OZEKHDNtvG71el4xfne9HJsVroZ9DtmA2iWcUNp8wJxf6Rr008AMA6I3l9rj46alByiws0jMvnhGJLZgejLxTTw9uGcBDOejN1e75sZwRAVYz71TvWM/nStcZrgduHyOpF0L3cvN25W/g50dLNx+qhn6uovTAUDiUIrPTrkfoMlB2OmZeNr5TV804PF78/OxhdXOilJblNI/wbXplqOzu3dYm/xXan4GmrbfwpXyfR8Wrgu+dGS7dN0oI/7apUFx9tu57O6nQqZfWC08LFa2cFI092dSPZzeteS7XMzsfLnhqOrfA3Ab+raJ5d8tFG136tUHnMBC34/XOjJVvHZCnkPg+bbrWNh9Zmkp32ZRsqa5eeHSmp6W4fJZPzxjeSradCniLKU0NFKwEAjE5aD61ItS3ILv/Pd50peuje2cHoC/+yWPJW23j4H4nm8Xtc+5VOXkPTb0G4eFV3iyCbPOetfD1ri6k0eZwauK1jtxKFyPd30onLVqXjF+dbitnLPF+rEtyX78B4M9V2xpuptjOa3PxFUhrGFSNV/bqeJAduyaMjjtNDvzwhGHlCALDOmurVO9YzLyYOjPzASP1PoaZWY9TAzbmvwjkqUKpk7bLc7W6Pa7+yPNU6581U25nZr8A66BZIytnQs0zMa/MVQJZReRYCoFwcqn32ndJcdbXJytz3Urx5RLWRui1fYs/AjvSwPgHlhGDkiVFqfgNpj2svfSXZMi2roPLgbOnp97yRaju1UOESylo+QUyGzAxEHs/nSzEQdo2VufulRPOoXCcwQA6PJBwVKI7gbYNk9dzOxqwzkjdm1xjnNgWG7nUot5anWk+GbqSc+gZfZ2PeSScuy654s/nhbYtw4R2y6wZUKca2BzEZ2lXMJruDxV7XeR3yvyjE66I7WO0/023ndqdJ1jgtf5IQHCyacNf7vRoA2gutugQl36+Zby36vWxnBSOdNvCNUXrwpWe55XfZfE5XM2GXY7/0kZm+oyvSLIjJ0NGq/v+gcK5uld/gvNG1l+cWdOFCBdGQJzCer4DBb1U0JxT7R75sxpGK/i3fEl2Vjl+cSxPomAxEALg/led1p1PORjP90wbHWgQFI7Lgtya6vxAwMwKRR1B7L97EO+nEJQVJJgJImRYI/6GMSrMKvVix/RVZ7odrM8lrPSHSF8X6JTCA3Mq8ar99/G7HXtLK3A0YEO0vyacWU2mKLXjrB0bq5jr7EE9TQqXpx2jBuyok5UvZIDe69vIPjNTNSeZt6Qyc86Kl24OYVL2SbJnqB+KjhE44K1Ly8QHPXaNiXBbCZJgjeHynYy82OGtUMS6tkrWvUoSCzZ679p1M/Kv57Bia03K5NsW97SnGtokcMxsDyEFCqrIbxux0rBd2OOZTe13njRihx1Qp2mX9qDx7CFFHCQCe4axhbSZ5Tb1jPpvbIdkTItPsue/tcuyXrI7cNQ3jAQrCxVx03dlrebL15JmByOPZYwUA2+GYT3UoUr826ML2H0zCHMDZ6Vov1tvW050Zmv8fHQbvhAzdGmwAAAAASUVORK5CYII=";
+    const OFFICIAL_ISNS_CREST_WHITE = "data:image/png;base64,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";
+
+    // Preloaded IB DP (2025/2026 Syllabus) + MYP + Quick School Presets
+    const BUILTIN_PRESETS = [
+      // IB DP Sciences (First Assessment 2025 — Combined Paper 1A+1B & Paper 2)
+      { group: "IB DP Sciences (2025+)", name: "DP Chemistry HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "IB DP Sciences (2025+)", name: "DP Chemistry SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Sciences (2025+)", name: "DP Chemistry HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "IB DP Sciences (2025+)", name: "DP Chemistry SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Sciences (2025+)", name: "DP ESS SL — Paper 1", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "IB DP Sciences (2025+)", name: "DP ESS SL — Paper 2", prog: "IB DP", reading: 5, duration: 120 },
+
+      // IB DP Mathematics
+      { group: "IB DP Mathematics", name: "DP Math AA / AI HL — Paper 1", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "IB DP Mathematics", name: "DP Math AA / AI HL — Paper 2", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "IB DP Mathematics", name: "DP Math AA / AI HL — Paper 3", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "IB DP Mathematics", name: "DP Math AA / AI SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Mathematics", name: "DP Math AA / AI SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+
+      // IB DP Languages
+      { group: "IB DP Languages", name: "DP Lang & Lit HL — Paper 1", prog: "IB DP", reading: 5, duration: 135 },
+      { group: "IB DP Languages", name: "DP Lang & Lit SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "IB DP Languages", name: "DP Lang & Lit HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "IB DP Languages", name: "DP Language B HL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Languages", name: "DP Language B SL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "IB DP Languages", name: "DP Language B — Paper 2 (Listening — No Reading)", prog: "IB DP", reading: 0, duration: 60 },
+      { group: "IB DP Languages", name: "DP Language B — Paper 2 (Reading)", prog: "IB DP", reading: 5, duration: 60 },
+
+      // IB DP Individuals & Societies
+      { group: "IB DP Individuals & Societies", name: "DP Economics HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "IB DP Individuals & Societies", name: "DP Economics HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "IB DP Individuals & Societies", name: "DP Economics HL — Paper 3", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "IB DP Individuals & Societies", name: "DP Business Management HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Individuals & Societies", name: "DP Business Management HL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "IB DP Individuals & Societies", name: "DP Business Management SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Individuals & Societies", name: "DP History / Psychology HL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "IB DP Individuals & Societies", name: "DP History HL — Paper 3", prog: "IB DP", reading: 5, duration: 150 },
+
+      // MYP & School Exams
+      { group: "MYP & School Exams", name: "MYP eAssessment / Mock — 2 Hours (No Reading)", prog: "MYP", reading: 0, duration: 120 },
+      { group: "MYP & School Exams", name: "MYP Summative Assessment — 90 min (5m Reading)", prog: "MYP", reading: 5, duration: 90 },
+      { group: "MYP & School Exams", name: "MYP Summative Assessment — 60 min (No Reading)", prog: "MYP", reading: 0, duration: 60 },
+      { group: "MYP & School Exams", name: "MYP Unit Test — 45 min (No Reading)", prog: "MYP", reading: 0, duration: 45 },
+      { group: "MYP & School Exams", name: "School Quiz — 30 min (No Reading)", prog: "School", reading: 0, duration: 30 },
+
+      // Quick Generic Durations
+      { group: "Quick Durations", name: "Custom Exam — 45 min (No Reading)", prog: "School", reading: 0, duration: 45 },
+      { group: "Quick Durations", name: "Custom Exam — 60 min (5m Reading)", prog: "School", reading: 5, duration: 60 },
+      { group: "Quick Durations", name: "Custom Exam — 90 min (5m Reading)", prog: "School", reading: 5, duration: 90 },
+      { group: "Quick Durations", name: "Custom Exam — 120 min (5m Reading)", prog: "School", reading: 5, duration: 120 },
+      { group: "Quick Durations", name: "Custom Exam — 150 min (5m Reading)", prog: "School", reading: 5, duration: 150 }
+    ];
+
+    const INSTRUCTION_TEMPLATES = {
+      "ib-reading": [
+        "All mobile phones, smartwatches, and unauthorized electronic devices must be switched OFF and placed in your bag at the front/back of the hall.",
+        "Check that you have the correct examination paper, level (HL/SL), and language before reading time begins.",
+        "During the 5-minute reading time, you may read the paper only — do NOT write, highlight, or use calculators.",
+        "Write your candidate session number / name clearly on the cover and every answer booklet.",
+        "Raise your hand silently if you need extra paper, have a question, or need to use the restroom.",
+        "No candidate may leave during the first 60 minutes or the final 15 minutes of the examination."
+      ],
+      "ib-noreading": [
+        "All mobile phones, smartwatches, and unauthorized electronic devices must be switched OFF and stored away.",
+        "This paper has NO separate reading time — you may begin writing as soon as the invigilator announces Start.",
+        "Check that you have the correct paper code and level (HL/SL).",
+        "Raise your hand silently if you require assistance.",
+        "Remain completely silent until all examination materials have been collected."
+      ],
+      "myp-school": [
+        "Place bags, phones, and smartwatches away from your desk. Only permitted stationery may remain on the table.",
+        "Write your full name and grade clearly on the front cover of the assessment.",
+        "Work independently and silently throughout the assessment.",
+        "Raise your hand if you need assistance or extra paper.",
+        "When time is up, put your pen down immediately and wait for papers to be collected."
+      ]
+    };
+
+    const STORAGE_KEY = "isns_exam_clock_state_v1";
+
+    function currentTimeHHMM() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function defaultState() {
+      return {
+        theme: "light",
+        showSeconds: true,
+        showRemaining: false,
+        use24Hour: true,
+        locked: false,
+        instructionsOpen: false,
+        instructionsFullscreen: false,
+        instructionsTemplate: "ib-reading",
+        instructionsLines: [...INSTRUCTION_TEMPLATES["ib-reading"]],
+        ruleChips: [
+          { id: "calc", label: "Calculator", state: "allowed", options: ["Calculator: Permitted", "Calculator: NOT Permitted"] },
+          { id: "booklet", label: "Data Booklet", state: "allowed", options: ["Data Booklet: Provided", "Data Booklet: Not Required"] },
+          { id: "devices", label: "Devices", state: "prohibited", options: ["Phones & Smartwatches: OFF", "Open-Device Assessment"] }
+        ],
+        schoolTitle: "International School of Nanshan Shenzhen",
+        centreSubtitle: "IB Examination Centre · Exam Hall Clock",
+        customLogoDataUrl: "",
+        watermarkOpacity: 6,
+        customPresets: [],
+        exams: [
+          {
+            id: "ex-1",
+            title: "DP Chemistry HL — Paper 2",
+            prog: "IB DP",
+            openTime: currentTimeHHMM(),
+            readingMins: 5,
+            durationMins: 150,
+            warn1Enabled: true,
+            warn1Mins: 30,
+            warn2Enabled: true,
+            warn2Mins: 5
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let dismissedAlertKey = "";
+    let editingInstructions = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not persist state:", e);
+      }
+    }
+
+    /* ============================================================
+       TIME MATH HELPERS
+       ============================================================ */
+    function hhmmToMins(hhmm) {
+      const [h, m] = (hhmm || "09:00").split(":").map(Number);
+      return ((isNaN(h) ? 9 : h) * 60 + (isNaN(m) ? 0 : m)) % 1440;
+    }
+
+    function minsToHHMM(totalMins) {
+      const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const h = Math.floor(m / 60);
+      const mm = m % 60;
+      return `${String(h).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+    }
+
+    function formatDisplayTime(totalMins) {
+      const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      let h = Math.floor(m / 60);
+      const mm = String(m % 60).padStart(2, "0");
+      if (state.use24Hour) {
+        return `${String(h).padStart(2, "0")}:${mm}`;
+      }
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${mm} ${ampm}`;
+    }
+
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}h ${m}m`;
+      if (h > 0) return `${h}h`;
+      return `${m} min`;
+    }
+
+    function computeExamSchedule(exam) {
+      const openM = hhmmToMins(exam.openTime);
+      const reading = Math.max(0, Number(exam.readingMins) || 0);
+      const duration = Math.max(1, Number(exam.durationMins) || 60);
+      const startM = openM + reading;
+      const endM = startM + duration;
+
+      const warn1M = (exam.warn1Enabled && duration > (Number(exam.warn1Mins) || 30))
+        ? endM - (Number(exam.warn1Mins) || 30)
+        : null;
+      const warn2M = (exam.warn2Enabled && duration > (Number(exam.warn2Mins) || 5))
+        ? endM - (Number(exam.warn2Mins) || 5)
+        : null;
+
+      return { openM, reading, duration, startM, endM, warn1M, warn2M };
+    }
+
+    function getExamPhase(exam, nowSecOfDay) {
+      const s = computeExamSchedule(exam);
+      const openS = s.openM * 60;
+      const startS = s.startM * 60;
+      const endS = s.endM * 60;
+      const warn1S = s.warn1M !== null ? s.warn1M * 60 : null;
+      const warn2S = s.warn2M !== null ? s.warn2M * 60 : null;
+
+      let phase = "upcoming";
+      let label = "Upcoming";
+      let progressPct = 0;
+      let remainingSec = endS - nowSecOfDay;
+
+      if (nowSecOfDay < openS) {
+        phase = "upcoming";
+        label = "Upcoming";
+        progressPct = 0;
+      } else if (s.reading > 0 && nowSecOfDay < startS) {
+        phase = "reading";
+        label = "Reading Time — Do Not Write";
+        progressPct = ((nowSecOfDay - openS) / (s.reading * 60)) * 100;
+        remainingSec = startS - nowSecOfDay;
+      } else if (nowSecOfDay < endS) {
+        progressPct = ((nowSecOfDay - startS) / (s.duration * 60)) * 100;
+        if (warn2S !== null && nowSecOfDay >= warn2S) {
+          phase = "warn5";
+          label = `${exam.warn2Mins} Min Warning`;
+        } else if (warn1S !== null && nowSecOfDay >= warn1S) {
+          phase = "warn30";
+          label = `${exam.warn1Mins} Min Warning`;
+        } else {
+          phase = "active";
+          label = "Exam in Progress";
+        }
+      } else {
+        phase = "ended";
+        label = "Time's Up — Pens Down";
+        progressPct = 100;
+        remainingSec = 0;
+      }
+
+      return { ...s, phase, label, progressPct: Math.min(100, Math.max(0, progressPct)), remainingSec };
+    }
+
+    function formatRemaining(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const remS = s % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m left`;
+      if (m > 0) return `${m}m ${String(remS).padStart(2, "0")}s left`;
+      return `${remS}s left`;
+    }
+
+    /* ============================================================
+       RENDERING: BRANDING, CLOCK, EXAMS, INSTRUCTIONS
+       ============================================================ */
+    function renderBranding() {
+      document.getElementById("centreSubtitleDisplay").textContent = state.centreSubtitle;
+      document.documentElement.style.setProperty("--watermark-opacity", (state.watermarkOpacity / 100).toFixed(3));
+
+      const headerLogo = document.getElementById("headerLogo");
+      const watermark = document.getElementById("watermarkContainer");
+
+      if (state.customLogoDataUrl) {
+        headerLogo.innerHTML = `<img src="${state.customLogoDataUrl}" alt="ISNS Logo" />`;
+        watermark.innerHTML = `<img src="${state.customLogoDataUrl}" alt="" />`;
+      } else {
+        headerLogo.innerHTML = `<img src="${OFFICIAL_ISNS_LOGO_WHITE}" alt="International School of Nanshan Shenzhen" />`;
+        const wmSrc = state.theme === "dark" ? OFFICIAL_ISNS_CREST_WHITE : OFFICIAL_ISNS_CREST_MAROON;
+        watermark.innerHTML = `<img src="${wmSrc}" alt="" />`;
+      }
+    }
+
+    function applyThemeAndToggles() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btnTheme").innerHTML =
+        (state.theme === "dark" ? "Light Mode" : "Dark Mode") + ' <span class="kbd-hint">T</span>';
+
+      const shell = document.getElementById("appShell");
+      shell.classList.toggle("hide-seconds", !state.showSeconds);
+      shell.classList.toggle("locked", state.locked);
+      shell.classList.toggle("multi-mode", state.exams.length > 1);
+
+      document.getElementById("btnLock").innerHTML =
+        (state.locked ? "Unlock" : "Lock") + ' <span class="kbd-hint">L</span>';
+      document.getElementById("btnLock").classList.toggle("btn-accent", state.locked);
+      document.getElementById("btnSeconds").classList.toggle("btn-active", state.showSeconds);
+
+      const panel = document.getElementById("instructionsPanel");
+      panel.classList.toggle("hidden", !state.instructionsOpen);
+      panel.classList.toggle("fullscreen-slide", state.instructionsOpen && state.instructionsFullscreen);
+      document.getElementById("btnInstructions").classList.toggle("btn-active", state.instructionsOpen);
+      document.getElementById("btnToggleSlideMode").textContent = state.instructionsFullscreen ? "Dock Side" : "Expand";
+    }
+
+    function renderInstructions() {
+      document.getElementById("instructionsTemplateSelect").value = state.instructionsTemplate;
+      const chipsWrap = document.getElementById("ruleChips");
+      chipsWrap.innerHTML = state.ruleChips.map((chip, idx) => {
+        const text = chip.state === "allowed" ? chip.options[0] : chip.options[1];
+        return `<button class="rule-chip ${chip.state}" data-chip-idx="${idx}" title="Click to toggle">${escapeHtml(text)}</button>`;
+      }).join("");
+
+      const listEl = document.getElementById("instructionsList");
+      const editWrap = document.getElementById("instructionsEditWrap");
+      if (editingInstructions) {
+        listEl.style.display = "none";
+        editWrap.style.display = "flex";
+        document.getElementById("instructionsTextarea").value = state.instructionsLines.join("\n");
+      } else {
+        listEl.style.display = "flex";
+        editWrap.style.display = "none";
+        listEl.innerHTML = state.instructionsLines
+          .filter(line => line.trim())
+          .map(line => `<li>${escapeHtml(line)}</li>`)
+          .join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function progBadgeClass(prog) {
+      const p = (prog || "").toLowerCase();
+      if (p.includes("myp")) return "myp";
+      if (p.includes("school")) return "school";
+      return "";
+    }
+
+    function renderExamsDisplay(now) {
+      const container = document.getElementById("examsDisplay");
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      document.getElementById("appShell").classList.toggle("multi-mode", state.exams.length > 1);
+
+      if (state.exams.length === 0) {
+        container.innerHTML = `
+          <div class="single-exam-card" style="text-align:center;">
+            <p class="helper-text" style="margin-bottom:12px;">No exams scheduled yet.</p>
+            <button class="btn btn-primary" onclick="openSetupDrawer()">+ Add an Exam</button>
+          </div>`;
+        updateAlertBanner(null);
+        return;
+      }
+
+      // Check for active invigilator alert across exams
+      let activeAlert = null;
+      const computed = state.exams.map(ex => {
+        const info = getExamPhase(ex, nowSec);
+        // Trigger visual alert within 90 seconds of key milestones
+        const sinceOpen = nowSec - info.openM * 60;
+        const sinceStart = nowSec - info.startM * 60;
+        const sinceEnd = nowSec - info.endM * 60;
+        const sinceW1 = info.warn1M !== null ? nowSec - info.warn1M * 60 : -999;
+        const sinceW2 = info.warn2M !== null ? nowSec - info.warn2M * 60 : -999;
+
+        if (sinceEnd >= 0 && sinceEnd < 180) {
+          activeAlert = { key: `${ex.id}-end-${info.endM}`, type: "ended", text: `TIME'S UP — PENS DOWN: ${ex.title}` };
+        } else if (sinceW2 >= 0 && sinceW2 < 120) {
+          activeAlert = { key: `${ex.id}-w2-${info.warn2M}`, type: "urgent", text: `ANNOUNCE ${ex.warn2Mins} MINUTES REMAINING — ${ex.title}` };
+        } else if (sinceW1 >= 0 && sinceW1 < 120) {
+          activeAlert = { key: `${ex.id}-w1-${info.warn1M}`, type: "warn", text: `ANNOUNCE ${ex.warn1Mins} MINUTES REMAINING — ${ex.title}` };
+        } else if (info.reading > 0 && sinceStart >= 0 && sinceStart < 60) {
+          activeAlert = { key: `${ex.id}-start-${info.startM}`, type: "warn", text: `READING TIME OVER — BEGIN WRITING: ${ex.title}` };
+        } else if (info.reading > 0 && sinceOpen >= 0 && sinceOpen < 60) {
+          activeAlert = { key: `${ex.id}-read-${info.openM}`, type: "warn", text: `READING TIME STARTED (${info.reading} min) — ${ex.title}` };
+        }
+        return { ex, info };
+      });
+
+      updateAlertBanner(activeAlert);
+
+      // SINGLE EXAM LAYOUT
+      if (computed.length === 1) {
+        const { ex, info } = computed[0];
+        const tiles = [];
+
+        if (info.reading > 0) {
+          const isCurrent = info.phase === "reading";
+          const isPassed = nowSec >= info.startM * 60;
+          tiles.push(`
+            <div class="milestone-tile is-reading ${isCurrent ? "is-current" : ""} ${isPassed ? "is-passed" : ""}">
+              <div class="milestone-label">Reading Time</div>
+              <div class="milestone-time range-time">${formatDisplayTime(info.openM)}–${formatDisplayTime(info.startM)}</div>
+              <div class="milestone-sub">${info.reading} min · No writing</div>
+            </div>`);
+        }
+
+        tiles.push(`
+          <div class="milestone-tile ${info.phase === "active" ? "is-current" : ""} ${nowSec >= info.endM * 60 ? "is-passed" : ""}">
+            <div class="milestone-label">Start Time</div>
+            <div class="milestone-time">${formatDisplayTime(info.startM)}</div>
+            <div class="milestone-sub">Writing duration: ${formatDuration(info.duration)}</div>
+          </div>`);
+
+        if (info.warn1M !== null) {
+          const isCurrent = info.phase === "warn30";
+          const isPassed = info.warn2M !== null ? nowSec >= info.warn2M * 60 : nowSec >= info.endM * 60;
+          tiles.push(`
+            <div class="milestone-tile is-warn30 ${isCurrent ? "is-current" : ""} ${isPassed ? "is-passed" : ""}">
+              <div class="milestone-label">${ex.warn1Mins} Min Warning</div>
+              <div class="milestone-time">${formatDisplayTime(info.warn1M)}</div>
+              <div class="milestone-sub">Announce ${ex.warn1Mins} min left</div>
+            </div>`);
+        }
+
+        if (info.warn2M !== null) {
+          const isCurrent = info.phase === "warn5";
+          const isPassed = nowSec >= info.endM * 60;
+          tiles.push(`
+            <div class="milestone-tile is-warn5 ${isCurrent ? "is-current" : ""} ${isPassed ? "is-passed" : ""}">
+              <div class="milestone-label">${ex.warn2Mins} Min Warning</div>
+              <div class="milestone-time">${formatDisplayTime(info.warn2M)}</div>
+              <div class="milestone-sub">Announce ${ex.warn2Mins} min left</div>
+            </div>`);
+        }
+
+        tiles.push(`
+          <div class="milestone-tile is-end ${info.phase === "ended" ? "is-current" : ""}">
+            <div class="milestone-label">End Time</div>
+            <div class="milestone-time">${formatDisplayTime(info.endM)}</div>
+            <div class="milestone-sub">Pens down</div>
+          </div>`);
+
+        const remText = state.showRemaining
+          ? (info.phase === "upcoming" ? "Starts at " + formatDisplayTime(info.openM)
+            : info.phase === "ended" ? "Completed"
+            : formatRemaining(info.remainingSec))
+          : `${Math.round(info.progressPct)}%`;
+
+        container.innerHTML = `
+          <div class="single-exam-card">
+            <div class="single-exam-header">
+              <div class="exam-title-group">
+                <span class="prog-badge ${progBadgeClass(ex.prog)}">${escapeHtml(ex.prog || "Exam")}</span>
+                <h1 class="single-exam-title">${escapeHtml(ex.title)}</h1>
+                <span class="exam-duration-tag">(${info.reading > 0 ? info.reading + "m reading + " : ""}${formatDuration(info.duration)})</span>
+              </div>
+              <span class="status-pill status-${info.phase}">${escapeHtml(info.label)}</span>
+            </div>
+            <div class="milestones-grid">${tiles.join("")}</div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill ${info.phase}" style="width:${info.progressPct.toFixed(1)}%"></div>
+              </div>
+              <div class="progress-text">${escapeHtml(remText)}</div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // MULTI-EXAM BOARD LAYOUT
+      const anyReading = computed.some(c => c.info.reading > 0);
+      const anyWarn1 = computed.some(c => c.info.warn1M !== null);
+      const anyWarn2 = computed.some(c => c.info.warn2M !== null);
+
+      const rowsHtml = computed.map(({ ex, info }) => `
+        <tr class="row-${info.phase}">
+          <td>
+            <div class="multi-exam-name">
+              <span class="prog-badge ${progBadgeClass(ex.prog)}">${escapeHtml(ex.prog || "Exam")}</span>
+              <span>${escapeHtml(ex.title)}</span>
+            </div>
+            <div class="multi-exam-sub">
+              ${info.reading > 0 ? `${info.reading}m reading + ` : "No reading · "}${formatDuration(info.duration)}
+              ${state.showRemaining && info.phase !== "upcoming" && info.phase !== "ended" ? ` · ${formatRemaining(info.remainingSec)}` : ""}
+            </div>
+          </td>
+          <td class="num">
+            <span class="status-pill status-${info.phase}" style="font-size:0.78rem; padding:4px 10px;">${escapeHtml(info.label)}</span>
+          </td>
+          ${anyReading ? `<td class="num"><span class="multi-time ${info.reading === 0 ? "muted" : ""}">${info.reading > 0 ? `${formatDisplayTime(info.openM)}–${formatDisplayTime(info.startM)}` : "—"}</span></td>` : ""}
+          <td class="num"><span class="multi-time">${formatDisplayTime(info.startM)}</span></td>
+          ${anyWarn1 ? `<td class="num"><span class="multi-time ${info.warn1M === null ? "muted" : ""}">${info.warn1M !== null ? formatDisplayTime(info.warn1M) : "—"}</span></td>` : ""}
+          ${anyWarn2 ? `<td class="num"><span class="multi-time ${info.warn2M === null ? "muted" : ""}">${info.warn2M !== null ? formatDisplayTime(info.warn2M) : "—"}</span></td>` : ""}
+          <td class="num"><span class="multi-time end-time">${formatDisplayTime(info.endM)}</span></td>
+        </tr>`).join("");
+
+      container.innerHTML = `
+        <div class="multi-board">
+          <table class="multi-table">
+            <thead>
+              <tr>
+                <th>Examination Paper</th>
+                <th class="num">Status</th>
+                ${anyReading ? '<th class="num">Reading Time</th>' : ""}
+                <th class="num">Start</th>
+                ${anyWarn1 ? '<th class="num">30m Warning</th>' : ""}
+                ${anyWarn2 ? '<th class="num">5m Warning</th>' : ""}
+                <th class="num">End Time</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function updateAlertBanner(alertObj) {
+      const banner = document.getElementById("alertBanner");
+      const textEl = document.getElementById("alertText");
+      if (!alertObj || alertObj.key === dismissedAlertKey) {
+        banner.classList.remove("visible", "urgent", "ended");
+        return;
+      }
+      textEl.textContent = alertObj.text;
+      banner.classList.add("visible");
+      banner.classList.toggle("urgent", alertObj.type === "urgent");
+      banner.classList.toggle("ended", alertObj.type === "ended");
+      banner.dataset.alertKey = alertObj.key;
+    }
+
+    function tickClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("clockDate").textContent = dateStr;
+
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      let hmText = `${String(h).padStart(2, "0")}:${m}`;
+      if (!state.use24Hour) {
+        const ampm = h >= 12 ? " PM" : " AM";
+        h = h % 12 || 12;
+        hmText = `${h}:${m}`;
+        document.getElementById("clockSec").textContent = `:${s}${ampm}`;
+      } else {
+        document.getElementById("clockSec").textContent = `:${s}`;
+      }
+      document.getElementById("clockHM").textContent = hmText;
+
+      renderExamsDisplay(now);
+    }
+
+    /* ============================================================
+       SETUP DRAWER & PRESET EDITORS
+       ============================================================ */
+    function buildPresetOptionsHtml() {
+      const groups = {};
+      if (state.customPresets.length > 0) {
+        groups["Saved School Presets"] = state.customPresets;
+      }
+      BUILTIN_PRESETS.forEach(p => {
+        if (!groups[p.group]) groups[p.group] = [];
+        groups[p.group].push(p);
+      });
+
+      let html = `<option value="">— Load an IB DP / MYP / Custom Preset —</option>`;
+      for (const [groupName, items] of Object.entries(groups)) {
+        html += `<optgroup label="${escapeHtml(groupName)}">`;
+        items.forEach((p, idx) => {
+          const val = JSON.stringify({ name: p.name, prog: p.prog, reading: p.reading, duration: p.duration });
+          const readTag = p.reading > 0 ? `${p.reading}m read + ` : "No read · ";
+          html += `<option value='${escapeHtml(val)}'>${escapeHtml(p.name)} (${readTag}${formatDuration(p.duration)})</option>`;
+        });
+        html += `</optgroup>`;
+      }
+      return html;
+    }
+
+    function renderExamEditors() {
+      const list = document.getElementById("examEditorsList");
+      const presetOptions = buildPresetOptionsHtml();
+
+      list.innerHTML = state.exams.map((ex, idx) => {
+        const durH = Math.floor(ex.durationMins / 60);
+        const durM = ex.durationMins % 60;
+        const sched = computeExamSchedule(ex);
+        return `
+          <div class="exam-editor-card" data-idx="${idx}">
+            <div class="field">
+              <label>Quick-Load Preset</label>
+              <select class="ed-preset">${presetOptions}</select>
+            </div>
+
+            <div class="editor-row">
+              <div class="field" style="grid-column: span 2;">
+                <label>Paper / Exam Title</label>
+                <input type="text" class="ed-title" value="${escapeHtml(ex.title)}" />
+              </div>
+              <div class="field">
+                <label>Programme</label>
+                <select class="ed-prog">
+                  <option value="IB DP" ${ex.prog === "IB DP" ? "selected" : ""}>IB DP</option>
+                  <option value="MYP" ${ex.prog === "MYP" ? "selected" : ""}>MYP</option>
+                  <option value="School" ${ex.prog === "School" ? "selected" : ""}>School Exam</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="editor-row">
+              <div class="field">
+                <label>${ex.readingMins > 0 ? "Reading Starts" : "Exam Starts"}</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="time" class="ed-open" value="${ex.openTime}" style="flex:1;" />
+                  <button class="btn btn-sm ed-now" type="button" title="Set to current minute">Now</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Reading Time (mins)</label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <div class="pill-group">
+                    <button type="button" class="pill-btn ed-read-pill ${ex.readingMins === 0 ? "active" : ""}" data-mins="0">0m</button>
+                    <button type="button" class="pill-btn ed-read-pill ${ex.readingMins === 5 ? "active" : ""}" data-mins="5">5m</button>
+                    <button type="button" class="pill-btn ed-read-pill ${ex.readingMins === 10 ? "active" : ""}" data-mins="10">10m</button>
+                  </div>
+                  <input type="number" class="ed-reading" min="0" max="60" value="${ex.readingMins}" style="width:62px;" />
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-row">
+              <div class="field">
+                <label>Writing Hours</label>
+                <input type="number" class="ed-dur-h" min="0" max="8" value="${durH}" />
+              </div>
+              <div class="field">
+                <label>Writing Minutes</label>
+                <input type="number" class="ed-dur-m" min="0" max="59" value="${durM}" />
+              </div>
+              <div class="field">
+                <label>Warning 1 (mins left)</label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <input type="checkbox" class="ed-w1-on" ${ex.warn1Enabled ? "checked" : ""} />
+                  <input type="number" class="ed-w1" min="1" max="120" value="${ex.warn1Mins}" style="width:70px;" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Warning 2 (mins left)</label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <input type="checkbox" class="ed-w2-on" ${ex.warn2Enabled ? "checked" : ""} />
+                  <input type="number" class="ed-w2" min="1" max="60" value="${ex.warn2Mins}" style="width:70px;" />
+                </div>
+              </div>
+            </div>
+
+            <div class="helper-text" style="font-weight:600;">
+              Preview: ${sched.reading > 0 ? `Reading ${minsToHHMM(sched.openM)}–${minsToHHMM(sched.startM)} · ` : ""}Start ${minsToHHMM(sched.startM)} · End ${minsToHHMM(sched.endM)}
+            </div>
+
+            <div class="editor-actions">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm ed-extra25" title="Duplicate with +25% inclusive access extra time">+25% Extra Time</button>
+                <button type="button" class="btn btn-sm ed-extra50" title="Duplicate with +50% inclusive access extra time">+50% Extra Time</button>
+                <button type="button" class="btn btn-sm ed-save-preset">Save Preset</button>
+              </div>
+              ${state.exams.length > 1 ? `<button type="button" class="btn btn-sm btn-accent ed-remove">Remove</button>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+
+      bindExamEditorEvents();
+    }
+
+    function bindExamEditorEvents() {
+      document.querySelectorAll(".exam-editor-card").forEach(card => {
+        const idx = Number(card.dataset.idx);
+        const ex = state.exams[idx];
+
+        card.querySelector(".ed-preset").addEventListener("change", e => {
+          if (!e.target.value) return;
+          const p = JSON.parse(e.target.value);
+          ex.title = p.name;
+          ex.prog = p.prog;
+          ex.readingMins = p.reading;
+          ex.durationMins = p.duration;
+          saveState();
+          renderExamEditors();
+          tickClock();
+        });
+
+        card.querySelector(".ed-title").addEventListener("input", e => {
+          ex.title = e.target.value;
+          saveState();
+          tickClock();
+        });
+
+        card.querySelector(".ed-prog").addEventListener("change", e => {
+          ex.prog = e.target.value;
+          saveState();
+          tickClock();
+        });
+
+        card.querySelector(".ed-open").addEventListener("change", e => {
+          ex.openTime = e.target.value || "09:00";
+          saveState();
+          renderExamEditors();
+          tickClock();
+        });
+
+        card.querySelector(".ed-now").addEventListener("click", () => {
+          ex.openTime = currentTimeHHMM();
+          saveState();
+          renderExamEditors();
+          tickClock();
+        });
+
+        card.querySelectorAll(".ed-read-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ex.readingMins = Number(btn.dataset.mins);
+            saveState();
+            renderExamEditors();
+            tickClock();
+          });
+        });
+
+        card.querySelector(".ed-reading").addEventListener("change", e => {
+          ex.readingMins = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderExamEditors();
+          tickClock();
+        });
+
+        const updateDuration = () => {
+          const h = Math.max(0, Number(card.querySelector(".ed-dur-h").value) || 0);
+          const m = Math.max(0, Number(card.querySelector(".ed-dur-m").value) || 0);
+          ex.durationMins = Math.max(1, h * 60 + m);
+          saveState();
+          renderExamEditors();
+          tickClock();
+        };
+        card.querySelector(".ed-dur-h").addEventListener("change", updateDuration);
+        card.querySelector(".ed-dur-m").addEventListener("change", updateDuration);
+
+        card.querySelector(".ed-w1-on").addEventListener("change", e => {
+          ex.warn1Enabled = e.target.checked;
+          saveState();
+          tickClock();
+        });
+        card.querySelector(".ed-w1").addEventListener("change", e => {
+          ex.warn1Mins = Math.max(1, Number(e.target.value) || 30);
+          saveState();
+          tickClock();
+        });
+        card.querySelector(".ed-w2-on").addEventListener("change", e => {
+          ex.warn2Enabled = e.target.checked;
+          saveState();
+          tickClock();
+        });
+        card.querySelector(".ed-w2").addEventListener("change", e => {
+          ex.warn2Mins = Math.max(1, Number(e.target.value) || 5);
+          saveState();
+          tickClock();
+        });
+
+        card.querySelector(".ed-extra25").addEventListener("click", () => duplicateExtraTime(ex, 0.25));
+        card.querySelector(".ed-extra50").addEventListener("click", () => duplicateExtraTime(ex, 0.50));
+
+        card.querySelector(".ed-save-preset").addEventListener("click", () => {
+          state.customPresets.unshift({
+            name: ex.title,
+            prog: ex.prog,
+            reading: ex.readingMins,
+            duration: ex.durationMins
+          });
+          saveState();
+          renderCustomPresetsList();
+          renderExamEditors();
+        });
+
+        const removeBtn = card.querySelector(".ed-remove");
+        if (removeBtn) {
+          removeBtn.addEventListener("click", () => {
+            state.exams.splice(idx, 1);
+            saveState();
+            renderExamEditors();
+            tickClock();
+          });
+        }
+      });
+    }
+
+    function duplicateExtraTime(ex, pct) {
+      const label = Math.round(pct * 100);
+      const extraMins = Math.ceil(ex.durationMins * (1 + pct));
+      state.exams.push({
+        ...ex,
+        id: "ex-" + Date.now(),
+        title: `${ex.title} (+${label}% Extra Time)`,
+        durationMins: extraMins
+      });
+      saveState();
+      renderExamEditors();
+      tickClock();
+    }
+
+    function renderCustomPresetsList() {
+      const wrap = document.getElementById("customPresetsList");
+      if (state.customPresets.length === 0) {
+        wrap.innerHTML = `<p class="helper-text">No custom presets saved yet. Click "Save Preset" on any exam to store it here.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.customPresets.map((p, i) => `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
+          <span style="font-size:0.88rem; font-weight:600;">${escapeHtml(p.name)} (${p.reading > 0 ? p.reading + "m read + " : ""}${formatDuration(p.duration)})</span>
+          <button class="btn btn-sm" data-del-preset="${i}">Delete</button>
+        </div>`).join("");
+
+      wrap.querySelectorAll("[data-del-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.customPresets.splice(Number(btn.dataset.delPreset), 1);
+          saveState();
+          renderCustomPresetsList();
+          renderExamEditors();
+        });
+      });
+    }
+
+    /* ============================================================
+       CONTROLS & EVENT WIRING
+       ============================================================ */
+    function openSetupDrawer() {
+      if (state.locked) return;
+      renderExamEditors();
+      renderCustomPresetsList();
+      document.getElementById("inputSchoolTitle").value = state.schoolTitle;
+      document.getElementById("inputCentreSub").value = state.centreSubtitle;
+      document.getElementById("inputWatermarkOpacity").value = state.watermarkOpacity;
+      document.getElementById("watermarkOpacityVal").textContent = `${state.watermarkOpacity}%`;
+      document.getElementById("chkShowRemaining").checked = state.showRemaining;
+      document.getElementById("chk24Hour").checked = state.use24Hour;
+      document.getElementById("setupBackdrop").classList.add("open");
+    }
+
+    function closeSetupDrawer() {
+      document.getElementById("setupBackdrop").classList.remove("open");
+    }
+
+    function nudgeAllExams(deltaMins) {
+      if (state.locked) return;
+      state.exams.forEach(ex => {
+        ex.openTime = minsToHHMM(hhmmToMins(ex.openTime) + deltaMins);
+      });
+      saveState();
+      tickClock();
+    }
+
+    function syncAllToNow() {
+      if (state.locked || state.exams.length === 0) return;
+      const nowM = hhmmToMins(currentTimeHHMM());
+      const firstOpenM = hhmmToMins(state.exams[0].openTime);
+      const delta = nowM - firstOpenM;
+      state.exams.forEach(ex => {
+        ex.openTime = minsToHHMM(hhmmToMins(ex.openTime) + delta);
+      });
+      dismissedAlertKey = "";
+      saveState();
+      tickClock();
+    }
+
+    document.getElementById("btnSetup").addEventListener("click", openSetupDrawer);
+    document.getElementById("btnCloseSetup").addEventListener("click", closeSetupDrawer);
+    document.getElementById("setupBackdrop").addEventListener("click", e => {
+      if (e.target.id === "setupBackdrop") closeSetupDrawer();
+    });
+
+    document.querySelectorAll(".drawer-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".drawer-tabs button").forEach(b => b.classList.remove("btn-active"));
+        btn.classList.add("btn-active");
+        const tab = btn.dataset.tab;
+        ["exams", "schedule", "branding"].forEach(t => {
+          document.getElementById(`tab-${t}`).style.display = t === tab ? "flex" : "none";
+        });
+      });
+    });
+
+    document.getElementById("btnAddExam").addEventListener("click", () => {
+      const baseTime = state.exams[0]?.openTime || currentTimeHHMM();
+      state.exams.push({
+        id: "ex-" + Date.now(),
+        title: "DP Chemistry SL — Paper 2",
+        prog: "IB DP",
+        openTime: baseTime,
+        readingMins: 5,
+        durationMins: 90,
+        warn1Enabled: true,
+        warn1Mins: 30,
+        warn2Enabled: true,
+        warn2Mins: 5
+      });
+      saveState();
+      renderExamEditors();
+      tickClock();
+    });
+
+    // Global quick nudges
+    document.getElementById("btnNudgeM5").addEventListener("click", () => nudgeAllExams(-5));
+    document.getElementById("btnNudgeM1").addEventListener("click", () => nudgeAllExams(-1));
+    document.getElementById("btnSyncNow").addEventListener("click", syncAllToNow);
+    document.getElementById("btnNudgeP1").addEventListener("click", () => nudgeAllExams(1));
+    document.getElementById("btnNudgeP5").addEventListener("click", () => nudgeAllExams(5));
+
+    // Toolbar toggles
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyThemeAndToggles();
+      renderBranding();
+    });
+
+    document.getElementById("btnSeconds").addEventListener("click", () => {
+      state.showSeconds = !state.showSeconds;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnLock").addEventListener("click", () => {
+      state.locked = !state.locked;
+      if (state.locked) closeSetupDrawer();
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnFullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.getElementById("btnDismissAlert").addEventListener("click", () => {
+      dismissedAlertKey = document.getElementById("alertBanner").dataset.alertKey || "";
+      document.getElementById("alertBanner").classList.remove("visible");
+    });
+
+    // Instructions Panel Controls
+    document.getElementById("btnInstructions").addEventListener("click", () => {
+      state.instructionsOpen = !state.instructionsOpen;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnCloseInstructions").addEventListener("click", () => {
+      state.instructionsOpen = false;
+      state.instructionsFullscreen = false;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnToggleSlideMode").addEventListener("click", () => {
+      state.instructionsFullscreen = !state.instructionsFullscreen;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnEditInstructions").addEventListener("click", () => {
+      editingInstructions = !editingInstructions;
+      renderInstructions();
+    });
+
+    document.getElementById("btnSaveInstructions").addEventListener("click", () => {
+      const lines = document.getElementById("instructionsTextarea").value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+      state.instructionsLines = lines;
+      editingInstructions = false;
+      saveState();
+      renderInstructions();
+    });
+
+    document.getElementById("instructionsTemplateSelect").addEventListener("change", e => {
+      const key = e.target.value;
+      state.instructionsTemplate = key;
+      state.instructionsLines = [...(INSTRUCTION_TEMPLATES[key] || [])];
+      editingInstructions = false;
+      saveState();
+      renderInstructions();
+    });
+
+    document.getElementById("ruleChips").addEventListener("click", e => {
+      const btn = e.target.closest("[data-chip-idx]");
+      if (!btn || state.locked) return;
+      const chip = state.ruleChips[Number(btn.dataset.chipIdx)];
+      chip.state = chip.state === "allowed" ? "prohibited" : "allowed";
+      saveState();
+      renderInstructions();
+    });
+
+    // Branding & Schedule Tab Events
+    document.getElementById("inputSchoolTitle").addEventListener("input", e => {
+      state.schoolTitle = e.target.value;
+      saveState();
+      renderBranding();
+    });
+
+    document.getElementById("inputCentreSub").addEventListener("input", e => {
+      state.centreSubtitle = e.target.value;
+      saveState();
+      renderBranding();
+    });
+
+    document.getElementById("inputWatermarkOpacity").addEventListener("input", e => {
+      state.watermarkOpacity = Number(e.target.value);
+      document.getElementById("watermarkOpacityVal").textContent = `${state.watermarkOpacity}%`;
+      saveState();
+      renderBranding();
+    });
+
+    document.getElementById("inputLogoUpload").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customLogoDataUrl = reader.result;
+        saveState();
+        renderBranding();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnResetLogo").addEventListener("click", () => {
+      state.customLogoDataUrl = "";
+      saveState();
+      renderBranding();
+    });
+
+    document.getElementById("chkShowRemaining").addEventListener("change", e => {
+      state.showRemaining = e.target.checked;
+      saveState();
+      tickClock();
+    });
+
+    document.getElementById("chk24Hour").addEventListener("change", e => {
+      state.use24Hour = e.target.checked;
+      saveState();
+      tickClock();
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        schoolTitle: state.schoolTitle,
+        centreSubtitle: state.centreSubtitle,
+        exams: state.exams,
+        instructionsTemplate: state.instructionsTemplate,
+        instructionsLines: state.instructionsLines,
+        ruleChips: state.ruleChips,
+        customPresets: state.customPresets
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ISNS-Exam-Schedule-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("inputImportJson").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.exams)) state.exams = data.exams;
+          if (data.schoolTitle) state.schoolTitle = data.schoolTitle;
+          if (data.centreSubtitle) state.centreSubtitle = data.centreSubtitle;
+          if (Array.isArray(data.instructionsLines)) state.instructionsLines = data.instructionsLines;
+          if (Array.isArray(data.ruleChips)) state.ruleChips = data.ruleChips;
+          if (Array.isArray(data.customPresets)) state.customPresets = data.customPresets;
+          saveState();
+          renderBranding();
+          renderInstructions();
+          renderExamEditors();
+          renderCustomPresetsList();
+          tickClock();
+        } catch {
+          alert("Could not read that schedule file. Please check it is a valid JSON export.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Keyboard shortcuts (ignored while typing inside inputs)
+    document.addEventListener("keydown", e => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      const k = e.key.toLowerCase();
+      if (k === "e" && !state.locked) openSetupDrawer();
+      else if (k === "escape") closeSetupDrawer();
+      else if (k === "i") document.getElementById("btnInstructions").click();
+      else if (k === "t") document.getElementById("btnTheme").click();
+      else if (k === "s" && !state.locked) document.getElementById("btnSeconds").click();
+      else if (k === "f") document.getElementById("btnFullscreen").click();
+      else if (k === "l") document.getElementById("btnLock").click();
+    });
+
+    // Register Service Worker for offline PWA caching when hosted over HTTPS
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    // Boot
+    renderBranding();
+    applyThemeAndToggles();
+    renderInstructions();
+    tickClock();
+    setInterval(tickClock, 1000);
+  </script>
+</body>
+</html>
