@@ -1270,58 +1270,144 @@
     const OFFICIAL_ISNS_CREST_MAROON = "data:image/png;base64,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";
     const OFFICIAL_ISNS_CREST_WHITE = "data:image/png;base64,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";
 
-    // Preloaded IB DP (2025/2026 Syllabus) + MYP + Quick School Presets
+    // Comprehensive IB DP (Group 1–6, 2025/2026+ Syllabuses) + MYP + School Presets
     const BUILTIN_PRESETS = [
-      // IB DP Sciences (First Assessment 2025 — Combined Paper 1A+1B & Paper 2)
-      { group: "IB DP Sciences (2025+)", name: "DP Chemistry HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
-      { group: "IB DP Sciences (2025+)", name: "DP Chemistry SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Sciences (2025+)", name: "DP Chemistry HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
-      { group: "IB DP Sciences (2025+)", name: "DP Chemistry SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
-      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
-      { group: "IB DP Sciences (2025+)", name: "DP Biology / Physics SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Sciences (2025+)", name: "DP ESS SL — Paper 1", prog: "IB DP", reading: 5, duration: 60 },
-      { group: "IB DP Sciences (2025+)", name: "DP ESS SL — Paper 2", prog: "IB DP", reading: 5, duration: 120 },
+      // ==================== GROUP 1: STUDIES IN LANGUAGE & LITERATURE ====================
+      { group: "Group 1: Language & Literature", name: "DP Language A: Literature HL — Paper 1", prog: "IB DP", reading: 5, duration: 135 },
+      { group: "Group 1: Language & Literature", name: "DP Language A: Literature SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 1: Language & Literature", name: "DP Language A: Literature HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 1: Language & Literature", name: "DP Language A: Lang & Lit HL — Paper 1", prog: "IB DP", reading: 5, duration: 135 },
+      { group: "Group 1: Language & Literature", name: "DP Language A: Lang & Lit SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 1: Language & Literature", name: "DP Language A: Lang & Lit HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 1: Language & Literature", name: "DP Literature & Performance SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 1: Language & Literature", name: "DP Literature & Performance SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
 
-      // IB DP Mathematics
-      { group: "IB DP Mathematics", name: "DP Math AA / AI HL — Paper 1", prog: "IB DP", reading: 5, duration: 120 },
-      { group: "IB DP Mathematics", name: "DP Math AA / AI HL — Paper 2", prog: "IB DP", reading: 5, duration: 120 },
-      { group: "IB DP Mathematics", name: "DP Math AA / AI HL — Paper 3", prog: "IB DP", reading: 5, duration: 60 },
-      { group: "IB DP Mathematics", name: "DP Math AA / AI SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Mathematics", name: "DP Math AA / AI SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      // ==================== GROUP 2: LANGUAGE ACQUISITION ====================
+      { group: "Group 2: Language Acquisition", name: "DP Language B HL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 2: Language Acquisition", name: "DP Language B HL — Paper 2 (Reading)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 2: Language Acquisition", name: "DP Language B HL — Paper 2 (Listening · Audio Track)", prog: "IB DP", reading: 0, duration: 60 },
+      { group: "Group 2: Language Acquisition", name: "DP Language B SL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 2: Language Acquisition", name: "DP Language B SL — Paper 2 (Reading)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 2: Language Acquisition", name: "DP Language B SL — Paper 2 (Listening · Audio Track)", prog: "IB DP", reading: 0, duration: 45 },
+      { group: "Group 2: Language Acquisition", name: "DP Language ab initio SL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 2: Language Acquisition", name: "DP Language ab initio SL — Paper 2 (Reading)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 2: Language Acquisition", name: "DP Language ab initio SL — Paper 2 (Listening · Audio Track)", prog: "IB DP", reading: 0, duration: 45 },
+      { group: "Group 2: Language Acquisition", name: "DP Classical Languages HL — Paper 1", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 2: Language Acquisition", name: "DP Classical Languages SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 2: Language Acquisition", name: "DP Classical Languages HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
 
-      // IB DP Languages
-      { group: "IB DP Languages", name: "DP Lang & Lit HL — Paper 1", prog: "IB DP", reading: 5, duration: 135 },
-      { group: "IB DP Languages", name: "DP Lang & Lit SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
-      { group: "IB DP Languages", name: "DP Lang & Lit HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
-      { group: "IB DP Languages", name: "DP Language B HL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Languages", name: "DP Language B SL — Paper 1 (Writing)", prog: "IB DP", reading: 5, duration: 75 },
-      { group: "IB DP Languages", name: "DP Language B — Paper 2 (Listening — No Reading)", prog: "IB DP", reading: 0, duration: 60 },
-      { group: "IB DP Languages", name: "DP Language B — Paper 2 (Reading)", prog: "IB DP", reading: 5, duration: 60 },
+      // ==================== GROUP 3: INDIVIDUALS & SOCIETIES ====================
+      { group: "Group 3: Individuals & Societies", name: "DP Business Management HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP Business Management HL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 3: Individuals & Societies", name: "DP Business Management SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP Business Management HL — Paper 3", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Economics HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Economics HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 3: Individuals & Societies", name: "DP Economics HL — Paper 3", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 3: Individuals & Societies", name: "DP Geography HL — Paper 1", prog: "IB DP", reading: 5, duration: 135 },
+      { group: "Group 3: Individuals & Societies", name: "DP Geography SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP Geography HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Geography HL — Paper 3", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 3: Individuals & Societies", name: "DP Global Politics HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Global Politics HL — Paper 2", prog: "IB DP", reading: 5, duration: 165 },
+      { group: "Group 3: Individuals & Societies", name: "DP Global Politics SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 3: Individuals & Societies", name: "DP History HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 3: Individuals & Societies", name: "DP History HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP History HL — Paper 3", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 3: Individuals & Societies", name: "DP Digital Society HL — Paper 1", prog: "IB DP", reading: 5, duration: 135 },
+      { group: "Group 3: Individuals & Societies", name: "DP Digital Society SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP Digital Society HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Digital Society HL — Paper 3", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Philosophy HL — Paper 1", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 3: Individuals & Societies", name: "DP Philosophy SL — Paper 1", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 3: Individuals & Societies", name: "DP Philosophy HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 3: Individuals & Societies", name: "DP Philosophy HL — Paper 3", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP Psychology HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 3: Individuals & Societies", name: "DP Psychology HL — Paper 2", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 3: Individuals & Societies", name: "DP Psychology SL — Paper 2", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 3: Individuals & Societies", name: "DP Psychology HL — Paper 3", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 3: Individuals & Societies", name: "DP Social & Cultural Anthropology HL — Paper 1", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 3: Individuals & Societies", name: "DP Social & Cultural Anthropology SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP Social & Cultural Anthropology HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 3: Individuals & Societies", name: "DP Social & Cultural Anthropology SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 3: Individuals & Societies", name: "DP World Religions SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
+      { group: "Group 3: Individuals & Societies", name: "DP World Religions SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
 
-      // IB DP Individuals & Societies
-      { group: "IB DP Individuals & Societies", name: "DP Economics HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 75 },
-      { group: "IB DP Individuals & Societies", name: "DP Economics HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
-      { group: "IB DP Individuals & Societies", name: "DP Economics HL — Paper 3", prog: "IB DP", reading: 5, duration: 105 },
-      { group: "IB DP Individuals & Societies", name: "DP Business Management HL/SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Individuals & Societies", name: "DP Business Management HL — Paper 2", prog: "IB DP", reading: 5, duration: 105 },
-      { group: "IB DP Individuals & Societies", name: "DP Business Management SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Individuals & Societies", name: "DP History / Psychology HL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
-      { group: "IB DP Individuals & Societies", name: "DP History HL — Paper 3", prog: "IB DP", reading: 5, duration: 150 },
+      // ==================== GROUP 4: SCIENCES (2025/2026+) ====================
+      { group: "Group 4: Sciences", name: "DP Biology HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 4: Sciences", name: "DP Biology SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Biology HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 4: Sciences", name: "DP Biology SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Chemistry HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 4: Sciences", name: "DP Chemistry SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Chemistry HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 4: Sciences", name: "DP Chemistry SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Physics HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 4: Sciences", name: "DP Physics SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Physics HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 4: Sciences", name: "DP Physics SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Computer Science HL — Paper 1", prog: "IB DP", reading: 5, duration: 130 },
+      { group: "Group 4: Sciences", name: "DP Computer Science SL — Paper 1", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Computer Science HL — Paper 2", prog: "IB DP", reading: 5, duration: 80 },
+      { group: "Group 4: Sciences", name: "DP Computer Science SL — Paper 2", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 4: Sciences", name: "DP Computer Science HL — Paper 3 (Case Study)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 4: Sciences", name: "DP Design Technology HL — Paper 1 (MCQ · No Reading)", prog: "IB DP", reading: 0, duration: 60 },
+      { group: "Group 4: Sciences", name: "DP Design Technology SL — Paper 1 (MCQ · No Reading)", prog: "IB DP", reading: 0, duration: 45 },
+      { group: "Group 4: Sciences", name: "DP Design Technology HL/SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Design Technology HL — Paper 3", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP ESS HL — Paper 1 (Case Study)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 4: Sciences", name: "DP ESS SL — Paper 1 (Case Study)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 4: Sciences", name: "DP ESS HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 4: Sciences", name: "DP ESS SL — Paper 2", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 4: Sciences", name: "DP SEHS HL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 4: Sciences", name: "DP SEHS SL — Paper 1 (1A + 1B)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP SEHS HL — Paper 2", prog: "IB DP", reading: 5, duration: 150 },
+      { group: "Group 4: Sciences", name: "DP SEHS SL — Paper 2", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 4: Sciences", name: "DP Science Paper 1A Standalone MCQ (HL · No Reading)", prog: "IB DP", reading: 0, duration: 60 },
+      { group: "Group 4: Sciences", name: "DP Science Paper 1A Standalone MCQ (SL · No Reading)", prog: "IB DP", reading: 0, duration: 45 },
 
-      // MYP & School Exams
-      { group: "MYP & School Exams", name: "MYP eAssessment / Mock — 2 Hours (No Reading)", prog: "MYP", reading: 0, duration: 120 },
+      // ==================== GROUP 5: MATHEMATICS ====================
+      { group: "Group 5: Mathematics", name: "DP Math AA HL — Paper 1 (No Calculator)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 5: Mathematics", name: "DP Math AA HL — Paper 2 (Calculator)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 5: Mathematics", name: "DP Math AA HL — Paper 3 (Calculator)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 5: Mathematics", name: "DP Math AA SL — Paper 1 (No Calculator)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 5: Mathematics", name: "DP Math AA SL — Paper 2 (Calculator)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 5: Mathematics", name: "DP Math AI HL — Paper 1 (Calculator)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 5: Mathematics", name: "DP Math AI HL — Paper 2 (Calculator)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 5: Mathematics", name: "DP Math AI HL — Paper 3 (Calculator)", prog: "IB DP", reading: 5, duration: 60 },
+      { group: "Group 5: Mathematics", name: "DP Math AI SL — Paper 1 (Calculator)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 5: Mathematics", name: "DP Math AI SL — Paper 2 (Calculator)", prog: "IB DP", reading: 5, duration: 90 },
+
+      // ==================== GROUP 6: THE ARTS (INTERNAL / TIMED PAPERS) ====================
+      { group: "Group 6: The Arts", name: "DP Music HL — Listening & Analysis (Timed Paper)", prog: "IB DP", reading: 5, duration: 120 },
+      { group: "Group 6: The Arts", name: "DP Music SL — Listening & Analysis (Timed Paper)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 6: The Arts", name: "DP Visual Arts HL/SL — Comparative Study / Critique (Timed)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 6: The Arts", name: "DP Visual Arts HL/SL — Studio Exam Session (No Reading)", prog: "IB DP", reading: 0, duration: 120 },
+      { group: "Group 6: The Arts", name: "DP Film HL/SL — Textual Analysis (Timed Paper)", prog: "IB DP", reading: 5, duration: 105 },
+      { group: "Group 6: The Arts", name: "DP Theatre HL/SL — Performance Analysis (Timed Paper)", prog: "IB DP", reading: 5, duration: 90 },
+      { group: "Group 6: The Arts", name: "DP Dance HL/SL — Dance Investigation (Timed Paper)", prog: "IB DP", reading: 5, duration: 90 },
+
+      // ==================== MYP eASSESSMENT & SCHOOL EXAMS ====================
+      { group: "MYP & School Exams", name: "MYP eAssessment — Language & Literature (On-Screen)", prog: "MYP", reading: 0, duration: 120 },
+      { group: "MYP & School Exams", name: "MYP eAssessment — Mathematics (Standard / Extended)", prog: "MYP", reading: 0, duration: 120 },
+      { group: "MYP & School Exams", name: "MYP eAssessment — Sciences (Bio / Chem / Phys / Int.)", prog: "MYP", reading: 0, duration: 120 },
+      { group: "MYP & School Exams", name: "MYP eAssessment — Individuals & Societies", prog: "MYP", reading: 0, duration: 120 },
+      { group: "MYP & School Exams", name: "MYP eAssessment — Interdisciplinary", prog: "MYP", reading: 0, duration: 120 },
+      { group: "MYP & School Exams", name: "MYP eAssessment — Language Acquisition", prog: "MYP", reading: 0, duration: 105 },
       { group: "MYP & School Exams", name: "MYP Summative Assessment — 90 min (5m Reading)", prog: "MYP", reading: 5, duration: 90 },
       { group: "MYP & School Exams", name: "MYP Summative Assessment — 60 min (No Reading)", prog: "MYP", reading: 0, duration: 60 },
       { group: "MYP & School Exams", name: "MYP Unit Test — 45 min (No Reading)", prog: "MYP", reading: 0, duration: 45 },
       { group: "MYP & School Exams", name: "School Quiz — 30 min (No Reading)", prog: "School", reading: 0, duration: 30 },
 
-      // Quick Generic Durations
+      // ==================== QUICK GENERIC DURATIONS ====================
+      { group: "Quick Durations", name: "Custom Exam — 30 min (No Reading)", prog: "School", reading: 0, duration: 30 },
       { group: "Quick Durations", name: "Custom Exam — 45 min (No Reading)", prog: "School", reading: 0, duration: 45 },
       { group: "Quick Durations", name: "Custom Exam — 60 min (5m Reading)", prog: "School", reading: 5, duration: 60 },
+      { group: "Quick Durations", name: "Custom Exam — 75 min (5m Reading)", prog: "School", reading: 5, duration: 75 },
       { group: "Quick Durations", name: "Custom Exam — 90 min (5m Reading)", prog: "School", reading: 5, duration: 90 },
+      { group: "Quick Durations", name: "Custom Exam — 105 min (5m Reading)", prog: "School", reading: 5, duration: 105 },
       { group: "Quick Durations", name: "Custom Exam — 120 min (5m Reading)", prog: "School", reading: 5, duration: 120 },
+      { group: "Quick Durations", name: "Custom Exam — 135 min (5m Reading)", prog: "School", reading: 5, duration: 135 },
       { group: "Quick Durations", name: "Custom Exam — 150 min (5m Reading)", prog: "School", reading: 5, duration: 150 }
     ];
 
@@ -1816,20 +1902,29 @@
     /* ============================================================
        SETUP DRAWER & PRESET EDITORS
        ============================================================ */
-    function buildPresetOptionsHtml() {
+    function buildPresetOptionsHtml(filterText = "") {
+      const q = filterText.trim().toLowerCase();
       const groups = {};
+      const match = (p, gName) => {
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) || gName.toLowerCase().includes(q) || (p.prog || "").toLowerCase().includes(q);
+      };
+
       if (state.customPresets.length > 0) {
-        groups["Saved School Presets"] = state.customPresets;
+        const matched = state.customPresets.filter(p => match(p, "Saved School Presets"));
+        if (matched.length) groups["Saved School Presets"] = matched;
       }
       BUILTIN_PRESETS.forEach(p => {
+        if (!match(p, p.group)) return;
         if (!groups[p.group]) groups[p.group] = [];
         groups[p.group].push(p);
       });
 
-      let html = `<option value="">— Load an IB DP / MYP / Custom Preset —</option>`;
+      const totalCount = Object.values(groups).reduce((sum, arr) => sum + arr.length, 0);
+      let html = `<option value="">— Select from ${totalCount} IB DP (G1–G6) / MYP / Custom Presets —</option>`;
       for (const [groupName, items] of Object.entries(groups)) {
         html += `<optgroup label="${escapeHtml(groupName)}">`;
-        items.forEach((p, idx) => {
+        items.forEach(p => {
           const val = JSON.stringify({ name: p.name, prog: p.prog, reading: p.reading, duration: p.duration });
           const readTag = p.reading > 0 ? `${p.reading}m read + ` : "No read · ";
           html += `<option value='${escapeHtml(val)}'>${escapeHtml(p.name)} (${readTag}${formatDuration(p.duration)})</option>`;
@@ -1837,6 +1932,24 @@
         html += `</optgroup>`;
       }
       return html;
+    }
+
+    const SCHOOL_LANGUAGES = ["English", "Chinese", "Mandarin", "French", "Spanish", "Korean"];
+    const LANG_PATTERN = new RegExp(`\\b(Language|${SCHOOL_LANGUAGES.join("|")})\\s+(A\\b|B\\b|ab initio\\b)`, "i");
+
+    function isLanguageExamTitle(title) {
+      return LANG_PATTERN.test(title || "");
+    }
+
+    function getActiveLanguage(title) {
+      const m = (title || "").match(LANG_PATTERN);
+      if (!m) return "";
+      return SCHOOL_LANGUAGES.find(l => l.toLowerCase() === m[1].toLowerCase()) || "";
+    }
+
+    function applyLanguageToTitle(title, lang) {
+      if (!LANG_PATTERN.test(title || "")) return title;
+      return title.replace(LANG_PATTERN, `${lang} $2`);
     }
 
     function renderExamEditors() {
@@ -1850,8 +1963,11 @@
         return `
           <div class="exam-editor-card" data-idx="${idx}">
             <div class="field">
-              <label>Quick-Load Preset</label>
-              <select class="ed-preset">${presetOptions}</select>
+              <label>Quick-Load Preset (IB DP Groups 1–6 · MYP · School)</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="search" class="ed-preset-filter" placeholder="Filter (e.g. Group 4, Chem, Math, Listening, MYP)..." style="flex:1; min-width:180px;" />
+              </div>
+              <select class="ed-preset" style="margin-top:4px;">${presetOptions}</select>
             </div>
 
             <div class="editor-row">
@@ -1868,6 +1984,16 @@
                 </select>
               </div>
             </div>
+
+            ${isLanguageExamTitle(ex.title) ? `
+            <div class="field">
+              <label>Quick Language Tag</label>
+              <div class="pill-group">
+                ${SCHOOL_LANGUAGES.map(lang => `
+                  <button type="button" class="pill-btn ed-lang-chip ${getActiveLanguage(ex.title) === lang ? "active" : ""}" data-lang="${lang}">${lang}</button>
+                `).join("")}
+              </div>
+            </div>` : ""}
 
             <div class="editor-row">
               <div class="field">
@@ -1939,6 +2065,10 @@
         const idx = Number(card.dataset.idx);
         const ex = state.exams[idx];
 
+        card.querySelector(".ed-preset-filter").addEventListener("input", e => {
+          card.querySelector(".ed-preset").innerHTML = buildPresetOptionsHtml(e.target.value);
+        });
+
         card.querySelector(".ed-preset").addEventListener("change", e => {
           if (!e.target.value) return;
           const p = JSON.parse(e.target.value);
@@ -1955,6 +2085,15 @@
           ex.title = e.target.value;
           saveState();
           tickClock();
+        });
+
+        card.querySelectorAll(".ed-lang-chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ex.title = applyLanguageToTitle(ex.title, btn.dataset.lang);
+            saveState();
+            renderExamEditors();
+            tickClock();
+          });
         });
 
         card.querySelector(".ed-prog").addEventListener("change", e => {
