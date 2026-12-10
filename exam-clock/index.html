@@ -44,6 +44,8 @@
       --status-ended-fg: #FFFFFF;
 
       --watermark-opacity: 0.055;
+      --ui-scale: 1;
+      --clock-scale: 1;
       --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
       --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
       --radius: 14px;
@@ -147,33 +149,40 @@
 
     /* Top Header Bar — Official ISNS Deep Maroon */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 10px 22px;
+      gap: 12px;
+      padding: 8px 20px;
       background: var(--header-bg);
       color: #FFFFFF;
       border-bottom: 3px solid var(--crimson);
       box-shadow: var(--shadow-sm);
     }
 
+    .locked .topbar {
+      padding: 6px 20px;
+    }
+
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
     .brand-logo {
-      height: 44px;
+      height: 36px;
       display: flex;
       align-items: center;
       flex-shrink: 0;
     }
 
     .brand-logo img {
-      height: 44px;
+      height: 36px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -196,6 +205,8 @@
       font-weight: 600;
       letter-spacing: 0.03em;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .topbar .btn {
@@ -319,10 +330,201 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(16px, 2.5vh, 32px) clamp(18px, 3vw, 48px);
-      gap: clamp(14px, 2vh, 26px);
+      justify-content: flex-start;
+      padding: 8px clamp(14px, 2vw, 32px) 16px;
+      gap: 10px;
       min-width: 0;
+    }
+
+    .stage-main {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    /* LAYOUT 1: 50/50 Vertical Split (Huge Clock Left + End-on-Top Exam Cards Right) */
+    @media (min-width: 880px) {
+      .layout-upper-split .stage-main {
+        display: grid;
+        grid-template-columns: minmax(320px, 46%) minmax(0, 54%);
+        align-items: start;
+        gap: 18px;
+      }
+
+      .layout-upper-split .clock-hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 5px solid var(--navy);
+        border-radius: var(--radius);
+        padding: 22px 18px 18px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .layout-upper-split .clock-digits,
+      .layout-upper-split.multi-mode .clock-digits {
+        font-size: calc(clamp(4.4rem, 9.5vw, 9.6rem) * var(--clock-scale));
+      }
+
+      .layout-upper-split .clock-date {
+        font-size: calc(clamp(0.95rem, 1.35vw, 1.3rem) * var(--clock-scale));
+      }
+
+      .layout-upper-split .quick-nudge-bar {
+        margin-top: 4px;
+        padding: 4px 8px;
+        gap: 4px;
+      }
+
+      .layout-upper-split .quick-nudge-label {
+        display: none;
+      }
+    }
+
+    /* Split Mode Vertical Exam Cards (End Time at Top -> Warnings -> Start at Bottom) */
+    .split-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .split-exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--row-accent, var(--navy));
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .split-exam-card.row-reading { background: rgba(245, 158, 11, 0.08); }
+    .split-exam-card.row-warn5   { background: rgba(220, 38, 38, 0.08); }
+    .split-exam-card.row-ended   { background: rgba(152, 0, 0, 0.09); }
+
+    .split-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .split-card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .split-card-title {
+      font-family: var(--font-serif);
+      font-size: calc(clamp(1.02rem, 1.45vw, 1.35rem) * var(--ui-scale));
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .split-end-hero {
+      background: rgba(152, 0, 0, 0.07);
+      border: 2px solid rgba(152, 0, 0, 0.34);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    html[data-theme="dark"] .split-end-hero {
+      background: rgba(252, 165, 165, 0.12);
+      border-color: rgba(252, 165, 165, 0.42);
+    }
+
+    .split-end-label {
+      font-size: calc(0.78rem * var(--ui-scale));
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    html[data-theme="dark"] .split-end-label {
+      color: #FCA5A5;
+    }
+
+    .split-end-time {
+      font-size: calc(clamp(2.1rem, 3.6vw, 3.3rem) * var(--ui-scale));
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--crimson);
+      line-height: 1.05;
+      margin-top: 2px;
+    }
+
+    html[data-theme="dark"] .split-end-time {
+      color: #FECACA;
+    }
+
+    .split-milestones-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .split-ms-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .split-ms-row.is-passed {
+      opacity: 0.45;
+    }
+
+    .split-ms-row.is-reading-active {
+      background: var(--status-reading-bg);
+      color: var(--status-reading-fg);
+      border: 1px solid var(--status-reading-border);
+    }
+
+    .split-ms-label {
+      font-size: calc(0.82rem * var(--ui-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .split-ms-val {
+      font-size: calc(clamp(1.15rem, 1.8vw, 1.65rem) * var(--ui-scale));
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .split-ms-row.is-warn .split-ms-val {
+      font-size: calc(clamp(1.02rem, 1.55vw, 1.4rem) * var(--ui-scale));
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* LAYOUT 2: Schedule Top (Schedule at very top, Clock right below) */
+    .layout-table-top .exams-container {
+      order: 1;
+    }
+
+    .layout-table-top .clock-hero {
+      order: 2;
+      padding-top: 4px;
     }
 
     /* Alert Banner for Invigilators */
@@ -357,30 +559,30 @@
       border-left-color: var(--crimson);
     }
 
-    /* Hero Wall Clock */
+    /* Hero Wall Clock — Tight & High for Projector Visibility */
     .clock-hero {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(4px, 1.5vh, 18px) 0;
-      flex: 1 0 auto;
+      padding: clamp(2px, 0.8vh, 10px) 0;
+      flex: 0 0 auto;
     }
 
     .clock-date {
-      font-size: clamp(1.05rem, 2vw, 1.65rem);
-      font-weight: 600;
+      font-size: calc(clamp(1.05rem, 1.8vw, 1.55rem) * var(--clock-scale));
+      font-weight: 700;
       color: var(--ink-muted);
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .clock-digits {
-      font-size: clamp(4.8rem, 16.5vw, 14.5rem);
+      font-size: calc(clamp(5.2rem, 16vw, 14.5rem) * var(--clock-scale));
       font-weight: 800;
-      line-height: 0.96;
+      line-height: 0.94;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
@@ -390,7 +592,7 @@
     }
 
     .multi-mode .clock-digits {
-      font-size: clamp(4rem, 12.5vw, 10.5rem);
+      font-size: calc(clamp(4.6rem, 13.5vw, 12rem) * var(--clock-scale));
     }
 
     .clock-seconds {
@@ -573,7 +775,7 @@
     }
 
     .milestone-time {
-      font-size: clamp(1.5rem, 2.9vw, 2.75rem);
+      font-size: calc(clamp(1.8rem, 3.4vw, 3.15rem) * var(--ui-scale));
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
@@ -582,7 +784,7 @@
     }
 
     .milestone-time.range-time {
-      font-size: clamp(1.25rem, 2.3vw, 2.25rem);
+      font-size: calc(clamp(1.45rem, 2.6vw, 2.5rem) * var(--ui-scale));
     }
 
     .milestone-sub {
@@ -645,13 +847,13 @@
     }
 
     .multi-table th {
-      font-size: clamp(0.76rem, 1.05vw, 0.9rem);
+      font-size: calc(clamp(0.84rem, 1.15vw, 1.04rem) * var(--ui-scale));
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--ink-muted);
       background: var(--surface-alt);
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-bottom: 2px solid var(--border);
       white-space: nowrap;
     }
@@ -663,7 +865,7 @@
     }
 
     .multi-table td {
-      padding: clamp(12px, 1.7vh, 20px) 16px;
+      padding: clamp(9px, 1.25vh, 14px) 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -679,26 +881,41 @@
 
     .multi-exam-name {
       font-family: var(--font-serif);
-      font-size: clamp(1.05rem, 1.65vw, 1.45rem);
+      font-size: calc(clamp(1.12rem, 1.75vw, 1.56rem) * var(--ui-scale));
       font-weight: 700;
       color: var(--ink);
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+
+    .multi-exam-name .prog-badge {
+      flex-shrink: 0;
+      font-size: calc(0.76rem * var(--ui-scale));
+      padding: 3px 8px;
     }
 
     .multi-exam-sub {
-      font-size: 0.85rem;
+      font-size: calc(clamp(0.88rem, 1.15vw, 1.05rem) * var(--ui-scale));
       color: var(--ink-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       font-weight: 600;
     }
 
     .multi-time {
-      font-size: clamp(1.25rem, 2.2vw, 1.95rem);
+      font-size: calc(clamp(1.48rem, 2.5vw, 2.35rem) * var(--ui-scale));
       font-weight: 800;
       color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .multi-warn-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      margin-top: 1px;
     }
 
     .multi-time.end-time {
@@ -1046,6 +1263,85 @@
       }
     }
 
+
+    @media (min-width: 960px) {
+      .layout-upper-split .multi-table th {
+        padding: 10px 10px;
+        font-size: 0.74rem;
+      }
+      .layout-upper-split .multi-table td {
+        padding: 9px 10px;
+      }
+      .layout-upper-split .multi-time {
+        font-size: clamp(1.05rem, 1.55vw, 1.5rem);
+      }
+      .layout-upper-split .multi-exam-name {
+        font-size: clamp(0.92rem, 1.25vw, 1.15rem);
+      }
+    }
+
+
+    /* Back-Row Student Visibility Upgrades */
+    .multi-table tbody tr:nth-child(even) {
+      background: rgba(93, 18, 24, 0.028);
+    }
+
+    html[data-theme="dark"] .multi-table tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .multi-table tbody tr td:first-child {
+      border-left: 7px solid var(--row-accent, var(--navy));
+      padding-left: 14px;
+    }
+
+    .multi-time.warn-time {
+      font-size: calc(clamp(1.18rem, 1.9vw, 1.75rem) * var(--ui-scale));
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .end-time-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 10px;
+      background: rgba(152, 0, 0, 0.09);
+      border: 2px solid rgba(152, 0, 0, 0.35);
+      color: var(--crimson);
+      font-size: calc(clamp(1.62rem, 2.75vw, 2.6rem) * var(--ui-scale));
+      font-weight: 900;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .end-time-pill {
+      background: rgba(252, 165, 165, 0.14);
+      border-color: rgba(252, 165, 165, 0.45);
+      color: #FECACA;
+    }
+
+    .end-time-rem {
+      display: block;
+      font-size: calc(clamp(0.84rem, 1.15vw, 1.06rem) * var(--ui-scale));
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .milestone-tile.is-end {
+      border-color: rgba(152, 0, 0, 0.4);
+      background: rgba(152, 0, 0, 0.05);
+    }
+
+    .milestone-tile.is-end .milestone-time {
+      color: var(--crimson);
+    }
+
+    html[data-theme="dark"] .milestone-tile.is-end .milestone-time {
+      color: #FECACA;
+    }
+
     /* Print Styles */
     @media print {
       .toolbar, .quick-nudge-bar, .drawer-backdrop, .alert-banner { display: none !important; }
@@ -1079,6 +1375,16 @@
         <button class="btn" id="btnInstructions" title="Show/Hide exam instructions (I)">
           Instructions <span class="kbd-hint">I</span>
         </button>
+        <button class="btn" id="btnLayoutPos" title="Cycle hall layout (V)">
+          Layout: Table Top <span class="kbd-hint">V</span>
+        </button>
+        <div style="display:inline-flex; gap:3px;" title="Adjust text &amp; clock size">
+          <button class="btn" id="btnSizeDown" title="Smaller table text (-)">A-</button>
+          <button class="btn" id="btnSizeUp" title="Bigger table text (+)">A+</button>
+        </div>
+        <button class="btn" id="btnTimeLeft" title="Show/hide calm time remaining (R)">
+          Time Left <span class="kbd-hint">R</span>
+        </button>
         <button class="btn hide-when-locked" id="btnSeconds" title="Toggle seconds display (S)">
           Seconds <span class="kbd-hint">S</span>
         </button>
@@ -1103,6 +1409,7 @@
           <button class="btn btn-sm" id="btnDismissAlert">Dismiss</button>
         </div>
 
+        <div class="stage-main">
         <!-- Giant Hero Wall Clock -->
         <section class="clock-hero" aria-label="Current Time">
           <div class="clock-date" id="clockDate">Wednesday, 9 December 2026</div>
@@ -1118,11 +1425,18 @@
               <button class="btn btn-sm btn-ghost" id="btnNudgeP1">+1m</button>
               <button class="btn btn-sm btn-ghost" id="btnNudgeP5">+5m</button>
             </div>
+            <div class="quick-nudge-bar">
+              <span class="quick-nudge-label">Clock size:</span>
+              <button class="btn btn-sm btn-ghost" id="btnClockDown" title="Smaller clock ([)">−</button>
+              <button class="btn btn-sm btn-ghost" id="btnClockReset" title="Click to reset clock size to 100%" style="min-width:48px; justify-content:center; font-variant-numeric:tabular-nums;">100%</button>
+              <button class="btn btn-sm btn-ghost" id="btnClockUp" title="Bigger clock (])">+</button>
+            </div>
           </div>
         </section>
 
         <!-- Flexible Single / Multi Exam Display -->
         <section class="exams-container" id="examsDisplay" aria-label="Examination Schedule"></section>
+        </div>
       </main>
 
       <!-- Hideable Instructions Panel -->
@@ -1215,15 +1529,30 @@
         </div>
 
         <div class="section-card">
-          <h3>Display Options</h3>
+          <h3>Display Options &amp; Custom Font Sizes</h3>
           <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; cursor:pointer;">
             <input type="checkbox" id="chkShowRemaining" />
-            Show remaining countdown alongside progress bar
+            Show calm time remaining (hours &amp; minutes)
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; cursor:pointer;">
+            <input type="checkbox" id="chkHidePassedReading" checked />
+            Auto-hide Reading Time once writing starts (Start &amp; End stay visible)
           </label>
           <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; cursor:pointer;">
             <input type="checkbox" id="chk24Hour" checked />
             Use 24-hour clock format (recommended for IB exams)
           </label>
+          <div class="field" style="margin-top:6px;">
+            <label for="inputClockScale">Clock Size (<span id="clockScaleVal">100%</span>)</label>
+            <input type="range" id="inputClockScale" min="70" max="240" step="5" value="100" />
+          </div>
+          <div class="field">
+            <label for="inputTableScale">Exam Schedule Text Size (<span id="tableScaleVal">100%</span>)</label>
+            <input type="range" id="inputTableScale" min="80" max="150" step="5" value="100" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-sm" id="btnResetSizes">Reset Both Sizes to 100%</button>
+          </div>
         </div>
       </div>
 
@@ -1447,7 +1776,11 @@
       return {
         theme: "light",
         showSeconds: true,
+        layoutMode: "upper-split",
+        uiScale: 1,
+        clockScale: 1,
         showRemaining: false,
+        autoHidePassedReading: true,
         use24Hour: true,
         locked: false,
         instructionsOpen: false,
@@ -1486,7 +1819,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        const merged = { ...defaultState(), ...parsed };
+        if (!parsed.layoutMode) merged.layoutMode = "upper-split";
+        return merged;
       } catch {
         return defaultState();
       }
@@ -1601,13 +1936,14 @@
     }
 
     function formatRemaining(sec) {
-      const s = Math.max(0, Math.ceil(sec));
-      const h = Math.floor(s / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      const remS = s % 60;
-      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m left`;
-      if (m > 0) return `${m}m ${String(remS).padStart(2, "0")}s left`;
-      return `${remS}s left`;
+      const totalMins = Math.max(0, Math.ceil(sec / 60));
+      if (totalMins <= 0) return "Time's up";
+      if (sec < 60) return "< 1 min left";
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h > 0 && m > 0) return `${h}h ${m}m left`;
+      if (h > 0) return `${h}h left`;
+      return `${m} min left`;
     }
 
     /* ============================================================
@@ -1632,6 +1968,16 @@
 
     function applyThemeAndToggles() {
       document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--ui-scale", String(state.uiScale || 1));
+      document.documentElement.style.setProperty("--clock-scale", String(state.clockScale || 1));
+      const cPct = Math.round((state.clockScale || 1) * 100);
+      const tPct = Math.round((state.uiScale || 1) * 100);
+      const cResetBtn = document.getElementById("btnClockReset");
+      if (cResetBtn) cResetBtn.textContent = `${cPct}%`;
+      const cSlider = document.getElementById("inputClockScale");
+      if (cSlider) { cSlider.value = cPct; document.getElementById("clockScaleVal").textContent = `${cPct}%`; }
+      const tSlider = document.getElementById("inputTableScale");
+      if (tSlider) { tSlider.value = tPct; document.getElementById("tableScaleVal").textContent = `${tPct}%`; }
       document.getElementById("btnTheme").innerHTML =
         (state.theme === "dark" ? "Light Mode" : "Dark Mode") + ' <span class="kbd-hint">T</span>';
 
@@ -1639,11 +1985,22 @@
       shell.classList.toggle("hide-seconds", !state.showSeconds);
       shell.classList.toggle("locked", state.locked);
       shell.classList.toggle("multi-mode", state.exams.length > 1);
+      shell.classList.toggle("layout-upper-split", state.layoutMode === "upper-split");
+      shell.classList.toggle("layout-table-top", state.layoutMode === "table-top");
+      const layoutLabels = {
+        "upper-split": "Layout: Split Cards",
+        "clock-top": "Layout: Clock Top",
+        "table-top": "Layout: Table Top"
+      };
+      document.getElementById("btnLayoutPos").innerHTML =
+        (layoutLabels[state.layoutMode] || "Layout: Top Split") + ' <span class="kbd-hint">V</span>';
+      document.getElementById("btnLayoutPos").classList.toggle("btn-active", state.layoutMode === "upper-split");
 
       document.getElementById("btnLock").innerHTML =
         (state.locked ? "Unlock" : "Lock") + ' <span class="kbd-hint">L</span>';
       document.getElementById("btnLock").classList.toggle("btn-accent", state.locked);
       document.getElementById("btnSeconds").classList.toggle("btn-active", state.showSeconds);
+      document.getElementById("btnTimeLeft").classList.toggle("btn-active", !!state.showRemaining);
 
       const panel = document.getElementById("instructionsPanel");
       panel.classList.toggle("hidden", !state.instructionsOpen);
@@ -1733,12 +2090,76 @@
 
       updateAlertBanner(activeAlert);
 
+      // 50/50 VERTICAL SPLIT CARDS LAYOUT (End Time at Top -> Warnings -> Start at Bottom)
+      if (state.layoutMode === "upper-split") {
+        const ROW_ACCENTS = ["#5D1218", "#1D4ED8", "#15803D", "#B45309", "#6D28D9"];
+        const cardsHtml = computed.map(({ ex, info }, idx) => {
+          const accent = ROW_ACCENTS[idx % ROW_ACCENTS.length];
+          const readingPassed = info.reading > 0 && nowSec >= info.startM * 60;
+          const showReading = info.reading > 0 && !(state.autoHidePassedReading !== false && readingPassed);
+          const remHtml = (state.showRemaining && info.phase !== "upcoming" && info.phase !== "ended")
+            ? `<div class="end-time-rem" style="margin-top:4px;">${escapeHtml(formatRemaining(info.remainingSec))}</div>`
+            : "";
+
+          const rows = [];
+          // Ordered TOP -> BOTTOM: 5m Warning -> 30m Warning -> Start -> Reading (so End is at top, Start at bottom!)
+          if (info.warn2M !== null) {
+            const passed = nowSec >= info.endM * 60;
+            rows.push(`
+              <div class="split-ms-row is-warn ${passed ? "is-passed" : ""}">
+                <span class="split-ms-label">${ex.warn2Mins}m Warning</span>
+                <span class="split-ms-val">${formatDisplayTime(info.warn2M)}</span>
+              </div>`);
+          }
+          if (info.warn1M !== null) {
+            const passed = info.warn2M !== null ? nowSec >= info.warn2M * 60 : nowSec >= info.endM * 60;
+            rows.push(`
+              <div class="split-ms-row is-warn ${passed ? "is-passed" : ""}">
+                <span class="split-ms-label">${ex.warn1Mins}m Warning</span>
+                <span class="split-ms-val">${formatDisplayTime(info.warn1M)}</span>
+              </div>`);
+          }
+          rows.push(`
+            <div class="split-ms-row">
+              <span class="split-ms-label">Start Time</span>
+              <span class="split-ms-val">${formatDisplayTime(info.startM)}</span>
+            </div>`);
+          if (showReading) {
+            rows.push(`
+              <div class="split-ms-row ${info.phase === "reading" ? "is-reading-active" : ""} ${readingPassed ? "is-passed" : ""}">
+                <span class="split-ms-label">Reading (${info.reading}m)</span>
+                <span class="split-ms-val">${formatDisplayTime(info.openM)}–${formatDisplayTime(info.startM)}</span>
+              </div>`);
+          }
+
+          return `
+            <div class="split-exam-card row-${info.phase}" style="--row-accent:${accent};">
+              <div class="split-card-head">
+                <div class="split-card-badges">
+                  <span class="prog-badge ${progBadgeClass(ex.prog)}">${escapeHtml(ex.prog || "Exam")}</span>
+                  <span class="status-pill status-${info.phase}" style="font-size:calc(0.76rem * var(--ui-scale)); padding:3px 10px;">${escapeHtml(info.label)}</span>
+                </div>
+                <div class="split-card-title">${escapeHtml(ex.title)}</div>
+              </div>
+              <div class="split-end-hero">
+                <div class="split-end-label">End Time</div>
+                <div class="split-end-time">${formatDisplayTime(info.endM)}</div>
+                ${remHtml}
+              </div>
+              <div class="split-milestones-list">${rows.join("")}</div>
+            </div>`;
+        }).join("");
+
+        container.innerHTML = `<div class="split-cards-grid">${cardsHtml}</div>`;
+        return;
+      }
+
       // SINGLE EXAM LAYOUT
       if (computed.length === 1) {
         const { ex, info } = computed[0];
         const tiles = [];
 
-        if (info.reading > 0) {
+        if (info.reading > 0 && !(state.autoHidePassedReading !== false && nowSec >= info.startM * 60)) {
           const isCurrent = info.phase === "reading";
           const isPassed = nowSec >= info.startM * 60;
           tiles.push(`
@@ -1816,9 +2237,19 @@
       const anyReading = computed.some(c => c.info.reading > 0);
       const anyWarn1 = computed.some(c => c.info.warn1M !== null);
       const anyWarn2 = computed.some(c => c.info.warn2M !== null);
+      const w1Set = new Set(computed.filter(c => c.info.warn1M !== null).map(c => Number(c.ex.warn1Mins)));
+      const w2Set = new Set(computed.filter(c => c.info.warn2M !== null).map(c => Number(c.ex.warn2Mins)));
+      const w1Header = w1Set.size === 1 ? `${[...w1Set][0]}m Warning` : "Warning 1";
+      const w2Header = w2Set.size === 1 ? `${[...w2Set][0]}m Warning` : "Warning 2";
 
-      const rowsHtml = computed.map(({ ex, info }) => `
-        <tr class="row-${info.phase}">
+      const ROW_ACCENTS = ["#5D1218", "#1D4ED8", "#15803D", "#B45309", "#6D28D9"];
+      const rowsHtml = computed.map(({ ex, info }, idx) => {
+        const accent = ROW_ACCENTS[idx % ROW_ACCENTS.length];
+        const remHtml = (state.showRemaining && info.phase !== "upcoming" && info.phase !== "ended")
+          ? `<span class="end-time-rem">${escapeHtml(formatRemaining(info.remainingSec))}</span>`
+          : "";
+        return `
+        <tr class="row-${info.phase}" style="--row-accent:${accent};">
           <td>
             <div class="multi-exam-name">
               <span class="prog-badge ${progBadgeClass(ex.prog)}">${escapeHtml(ex.prog || "Exam")}</span>
@@ -1826,18 +2257,18 @@
             </div>
             <div class="multi-exam-sub">
               ${info.reading > 0 ? `${info.reading}m reading + ` : "No reading · "}${formatDuration(info.duration)}
-              ${state.showRemaining && info.phase !== "upcoming" && info.phase !== "ended" ? ` · ${formatRemaining(info.remainingSec)}` : ""}
             </div>
           </td>
           <td class="num">
-            <span class="status-pill status-${info.phase}" style="font-size:0.78rem; padding:4px 10px;">${escapeHtml(info.label)}</span>
+            <span class="status-pill status-${info.phase}" style="font-size:calc(0.86rem * var(--ui-scale)); padding:5px 12px;">${escapeHtml(info.label)}</span>
           </td>
           ${anyReading ? `<td class="num"><span class="multi-time ${info.reading === 0 ? "muted" : ""}">${info.reading > 0 ? `${formatDisplayTime(info.openM)}–${formatDisplayTime(info.startM)}` : "—"}</span></td>` : ""}
           <td class="num"><span class="multi-time">${formatDisplayTime(info.startM)}</span></td>
-          ${anyWarn1 ? `<td class="num"><span class="multi-time ${info.warn1M === null ? "muted" : ""}">${info.warn1M !== null ? formatDisplayTime(info.warn1M) : "—"}</span></td>` : ""}
-          ${anyWarn2 ? `<td class="num"><span class="multi-time ${info.warn2M === null ? "muted" : ""}">${info.warn2M !== null ? formatDisplayTime(info.warn2M) : "—"}</span></td>` : ""}
-          <td class="num"><span class="multi-time end-time">${formatDisplayTime(info.endM)}</span></td>
-        </tr>`).join("");
+          ${anyWarn1 ? `<td class="num"><span class="multi-time warn-time ${info.warn1M === null ? "muted" : ""}">${info.warn1M !== null ? formatDisplayTime(info.warn1M) : "—"}</span>${info.warn1M !== null && w1Set.size > 1 ? `<span class="multi-warn-tag">${ex.warn1Mins}m left</span>` : ""}</td>` : ""}
+          ${anyWarn2 ? `<td class="num"><span class="multi-time warn-time ${info.warn2M === null ? "muted" : ""}">${info.warn2M !== null ? formatDisplayTime(info.warn2M) : "—"}</span>${info.warn2M !== null && w2Set.size > 1 ? `<span class="multi-warn-tag">${ex.warn2Mins}m left</span>` : ""}</td>` : ""}
+          <td class="num"><span class="end-time-pill">${formatDisplayTime(info.endM)}</span>${remHtml}</td>
+        </tr>`;
+      }).join("");
 
       container.innerHTML = `
         <div class="multi-board">
@@ -1848,8 +2279,8 @@
                 <th class="num">Status</th>
                 ${anyReading ? '<th class="num">Reading Time</th>' : ""}
                 <th class="num">Start</th>
-                ${anyWarn1 ? '<th class="num">30m Warning</th>' : ""}
-                ${anyWarn2 ? '<th class="num">5m Warning</th>' : ""}
+                ${anyWarn1 ? `<th class="num">${escapeHtml(w1Header)}</th>` : ""}
+                ${anyWarn2 ? `<th class="num">${escapeHtml(w2Header)}</th>` : ""}
                 <th class="num">End Time</th>
               </tr>
             </thead>
@@ -1997,7 +2428,7 @@
 
             <div class="editor-row">
               <div class="field">
-                <label>${ex.readingMins > 0 ? "Reading Starts" : "Exam Starts"}</label>
+                <label class="ed-open-label">${ex.readingMins > 0 ? "Reading Starts" : "Exam Starts"}</label>
                 <div style="display:flex; gap:6px;">
                   <input type="time" class="ed-open" value="${ex.openTime}" style="flex:1;" />
                   <button class="btn btn-sm ed-now" type="button" title="Set to current minute">Now</button>
@@ -2042,7 +2473,7 @@
               </div>
             </div>
 
-            <div class="helper-text" style="font-weight:600;">
+            <div class="helper-text ed-preview" style="font-weight:600;">
               Preview: ${sched.reading > 0 ? `Reading ${minsToHHMM(sched.openM)}–${minsToHHMM(sched.startM)} · ` : ""}Start ${minsToHHMM(sched.startM)} · End ${minsToHHMM(sched.endM)}
             </div>
 
@@ -2102,45 +2533,67 @@
           tickClock();
         });
 
-        card.querySelector(".ed-open").addEventListener("change", e => {
-          ex.openTime = e.target.value || "09:00";
+        const refreshCardPreview = () => {
+          const s = computeExamSchedule(ex);
+          const lbl = card.querySelector(".ed-open-label");
+          if (lbl) lbl.textContent = ex.readingMins > 0 ? "Reading Starts" : "Exam Starts";
+          const prev = card.querySelector(".ed-preview");
+          if (prev) {
+            prev.textContent = `Preview: ${s.reading > 0 ? `Reading ${minsToHHMM(s.openM)}–${minsToHHMM(s.startM)} · ` : ""}Start ${minsToHHMM(s.startM)} · End ${minsToHHMM(s.endM)}`;
+          }
+          card.querySelectorAll(".ed-read-pill").forEach(b => {
+            b.classList.toggle("active", Number(b.dataset.mins) === ex.readingMins);
+          });
+        };
+
+        const handleOpenChange = e => {
+          if (!e.target.value) return;
+          ex.openTime = e.target.value;
           saveState();
-          renderExamEditors();
+          refreshCardPreview();
           tickClock();
-        });
+        };
+        card.querySelector(".ed-open").addEventListener("input", handleOpenChange);
+        card.querySelector(".ed-open").addEventListener("change", handleOpenChange);
 
         card.querySelector(".ed-now").addEventListener("click", () => {
           ex.openTime = currentTimeHHMM();
+          card.querySelector(".ed-open").value = ex.openTime;
           saveState();
-          renderExamEditors();
+          refreshCardPreview();
           tickClock();
         });
 
         card.querySelectorAll(".ed-read-pill").forEach(btn => {
           btn.addEventListener("click", () => {
             ex.readingMins = Number(btn.dataset.mins);
+            card.querySelector(".ed-reading").value = ex.readingMins;
             saveState();
-            renderExamEditors();
+            refreshCardPreview();
             tickClock();
           });
         });
 
-        card.querySelector(".ed-reading").addEventListener("change", e => {
+        const handleReadingChange = e => {
           ex.readingMins = Math.max(0, Number(e.target.value) || 0);
           saveState();
-          renderExamEditors();
+          refreshCardPreview();
           tickClock();
-        });
+        };
+        card.querySelector(".ed-reading").addEventListener("input", handleReadingChange);
+        card.querySelector(".ed-reading").addEventListener("change", handleReadingChange);
 
         const updateDuration = () => {
           const h = Math.max(0, Number(card.querySelector(".ed-dur-h").value) || 0);
           const m = Math.max(0, Number(card.querySelector(".ed-dur-m").value) || 0);
           ex.durationMins = Math.max(1, h * 60 + m);
           saveState();
-          renderExamEditors();
+          refreshCardPreview();
           tickClock();
         };
+        card.querySelector(".ed-dur-h").addEventListener("input", updateDuration);
         card.querySelector(".ed-dur-h").addEventListener("change", updateDuration);
+        card.querySelector(".ed-dur-m").addEventListener("input", updateDuration);
         card.querySelector(".ed-dur-m").addEventListener("change", updateDuration);
 
         card.querySelector(".ed-w1-on").addEventListener("change", e => {
@@ -2240,6 +2693,7 @@
       document.getElementById("watermarkOpacityVal").textContent = `${state.watermarkOpacity}%`;
       document.getElementById("chkShowRemaining").checked = state.showRemaining;
       document.getElementById("chk24Hour").checked = state.use24Hour;
+      document.getElementById("chkHidePassedReading").checked = state.autoHidePassedReading !== false;
       document.getElementById("setupBackdrop").classList.add("open");
     }
 
@@ -2318,6 +2772,71 @@
       saveState();
       applyThemeAndToggles();
       renderBranding();
+    });
+
+    document.getElementById("btnLayoutPos").addEventListener("click", () => {
+      const order = ["upper-split", "table-top", "clock-top"];
+      const idx = order.indexOf(state.layoutMode);
+      state.layoutMode = order[(idx + 1) % order.length];
+      saveState();
+      applyThemeAndToggles();
+      tickClock();
+    });
+
+    document.getElementById("btnClockDown").addEventListener("click", () => {
+      state.clockScale = Math.max(0.7, Math.round(((state.clockScale || 1) - 0.15) * 100) / 100);
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnClockUp").addEventListener("click", () => {
+      state.clockScale = Math.min(2.4, Math.round(((state.clockScale || 1) + 0.15) * 100) / 100);
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnClockReset").addEventListener("click", () => {
+      state.clockScale = 1;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("inputClockScale").addEventListener("input", e => {
+      state.clockScale = Number(e.target.value) / 100;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("inputTableScale").addEventListener("input", e => {
+      state.uiScale = Number(e.target.value) / 100;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnResetSizes").addEventListener("click", () => {
+      state.clockScale = 1;
+      state.uiScale = 1;
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnSizeDown").addEventListener("click", () => {
+      state.uiScale = Math.max(0.8, Math.round(((state.uiScale || 1) - 0.1) * 10) / 10);
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnSizeUp").addEventListener("click", () => {
+      state.uiScale = Math.min(1.5, Math.round(((state.uiScale || 1) + 0.1) * 10) / 10);
+      saveState();
+      applyThemeAndToggles();
+    });
+
+    document.getElementById("btnTimeLeft").addEventListener("click", () => {
+      state.showRemaining = !state.showRemaining;
+      saveState();
+      applyThemeAndToggles();
+      tickClock();
     });
 
     document.getElementById("btnSeconds").addEventListener("click", () => {
@@ -2444,6 +2963,12 @@
       tickClock();
     });
 
+    document.getElementById("chkHidePassedReading").addEventListener("change", e => {
+      state.autoHidePassedReading = e.target.checked;
+      saveState();
+      tickClock();
+    });
+
     document.getElementById("chk24Hour").addEventListener("change", e => {
       state.use24Hour = e.target.checked;
       saveState();
@@ -2507,6 +3032,12 @@
       else if (k === "s" && !state.locked) document.getElementById("btnSeconds").click();
       else if (k === "f") document.getElementById("btnFullscreen").click();
       else if (k === "l") document.getElementById("btnLock").click();
+      else if (k === "v") document.getElementById("btnLayoutPos").click();
+      else if (k === "+" || k === "=") document.getElementById("btnSizeUp").click();
+      else if (k === "-") document.getElementById("btnSizeDown").click();
+      else if (k === "r") document.getElementById("btnTimeLeft").click();
+      else if (k === "[") document.getElementById("btnClockDown").click();
+      else if (k === "]") document.getElementById("btnClockUp").click();
     });
 
     // Register Service Worker for offline PWA caching when hosted over HTTPS

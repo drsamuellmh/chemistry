@@ -1,4 +1,4 @@
-const CACHE_NAME = "isns-exam-clock-v5";
+const CACHE_NAME = "isns-exam-clock-v12";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", event => {
