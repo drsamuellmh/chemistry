@@ -419,7 +419,7 @@ sub { bottom: -0.22em; }
 .badge.rxn { background: var(--brick-soft); color: var(--brick); border-color: #e8c4b9; }
 .badge.good { background: var(--good-soft); color: var(--good); border-color: #b7deb9; }
 .badge.warn { background: var(--amber-soft); color: var(--amber); border-color: #edd89c; }
-.badge.bad { background: var(--bad-soft); color: var(--bad); border-color: #f0bebe; }
+.badge.bad, .badge.trap { background: var(--bad-soft); color: var(--bad); border-color: #f0bebe; }
 
 /* ---------- Spacious Sections ---------- */
 section.block {
@@ -1165,12 +1165,13 @@ main { overflow-x: clip; }
 .qc-fb:empty { display: none; }
 
 @media (max-width: 580px) {
-  .slider-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .slider-row,
+  .slider-row:not(:has(output, .val)) {
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px 12px;
   }
   .slider-row label { grid-column: 1; }
-  .slider-row output, .slider-row .val { grid-column: 2; font-size: 13.5px; text-align: right; }
+  .slider-row output, .slider-row .val { grid-column: 1; font-size: 13.5px; text-align: left; }
   .slider-row input[type="range"] { grid-column: 1 / -1; grid-row: 2; }
 }
 
@@ -1194,9 +1195,13 @@ main { overflow-x: clip; }
   .wrap { padding-inline: 0 !important; max-width: none !important; }
   .scroll-x, .table-wrap { overflow: visible !important; }
   .scroll-x > table.data, .table-wrap > table, svg { min-width: 0 !important; width: 100% !important; }
+  .eq-block { overflow: visible !important; overflow-wrap: anywhere; break-inside: avoid; background: #fff !important; border: 1px solid #888; }
   .qc-score, .qc-foot { display: none !important; }
   h2, h3 { break-after: avoid; }
-  svg, table.data tr, .table-wrap tr, table tr { break-inside: avoid; }
+  svg, canvas, .stat, table.data tr, .table-wrap tr, table tr { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* ---------- R3.4 Audit Polish: Tables, Footers, Readout Titles, Skip-Link & SR-Only ---------- */
@@ -1243,6 +1248,7 @@ main { overflow-x: clip; }
   font-size: 15.5px;
   line-height: 1.5;
 }
+.card .table-wrap > table { min-width: 0; }
 .table-wrap > table thead th {
   background: var(--navy);
   color: #ffffff;
@@ -1358,6 +1364,14 @@ main { overflow-x: clip; }
 }
 .slider-row:not(:has(output, .val)) {
   grid-template-columns: minmax(170px, 240px) 1fr;
+}
+@media (max-width: 580px) {
+  .slider-row:not(:has(output, .val)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.map-node:hover rect, .ms-peak:hover rect {
+  filter: brightness(0.95);
 }
 .slider-row.stacked {
   grid-template-columns: minmax(0, 1fr);

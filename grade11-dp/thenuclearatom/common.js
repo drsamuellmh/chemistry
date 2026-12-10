@@ -230,6 +230,7 @@ function mountGuidedSteps(activeFile) {
       b.classList.toggle("active", isAct);
       b.classList.toggle("visited", Boolean(visited[bi]));
       b.setAttribute("aria-selected", isAct ? "true" : "false");
+      b.tabIndex = (showAll || isAct) ? 0 : -1;
     });
     if (tabBtns[idx] && tabRow.scrollWidth > tabRow.clientWidth) {
       tabRow.scrollLeft = Math.max(0, tabBtns[idx].offsetLeft - (tabRow.clientWidth - tabBtns[idx].offsetWidth) / 2);
@@ -237,7 +238,8 @@ function mountGuidedSteps(activeFile) {
     if (scrollUp && !showAll) {
       const headH = siteHead ? siteHead.offsetHeight + 8 : 68;
       const topY = barWrap.getBoundingClientRect().top + window.scrollY - headH;
-      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+      const noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, topY), behavior: noMotion ? "auto" : "smooth" });
     }
   }
 
@@ -353,7 +355,6 @@ function quickCheck(container, questions, opts) {
   }
 
   const scoreBot = el("span", "qc-score", "Score: 0 / " + questions.length);
-  scoreBot.setAttribute("aria-live", "polite");
   let correct = 0;
 
   questions.forEach(function (q, qi) {
@@ -396,7 +397,11 @@ function quickCheck(container, questions, opts) {
   const resetBtn = el("button", "btn", "Reset quick check");
   resetBtn.type = "button";
   resetBtn.addEventListener("click", function () {
-    quickCheck(container, questions, opts);
+    const fresh = quickCheck(container, questions, opts);
+    if (fresh) {
+      const firstOpt = fresh.querySelector(".qc-opt");
+      if (firstOpt) firstOpt.focus();
+    }
   });
   foot.appendChild(resetBtn);
   foot.appendChild(scoreBot);

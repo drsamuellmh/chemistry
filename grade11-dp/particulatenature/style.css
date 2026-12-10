@@ -470,9 +470,10 @@ section.block > .wrap {
 }
 .callout > p + p { margin-top: 8px; }
 .callout p, .callout li { max-width: 74ch; }
+.callout.wide p, .callout.wide li { max-width: none; }
 .callout.hl { background: var(--purple-soft); border-left-color: var(--purple); }
 .callout.warn { background: var(--amber-soft); border-left-color: #c98a00; }
-.callout.trap { background: var(--bad-soft); border-left-color: var(--bad); }
+.callout.trap, .callout.bad { background: var(--bad-soft); border-left-color: var(--bad); }
 .callout.good { background: var(--good-soft); border-left-color: var(--good); }
 .callout-title {
   font-family: var(--f-mono);
@@ -1197,7 +1198,7 @@ main { overflow-x: clip; }
   .scroll-x > table.data, .table-wrap > table, svg { min-width: 0 !important; width: 100% !important; }
   .qc-score, .qc-foot { display: none !important; }
   h2, h3 { break-after: avoid; }
-  svg, table.data tr, .table-wrap tr, table tr { break-inside: avoid; }
+  svg, canvas, .stat, table.data tr, .table-wrap tr, table tr { break-inside: avoid; }
 }
 
 /* ---------- R3.4 Audit Polish: Tables, Footers, Readout Titles, Skip-Link & SR-Only ---------- */

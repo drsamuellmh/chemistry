@@ -232,7 +232,8 @@ function mountGuidedSteps(activeFile) {
     if (scrollUp && !showAll) {
       const headH = siteHead ? siteHead.offsetHeight + 8 : 68;
       const topY = barWrap.getBoundingClientRect().top + window.scrollY - headH;
-      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+      const noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, topY), behavior: noMotion ? "auto" : "smooth" });
     }
   }
 

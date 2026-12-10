@@ -28,7 +28,7 @@
             <a href="#nuclide-notation">2. Nuclide notation &amp; ions</a>
             <a href="#atom-builder">3. Atom &amp; ion builder</a>
             <a href="#polyatomic-links">4. Polyatomic ions &amp; links</a>
-            <a href="#check">5. Quick check</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
           </nav>
         </div>
       </div>
@@ -54,24 +54,33 @@
           <div class="card top-teal">
             <h3>Atomic Structure Diagram</h3>
             <svg viewBox="0 0 380 235" style="width:100%;height:auto;display:block" role="img" aria-label="Nuclear model of an atom showing dense central nucleus of protons and neutrons surrounded by orbiting electrons and empty space">
+              <defs>
+                <marker id="attr-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#c0392b"/>
+                </marker>
+              </defs>
               <rect x="0" y="0" width="380" height="235" rx="10" fill="#f7f9fc"/>
               <!-- Orbits -->
               <ellipse cx="185" cy="120" rx="125" ry="52" fill="none" stroke="#8aa4c2" stroke-width="1.6" transform="rotate(-22 185 120)"/>
               <ellipse cx="185" cy="120" rx="125" ry="52" fill="none" stroke="#8aa4c2" stroke-width="1.6" transform="rotate(24 185 120)"/>
               <ellipse cx="185" cy="120" rx="110" ry="62" fill="none" stroke="#b3c4d8" stroke-width="1.3" stroke-dasharray="4 4"/>
-              <!-- Electrostatic attraction dashed arrow -->
-              <line x1="185" y1="120" x2="185" y2="180" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="3 3"/>
-              <!-- Dense Nucleus -->
+              <!-- Electrostatic attraction double-ended dashed arrow -->
+              <line x1="185" y1="138" x2="185" y2="173" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="3 3" marker-start="url(#attr-arr)" marker-end="url(#attr-arr)"/>
+              <!-- Dense Nucleus (red + = proton, light grey = neutron for B&W contrast) -->
               <circle cx="179" cy="115" r="7.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/>
-              <circle cx="191" cy="115" r="7.5" fill="#5a6573" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="191" cy="115" r="7.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
               <circle cx="185" cy="125" r="7.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/>
-              <circle cx="177" cy="125" r="7.5" fill="#5a6573" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="177" cy="125" r="7.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
               <circle cx="193" cy="125" r="7.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/>
-              <circle cx="185" cy="110" r="7.5" fill="#5a6573" stroke="#fff" stroke-width="1.2"/>
-              <!-- Electrons -->
-              <circle cx="79" cy="144" r="6" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>
-              <circle cx="185" cy="182" r="6" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>
-              <circle cx="301" cy="73" r="6" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="185" cy="110" r="7.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+              <text x="185" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">+</text>
+              <!-- Electrons (all seated on orbits, with minus sign for B&W print) -->
+              <circle cx="75" cy="120" r="6.5" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>
+              <text x="75" y="123.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">&minus;</text>
+              <circle cx="185" cy="182" r="6.5" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>
+              <text x="185" y="185.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">&minus;</text>
+              <circle cx="301" cy="73" r="6.5" fill="#1f5a96" stroke="#fff" stroke-width="1.5"/>
+              <text x="301" y="76.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">&minus;</text>
               <!-- Labels -->
               <text x="16" y="24" font-size="11.5" font-weight="700" fill="#c0392b">Dense positive nucleus</text>
               <text x="16" y="39" font-size="10.5" fill="#4f5b6b">(protons + neutrons = nucleons)</text>
@@ -86,7 +95,7 @@
 
               <text x="16" y="206" font-size="11" font-weight="700" fill="#1b2430">Electrostatic attraction</text>
               <text x="16" y="220" font-size="10.5" fill="#4f5b6b">between (+) nucleus &amp; (&minus;) electrons</text>
-              <line x1="145" y1="204" x2="180" y2="155" stroke="#5a6573" stroke-width="1.2"/>
+              <line x1="154" y1="200" x2="180" y2="156" stroke="#5a6573" stroke-width="1.2"/>
             </svg>
             <p class="muted" style="font-size:14.5px;margin-top:8px;margin-bottom:0">Not to scale: a real nucleus is about 10<sup>4</sup>&ndash;10<sup>5</sup> times smaller in diameter than the whole atom, yet holds over 99.95% of its mass.</p>
           </div>
@@ -107,6 +116,8 @@
             </div>
           </div>
 
+          <div class="try-prompt"><strong>Try this:</strong> Switch to <strong>Actual SI Values</strong> and notice that protons and neutrons have nearly identical masses (~1.67 &times; 10<sup>&minus;27</sup> kg), electrons are ~1836&times; lighter, and proton/electron charges have equal magnitude (&plusmn;1.602177 &times; 10<sup>&minus;19</sup> C).</div>
+
           <div class="table-wrap" style="margin-top:14px">
             <table id="particle-table">
               <thead>
@@ -121,7 +132,7 @@
                 <tr>
                   <td><strong>Proton (p<sup>+</sup>)</strong></td>
                   <td>Nucleus (nucleon)</td>
-                  <td data-rel="+1" data-si="+1.60 &times; 10<sup>&minus;19</sup> C">+1</td>
+                  <td data-rel="+1" data-si="+1.602177 &times; 10<sup>&minus;19</sup> C">+1</td>
                   <td data-rel="1" data-si="1.672622 &times; 10<sup>&minus;27</sup> kg">1</td>
                 </tr>
                 <tr>
@@ -133,7 +144,7 @@
                 <tr>
                   <td><strong>Electron (e<sup>&minus;</sup>)</strong></td>
                   <td>Space outside nucleus</td>
-                  <td data-rel="&minus;1" data-si="&minus;1.60 &times; 10<sup>&minus;19</sup> C">&minus;1</td>
+                  <td data-rel="&minus;1" data-si="&minus;1.602177 &times; 10<sup>&minus;19</sup> C">&minus;1</td>
                   <td data-rel="negligible (1/1836 &approx; 0.000545)" data-si="9.109384 &times; 10<sup>&minus;31</sup> kg">negligible (1/1836 &approx; 0.000545)</td>
                 </tr>
               </tbody>
@@ -141,7 +152,18 @@
           </div>
 
           <div class="callout amber" style="margin-top:16px">
-            <strong>Examiner Tip &middot; Negligible Does Not Mean Zero:</strong> An electron has a real mass (<span class="mono">9.11 &times; 10<sup>&minus;31</sup> kg</span>), which is why gaining or losing electrons changes the mass of an atom by a tiny, negligible amount. Write <strong>"negligible"</strong> or <strong>"1/1836"</strong> (or <span class="mono">5 &times; 10<sup>&minus;4</sup></span>) rather than claiming an electron has literally zero mass. Notice also that the actual charges of a proton and an electron are equal in magnitude (<span class="mono">&plusmn;1.60 &times; 10<sup>&minus;19</sup> C</span> in Data Booklet &sect;2), so relative to each other they are exactly <strong>+1</strong> and <strong>&minus;1</strong>.
+            <strong>Examiner Tip &middot; Negligible Does Not Mean Zero:</strong> An electron has a real mass (<span class="mono">9.11 &times; 10<sup>&minus;31</sup> kg</span>), which is why gaining or losing electrons changes the mass of an atom by a tiny, negligible amount. Write <strong>"negligible"</strong> or <strong>"1/1836"</strong> (or <span class="mono">5 &times; 10<sup>&minus;4</sup></span>) rather than claiming an electron has literally zero mass. Notice also that the actual charges of a proton and an electron are equal in magnitude (<span class="mono">&plusmn;1.602177 &times; 10<sup>&minus;19</sup> C</span> in Data Booklet &sect;2, or <span class="mono">&plusmn;1.60 &times; 10<sup>&minus;19</sup> C</span> to 3 s.f.), so relative to each other they are exactly <strong>+1</strong> and <strong>&minus;1</strong>.
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="callout">
+            <strong>Scale &amp; Density Intuition &middot; Marble in a Football Stadium</strong>
+            <p style="margin:6px 0 0">A typical nucleus has a diameter of roughly <span class="mono">10<sup>&minus;15</sup> m</span>, whereas the whole atom is about <span class="mono">10<sup>&minus;10</sup> m</span> across (100 000 times wider). If the atom were enlarged to the size of a football stadium, the nucleus would be a single marble at the centre, yet that marble holds over <strong>99.95%</strong> of the atom&rsquo;s mass.</p>
+          </div>
+          <div class="callout teal">
+            <strong>Nature of Science &middot; Rutherford Gold-Foil Evidence</strong>
+            <p style="margin:6px 0 0">When Ernest Rutherford fired positively charged alpha particles (He<sup>2+</sup> nuclei) at ultra-thin gold foil, almost all passed straight through (proving atoms are <strong>mainly empty space</strong>), while a tiny fraction bounced back sharply (proving a <strong>tiny, dense, positively charged nucleus</strong> sits at the centre).</p>
           </div>
         </div>
       </div>
@@ -152,31 +174,32 @@
       <div class="wrap">
         <p class="sec-label sl">Step 2 of 5 &middot; Nuclear Symbol Rules</p>
         <h2>Nuclide Notation (<span class="mono"><sup>A</sup><sub>Z</sub>X</span>) for Atoms &amp; Ions</h2>
+        <p style="max-width:var(--read)">A <strong>nuclide</strong> is a specific type of atom or nucleus with a defined proton number (<i>Z</i>) and mass number (<i>A</i>). Chemists summarise any atom or ion in compact nuclear symbol notation:</p>
 
         <div class="grid-2">
           <div class="card top-blue" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
-            <svg viewBox="0 0 360 190" style="width:100%;max-width:360px;height:auto" role="img" aria-label="Nuclear symbol notation showing A as mass number on top left, Z as atomic number on bottom left, X as chemical symbol, and optional ion charge on top right">
-              <rect x="0" y="0" width="360" height="190" rx="10" fill="#f7f9fc"/>
-              <text x="155" y="74" text-anchor="end" font-size="38" font-weight="800" fill="#c0392b" font-family="Cambria,Georgia,serif">A</text>
-              <text x="155" y="132" text-anchor="end" font-size="38" font-weight="800" fill="#1f5a96" font-family="Cambria,Georgia,serif">Z</text>
-              <text x="166" y="122" font-size="78" font-weight="800" fill="#1b2430" font-family="Cambria,Georgia,serif">X</text>
-              <text x="228" y="72" font-size="26" font-weight="700" fill="#643899" font-family="Cambria,Georgia,serif">q&plusmn;</text>
+            <svg viewBox="0 0 390 190" style="width:100%;max-width:390px;height:auto" role="img" aria-label="Nuclear symbol notation showing A as mass number on top left, Z as atomic number on bottom left, X as chemical symbol, and optional ion charge on top right">
+              <rect x="0" y="0" width="390" height="190" rx="10" fill="#f7f9fc"/>
+              <text x="160" y="74" text-anchor="end" font-size="38" font-weight="800" fill="#c0392b" font-family="Cambria,Georgia,serif">A</text>
+              <text x="160" y="132" text-anchor="end" font-size="38" font-weight="800" fill="#1f5a96" font-family="Cambria,Georgia,serif">Z</text>
+              <text x="171" y="122" font-size="78" font-weight="800" fill="#1b2430" font-family="Cambria,Georgia,serif">X</text>
+              <text x="233" y="72" font-size="26" font-weight="700" fill="#643899" font-family="Cambria,Georgia,serif">q&plusmn;</text>
 
               <text x="14" y="34" font-size="11.5" font-weight="700" fill="#c0392b">Mass number (A)</text>
               <text x="14" y="49" font-size="10.5" fill="#4f5b6b">= protons + neutrons</text>
-              <line x1="108" y1="53" x2="128" y2="62" stroke="#c0392b" stroke-width="1.5"/>
+              <line x1="112" y1="53" x2="133" y2="62" stroke="#c0392b" stroke-width="1.5"/>
 
               <text x="14" y="156" font-size="11.5" font-weight="700" fill="#1f5a96">Atomic number (Z)</text>
               <text x="14" y="171" font-size="10.5" fill="#4f5b6b">= number of protons</text>
-              <line x1="112" y1="145" x2="130" y2="128" stroke="#1f5a96" stroke-width="1.5"/>
+              <line x1="116" y1="145" x2="135" y2="128" stroke="#1f5a96" stroke-width="1.5"/>
 
-              <text x="268" y="34" font-size="11.5" font-weight="700" fill="#643899">Charge (if ion)</text>
-              <text x="268" y="49" font-size="10.5" fill="#4f5b6b">blank if neutral</text>
-              <line x1="264" y1="46" x2="254" y2="57" stroke="#643899" stroke-width="1.5"/>
+              <text x="376" y="34" text-anchor="end" font-size="11.5" font-weight="700" fill="#643899">Charge (if ion)</text>
+              <text x="376" y="49" text-anchor="end" font-size="10.5" fill="#4f5b6b">blank if neutral</text>
+              <line x1="286" y1="46" x2="262" y2="57" stroke="#643899" stroke-width="1.5"/>
 
-              <text x="242" y="128" font-size="11.5" font-weight="700" fill="#1b2430">Element symbol</text>
-              <text x="242" y="143" font-size="10.5" fill="#4f5b6b">fixed uniquely by Z</text>
-              <line x1="238" y1="122" x2="222" y2="112" stroke="#1b2430" stroke-width="1.5"/>
+              <text x="252" y="128" font-size="11.5" font-weight="700" fill="#1b2430">Element symbol</text>
+              <text x="252" y="143" font-size="10.5" fill="#4f5b6b">fixed uniquely by Z</text>
+              <line x1="248" y1="122" x2="228" y2="112" stroke="#1b2430" stroke-width="1.5"/>
             </svg>
           </div>
 
@@ -303,7 +326,7 @@
           </div>
 
           <div class="try-prompt">
-            <strong>Try this:</strong> Load one of the five exam presets below, or slide protons, neutrons, and electrons yourself. Notice that only <strong>protons</strong> change the element identity, only <strong>neutrons</strong> change the isotope without changing charge, and only <strong>electrons</strong> change the net ionic charge.
+            <strong>Try this:</strong> Load <strong><sup>24</sup>Mg<sup>2+</sup></strong> and then <strong><sup>16</sup>O<sup>2&minus;</sup></strong> to see that both have the exact same <span class="mono">2, 8</span> electron cloud (10 electrons, <em>isoelectronic</em>) despite different nuclei. Then slide protons, neutrons, and electrons yourself.
           </div>
 
           <div class="btn-row" id="atom-presets" role="group" aria-label="Exam presets for Atom and Ion Builder">
@@ -337,10 +360,10 @@
             </div>
 
             <div style="text-align:center">
-              <canvas id="atom-canvas" width="320" height="320" style="width:100%;max-width:310px;aspect-ratio:1/1;display:block;margin:0 auto;border-radius:12px" aria-label="Animated nuclear atom model with orbiting electrons in Bohr shells and central nucleus of protons and neutrons"></canvas>
+              <canvas id="atom-canvas" role="img" width="320" height="320" style="width:100%;max-width:310px;aspect-ratio:1/1;display:block;margin:0 auto;border-radius:12px" aria-label="Animated nuclear atom model with orbiting electrons in Bohr shells and central nucleus of protons and neutrons"></canvas>
               <div style="margin-top:8px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap">
-                <button class="btn" type="button" id="atom-anim-btn" aria-pressed="true" style="padding:5px 12px;font-size:13.5px">Pause orbit</button>
-                <span class="muted" style="font-size:13.5px">Red = p<sup>+</sup> &middot; Grey = n<sup>0</sup> &middot; Blue = e<sup>&minus;</sup> (2, 8, 8, 2)</span>
+                <button class="btn" type="button" id="atom-anim-btn" style="padding:5px 12px;font-size:13.5px">Pause orbit</button>
+                <span class="muted" style="font-size:13.5px">Red = p<sup>+</sup> &middot; Grey = n<sup>0</sup> &middot; Blue = e<sup>&minus;</sup> (shells hold up to 2, 8, 8, 2)</span>
               </div>
             </div>
           </div>
@@ -377,13 +400,15 @@
                 <br>Neutrons = 8 + 0 = <strong>8</strong>
                 <br>Electrons = 9 + 1 = <strong>10</strong></li>
             </ul>
-            <p class="muted" style="margin-bottom:0">Notice that Mg<sup>2+</sup>, O<sup>2&minus;</sup>, NH<sub>4</sub><sup>+</sup>, OH<sup>&minus;</sup>, and Ne all have <strong>10 electrons</strong>: they are <strong>isoelectronic</strong>.</p>
+            <div class="callout" style="margin-top:12px;margin-bottom:0">
+              <strong>Isoelectronic species:</strong> Different atoms or ions that have the <strong>exact same number of electrons</strong> (e.g. F<sup>&minus;</sup>, Ne, Na<sup>+</sup>, Mg<sup>2+</sup>, O<sup>2&minus;</sup>, NH<sub>4</sub><sup>+</sup>, and OH<sup>&minus;</sup> all have <strong>10 electrons</strong>).
+            </div>
           </div>
 
           <div class="card top-teal">
             <h3>IB Syllabus &amp; NOS Links (S1.3 &amp; S3.1)</h3>
             <ul>
-              <li><strong>Structure 1.3 (Chemical properties &amp; emission spectra):</strong> Chemical behaviour is governed by the number and arrangement of <strong>electrons</strong> (especially outer valence electrons). Also, each element's unique nuclear charge (<i>Z</i>) creates unique electron energy levels, so its <strong>line emission spectrum</strong> acts as an elemental fingerprint (NOS, S1.3.2).</li>
+              <li><strong>Structure 1.3 (Chemical properties &amp; emission spectra):</strong> Chemical behaviour is governed by the number and arrangement of <strong>electrons</strong> (especially outer valence electrons). Also, each element's unique nuclear charge (<i>Z</i>) creates unique electron energy levels, so its <strong>line emission spectrum</strong> (distinct coloured light wavelengths emitted by each element) acts as an elemental fingerprint (NOS, S1.3.2).</li>
               <li><strong>Structure 3.1 (Periodic Table order &amp; discovering elements):</strong> Elements are arranged in order of increasing <strong>atomic number (<i>Z</i>)</strong>, not <i>A</i><sub>r</sub> (e.g. Ar <i>Z</i> = 18, <i>A</i><sub>r</sub> = 39.95 precedes K <i>Z</i> = 19, <i>A</i><sub>r</sub> = 39.10). Ordering by <i>Z</i> revealed exact missing gaps, guiding chemists to predict and discover new elements (NOS, S3.1.2).</li>
             </ul>
           </div>
@@ -394,7 +419,7 @@
           <div class="myth">
             <span class="badge trap">Myth 1</span>
             <p><strong>&ldquo;An Mg<sup>2+</sup> ion formed by gaining 2 extra protons.&rdquo;</strong></p>
-            <p style="margin-bottom:0"><strong>IB Truth:</strong> Protons live locked inside the nucleus and never change in chemical reactions. Changing protons from 12 to 14 would turn magnesium into silicon! Mg<sup>2+</sup> has 12 protons and 10 electrons because the neutral atom <strong>lost 2 negative electrons</strong>.</p>
+            <p style="margin-bottom:0"><strong>IB Truth:</strong> Protons live locked inside the nucleus and never change in chemical reactions. Changing protons from 12 to 14 would turn magnesium into silicon. Mg<sup>2+</sup> has 12 protons and 10 electrons because the neutral atom <strong>lost 2 negative electrons</strong>.</p>
           </div>
           <div class="myth">
             <span class="badge trap">Myth 2</span>
@@ -408,9 +433,46 @@
     <!-- STEP 5 -->
     <section class="block" id="check">
       <div class="wrap">
-        <p class="sec-label sl">Step 5 of 5 &middot; Check Yourself</p>
-        <h2>S1 Quick Check (6 IB-Style Questions)</h2>
-        <div id="qc-s1"></div>
+        <p class="sec-label sl">Step 5 of 5 &middot; Worked Paper 2 &amp; Self-Check</p>
+        <h2>Worked IB Paper 2 Practice &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card">
+          <h3>Paper 2 Worked Question 1 &middot; Counting Particles in Monatomic (Single-Atom) &amp; Polyatomic Ions [4 marks]</h3>
+          <p>Deduce the number of protons, neutrons, and electrons in each of the following species (using <sup>12</sup>C and <sup>16</sup>O for the polyatomic ion):<br>
+          <strong>(a)</strong> <span class="mono"><sup>27</sup><sub>13</sub>Al<sup>3+</sup></span> [1]<br>
+          <strong>(b)</strong> <span class="mono"><sup>32</sup><sub>16</sub>S<sup>2&minus;</sup></span> [1]<br>
+          <strong>(c)</strong> The carbonate ion, <span class="mono">CO<sub>3</sub><sup>2&minus;</sup></span> [2]</p>
+          <details class="reveal" style="margin-top:12px">
+            <summary>Reveal IB Markscheme Answer [4 marks]</summary>
+            <div class="reveal-body">
+              <ul>
+                <li><strong>(a) <sup>27</sup><sub>13</sub>Al<sup>3+</sup> [1]:</strong> 13 protons, 14 neutrons (27 &minus; 13), and 10 electrons (13 &minus; 3).</li>
+                <li><strong>(b) <sup>32</sup><sub>16</sub>S<sup>2&minus;</sup> [1]:</strong> 16 protons, 16 neutrons (32 &minus; 16), and 18 electrons (16 + 2).</li>
+                <li><strong>(c) CO<sub>3</sub><sup>2&minus;</sup> [2]:</strong> Total protons = 6 + 3(8) = <strong>30</strong> and total neutrons = 6 + 3(8) = <strong>30</strong> [1]; 2&minus; charge adds 2 electrons, so total electrons = 30 + 2 = <strong>32</strong> [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Paper 2 Worked Question 2 &middot; Identifying an Unknown Anion from Particle Counts [3 marks]</h3>
+          <p>An unknown monatomic (single-atom) anion <span class="mono">X<sup>2&minus;</sup></span> contains 18 electrons and 18 neutrons. Deduce:<br>
+          <strong>(a)</strong> The atomic number <i>Z</i> and identify element X [1]<br>
+          <strong>(b)</strong> The mass number <i>A</i> [1]<br>
+          <strong>(c)</strong> The full nuclear symbol <span class="mono"><sup>A</sup><sub>Z</sub>X<sup>q</sup></span> for this ion [1]</p>
+          <details class="reveal" style="margin-top:12px">
+            <summary>Reveal IB Markscheme Answer [3 marks]</summary>
+            <div class="reveal-body">
+              <ul>
+                <li><strong>(a) Atomic number &amp; identity [1]:</strong> A 2&minus; ion has gained 2 electrons, so protons <span class="mono"><i>Z</i> = 18 &minus; 2 = <strong>16</strong></span> &rarr; <strong>sulfur (S)</strong> from Data Booklet &sect;7.</li>
+                <li><strong>(b) Mass number [1]:</strong> <span class="mono"><i>A</i> = protons + neutrons = 16 + 18 = <strong>34</strong></span>.</li>
+                <li><strong>(c) Full nuclear symbol [1]:</strong> <span class="mono"><sup>34</sup><sub>16</sub>S<sup>2&minus;</sup></span>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-s1" style="margin-top:26px"></div>
       </div>
     </section>
   </main>
@@ -467,12 +529,12 @@
     const atomAnimBtn = byId("atom-anim-btn");
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let atomPlaying = !reducedMotion;
+    let atomRaf = null;
     let atomAngle = 0;
     let atomState = { p: 12, n: 12, e: 10, shellCounts: [2, 8] };
 
     if (reducedMotion) {
       atomAnimBtn.textContent = "Play orbit";
-      atomAnimBtn.setAttribute("aria-pressed", "false");
     }
 
     function formatCharge(q) {
@@ -570,19 +632,29 @@
       ctx.fillText("Nucleus: " + p + " p\u207a, " + n + " n\u2070  \u00b7  Cloud: " + e + " e\u207b", cx, 304);
     }
 
+    const atomSec = atomCanvas.closest("section");
     function tickAtom() {
-      if (atomPlaying) {
+      if (!atomPlaying) { atomRaf = null; return; }
+      if (!atomSec || !atomSec.hidden) {
         atomAngle += 0.016;
         drawAtomFrame();
       }
-      requestAnimationFrame(tickAtom);
+      atomRaf = requestAnimationFrame(tickAtom);
+    }
+
+    function startAtomLoop() {
+      if (atomRaf === null) atomRaf = requestAnimationFrame(tickAtom);
+    }
+
+    function stopAtomLoop() {
+      if (atomRaf !== null) { cancelAnimationFrame(atomRaf); atomRaf = null; }
     }
 
     atomAnimBtn.addEventListener("click", function () {
       atomPlaying = !atomPlaying;
       atomAnimBtn.textContent = atomPlaying ? "Pause orbit" : "Play orbit";
-      atomAnimBtn.setAttribute("aria-pressed", atomPlaying ? "true" : "false");
       drawAtomFrame();
+      if (atomPlaying) startAtomLoop(); else stopAtomLoop();
     });
 
     function renderAtom() {
@@ -660,16 +732,16 @@
       });
     });
     renderAtom();
-    requestAnimationFrame(tickAtom);
+    if (atomPlaying) startAtomLoop();
 
-    /* Quick Check (6 Qs, non-cyclic answer keys: 2, 0, 3, 1, 0, 1) */
+    /* Quick Check (8 Qs, non-cyclic answer keys: 2, 0, 3, 1, 0, 1, 2, 3 -> {0:2, 1:2, 2:2, 3:2}) */
     quickCheck(byId("qc-s1"), [
       {
         q: "Which row correctly gives the relative mass and relative charge of a neutron and an electron?",
         o: [
           "Neutron: mass 1, charge +1 &nbsp;|&nbsp; Electron: mass 1, charge &minus;1",
           "Neutron: mass 0, charge 0 &nbsp;|&nbsp; Electron: mass negligible, charge +1",
-          "Neutron: mass 1, charge 0 &nbsp;|&nbsp; Electron: mass negligible (1/1836), charge &minus;1",
+          "Neutron: mass 1, charge 0 &nbsp;|&nbsp; Electron: mass negligible, charge &minus;1",
           "Neutron: mass negligible, charge 0 &nbsp;|&nbsp; Electron: mass 1, charge &minus;1"
         ],
         a: 2,
@@ -709,28 +781,50 @@
         e: "<sup>37</sup><sub>17</sub>Cl<sup>&minus;</sup> has 17 protons, 20 neutrons (20 &gt; 17), and 18 electrons (18 &gt; 17). In <sup>16</sup><sub>8</sub>O<sup>2&minus;</sup>, neutrons = protons = 8."
       },
       {
-        q: "How many total protons and electrons are in one ammonium ion, <span class='mono'>NH<sub>4</sub><sup>+</sup></span>?",
+        q: "How many total protons and electrons are in one nitrate ion, <span class='mono'>NO<sub>3</sub><sup>&minus;</sup></span>?",
         o: [
-          "11 protons and 10 electrons",
-          "11 protons and 12 electrons",
-          "10 protons and 11 electrons",
-          "18 protons and 17 electrons"
+          "31 protons and 32 electrons",
+          "31 protons and 30 electrons",
+          "32 protons and 31 electrons",
+          "23 protons and 24 electrons"
         ],
         a: 0,
-        e: "Nitrogen has 7 protons and four hydrogens add 4 protons (total 11 protons). The 1+ charge means 1 electron has been lost, leaving 11 &minus; 1 = 10 electrons."
+        e: "Nitrogen has 7 protons and three oxygens add 3 &times; 8 = 24 protons (total 31 protons). The 1&minus; charge means 1 electron has been gained, giving 31 + 1 = 32 electrons."
       },
       {
         q: "Why does argon (<i>A</i><sub>r</sub> = 39.95) appear before potassium (<i>A</i><sub>r</sub> = 39.10) in the modern Periodic Table?",
         o: [
-          "Argon has more neutrons than potassium",
-          "Elements are ordered by increasing atomic number (Z = 18 before Z = 19), not relative atomic mass",
-          "Argon is a gas whereas potassium is a solid metal",
-          "Potassium has fewer electrons than argon"
+          "Argon atoms contain more neutrons than potassium atoms",
+          "Elements are ordered by atomic number (Z), not relative atomic mass",
+          "Argon is a noble gas whereas potassium is a reactive alkali metal",
+          "Potassium atoms have fewer occupied electron shells than argon"
         ],
         a: 1,
         e: "Structure 3.1 link: the Periodic Table is ordered strictly by increasing atomic (proton) number Z. Argon has Z = 18 protons and potassium has Z = 19."
+      },
+      {
+        q: "Which set of species are <strong>all isoelectronic</strong> (contain the exact same number of electrons)?",
+        o: [
+          "Na<sup>+</sup>, Cl<sup>&minus;</sup>, and Ar",
+          "Mg<sup>2+</sup>, S<sup>2&minus;</sup>, and Ne",
+          "F<sup>&minus;</sup>, Na<sup>+</sup>, and Mg<sup>2+</sup>",
+          "O<sup>2&minus;</sup>, K<sup>+</sup>, and Ca<sup>2+</sup>"
+        ],
+        a: 2,
+        e: "F<sup>&minus;</sup> (9 + 1), Na<sup>+</sup> (11 &minus; 1), and Mg<sup>2+</sup> (12 &minus; 2) each contain exactly 10 electrons, so they are isoelectronic with neon."
+      },
+      {
+        q: "What experimental observation from Rutherford&rsquo;s gold-foil experiment provided direct evidence that the atomic nucleus is tiny, dense, and positively charged?",
+        o: [
+          "All alpha particles were absorbed uniformly across the entire gold foil",
+          "Alpha particles emitted continuous light spectra on striking gold atoms",
+          "Most alpha particles bounced straight back in the direction they came from",
+          "Most alpha particles passed straight through while a tiny fraction deflected sharply"
+        ],
+        a: 3,
+        e: "Most positively charged alpha particles passed undeflected (mainly empty space), while rare large-angle deflections proved a tiny, dense, positively charged nucleus."
       }
-    ], { title: "S1 Quick Check · Subatomic Particles & Nuclide Notation" });
+    ], { title: "S1 Quick Check (8 Questions) · Subatomic Particles & Nuclide Notation" });
   </script>
 </body>
 </html>
