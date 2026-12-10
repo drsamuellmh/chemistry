@@ -363,9 +363,13 @@
         box-shadow: var(--shadow-md);
       }
 
+      .layout-upper-split .clock-hero {
+        overflow: hidden;
+      }
+
       .layout-upper-split .clock-digits,
       .layout-upper-split.multi-mode .clock-digits {
-        font-size: calc(clamp(4.4rem, 9.5vw, 9.6rem) * var(--clock-scale));
+        font-size: min(calc(clamp(4.2rem, 9vw, 9rem) * var(--clock-scale)), 11.5vw);
       }
 
       .layout-upper-split .clock-date {
@@ -847,13 +851,13 @@
     }
 
     .multi-table th {
-      font-size: calc(clamp(0.84rem, 1.15vw, 1.04rem) * var(--ui-scale));
+      font-size: calc(clamp(0.76rem, 1.02vw, 0.96rem) * var(--ui-scale));
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--ink-muted);
       background: var(--surface-alt);
-      padding: 12px 14px;
+      padding: 11px 10px;
       border-bottom: 2px solid var(--border);
       white-space: nowrap;
     }
@@ -865,7 +869,7 @@
     }
 
     .multi-table td {
-      padding: clamp(9px, 1.25vh, 14px) 14px;
+      padding: clamp(9px, 1.2vh, 13px) 10px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -881,13 +885,19 @@
 
     .multi-exam-name {
       font-family: var(--font-serif);
-      font-size: calc(clamp(1.12rem, 1.75vw, 1.56rem) * var(--ui-scale));
+      font-size: calc(clamp(0.98rem, 1.45vw, 1.35rem) * var(--ui-scale));
       font-weight: 700;
       color: var(--ink);
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      gap: 7px;
       flex-wrap: nowrap;
+      min-width: 170px;
+    }
+
+    .multi-exam-name span:last-child {
+      white-space: normal;
+      line-height: 1.2;
     }
 
     .multi-exam-name .prog-badge {
@@ -904,7 +914,7 @@
     }
 
     .multi-time {
-      font-size: calc(clamp(1.48rem, 2.5vw, 2.35rem) * var(--ui-scale));
+      font-size: calc(clamp(1.28rem, 2.15vw, 2.1rem) * var(--ui-scale));
       font-weight: 800;
       color: var(--ink);
       white-space: nowrap;
@@ -1264,22 +1274,6 @@
     }
 
 
-    @media (min-width: 960px) {
-      .layout-upper-split .multi-table th {
-        padding: 10px 10px;
-        font-size: 0.74rem;
-      }
-      .layout-upper-split .multi-table td {
-        padding: 9px 10px;
-      }
-      .layout-upper-split .multi-time {
-        font-size: clamp(1.05rem, 1.55vw, 1.5rem);
-      }
-      .layout-upper-split .multi-exam-name {
-        font-size: clamp(0.92rem, 1.25vw, 1.15rem);
-      }
-    }
-
 
     /* Back-Row Student Visibility Upgrades */
     .multi-table tbody tr:nth-child(even) {
@@ -1303,12 +1297,12 @@
 
     .end-time-pill {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 10px;
       background: rgba(152, 0, 0, 0.09);
       border: 2px solid rgba(152, 0, 0, 0.35);
       color: var(--crimson);
-      font-size: calc(clamp(1.62rem, 2.75vw, 2.6rem) * var(--ui-scale));
+      font-size: calc(clamp(1.45rem, 2.4vw, 2.35rem) * var(--ui-scale));
       font-weight: 900;
       line-height: 1.08;
       white-space: nowrap;
@@ -1830,6 +1824,35 @@
     let state = loadState();
     let dismissedAlertKey = "";
     let editingInstructions = false;
+    let lastExamsHtml = "";
+
+    function commitExamsHtml(container, nextHtml) {
+      if (nextHtml === lastExamsHtml) return;
+      container.innerHTML = nextHtml;
+      lastExamsHtml = nextHtml;
+    }
+
+    function commitMultiTable(container, theadHtml, tbodyHtml) {
+      const sig = "MULTI::" + theadHtml + "::" + tbodyHtml;
+      if (sig === lastExamsHtml) return;
+      let board = container.querySelector(".multi-board");
+      if (!board) {
+        container.innerHTML = `<div class="multi-board"><table class="multi-table"><thead></thead><tbody></tbody></table></div>`;
+        board = container.querySelector(".multi-board");
+      }
+      const thead = board.querySelector("thead");
+      const tbody = board.querySelector("tbody");
+      if (thead.innerHTML !== theadHtml) thead.innerHTML = theadHtml;
+      if (tbody.innerHTML !== tbodyHtml) tbody.innerHTML = tbodyHtml;
+      lastExamsHtml = sig;
+    }
+
+    function shouldShowReading(info, nowSec) {
+      if (info.reading <= 0) return false;
+      const readingPassed = nowSec >= info.startM * 60;
+      if (state.autoHidePassedReading !== false && readingPassed) return false;
+      return true;
+    }
 
     function saveState() {
       try {
@@ -1951,6 +1974,7 @@
        ============================================================ */
     function renderBranding() {
       document.getElementById("centreSubtitleDisplay").textContent = state.centreSubtitle;
+      document.title = `${state.schoolTitle || "ISNS"} — Exam Clock`;
       document.documentElement.style.setProperty("--watermark-opacity", (state.watermarkOpacity / 100).toFixed(3));
 
       const headerLogo = document.getElementById("headerLogo");
@@ -2096,7 +2120,7 @@
         const cardsHtml = computed.map(({ ex, info }, idx) => {
           const accent = ROW_ACCENTS[idx % ROW_ACCENTS.length];
           const readingPassed = info.reading > 0 && nowSec >= info.startM * 60;
-          const showReading = info.reading > 0 && !(state.autoHidePassedReading !== false && readingPassed);
+          const showReading = shouldShowReading(info, nowSec);
           const remHtml = (state.showRemaining && info.phase !== "upcoming" && info.phase !== "ended")
             ? `<div class="end-time-rem" style="margin-top:4px;">${escapeHtml(formatRemaining(info.remainingSec))}</div>`
             : "";
@@ -2150,7 +2174,7 @@
             </div>`;
         }).join("");
 
-        container.innerHTML = `<div class="split-cards-grid">${cardsHtml}</div>`;
+        commitExamsHtml(container, `<div class="split-cards-grid">${cardsHtml}</div>`);
         return;
       }
 
@@ -2159,7 +2183,7 @@
         const { ex, info } = computed[0];
         const tiles = [];
 
-        if (info.reading > 0 && !(state.autoHidePassedReading !== false && nowSec >= info.startM * 60)) {
+        if (shouldShowReading(info, nowSec)) {
           const isCurrent = info.phase === "reading";
           const isPassed = nowSec >= info.startM * 60;
           tiles.push(`
@@ -2212,7 +2236,7 @@
             : formatRemaining(info.remainingSec))
           : `${Math.round(info.progressPct)}%`;
 
-        container.innerHTML = `
+        commitExamsHtml(container, `
           <div class="single-exam-card">
             <div class="single-exam-header">
               <div class="exam-title-group">
@@ -2229,12 +2253,12 @@
               </div>
               <div class="progress-text">${escapeHtml(remText)}</div>
             </div>
-          </div>`;
+          </div>`);
         return;
       }
 
       // MULTI-EXAM BOARD LAYOUT
-      const anyReading = computed.some(c => c.info.reading > 0);
+      const anyReading = computed.some(c => shouldShowReading(c.info, nowSec));
       const anyWarn1 = computed.some(c => c.info.warn1M !== null);
       const anyWarn2 = computed.some(c => c.info.warn2M !== null);
       const w1Set = new Set(computed.filter(c => c.info.warn1M !== null).map(c => Number(c.ex.warn1Mins)));
@@ -2245,6 +2269,7 @@
       const ROW_ACCENTS = ["#5D1218", "#1D4ED8", "#15803D", "#B45309", "#6D28D9"];
       const rowsHtml = computed.map(({ ex, info }, idx) => {
         const accent = ROW_ACCENTS[idx % ROW_ACCENTS.length];
+        const showRead = shouldShowReading(info, nowSec);
         const remHtml = (state.showRemaining && info.phase !== "upcoming" && info.phase !== "ended")
           ? `<span class="end-time-rem">${escapeHtml(formatRemaining(info.remainingSec))}</span>`
           : "";
@@ -2256,13 +2281,13 @@
               <span>${escapeHtml(ex.title)}</span>
             </div>
             <div class="multi-exam-sub">
-              ${info.reading > 0 ? `${info.reading}m reading + ` : "No reading · "}${formatDuration(info.duration)}
+              ${showRead ? `${info.reading}m reading + ` : ""}${formatDuration(info.duration)}
             </div>
           </td>
           <td class="num">
-            <span class="status-pill status-${info.phase}" style="font-size:calc(0.86rem * var(--ui-scale)); padding:5px 12px;">${escapeHtml(info.label)}</span>
+            <span class="status-pill status-${info.phase}" style="font-size:calc(0.82rem * var(--ui-scale)); padding:4px 10px;">${escapeHtml(info.label)}</span>
           </td>
-          ${anyReading ? `<td class="num"><span class="multi-time ${info.reading === 0 ? "muted" : ""}">${info.reading > 0 ? `${formatDisplayTime(info.openM)}–${formatDisplayTime(info.startM)}` : "—"}</span></td>` : ""}
+          ${anyReading ? `<td class="num"><span class="multi-time ${!showRead ? "muted" : ""}">${showRead ? `${formatDisplayTime(info.openM)}–${formatDisplayTime(info.startM)}` : "—"}</span></td>` : ""}
           <td class="num"><span class="multi-time">${formatDisplayTime(info.startM)}</span></td>
           ${anyWarn1 ? `<td class="num"><span class="multi-time warn-time ${info.warn1M === null ? "muted" : ""}">${info.warn1M !== null ? formatDisplayTime(info.warn1M) : "—"}</span>${info.warn1M !== null && w1Set.size > 1 ? `<span class="multi-warn-tag">${ex.warn1Mins}m left</span>` : ""}</td>` : ""}
           ${anyWarn2 ? `<td class="num"><span class="multi-time warn-time ${info.warn2M === null ? "muted" : ""}">${info.warn2M !== null ? formatDisplayTime(info.warn2M) : "—"}</span>${info.warn2M !== null && w2Set.size > 1 ? `<span class="multi-warn-tag">${ex.warn2Mins}m left</span>` : ""}</td>` : ""}
@@ -2270,10 +2295,7 @@
         </tr>`;
       }).join("");
 
-      container.innerHTML = `
-        <div class="multi-board">
-          <table class="multi-table">
-            <thead>
+      const theadHtml = `
               <tr>
                 <th>Examination Paper</th>
                 <th class="num">Status</th>
@@ -2282,11 +2304,8 @@
                 ${anyWarn1 ? `<th class="num">${escapeHtml(w1Header)}</th>` : ""}
                 ${anyWarn2 ? `<th class="num">${escapeHtml(w2Header)}</th>` : ""}
                 <th class="num">End Time</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>`;
+              </tr>`;
+      commitMultiTable(container, theadHtml, rowsHtml);
     }
 
     function updateAlertBanner(alertObj) {
@@ -2601,21 +2620,25 @@
           saveState();
           tickClock();
         });
-        card.querySelector(".ed-w1").addEventListener("change", e => {
+        const onW1 = e => {
           ex.warn1Mins = Math.max(1, Number(e.target.value) || 30);
           saveState();
           tickClock();
-        });
+        };
+        card.querySelector(".ed-w1").addEventListener("input", onW1);
+        card.querySelector(".ed-w1").addEventListener("change", onW1);
         card.querySelector(".ed-w2-on").addEventListener("change", e => {
           ex.warn2Enabled = e.target.checked;
           saveState();
           tickClock();
         });
-        card.querySelector(".ed-w2").addEventListener("change", e => {
+        const onW2 = e => {
           ex.warn2Mins = Math.max(1, Number(e.target.value) || 5);
           saveState();
           tickClock();
-        });
+        };
+        card.querySelector(".ed-w2").addEventListener("input", onW2);
+        card.querySelector(".ed-w2").addEventListener("change", onW2);
 
         card.querySelector(".ed-extra25").addEventListener("click", () => duplicateExtraTime(ex, 0.25));
         card.querySelector(".ed-extra50").addEventListener("click", () => duplicateExtraTime(ex, 0.50));
@@ -3040,9 +3063,14 @@
       else if (k === "]") document.getElementById("btnClockUp").click();
     });
 
-    // Register Service Worker for offline PWA caching when hosted over HTTPS
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+    // Register Service Worker only on real hosted domains (auto-clear on localhost so updates always appear immediately)
+    if ("serviceWorker" in navigator) {
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (isLocal) {
+        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+      } else if (location.protocol === "https:") {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
     }
 
     // Boot
