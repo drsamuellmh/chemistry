@@ -126,6 +126,33 @@
             </ul>
           </div>
         </div>
+        <h3 style="margin-top:24px">Constructing Full-Mark IB Data Tables (Practical Book &sect;4.2)</h3>
+        <div class="grid-2" style="margin-top:10px">
+          <div class="card top-green">
+            <h4>Mandatory Table Features</h4>
+            <ul>
+              <li><strong>Descriptive title</strong> stating the reaction and variables (never just &ldquo;Results&rdquo;).</li>
+              <li><strong>Column headings</strong> include quantity, uncertainty, and unit: e.g. <code>Titre volume / (&plusmn;0.10) cm<sup>3</sup></code>.</li>
+              <li><strong>No units inside data cells</strong>; consistent decimal places down every column.</li>
+              <li>Separate <strong>raw data</strong> clearly from <strong>processed data</strong> (means, rates, &Delta;<i>H</i>).</li>
+            </ul>
+          </div>
+          <div class="card top-blue">
+            <h4>Example IB Titration Table Heading Format</h4>
+            <div class="table-wrap" style="margin-top:8px">
+              <table>
+                <thead>
+                  <tr><th>Trial</th><th>Initial / (&plusmn;0.05) cm<sup>3</sup></th><th>Final / (&plusmn;0.05) cm<sup>3</sup></th><th>Titre / (&plusmn;0.10) cm<sup>3</sup></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1 (rough)</td><td>0.00</td><td>25.20</td><td>25.20</td></tr>
+                  <tr><td>2</td><td>0.10</td><td>24.75</td><td>24.65</td></tr>
+                  <tr><td>3</td><td>0.00</td><td>24.70</td><td>24.70</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -260,6 +287,35 @@
             </ul>
           </div>
         </div>
+        <h3 style="margin-top:24px">Linearising Non-Linear Data <span class="badge hl">HL Emphasis</span> (Practical Book &sect;4.1.3)</h3>
+        <p style="max-width:var(--read)">In HL Paper 1B and IAs, curves are transformed into straight lines (<code><i>y</i> = <i>mx</i> + <i>c</i></code>) so chemical constants can be read directly from the gradient and y-intercept:</p>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr><th>Chemical Relationship</th><th>Linearised Equation</th><th>Plot (<i>y</i> vs <i>x</i>)</th><th>Gradient (<i>m</i>)</th><th>y-Intercept (<i>c</i>)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>First-order kinetics</strong></td><td>ln[A] = &minus;<i>kt</i> + ln[A]<sub>0</sub></td><td>ln[A] vs <i>t</i></td><td>&minus;<i>k</i></td><td>ln[A]<sub>0</sub></td></tr>
+              <tr><td><strong>Second-order kinetics</strong></td><td>1/[A] = <i>kt</i> + 1/[A]<sub>0</sub></td><td>1/[A] vs <i>t</i></td><td><i>k</i></td><td>1/[A]<sub>0</sub></td></tr>
+              <tr><td><strong>Arrhenius equation</strong></td><td>ln <i>k</i> = (&minus;<i>E</i><sub>a</sub> / <i>R</i>)(1/<i>T</i>) + ln <i>A</i></td><td>ln <i>k</i> vs 1/<i>T</i> (K<sup>&minus;1</sup>)</td><td>&minus;<i>E</i><sub>a</sub> / <i>R</i></td><td>ln <i>A</i></td></tr>
+              <tr><td><strong>Power law (<i>y</i> = <i>kx</i><sup><i>n</i></sup>)</strong></td><td>ln <i>y</i> = <i>n</i> ln <i>x</i> + ln <i>k</i></td><td>ln <i>y</i> vs ln <i>x</i></td><td><i>n</i></td><td>ln <i>k</i></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Paper 1B Gradient &amp; Error-Bar Rules</span>
+          <p><strong>Two classic Paper 1B graphing traps:</strong> (1) Why must you pick two far-apart points <em>on the line of best fit</em> rather than two raw plotted data points when computing a gradient? (2) If the vertical error bars of two adjacent data points <strong>overlap</strong>, what does that tell you about the difference between them?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>(1) Points ON the best-fit line:</strong> Raw data points contain individual random scatter; the best-fit line averages scatter across the whole data set, so reading two widely spaced points on the line gives a far more accurate gradient.</li>
+                <li><strong>(2) Overlapping error bars:</strong> Overlapping vertical error bars indicate that the difference between those two values is <strong>not statistically significant</strong> within experimental uncertainty.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -268,6 +324,12 @@
       <div class="wrap">
         <p class="sec-label hl">Step 5 of 5 &middot; Uncertainty Bars &amp; Exam Practice</p>
         <h2>Uncertainty Bars, Worked Paper 1B/2 &amp; Quick Check</h2>
+
+        <div class="video-card">
+          <span class="vc-kicker">Watch &amp; Reflect &middot; Mr Lee&apos;s Errors &amp; Uncertainty Video Hub (6 Videos)</span>
+          <p><strong>Recommended video:</strong> <em>Uncertainties, Errors &amp; Graphical Techniques</em>. Watch how to plot vertical error bars, judge best-fit lines, and evaluate gradients from max/min slopes on IB Paper 1B graphs.</p>
+          <a class="vc-link" href="https://www.notion.so/cikgukimia/9565c0dab826839d9ec181997f827545" target="_blank" rel="noopener noreferrer">Open Errors &amp; Uncertainty Videos (Notion) &rarr;</a>
+        </div>
 
         <div class="grid-2">
           <div class="card top-purple">
@@ -425,10 +487,10 @@
       {
         q: "What is the standard IB rule of thumb for choosing an appropriate linear scale on a plotted graph?",
         o: [
-          "The plotted points should occupy at least half (50%) of the grid in both directions without jumps.",
-          "Always include a broken axis jump so the points sit in the top right corner.",
-          "Every grid square must represent exactly 1 unit regardless of the data range.",
-          "Only label every fifth grid line and omit units on the axes."
+          "Plotted points fill at least 50% of the grid in both directions.",
+          "Use a broken axis jump so points sit in the top right corner.",
+          "Every grid square must equal exactly 1 unit for any data range.",
+          "Label only every fifth grid line and omit units on the axes."
         ],
         a: 0,
         e: "An appropriate linear scale has no jumps and makes plotted points fill at least 50% of the grid (if you can double the scale and still fit all points, the scale is too small)."
@@ -469,10 +531,10 @@
       {
         q: "On an energy profile diagram, a point where the gradient changes from positive to zero to negative is a:",
         o: [
-          "Minimum representing the products.",
+          "Minimum representing the stable products.",
           "y-intercept representing the entropy change.",
-          "Maximum representing the transition state (activated complex).",
-          "Horizontal asymptote representing dynamic equilibrium."
+          "Maximum representing the transition state.",
+          "Horizontal asymptote representing equilibrium."
         ],
         a: 2,
         e: "A maximum (gradient + → 0 → −) corresponds to the energy peak of the transition state; minima (− → 0 → +) represent reactants and products."
@@ -492,12 +554,12 @@
         q: "A student calculates the gradient of a volume-vs-time tangent as <code>18.0 cm<sup>3</sup> min<sup>&minus;1</sup></code>. What is this rate in <code>cm<sup>3</sup> s<sup>&minus;1</sup></code>?",
         o: [
           "1080 cm<sup>3</sup> s<sup>&minus;1</sup>",
-          "0.30 cm<sup>3</sup> s<sup>&minus;1</sup>",
+          "0.300 cm<sup>3</sup> s<sup>&minus;1</sup>",
           "3.33 cm<sup>3</sup> s<sup>&minus;1</sup>",
-          "0.18 cm<sup>3</sup> s<sup>&minus;1</sup>"
+          "0.180 cm<sup>3</sup> s<sup>&minus;1</sup>"
         ],
         a: 1,
-        e: "Because 1 minute = 60 seconds, 18.0 cm³ per minute = 18.0 / 60 = 0.30 cm³ s⁻¹."
+        e: "Because 1 minute = 60 seconds (exact), 18.0 cm³ min⁻¹ ÷ 60 = 0.300 cm³ s⁻¹ (3 s.f.)."
       }
     ], { title: "T3.4 Quick Check (8 Questions)" });
   </script>

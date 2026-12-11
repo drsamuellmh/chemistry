@@ -242,6 +242,20 @@
           </div>
           <div class="result-strip" id="sf-out" aria-live="polite"></div>
         </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Practical Book &sect;3.5 False Precision Trap</span>
+          <p><strong>Think before checking:</strong> A student writes <code>2.54712 &plusmn; 0.001 g</code> for a balance reading and <code>3553 &plusmn; 89 J</code> for a calorimetry heat energy. Why do both lose Paper 1B marks, and how should each be reported?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><code>2.54712 &plusmn; 0.001 g</code> claims 5 d.p. when the uncertainty is at the 3rd d.p. &rarr; report <strong><code>2.547 &plusmn; 0.001 g</code></strong>.</li>
+                <li><code>3553 &plusmn; 89 J</code>: rounding absolute uncertainty to 1 s.f. gives <code>&plusmn;90 J</code> (tens place), so round the value to the tens place too &rarr; <strong><code>3550 &plusmn; 90 J</code></strong> (or <code>3.55 &plusmn; 0.09 kJ</code>).</li>
+              </ul>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -429,15 +443,15 @@
         e: "Leading zeros (0.0) are not significant; the trapped zero (between 3 and 4) and the trailing zero after a decimal point are significant → 3, 0, 4, 0 = 4 s.f."
       },
       {
-        q: "A copper(II) sulfate solution absorbs red light of wavelength <code>635 nm</code>. What is this wavelength in metres in standard form?",
+        q: "A cobalt(II) chloride solution absorbs light of wavelength <code>485 nm</code>. What is this wavelength in metres in standard form?",
         o: [
-          "6.35 &times; 10<sup>&minus;9</sup> m",
-          "6.35 &times; 10<sup>&minus;6</sup> m",
-          "6.35 &times; 10<sup>&minus;7</sup> m",
-          "6.35 &times; 10<sup>&minus;11</sup> m"
+          "4.85 &times; 10<sup>&minus;9</sup> m",
+          "4.85 &times; 10<sup>&minus;6</sup> m",
+          "4.85 &times; 10<sup>&minus;7</sup> m",
+          "4.85 &times; 10<sup>&minus;11</sup> m"
         ],
         a: 2,
-        e: "nano- (n) = 10⁻⁹, so 635 nm = 635 × 10⁻⁹ m = 6.35 × 10⁻⁷ m."
+        e: "nano- (n) = 10⁻⁹, so 485 nm = 485 × 10⁻⁹ m = 4.85 × 10⁻⁷ m."
       },
       {
         q: "An enthalpy change is <code>&minus;4.20 MJ</code>. What is this energy expressed in kilojoules (kJ) in standard form?",
@@ -451,7 +465,7 @@
         e: "1 MJ = 10⁶ J = 10³ kJ, so −4.20 MJ = −4.20 × 10³ kJ."
       },
       {
-        q: "What is the number of significant figures in the integer <code>640</code> (written with no decimal point)?",
+        q: "What is the number of significant figures in the integer <code>820</code> (written with no decimal point)?",
         o: [
           "3",
           "2",
@@ -459,7 +473,7 @@
           "4"
         ],
         a: 1,
-        e: "Trailing zeros in a whole number without a decimal point are not significant, so 640 has 2 significant figures (6 and 4)."
+        e: "Trailing zeros in a whole number without a decimal point are not significant, so 820 has 2 significant figures (8 and 2)."
       },
       {
         q: "A student adds two measured masses: <code>14.25 g + 0.6 g</code>. How should the total mass be rounded using the addition/subtraction rule?",
@@ -484,15 +498,15 @@
         e: "In calorimetry (q = mcΔT), lowercase c is specific heat capacity (4.18 J g⁻¹ K⁻¹ for liquid water)."
       },
       {
-        q: "Which value shows <code>1.0478</code> correctly rounded to 3 significant figures?",
+        q: "Which value shows <code>2.0684</code> correctly rounded to 3 significant figures?",
         o: [
-          "1.04",
-          "1.048",
-          "1.05",
-          "1.10"
+          "2.06",
+          "2.068",
+          "2.07",
+          "2.10"
         ],
         a: 2,
-        e: "The first three significant digits are 1, 0, 4; the fourth digit (deciding digit) is 7 ≥ 5, so 4 rounds up to 5 → 1.05."
+        e: "The first three significant digits are 2, 0, 6; the fourth digit (deciding digit) is 8 ≥ 5, so 6 rounds up to 7 → 2.07."
       }
     ], { title: "T3.2 Quick Check (8 Questions)" });
   </script>

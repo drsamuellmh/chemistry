@@ -116,7 +116,7 @@
         <p style="max-width:var(--read)">A <strong>database</strong> is a structured collection of information that can be searched, sorted, filtered, and analysed rapidly. Databases store text, numbers, 2D/3D molecular structures, spectra, and reaction conditions. In IB Chemistry (especially database IAs), chemists extract:</p>
 
         <div class="card" style="margin-top:14px">
-          <ul style="columns:2;column-gap:28px">
+          <ul class="cols-2">
             <li>Formulae of polyatomic ions</li>
             <li>Physical properties (m.p., b.p., density)</li>
             <li>Thermodynamic values (&Delta;<i>H</i>, <i>S</i>, &Delta;<i>G</i>)</li>
@@ -255,6 +255,42 @@
             <svg id="cal-svg" viewBox="0 0 420 260" style="width:100%;height:auto;display:block" role="img" aria-label="Interactive calibration curve of absorbance against concentration with tie-lines for an unknown sample"></svg>
             <div class="card" id="cal-out" aria-live="polite"></div>
           </div>
+        </div>
+
+        <h3 style="margin-top:24px">Colorimetry &amp; Spectrophotometry: Common Errors &amp; Specific Improvements (Book &sect;2.5)</h3>
+        <p style="max-width:var(--read)">The <strong>Beer&ndash;Lambert Law</strong> states <code><i>A</i> = &epsilon;<i>cl</i></code> (where <i>A</i> = absorbance [unitless], &epsilon; = molar absorptivity, <i>c</i> = concentration, <i>l</i> = path length = 1.00 cm) and <code><i>A</i> = &minus;log<sub>10</sub>(<i>I</i> / <i>I</i><sub>0</sub>) = &minus;log<sub>10</sub>(<i>T</i>)</code>. Always select the <strong>complementary colour wavelength (&lambda;<sub>max</sub>)</strong> for maximum sensitivity.</p>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr><th>Colorimetry Error</th><th>Directional Effect on Absorbance (<i>A</i>)</th><th>Specific IB Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fingerprints or smudges on clear cuvette faces</td><td>Blocks light &rarr; <i>A</i> <strong>too HIGH</strong> (systematic)</td><td>Handle cuvettes by frosted sides only; wipe clear faces with lint-free tissue before each reading.</td></tr>
+              <tr><td>Not zeroing instrument with a solvent blank</td><td>All absorbance values offset (systematic)</td><td>Fill cuvette with pure solvent (blank) and set <i>A</i> = 0.000 (100% transmittance) before standards.</td></tr>
+              <tr><td>Air bubbles clinging inside cuvette</td><td>Scatters light &rarr; erratic <i>A</i> (random)</td><td>Tap cuvette gently before placing in holder; measure each standard in triplicate.</td></tr>
+              <tr><td>Using wrong wavelength instead of &lambda;<sub>max</sub></td><td>Low sensitivity &rarr; larger % uncertainty</td><td>Run a 400&ndash;700 nm scan to identify &lambda;<sub>max</sub>, and prepare &ge;5 standards in volumetric flasks.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Watch &amp; Reflect &middot; Mr Lee&apos;s Model Laboratory Video (#6)</span>
+          <p><strong>Video:</strong> <em>Using a Spectrophotometer</em>. Watch how the blank cuvette zeroes the instrument and how the clear optical faces are aligned with the light beam.</p>
+          <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Open Model Laboratory Videos (Notion) &rarr;</a>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; May 2025 Paper 1B Colorimetry &amp; Beer&ndash;Lambert</span>
+          <p><strong>Exam Scenario (May 2025 TZ1 &amp; TZ2):</strong> (1) A student reads the concentration of a high-concentration <code>0.600 mol dm<sup>&minus;3</sup></code> CuSO<sub>4</sub> solution from a calibration curve and gets a slightly different answer from using the linear equation <i>A</i> = <i>mc</i>. Why? (2) Solution X looks yellow while Solution Y looks blue; which absorbs higher-energy light?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>(1) High-concentration deviation:</strong> The Beer&ndash;Lambert Law is strictly linear only for <strong>dilute</strong> solutions; at higher concentrations, solute&ndash;solute interactions cause the curve to flatten below the linear line.</li>
+                <li><strong>(2) Complementary colour energy:</strong> Yellow solution X absorbs complementary <strong>violet/blue light</strong> (shorter wavelength, higher frequency &rarr; <strong>higher energy</strong>), whereas blue solution Y absorbs lower-energy orange/red light.</li>
+              </ul>
+            </div>
+          </details>
         </div>
       </div>
     </section>

@@ -67,6 +67,27 @@
             </div>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">Accuracy, Precision, Reliability &amp; Validity (Practical Book &sect;3.1)</h3>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr><th>Concept</th><th>Question It Answers</th><th>Affected By</th><th>How to Improve</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Accuracy</strong></td><td>How close is the result to the true / literature value?</td><td>Systematic errors</td><td>Calibrate instruments, insulate calorimeter, fix procedural bias.</td></tr>
+              <tr><td><strong>Precision</strong></td><td>How closely do repeated measurements agree with each other?</td><td>Random errors &amp; instrument resolution</td><td>Use finer instruments (e.g. &plusmn;0.1 &deg;C probe), repeat and average.</td></tr>
+              <tr><td><strong>Reliability</strong></td><td>Do repeated trials give consistent results (e.g. concordant titres within 0.10 cm<sup>3</sup>)?</td><td>Inconsistent technique / few trials</td><td>Standardise method, control variables, perform &ge;3&ndash;5 trials.</td></tr>
+              <tr><td><strong>Validity</strong></td><td>Does the experiment actually measure what the research question asks?</td><td>Uncontrolled variables / wrong method</td><td>Proper experimental design and strict control of confounding variables.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Watch &amp; Reflect &middot; Mr Lee&apos;s Errors &amp; Uncertainty Videos (6 Tutorials)</span>
+          <p><strong>Videos:</strong> <em>Uncertainties, Errors &amp; Graphical Techniques</em>, <em>Random vs Systematic Error</em>, <em>Short &amp; Full Propagation Tutorials</em>, <em>Paper 1 Exam Problems</em>, and <em>Applying Uncertainty Analysis in Your IA</em>. Before watching, write down one example of a measurement that is <strong>precise but not accurate</strong>.</p>
+          <a class="vc-link" href="https://www.notion.so/cikgukimia/9565c0dab826839d9ec181997f827545" target="_blank" rel="noopener noreferrer">Open Errors &amp; Uncertainty Videos (Notion) &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -160,6 +181,37 @@
             <div class="field-box" id="up-db-box"><label for="up-db">Abs unc &Delta;<i>b</i></label><input type="number" id="up-db" value="0.10" step="any"></div>
           </div>
           <div class="result-strip" id="up-out" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:24px">Identifying the Largest % Uncertainty Contributor (Practical Book &sect;3.6 &amp; &sect;3.7)</h3>
+        <p style="max-width:var(--read)">A favourite Paper 1B question asks: <em>&ldquo;Which measurement contributes most to the overall uncertainty, and how would you reduce it?&rdquo;</em> Always compare <strong>percentage uncertainties</strong> (never raw absolute uncertainties):</p>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr><th>Titration Measurement</th><th>Recorded Value</th><th>Absolute Unc</th><th>% Uncertainty</th><th>Evaluation Verdict</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pipette volume <i>V</i>(HCl)</td><td>25.00 cm<sup>3</sup></td><td>&plusmn;0.04 cm<sup>3</sup></td><td>0.16%</td><td>Smallest contributor</td></tr>
+              <tr><td>Burette titre <i>V</i>(NaOH)</td><td>24.70 cm<sup>3</sup></td><td>&plusmn;0.10 cm<sup>3</sup></td><td>0.40%</td><td>Moderate contributor</td></tr>
+              <tr><td>Standard [NaOH]</td><td>0.100 mol dm<sup>&minus;3</sup></td><td>&plusmn;0.001 mol dm<sup>&minus;3</sup></td><td><strong>1.00%</strong></td><td><strong>Largest contributor</strong> &rarr; target first</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Nov 2025 Paper 1B &amp; Zero-Error Cancellation</span>
+          <p><strong>Two high-level Paper 1B traps to think through:</strong><br>
+          (1) A burette has a zero error of <code>+0.08 cm<sup>3</sup></code>. A student records initial = <code>0.08 cm<sup>3</sup></code> and final = <code>24.83 cm<sup>3</sup></code>, obtaining titre = <code>24.75 cm<sup>3</sup></code>. Is the titre affected by that systematic zero error?<br>
+          (2) In calorimetry (Nov 2025 TZ3), Student A uses a &plusmn;0.5 &deg;C thermometer and Student B uses a &plusmn;0.1 &deg;C probe, yet both get an 18% error below the literature &Delta;<i>H</i>. Does Student B&apos;s higher precision significantly improve accuracy?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>(1) Zero-error cancellation:</strong> Although each individual reading is systematically 0.08 cm<sup>3</sup> too high, subtracting <code>final &minus; initial</code> cancels out the constant offset, so the delivered titre (<code>24.75 cm<sup>3</sup></code>) is unchanged.</li>
+                <li><strong>(2) Precision vs systematic heat loss (Nov 2025 TZ3):</strong> No: because the 18% discrepancy is dominated by <strong>systematic heat loss</strong> (far larger than either thermometer&apos;s % uncertainty), switching to a finer probe improves <em>precision</em> but barely improves <em>accuracy</em> until heat loss is reduced.</li>
+              </ul>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -457,9 +509,9 @@
         q: "A student&apos;s experimental molar mass has a <strong>percentage error of 2.1%</strong> and a <strong>total propagated percentage uncertainty of 4.5%</strong>. What does this indicate?",
         o: [
           "Large systematic heat losses must have occurred during the reaction.",
-          "The student used the wrong stoichiometry in the balanced equation.",
-          "The literature value lies inside the uncertainty range, so random apparatus uncertainty accounts for the difference.",
-          "Repeating the experiment will increase the percentage error above 4.5%."
+          "The student applied the wrong mole ratio in the balanced equation.",
+          "The literature value lies inside the apparatus uncertainty range.",
+          "Repeating the experiment will raise the percentage error above 4.5%."
         ],
         a: 2,
         e: "Because % error (2.1%) ≤ total % uncertainty (4.5%), the accepted literature value falls within the student's uncertainty range."

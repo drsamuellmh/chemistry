@@ -1,19 +1,21 @@
 /* ==========================================================================
-   Tools 1, 2 & 3: Experimental Techniques, Technology & Mathematics
-   Student-First Navigation, Step Engine & Quick Check
-   Dr Samuel Lee · ISNS · Cikgu Kimia · Plain JS, zero external requests.
+   Tools 1, 2 & 3 + Inquiry & Paper 1B Mastery · Student-First Navigation & Step Engine
+   Dr Samuel Lee · ISNS · Cikgu Kimia · Plain JS, zero external CDN requests.
    ========================================================================== */
 
 const LESSONS = [
-  { file: "index.html",                              title: "Course Map, Data Booklet & Practical Glossary",         short: "Course Map",          num: "Tools", level: "ALL", group: "MAP", idxLabel: "Course Map" },
-  { file: "t1-safety-ethics-environment.html",       title: "Safety, Hazards, Risk Assessment, Green Chemistry & Ethics", short: "T1.1 Safety & Ethics", num: "T1.1", level: "SL",  group: "T1",  idxLabel: "Tool 1 · 1 of 3" },
-  { file: "t2-measuring-variables.html",             title: "Measuring Variables & Apparatus Precision",               short: "T1.2 Measuring",      num: "T1.2",  level: "SL",  group: "T1",  idxLabel: "Tool 1 · 2 of 3" },
-  { file: "t3-applying-techniques.html",             title: "Applying Laboratory, Volumetric & Purification Techniques", short: "T1.3 Techniques",   num: "T1.3",  level: "SL",  group: "T1",  idxLabel: "Tool 1 · 3 of 3" },
-  { file: "t4-technology-data-and-modelling.html",   title: "Sensors, Databases, Spreadsheets & Computer Modelling", short: "T2 Technology",       num: "T2",    level: "SL",  group: "T2",  idxLabel: "Tool 2 · 1 of 1" },
-  { file: "t5-general-mathematics.html",             title: "General Mathematics, Percentages, Proportionality & Rates", short: "T3.1 General Math", num: "T3.1",  level: "SL+HL", group: "T3", idxLabel: "Tool 3 · 1 of 4" },
-  { file: "t6-units-symbols-sigfigs.html",           title: "SI Units, Prefixes, Chemistry Symbols & Significant Figures", short: "T3.2 Units & SF", num: "T3.2",  level: "SL",  group: "T3",  idxLabel: "Tool 3 · 2 of 4" },
-  { file: "t7-processing-uncertainties.html",        title: "Processing & Propagating Uncertainties, Errors & R²",     short: "T3.3 Uncertainties",  num: "T3.3",  level: "SL+HL", group: "T3", idxLabel: "Tool 3 · 3 of 4" },
-  { file: "t8-graphing-in-chemistry.html",           title: "Graphing, Gradients, Intercepts, Areas & Error Bars",     short: "T3.4 Graphing",       num: "T3.4",  level: "SL",  group: "T3",  idxLabel: "Tool 3 · 4 of 4" }
+  { file: "index.html",                              title: "Course Map, Data Booklet & 55-Term Glossary",                 short: "Course Map",          num: "Tools", level: "ALL",   group: "MAP",  idxLabel: "Course Map" },
+  { file: "t1-safety-ethics-environment.html",       title: "Safety, Hazards, Risk Assessment, Green Chemistry & Ethics",  short: "T1.1 Safety & Ethics", num: "T1.1", level: "SL",    group: "T1",   idxLabel: "Tool 1 · 1 of 4" },
+  { file: "t2-measuring-variables.html",             title: "Measuring Variables & 14-Instrument Precision Table",         short: "T1.2 Measuring",       num: "T1.2", level: "SL",    group: "T1",   idxLabel: "Tool 1 · 2 of 4" },
+  { file: "t3-applying-techniques.html",             title: "Applying Lab Techniques, Common Errors & Improvements",       short: "T1.3 Techniques",      num: "T1.3", level: "SL",    group: "T1",   idxLabel: "Tool 1 · 3 of 4" },
+  { file: "t9-qualitative-analysis.html",            title: "Qualitative Analysis: Flame, Cation, Anion & Gas Tests",      short: "T1.4 Qual Analysis",   num: "T1.4", level: "SL",    group: "T1",   idxLabel: "Tool 1 · 4 of 4" },
+  { file: "t4-technology-data-and-modelling.html",   title: "Sensors, Databases, Spreadsheets & Calibration Curves",       short: "T2 Technology",        num: "T2",   level: "SL",    group: "T2",   idxLabel: "Tool 2 · 1 of 1" },
+  { file: "t5-general-mathematics.html",             title: "General Mathematics, Percentages, Proportionality & Rates",   short: "T3.1 General Math",    num: "T3.1", level: "SL+HL", group: "T3",   idxLabel: "Tool 3 · 1 of 4" },
+  { file: "t6-units-symbols-sigfigs.html",           title: "SI Units, Prefixes, Chemistry Symbols & Significant Figures", short: "T3.2 Units & SF",      num: "T3.2", level: "SL",    group: "T3",   idxLabel: "Tool 3 · 2 of 4" },
+  { file: "t7-processing-uncertainties.html",        title: "Uncertainties, Accuracy/Precision, Propagation & R²",         short: "T3.3 Uncertainties",   num: "T3.3", level: "SL+HL", group: "T3",   idxLabel: "Tool 3 · 3 of 4" },
+  { file: "t8-graphing-in-chemistry.html",           title: "Data Tables, Graphing, HL Linearisation & Error Bars",        short: "T3.4 Graphing",        num: "T3.4", level: "SL+HL", group: "T3",   idxLabel: "Tool 3 · 4 of 4" },
+  { file: "t10-inquiry-and-paper1b-strategy.html",   title: "Inquiry 1–3, Evaluation Templates & Paper 1B Strategy",       short: "I1–I3 Paper 1B",       num: "I1–3", level: "SL+HL", group: "INQ",  idxLabel: "Inquiry & 1B" },
+  { file: "quiz-paper1b-comprehensive.html",         title: "Full Paper 1B & Tools 1–3 Exam Quiz (24 Qs)",                 short: "24-Q Exam Quiz",       num: "Quiz", level: "SL+HL", group: "QUIZ", idxLabel: "24-Q Exam Quiz" }
 ];
 
 function el(tag, cls, html) {
@@ -36,8 +38,8 @@ function mountNav(activeFile) {
 
   host.className = "wrap head-main";
   const defaultLabel = activeFile === "index.html"
-    ? "All 8 Lessons &#9662;"
-    : curLesson.idxLabel + " &middot; All Lessons &#9662;";
+    ? 'All 11 Modules <span aria-hidden="true">&#9662;</span>'
+    : curLesson.idxLabel + ' &middot; All Modules <span aria-hidden="true">&#9662;</span>';
 
   host.innerHTML =
     '<div class="brand-group">' +
@@ -56,7 +58,12 @@ function mountNav(activeFile) {
 
   function renderCard(l) {
     const cur = l.file === activeFile ? ' aria-current="page"' : "";
-    const cls = "drawer-link" + (l.group === "T2" ? " tool2-item" : l.group === "T3" ? " tool3-item" : "");
+    const cls = "drawer-link" + (
+      l.group === "T2" ? " tool2-item" :
+      l.group === "T3" ? " tool3-item" :
+      l.group === "INQ" ? " inq-item" :
+      l.group === "QUIZ" ? " quiz-item" : ""
+    );
     return '<a class="' + cls + '" href="' + l.file + '"' + cur + '><strong>' + l.idxLabel + '</strong>' + l.title + '</a>';
   }
 
@@ -64,17 +71,20 @@ function mountNav(activeFile) {
   const t1Cards = LESSONS.filter(function (l) { return l.group === "T1"; }).map(renderCard).join("");
   const t2Cards = LESSONS.filter(function (l) { return l.group === "T2"; }).map(renderCard).join("");
   const t3Cards = LESSONS.filter(function (l) { return l.group === "T3"; }).map(renderCard).join("");
+  const inqQuizCards = LESSONS.filter(function (l) { return l.group === "INQ" || l.group === "QUIZ"; }).map(renderCard).join("");
 
   drawer.innerHTML =
     '<div class="wrap">' +
       '<div class="drawer-group-label">Overview &amp; Data Booklet Reference</div>' +
       '<div class="drawer-grid">' + mapCard + '</div>' +
-      '<div class="drawer-group-label">Tool 1 &middot; Experimental Techniques (T1.1 to T1.3)</div>' +
+      '<div class="drawer-group-label">Tool 1 &middot; Experimental Techniques &amp; Qualitative Analysis (T1.1 to T1.4)</div>' +
       '<div class="drawer-grid">' + t1Cards + '</div>' +
       '<div class="drawer-group-label">Tool 2 &middot; Technology (T2)</div>' +
       '<div class="drawer-grid">' + t2Cards + '</div>' +
-      '<div class="drawer-group-label">Tool 3 &middot; Mathematics (T3.1 to T3.4 &middot; includes HL Exponents &amp; Exponentials)</div>' +
+      '<div class="drawer-group-label">Tool 3 &middot; Mathematics, Uncertainties &amp; Graphing (T3.1 to T3.4)</div>' +
       '<div class="drawer-grid">' + t3Cards + '</div>' +
+      '<div class="drawer-group-label">Inquiry 1&ndash;3, Paper 1B Strategy &amp; Full Exam Quiz</div>' +
+      '<div class="drawer-grid">' + inqQuizCards + '</div>' +
     '</div>';
   siteHead.appendChild(drawer);
 
@@ -82,7 +92,7 @@ function mountNav(activeFile) {
   function setDrawerOpen(open) {
     drawer.hidden = !open;
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.innerHTML = open ? "Close menu &#10005;" : defaultLabel;
+    btn.innerHTML = open ? 'Close menu <span aria-hidden="true">&#10005;</span>' : defaultLabel;
   }
 
   btn.addEventListener("click", function (ev) {
@@ -102,7 +112,7 @@ function mountNav(activeFile) {
 
 /* Automatic Guided Step-by-Step Mode on Lesson Pages */
 function mountGuidedSteps(activeFile) {
-  if (activeFile === "index.html") return;
+  if (activeFile === "index.html" || activeFile === "quiz-paper1b-comprehensive.html") return;
   const lessonIdx = LESSONS.findIndex(function (l) { return l.file === activeFile; });
   const nextLesson = lessonIdx >= 0 && lessonIdx < LESSONS.length - 1 ? LESSONS[lessonIdx + 1] : null;
   const sections = Array.prototype.slice.call(document.querySelectorAll("main > section.block"));
@@ -164,7 +174,9 @@ function mountGuidedSteps(activeFile) {
     let nextIdx = -1;
     if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
       const delta = ev.key === "ArrowRight" ? 1 : -1;
-      nextIdx = (curStep + delta + tabBtns.length) % tabBtns.length;
+      const activeIdx = tabBtns.indexOf(document.activeElement);
+      const baseIdx = activeIdx >= 0 ? activeIdx : curStep;
+      nextIdx = (baseIdx + delta + tabBtns.length) % tabBtns.length;
     } else if (ev.key === "Home") {
       nextIdx = 0;
     } else if (ev.key === "End") {
@@ -210,7 +222,7 @@ function mountGuidedSteps(activeFile) {
       pager.appendChild(nextBtn);
     } else if (nextLesson) {
       const curLesson = LESSONS[lessonIdx];
-      const prefix = (curLesson && nextLesson.group !== curLesson.group) ? "Next Tool" : "Next Lesson";
+      const prefix = (curLesson && nextLesson.group !== curLesson.group) ? "Next Module" : "Next Lesson";
       const finishLink = el("a", "step-pager-btn next tools-next",
         prefix + " &middot; " + nextLesson.short + " &rarr;");
       finishLink.href = nextLesson.file;
@@ -305,19 +317,19 @@ function mountFoot(activeFile) {
   const next = idx >= 0 && idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
   let html = "";
   if (prev) {
-    const prevLbl = prev.file === "index.html" ? "&larr; Course Map" : "&larr; Previous Lesson";
+    const prevLbl = prev.file === "index.html" ? "&larr; Course Map" : "&larr; Previous Module";
     html += '<a href="' + prev.file + '"><small>' + prevLbl + '</small><span>' +
       prev.num + " &middot; " + prev.title + "</span></a>";
   }
   if (next) {
-    html += '<a class="next" href="' + next.file + '"><small>Next Lesson &rarr;</small><span>' +
+    html += '<a class="next" href="' + next.file + '"><small>Next Module &rarr;</small><span>' +
       next.num + " &middot; " + next.title + "</span></a>";
   }
   host.innerHTML = html;
 
   const credit = document.querySelector("[data-credit]");
   if (credit) {
-    credit.textContent = "IB DP Chemistry (Tools 1, 2 & 3 · 2025 Syllabus) · Dr Samuel Lee · ISNS · Keep this link within our class.";
+    credit.textContent = "IB DP Chemistry (Tools 1, 2 & 3 · Inquiry & Paper 1B · 2025 Syllabus) · Dr Samuel Lee · ISNS · Keep this link within our class.";
   }
 }
 
@@ -368,9 +380,12 @@ function quickCheck(container, questions, opts) {
   questions.forEach(function (q, qi) {
     const qEl = el("div", "qc-q");
     const stem = el("div", "stem", '<span class="qn">Q' + (qi + 1) + '.</span> ' + q.q);
+    stem.id = (container.id || "qc") + "-q-" + qi;
     qEl.appendChild(stem);
 
     const optWrap = el("div", "qc-opts");
+    optWrap.setAttribute("role", "group");
+    optWrap.setAttribute("aria-labelledby", stem.id);
     const fb = el("div", "qc-fb");
     fb.setAttribute("aria-live", "polite");
     fb.innerHTML = "";
@@ -391,6 +406,7 @@ function quickCheck(container, questions, opts) {
         const txt = "Score: " + correct + " / " + questions.length;
         scoreTop.textContent = txt;
         scoreBot.textContent = txt;
+        if (typeof opts.onAnswer === "function") opts.onAnswer(q, isRight);
       });
       optWrap.appendChild(b);
     });
@@ -404,6 +420,7 @@ function quickCheck(container, questions, opts) {
   const resetBtn = el("button", "btn", "Reset quick check");
   resetBtn.type = "button";
   resetBtn.addEventListener("click", function () {
+    if (typeof opts.onReset === "function") opts.onReset();
     const fresh = quickCheck(container, questions, opts);
     if (fresh) {
       const firstOpt = fresh.querySelector(".qc-opt");

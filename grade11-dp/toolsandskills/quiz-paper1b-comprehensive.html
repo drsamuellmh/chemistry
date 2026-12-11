@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Full Paper 1B &amp; Tools 1&ndash;3 Exam Quiz (24 Qs) · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile quiz">
+          <span class="z">Quiz</span>
+          <span class="s">24 Qs</span>
+          <span class="n">Paper 1B</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge quiz">Full Paper 1B Exam Quiz</span> Tools 1, 2, 3 + Qualitative Analysis + Inquiry 1&ndash;3</p>
+          <h1>Paper 1B &amp; Tools 1&ndash;3 Exam Practice</h1>
+          <p class="lead">Test your full practical readiness with <strong>24 scenario-based exam questions</strong> modelled on the 2025 IB Chemistry Paper 1B standard. Filter between <strong>SL Core (18 Qs)</strong> and <strong>Full SL + HL (24 Qs)</strong>, receive instant IB markscheme feedback, and use the live per-Tool diagnostic below to spot exactly which module to revise next.</p>
+          <div class="btn-row" style="margin-top:18px" role="group" aria-label="Select quiz level">
+            <button class="btn active" type="button" id="qz-all" aria-pressed="true">Full Quiz: SL + HL (24 Qs)</button>
+            <button class="btn" type="button" id="qz-sl" aria-pressed="false">SL Core Only (18 Qs)</button>
+          </div>
+          <span class="sr-only" id="qz-status" aria-live="polite">Showing all 24 SL and HL Paper 1B exam questions.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="diagnostic-dashboard">
+      <div class="wrap">
+        <p class="sec-label tools">Live Diagnostic Breakdown</p>
+        <h2>Your Score by IB Skill Domain</h2>
+        <div class="breakdown-grid" id="bd-grid"></div>
+
+        <div id="qc-comprehensive"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("quiz-paper1b-comprehensive.html");
+
+    (function () {
+      /* 24 questions: exact 18 SL + 6 HL; full balance {0:6,1:6,2:6,3:6}; SL {0:5,1:5,2:4,3:4}; HL {0:1,1:1,2:2,3:2} */
+      const ALL_QS = [
+        /* --- TOOL 1 (8 Qs: 6 SL + 2 HL) --- */
+        {
+          cat: "T1", hl: false,
+          q: "[Tool 1.1 &middot; Safety] In the sodium thiosulfate + HCl rate lab, a toxic gas is evolved as a reaction product. Which safety statement earns full Paper 1B credit?",
+          o: [
+            "Wear safety goggles and a clean lab coat throughout the experiment.",
+            "Run the reaction in a fume cupboard because toxic SO<sub>2</sub>(g) forms.",
+            "Keep the bench tidy and tie back long hair before pouring the acid.",
+            "Wash all glassware with tap water immediately after timing stops."
+          ],
+          a: 1,
+          e: "IB Paper 1B requires naming the specific hazard (toxic SO₂ gas evolved) linked directly to its matching control measure (fume cupboard)."
+        },
+        {
+          cat: "T1", hl: false,
+          q: "[Tool 1.2 &middot; Apparatus] A student needs to prepare <code>100.0 cm<sup>3</sup></code> of <code>0.03000 mol dm<sup>&minus;3</sup></code> Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> from a <code>0.1500 mol dm<sup>&minus;3</sup></code> stock solution. Which apparatus pair is best?",
+          o: [
+            "20 cm<sup>3</sup> volumetric pipette and 100 cm<sup>3</sup> volumetric flask",
+            "25 cm<sup>3</sup> measuring cylinder and 100 cm<sup>3</sup> glass beaker",
+            "50 cm<sup>3</sup> glass beaker and 100 cm<sup>3</sup> conical flask",
+            "10 cm<sup>3</sup> plastic syringe and 250 cm<sup>3</sup> measuring cylinder"
+          ],
+          a: 0,
+          e: "V₁ = (0.03000 × 100.0) / 0.1500 = 20.00 cm³. Use a 20 cm³ volumetric pipette to transfer the exact aliquot into a 100 cm³ volumetric flask and make up to the mark."
+        },
+        {
+          cat: "T1", hl: false,
+          q: "[Tool 1.3 &middot; Volumetric Error] While preparing a standard Na<sub>2</sub>CO<sub>3</sub> solution, a student forgets to rinse the beaker and funnel into the volumetric flask. How does this affect the actual concentration?",
+          o: [
+            "Randomly higher or lower depending on the temperature of the water.",
+            "Systematically too high because less deionised water is transferred.",
+            "Unchanged because adding deionised water to the mark cancels error.",
+            "Systematically too low because solute remains stuck in the beaker."
+          ],
+          a: 3,
+          e: "Failure to transfer solute quantitatively leaves fewer moles in the volumetric flask, making the true concentration systematically lower than calculated."
+        },
+        {
+          cat: "T1", hl: false,
+          q: "[Tool 1.3 &middot; Titration Rinsing] Before titrating aqueous HCl in a conical flask with NaOH(aq) from a burette, how should the burette and conical flask be rinsed?",
+          o: [
+            "Rinse both the burette and the conical flask with aqueous NaOH(aq).",
+            "Rinse the burette with deionised water and the flask with HCl(aq).",
+            "Rinse the burette with NaOH(aq) and the flask with deionised water.",
+            "Rinse neither piece of glassware so no water droplets stay inside."
+          ],
+          a: 2,
+          e: "Rinsing the burette with titrant (NaOH) prevents dilution; rinsing the conical flask with deionised water only ensures no extra moles of analyte are added."
+        },
+        {
+          cat: "T1", hl: false,
+          q: "[Tool 1.3 &middot; Separation &amp; Recovery] A student separates a two-solid mixture by filtration and finds their percentage recoveries add up to <strong>104%</strong>. What is the most likely systematic cause?",
+          o: [
+            "One or both filtered solids remained damp and retained water.",
+            "The analytical balance was tared before placing the weighing boat.",
+            "Some solid dissolved and passed through the filter into the filtrate.",
+            "The student used fluted filter paper instead of vacuum filtration."
+          ],
+          a: 0,
+          e: "Retained solvent/water adds extra mass to the weighed solid, pushing apparent recovery above 100%. Fix by drying to constant mass."
+        },
+        {
+          cat: "T1", hl: false,
+          q: "[Tool 1.3 &middot; Recrystallisation] During recrystallisation of an impure organic solid, what happens if the student uses <strong>too much</strong> hot solvent to dissolve the crude sample?",
+          o: [
+            "The melting point of the crystals rises above the literature value.",
+            "More product stays dissolved on cooling, lowering percentage yield.",
+            "Insoluble impurities dissolve and cannot be removed by filtration.",
+            "The crystals precipitate immediately before any cooling begins."
+          ],
+          a: 1,
+          e: "Always use the minimum volume of hot solvent; excess solvent holds more desired solute in the cold mother liquor, reducing crystal yield."
+        },
+        {
+          cat: "T1", hl: true,
+          q: "[Tool 1.4 &middot; HL Qualitative Analysis] An unknown aqueous salt gives a <strong>pale blue precipitate</strong> with dropwise NH<sub>3</sub>(aq) that dissolves in excess NH<sub>3</sub>(aq) to form a <strong>deep blue complex</strong>, and a <strong>white precipitate</strong> with dilute HCl + BaCl<sub>2</sub>(aq). Identify the salt.",
+          o: [
+            "FeCl<sub>2</sub>",
+            "CuCl<sub>2</sub>",
+            "ZnSO<sub>4</sub>",
+            "CuSO<sub>4</sub>"
+          ],
+          a: 3,
+          e: "Deep blue complex [Cu(NH₃)₄(H₂O)₂]²⁺ in excess NH₃ confirms Cu²⁺; white BaSO₄ precipitate with HCl + BaCl₂ confirms SO₄²⁻ → CuSO₄."
+        },
+        {
+          cat: "T1", hl: true,
+          q: "[Tool 1.3 &middot; HL Electrolysis] During electrolysis of aqueous CuSO<sub>4</sub> using inert platinum electrodes, copper deposits at the cathode while oxygen gas evolves at the anode. Why is water oxidised instead of SO<sub>4</sub><sup>2&minus;</sup>?",
+          o: [
+            "Sulfate ions carry a positive charge and migrate to the cathode.",
+            "Liquid water has a much higher electrical conductivity than platinum.",
+            "Water has a less positive <i>E</i><sup>&ominus;</sup> (+1.23 V vs +2.01 V), so it oxidises first.",
+            "Aqueous copper(II) ions catalyse the direct breakdown of sulfuric acid."
+          ],
+          a: 2,
+          e: "At the anode, the species with the less positive reduction potential E⊖ is oxidised preferentially: H₂O (+1.23 V) is oxidised far more readily than SO₄²⁻ (+2.01 V)."
+        },
+
+        /* --- TOOL 2 (4 Qs: 3 SL + 1 HL) --- */
+        {
+          cat: "T2", hl: false,
+          q: "[Tool 2 &middot; Colorimetry] Before measuring calibration standards in a spectrophotometer, a student forgets to wipe fingerprints off the clear cuvette faces. How does this affect absorbance readings?",
+          o: [
+            "Systematically too low because smudges reflect light into the sensor.",
+            "Unaffected because zeroing the blank removes smudges on all cuvettes.",
+            "Systematically too high because smudges scatter and block light.",
+            "Always zero because Beer&ndash;Lambert depends only on path length."
+          ],
+          a: 2,
+          e: "Fingerprints on clear optical faces reduce transmitted intensity I, making A = −log₁₀(I/I₀) systematically too high. Always handle by the frosted sides."
+        },
+        {
+          cat: "T2", hl: false,
+          q: "[Tool 2 &middot; Beer&ndash;Lambert] A calibration curve for CuSO<sub>4</sub>(aq) gives <i>A</i> = 2.40<i>c</i> (<i>c</i> in mol dm<sup>&minus;3</sup>) up to 0.40 mol dm<sup>&minus;3</sup>, but a 0.80 mol dm<sup>&minus;3</sup> sample lies below the straight line. Why?",
+          o: [
+            "Beer&ndash;Lambert linearity fails at high concentration due to ion interactions.",
+            "The glass cuvette path length contracted at higher solute concentration.",
+            "Aqueous CuSO<sub>4</sub> stops absorbing visible light above 0.40 mol dm<sup>&minus;3</sup>.",
+            "The data logger automatically switched from absorbance to transmittance."
+          ],
+          a: 0,
+          e: "The Beer–Lambert Law (A = εcl) is strictly linear only for dilute solutions; high concentrations cause deviations below the linear extrapolation."
+        },
+        {
+          cat: "T2", hl: false,
+          q: "[Tool 2 &middot; Sensors &amp; Databases] A student needs to monitor the rate of <code>Mg(s) + 2HCl(aq) &rarr; MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</code> electronically and check literature enthalpy data. Which pair fits best?",
+          o: [
+            "Filter colorimeter + MolView 3D builder",
+            "Melting point station + SDBS spectral library",
+            "Universal indicator paper + PhET States simulation",
+            "Pressure sensor (or pH probe) + NIST WebBook"
+          ],
+          a: 3,
+          e: "A pressure sensor (tracking H₂ gas) or pH probe (tracking H⁺ consumption) logs kinetics continuously; NIST WebBook provides authoritative thermochemical data."
+        },
+        {
+          cat: "T2", hl: true,
+          q: "[Tool 2 &middot; HL Complementary Colour] Aqueous complex X appears yellow while aqueous complex Y appears blue. Which statement about the visible radiation they absorb is correct?",
+          o: [
+            "Both complexes absorb the exact same visible wavelength near 550 nm.",
+            "X absorbs higher-energy violet/blue light; Y absorbs orange/red light.",
+            "Complex Y absorbs higher-energy violet light than yellow complex X.",
+            "Neither complex absorbs any wavelengths in the visible light region."
+          ],
+          a: 1,
+          e: "A solution absorbs the complementary colour to what we see: yellow X absorbs violet/blue (shorter λ, higher energy), while blue Y absorbs orange/red (longer λ, lower energy)."
+        },
+
+        /* --- TOOL 3 (8 Qs: 5 SL + 3 HL) --- */
+        {
+          cat: "T3", hl: false,
+          q: "[Tool 3.1 &middot; ppm Dilution] A <code>4.00 ppm</code> Ca<sup>2+</sup> standard was made by diluting <code>2.00 cm<sup>3</sup></code> of stock solution to <code>25.00 cm<sup>3</sup></code>. What was the stock concentration?",
+          o: [
+            "32.0 ppm",
+            "50.0 ppm",
+            "12.5 ppm",
+            "0.320 ppm"
+          ],
+          a: 1,
+          e: "Using c₁V₁ = c₂V₂: c₁ = (4.00 × 25.00) / 2.00 = 50.0 ppm."
+        },
+        {
+          cat: "T3", hl: false,
+          q: "[Tool 3.2 &middot; Significant Figures &amp; Uncertainty] A calculation yields <code>&Delta;<i>H</i> = &minus;56.84 kJ mol<sup>&minus;1</sup></code> with propagated absolute uncertainty <code>&plusmn;3.4 kJ mol<sup>&minus;1</sup></code>. How should this be reported to 1 s.f. in the uncertainty?",
+          o: [
+            "&minus;56.84 &plusmn; 3 kJ mol<sup>&minus;1</sup>",
+            "&minus;56.8 &plusmn; 3.40 kJ mol<sup>&minus;1</sup>",
+            "&minus;60 &plusmn; 3 kJ mol<sup>&minus;1</sup>",
+            "&minus;57 &plusmn; 3 kJ mol<sup>&minus;1</sup>"
+          ],
+          a: 3,
+          e: "Rounding ±3.4 to 1 s.f. gives ±3 (units place), so match −56.84 to the units place → −57 ± 3 kJ mol⁻¹."
+        },
+        {
+          cat: "T3", hl: false,
+          q: "[Tool 3.3 &middot; Largest Contributor] In a titration, % uncertainties are: pipette <code>0.16%</code>, burette titre <code>0.40%</code>, standard [Na<sub>2</sub>CO<sub>3</sub>] <code>1.00%</code>. Which step reduces total uncertainty the most?",
+          o: [
+            "Switching from a 25 cm<sup>3</sup> pipette to a 50 cm<sup>3</sup> measuring cylinder.",
+            "Making the Na<sub>2</sub>CO<sub>3</sub> standard with a finer balance and larger mass.",
+            "Recording the titration stopwatch to two extra decimal places.",
+            "Adding five extra drops of methyl orange indicator to the flask."
+          ],
+          a: 1,
+          e: "Standard [Na₂CO₃] contributes the largest % uncertainty (1.00%), so improving its preparation has the greatest impact on total propagated uncertainty."
+        },
+        {
+          cat: "T3", hl: false,
+          q: "[Tool 3.3 &middot; Error Cancellation] A burette has a constant zero error of <code>+0.08 cm<sup>3</sup></code>. Initial reading is <code>0.08 cm<sup>3</sup></code> and final reading is <code>24.83 cm<sup>3</sup></code>. What is the true titre delivered?",
+          o: [
+            "24.91 cm<sup>3</sup> (systematically too high)",
+            "24.67 cm<sup>3</sup> (systematically too low)",
+            "24.75 cm<sup>3</sup> (constant zero error cancels)",
+            "24.83 cm<sup>3</sup> (constant zero error doubles)"
+          ],
+          a: 2,
+          e: "Both initial and final readings are shifted by +0.08 cm³, so subtracting final − initial cancels the constant zero offset: 24.83 − 0.08 = 24.75 cm³."
+        },
+        {
+          cat: "T3", hl: false,
+          q: "[Tool 3.4 &middot; Graphing] On a scatter plot of reaction rate against temperature, the vertical error bars of the 20 &deg;C and 25 &deg;C points overlap substantially. What does this imply?",
+          o: [
+            "The rate difference is not significant within uncertainty.",
+            "The independent variable was plotted on the wrong axis.",
+            "The value of <i>R</i><sup>2</sup> for the trend line must equal 1.000.",
+            "The reaction must be endothermic rather than exothermic."
+          ],
+          a: 0,
+          e: "Overlapping error bars show that the two measurements fall within each other's uncertainty ranges, so no statistically significant difference is established between them."
+        },
+        {
+          cat: "T3", hl: true,
+          q: "[Tool 3.3 &middot; HL Exponent Propagation] For a second-order rate law <code>rate = <i>k</i>[A]<sup>2</sup></code>, [A] has &plusmn;1.5% uncertainty and <i>k</i> has &plusmn;2.0% uncertainty. What is the percentage uncertainty in the calculated rate?",
+          o: [
+            "5.0%",
+            "3.5%",
+            "4.25%",
+            "6.5%"
+          ],
+          a: 0,
+          e: "Exponent rule: % unc in [A]² = 2 × 1.5% = 3.0%. Multiplying by k adds % uncertainties: 2.0% + 3.0% = 5.0%."
+        },
+        {
+          cat: "T3", hl: true,
+          q: "[Tool 3.4 &middot; HL Arrhenius Linearisation] A plot of <code>ln <i>k</i></code> against <code>1 / <i>T</i></code> (K<sup>&minus;1</sup>) has a straight-line gradient of <code>&minus;8400 K</code>. What is the activation energy <i>E</i><sub>a</sub> (<i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>)?",
+          o: [
+            "10.1 kJ mol<sup>&minus;1</sup>",
+            "84.0 kJ mol<sup>&minus;1</sup>",
+            "41.8 kJ mol<sup>&minus;1</sup>",
+            "69.8 kJ mol<sup>&minus;1</sup>"
+          ],
+          a: 3,
+          e: "Gradient = −Eₐ / R, so Eₐ = 8400 × 8.31 = 69 804 J mol⁻¹ = 69.8 kJ mol⁻¹."
+        },
+        {
+          cat: "T3", hl: true,
+          q: "[Tool 3.1 &middot; HL Weak Acid Assumption] When calculating the pH of propanoic acid (p<i>K</i><sub>a</sub> = 4.87, <i>K</i><sub>a</sub> = 1.35 &times; 10<sup>&minus;5</sup>) at 0.10 mol dm<sup>&minus;3</sup>, why is <code>[HA]<sub>eq</sub> &approx; [HA]<sub>initial</sub></code> valid?",
+          o: [
+            "Propanoic acid is a strong acid that dissociates 100% in water.",
+            "Water autoionisation supplies far more H<sup>+</sup> ions than the acid.",
+            "<i>K</i><sub>a</sub> is very small, so very little acid dissociates at equilibrium.",
+            "The pH of every weak acid stays fixed at 4.87 at any dilution."
+          ],
+          a: 2,
+          e: "With Kₐ = 1.35 × 10⁻⁵, less than 1.2% of 0.10 mol dm⁻³ propanoic acid dissociates, making [HA]ₑq ≈ [HA]ᵢₙᵢₜᵢₐₗ accurate to within ~1%."
+        },
+
+        /* --- INQUIRY 1-3 & PAPER 1B (4 Qs: 4 SL) --- */
+        {
+          cat: "INQ", hl: false,
+          q: "[Inquiry 1 &middot; Chromatography Design] Why must a chromatography chamber be <strong>sealed with a lid</strong> and the pencil start line kept <strong>above</strong> the solvent level?",
+          o: [
+            "Sealing raises pressure to boil the solvent; pen ink works below the pool.",
+            "Sealing blocks UV light; submerged spots climb the paper faster.",
+            "Sealing removes oxygen so paper does not char; spots touch the bottom.",
+            "Sealing saturates vapour; spots above the pool do not dissolve away."
+          ],
+          a: 3,
+          e: "A sealed tank maintains solvent-vapour equilibrium for consistent R_f values, while a pencil baseline above the solvent prevents samples from washing into the liquid pool."
+        },
+        {
+          cat: "INQ", hl: false,
+          q: "[Inquiry 2 &middot; Calorimetry Assumptions] Which pair are standard assumptions made when calculating enthalpy change via <code><i>q</i> = <i>mc</i>&Delta;<i>T</i></code> in aqueous solution calorimetry?",
+          o: [
+            "All solutions have density 2.00 g cm<sup>&minus;3</sup> and zero boiling point.",
+            "Density 1.00 g cm<sup>&minus;3</sup>, <i>c</i> = 4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup>, and zero heat loss.",
+            "The thermometer absorbs half the heat and the reaction is endothermic.",
+            "No stirring is required and the acid reagent is always in excess."
+          ],
+          a: 1,
+          e: "Standard aqueous calorimetry assumes dilute solutions share water's density (1.00 g cm⁻³) and specific heat capacity (4.18 J g⁻¹ K⁻¹), with negligible heat loss or calorimeter heat capacity."
+        },
+        {
+          cat: "INQ", hl: false,
+          q: "[Inquiry 3 &middot; Precision vs Systematic Error] In a calorimetry lab, Student A (&plusmn;0.5 &deg;C thermometer) and Student B (&plusmn;0.1 &deg;C probe) both obtain &Delta;<i>H</i> values 19% less exothermic than literature. Does Student B&apos;s higher precision significantly improve accuracy?",
+          o: [
+            "No, because systematic heat loss dominates the 19% error.",
+            "Yes, because a &plusmn;0.1 &deg;C probe eliminates heat loss to the room.",
+            "Yes, because precision and accuracy always mean the same thing.",
+            "No, because digital probes are less accurate than glass scales."
+          ],
+          a: 0,
+          e: "When systematic heat loss (19%) vastly exceeds random thermometer uncertainty, upgrading the thermometer improves precision but barely improves accuracy until insulation/extrapolation is added."
+        },
+        {
+          cat: "INQ", hl: false,
+          q: "[Inquiry 3 &middot; Hypothesis Evaluation] A student hypothesises that doubling [HCl] will double reaction rate, but their data shows rate rises from <code>0.20</code> to <code>0.23 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></code> (&plusmn;4% uncertainty). Which conclusion is valid?",
+          o: [
+            "The data proves the hypothesis because the rate increased slightly.",
+            "The hypothesis is fully supported because 0.23 exceeds 0.20.",
+            "Not supported: a 15% rise falls far short of doubling (0.40).",
+            "No conclusion is possible without replotting as a bar chart."
+          ],
+          a: 2,
+          e: "A valid IB conclusion tests the prediction quantitatively: doubling 0.20 predicts 0.40, which lies far outside 0.23 ± 0.01, so the data refutes the hypothesis."
+        }
+      ];
+
+      const CATS = [
+        { id: "T1",  name: "Tool 1: Experimental & Qual", link: "index.html#tool1-lessons", linkLbl: "Revise T1.1–T1.4" },
+        { id: "T2",  name: "Tool 2: Technology",          link: "t4-technology-data-and-modelling.html", linkLbl: "Revise T2" },
+        { id: "T3",  name: "Tool 3: Maths & Graphs",      link: "index.html#tool3-lessons", linkLbl: "Revise T3.1–T3.4" },
+        { id: "INQ", name: "Inquiry 1–3 & Paper 1B",      link: "t10-inquiry-and-paper1b-strategy.html", linkLbl: "Revise Inquiry & 1B" }
+      ];
+
+      const host = byId("qc-comprehensive");
+      const bdGrid = byId("bd-grid");
+      const btnAll = byId("qz-all");
+      const btnSL = byId("qz-sl");
+      const statusEl = byId("qz-status");
+
+      let activeMode = null;
+      let stats = {};
+
+      function renderBreakdown(list) {
+        bdGrid.innerHTML = CATS.map(function (c) {
+          const total = list.filter(function (q) { return q.cat === c.id; }).length;
+          const st = stats[c.id] || { right: 0, done: 0 };
+          return '<div class="bd-card">' +
+            '<strong>' + c.name + '</strong>' +
+            '<div class="bd-score">' + st.right + ' / ' + total + ' <span class="muted" style="font-size:13px;font-weight:400">(' + st.done + ' answered)</span></div>' +
+            '<a href="' + c.link + '" style="font-size:13.5px;display:inline-block;margin-top:4px">' + c.linkLbl + ' &rarr;</a>' +
+          '</div>';
+        }).join("");
+      }
+
+      function mountQuiz(mode) {
+        if (mode === activeMode) return;
+        activeMode = mode;
+        const list = mode === "sl" ? ALL_QS.filter(function (q) { return !q.hl; }) : ALL_QS.slice();
+        stats = { T1: { right: 0, done: 0 }, T2: { right: 0, done: 0 }, T3: { right: 0, done: 0 }, INQ: { right: 0, done: 0 } };
+        btnAll.classList.toggle("active", mode === "all");
+        btnAll.setAttribute("aria-pressed", mode === "all" ? "true" : "false");
+        btnSL.classList.toggle("active", mode === "sl");
+        btnSL.setAttribute("aria-pressed", mode === "sl" ? "true" : "false");
+        statusEl.textContent = mode === "sl"
+          ? "Showing " + list.length + " SL Core Paper 1B exam questions."
+          : "Showing all " + list.length + " SL and HL Paper 1B exam questions.";
+        renderBreakdown(list);
+        quickCheck(host, list, {
+          title: mode === "sl"
+            ? "Paper 1B Full Quiz · SL Core (" + list.length + " Questions)"
+            : "Paper 1B Full Quiz · SL + HL (" + list.length + " Questions)",
+          note: "Attempt every question like Paper 1B (calculator + clean 2025 Data Booklet allowed). Watch your domain score above update live.",
+          onAnswer: function (q, isRight) {
+            stats[q.cat].done += 1;
+            if (isRight) stats[q.cat].right += 1;
+            renderBreakdown(list);
+          },
+          onReset: function () {
+            stats = { T1: { right: 0, done: 0 }, T2: { right: 0, done: 0 }, T3: { right: 0, done: 0 }, INQ: { right: 0, done: 0 } };
+            renderBreakdown(list);
+          }
+        });
+      }
+
+      btnAll.addEventListener("click", function () { mountQuiz("all"); });
+      btnSL.addEventListener("click", function () { mountQuiz("sl"); });
+      mountQuiz("all");
+    })();
+  </script>
+</body>
+</html>
