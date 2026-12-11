@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · Hydrogen &amp; Methanol Fuel Cells · Grade 12 R1.3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s">H<sub>2</sub> / CH<sub>3</sub>OH</span>
+          <span class="n">R1.3.5</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 1.3.5 &middot; Core 4 of 4</p>
+          <h1>Hydrogen &amp; Methanol Fuel Cells</h1>
+          <p class="lead">A fuel cell converts chemical energy from a continuously supplied fuel directly into electrical energy without combustion. Master deducing anode and cathode half-equations for alkaline/acidic hydrogen fuel cells and direct methanol fuel cells, compare fuel cells with primary batteries, and evaluate their real-world trade-offs.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#how-work">1. Fuel cells vs batteries</a>
+            <a href="#fc-lab">2. Interactive fuel cell lab</a>
+            <a href="#h2-eval">3. Hydrogen fuel cell evaluation</a>
+            <a href="#meoh-eval">4. Methanol vs hydrogen fuel cells</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="how-work">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 5 &middot; Reactivity 1.3.5 &amp; R3.2 Link</p>
+        <h2>How a Fuel Cell Works vs a Primary (Voltaic) Battery</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Core Operating Principle</h3>
+            <ul>
+              <li>A <strong>fuel cell</strong> is an electrochemical cell where a fuel (H<sub>2</sub> or CH<sub>3</sub>OH) is <strong>oxidised at the anode (negative electrode)</strong>, donating electrons to the external circuit, and <strong>O<sub>2</sub> is reduced at the cathode (positive electrode)</strong>, gaining electrons.</li>
+              <li>Because oxidation and reduction happen at separate electrodes at moderate temperatures, chemical energy converts <strong>directly to electrical energy</strong> with higher thermodynamic efficiency than a combustion engine (and without forming NO<sub>x</sub> pollutants).</li>
+            </ul>
+            <p class="muted" style="font-size:14.5px;margin-bottom:0"><strong>2025 IB Scope Note (R1.3.5):</strong> Details of proton exchange membranes (PEMs) will <em>not</em> be assessed; focus on electrode half-equations, overall equations, and evaluation.</p>
+          </div>
+
+          <div class="card top-teal">
+            <h3>R3.2 Link: Fuel Cell vs Primary (Voltaic) Cell</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Feature</th><th>Primary Voltaic Cell (Battery)</th><th>Fuel Cell</th></tr></thead>
+                <tbody>
+                  <tr><td>Reactant supply</td><td>Fixed finite amount sealed inside cell</td><td>Continuously supplied from external tanks</td></tr>
+                  <tr><td>Operation time</td><td>Runs flat when reactants are used up</td><td>Operates continuously as long as fuel &amp; O<sub>2</sub> enter</td></tr>
+                  <tr><td>Energy storage</td><td>Stores chemical energy inside the cell</td><td>Does <em>not</em> store energy; acts as an energy converter</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="fc-lab">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 5 &middot; Interactive Fuel Cell Workbench</p>
+        <h2>Interactive Fuel Cell Diagram &amp; Half-Equation Lab</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Fuel Cell Lab &middot; R1.3.5</span>
+              <h3>Inspect Anode, Cathode &amp; Overall Equations Across All Three IB Cells</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose fuel cell type">
+              <button class="btn active" type="button" data-fc="h2alk" aria-pressed="true">H<sub>2</sub>&ndash;O<sub>2</sub> (Alkaline NaOH)</button>
+              <button class="btn" type="button" data-fc="h2acid" aria-pressed="false">H<sub>2</sub>&ndash;O<sub>2</sub> (Acidic H<sup>+</sup>)</button>
+              <button class="btn" type="button" data-fc="meoh" aria-pressed="false">Methanol (CH<sub>3</sub>OH, Acidic)</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Switch between the three fuel cells</strong> to see how the electrolyte ion (OH<sup>&minus;</sup> vs H<sup>+</sup>) changes the half-equations while the <strong>overall equation</strong> for H<sub>2</sub>&ndash;O<sub>2</sub> stays identical (2H<sub>2</sub> + O<sub>2</sub> &rarr; 2H<sub>2</sub>O).</div>
+
+          <div class="scroll-x">
+            <svg id="fc-svg" viewBox="0 0 660 220" style="width:100%;min-width:500px;display:block" role="img" aria-label="Schematic of a fuel cell showing anode fuel inlet, cathode oxygen inlet, electrolyte ion migration, and external electron circuit"></svg>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card top-brick">
+              <h3>Anode (&minus;) &middot; Oxidation (Loss of e<sup>&minus;</sup>)</h3>
+              <div class="eq-block" id="fc-an"></div>
+            </div>
+            <div class="card top-blue">
+              <h3>Cathode (+) &middot; Reduction (Gain of e<sup>&minus;</sup>)</h3>
+              <div class="eq-block" id="fc-cat"></div>
+            </div>
+          </div>
+          <div class="callout wide" id="fc-ov" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <div class="card top-amber" style="margin-top:20px">
+          <h3>Four-Step Method to Deduce Any Fuel Cell Half-Equation</h3>
+          <ol class="steps">
+            <li><strong>Balance main atoms</strong> (e.g. C in CH<sub>3</sub>OH &rarr; CO<sub>2</sub>).</li>
+            <li><strong>Balance oxygen atoms</strong> by adding H<sub>2</sub>O(l) to the oxygen-deficient side.</li>
+            <li><strong>Balance hydrogen atoms</strong> by adding H<sup>+</sup>(aq) (for acidic cells). For alkaline cells, add equal OH<sup>&minus;</sup>(aq) to both sides to convert H<sup>+</sup> + OH<sup>&minus;</sup> into H<sub>2</sub>O, then cancel extra H<sub>2</sub>O.</li>
+            <li><strong>Balance overall charge</strong> by adding electrons (e<sup>&minus;</sup>) to the more positive side.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="h2-eval">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 5 &middot; Evaluating Hydrogen Fuel Cells</p>
+        <h2>Hydrogen&ndash;Oxygen Fuel Cells: Advantages vs Disadvantages</h2>
+
+        <div class="grid-2">
+          <div class="card top-teal">
+            <h3>Advantages of H<sub>2</sub>&ndash;O<sub>2</sub> Fuel Cells</h3>
+            <ul>
+              <li><strong>Zero tailpipe CO<sub>2</sub>:</strong> water is the only reaction product (on spacecraft, product water is used as drinking water for astronauts).</li>
+              <li><strong>No NO<sub>x</sub> pollutants:</strong> operates at much lower temperatures than internal combustion engines, so atmospheric N<sub>2</sub> and O<sub>2</sub> do not react.</li>
+              <li><strong>High efficiency &amp; high specific energy:</strong> converts bond energy directly into electricity (quiet, few moving parts); H<sub>2</sub> releases 141.6 kJ g<sup>&minus;1</sup>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Disadvantages of H<sub>2</sub>&ndash;O<sub>2</sub> Fuel Cells</h3>
+            <ul>
+              <li><strong>Flammability &amp; storage cost:</strong> H<sub>2</sub> is highly flammable and explosive in air; requires heavy, thick-walled high-pressure cylinders or cryogenic tanks.</li>
+              <li><strong>Low volumetric energy density:</strong> because H<sub>2</sub> is a gas, large storage tanks are needed compared to liquid fuels.</li>
+              <li><strong>Fossil-fuel H<sub>2</sub> production:</strong> most industrial H<sub>2</sub> is currently made by steam reforming of natural gas/crude oil (finite, emits CO<sub>2</sub> upstream) rather than renewable electrolysis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="meoh-eval">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 5 &middot; Direct Methanol Fuel Cells</p>
+        <h2>Methanol Fuel Cells Compared to Hydrogen Fuel Cells</h2>
+
+        <div class="grid-2">
+          <div class="card top-teal">
+            <h3>Advantages Over H<sub>2</sub> Fuel Cells</h3>
+            <ul>
+              <li><strong>Liquid at room temperature:</strong> far easier and safer to store and transport than compressed H<sub>2</sub> gas, with no high-pressure cylinders needed.</li>
+              <li><strong>Higher volumetric energy density</strong> than compressed H<sub>2</sub> gas.</li>
+              <li>Can potentially be produced sustainably from biomass/fermentation (though currently mostly made from fossil syngas).</li>
+            </ul>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Disadvantages Compared to H<sub>2</sub> Fuel Cells</h3>
+            <ul>
+              <li><strong>Produces CO<sub>2</sub>:</strong> directly emits the greenhouse gas CO<sub>2</sub> at the anode.</li>
+              <li><strong>Toxic &amp; flammable:</strong> methanol is poisonous if ingested or absorbed through skin.</li>
+              <li><strong>Lower voltage &amp; lower efficiency:</strong> lower power per unit mass, methanol crossover through the membrane lowers efficiency, and anode requires expensive precious-metal catalysts (platinum/ruthenium/palladium).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-blue" style="margin-bottom:18px">
+          <h3>Paper 2 Worked Question 1 (4 marks)</h3>
+          <p>Consider a direct methanol fuel cell operating in acidic medium.</p>
+          <ol>
+            <li>Deduce the oxidation half-equation at the anode where CH<sub>3</sub>OH(aq) is oxidised to CO<sub>2</sub>(g). [1]</li>
+            <li>Deduce the reduction half-equation at the cathode where O<sub>2</sub>(g) is reduced to H<sub>2</sub>O(l). [1]</li>
+            <li>Combine the two half-equations to obtain the overall cell equation. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li>Anode: <span class="mono">CH<sub>3</sub>OH(aq) + H<sub>2</sub>O(l) &rarr; CO<sub>2</sub>(g) + 6H<sup>+</sup>(aq) + 6e<sup>&minus;</sup></span> [1].</li>
+                <li>Cathode: <span class="mono">O<sub>2</sub>(g) + 4H<sup>+</sup>(aq) + 4e<sup>&minus;</sup> &rarr; 2H<sub>2</sub>O(l)</span> [1].</li>
+                <li>Multiply cathode by 1.5 (to balance 6e<sup>&minus;</sup>): <span class="mono">1.5O<sub>2</sub> + 6H<sup>+</sup> + 6e<sup>&minus;</sup> &rarr; 3H<sub>2</sub>O</span> [1]. Add &amp; cancel 6H<sup>+</sup>, 6e<sup>&minus;</sup>, and 1H<sub>2</sub>O: <span class="mono">CH<sub>3</sub>OH(aq) + 1.5O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</span> (or doubled for integers) [1].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>Paper 2 Worked Question 2 (3 marks)</h3>
+          <p>State one advantage and two disadvantages of using a hydrogen&ndash;oxygen fuel cell instead of a petrol engine to power a city bus.</p>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p><strong>Advantage (any one):</strong> Only water is emitted at the exhaust (no CO<sub>2</sub>, CO, soot, or NO<sub>x</sub>); higher energy conversion efficiency; quieter operation [1].</p>
+              <p><strong>Disadvantages (any two):</strong> H<sub>2</sub> is highly flammable and requires heavy, expensive high-pressure storage tanks; low energy density per unit volume; most H<sub>2</sub> is currently sourced from fossil fuels (releasing CO<sub>2</sub> during production); limited refuelling infrastructure [2].</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-r13-s4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-fuel-cells.html");
+
+    const FC_DATA = {
+      h2alk: {
+        fuelIn1: "H₂(g) in →", fuelIn2: "", outL: "H₂O(l) out", outR: "Unreacted O₂ out", ionLbl: "OH⁻ migrates ←", ionDir: "left", elecLbl: "Alkaline NaOH(aq)",
+        an: "2H<sub>2</sub>(g) + 4OH<sup>&minus;</sup>(aq) &rarr; 4H<sub>2</sub>O(l) + 4e<sup>&minus;</sup>",
+        cat: "O<sub>2</sub>(g) + 2H<sub>2</sub>O(l) + 4e<sup>&minus;</sup> &rarr; 4OH<sup>&minus;</sup>(aq)",
+        ov: "<strong>Overall Equation (Alkaline H<sub>2</sub>&ndash;O<sub>2</sub>):</strong> <span class=\"mono\">2H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2H<sub>2</sub>O(l)</span> &nbsp; (<i>E</i><sup>&ominus;</sup><sub>cell</sub> = +0.40 &minus; (&minus;0.83) = <strong>+1.23 V</strong>)."
+      },
+      h2acid: {
+        fuelIn1: "H₂(g) in →", fuelIn2: "", outL: "Unreacted H₂", outR: "H₂O(l) out", ionLbl: "H⁺ migrates →", ionDir: "right", elecLbl: "Acidic H⁺(aq)",
+        an: "2H<sub>2</sub>(g) &rarr; 4H<sup>+</sup>(aq) + 4e<sup>&minus;</sup>",
+        cat: "O<sub>2</sub>(g) + 4H<sup>+</sup>(aq) + 4e<sup>&minus;</sup> &rarr; 2H<sub>2</sub>O(l)",
+        ov: "<strong>Overall Equation (Acidic H<sub>2</sub>&ndash;O<sub>2</sub>):</strong> <span class=\"mono\">2H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2H<sub>2</sub>O(l)</span> &nbsp; (<i>E</i><sup>&ominus;</sup><sub>cell</sub> = +1.23 &minus; 0.00 = <strong>+1.23 V</strong>, identical overall reaction)."
+      },
+      meoh: {
+        fuelIn1: "CH₃OH(aq)", fuelIn2: "+ H₂O(l) →", outL: "CO₂(g) out", outR: "H₂O(l) out", ionLbl: "H⁺ migrates →", ionDir: "right", elecLbl: "Acidic Electrolyte",
+        an: "CH<sub>3</sub>OH(aq) + H<sub>2</sub>O(l) &rarr; CO<sub>2</sub>(g) + 6H<sup>+</sup>(aq) + 6e<sup>&minus;</sup>",
+        cat: "1.5O<sub>2</sub>(g) + 6H<sup>+</sup>(aq) + 6e<sup>&minus;</sup> &rarr; 3H<sub>2</sub>O(l)",
+        ov: "<strong>Overall Equation (Direct Methanol):</strong> <span class=\"mono\">CH<sub>3</sub>OH(aq) + 1.5O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</span> (multiply cathode O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>&minus;</sup> &rarr; 2H<sub>2</sub>O by 1.5 to cancel 6e<sup>&minus;</sup>)."
+      }
+    };
+
+    function renderFC(k) {
+      const d = FC_DATA[k];
+      const ionArrow = d.ionDir === "left"
+        ? '<line x1="378" y1="138" x2="282" y2="138" stroke="#643899" stroke-width="2.4" marker-end="url(#fc-p)"/>'
+        : '<line x1="282" y1="138" x2="378" y2="138" stroke="#643899" stroke-width="2.4" marker-end="url(#fc-p)"/>';
+      byId("fc-svg").innerHTML =
+        '<defs>' +
+          '<marker id="fc-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5a96"/></marker>' +
+          '<marker id="fc-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#643899"/></marker>' +
+        '</defs>' +
+        '<rect x="0" y="0" width="660" height="220" rx="12" fill="#f7f9fc"/>' +
+        /* External circuit */
+        '<polyline points="236,78 236,28 424,28 424,78" fill="none" stroke="#1f5a96" stroke-width="2.4"/>' +
+        '<rect x="296" y="14" width="68" height="26" rx="13" fill="#eaf2fb" stroke="#1f5a96" stroke-width="1.8"/>' +
+        '<text x="330" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">Load / V</text>' +
+        '<line x1="255" y1="28" x2="290" y2="28" stroke="#1f5a96" stroke-width="2.4" marker-end="url(#fc-e)"/>' +
+        '<text x="272" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f5a96">e⁻ flow</text>' +
+        /* Cell body */
+        '<rect x="130" y="78" width="400" height="122" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>' +
+        /* Electrolyte */
+        '<rect x="252" y="80" width="156" height="118" fill="#f4effb"/>' +
+        '<text x="330" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#643899">' + d.elecLbl + '</text>' +
+        ionArrow +
+        '<text x="330" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#643899">' + d.ionLbl + '</text>' +
+        /* Electrodes */
+        '<rect x="220" y="80" width="32" height="118" fill="#fed7aa" stroke="#a23b1e" stroke-width="1.8"/>' +
+        '<text x="236" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#a23b1e" transform="rotate(-90 236 142)">ANODE (−)</text>' +
+        '<rect x="408" y="80" width="32" height="118" fill="#dbeafe" stroke="#1f5a96" stroke-width="1.8"/>' +
+        '<text x="424" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96" transform="rotate(-90 424 142)">CATHODE (+)</text>' +
+        /* Inlets / outlets */
+        '<text x="120" y="110" text-anchor="end" font-size="11.5" font-weight="700" fill="#a23b1e">' + d.fuelIn1 + '</text>' +
+        (d.fuelIn2 ? '<text x="120" y="126" text-anchor="end" font-size="11.5" font-weight="700" fill="#a23b1e">' + d.fuelIn2 + '</text>' : '') +
+        '<text x="120" y="176" text-anchor="end" font-size="11" fill="#5a6573">&larr; ' + d.outL + '</text>' +
+        '<text x="540" y="114" font-size="11.5" font-weight="700" fill="#1f5a96">&larr; O₂(g) in</text>' +
+        '<text x="540" y="176" font-size="11" fill="#5a6573">' + d.outR + ' &rarr;</text>';
+
+      byId("fc-an").innerHTML = d.an;
+      byId("fc-cat").innerHTML = d.cat;
+      byId("fc-ov").innerHTML = d.ov;
+    }
+
+    const fcBtns = Array.prototype.slice.call(document.querySelectorAll("[data-fc]"));
+    fcBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        fcBtns.forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderFC(b.dataset.fc);
+      });
+    });
+    renderFC("h2alk");
+
+    quickCheck(byId("qc-r13-s4"), [
+      {
+        q: "What is the key operational difference between a fuel cell and a primary voltaic battery?",
+        o: [
+          "A fuel cell operates continuously as long as fuel and oxygen are supplied externally, whereas a primary battery stores a finite amount of reactants inside.",
+          "A fuel cell requires an external DC power supply to force a non-spontaneous reaction.",
+          "A primary battery uses hydrogen gas, whereas a fuel cell uses solid zinc.",
+          "A fuel cell cannot produce an electric current."
+        ],
+        a: 0,
+        e: "Fuel cells do not store chemical energy internally; they convert externally supplied fuel and O₂ directly to electricity continuously."
+      },
+      {
+        q: "In an alkaline hydrogen&ndash;oxygen fuel cell, what is the oxidation half-equation at the anode?",
+        o: [
+          "O<sub>2</sub>(g) + 2H<sub>2</sub>O(l) + 4e<sup>&minus;</sup> &rarr; 4OH<sup>&minus;</sup>(aq)",
+          "2H<sub>2</sub>(g) + 4OH<sup>&minus;</sup>(aq) &rarr; 4H<sub>2</sub>O(l) + 4e<sup>&minus;</sup>",
+          "2H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2H<sub>2</sub>O(l)",
+          "4OH<sup>&minus;</sup>(aq) &rarr; O<sub>2</sub>(g) + 2H<sub>2</sub>O(l) + 4e<sup>&minus;</sup>"
+        ],
+        a: 1,
+        e: "Hydrogen is oxidised (loses electrons) at the anode, reacting with OH⁻ in alkaline medium to form H₂O."
+      },
+      {
+        q: "In an acidic direct ethanol fuel cell, how many moles of electrons are released when 1 mole of C<sub>2</sub>H<sub>5</sub>OH is oxidised completely to 2CO<sub>2</sub>?",
+        o: [
+          "4 mol e<sup>&minus;</sup>",
+          "6 mol e<sup>&minus;</sup>",
+          "12 mol e<sup>&minus;</sup>",
+          "8 mol e<sup>&minus;</sup>"
+        ],
+        a: 2,
+        e: "C₂H₅OH + 3H₂O → 2CO₂ + 12H⁺ + 12e⁻: each carbon oxidises from −2 (average) to +4, releasing 2 × 6 = 12 mol e⁻."
+      },
+      {
+        q: "Which statement is an advantage of a methanol fuel cell over a hydrogen fuel cell?",
+        o: [
+          "Methanol fuel cells emit zero carbon dioxide at the exhaust.",
+          "Methanol is completely non-toxic and non-flammable in air.",
+          "Methanol fuel cells generate a much higher voltage than hydrogen.",
+          "Methanol is a liquid with higher volumetric energy density for storage."
+        ],
+        a: 3,
+        e: "Liquid methanol avoids heavy high-pressure H₂ cylinders and packs more energy per unit volume, though it does emit CO₂ and is toxic."
+      },
+      {
+        q: "Why do hydrogen fuel cells NOT produce harmful nitrogen oxides (NO<sub>x</sub>) unlike petrol internal combustion engines?",
+        o: [
+          "They operate at low temperatures without burning air, so N<sub>2</sub> stays unreactive.",
+          "Hydrogen gas reacts rapidly with atmospheric nitrogen to destroy NO<sub>x</sub>.",
+          "Fuel cells operate in a complete vacuum with no air entering.",
+          "Oxygen gas is never supplied to the cathode of a fuel cell."
+        ],
+        a: 0,
+        e: "NOₓ forms when air is heated to extreme temperatures in combustion engines; fuel cells convert energy electrochemically at low temperatures."
+      },
+      {
+        q: "In any fuel cell, which direction do electrons travel through the external circuit?",
+        o: [
+          "From cathode (+) to anode (&minus;) through the external wire",
+          "From anode (&minus;) to cathode (+) through the external wire",
+          "Through the aqueous electrolyte from cathode to anode",
+          "Electrons do not flow in an external circuit during operation"
+        ],
+        a: 1,
+        e: "Oxidation at the anode releases electrons, which flow through the external wire to the cathode where O₂ gains them."
+      },
+      {
+        q: "Why is hydrogen described as having high specific energy yet low energy density?",
+        o: [
+          "Hydrogen is a dense solid with a low enthalpy of combustion.",
+          "Hydrogen only undergoes incomplete combustion inside fuel cells.",
+          "1 g of H<sub>2</sub> releases large energy, but as a gas it fills a large volume.",
+          "Hydrogen has a very high molar mass compared to liquid octane."
+        ],
+        a: 2,
+        e: "H₂ has the lowest molar mass (2.02 g mol⁻¹), giving huge kJ g⁻¹ (specific energy), but low kJ dm⁻³ (volumetric energy density) as a gas."
+      },
+      {
+        q: "Which statement is a major environmental caveat about current hydrogen fuel-cell vehicles?",
+        o: [
+          "Their exhaust emits large amounts of carbon monoxide and soot.",
+          "They require radioactive uranium rods inside the anode chamber.",
+          "They emit sulfur dioxide gas directly from the cathode outlet.",
+          "Most commercial H<sub>2</sub> is made from fossil fuels, emitting CO<sub>2</sub> upstream."
+        ],
+        a: 3,
+        e: "While the fuel cell itself emits only water, 'grey' hydrogen produced from fossil fuels still carries an upstream carbon footprint."
+      }
+    ], { title: "S4 Quick Check (8 Questions)" });
+  </script>
+</body>
+</html>

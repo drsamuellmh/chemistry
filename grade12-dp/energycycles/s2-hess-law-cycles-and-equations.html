@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S2 · Hess's Law: Energy Cycles &amp; Equation Manipulation · Grade 12 R1.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S2</span>
+          <span class="s">Hess</span>
+          <span class="n">R1.2.2</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 1.2.2 &middot; Core 2 of 2</p>
+          <h1>Hess's Law: Energy Cycles &amp; Algebraic Equation Manipulation</h1>
+          <p class="lead">Many enthalpy changes cannot be measured directly in a calorimeter (for example, forming propane from graphite and hydrogen). Because enthalpy is a state function, Hess's law lets us calculate any unknown &Delta;<i>H</i> via an alternative multistep route using either a graphical energy cycle or step-by-step algebraic equations.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#law">1. Hess's law &amp; energy conservation</a>
+            <a href="#methods">2. Cycles vs equations</a>
+            <a href="#stepper">3. Interactive Hess stepper</a>
+            <a href="#algebra">4. Algebraic &amp; symbolic problems</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="law">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 5 &middot; Reactivity 1.2.2</p>
+        <h2>Germain Hess (1840) &amp; the First Law of Thermodynamics</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>What Hess's Law States</h3>
+            <p><strong>Hess's Law:</strong> The total enthalpy change for a chemical reaction is <strong>independent of the pathway</strong> between the initial and final states, provided the initial and final conditions are the same.</p>
+            <ul>
+              <li>It is a direct consequence of the <strong>First Law of Thermodynamics</strong> (Conservation of Energy): energy cannot be created or destroyed.</li>
+              <li><strong>Why we need it:</strong> Consider <span class="mono">3C(s) + 4H<sub>2</sub>(g) &rarr; C<sub>3</sub>H<sub>8</sub>(g)</span>. Carbon and hydrogen do not react cleanly at 298 K to form pure propane, so &Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup>[C<sub>3</sub>H<sub>8</sub>] cannot be measured by calorimetry. Instead, we burn C, H<sub>2</sub>, and C<sub>3</sub>H<sub>8</sub> separately and connect them in a Hess cycle.</li>
+            </ul>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Direct Route = Indirect Route</h3>
+            <svg viewBox="0 0 360 190" style="width:100%;height:auto;display:block" role="img" aria-label="Hess law triangle showing direct route delta H r from A + B to C equals indirect route delta H 1 plus delta H 2 via intermediate D">
+              <defs>
+                <marker id="hs-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5a96"/></marker>
+                <marker id="hs-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#266939"/></marker>
+              </defs>
+              <rect x="0" y="0" width="360" height="190" rx="10" fill="#f7f9fc"/>
+              <rect x="24" y="28" width="100" height="40" rx="8" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2"/>
+              <text x="74" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Reactants (A)</text>
+              <rect x="236" y="28" width="100" height="40" rx="8" fill="#eaf5ed" stroke="#266939" stroke-width="2"/>
+              <text x="286" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#266939">Products (C)</text>
+              <rect x="122" y="132" width="116" height="40" rx="8" fill="#fff6de" stroke="#d4a017" stroke-width="2"/>
+              <text x="180" y="157" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c5100">Intermediate (B)</text>
+              <!-- Direct arrow -->
+              <line x1="126" y1="48" x2="230" y2="48" stroke="#1f5a96" stroke-width="2.4" marker-end="url(#hs-a)"/>
+              <text x="180" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">&Delta;H<tspan dy="3" font-size="9">r</tspan><tspan dy="-3"> (direct)</tspan></text>
+              <!-- Indirect arrows -->
+              <line x1="88" y1="70" x2="146" y2="128" stroke="#266939" stroke-width="2.2" marker-end="url(#hs-b)"/>
+              <text x="96" y="114" text-anchor="end" font-size="12" font-weight="700" fill="#266939">&Delta;H<tspan dy="3" font-size="9">1</tspan></text>
+              <line x1="214" y1="128" x2="272" y2="70" stroke="#266939" stroke-width="2.2" marker-end="url(#hs-b)"/>
+              <text x="266" y="114" font-size="12" font-weight="700" fill="#266939">&Delta;H<tspan dy="3" font-size="9">2</tspan></text>
+            </svg>
+            <div class="eq-block" style="text-align:center;margin-top:8px">
+              &Delta;<i>H</i><sub>r</sub> = &Delta;<i>H</i><sub>1</sub> + &Delta;<i>H</i><sub>2</sub>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="methods">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 5 &middot; Two Equally Valid Methods</p>
+        <h2>Method 1 (Energy Cycles) vs Method 2 (Algebraic Equations)</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Method 1: Graphical Hess Cycle</h3>
+            <ol class="steps">
+              <li>Write the <strong>target equation</strong> across the top from left to right (&Delta;<i>H</i><sub>r</sub>).</li>
+              <li>Place the common intermediate species at the bottom and draw arrows matching the <em>direction of each given equation</em>.</li>
+              <li>Scale each arrow value to match the stoichiometry at the top.</li>
+              <li>Travel from Reactants to Products via the bottom: <strong>follow arrow = ADD (+)</strong>; <strong>go against arrow = SUBTRACT (&minus;)</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Method 2: Algebraic Manipulation</h3>
+            <ol class="steps">
+              <li>Match each target species to the given equation containing it.</li>
+              <li>If a species is on the wrong side, <strong>reverse the equation and flip the sign of &Delta;<i>H</i></strong>.</li>
+              <li>Multiply or divide the whole equation (and its &Delta;<i>H</i>) to match the target coefficient.</li>
+              <li>Add the adjusted equations together, cancel identical species on opposite sides, and sum the adjusted &Delta;<i>H</i> values.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:18px">
+          <strong>Examiner Sign-Safety Habit:</strong> Always wrap every enthalpy value in parentheses so you never confuse the mathematical operator (+ or &minus;) with the sign of &Delta;<i>H</i>. Write <span class="mono">&minus;(&minus;544 &times; 2) + (&minus;1648) = +1088 &minus; 1648 = &minus;560 kJ</span>, never <span class="mono">- -544</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="stepper">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 5 &middot; Interactive Hess Stepper</p>
+        <h2>Interactive Hess's Law Cycle &amp; Equation Stepper</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Hess Solver &middot; R1.2.2</span>
+              <h3>Compare Cycle Route and Algebraic Steps on Classic Problems</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose Hess law problem">
+              <button class="btn active" type="button" data-hess="nh3" aria-pressed="true">2N<sub>2</sub> + 6H<sub>2</sub> &rarr; 4NH<sub>3</sub></button>
+              <button class="btn" type="button" data-hess="feo" aria-pressed="false">4FeO + O<sub>2</sub> &rarr; 2Fe<sub>2</sub>O<sub>3</sub></button>
+              <button class="btn" type="button" data-hess="no2" aria-pressed="false">N<sub>2</sub> + 2O<sub>2</sub> &rarr; 2NO<sub>2</sub></button>
+              <button class="btn" type="button" data-hess="brf3" aria-pressed="false">BrF + F<sub>2</sub> &rarr; BrF<sub>3</sub> (x, y)</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Pick any problem below</strong> to see the given equations, the exact arrow/equation manipulations, and the bracketed arithmetic that prevents sign errors.</div>
+
+          <div class="eq-block" id="h-target" style="font-size:17px"></div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card top-blue">
+              <h3>Given Data</h3>
+              <ul id="h-given"></ul>
+            </div>
+            <div class="card top-teal">
+              <h3>Step-by-Step Manipulation</h3>
+              <ol class="steps" id="h-steps"></ol>
+            </div>
+          </div>
+          <div class="callout wide" id="h-ans" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="algebra">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 5 &middot; Paper 1A Symbolic Strategy</p>
+        <h2>Mastering Symbolic (<i>x</i>, <i>y</i>) Hess Questions Without Numbers</h2>
+
+        <div class="card top-amber">
+          <h3>Worked Example: Solving Backwards for an Unknown Step</h3>
+          <p>Given: (1) <span class="mono">C(s) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g)</span>, &Delta;<i>H</i> = &minus;393.5 kJ; (2) <span class="mono">CO(g) + &frac12;O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g)</span>, &Delta;<i>H</i> = &minus;283.0 kJ. Deduce &Delta;<i>H</i> for the partial oxidation <span class="mono">C(s) + &frac12;O<sub>2</sub>(g) &rarr; CO(g)</span> (which cannot be measured cleanly in a calorimeter because CO<sub>2</sub> always forms too).</p>
+          <ol class="steps">
+            <li><strong>Keep Eq (1)</strong> so C(s) stays on the left: <span class="mono">C(s) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g)</span>, &Delta;<i>H</i> = &minus;393.5 kJ.</li>
+            <li><strong>Reverse Eq (2)</strong> so CO(g) moves to the right: <span class="mono">CO<sub>2</sub>(g) &rarr; CO(g) + &frac12;O<sub>2</sub>(g)</span>, &Delta;<i>H</i> = +283.0 kJ.</li>
+            <li><strong>Add and cancel CO<sub>2</sub>(g) and &frac12;O<sub>2</sub>(g):</strong> <span class="mono">C(s) + &frac12;O<sub>2</sub>(g) &rarr; CO(g)</span>, &Delta;<i>H</i> = (&minus;393.5) + (+283.0) = <strong>&minus;110.5 kJ mol<sup>&minus;1</sup></strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-blue" style="margin-bottom:18px">
+          <h3>Paper 2 Worked Question 1 (3 marks)</h3>
+          <p>Calculate &Delta;<i>H</i> for the conversion of graphite to diamond: <span class="mono">C(graphite) &rarr; C(diamond)</span>, given:</p>
+          <ul>
+            <li>C(graphite) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g), &Delta;<i>H</i> = &minus;393.5 kJ mol<sup>&minus;1</sup></li>
+            <li>C(diamond) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g), &Delta;<i>H</i> = &minus;395.4 kJ mol<sup>&minus;1</sup></li>
+          </ul>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p>Keep eq 1: C(graphite) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) (&minus;393.5) [1].</p>
+              <p>Reverse eq 2: CO<sub>2</sub>(g) &rarr; C(diamond) + O<sub>2</sub>(g) (+395.4) [1].</p>
+              <p>Add and cancel O<sub>2</sub> and CO<sub>2</sub>: &Delta;<i>H</i> = (&minus;393.5) + (+395.4) = <strong>+1.9 kJ mol<sup>&minus;1</sup></strong> (endothermic; graphite is slightly more stable) [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>Paper 2 Worked Question 2 (3 marks)</h3>
+          <p>Determine &Delta;<i>H</i> for <span class="mono">2CO(g) + O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g)</span> given:</p>
+          <ul>
+            <li>C(s) + &frac12;O<sub>2</sub>(g) &rarr; CO(g), &Delta;<i>H</i> = &minus;110.5 kJ mol<sup>&minus;1</sup></li>
+            <li>C(s) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g), &Delta;<i>H</i> = &minus;393.5 kJ mol<sup>&minus;1</sup></li>
+          </ul>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p>Reverse &amp; double eq 1: 2CO(g) &rarr; 2C(s) + O<sub>2</sub>(g), &Delta;<i>H</i> = +221.0 kJ [1].</p>
+              <p>Double eq 2: 2C(s) + 2O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g), &Delta;<i>H</i> = &minus;787.0 kJ [1].</p>
+              <p>Add and cancel 2C(s) and O<sub>2</sub>(g): &Delta;<i>H</i> = (+221.0) + (&minus;787.0) = <strong>&minus;566.0 kJ</strong> [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-r12-s2"></div>
+
+        <div class="callout teal" style="margin-top:24px">
+          <strong>SL Core Complete (S1 &ndash; S2):</strong> Standard Level students have now finished all of Reactivity 1.2. Return to the <a href="index.html">Course Map</a> or review your Weakest Step. <strong>Higher Level students</strong> continue below to <a href="h1-enthalpy-of-formation-cycles.html">H1: Enthalpy of Formation (&Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup>) Cycles &rarr;</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s2-hess-law-cycles-and-equations.html");
+
+    const HESS_DATA = {
+      nh3: {
+        target: "Target: <strong>2N<sub>2</sub>(g) + 6H<sub>2</sub>(g) &rarr; 4NH<sub>3</sub>(g)</strong>",
+        given: [
+          "Eq 1: 4NH<sub>3</sub>(g) + 3O<sub>2</sub>(g) &rarr; 2N<sub>2</sub>(g) + 6H<sub>2</sub>O(l), &nbsp; &Delta;<i>H</i><sub>1</sub> = &minus;1530 kJ",
+          "Eq 2: H<sub>2</sub>(g) + &frac12;O<sub>2</sub>(g) &rarr; H<sub>2</sub>O(l), &nbsp; &Delta;<i>H</i><sub>2</sub> = &minus;288 kJ"
+        ],
+        steps: [
+          "Multiply Eq 2 by 6 to match 6H<sub>2</sub>(g): &Delta;<i>H</i> = 6 &times; (&minus;288) = &minus;1728 kJ.",
+          "Reverse Eq 1 so 4NH<sub>3</sub>(g) is on the product side: &Delta;<i>H</i> = &minus;(&minus;1530) = +1530 kJ.",
+          "Add the two equations; 3O<sub>2</sub>(g) and 6H<sub>2</sub>O(l) cancel cleanly."
+        ],
+        ans: "<strong>Result:</strong> &Delta;<i>H</i><sub>r</sub> = +(&minus;288 &times; 6) &minus; (&minus;1530) = &minus;1728 + 1530 = <strong>&minus;198 kJ</strong>."
+      },
+      feo: {
+        target: "Target: <strong>4FeO(s) + O<sub>2</sub>(g) &rarr; 2Fe<sub>2</sub>O<sub>3</sub>(s)</strong>",
+        given: [
+          "Eq 1: 2Fe(s) + O<sub>2</sub>(g) &rarr; 2FeO(s), &nbsp; &Delta;<i>H</i><sub>1</sub> = &minus;544 kJ",
+          "Eq 2: 4Fe(s) + 3O<sub>2</sub>(g) &rarr; 2Fe<sub>2</sub>O<sub>3</sub>(s), &nbsp; &Delta;<i>H</i><sub>2</sub> = &minus;1648 kJ"
+        ],
+        steps: [
+          "Reverse and double Eq 1 to get 4FeO(s) on the left: &Delta;<i>H</i> = &minus;(&minus;544 &times; 2) = +1088 kJ.",
+          "Keep Eq 2 as written to get 2Fe<sub>2</sub>O<sub>3</sub>(s) on the right: &Delta;<i>H</i> = &minus;1648 kJ.",
+          "Add together; 4Fe(s) and 2O<sub>2</sub>(g) cancel, leaving 1 O<sub>2</sub>(g) on the left."
+        ],
+        ans: "<strong>Result:</strong> &Delta;<i>H</i><sub>r</sub> = &minus;(&minus;544 &times; 2) + (&minus;1648) = +1088 &minus; 1648 = <strong>&minus;560 kJ</strong>."
+      },
+      no2: {
+        target: "Target: <strong>N<sub>2</sub>(g) + 2O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g)</strong>",
+        given: [
+          "Eq 1: N<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2NO(g), &nbsp; &Delta;<i>H</i><sub>1</sub> = +180 kJ",
+          "Eq 2: 2NO<sub>2</sub>(g) &rarr; 2NO(g) + O<sub>2</sub>(g), &nbsp; &Delta;<i>H</i><sub>2</sub> = +112 kJ"
+        ],
+        steps: [
+          "Keep Eq 1 so N<sub>2</sub>(g) stays on the left: &Delta;<i>H</i> = +180 kJ.",
+          "Reverse Eq 2 so 2NO<sub>2</sub>(g) moves to the right: &Delta;<i>H</i> = &minus;112 kJ.",
+          "Add together; 2NO(g) cancels on opposite sides, and O<sub>2</sub> + O<sub>2</sub> gives 2O<sub>2</sub>."
+        ],
+        ans: "<strong>Result:</strong> &Delta;<i>H</i><sub>r</sub> = (+180) + (&minus;112) = <strong>+68 kJ</strong>."
+      },
+      brf3: {
+        target: "Target: <strong>BrF(g) + F<sub>2</sub>(g) &rarr; BrF<sub>3</sub>(g)</strong>",
+        given: [
+          "Eq 1: Br<sub>2</sub>(l) + F<sub>2</sub>(g) &rarr; 2BrF(g), &nbsp; &Delta;<i>H</i> = <i>x</i> kJ",
+          "Eq 2: Br<sub>2</sub>(l) + 3F<sub>2</sub>(g) &rarr; 2BrF<sub>3</sub>(g), &nbsp; &Delta;<i>H</i> = <i>y</i> kJ"
+        ],
+        steps: [
+          "Halve Eq 2 to obtain 1 mol BrF<sub>3</sub>(g) on the right: &Delta;<i>H</i> = +&frac12;<i>y</i>.",
+          "Reverse and halve Eq 1 to obtain 1 mol BrF(g) on the left: &Delta;<i>H</i> = &minus;&frac12;<i>x</i>.",
+          "Add together; &frac12;Br<sub>2</sub>(l) cancels and 1&frac12;F<sub>2</sub> &minus; &frac12;F<sub>2</sub> leaves 1F<sub>2</sub>(g)."
+        ],
+        ans: "<strong>Result:</strong> &Delta;<i>H</i><sub>r</sub> = &frac12;<i>y</i> &minus; &frac12;<i>x</i> = <strong>&frac12;(&minus;<i>x</i> + <i>y</i>)</strong>."
+      }
+    };
+
+    const hBtns = Array.prototype.slice.call(document.querySelectorAll("[data-hess]"));
+    function showHess(k) {
+      const d = HESS_DATA[k];
+      hBtns.forEach(function (b) {
+        const on = b.dataset.hess === k;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      byId("h-target").innerHTML = d.target;
+      byId("h-given").innerHTML = d.given.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      byId("h-steps").innerHTML = d.steps.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      byId("h-ans").innerHTML = d.ans;
+    }
+    hBtns.forEach(function (b) { b.addEventListener("click", function () { showHess(b.dataset.hess); }); });
+    showHess("nh3");
+
+    quickCheck(byId("qc-r12-s2"), [
+      {
+        q: "Hess's law is a direct application of which fundamental physical principle?",
+        o: [
+          "The Law of Conservation of Energy (First Law of Thermodynamics)",
+          "Avogadro's Law of Ideal Gases",
+          "Le Chatelier's Principle",
+          "Hund's Rule of Maximum Multiplicity"
+        ],
+        a: 0,
+        e: "Because total energy is conserved, the enthalpy difference between initial and final states cannot depend on the intermediate route."
+      },
+      {
+        q: "If a thermochemical equation is reversed AND divided by 2, what happens to its &Delta;<i>H</i> value?",
+        o: [
+          "Its sign stays the same and its magnitude is doubled.",
+          "Its sign is flipped and its magnitude is halved.",
+          "Its sign is flipped and its magnitude stays unchanged.",
+          "Its sign stays the same and its magnitude is halved."
+        ],
+        a: 1,
+        e: "Reversing flips the sign (+ ↔ −), and dividing coefficients by 2 halves the enthalpy magnitude."
+      },
+      {
+        q: "Given A &rarr; B (&Delta;<i>H</i> = +40 kJ) and C &rarr; B (&Delta;<i>H</i> = &minus;30 kJ), what is &Delta;<i>H</i> for A &rarr; C?",
+        o: [
+          "+10 kJ",
+          "&minus;70 kJ",
+          "+70 kJ",
+          "&minus;10 kJ"
+        ],
+        a: 2,
+        e: "Keep A → B (+40) and reverse C → B to B → C (+30). Adding gives A → C with ΔH = +40 + 30 = +70 kJ."
+      },
+      {
+        q: "Why can &Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup>[C<sub>3</sub>H<sub>8</sub>(g)] NOT be measured directly by reacting C(s) and H<sub>2</sub>(g) in a calorimeter?",
+        o: [
+          "Carbon and hydrogen are both liquids at 298 K.",
+          "Propane is an element, so its &Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup> is zero.",
+          "Calorimeters only measure endothermic reactions.",
+          "Carbon and hydrogen do not react directly to form pure propane under standard conditions."
+        ],
+        a: 3,
+        e: "C(s) and H₂(g) do not react directly and cleanly to form propane at 298 K, so Hess's law via combustion data is required."
+      },
+      {
+        q: "Given: S(s) + O<sub>2</sub>(g) &rarr; SO<sub>2</sub>(g) (&Delta;<i>H</i> = &minus;297 kJ) and 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2SO<sub>3</sub>(g) (&Delta;<i>H</i> = &minus;198 kJ). Find &Delta;<i>H</i> for S(s) + 1&frac12;O<sub>2</sub>(g) &rarr; SO<sub>3</sub>(g).",
+        o: [
+          "&minus;396 kJ",
+          "&minus;495 kJ",
+          "&minus;198 kJ",
+          "&minus;99 kJ"
+        ],
+        a: 0,
+        e: "Keep Eq 1 (−297) and halve Eq 2 (−99). Adding cancels SO₂(g): ΔH = −297 + (−99) = −396 kJ."
+      },
+      {
+        q: "When traversing a graphical Hess cycle from Reactants to Products along the indirect route, what is the rule for arrow directions?",
+        o: [
+          "Always add every number regardless of arrow direction.",
+          "Add (&Delta;<i>H</i>) when moving with an arrow; subtract (&Delta;<i>H</i>) when moving against an arrow.",
+          "Subtract (&Delta;<i>H</i>) when moving with an arrow; add (&Delta;<i>H</i>) when moving against an arrow.",
+          "Multiply the enthalpy values along the route."
+        ],
+        a: 1,
+        e: "Following an arrow uses its given ΔH (+); going opposite to an arrow reverses that reaction (−)."
+      },
+      {
+        q: "Given: 2P(s) + 3Cl<sub>2</sub>(g) &rarr; 2PCl<sub>3</sub>(l) (&Delta;<i>H</i> = <i>a</i>) and 2P(s) + 5Cl<sub>2</sub>(g) &rarr; 2PCl<sub>5</sub>(s) (&Delta;<i>H</i> = <i>b</i>). What is &Delta;<i>H</i> for PCl<sub>3</sub>(l) + Cl<sub>2</sub>(g) &rarr; PCl<sub>5</sub>(s)?",
+        o: [
+          "<i>b</i> &minus; <i>a</i>",
+          "<i>a</i> &minus; <i>b</i>",
+          "&frac12;(<i>b</i> &minus; <i>a</i>)",
+          "&frac12;(<i>a</i> + <i>b</i>)"
+        ],
+        a: 2,
+        e: "Halve Eq 2 (+½b) and reverse+halve Eq 1 (−½a). Adding gives PCl₃ + Cl₂ → PCl₅ with ΔH = ½(b − a)."
+      },
+      {
+        q: "Given: Cu(s) + &frac12;O<sub>2</sub>(g) &rarr; CuO(s) (&Delta;<i>H</i> = &minus;156 kJ) and 2Cu(s) + &frac12;O<sub>2</sub>(g) &rarr; Cu<sub>2</sub>O(s) (&Delta;<i>H</i> = &minus;170 kJ). Find &Delta;<i>H</i> for Cu<sub>2</sub>O(s) + &frac12;O<sub>2</sub>(g) &rarr; 2CuO(s).",
+        o: [
+          "+142 kJ",
+          "&minus;482 kJ",
+          "+14 kJ",
+          "&minus;142 kJ"
+        ],
+        a: 3,
+        e: "Double Eq 1 (−312) and reverse Eq 2 (+170). Adding cancels 2Cu(s): ΔH = −312 + 170 = −142 kJ."
+      }
+    ], { title: "S2 Quick Check (8 Questions)" });
+  </script>
+</body>
+</html>

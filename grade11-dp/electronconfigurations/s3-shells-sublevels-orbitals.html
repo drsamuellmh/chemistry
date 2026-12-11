@@ -122,6 +122,7 @@
         <p class="sec-label sl">Step 2 of 5 &middot; Structure 1.3.4</p>
         <h2>Sublevels (s, p, d, f), Atomic Orbitals &amp; Degeneracy</h2>
 
+        <h3 style="margin-top:16px">The Three-Level Quantum Hierarchy</h3>
         <div class="steps" style="margin-bottom:18px">
           <div class="step">
             <div class="sn">1</div>
@@ -141,7 +142,7 @@
             <div class="sn">3</div>
             <div>
               <h4>Degenerate atomic orbitals hold up to 2 opposite-spin electrons</h4>
-              <p>An <strong>atomic orbital</strong> is a region of space with a high probability of finding an electron. Each orbital has a <strong>defined energy state for a given electron configuration and chemical environment</strong> (for example, energies shift when 3d fills or when ligands surround a metal ion in AHL S3.1). Orbitals in the same sublevel (e.g. 2p<sub>x</sub>, 2p<sub>y</sub>, 2p<sub>z</sub>) are <strong>degenerate</strong> (equal energy).</p>
+              <p>An <strong>atomic orbital</strong> is a region of space with a high probability of finding an electron. Each orbital has a <strong>defined energy state for a given electron configuration and chemical environment</strong> (for example, energies shift when 3d fills or when surrounding molecules/ions called ligands bond to a metal ion in AHL S3.1). Orbitals in the same sublevel (e.g. 2p<sub>x</sub>, 2p<sub>y</sub>, 2p<sub>z</sub>) are <strong>degenerate</strong> (equal energy).</p>
             </div>
           </div>
         </div>
@@ -153,13 +154,15 @@
               <h3>Inspect Orbital Boxes &amp; Electron Capacity for <i>n</i> = 1 to 4</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Choose main energy level n">
-              <button class="btn" type="button" data-n="1"><i>n</i> = 1</button>
-              <button class="btn" type="button" data-n="2"><i>n</i> = 2</button>
-              <button class="btn active" type="button" data-n="3"><i>n</i> = 3</button>
-              <button class="btn" type="button" data-n="4"><i>n</i> = 4</button>
+              <button class="btn" type="button" data-n="1" aria-pressed="false"><i>n</i> = 1</button>
+              <button class="btn" type="button" data-n="2" aria-pressed="false"><i>n</i> = 2</button>
+              <button class="btn active" type="button" data-n="3" aria-pressed="true"><i>n</i> = 3</button>
+              <button class="btn" type="button" data-n="4" aria-pressed="false"><i>n</i> = 4</button>
             </div>
           </div>
+          <div class="try-prompt" style="margin-top:12px"><strong>Click any main energy level (<i>n</i> = 1 to 4)</strong> above to see its sublevels, orbital boxes, and total electron capacity (<span class="mono">2<i>n</i><sup>2</sup></span>).</div>
           <div id="shell-breakdown" style="margin-top:14px"></div>
+          <div id="shell-note" class="callout wide" aria-live="polite" style="margin-top:12px"></div>
         </div>
       </div>
     </section>
@@ -177,20 +180,22 @@
               <h3>Interactive s &amp; p Orbital Shape Viewer</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Select atomic orbital to inspect">
-              <button class="btn active" type="button" data-orb="1s">1s</button>
-              <button class="btn" type="button" data-orb="2s">2s vs 1s</button>
-              <button class="btn" type="button" data-orb="3s">3s vs 2s vs 1s</button>
-              <button class="btn" type="button" data-orb="2px">2p<sub>x</sub></button>
-              <button class="btn" type="button" data-orb="2py">2p<sub>y</sub></button>
-              <button class="btn" type="button" data-orb="2pz">2p<sub>z</sub></button>
-              <button class="btn" type="button" data-orb="2pall">All 3 p orbitals</button>
+              <button class="btn active" type="button" data-orb="1s" aria-pressed="true">1s</button>
+              <button class="btn" type="button" data-orb="2s" aria-pressed="false">2s</button>
+              <button class="btn" type="button" data-orb="3s" aria-pressed="false">3s</button>
+              <button class="btn" type="button" data-orb="2px" aria-pressed="false">2p<sub>x</sub></button>
+              <button class="btn" type="button" data-orb="2py" aria-pressed="false">2p<sub>y</sub></button>
+              <button class="btn" type="button" data-orb="2pz" aria-pressed="false">2p<sub>z</sub></button>
+              <button class="btn" type="button" data-orb="2pall" aria-pressed="false">All 3 p orbitals</button>
             </div>
           </div>
 
+          <div class="try-prompt" style="margin-top:12px"><strong>Select any s or p orbital</strong> above to inspect its 3D electron probability density (|&psi;|<sup>2</sup>), dark nodes (regions of zero electron probability), and orientation along the <i>x</i>, <i>y</i>, and <i>z</i> axes.</div>
+
           <div class="grid-2" style="margin-top:14px;align-items:center">
             <div style="display:grid;justify-items:center;gap:6px">
-              <canvas id="orb-canvas" width="380" height="290" style="width:100%;max-width:380px;height:auto;display:block;border-radius:10px;background:#0d1320;border:1px solid #243044" aria-label="Real quantum mechanical probability density plot of the selected s or p atomic orbital"></canvas>
-              <p class="muted" style="font-size:12.5px;text-align:center;margin:0">Computed from real hydrogenic wavefunctions |&psi;(<i>r</i>, &theta;)|<sup>2</sup>: brighter regions = higher probability of finding the electron.</p>
+              <canvas id="orb-canvas" width="380" height="290" style="width:100%;max-width:380px;height:auto;display:block;border-radius:10px;background:#0d1320;border:1px solid #243044" role="img" aria-label="Real quantum mechanical probability density plot of the selected s or p atomic orbital"></canvas>
+              <p class="muted" style="font-size:12.5px;text-align:center;margin:0">Quantum electron probability density |&psi;|<sup>2</sup>: brighter regions = higher probability of finding the electron; dark gaps (nodes) = zero probability.</p>
             </div>
             <div>
               <div class="card top-teal" style="margin-top:0">
@@ -219,7 +224,7 @@
         <div class="grid-2">
           <div class="card top-blue">
             <h3>Subshell Energy Overlap (4s vs 3d)</h3>
-            <p>For <i>n</i> = 1 and <i>n</i> = 2, subshells fill strictly in shell order. Starting at <i>n</i> = 3, shells get closer in energy (convergence!) and subshells begin to <strong>overlap</strong>:</p>
+            <p>For <i>n</i> = 1 and <i>n</i> = 2, subshells fill strictly in shell order. Starting at <i>n</i> = 3, shells get closer in energy (convergence) and subshells begin to <strong>overlap</strong>:</p>
             <ul>
               <li>The <strong>4s sublevel has slightly lower energy than the 3d sublevel</strong> before electrons occupy 3d.</li>
               <li>Therefore, in neutral atoms, the <strong>4s orbital fills BEFORE the 3d sublevel</strong> (potassium is [Ar] 4s<sup>1</sup>, calcium is [Ar] 4s<sup>2</sup>, and scandium begins 3d at [Ar] 3d<sup>1</sup> 4s<sup>2</sup>).</li>
@@ -266,7 +271,7 @@
             <ul>
               <li><strong>s-block (Groups 1&ndash;2 + He):</strong> 2 columns wide (s sublevel holds max 2 e<sup>&minus;</sup>).</li>
               <li><strong>p-block (Groups 13&ndash;18, except He):</strong> 6 columns wide (p sublevel holds max 6 e<sup>&minus;</sup>).</li>
-              <li><strong>d-block (Groups 3&ndash;12, transition elements):</strong> 10 columns wide (d sublevel holds max 10 e<sup>&minus;</sup>).</li>
+              <li><strong>d-block (Groups 3&ndash;12, containing the transition elements):</strong> 10 columns wide (d sublevel holds max 10 e<sup>&minus;</sup>).</li>
               <li><strong>f-block (Lanthanoids &amp; actinoids):</strong> 14 columns wide (f sublevel holds max 14 e<sup>&minus;</sup>).</li>
             </ul>
             <svg viewBox="0 0 360 190" style="width:100%;height:auto;display:block;margin-top:10px;border-radius:8px;background:#f8fafc;border:1px solid #d7e0ea" role="img" aria-label="Periodic table divided into s-block (2 columns), d-block (10 columns), p-block (6 columns), and f-block (14 columns)">
@@ -279,7 +284,7 @@
               <text x="333" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f5a96">He</text>
               <!-- d block -->
               <rect x="66" y="64" width="166" height="64" rx="5" fill="#f3eef9" stroke="#643899" stroke-width="2"/>
-              <text x="149" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#643899">d-block (3d, 4d, 5d, 6d)</text>
+              <text x="149" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">d-block (3d&ndash;6d)</text>
               <text x="149" y="110" text-anchor="middle" font-size="10" fill="#643899">10 columns (Groups 3&ndash;12)</text>
               <!-- p block -->
               <rect x="238" y="34" width="106" height="94" rx="5" fill="#dcfce7" stroke="#137a6f" stroke-width="2"/>
@@ -303,6 +308,43 @@
             <span class="badge bad">Myth</span>
             <h4>"Every shell contains s, p, and d sublevels (such as 2d or 1p)."</h4>
             <p><strong>Correction:</strong> Shell <i>n</i> contains only <i>n</i> sublevels: <i>n</i> = 1 has only 1s; <i>n</i> = 2 has 2s and 2p (no 2d); 3d first appears in <i>n</i> = 3; 4f first appears in <i>n</i> = 4.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Worked IB Paper 2 Questions</h3>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-blue">
+            <h4>Paper 2 Question 1 &middot; Shells, Sublevels &amp; Degeneracy [4 marks]</h4>
+            <p>(a) Deduce the total number of orbitals and the maximum number of electrons in the <i>n</i> = 4 main energy level. [2]</p>
+            <p>(b) State what is meant by the term <em>degenerate orbitals</em>, giving an example from the <i>n</i> = 3 shell. [1]</p>
+            <p>(c) State why a 2d sublevel does not exist. [1]</p>
+            <details class="reveal">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [2]:</strong> Total orbitals = <i>n</i><sup>2</sup> = 4<sup>2</sup> = <strong>16 orbitals</strong> (one 4s, three 4p, five 4d, seven 4f) [1]; max electrons = 2<i>n</i><sup>2</sup> = 2(16) = <strong>32 electrons</strong> [1].</li>
+                  <li><strong>(b) [1]:</strong> Orbitals in the same sublevel that have the exact same energy (e.g. the three 3p orbitals, or the five 3d orbitals).</li>
+                  <li><strong>(c) [1]:</strong> Shell <i>n</i> = 2 contains only two sublevels (2s and 2p); the d sublevel first appears in <i>n</i> = 3.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-teal">
+            <h4>Paper 2 Question 2 &middot; Orbital Shapes &amp; Periodic Blocks [4 marks]</h4>
+            <p>(a) Compare the shape and relative size of a 1s orbital and a 2s orbital. [2]</p>
+            <p>(b) Describe the shape and spatial orientation of the three 2p orbitals. [1]</p>
+            <p>(c) Phosphorus (<i>Z</i> = 15) has outermost electrons in 3p<sup>3</sup>. Deduce its period number and periodic table block. [1]</p>
+            <details class="reveal">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [2]:</strong> Both 1s and 2s orbitals are <strong>spherical</strong> [1], and the 2s orbital is <strong>larger</strong> (further from the nucleus / higher in energy) than 1s [1].</li>
+                  <li><strong>(b) [1]:</strong> All three 2p orbitals are <strong>dumbbell-shaped</strong> (two lobes) and oriented along the mutually <strong>perpendicular</strong> <i>x</i>, <i>y</i>, and <i>z</i> axes (at 90&deg; to each other).</li>
+                  <li><strong>(c) [1]:</strong> <strong>Period 3</strong> (highest occupied main shell <i>n</i> = 3) and <strong>p-block</strong> (highest-energy electrons occupy a p sublevel).</li>
+                </ol>
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -339,9 +381,14 @@
 
     const nBtns = document.querySelectorAll("[data-n]");
     const shellHost = byId("shell-breakdown");
+    const shellNote = byId("shell-note");
 
     function renderShell(n) {
-      nBtns.forEach(function (b) { b.classList.toggle("active", Number(b.dataset.n) === n); });
+      nBtns.forEach(function (b) {
+        const act = Number(b.dataset.n) === n;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
       const s = SHELLS[n];
       shellHost.innerHTML =
         '<div class="stat-row" style="margin-top:0">' +
@@ -350,8 +397,8 @@
           '<div class="stat"><div class="k">Total Orbitals (<i>n</i><sup>2</sup>)</div><div class="v">' + s.totalOrb + '</div></div>' +
           '<div class="stat"><div class="k">Max Electrons (2<i>n</i><sup>2</sup>)</div><div class="v">' + s.totalE + '</div></div>' +
         '</div>' +
-        renderOrbitalBoxes(s.subs) +
-        '<div class="callout wide" aria-live="polite" style="margin-top:12px"><div class="callout-title">Shell <i>n</i> = ' + n + ' Breakdown</div><p>' + s.note + '</p></div>';
+        renderOrbitalBoxes(s.subs);
+      shellNote.innerHTML = '<div class="callout-title">Shell <i>n</i> = ' + n + ' Breakdown</div><p>' + s.note + '</p>';
     }
     nBtns.forEach(function (b) { b.addEventListener("click", function () { renderShell(Number(b.dataset.n)); }); });
     renderShell(3);
@@ -364,13 +411,13 @@
     const orbBtns = document.querySelectorAll("[data-orb]");
 
     const ORB_META = {
-      "1s":   { name:"1s orbital",   shape:"Spherical", orient:"Non-directional", maxE:"2 e⁻ (opposite spin)", title:"1s Orbital · Ground-State Spherical Cloud", text:"Electron probability density |&psi;<sub>1s</sub>|<sup>2</sup> &prop; e<sup>&minus;2r</sup> peaks at the nucleus and falls smoothly in every direction. It has zero nodes and holds up to 2 electrons of opposite spin." },
-      "2s":   { name:"2s orbital",   shape:"Spherical (larger)", orient:"1 spherical node", maxE:"2 e⁻ (opposite spin)", title:"2s Orbital · Larger Sphere with Radial Node", text:"Computed from &psi;<sub>2s</sub> &prop; (2 &minus; r) e<sup>&minus;r/2</sup>: still spherical, but much larger and higher in energy than 1s, with a dark circular radial node separating the inner core from the outer shell." },
-      "3s":   { name:"3s orbital",   shape:"Spherical (largest)", orient:"2 spherical nodes", maxE:"2 e⁻ (opposite spin)", title:"3s Orbital · Expanding Spherical Shells", text:"Computed from &psi;<sub>3s</sub> &prop; (27 &minus; 18r + 2r<sup>2</sup>) e<sup>&minus;r/3</sup>: stays spherically symmetrical while expanding further from the nucleus as principal quantum number <i>n</i> increases." },
-      "2px":  { name:"2pₓ orbital",  shape:"Dumbbell (2 lobes)", orient:"Along x-axis", maxE:"2 e⁻ (opposite spin)", title:"2pₓ Orbital · Dumbbell Aligned Along x-Axis", text:"Computed from |&psi;<sub>2px</sub>|<sup>2</sup> &prop; x<sup>2</sup> e<sup>&minus;r</sup>: two high-probability lobes lie along the x-axis, separated by a vertical nodal plane (zero probability) through the nucleus." },
-      "2py":  { name:"2pᵧ orbital",  shape:"Dumbbell (2 lobes)", orient:"Along y-axis (90°)", maxE:"2 e⁻ (opposite spin)", title:"2pᵧ Orbital · Degenerate Dumbbell Along y-Axis", text:"Computed from |&psi;<sub>2py</sub>|<sup>2</sup> &prop; y<sup>2</sup> e<sup>&minus;r</sup>: identical dumbbell shape and energy (degenerate with 2p<sub>x</sub> and 2p<sub>z</sub>), oriented at 90&deg; along the y-axis." },
-      "2pz":  { name:"2p_z orbital", shape:"Dumbbell (2 lobes)", orient:"Along z-axis (90°)", maxE:"2 e⁻ (opposite spin)", title:"2p_z Orbital · Degenerate Dumbbell Along z-Axis", text:"Projected along the diagonal z-axis (coming out of and into the screen): identical dumbbell shape and energy, perpendicular to both 2p<sub>x</sub> and 2p<sub>y</sub>." },
-      "2pall":{ name:"2p sublevel (3)", shape:"3 dumbbells (90°)", orient:"x, y, z axes", maxE:"6 e⁻ total (3 × 2)", title:"Complete 2p Sublevel · Three Mutually Perpendicular Orbitals", text:"Superimposing 2p<sub>x</sub> (teal), 2p<sub>y</sub> (blue), and 2p<sub>z</sub> (purple) fills 3D space symmetrically around the nucleus. Together these 3 degenerate orbitals hold up to 6 electrons." }
+      "1s":   { name:"1s orbital",   shape:"Spherical", orient:"Non-directional", maxE:"2 e<sup>&minus;</sup> (opposite spin)", title:"1s Orbital &middot; Ground-State Spherical Cloud", text:"The 1s probability cloud is thickest near the nucleus and fades smoothly in every direction. It has zero nodes (no zero-probability gaps) and holds up to 2 electrons of opposite spin." },
+      "2s":   { name:"2s orbital",   shape:"Spherical (larger)", orient:"1 spherical node", maxE:"2 e<sup>&minus;</sup> (opposite spin)", title:"2s Orbital &middot; Larger Sphere with Radial Node", text:"Still completely spherical, but larger and higher in energy than 1s, with one dark circular node (zero-probability ring) separating the inner core from the outer shell." },
+      "3s":   { name:"3s orbital",   shape:"Spherical (largest)", orient:"2 spherical nodes", maxE:"2 e<sup>&minus;</sup> (opposite spin)", title:"3s Orbital &middot; Expanding Spherical Shells", text:"Stays spherically symmetrical with two concentric zero-probability nodes while expanding further from the nucleus as principal quantum number <i>n</i> increases." },
+      "2px":  { name:"2p<sub>x</sub> orbital",  shape:"Dumbbell (2 lobes)", orient:"Along x-axis", maxE:"2 e<sup>&minus;</sup> (opposite spin)", title:"2p<sub>x</sub> Orbital &middot; Dumbbell Aligned Along x-Axis", text:"Two high-probability lobes lie along the x-axis, separated by a vertical nodal plane (zero probability of finding the electron) passing through the nucleus." },
+      "2py":  { name:"2p<sub>y</sub> orbital",  shape:"Dumbbell (2 lobes)", orient:"Along y-axis (90&deg;)", maxE:"2 e<sup>&minus;</sup> (opposite spin)", title:"2p<sub>y</sub> Orbital &middot; Degenerate Dumbbell Along y-Axis", text:"Identical dumbbell shape and energy (degenerate with 2p<sub>x</sub> and 2p<sub>z</sub>), oriented at 90&deg; along the y-axis with a horizontal nodal plane through the nucleus." },
+      "2pz":  { name:"2p<sub>z</sub> orbital", shape:"Dumbbell (2 lobes)", orient:"Along z-axis (90&deg;)", maxE:"2 e<sup>&minus;</sup> (opposite spin)", title:"2p<sub>z</sub> Orbital &middot; Degenerate Dumbbell Along z-Axis", text:"Projected along the diagonal z-axis (coming out of and into the screen): identical dumbbell shape and energy, perpendicular to both 2p<sub>x</sub> and 2p<sub>y</sub>." },
+      "2pall":{ name:"2p sublevel (3)", shape:"3 dumbbells (90&deg;)", orient:"x, y, z axes", maxE:"6 e<sup>&minus;</sup> total (3 &times; 2)", title:"Complete 2p Sublevel &middot; Three Mutually Perpendicular Orbitals", text:"Superimposing 2p<sub>x</sub> (teal), 2p<sub>y</sub> (blue), and 2p<sub>z</sub> (purple) fills 3D space symmetrically around the nucleus. Together these 3 degenerate orbitals hold up to 6 electrons." }
     };
 
     function psi2(key, x, y) {
@@ -494,62 +541,62 @@
     orbBtns.forEach(function (b) { b.addEventListener("click", function () { renderOrb(b.dataset.orb); }); });
     renderOrb("1s");
 
-    /* Quick Check S3: 6 questions [2, 0, 3, 1, 2, 0] */
+    /* Quick Check S3: 8 questions [2, 0, 3, 1, 2, 0, 1, 3] */
     quickCheck(byId("qc-s3"), [
       {
-        q: "What is the maximum number of electrons that can occupy the <strong><i>n</i> = 4</strong> main energy level?",
+        q: "What is the maximum number of electrons that can occupy the <strong><i>n</i> = 5</strong> main energy level?",
         o: [
-          "8",
-          "18",
-          "32",
-          "16"
+          "10",
+          "25",
+          "50",
+          "32"
         ],
         a: 2,
-        e: "Maximum electrons per main shell = 2<i>n</i><sup>2</sup>. For <i>n</i> = 4: 2 &times; 4<sup>2</sup> = 2 &times; 16 = 32 electrons (across 16 orbitals)."
+        e: "Maximum electrons per main shell = 2<i>n</i><sup>2</sup>. For <i>n</i> = 5: 2 &times; 5<sup>2</sup> = 2 &times; 25 = 50 electrons (across 25 orbitals)."
       },
       {
         q: "How many <strong>orbitals</strong> are present in the <i>n</i> = 3 main energy level in total?",
         o: [
-          "9 (one 3s, three 3p, and five 3d orbitals)",
-          "3 (3s, 3p, and 3d)",
+          "9",
+          "3",
           "18",
           "6"
         ],
         a: 0,
-        e: "Total orbitals in shell <i>n</i> = <i>n</i><sup>2</sup> = 3<sup>2</sup> = 9 orbitals (1 + 3 + 5 = 9), which together hold up to 18 electrons."
+        e: "Total orbitals in shell <i>n</i> = <i>n</i><sup>2</sup> = 3<sup>2</sup> = 9 orbitals (one 3s, three 3p, and five 3d), which together hold up to 18 electrons."
       },
       {
         q: "Which statement correctly describes the 2p<sub>x</sub>, 2p<sub>y</sub>, and 2p<sub>z</sub> orbitals in an isolated ground-state atom?",
         o: [
-          "They are spherical and have different energies",
-          "They are dumbbell-shaped and increase in energy in the order 2p<sub>x</sub> &lt; 2p<sub>y</sub> &lt; 2p<sub>z</sub>",
-          "They lie in the same flat plane at 120&deg; to each other",
-          "They are dumbbell-shaped, mutually perpendicular (90&deg; apart), and degenerate (equal in energy)"
+          "They are spherical, centred on the nucleus, and increase in energy",
+          "They are dumbbell-shaped and increase in energy from 2p<sub>x</sub> to 2p<sub>z</sub>",
+          "They are dumbbell-shaped, lie in one flat plane at 120&deg;, and are degenerate",
+          "They are dumbbell-shaped, mutually perpendicular (90&deg;), and degenerate"
         ],
         a: 3,
-        e: "The three p orbitals in any shell (<i>n</i> &ge; 2) are dumbbell-shaped, oriented along the perpendicular x, y, and z axes, and degenerate."
+        e: "The three p orbitals in any shell (<i>n</i> &ge; 2) are dumbbell-shaped, oriented along the perpendicular x, y, and z axes, and degenerate (equal in energy)."
       },
       {
         q: "Why does the 4s sublevel fill before the 3d sublevel in neutral potassium (<i>Z</i> = 19) and calcium (<i>Z</i> = 20)?",
         o: [
-          "Because 4s can hold more electrons than 3d",
-          "Because the 4s sublevel is slightly lower in energy than the 3d sublevel before 3d is occupied",
-          "Because 3d does not exist in shell <i>n</i> = 3",
-          "Because 4s is closer to the nucleus than 3p"
+          "The 4s sublevel can hold more electrons than the 3d sublevel",
+          "The 4s sublevel has slightly lower energy than the empty 3d sublevel",
+          "The 3d sublevel does not exist inside the <i>n</i> = 3 main energy level",
+          "The 4s orbital lies closer to the nucleus than the 3p sublevel"
         ],
         a: 1,
-        e: "Due to subshell energy overlap at <i>n</i> &ge; 3, the 4s orbital sits slightly lower in energy than 3d, so electrons enter 4s first."
+        e: "Due to subshell energy overlap at <i>n</i> &ge; 3, the 4s orbital sits slightly lower in energy than 3d before 3d is occupied, so electrons enter 4s first."
       },
       {
         q: "Which sublevel does <strong>NOT</strong> exist in an atom?",
         o: [
           "4f",
           "3d",
-          "2d",
+          "3f",
           "5s"
         ],
         a: 2,
-        e: "Shell <i>n</i> = 2 only has two sublevels: 2s and 2p. The d sublevel first appears in shell <i>n</i> = 3 (3d)."
+        e: "Shell <i>n</i> = 3 only has three sublevels: 3s, 3p, and 3d. The f sublevel first appears in shell <i>n</i> = 4 (4f)."
       },
       {
         q: "Which block of the periodic table is 10 columns wide, and why?",
@@ -557,12 +604,34 @@
           "The d-block, because a d sublevel has 5 orbitals holding up to 10 electrons",
           "The p-block, because a p sublevel has 5 orbitals holding up to 10 electrons",
           "The f-block, because an f sublevel has 5 orbitals holding up to 10 electrons",
-          "The d-block, because there are 10 shells in transition elements"
+          "The d-block, because transition elements contain 10 main energy shells"
         ],
         a: 0,
         e: "A d sublevel contains 5 orbitals &times; 2 electrons per orbital = 10 electrons maximum, corresponding to Groups 3&ndash;12 (10 columns)."
+      },
+      {
+        q: "How does a <strong>3s</strong> orbital compare with a <strong>1s</strong> orbital?",
+        o: [
+          "3s is dumbbell-shaped and holds 6 electrons, whereas 1s is spherical",
+          "Both are spherical and hold 2 electrons, but 3s is larger and higher in energy",
+          "Both are spherical with the same radius, but 3s holds 18 electrons",
+          "3s has three perpendicular lobes along the x, y, and z axes"
+        ],
+        a: 1,
+        e: "Every s orbital (1s, 2s, 3s, 4s) is spherical and holds at most 2 opposite-spin electrons; increasing <i>n</i> increases orbital size and energy."
+      },
+      {
+        q: "An element's highest occupied main energy level is <i>n</i> = 4, and its valence electrons end in <strong>4p<sup>5</sup></strong>. Where is it located in the periodic table?",
+        o: [
+          "Period 5, d-block",
+          "Period 4, d-block",
+          "Period 5, p-block",
+          "Period 4, p-block"
+        ],
+        a: 3,
+        e: "The highest occupied main shell (<i>n</i> = 4) gives Period 4, and the highest-energy sublevel (4p<sup>5</sup>) places it in the p-block (specifically bromine, Group 17)."
       }
-    ], { title: "S3 Quick Check (6 questions)", note: "Verify your fluency with 2n², sublevels, degenerate orbitals, and s/p shapes." });
+    ], { title: "S3 Quick Check (8 questions)", note: "Verify your fluency with 2n², sublevels, degenerate orbitals, and s/p shapes." });
   </script>
 </body>
 </html>

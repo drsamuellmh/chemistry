@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S2 · Energy Profiles, Activation Energy &amp; Relative Stability · Grade 12 R1.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S2</span>
+          <span class="s"><i>E</i><sub>a</sub></span>
+          <span class="n">R1.1.3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 1.1.3 &middot; Core 2 of 4</p>
+          <h1>Energy Profiles, Activation Energy &amp; Relative Stability</h1>
+          <p class="lead">An energy profile tracks how the potential energy of a system changes from reactants, over the unstable transition state, to products. Master the 2025 IB axis labels, link relative stability to &Delta;<i>H</i>, explore how catalysts change <i>E</i><sub>a</sub> without changing &Delta;<i>H</i>, and explain why burning nitrogen gas is endothermic.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#stability">1. Stability &amp; transition states</a>
+            <a href="#builder">2. Interactive profile builder</a>
+            <a href="#worked">3. Worked profiles &amp; reversible Ea</a>
+            <a href="#n2-link">4. Why N2 combustion is endothermic</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="stability">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 5 &middot; Reactivity 1.1.3</p>
+        <h2>Relative Stability, Transition States &amp; Strict IB Axis Labels</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>What an Energy Profile Shows</h3>
+            <ul>
+              <li><strong>Relative stability:</strong> Lower potential energy means <strong>greater thermodynamic stability</strong>. In an exothermic reaction, products sit below reactants (products are more stable). In an endothermic reaction, reactants sit below products (reactants are more stable).</li>
+              <li><strong>Transition state (activated complex):</strong> The peak of the curve where reactant bonds are <strong>partially broken</strong> and product bonds are <strong>partially formed</strong>. It is extremely unstable and cannot be isolated.</li>
+              <li><strong>Activation energy (<i>E</i><sub>a</sub>):</strong> The minimum energy needed for colliding reactant particles to reach the transition state and react. Measured vertically from the <strong>reactant level to the peak</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-amber">
+            <h3>Strict 2025 IB Guide Axis Labels</h3>
+            <p>The 2025 IB Chemistry Guide specifies exact labels for energy profile axes:</p>
+            <ul>
+              <li><strong>Horizontal (x) axis:</strong> <span class="mono">Reaction coordinate</span> (progress from reactants to products).</li>
+              <li><strong>Vertical (y) axis:</strong> <span class="mono">Potential energy</span> (or enthalpy, <i>H</i>).</li>
+            </ul>
+            <p style="margin-bottom:0"><strong>Arrow rules:</strong> Always draw <i>E</i><sub>a</sub> as an upward arrow from the <em>reactants</em> line to the peak (never from the x-axis). Draw &Delta;<i>H</i> from the <em>reactants</em> line to the <em>products</em> line (pointing down for exothermic, up for endothermic).</p>
+          </div>
+        </div>
+
+        <div class="callout teal" style="margin-top:18px">
+          <strong>Exothermic vs Endothermic <i>E</i><sub>a</sub>:</strong> For the same reversible pathway, the exothermic direction starts higher in energy, closer to the transition state, so its activation energy is <strong>smaller</strong> than that of the reverse endothermic direction: <i>E</i><sub>a(rev)</sub> = <i>E</i><sub>a(fwd)</sub> &minus; &Delta;<i>H</i><sub>fwd</sub>.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="builder">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 5 &middot; Interactive Bench</p>
+        <h2>Interactive Energy Profile &amp; Catalyst Explorer</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Profile Lab &middot; R1.1.3</span>
+              <h3>Compare Exothermic, Endothermic &amp; Catalysed Pathways</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose energy profile type">
+              <button class="btn active" type="button" data-prof="exo" aria-pressed="true">Exothermic (CH<sub>4</sub> + 2O<sub>2</sub>)</button>
+              <button class="btn" type="button" data-prof="endo" aria-pressed="false">Endothermic (CaCO<sub>3</sub>)</button>
+              <button class="btn" type="button" data-prof="rev" aria-pressed="false">Reversible Endothermic (Worked)</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Try this:</strong> Switch between Exothermic, Endothermic, and Reversible profiles, then toggle <strong>Show catalyst pathway</strong>. Watch how the dashed catalysed curve lowers <em>both</em> <i>E</i><sub>a(fwd)</sub> and <i>E</i><sub>a(rev)</sub> by the exact same amount while leaving &Delta;<i>H</i> completely unchanged.</div>
+
+          <div class="btn-row" style="margin-bottom:14px">
+            <button class="btn" type="button" id="cat-toggle" aria-pressed="false">Show catalyst pathway (dashed)</button>
+          </div>
+
+          <div class="scroll-x">
+            <svg id="prof-svg" viewBox="0 0 680 300" style="width:100%;min-width:520px;display:block" role="img" aria-label="Interactive reaction coordinate versus potential energy profile"></svg>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><span class="k">Forward <i>E</i><sub>a</sub></span><span class="v" id="st-eaf">+150 kJ mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">Enthalpy Change &Delta;<i>H</i></span><span class="v" id="st-dh">&minus;890 kJ mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">Reverse <i>E</i><sub>a</sub></span><span class="v" id="st-ear">+1040 kJ mol<sup>&minus;1</sup></span></div>
+          </div>
+          <div class="callout wide" id="prof-note" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="worked">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 5 &middot; Worked Examples</p>
+        <h2>Worked Profile Diagrams &amp; Reversible Activation Energies</h2>
+
+        <div class="grid-2">
+          <div class="card top-brick">
+            <h3>Worked Example 1: Combustion of Methane</h3>
+            <p>The standard enthalpy of combustion of methane is &minus;890 kJ mol<sup>&minus;1</sup> and its experimental activation energy is +150 kJ mol<sup>&minus;1</sup>. Sketch a labelled energy profile.</p>
+            <ol class="steps">
+              <li>Write the balanced equation with state symbols: CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l).</li>
+              <li>Because &Delta;<i>H</i> = &minus;890 kJ mol<sup>&minus;1</sup> (exothermic), place reactants <strong>higher</strong> than products.</li>
+              <li>Label axes strictly: x = <em>Reaction coordinate</em>, y = <em>Potential energy</em>.</li>
+              <li>Draw the curve up to the transition state peak and down to products. Draw <i>E</i><sub>a</sub> = +150 kJ mol<sup>&minus;1</sup> from reactants to peak, and &Delta;<i>H</i> = &minus;890 kJ mol<sup>&minus;1</sup> pointing down from reactants to products.</li>
+            </ol>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Worked Example 2: Reading <i>E</i><sub>a</sub> for an Endothermic Profile</h3>
+            <p>In a reversible endothermic reaction, &Delta;<i>H</i> = +70 kJ mol<sup>&minus;1</sup> and the reverse activation energy (from products to the peak) is +20 kJ mol<sup>&minus;1</sup>. Determine <i>E</i><sub>a</sub> for the forward reaction.</p>
+            <div class="eq-block">
+              <i>E</i><sub>a(forward)</sub> = &Delta;<i>H</i> + <i>E</i><sub>a(reverse)</sub><br>
+              <i>E</i><sub>a(forward)</sub> = (+70 kJ mol<sup>&minus;1</sup>) + (+20 kJ mol<sup>&minus;1</sup>) = <strong>+90 kJ mol<sup>&minus;1</sup></strong>
+            </div>
+            <p style="margin-bottom:0"><strong>Check:</strong> In an endothermic reaction, <i>E</i><sub>a(forward)</sub> must always be larger than &Delta;<i>H</i>, because the reactants must climb past the product energy level to reach the transition state peak.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="n2-link">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 5 &middot; Structure 2.2 Linking Question</p>
+        <h2>Why Is the Combustion of Nitrogen Endothermic?</h2>
+
+        <div class="card top-teal">
+          <h3>Structure 2.2 Link: N<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2NO(g)</h3>
+          <p>Almost all combustion reactions (hydrocarbons, alcohols, magnesium, sulfur) are strongly exothermic. Yet burning nitrogen gas in oxygen inside a hot car engine or lightning bolt is <strong>endothermic</strong> (&Delta;<i>H</i><sup>&ominus;</sup> = +180 kJ mol<sup>&minus;1</sup>):</p>
+          <div class="eq-block">
+            N<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2NO(g) &nbsp;&nbsp;&nbsp; &Delta;<i>H</i><sup>&ominus;</sup> = +180 kJ mol<sup>&minus;1</sup>
+          </div>
+          <ul>
+            <li><strong>Bonding explanation (Structure 2.2):</strong> N<sub>2</sub> contains a very short, exceptionally strong <strong>N&equiv;N triple covalent bond</strong> (average bond enthalpy = 945 kJ mol<sup>&minus;1</sup>), and O<sub>2</sub> contains an O=O double bond (498 kJ mol<sup>&minus;1</sup>).</li>
+            <li><strong>Energy balance:</strong> Breaking N&equiv;N and O=O absorbs 945 + 498 = +1443 kJ mol<sup>&minus;1</sup>, which is <strong>more energy</strong> than is released when forming two N=O bonds in 2NO(g).</li>
+            <li><strong>Consequence:</strong> NO(g) is less stable (higher potential energy) than N<sub>2</sub>(g) and O<sub>2</sub>(g). That is why Earth's atmosphere (78% N<sub>2</sub>, 21% O<sub>2</sub>) does not spontaneously burst into flames; NO only forms at very high temperatures (car engines, lightning).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-blue" style="margin-bottom:18px">
+          <h3>Paper 2 Worked Question 1 (4 marks)</h3>
+          <p>For the catalysed and uncatalysed decomposition of hydrogen peroxide, 2H<sub>2</sub>O<sub>2</sub>(aq) &rarr; 2H<sub>2</sub>O(l) + O<sub>2</sub>(g), &Delta;<i>H</i> = &minus;196 kJ mol<sup>&minus;1</sup> and the uncatalysed activation energy is +75 kJ mol<sup>&minus;1</sup>. Adding MnO<sub>2</sub>(s) lowers the activation energy to +49 kJ mol<sup>&minus;1</sup>.</p>
+          <ol>
+            <li>State the exact axis labels required for an IB energy profile. [1]</li>
+            <li>Calculate the activation energy of the reverse reaction without a catalyst. [1]</li>
+            <li>Explain the effect of MnO<sub>2</sub>(s) on &Delta;<i>H</i> and on the transition-state peak height. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li>x-axis: <strong>Reaction coordinate</strong>; y-axis: <strong>Potential energy</strong>. [1]</li>
+                <li><i>E</i><sub>a(rev)</sub> = <i>E</i><sub>a(fwd)</sub> + |&Delta;<i>H</i>| = 75 + 196 = <strong>+271 kJ mol<sup>&minus;1</sup></strong>. [1]</li>
+                <li>MnO<sub>2</sub>(s) provides an alternative reaction pathway with a <strong>lower activation energy</strong> (peak lowered by 26 kJ mol<sup>&minus;1</sup>) [1], while <strong>&Delta;<i>H</i> remains unchanged at &minus;196 kJ mol<sup>&minus;1</sup></strong> because the potential energies of reactants and products do not change [1].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>Paper 2 Worked Question 2 (3 marks)</h3>
+          <p>Although N<sub>2</sub> and O<sub>2</sub> make up 99% of dry air, nitrogen monoxide (NO) only forms at very high temperatures such as inside internal combustion engines.</p>
+          <ol>
+            <li>State whether the reaction N<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2NO(g) is exothermic or endothermic. [1]</li>
+            <li>Explain your answer in terms of bond strengths and the relative stability of reactants and products. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li><strong>Endothermic</strong> (&Delta;<i>H</i> &gt; 0). [1]</li>
+                <li>The <strong>N&equiv;N triple bond</strong> (945 kJ mol<sup>&minus;1</sup>) and O=O bond require more energy to break than is released when forming the bonds in 2NO(g) [1]. Therefore the reactants (N<sub>2</sub> + O<sub>2</sub>) are <strong>more thermodynamically stable</strong> (lower potential energy) than the product NO(g) [1].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-s2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s2-energy-profiles-and-stability.html");
+
+    const PROFS = {
+      exo: {
+        rY: 135, pY: 225, peakY: 50, catPeakY: 95,
+        rLbl: "CH₄(g) + 2O₂(g)", pLbl: "CO₂(g) + 2H₂O(l)",
+        eaf: "+150 kJ mol⁻¹", dh: "−890 kJ mol⁻¹", ear: "+1040 kJ mol⁻¹",
+        eafCat: "+110 kJ mol⁻¹", earCat: "+1000 kJ mol⁻¹",
+        dhColor: "#a23b1e",
+        note: "<strong>Exothermic profile:</strong> Products sit below reactants (more stable), so &Delta;<i>H</i> points downwards (&minus;890 kJ mol<sup>&minus;1</sup>). A catalyst lowers the transition-state peak without shifting the reactant or product levels."
+      },
+      endo: {
+        rY: 225, pY: 145, peakY: 55, catPeakY: 100,
+        rLbl: "CaCO₃(s)", pLbl: "CaO(s) + CO₂(g)",
+        eaf: "+210 kJ mol⁻¹", dh: "+178 kJ mol⁻¹", ear: "+32 kJ mol⁻¹",
+        eafCat: "+190 kJ mol⁻¹", earCat: "+12 kJ mol⁻¹",
+        dhColor: "#1f5a96",
+        note: "<strong>Endothermic profile:</strong> Products sit above reactants (less stable), so &Delta;<i>H</i> points upwards (+178 kJ mol<sup>&minus;1</sup>). Notice that <i>E</i><sub>a(forward)</sub> must exceed &Delta;<i>H</i>."
+      },
+      rev: {
+        rY: 220, pY: 135, peakY: 85, catPeakY: 112,
+        rLbl: "Reactants", pLbl: "Products",
+        eaf: "+90 kJ mol⁻¹", dh: "+70 kJ mol⁻¹", ear: "+20 kJ mol⁻¹",
+        eafCat: "+80 kJ mol⁻¹", earCat: "+10 kJ mol⁻¹",
+        dhColor: "#1f5a96",
+        note: "<strong>Reversible endothermic profile:</strong> Forward <i>E</i><sub>a</sub> = &Delta;<i>H</i> + <i>E</i><sub>a(rev)</sub> = 70 + 20 = +90 kJ mol<sup>&minus;1</sup>. Adding a catalyst reduces both forward and reverse barriers by the exact same amount (here 10 kJ mol<sup>&minus;1</sup>)."
+      }
+    };
+
+    let curProf = "exo";
+    let showCat = false;
+
+    function renderProf() {
+      const p = PROFS[curProf];
+      const svg = byId("prof-svg");
+      const dhDown = p.pY > p.rY;
+      const dhMid = (p.rY + p.pY) / 2;
+      const catCurve = showCat
+        ? '<path d="M 175 ' + p.rY + ' C 260 ' + p.rY + ', 290 ' + p.catPeakY + ', 350 ' + p.catPeakY + ' C 410 ' + p.catPeakY + ', 440 ' + p.pY + ', 505 ' + p.pY + '" fill="none" stroke="#266939" stroke-width="2.6" stroke-dasharray="7 5"/>' +
+          '<rect x="276" y="' + (p.catPeakY + 8) + '" width="148" height="19" rx="4" fill="#f7f9fc" opacity="0.92"/>' +
+          '<text x="350" y="' + (p.catPeakY + 21) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#266939">Catalysed (lower E<tspan dy="3" font-size="9">a</tspan><tspan dy="-3">)</tspan></text>'
+        : '';
+
+      svg.innerHTML =
+        '<defs>' +
+          '<marker id="a-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#643899"/></marker>' +
+          '<marker id="a-dh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + p.dhColor + '"/></marker>' +
+        '</defs>' +
+        '<rect x="0" y="0" width="680" height="300" rx="12" fill="#f7f9fc"/>' +
+        '<line x1="72" y1="265" x2="72" y2="22" stroke="#1b2430" stroke-width="2"/>' +
+        '<line x1="72" y1="265" x2="645" y2="265" stroke="#1b2430" stroke-width="2"/>' +
+        '<text x="26" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430" transform="rotate(-90 26 146)">Potential energy</text>' +
+        '<text x="358" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2430">Reaction coordinate</text>' +
+        /* Reactant and Product horizontal levels */
+        '<line x1="95" y1="' + p.rY + '" x2="175" y2="' + p.rY + '" stroke="#1f5a96" stroke-width="3.2"/>' +
+        '<line x1="175" y1="' + p.rY + '" x2="545" y2="' + p.rY + '" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>' +
+        '<line x1="505" y1="' + p.pY + '" x2="620" y2="' + p.pY + '" stroke="#266939" stroke-width="3.2"/>' +
+        /* Main curve */
+        '<path d="M 175 ' + p.rY + ' C 250 ' + p.rY + ', 285 ' + p.peakY + ', 350 ' + p.peakY + ' C 415 ' + p.peakY + ', 445 ' + p.pY + ', 505 ' + p.pY + '" fill="none" stroke="#1b2430" stroke-width="3"/>' +
+        catCurve +
+        /* Peak dashed guide */
+        '<line x1="255" y1="' + p.peakY + '" x2="350" y2="' + p.peakY + '" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+        '<circle cx="350" cy="' + p.peakY + '" r="4.5" fill="#1b2430"/>' +
+        '<text x="350" y="' + (p.peakY - 11) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Transition state</text>' +
+        /* Ea arrow */
+        '<line x1="268" y1="' + p.rY + '" x2="268" y2="' + (p.peakY + 6) + '" stroke="#643899" stroke-width="2.2" marker-end="url(#a-up)"/>' +
+        '<text x="258" y="' + ((p.rY + p.peakY) / 2 + 4) + '" text-anchor="end" font-size="12" font-weight="700" fill="#643899">E<tspan dy="3" font-size="9">a</tspan></text>' +
+        /* dH arrow */
+        '<line x1="528" y1="' + p.rY + '" x2="528" y2="' + (dhDown ? p.pY - 6 : p.pY + 6) + '" stroke="' + p.dhColor + '" stroke-width="2.4" marker-end="url(#a-dh)"/>' +
+        '<text x="538" y="' + (dhMid + 4) + '" font-size="12" font-weight="700" fill="' + p.dhColor + '">&Delta;H</text>' +
+        /* Species labels */
+        '<text x="135" y="' + (p.rY - 10) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">' + p.rLbl + '</text>' +
+        '<text x="562" y="' + (p.pY + 18) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#266939">' + p.pLbl + '</text>';
+
+      byId("st-eaf").textContent = showCat ? p.eafCat + " (catalysed)" : p.eaf;
+      byId("st-dh").textContent = p.dh;
+      byId("st-ear").textContent = showCat ? p.earCat + " (catalysed)" : p.ear;
+      byId("prof-note").innerHTML = p.note;
+    }
+
+    const profBtns = Array.prototype.slice.call(document.querySelectorAll("[data-prof]"));
+    profBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        curProf = b.dataset.prof;
+        profBtns.forEach(function (x) {
+          const on = x === b;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderProf();
+      });
+    });
+
+    const catBtn = byId("cat-toggle");
+    catBtn.addEventListener("click", function () {
+      showCat = !showCat;
+      catBtn.classList.toggle("active", showCat);
+      catBtn.setAttribute("aria-pressed", showCat ? "true" : "false");
+      catBtn.textContent = showCat ? "Hide catalyst pathway" : "Show catalyst pathway (dashed)";
+      renderProf();
+    });
+    renderProf();
+
+    quickCheck(byId("qc-s2"), [
+      {
+        q: "According to the 2025 IB Chemistry Guide, how should the x-axis and y-axis of an energy profile be labelled?",
+        o: [
+          "x-axis: Reaction coordinate; y-axis: Potential energy",
+          "x-axis: Temperature; y-axis: Kinetic energy",
+          "x-axis: Potential energy; y-axis: Time",
+          "x-axis: Activation energy; y-axis: Enthalpy change"
+        ],
+        a: 0,
+        e: "R1.1.3 explicitly states that axes for energy profiles should be labelled Reaction coordinate (x) and Potential energy (y)."
+      },
+      {
+        q: "Which statement correctly describes the transition state of a chemical reaction?",
+        o: [
+          "It is a stable intermediate that can be collected in a flask.",
+          "It is a high-energy, unstable state where bonds are partially broken and partially formed.",
+          "It always has lower potential energy than the reactants.",
+          "It disappears completely when a catalyst is added."
+        ],
+        a: 1,
+        e: "The transition state sits at the potential energy maximum, with bonds partially broken and formed, and cannot be isolated."
+      },
+      {
+        q: "For a reversible exothermic reaction, &Delta;<i>H</i><sub>fwd</sub> = &minus;120 kJ mol<sup>&minus;1</sup> and <i>E</i><sub>a(fwd)</sub> = +55 kJ mol<sup>&minus;1</sup>. What is <i>E</i><sub>a</sub> for the reverse reaction?",
+        o: [
+          "+65 kJ mol<sup>&minus;1</sup>",
+          "&minus;65 kJ mol<sup>&minus;1</sup>",
+          "+175 kJ mol<sup>&minus;1</sup>",
+          "+55 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 2,
+        e: "The products sit 120 kJ mol⁻¹ below the reactants, so climbing back to the peak requires 120 + 55 = +175 kJ mol⁻¹."
+      },
+      {
+        q: "Adding a catalyst to a reaction changes its energy profile by:",
+        o: [
+          "Making &Delta;<i>H</i> more negative and raising the reactant energy level.",
+          "Lowering the product energy level so the products become more stable.",
+          "Lowering <i>E</i><sub>a(fwd)</sub> only while leaving <i>E</i><sub>a(rev)</sub> unchanged.",
+          "Providing an alternative pathway with a lower peak, leaving &Delta;<i>H</i> unchanged."
+        ],
+        a: 3,
+        e: "A catalyst lowers the transition-state peak (reducing both forward and reverse <i>E</i><sub>a</sub> equally) without altering reactant or product energies, so &Delta;<i>H</i> is unchanged."
+      },
+      {
+        q: "Why is the thermal dissociation N<sub>2</sub>O<sub>4</sub>(g) &rarr; 2NO<sub>2</sub>(g) endothermic?",
+        o: [
+          "Energy is absorbed to break the N&minus;N bond, with no new bonds formed.",
+          "Energy is released because N<sub>2</sub>O<sub>4</sub> has higher enthalpy than 2NO<sub>2</sub>.",
+          "Nitrogen dioxide is a noble gas with a full outer electron shell.",
+          "The reaction only takes place when a metal catalyst is added."
+        ],
+        a: 0,
+        e: "Dissociating N₂O₄ into 2NO₂ breaks the N−N bond without forming new bonds, so energy is absorbed overall (ΔH > 0)."
+      },
+      {
+        q: "In an endothermic energy profile, which relationship between <i>E</i><sub>a(fwd)</sub> and &Delta;<i>H</i> must always hold?",
+        o: [
+          "<i>E</i><sub>a(fwd)</sub> &lt; &Delta;<i>H</i>",
+          "<i>E</i><sub>a(fwd)</sub> &gt; &Delta;<i>H</i>",
+          "<i>E</i><sub>a(fwd)</sub> = &minus;&Delta;<i>H</i>",
+          "<i>E</i><sub>a(fwd)</sub> = 0"
+        ],
+        a: 1,
+        e: "Since the transition state peak lies above the products and the products lie above the reactants, the climb from reactants to peak (<i>E</i><sub>a</sub>) is always greater than &Delta;<i>H</i>."
+      },
+      {
+        q: "If reactants have lower potential energy than products, which statement about thermodynamic stability is correct?",
+        o: [
+          "Products are more stable than reactants, and the reaction is exothermic.",
+          "Reactants and products have identical stability.",
+          "Reactants are more stable than products, and the reaction is endothermic.",
+          "Products are more stable than reactants, and the reaction is endothermic."
+        ],
+        a: 2,
+        e: "Lower potential energy corresponds to higher thermodynamic stability; here reactants are lower (more stable), so &Delta;<i>H</i> &gt; 0 (endothermic)."
+      },
+      {
+        q: "A reversible endothermic reaction has <i>E</i><sub>a(fwd)</sub> = +145 kJ mol<sup>&minus;1</sup> and <i>E</i><sub>a(rev)</sub> = +35 kJ mol<sup>&minus;1</sup>. What is &Delta;<i>H</i> for the forward reaction?",
+        o: [
+          "+180 kJ mol<sup>&minus;1</sup>",
+          "&minus;110 kJ mol<sup>&minus;1</sup>",
+          "&minus;180 kJ mol<sup>&minus;1</sup>",
+          "+110 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 3,
+        e: "&Delta;<i>H</i> = <i>E</i><sub>a(fwd)</sub> &minus; <i>E</i><sub>a(rev)</sub> = 145 &minus; 35 = +110 kJ mol<sup>&minus;1</sup>."
+      }
+    ], { title: "S2 Quick Check (8 Questions)" });
+  </script>
+</body>
+</html>

@@ -77,6 +77,7 @@
 
         <p>Every IB convergence-limit calculation follows the same four steps. Keep unrounded values in your calculator until the very end to avoid rounding errors:</p>
 
+        <h3 style="margin-top:16px">4-Step Forward Calculation Protocol</h3>
         <div class="steps" style="margin-top:12px">
           <div class="step hl-step">
             <div class="sn">1</div>
@@ -95,8 +96,15 @@
           <div class="step hl-step">
             <div class="sn">3</div>
             <div>
-              <h4>Scale to one mole (&times; <i>N</i><sub>A</sub>) and convert J to kJ (&divide; 1000)</h4>
-              <p>Multiply by <span class="mono"><i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup></span> for J mol<sup>&minus;1</sup>, then divide by 1000 for <strong>kJ mol<sup>&minus;1</sup></strong>.</p>
+              <h4>Scale to one mole of atoms (&times; <i>N</i><sub>A</sub>)</h4>
+              <p>Multiply by Avogadro's constant (<span class="mono"><i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup></span>) to convert from J atom<sup>&minus;1</sup> to <strong>J mol<sup>&minus;1</sup></strong>.</p>
+            </div>
+          </div>
+          <div class="step hl-step">
+            <div class="sn">4</div>
+            <div>
+              <h4>Convert joules to kilojoules (&divide; 1000)</h4>
+              <p>Divide by 1000 to report the final first ionisation energy in <strong>kJ mol<sup>&minus;1</sup></strong> to 3 significant figures.</p>
             </div>
           </div>
         </div>
@@ -131,7 +139,7 @@
                 <li><strong>Scale to 1 mole (&times; <i>N</i><sub>A</sub>):</strong><br>
                   <span class="mono">IE<sub>1</sub> = (2.1819 &times; 10<sup>&minus;18</sup>) &times; (6.02 &times; 10<sup>23</sup>) = 1 313 491 J mol<sup>&minus;1</sup></span></li>
                 <li><strong>Convert J to kJ (&divide; 1000):</strong><br>
-                  <span class="mono">IE<sub>1</sub> = <strong>1313 kJ mol<sup>&minus;1</sup></strong></span> (1310 to 3 s.f.; Booklet &sect;9 lists 1312 using unrounded CODATA constants).</li>
+                  <span class="mono">IE<sub>1</sub> = <strong>1313 kJ mol<sup>&minus;1</sup></strong></span> (1310 to 3 s.f.; Booklet &sect;9 lists 1312 using full-precision reference constants).</li>
               </ol>
             </div>
           </div>
@@ -174,6 +182,43 @@
             <p><strong>Correction:</strong> Ionisation removes the electron from the <strong>ground state (<i>n</i> = 1)</strong> to <i>n</i> = &infin;. Only the UV convergence limit (<i>n</i> = &infin; &rarr; <i>n</i> = 1) gives IE<sub>1</sub>.</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">Worked IB Paper 2 Questions (AHL)</h3>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-purple">
+            <h4>Paper 2 Question 1 &middot; Forward IE<sub>1</sub> Calculation (Rubidium) [4 marks]</h4>
+            <p>(a) Write the chemical equation, including state symbols, representing the first ionisation energy of rubidium (Rb). [1]</p>
+            <p>(b) The convergence limit in the emission spectrum of rubidium occurs at a wavelength of <strong>296.8 nm</strong>. Calculate the first ionisation energy of rubidium in kJ mol<sup>&minus;1</sup> to three significant figures. [3]</p>
+            <details class="reveal hl">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc hl-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [1]:</strong> <span class="mono">Rb(g) &rarr; Rb<sup>+</sup>(g) + e<sup>&minus;</sup></span> (state symbols required).</li>
+                  <li><strong>(b) [3]:</strong> Convert nm &rarr; m and find frequency: <span class="mono"><i>f</i> = (3.00 &times; 10<sup>8</sup>) / (296.8 &times; 10<sup>&minus;9</sup>) = 1.0108 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span> [1].<br>
+                    Energy per atom: <span class="mono"><i>E</i> = (6.63 &times; 10<sup>&minus;34</sup>) &times; (1.0108 &times; 10<sup>15</sup>) = 6.7015 &times; 10<sup>&minus;19</sup> J atom<sup>&minus;1</sup></span> [1].<br>
+                    Scale to 1 mol &amp; kJ: <span class="mono">IE<sub>1</sub> = (6.7015 &times; 10<sup>&minus;19</sup> &times; 6.02 &times; 10<sup>23</sup>) / 1000 = <strong>403 kJ mol<sup>&minus;1</sup></strong></span> [1].</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-blue">
+            <h4>Paper 2 Question 2 &middot; Reverse Calculation (Neon) [4 marks]</h4>
+            <p>(a) Using Data Booklet &sect;9, the first ionisation energy of neon is <strong>2081 kJ mol<sup>&minus;1</sup></strong>. Calculate the frequency (s<sup>&minus;1</sup>) and wavelength (nm) at neon's convergence limit. [3]</p>
+            <p>(b) Identify the region of the electromagnetic spectrum in which this convergence limit lies. [1]</p>
+            <details class="reveal hl">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [3]:</strong> Energy per atom: <span class="mono"><i>E</i> = (2081 &times; 1000) / (6.02 &times; 10<sup>23</sup>) = 3.4568 &times; 10<sup>&minus;18</sup> J atom<sup>&minus;1</sup></span> [1].<br>
+                    Frequency: <span class="mono"><i>f</i> = <i>E</i> / <i>h</i> = (3.4568 &times; 10<sup>&minus;18</sup>) / (6.63 &times; 10<sup>&minus;34</sup>) = <strong>5.21 &times; 10<sup>15</sup> s<sup>&minus;1</sup></strong></span> [1].<br>
+                    Wavelength: <span class="mono"><i>&lambda;</i> = <i>c</i> / <i>f</i> = (3.00 &times; 10<sup>8</sup>) / (5.2139 &times; 10<sup>15</sup>) = 5.75 &times; 10<sup>&minus;8</sup> m = <strong>57.5 nm</strong></span> [1].</li>
+                  <li><strong>(b) [1]:</strong> <strong>Ultraviolet (UV)</strong> region (shorter wavelength than 400 nm).</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -190,13 +235,15 @@
               <h3>Forward (&lambda; or f &rarr; IE<sub>1</sub>) &amp; Reverse (IE<sub>1</sub> &rarr; f, &lambda;)</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Select element preset">
-              <button class="btn active hl-btn" type="button" data-ie-preset="H">H (91.16 nm)</button>
-              <button class="btn hl-btn" type="button" data-ie-preset="Na">Na (1.24&times;10<sup>15</sup> Hz)</button>
-              <button class="btn hl-btn" type="button" data-ie-preset="Li">Li (520 kJ mol<sup>&minus;1</sup>)</button>
-              <button class="btn hl-btn" type="button" data-ie-preset="He">He (50.43 nm)</button>
-              <button class="btn hl-btn" type="button" data-ie-preset="K">K (285.6 nm)</button>
+              <button class="btn active hl-btn" type="button" data-ie-preset="H" aria-pressed="true">H (91.16 nm)</button>
+              <button class="btn hl-btn" type="button" data-ie-preset="Na" aria-pressed="false">Na (1.24&times;10<sup>15</sup> Hz)</button>
+              <button class="btn hl-btn" type="button" data-ie-preset="Li" aria-pressed="false">Li (520 kJ mol<sup>&minus;1</sup>)</button>
+              <button class="btn hl-btn" type="button" data-ie-preset="He" aria-pressed="false">He (50.43 nm)</button>
+              <button class="btn hl-btn" type="button" data-ie-preset="K" aria-pressed="false">K (285.6 nm)</button>
             </div>
           </div>
+
+          <div class="try-prompt" style="margin-top:12px"><strong>Click an element preset above or edit any single input box below</strong> (&lambda;, <i>f</i>, or IE<sub>1</sub>) to see all four calculation steps and the unit-conversion trap check update live.</div>
 
           <div class="grid-3" style="margin-top:14px">
             <div>
@@ -213,7 +260,9 @@
             </div>
           </div>
 
-          <svg id="conv-svg" viewBox="0 0 760 112" style="width:100%;height:auto;display:block;margin-top:14px;border-radius:10px;background:#0d1320" role="img" aria-label="Converging spectral lines approaching the ionisation convergence limit"></svg>
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="conv-svg" viewBox="0 0 760 112" style="width:100%;min-width:560px;height:auto;display:block;border-radius:10px;background:#0d1320" role="img" aria-label="Converging spectral lines approaching the ionisation convergence limit"></svg>
+          </div>
 
           <div class="stat-row" id="ie-stats"></div>
           <div class="callout wide hl" id="ie-live-note" aria-live="polite" style="margin-top:14px"></div>
@@ -257,24 +306,52 @@
     const ieSteps = byId("ie-steps");
     const presetBtns = document.querySelectorAll("[data-ie-preset]");
 
-    function renderSolver(source) {
+    function renderSolver(source, commit) {
       let lamNm, freqHz, eAtom, ieKj;
       if (source === "lam") {
-        lamNm = Math.max(10, Math.min(2000, Number(inLam.value) || 91.16));
+        const raw = parseFloat(inLam.value);
+        if (!isFinite(raw) || raw <= 0) {
+          if (!commit) { byId("ie-live-note").innerHTML = '<div class="callout-title">Enter Wavelength (&lambda;)</div><p>Type a wavelength between 10 and 2000 nm (e.g. 91.16 nm for hydrogen).</p>'; return; }
+          lamNm = 91.16;
+          inLam.value = "91.16";
+        } else {
+          lamNm = commit ? Math.max(10, Math.min(2000, raw)) : raw;
+          if (commit && lamNm !== raw) inLam.value = lamNm.toFixed(2);
+          if (!commit && (raw < 10 || raw > 2000)) return;
+        }
         freqHz = C_CONST / (lamNm * 1e-9);
         eAtom = H_CONST * freqHz;
         ieKj = (eAtom * NA_CONST) / 1000;
         inFreq.value = (freqHz / 1e15).toFixed(3);
         inIe.value = ieKj.toFixed(1);
       } else if (source === "freq") {
-        freqHz = Math.max(0.1, Math.min(30, Number(inFreq.value) || 1.24)) * 1e15;
+        const raw = parseFloat(inFreq.value);
+        if (!isFinite(raw) || raw <= 0) {
+          if (!commit) { byId("ie-live-note").innerHTML = '<div class="callout-title">Enter Frequency (<i>f</i>)</div><p>Type a frequency between 0.1 and 30 (&times; 10<sup>15</sup> s<sup>&minus;1</sup>).</p>'; return; }
+          freqHz = 1.24e15;
+          inFreq.value = "1.24";
+        } else {
+          const clamped = commit ? Math.max(0.1, Math.min(30, raw)) : raw;
+          if (commit && clamped !== raw) inFreq.value = clamped.toFixed(3);
+          if (!commit && (raw < 0.1 || raw > 30)) return;
+          freqHz = clamped * 1e15;
+        }
         lamNm = (C_CONST / freqHz) * 1e9;
         eAtom = H_CONST * freqHz;
         ieKj = (eAtom * NA_CONST) / 1000;
         inLam.value = lamNm.toFixed(2);
         inIe.value = ieKj.toFixed(1);
       } else {
-        ieKj = Math.max(100, Math.min(5000, Number(inIe.value) || 520));
+        const raw = parseFloat(inIe.value);
+        if (!isFinite(raw) || raw <= 0) {
+          if (!commit) { byId("ie-live-note").innerHTML = '<div class="callout-title">Enter First IE<sub>1</sub></div><p>Type a first ionisation energy between 100 and 5000 kJ mol<sup>&minus;1</sup> (e.g. 520 for lithium).</p>'; return; }
+          ieKj = 520;
+          inIe.value = "520";
+        } else {
+          ieKj = commit ? Math.max(100, Math.min(5000, raw)) : raw;
+          if (commit && ieKj !== raw) inIe.value = ieKj.toFixed(1);
+          if (!commit && (raw < 100 || raw > 5000)) return;
+        }
         eAtom = (ieKj * 1000) / NA_CONST;
         freqHz = eAtom / H_CONST;
         lamNm = (C_CONST / freqHz) * 1e9;
@@ -297,7 +374,7 @@
         svg += '<line x1="' + x.toFixed(1) + '" y1="34" x2="' + x.toFixed(1) + '" y2="84" stroke="' + col + '" stroke-width="' + (idx > 7 ? "1.6" : "2.8") + '" opacity="' + (0.65 + idx * 0.03) + '"/>';
       });
       svg += '<line x1="670" y1="28" x2="670" y2="90" stroke="#facc15" stroke-width="2.4" stroke-dasharray="4 3"/>';
-      svg += '<text x="670" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#facc15">n = &infin; &rarr; n = 1 (IE&#8321;)</text>';
+      svg += '<text x="646" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#facc15">n = &infin; &rarr; ground state (IE&#8321;)</text>';
       svg += '<text x="50" y="104" font-size="11" fill="#94a3b8">Lower f (longer &lambda;)</text>';
       convSvg.innerHTML = svg;
 
@@ -318,7 +395,7 @@
         : (source === "freq" ? "Forward Mode (Frequency f &rarr; IE&#8321;)" : "Forward Mode (Wavelength &lambda; &rarr; IE&#8321;)");
       const modeExplain = source === "ie"
         ? "Starting from IE<sub>1</sub> = " + ieKj.toFixed(1) + " kJ mol<sup>&minus;1</sup>, dividing by <i>N</i><sub>A</sub> yields one atom's ionisation energy (" + fmtSci(eAtom, 2) + " J). Dividing by Planck's constant <i>h</i> locates the convergence frequency in the <strong>" + region + "</strong> region at &lambda; = " + lamNm.toFixed(2) + " nm."
-        : "At the high-frequency limit of convergence (<i>n</i> = &infin; &rarr; <i>n</i> = 1, " + region + "), each emitted photon carries " + fmtSci(eAtom, 2) + " J. Multiplying by Avogadro's constant <i>N</i><sub>A</sub> and dividing by 1000 gives the molar first ionisation energy: <strong>" + ieKj.toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>.";
+        : "At the high-frequency limit of convergence (<i>n</i> = &infin; &rarr; ground-state valence level, " + region + "), each emitted photon carries " + fmtSci(eAtom, 2) + " J. Multiplying by Avogadro's constant <i>N</i><sub>A</sub> and dividing by 1000 gives the molar first ionisation energy: <strong>" + ieKj.toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>.";
       byId("ie-live-note").innerHTML = '<div class="callout-title">' + modeTitle + '</div><p>' + modeExplain + '</p>';
 
       /* Live "Without converting" Unit-Trap Mistake Feedback (R2.2 / S1.5 Benchmark) */
@@ -326,7 +403,7 @@
       const noDiv1000 = Math.round(ieKj * 1000);
       byId("ie-trap").innerHTML =
         '<div class="callout-title">Without Converting &middot; Common Exam Mistake Check</div>' +
-        '<p>If you plug <strong>' + lamNm.toFixed(2) + ' nm</strong> straight into <i>c</i> / &lambda; without converting nm &rarr; m (&times; 10<sup>&minus;9</sup>), you get <strong>' + fmtSci(noNmConvertKj, 2) + ' kJ mol<sup>&minus;1</sup></strong> (off by a factor of <strong>10<sup>9</sup></strong>!). Stopping at <i>E</i> = <i>hf</i> without &times; <i>N</i><sub>A</sub> leaves <strong>' + fmtSci(eAtom, 2) + ' J atom<sup>&minus;1</sup></strong>, and forgetting &divide; 1000 gives <strong>' + noDiv1000.toLocaleString() + ' J mol<sup>&minus;1</sup></strong> instead of <strong>' + ieKj.toFixed(0) + ' kJ mol<sup>&minus;1</sup></strong>.</p>';
+        '<p>If you plug <strong>' + lamNm.toFixed(2) + ' nm</strong> straight into <i>c</i> / &lambda; without converting nm &rarr; m (&times; 10<sup>&minus;9</sup>), you get <strong>' + fmtSci(noNmConvertKj, 2) + ' kJ mol<sup>&minus;1</sup></strong> (off by a factor of <strong>10<sup>9</sup></strong>). Stopping at <i>E</i> = <i>hf</i> without &times; <i>N</i><sub>A</sub> leaves <strong>' + fmtSci(eAtom, 2) + ' J atom<sup>&minus;1</sup></strong>, and forgetting &divide; 1000 gives <strong>' + noDiv1000.toLocaleString() + ' J mol<sup>&minus;1</sup></strong> instead of <strong>' + ieKj.toFixed(0) + ' kJ mol<sup>&minus;1</sup></strong>.</p>';
 
       ieSteps.innerHTML =
         '<strong>Live 4-Step Working (using Booklet &sect;2: <i>h</i> = 6.63 &times; 10<sup>&minus;34</sup> J s, <i>c</i> = 3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>, <i>N</i><sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>):</strong>' +
@@ -339,27 +416,33 @@
     }
 
     function clearPresets() {
-      presetBtns.forEach(function (x) { x.classList.remove("active"); });
+      presetBtns.forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
     }
-    inLam.addEventListener("input", function () { clearPresets(); renderSolver("lam"); });
-    inFreq.addEventListener("input", function () { clearPresets(); renderSolver("freq"); });
-    inIe.addEventListener("input", function () { clearPresets(); renderSolver("ie"); });
+    inLam.addEventListener("input", function () { clearPresets(); renderSolver("lam", false); });
+    inFreq.addEventListener("input", function () { clearPresets(); renderSolver("freq", false); });
+    inIe.addEventListener("input", function () { clearPresets(); renderSolver("ie", false); });
+    inLam.addEventListener("change", function () { clearPresets(); renderSolver("lam", true); });
+    inFreq.addEventListener("change", function () { clearPresets(); renderSolver("freq", true); });
+    inIe.addEventListener("change", function () { clearPresets(); renderSolver("ie", true); });
 
     presetBtns.forEach(function (b) {
       b.addEventListener("click", function () {
-        presetBtns.forEach(function (x) { x.classList.remove("active"); });
-        b.classList.add("active");
+        presetBtns.forEach(function (x) {
+          const act = x === b;
+          x.classList.toggle("active", act);
+          x.setAttribute("aria-pressed", act ? "true" : "false");
+        });
         const p = b.dataset.iePreset;
-        if (p === "H") { inLam.value = "91.16"; renderSolver("lam"); }
-        else if (p === "Na") { inFreq.value = "1.24"; renderSolver("freq"); }
-        else if (p === "Li") { inIe.value = "520"; renderSolver("ie"); }
-        else if (p === "He") { inLam.value = "50.43"; renderSolver("lam"); }
-        else if (p === "K") { inLam.value = "285.6"; renderSolver("lam"); }
+        if (p === "H") { inLam.value = "91.16"; renderSolver("lam", true); }
+        else if (p === "Na") { inFreq.value = "1.24"; renderSolver("freq", true); }
+        else if (p === "Li") { inIe.value = "520"; renderSolver("ie", true); }
+        else if (p === "He") { inLam.value = "50.43"; renderSolver("lam", true); }
+        else if (p === "K") { inLam.value = "285.6"; renderSolver("lam", true); }
       });
     });
-    renderSolver("lam");
+    renderSolver("lam", true);
 
-    /* Quick Check H1: 6 questions [0, 2, 3, 1, 0, 2] */
+    /* Quick Check H1: 8 questions [0, 2, 3, 1, 0, 2, 1, 3] */
     quickCheck(byId("qc-h1"), [
       {
         q: "Which equation correctly represents the <strong>first ionisation energy</strong> of magnesium?",
@@ -386,10 +469,10 @@
       {
         q: "Why must the wavelength of the convergence limit be taken from the series falling to <strong><i>n</i> = 1</strong> (not <i>n</i> = 2) when calculating the first ionisation energy of hydrogen?",
         o: [
-          "Because visible light has higher energy than ultraviolet light",
-          "Because <i>n</i> = 2 is closer to the nucleus than <i>n</i> = 1",
-          "Because <i>E</i> = <i>hf</i> only works in the ultraviolet region",
-          "Because ionisation removes the electron from its ground state (<i>n</i> = 1) to <i>n</i> = &infin;, so the reverse drop is <i>n</i> = &infin; &rarr; <i>n</i> = 1"
+          "Visible photons carry more energy than ultraviolet photons",
+          "Shell <i>n</i> = 2 lies closer to the nucleus than shell <i>n</i> = 1",
+          "The equation <i>E</i> = <i>hf</i> applies only to ultraviolet lines",
+          "Ionisation starts from the ground state (<i>n</i> = 1) to <i>n</i> = &infin;"
         ],
         a: 3,
         e: "The ground state of hydrogen is <i>n</i> = 1. The convergence limit to <i>n</i> = 2 only gives the energy from <i>n</i> = 2 to <i>n</i> = &infin;, which is one-quarter of IE<sub>1</sub>."
@@ -397,10 +480,10 @@
       {
         q: "A student calculates the convergence frequency of an unknown element as <span class=\"mono\">2.00 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span> and multiplies by <i>h</i> to get <span class=\"mono\">1.33 &times; 10<sup>&minus;18</sup></span>. What are the units of this intermediate number, and what must they do next?",
         o: [
-          "kJ mol<sup>&minus;1</sup>; nothing else needed",
-          "J atom<sup>&minus;1</sup>; multiply by <i>N</i><sub>A</sub> (6.02 &times; 10<sup>23</sup>) and divide by 1000 to obtain kJ mol<sup>&minus;1</sup>",
-          "J mol<sup>&minus;1</sup>; divide by 1000 only",
-          "kJ atom<sup>&minus;1</sup>; divide by <i>N</i><sub>A</sub>"
+          "kJ mol<sup>&minus;1</sup>; no further conversion needed",
+          "J atom<sup>&minus;1</sup>; multiply by <i>N</i><sub>A</sub> and divide by 1000",
+          "J mol<sup>&minus;1</sup>; divide by 1000 to obtain kJ mol<sup>&minus;1</sup>",
+          "kJ atom<sup>&minus;1</sup>; divide by <i>N</i><sub>A</sub> to obtain per mole"
         ],
         a: 1,
         e: "<i>E</i> = <i>hf</i> gives energy in joules for one single photon (one atom). Scaling to one mole requires &times; <i>N</i><sub>A</sub>, and converting J to kJ requires &divide; 1000 (giving 798 kJ mol<sup>&minus;1</sup>)."
@@ -414,7 +497,7 @@
           "<i>&lambda;</i> = (2372 &times; <i>h</i>) / (<i>c N</i><sub>A</sub>)"
         ],
         a: 0,
-        e: "Since IE<sub>1</sub> (in J mol<sup>&minus;1</sup>) = <i>N</i><sub>A</sub> &times; (<i>hc</i> / <i>&lambda;</i>), rearranging gives <i>&lambda;</i> = (<i>h c N</i><sub>A</sub>) / (IE<sub>1</sub> &times; 1000) &approx; 5.04 &times; 10<sup>&minus;8</sup> m (50.4 nm)."
+        e: "Since IE<sub>1</sub> (in J mol<sup>&minus;1</sup>) = <i>N</i><sub>A</sub> &times; (<i>hc</i> / <i>&lambda;</i>), rearranging gives <i>&lambda;</i> = (<i>h c N</i><sub>A</sub>) / (IE<sub>1</sub> &times; 1000) &approx; 5.05 &times; 10<sup>&minus;8</sup> m (50.5 nm using 3 s.f. Data Booklet constants)."
       },
       {
         q: "What is the frequency of radiation with a wavelength of <strong>200 nm</strong>? (<i>c</i> = 3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>)",
@@ -426,8 +509,30 @@
         ],
         a: 2,
         e: "Convert 200 nm = 2.00 &times; 10<sup>&minus;7</sup> m. Then <i>f</i> = (3.00 &times; 10<sup>8</sup>) / (2.00 &times; 10<sup>&minus;7</sup>) = 1.50 &times; 10<sup>15</sup> s<sup>&minus;1</sup>."
+      },
+      {
+        q: "What is the energy (in J) of a <strong>single photon</strong> with a frequency of <span class=\"mono\">3.00 &times; 10<sup>15</sup> s<sup>&minus;1</sup></span>? (<i>h</i> = 6.63 &times; 10<sup>&minus;34</sup> J s)",
+        o: [
+          "2.21 &times; 10<sup>&minus;49</sup> J",
+          "1.99 &times; 10<sup>&minus;18</sup> J",
+          "1.99 &times; 10<sup>&minus;21</sup> J",
+          "1.20 &times; 10<sup>6</sup> J"
+        ],
+        a: 1,
+        e: "<i>E</i> = <i>hf</i> = (6.63 &times; 10<sup>&minus;34</sup> J s) &times; (3.00 &times; 10<sup>15</sup> s<sup>&minus;1</sup>) = 1.989 &times; 10<sup>&minus;18</sup> J &approx; 1.99 &times; 10<sup>&minus;18</sup> J."
+      },
+      {
+        q: "Compared with hydrogen (IE<sub>1</sub> = 1312 kJ mol<sup>&minus;1</sup>), argon has a higher first ionisation energy (1520 kJ mol<sup>&minus;1</sup>). How does argon's convergence limit compare with hydrogen's?",
+        o: [
+          "Lower frequency and longer wavelength",
+          "Higher frequency and longer wavelength",
+          "Lower frequency and shorter wavelength",
+          "Higher frequency and shorter wavelength"
+        ],
+        a: 3,
+        e: "Higher IE<sub>1</sub> requires higher photon energy (<i>E</i> = <i>hf</i> = <i>hc</i> / <i>&lambda;</i>), so argon's convergence limit occurs at a higher frequency and a shorter wavelength (78.8 nm vs 91.2 nm)."
       }
-    ], { title: "H1 Quick Check (6 questions)", note: "Test your fluency with gaseous IE₁ equations, convergence limits, and 4-step Data Booklet calculations.", hl: true });
+    ], { title: "H1 Quick Check (8 questions)", note: "Test your fluency with gaseous IE₁ equations, convergence limits, and 4-step Data Booklet calculations.", hl: true });
   </script>
 </body>
 </html>

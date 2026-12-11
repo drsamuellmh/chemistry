@@ -40,7 +40,7 @@
         <p class="sec-label sl">Step 1 of 5 &middot; Structure 1.3.1</p>
         <h2>The Electromagnetic Spectrum: Wavelength, Frequency &amp; Energy</h2>
 
-        <p>The <strong>electromagnetic (EM) spectrum</strong> covers the complete range of all electromagnetic radiation, divided into regions (bands) by wavelength and frequency. Chemists rely on it because different regions interact with atoms and molecules in different ways (for example, infrared vibrates covalent bonds, ultraviolet and visible excite electrons, and radio waves flip nuclear spins in NMR).</p>
+        <p>The <strong>electromagnetic (EM) spectrum</strong> covers the complete range of all electromagnetic radiation, divided into regions (bands) by wavelength and frequency. Chemists rely on it because different regions interact with atoms and molecules in different ways (for example, infrared vibrates covalent bonds, ultraviolet and visible excite electrons, and radio waves flip nuclear spins in NMR spectroscopy, used to determine organic structures).</p>
 
         <div class="scroll-x" style="margin-top:16px">
           <svg viewBox="0 0 760 132" style="width:100%;min-width:600px;display:block;border-radius:10px" role="img" aria-label="Full electromagnetic spectrum from long-wavelength radio waves to short-wavelength gamma rays with expanded visible ROYGBIV band">
@@ -64,7 +64,7 @@
             <rect x="242" y="30" width="98" height="44" rx="5" fill="#fee2e2" stroke="#dc2626"/>
             <text x="291" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Infrared (IR)</text>
             <rect x="344" y="30" width="90" height="44" rx="5" fill="url(#emVisBar)" stroke="#334155"/>
-            <text x="389" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Visible</text>
+            <text x="389" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" paint-order="stroke" stroke="rgba(13,19,32,0.78)" stroke-width="3" stroke-linejoin="round">Visible</text>
             <rect x="438" y="30" width="100" height="44" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
             <text x="488" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">UV</text>
             <rect x="542" y="30" width="96" height="44" rx="5" fill="#dbeafe" stroke="#2563eb"/>
@@ -75,9 +75,9 @@
             <line x1="344" y1="74" x2="210" y2="92" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
             <line x1="434" y1="74" x2="550" y2="92" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
             <rect x="210" y="92" width="340" height="22" rx="4" fill="url(#emVisBar)" stroke="#334155"/>
-            <text x="218" y="107" font-size="10.5" font-weight="700" fill="#ffffff">Red (~700 nm)</text>
-            <text x="380" y="107" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">R &middot; O &middot; Y &middot; G &middot; B &middot; I &middot; V</text>
-            <text x="542" y="107" text-anchor="end" font-size="10.5" font-weight="700" fill="#ffffff">Violet (~400 nm)</text>
+            <text x="218" y="107" font-size="10.5" font-weight="700" fill="#ffffff" paint-order="stroke" stroke="rgba(13,19,32,0.78)" stroke-width="3" stroke-linejoin="round">Red (~700 nm)</text>
+            <text x="380" y="107" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" paint-order="stroke" stroke="rgba(13,19,32,0.78)" stroke-width="3" stroke-linejoin="round">R &middot; O &middot; Y &middot; G &middot; B &middot; I &middot; V</text>
+            <text x="542" y="107" text-anchor="end" font-size="10.5" font-weight="700" fill="#ffffff" paint-order="stroke" stroke="rgba(13,19,32,0.78)" stroke-width="3" stroke-linejoin="round">Violet (~400 nm)</text>
           </svg>
         </div>
 
@@ -156,7 +156,7 @@
                 <td>10<sup>&minus;11</sup> &ndash; 10<sup>&minus;8</sup> m</td>
                 <td>Very high</td>
                 <td>Very high</td>
-                <td>Medical imaging; X-ray crystallography of solids</td>
+                <td>Medical imaging; X-ray crystallography (finding 3D crystal structures)</td>
               </tr>
               <tr>
                 <td><strong>Gamma rays (&gamma;)</strong></td>
@@ -209,7 +209,12 @@
             <input id="em-slider" type="range" min="0" max="10" step="1" value="3" style="width:100%">
           </div>
 
-          <canvas id="em-wave-canvas" width="760" height="165" style="width:100%;height:auto;display:block;border-radius:10px;background:#0d1320" aria-label="Animated electromagnetic wave propagating at constant speed c, showing wavelength compressing as frequency and photon energy increase"></canvas>
+          <div class="btn-row" style="margin:8px 0 10px">
+            <button class="btn" id="em-wave-toggle" type="button">Pause wave</button>
+          </div>
+          <div class="scroll-x">
+            <canvas id="em-wave-canvas" width="760" height="165" style="width:100%;min-width:560px;height:auto;display:block;border-radius:10px;background:#0d1320" role="img" aria-label="Animated electromagnetic wave propagating at constant speed c, showing wavelength compressing as frequency and photon energy increase"></canvas>
+          </div>
 
           <div class="stat-row" id="em-stats"></div>
           <div class="callout wide" id="em-note" aria-live="polite" style="margin-top:14px"></div>
@@ -223,7 +228,7 @@
         <p class="sec-label sl">Step 3 of 5 &middot; Structure 1.3.1</p>
         <h2>Continuous Spectrum vs Line Emission &amp; Absorption Spectra</h2>
 
-        <p>When white light passes through a glass prism (or raindrops to form a rainbow), it disperses into a <strong>continuous spectrum</strong> containing <em>every</em> wavelength and colour in the visible region with no gaps. In contrast, when light emitted by an excited gaseous element (such as helium or hydrogen in a discharge tube) passes through a prism or diffraction grating, only a few sharp coloured lines appear on a black background: a <strong>line emission spectrum</strong>.</p>
+        <p>When white light passes through a glass prism (or raindrops to form a rainbow), it disperses into a <strong>continuous spectrum</strong> containing <em>every</em> wavelength and colour in the visible region with no gaps. In contrast, when light emitted by an excited gaseous element (such as helium or hydrogen in a discharge tube) passes through a prism or <strong>diffraction grating</strong> (a transparent plate etched with thousands of tiny parallel slits that splits light into its colours like a prism), only a few sharp coloured lines appear on a black background: a <strong>line emission spectrum</strong>.</p>
 
         <div class="bench" style="margin-top:16px">
           <div class="bench-head">
@@ -232,14 +237,18 @@
               <h3>Continuous vs Emission vs Absorption Spectrum Switcher</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Select spectrum type">
-              <button class="btn active" type="button" data-spec="cont">Continuous (White Light)</button>
-              <button class="btn" type="button" data-spec="h-em">Hydrogen Emission</button>
-              <button class="btn" type="button" data-spec="h-ab">Hydrogen Absorption</button>
-              <button class="btn" type="button" data-spec="he-em">Helium Emission</button>
+              <button class="btn active" type="button" data-spec="cont" aria-pressed="true">Continuous (White Light)</button>
+              <button class="btn" type="button" data-spec="h-em" aria-pressed="false">Hydrogen Emission</button>
+              <button class="btn" type="button" data-spec="h-ab" aria-pressed="false">Hydrogen Absorption</button>
+              <button class="btn" type="button" data-spec="he-em" aria-pressed="false">Helium Emission</button>
             </div>
           </div>
 
-          <svg id="spec-svg" viewBox="0 0 760 150" style="width:100%;height:auto;display:block;margin-top:14px;border-radius:10px" role="img" aria-label="Comparison of continuous, hydrogen emission, hydrogen absorption, and helium emission spectra"></svg>
+          <div class="try-prompt" style="margin-top:12px"><strong>Click each spectrum button above</strong> to compare the unbroken rainbow of white light against hydrogen's emission and absorption lines, then switch to helium to see a different atomic fingerprint.</div>
+
+          <div class="scroll-x" style="margin-top:14px">
+            <svg id="spec-svg" viewBox="0 0 760 150" style="width:100%;min-width:560px;height:auto;display:block;border-radius:10px" role="img" aria-label="Comparison of continuous, hydrogen emission, hydrogen absorption, and helium emission spectra"></svg>
+          </div>
 
           <div class="callout wide" id="spec-caption" aria-live="polite" style="margin-top:14px"></div>
         </div>
@@ -258,7 +267,7 @@
               <circle cx="90" cy="100" r="6" fill="#1f5a96"/>
               <line x1="90" y1="92" x2="90" y2="44" stroke="#1f5a96" stroke-width="2.4"/>
               <polygon points="90,38 85,48 95,48" fill="#1f5a96"/>
-              <text x="15" y="72" font-size="10.5" font-weight="700" fill="#b45309">h&nu; in &rarr;</text>
+              <text x="10" y="72" font-size="10" font-weight="700" fill="#b45309">hf (h&nu;) in &rarr;</text>
               <text x="90" y="118" text-anchor="middle" font-size="10" fill="#475569">Dark line on rainbow</text>
               <line x1="180" y1="12" x2="180" y2="118" stroke="#cbd5e1" stroke-dasharray="3 3"/>
               <text x="270" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#137a6f">Emission (DOWN)</text>
@@ -267,7 +276,7 @@
               <circle cx="270" cy="36" r="6" fill="#137a6f"/>
               <line x1="270" y1="44" x2="270" y2="92" stroke="#137a6f" stroke-width="2.4"/>
               <polygon points="270,98 265,88 275,88" fill="#137a6f"/>
-              <text x="285" y="72" font-size="10.5" font-weight="700" fill="#137a6f">&rarr; h&nu; out</text>
+              <text x="282" y="72" font-size="10" font-weight="700" fill="#137a6f">&rarr; hf (h&nu;) out</text>
               <text x="270" y="118" text-anchor="middle" font-size="10" fill="#475569">Bright line on black</text>
             </svg>
           </div>
@@ -397,6 +406,40 @@
             <p><strong>Correction:</strong> For any given element, dark absorption lines sit at the <strong>exact same wavelengths</strong> as bright emission lines because the energy gap &Delta;<i>E</i> between two shells is identical going up or coming down.</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">Worked IB Paper 2 Questions</h3>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-blue">
+            <h4>Paper 2 Question 1 &middot; Continuous vs Line Spectra [4 marks]</h4>
+            <p>(a) Distinguish between a continuous spectrum and a line emission spectrum. [2]</p>
+            <p>(b) Explain how the line emission spectrum of helium provides evidence that electron energy levels in an atom are discrete (quantised). [2]</p>
+            <details class="reveal">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [2]:</strong> A continuous spectrum contains <em>all</em> wavelengths/frequencies in a region with no gaps [1], <em>whereas</em> a line emission spectrum displays only specific, discrete wavelengths/frequencies as sharp coloured lines on a dark background [1].</li>
+                  <li><strong>(b) [2]:</strong> Each sharp line corresponds to a photon of fixed frequency and energy (&Delta;<i>E</i> = <i>hf</i>) emitted when an excited electron drops to a lower level [1]. Because only specific frequencies are emitted (not a continuous smear), electrons can only occupy fixed, discrete energy levels [1].</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-teal">
+            <h4>Paper 2 Question 2 &middot; EM Spectrum &amp; Wave Calculation [4 marks]</h4>
+            <p>(a) Arrange ultraviolet, red visible light, infrared, and violet visible light in order of <strong>increasing photon energy</strong>. [2]</p>
+            <p>(b) A cyan line in the hydrogen emission spectrum has a wavelength of <strong>486 nm</strong>. Calculate its frequency in s<sup>&minus;1</sup> to three significant figures using Data Booklet &sect;1 and &sect;2. [2]</p>
+            <details class="reveal">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [2]:</strong> Infrared &lt; red visible light &lt; violet visible light &lt; ultraviolet [2] (1 mark if red and violet are reversed, or if sequence is exact reverse).</li>
+                  <li><strong>(b) [2]:</strong> Convert nm to m: <span class="mono"><i>&lambda;</i> = 486 &times; 10<sup>&minus;9</sup> m = 4.86 &times; 10<sup>&minus;7</sup> m</span> [1].<br>
+                    <span class="mono"><i>f</i> = <i>c</i> / <i>&lambda;</i> = (3.00 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>) / (4.86 &times; 10<sup>&minus;7</sup> m) = <strong>6.17 &times; 10<sup>14</sup> s<sup>&minus;1</sup></strong></span> [1].</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -520,6 +563,7 @@
       curEmIdx = idx;
       const d = EM_DATA[idx];
       emSlider.value = idx;
+      emSlider.setAttribute("aria-valuetext", d.name.replace(/&middot;/g, "-").replace(/&gamma;/g, "gamma") + ", wavelength " + d.lam.replace(/<[^>]+>/g, "").replace(/&times;/g, "x").replace(/&minus;/g, "-"));
       emRegionLbl.innerHTML = d.name;
       emBtns.forEach(function (b) {
         const act = Number(b.dataset.em) === idx;
@@ -543,13 +587,39 @@
       b.addEventListener("click", function () { renderEM(Number(b.dataset.em)); });
     });
     renderEM(3);
-    if (!reduceMotionS1) {
-      (function animEM() {
+    const emToggleBtn = byId("em-wave-toggle");
+    const emSection = byId("em-lab");
+    let emPaused = reduceMotionS1;
+    let emRafId = null;
+    function stopEmLoop() {
+      if (emRafId) { cancelAnimationFrame(emRafId); emRafId = null; }
+    }
+    function syncEmLoop() {
+      const visible = !emPaused && !document.hidden && (!emSection || !emSection.hidden);
+      if (visible) startEmLoop();
+      else stopEmLoop();
+    }
+    if (emToggleBtn) {
+      emToggleBtn.textContent = emPaused ? "Play wave" : "Pause wave";
+      emToggleBtn.addEventListener("click", function () {
+        emPaused = !emPaused;
+        emToggleBtn.textContent = emPaused ? "Play wave" : "Pause wave";
+        syncEmLoop();
+      });
+    }
+    function startEmLoop() {
+      if (emRafId || emPaused) return;
+      function animEM() {
+        if (emPaused || document.hidden || (emSection && emSection.hidden)) { emRafId = null; return; }
         emPhase += 0.018;
         drawEmWaveFrame();
-        requestAnimationFrame(animEM);
-      })();
+        emRafId = requestAnimationFrame(animEM);
+      }
+      emRafId = requestAnimationFrame(animEM);
     }
+    document.addEventListener("visibilitychange", syncEmLoop);
+    document.addEventListener("stepchange", syncEmLoop);
+    syncEmLoop();
 
     /* Continuous vs Emission vs Absorption Spectrum Switcher */
     const specSvg = byId("spec-svg");
@@ -578,7 +648,11 @@
     ];
 
     function renderSpec(mode) {
-      specBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.spec === mode); });
+      specBtns.forEach(function (b) {
+        const act = b.dataset.spec === mode;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
 
       const grad =
         '<defs><linearGradient id="visGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
@@ -634,7 +708,7 @@
     });
     renderSpec("cont");
 
-    /* Quick Check S1: 6 questions [0, 2, 1, 3, 0, 2] */
+    /* Quick Check S1: 8 questions [0, 2, 1, 3, 0, 2, 1, 3] */
     quickCheck(byId("qc-s1"), [
       {
         q: "Which list arranges regions of the electromagnetic spectrum in order of <strong>increasing photon energy</strong>?",
@@ -661,10 +735,10 @@
       {
         q: "What is the key difference between a continuous spectrum and a line emission spectrum?",
         o: [
-          "A continuous spectrum only shows infrared light, whereas a line spectrum only shows visible light",
-          "A continuous spectrum contains all frequencies in a region, whereas a line emission spectrum shows only specific discrete frequencies",
-          "A continuous spectrum has dark lines on a bright background, whereas a line emission spectrum has no gaps",
-          "A continuous spectrum is produced by single atoms, whereas a line spectrum is produced by white light"
+          "A continuous spectrum shows only infrared light, whereas a line spectrum shows only visible light",
+          "A continuous spectrum shows all frequencies, whereas a line spectrum shows only discrete frequencies",
+          "A continuous spectrum has dark lines on a rainbow, whereas a line spectrum has no gaps at all",
+          "A continuous spectrum comes from gaseous atoms, whereas a line spectrum comes from white light"
         ],
         a: 1,
         e: "White light produces a continuous spectrum with all wavelengths/frequencies present; excited gaseous atoms emit only discrete, fixed frequencies (a line spectrum)."
@@ -672,10 +746,10 @@
       {
         q: "How is a bright line in an atomic emission spectrum produced?",
         o: [
-          "A proton jumps from the nucleus into the electron cloud",
-          "An electron absorbs a photon and moves from a lower to a higher energy level",
-          "An electron orbits continuously at any arbitrary distance from the nucleus",
-          "An electron in an excited state returns to a lower energy level and emits a photon of fixed energy"
+          "A proton jumps from the nucleus into the surrounding electron cloud",
+          "An electron absorbs a photon and moves up to a higher energy level",
+          "An electron orbits smoothly at any arbitrary distance from the nucleus",
+          "An excited electron falls to a lower level and emits a fixed photon"
         ],
         a: 3,
         e: "Emission occurs when an excited electron drops from a higher energy level to a lower energy level, releasing a photon whose energy equals the exact gap between the two levels."
@@ -694,15 +768,37 @@
       {
         q: "Why does the absorption spectrum of hydrogen show dark lines at the exact same wavelengths as the bright lines in its emission spectrum?",
         o: [
-          "Because the prism absorbs those colours selectively",
-          "Because hydrogen atoms destroy photons of all other wavelengths",
-          "Because the energy gap &Delta;<i>E</i> between two shells is identical whether an electron jumps up (absorbing) or falls down (emitting)",
-          "Because absorption and emission occur at different speeds of light"
+          "The glass prism absorbs those exact wavelengths selectively",
+          "Hydrogen atoms destroy photons of all intermediate wavelengths",
+          "The energy gap &Delta;<i>E</i> between two shells is identical going up or down",
+          "Absorption and emission travel at different speeds in a vacuum"
         ],
         a: 2,
         e: "The transitions are reversible: jumping up requires absorbing the exact same photon frequency (&Delta;<i>E</i> = <i>hf</i>) that is emitted when falling back down between the same two levels."
+      },
+      {
+        q: "Radiation X has half the wavelength of radiation Y. How do the frequency and photon energy of X compare with Y?",
+        o: [
+          "X has half the frequency and half the photon energy of Y",
+          "X has twice the frequency and twice the photon energy of Y",
+          "X has twice the frequency and half the photon energy of Y",
+          "X has the same frequency as Y but twice the speed in a vacuum"
+        ],
+        a: 1,
+        e: "Because <i>f</i> = <i>c</i> / <i>&lambda;</i> and <i>E</i> = <i>hf</i>, halving the wavelength doubles the frequency and doubles the photon energy while speed <i>c</i> stays constant."
+      },
+      {
+        q: "In a gas discharge tube experiment using a spectroscope, which pair correctly distinguishes <strong>qualitative</strong> from <strong>quantitative</strong> data?",
+        o: [
+          "Qualitative: measured wavelengths in nm; Quantitative: observed glow colour",
+          "Qualitative: calculated frequencies in Hz; Quantitative: lamp brightness",
+          "Qualitative: photon energies in joules; Quantitative: bright line colours",
+          "Qualitative: observed colours of lines; Quantitative: measured wavelengths in nm"
+        ],
+        a: 3,
+        e: "Qualitative observations describe non-numerical qualities (such as line colours), whereas quantitative measurements record numerical values with units (such as wavelengths in nm)."
       }
-    ], { title: "S1 Quick Check (6 questions)", note: "Check your understanding of the EM spectrum, wave relationships, and continuous vs line spectra." });
+    ], { title: "S1 Quick Check (8 questions)", note: "Check your understanding of the EM spectrum, wave relationships, and continuous vs line spectra." });
   </script>
 </body>
 </html>

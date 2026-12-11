@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>T3.3 · Processing &amp; Propagating Uncertainties, Errors &amp; R² · IB DP Chemistry Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile t3">
+          <span class="z">T3.3</span>
+          <span class="s">&plusmn; / R&sup2;</span>
+          <span class="n">SL + HL</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge t3">Tool 3: Mathematics</span> Lesson 3 of 4 &middot; SL Core + HL Exponents</p>
+          <h1>Processing &amp; Propagating Uncertainties, Errors &amp; <i>R</i><sup>2</sup></h1>
+          <p class="lead">Every real laboratory measurement carries an uncertainty range (&plusmn;). Learn how to record analogue, digital, and repeated uncertainties, convert between absolute, fractional, and percentage forms, propagate uncertainties through +, &minus;, &times;, &divide;, and HL exponents, diagnose systematic vs random errors, and interpret <i>R</i><sup>2</sup>.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#recording-unc">1. Uncertainty vs error &amp; recording rules</a>
+            <a href="#three-forms">2. Absolute, fractional &amp; % uncertainty</a>
+            <a href="#propagation">3. Propagation rules + interactive bench</a>
+            <a href="#errors-r2">4. Systematic vs random &amp; R² explorer</a>
+            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="recording-unc">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 5 &middot; Uncertainty vs Error &amp; Recording Rules</p>
+        <h2>Recording Uncertainties to Appropriate Precision</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Uncertainty Is NOT the Same as Error</h3>
+            <ul>
+              <li><strong>Uncertainty (&plusmn;):</strong> a <em>quantitative indication of the quality of a measurement</em>: an estimated range around the measured value within which the true value is expected to lie.</li>
+              <li><strong>Error:</strong> a flaw in equipment or experimental technique that causes a reading to differ from the true value (random scatter vs systematic bias).</li>
+              <li><strong>Decimal-place matching rule:</strong> Always record a raw measurement to the <strong>same number of decimal places</strong> as its uncertainty (e.g. <code>19.60 &plusmn; 0.05 cm<sup>3</sup></code>, never <code>19.6 &plusmn; 0.05 cm<sup>3</sup></code>).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Standard IB Recording Table</h3>
+            <div class="table-wrap" style="margin-top:8px">
+              <table>
+                <thead>
+                  <tr><th>Situation</th><th>Uncertainty Rule</th><th>Example</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Single analogue reading</strong></td><td>&plusmn; half the smallest division</td><td>Burette (0.1 cm<sup>3</sup> div): &plusmn;0.05 cm<sup>3</sup></td></tr>
+                  <tr><td><strong>Two-reading measurement</strong></td><td>At least &plusmn;1 smallest division (sum of both readings)</td><td>Burette titre: 0.05 + 0.05 = &plusmn;0.10 cm<sup>3</sup></td></tr>
+                  <tr><td><strong>Repeated data</strong></td><td>Half the range: &plusmn; &frac12;(max &minus; min)</td><td>Trials 24.1, 24.5, 24.3 &rarr; &frac12;(24.5 &minus; 24.1) = &plusmn;0.2</td></tr>
+                  <tr><td><strong>Digital reading</strong></td><td>&plusmn; the last significant digit (unless otherwise quoted)</td><td>2 d.p. balance: &plusmn;0.01 g</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="three-forms">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 5 &middot; Three Ways to Express Uncertainty</p>
+        <h2>Absolute, Fractional &amp; Percentage Uncertainty</h2>
+
+        <div class="grid-3">
+          <div class="card top-green">
+            <h3>1. Absolute Uncertainty (&Delta;<i>x</i>)</h3>
+            <p>The actual &plusmn; amount by which a quantity is uncertain, carrying the <strong>same unit</strong> as the measurement.</p>
+            <p style="margin-top:8px"><em>Example:</em> If <i>l</i> = <code>5.0 &plusmn; 0.1 cm</code>, absolute uncertainty = <strong>0.1 cm</strong>.</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>2. Fractional (Relative) Uncertainty</h3>
+            <p>Absolute uncertainty divided by the measured value: <code>&Delta;<i>x</i> / <i>x</i></code>. It is <strong>unitless</strong>.</p>
+            <p style="margin-top:8px"><em>Example:</em> For <i>l</i> = <code>5.0 &plusmn; 0.1 cm</code>, fractional = <code>0.1 / 5.0 = 0.02</code> (or 1/50).</p>
+          </div>
+
+          <div class="card top-purple">
+            <h3>3. Percentage Uncertainty</h3>
+            <p>Fractional uncertainty multiplied by 100%: <code>(&Delta;<i>x</i> / <i>x</i>) &times; 100%</code>.</p>
+            <p style="margin-top:8px"><em>Example:</em> <code>(0.1 / 5.0) &times; 100 = <strong>2.0%</strong></code> &rarr; <code><i>l</i> = 5.0 cm &plusmn; 2.0%</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:18px">
+          <strong>Burette Worked Comparison (Single Reading vs Delivered Titre):</strong><br>
+          &bull; <strong>Single reading</strong> at 19.60 cm<sup>3</sup> (smallest division 0.1 cm<sup>3</sup>): absolute = &plusmn;0.05 cm<sup>3</sup> &rarr; <code>19.60 &plusmn; 0.05 cm<sup>3</sup></code> (% unc = 0.05 / 19.60 &times; 100 = <strong>0.26%</strong>).<br>
+          &bull; <strong>Delivered titre</strong> of 19.60 cm<sup>3</sup> (final reading &minus; initial reading = two readings): absolute = 0.05 + 0.05 = <strong>&plusmn;0.10 cm<sup>3</sup></strong>; fractional = <code>0.10 / 19.60 = 0.0051</code>; percentage = <strong>0.51%</strong> &rarr; <code>19.60 &plusmn; 0.10 cm<sup>3</sup></code> (or <code>19.60 cm<sup>3</sup> &plusmn; 0.5%</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="propagation">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 5 &middot; Propagating Uncertainties in Calculations</p>
+        <h2>Addition/Subtraction, Multiplication/Division &amp; HL Exponents</h2>
+
+        <div class="grid-3">
+          <div class="card top-green">
+            <h3>Adding or Subtracting</h3>
+            <div class="eq-block">If <i>y</i> = <i>a</i> &plusmn; <i>b</i>, then &Delta;<i>y</i> = &Delta;<i>a</i> + &Delta;<i>b</i></div>
+            <p style="margin-top:8px"><strong>Add absolute uncertainties</strong> (never subtract them). Applies to mass by difference, &Delta;<i>T</i> = <i>T</i><sub>f</sub> &minus; <i>T</i><sub>i</sub>, and burette titres <i>V</i><sub>f</sub> &minus; <i>V</i><sub>i</sub> because both readings can be off by their stated uncertainty.</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Multiplying or Dividing</h3>
+            <div class="eq-block">If <i>y</i> = <i>a</i> &times; <i>b</i> or <i>a</i> / <i>b</i>, then %&Delta;<i>y</i> = %&Delta;<i>a</i> + %&Delta;<i>b</i></div>
+            <p style="margin-top:8px"><strong>Add percentage (or fractional) uncertainties</strong>, then convert back: <code>&Delta;<i>y</i> = (%&Delta;<i>y</i> / 100) &times; |<i>y</i>|</code>. <em>Example:</em> <code>12.50 &plusmn; 0.05</code> (0.4%) &divide; <code>5.00 &plusmn; 0.10</code> (2.0%) = <code>2.50 &plusmn; 2.4%</code> = <code>2.50 &plusmn; 0.06</code>.</p>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Exponents <span class="badge hl">HL Only</span></h3>
+            <div class="eq-block">If <i>y</i> = <i>a</i><sup><i>n</i></sup>, then %&Delta;<i>y</i> = |<i>n</i>| &times; %&Delta;<i>a</i></div>
+            <p style="margin-top:8px"><strong>Multiply the percentage (or fractional) uncertainty by the magnitude of the power |<i>n</i>|.</strong> Example: if rate = <i>k</i>[A]<sup>2</sup> and [A] has &plusmn;2.0% uncertainty, [A]<sup>2</sup> contributes <code>2 &times; 2.0% = &plusmn;4.0%</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:16px">
+          <strong>2-Step Final Reporting Rule (Memorise: Not in Chemistry Data Booklet):</strong> First round your propagated absolute uncertainty to <strong>1 significant figure</strong> (e.g. <code>&plusmn;0.0625 &rarr; &plusmn;0.06</code>); second, round your final value to the <strong>same number of decimal places</strong> (<code>2.503 &plusmn; 0.0625 &rarr; <strong>2.50 &plusmn; 0.06</strong></code>). Note: Data Booklet &sect;5 is the Electromagnetic Spectrum, so Chemistry students must memorise these rules.
+        </div>
+
+        <!-- INTERACTIVE UNCERTAINTY PROPAGATION BENCH -->
+        <div class="bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive IB Uncertainty Propagation Bench</span>
+              <h3>Step-by-Step Uncertainty Propagation Calculator (SL &amp; HL)</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Choose an operation</strong> and adjust the measured values and absolute uncertainties to see full IB propagation working and properly rounded final reporting.</div>
+          <div class="input-grid">
+            <div class="field-box">
+              <label for="up-op">Operation</label>
+              <select id="up-op">
+                <option value="sub">Subtraction (a &minus; b, e.g. &Delta;T or titre)</option>
+                <option value="add">Addition (a + b)</option>
+                <option value="mul">Multiplication (a &times; b, e.g. n = cV)</option>
+                <option value="div" selected>Division (a / b, e.g. density m/V)</option>
+                <option value="pow">HL Exponent (a^n)</option>
+              </select>
+            </div>
+            <div class="field-box"><label for="up-a">Value <i>a</i></label><input type="number" id="up-a" value="12.50" step="any"></div>
+            <div class="field-box"><label for="up-da">Abs unc &Delta;<i>a</i></label><input type="number" id="up-da" value="0.05" step="any"></div>
+            <div class="field-box" id="up-b-box"><label for="up-b" id="up-lb">Value <i>b</i></label><input type="number" id="up-b" value="5.00" step="any"></div>
+            <div class="field-box" id="up-db-box"><label for="up-db">Abs unc &Delta;<i>b</i></label><input type="number" id="up-db" value="0.10" step="any"></div>
+          </div>
+          <div class="result-strip" id="up-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="errors-r2">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 5 &middot; Systematic vs Random Error &amp; Coefficient of Determination (R²)</p>
+        <h2>Diagnosing Errors &amp; Evaluating Trend Fits with <i>R</i><sup>2</sup></h2>
+
+        <div class="grid-2">
+          <div class="card top-brick">
+            <h3>Comparing % Error vs Total % Uncertainty</h3>
+            <ul>
+              <li><strong>If % error &gt; total % uncertainty:</strong> the literature value lies <em>outside</em> your apparatus uncertainty range. <strong>Systematic errors</strong> (such as heat loss to surroundings, incomplete combustion, or uncalibrated probes) dominate. Taking more repeated trials will <em>not</em> fix this; you must improve the method.</li>
+              <li><strong>If % error &le; total % uncertainty:</strong> the literature value falls <em>within</em> your uncertainty range, so <strong>random measurement uncertainty</strong> can account for the difference.</li>
+            </ul>
+          </div>
+
+          <div class="card top-purple">
+            <h3>The Coefficient of Determination, <i>R</i><sup>2</sup></h3>
+            <p><strong><i>R</i><sup>2</sup></strong> is a quantitative measure of how closely experimental data points fit a trend line or curve (normally between 0 and 1):</p>
+            <ul style="margin-top:8px">
+              <li><strong><i>R</i><sup>2</sup> = 0:</strong> dependent variable cannot be predicted from the independent variable.</li>
+              <li><strong>0 &lt; <i>R</i><sup>2</sup> &lt; 1:</strong> closer to 1 indicates a tighter fit of points to the trend line/curve.</li>
+              <li><strong><i>R</i><sup>2</sup> = 1:</strong> every plotted point lies perfectly on the trend line/curve.</li>
+              <li><strong>Critical IB Caveat:</strong> A high <i>R</i><sup>2</sup> (even <i>R</i><sup>2</sup> = 1) does <strong>NOT</strong> guarantee that the trend line is a physically valid chemical model or prove <strong>causation</strong> (that changing <i>x</i> directly causes <i>y</i> to change).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE R2 EXPLORER -->
+        <div class="bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Tool 3.3 Visualiser</span>
+              <h3>How Random Scatter Affects <i>R</i><sup>2</sup></h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Drag the random scatter slider</strong> to watch data points spread away from the linear trend line and see how <i>R</i><sup>2</sup> responds.</div>
+          <div class="slider-row" style="margin-top:10px">
+            <label for="r2-noise"><strong>Random scatter:</strong></label>
+            <input type="range" id="r2-noise" min="0" max="75" step="5" value="15">
+            <span class="mono" id="r2-val">R² = 0.98</span>
+          </div>
+          <div class="grid-2" style="margin-top:14px;align-items:center">
+            <svg id="r2-svg" viewBox="0 0 380 220" style="width:100%;height:auto;display:block" role="img" aria-label="Interactive scatter plot illustrating how data scatter changes coefficient of determination R squared"></svg>
+            <div class="card" id="r2-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked IB Paper 1B / Paper 2 Questions &amp; Quick Check</h2>
+
+        <div class="card top-purple">
+          <h3>Worked Question 1 &middot; Calorimetry Uncertainty Propagation &amp; Error Diagnosis (4 marks)</h3>
+          <p>In a calorimetry experiment, a student records initial temperature <code>21.5 &plusmn; 0.5 &deg;C</code> and final temperature <code>31.5 &plusmn; 0.5 &deg;C</code> using <code>100.0 &plusmn; 0.5 g</code> of water (assume <i>c</i> = 4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup> is exact).<br>
+          (a) Calculate &Delta;<i>T</i> with its absolute and percentage uncertainty. [2]<br>
+          (b) Calculate the total percentage uncertainty in <i>q</i> = <i>mc</i>&Delta;<i>T</i>. [1]<br>
+          (c) The student&apos;s experimental &Delta;<i>H</i> has a 24% error compared with the Data Booklet value. State whether random or systematic error dominates and justify. [1]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--purple)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li><strong>(a) [2 marks]:</strong> &Delta;<i>T</i> = 31.5 &minus; 21.5 = <strong>10.0 &deg;C</strong>. Subtracting two readings adds absolute uncertainties: &Delta;(&Delta;<i>T</i>) = 0.5 + 0.5 = <strong>&plusmn;1.0 &deg;C</strong>. % unc in &Delta;<i>T</i> = (1.0 / 10.0) &times; 100 = <strong>10.0%</strong>.</li>
+                <li><strong>(b) [1 mark]:</strong> % unc in <i>m</i> = (0.5 / 100.0) &times; 100 = 0.5%. Total % unc in <i>q</i> = 0.5% + 10.0% = <strong>10.5%</strong>.</li>
+                <li><strong>(c) [1 mark]:</strong> <strong>Systematic error</strong> dominates because the percentage error (24%) is much larger than the total percentage uncertainty from apparatus (10.5%), pointing to heat loss to the surroundings.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; HL Exponent Propagation &amp; <i>R</i><sup>2</sup> Interpretation (3 marks) <span class="badge hl">HL</span></h3>
+          <p>(a) In a kinetics experiment, rate = <i>k</i>[X]<sup>2</sup>. If the percentage uncertainty in [X] is 3.0% and the percentage uncertainty in <i>k</i> is 1.5%, calculate the percentage uncertainty in the calculated rate. [2]<br>
+          (b) A linear trend line through 5 points has <i>R</i><sup>2</sup> = 0.996. Explain why this alone does not prove the relationship is truly linear over all concentrations. [1]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <p><strong>(a) [2 marks]:</strong> Exponent rule: % unc in [X]<sup>2</sup> = 2 &times; 3.0% = 6.0% [1]. Multiplying by <i>k</i> adds % uncertainties: total % unc = 1.5% + 6.0% = <strong>7.5%</strong> [1].</p>
+              <p style="margin-top:6px"><strong>(b) [1 mark]:</strong> A high <i>R</i><sup>2</sup> only shows a close fit within the tested range; it does not prove causation or guarantee that a linear model remains valid outside the measured domain (e.g. Beer&ndash;Lambert curves deviate at high concentrations).</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-t7" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("t7-processing-uncertainties.html");
+
+    /* Interactive Uncertainty Propagation Bench */
+    (function () {
+      const op = byId("up-op");
+      const aEl = byId("up-a"), daEl = byId("up-da");
+      const bEl = byId("up-b"), dbEl = byId("up-db");
+      const bBox = byId("up-b-box"), dbBox = byId("up-db-box"), labB = byId("up-lb");
+      const out = byId("up-out");
+
+      function syncFields() {
+        const isPow = op.value === "pow";
+        dbBox.hidden = isPow;
+        labB.textContent = isPow ? "Exponent n (exact)" : "Value b";
+        if (isPow) { bEl.value = "2"; }
+        calc();
+      }
+
+      function calc() {
+        const a = parseFloat(aEl.value), da = Math.abs(parseFloat(daEl.value));
+        const b = parseFloat(bEl.value), db = Math.abs(parseFloat(dbEl.value));
+        if (isNaN(a) || isNaN(da) || isNaN(b) || (op.value !== "pow" && isNaN(db))) {
+          out.innerHTML = "Enter valid numbers above.";
+          return;
+        }
+        let y, dy, pctY, detail;
+        if (op.value === "add" || op.value === "sub") {
+          y = op.value === "add" ? (a + b) : (a - b);
+          dy = da + db;
+          pctY = y !== 0 ? (dy / Math.abs(y)) * 100 : null;
+          detail = "Rule: add absolute uncertainties &rarr; &Delta;<i>y</i> = " + da + " + " + db + " = <strong>&plusmn;" + dy.toPrecision(2) + "</strong>" + (pctY !== null ? " (% unc = " + pctY.toFixed(2) + "%)." : ".");
+        } else if (op.value === "mul" || op.value === "div") {
+          if (a === 0 || b === 0) { out.innerHTML = "Values must be non-zero for % uncertainty propagation."; return; }
+          y = op.value === "mul" ? (a * b) : (a / b);
+          const pa = (da / Math.abs(a)) * 100;
+          const pb = (db / Math.abs(b)) * 100;
+          pctY = pa + pb;
+          dy = (pctY / 100) * Math.abs(y);
+          detail = "Rule: add % uncertainties &rarr; " + pa.toFixed(2) + "% + " + pb.toFixed(2) + "% = <strong>" + pctY.toFixed(2) + "%</strong> &rarr; &Delta;<i>y</i> = &plusmn;" + dy.toPrecision(2) + ".";
+        } else {
+          if (a === 0) { out.innerHTML = "Base a must be non-zero."; return; }
+          y = Math.pow(a, b);
+          const pa = (da / Math.abs(a)) * 100;
+          pctY = Math.abs(b) * pa;
+          dy = (pctY / 100) * Math.abs(y);
+          detail = "HL Exponent rule: |" + b + "| &times; " + pa.toFixed(2) + "% = <strong>" + pctY.toFixed(2) + "%</strong> &rarr; &Delta;<i>y</i> = &plusmn;" + dy.toPrecision(2) + ".";
+        }
+        if (!Number.isFinite(y) || !Number.isFinite(dy)) {
+          out.innerHTML = "Result is not a finite real number (check negative base with fractional exponent or extreme magnitude).";
+          return;
+        }
+        const pctStr = pctY === null ? "undefined (result is 0)" : (pctY.toFixed(2) + "%");
+        let resStr;
+        if (dy === 0) {
+          resStr = y.toPrecision(4) + " &plusmn; 0";
+        } else if (dy < 1e-4 || Math.abs(y) >= 1e7) {
+          resStr = y.toExponential(3) + " &plusmn; " + dy.toExponential(0);
+        } else {
+          const dy1 = Number(dy.toPrecision(1));
+          const exp = Math.floor(Math.log10(dy1));
+          const dp = Math.min(20, Math.max(0, -exp));
+          const yDisp = Math.abs(Number(y.toFixed(dp))) === 0 ? 0 : y;
+          resStr = yDisp.toFixed(dp) + " &plusmn; " + dy1.toFixed(dp);
+        }
+        out.innerHTML =
+          '<p><strong>Result:</strong> <span class="mono">' + resStr + '</span> (percentage uncertainty: <strong>' + pctStr + '</strong>)</p>' +
+          '<p style="margin-top:6px">' + detail + '</p>';
+      }
+
+      op.addEventListener("change", syncFields);
+      [aEl, daEl, bEl, dbEl].forEach(function (x) { x.addEventListener("input", calc); });
+      syncFields();
+    })();
+
+    /* Interactive R2 Scatter Explorer */
+    (function () {
+      const slider = byId("r2-noise");
+      const valSpan = byId("r2-val");
+      const svg = byId("r2-svg");
+      const out = byId("r2-out");
+      const basePts = [
+        { x: 1, y: 2.0, o: 0.7 },
+        { x: 2, y: 3.6, o: -0.9 },
+        { x: 3, y: 5.2, o: 0.8 },
+        { x: 4, y: 6.8, o: -0.6 },
+        { x: 5, y: 8.4, o: 0.9 },
+        { x: 6, y: 10.0, o: -0.8 }
+      ];
+
+      function render() {
+        const amp = parseFloat(slider.value) / 22;
+        const pts = basePts.map(function (p) {
+          return { x: p.x, y: p.y + p.o * amp };
+        });
+        const n = pts.length;
+        const mx = pts.reduce(function (s, p) { return s + p.x; }, 0) / n;
+        const my = pts.reduce(function (s, p) { return s + p.y; }, 0) / n;
+        let num = 0, denX = 0, denY = 0;
+        pts.forEach(function (p) {
+          num += (p.x - mx) * (p.y - my);
+          denX += (p.x - mx) * (p.x - mx);
+          denY += (p.y - my) * (p.y - my);
+        });
+        const m = num / denX;
+        const c = my - m * mx;
+        const r2 = denY > 0 ? Math.min(1, Math.max(0, (num * num) / (denX * denY))) : 1;
+        slider.setAttribute("aria-valuetext", "Scatter " + slider.value + " percent, R squared " + r2.toFixed(3));
+        valSpan.textContent = "R² = " + r2.toFixed(3);
+
+        const x0 = 42, y0 = 190, w = 316, h = 164;
+        const mapX = function (x) { return x0 + (x / 7) * w; };
+        const mapY = function (y) { return y0 - Math.max(0, Math.min(14, y)) / 14 * h; };
+
+        let dots = "";
+        pts.forEach(function (p) {
+          const px = mapX(p.x), py = mapY(p.y);
+          dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.5" fill="#643899"/>';
+        });
+
+        svg.innerHTML =
+          '<rect x="0" y="0" width="380" height="220" rx="10" fill="#f7f9fc"/>' +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="#1b2430" stroke-width="2"/>' +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 - h) + '" stroke="#1b2430" stroke-width="2"/>' +
+          '<line x1="' + mapX(0.5).toFixed(1) + '" y1="' + mapY(m * 0.5 + c).toFixed(1) + '" x2="' + mapX(6.5).toFixed(1) + '" y2="' + mapY(m * 6.5 + c).toFixed(1) + '" stroke="#1f5a96" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+          dots +
+          '<text x="' + (x0 + w / 2) + '" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Independent variable (x)</text>' +
+          '<text x="16" y="' + (y0 - h / 2) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430" transform="rotate(-90 16 ' + (y0 - h / 2) + ')">Dependent variable (y)</text>';
+
+        let verdict = r2 > 0.95
+          ? "<strong>Very strong fit:</strong> points cluster tightly around the line; random scatter is low."
+          : (r2 > 0.70
+            ? "<strong>Moderate fit:</strong> noticeable random scatter around the trend line."
+            : "<strong>Weak fit:</strong> large scatter makes the linear trend unreliable for prediction.");
+        out.innerHTML =
+          '<h4><i>R</i><sup>2</sup> = ' + r2.toFixed(3) + '</h4>' +
+          '<p>' + verdict + '</p>' +
+          '<p class="muted" style="font-size:14.5px;margin-top:8px">Remember: even when <i>R</i><sup>2</sup> = 1.000, a good mathematical fit never proves causation or guarantees the model holds outside the tested range.</p>';
+      }
+
+      slider.addEventListener("input", render);
+      render();
+    })();
+
+    /* 8-Q Quick Check balanced {0:2, 1:2, 2:2, 3:2} in irregular order [1,2,0,3,2,0,1,3] */
+    quickCheck(byId("qc-t7"), [
+      {
+        q: "A student weighs a solid by difference on a 2 d.p. digital balance (&plusmn;0.01 g): bottle + solid = <code>24.65 g</code>, empty bottle = <code>21.15 g</code>. How should the mass of solid be recorded?",
+        o: [
+          "3.50 &plusmn; 0.01 g",
+          "3.50 &plusmn; 0.02 g",
+          "3.5 &plusmn; 0.02 g",
+          "3.50 &plusmn; 0.005 g"
+        ],
+        a: 1,
+        e: "Mass = 24.65 − 21.15 = 3.50 g. Subtracting two balance readings adds their absolute uncertainties: 0.01 + 0.01 = ±0.02 g → 3.50 ± 0.02 g."
+      },
+      {
+        q: "Three repeated measurements of reaction time are <code>24.2 s</code>, <code>24.8 s</code>, and <code>24.5 s</code>. Using the half-range rule, what is the uncertainty of these repeated trials?",
+        o: [
+          "&plusmn;0.6 s",
+          "&plusmn;0.15 s",
+          "&plusmn;0.3 s",
+          "&plusmn;0.1 s"
+        ],
+        a: 2,
+        e: "Half the range = ½ × (24.8 − 24.2) = ½ × 0.6 = ±0.3 s."
+      },
+      {
+        q: "A student divides mass <code><i>m</i> = 20.00 &plusmn; 0.20 g</code> by volume <code><i>V</i> = 10.0 &plusmn; 0.2 cm<sup>3</sup></code> to find density. What is the percentage uncertainty in the density?",
+        o: [
+          "3.0%",
+          "0.40%",
+          "1.0%",
+          "2.0%"
+        ],
+        a: 0,
+        e: "% unc in m = (0.20/20.00)×100 = 1.0%. % unc in V = (0.2/10.0)×100 = 2.0%. Division adds % uncertainties: 1.0% + 2.0% = 3.0%."
+      },
+      {
+        q: "(HL) In a calculation <code><i>y</i> = <i>a</i><sup>3</sup></code>, the percentage uncertainty in <i>a</i> is <code>2.5%</code>. What is the percentage uncertainty in <i>y</i>?",
+        o: [
+          "2.5%",
+          "5.0%",
+          "15.6%",
+          "7.5%"
+        ],
+        a: 3,
+        e: "For an exponent <i>y</i> = <i>a</i><sup><i>n</i></sup>, multiply the percentage uncertainty by |<i>n</i>|: 3 × 2.5% = 7.5%."
+      },
+      {
+        q: "A student&apos;s experimental molar mass has a <strong>percentage error of 2.1%</strong> and a <strong>total propagated percentage uncertainty of 4.5%</strong>. What does this indicate?",
+        o: [
+          "Large systematic heat losses must have occurred during the reaction.",
+          "The student used the wrong stoichiometry in the balanced equation.",
+          "The literature value lies inside the uncertainty range, so random apparatus uncertainty accounts for the difference.",
+          "Repeating the experiment will increase the percentage error above 4.5%."
+        ],
+        a: 2,
+        e: "Because % error (2.1%) ≤ total % uncertainty (4.5%), the accepted literature value falls within the student's uncertainty range."
+      },
+      {
+        q: "How does taking five repeated trials and averaging them affect <strong>random error</strong> versus <strong>systematic error</strong>?",
+        o: [
+          "It reduces random error, but does not eliminate systematic error.",
+          "It eliminates systematic error completely, but increases random error.",
+          "It reduces both random and systematic errors equally to zero.",
+          "It has no effect on either random or systematic error."
+        ],
+        a: 0,
+        e: "Random fluctuations cancel out when averaged across repeated trials, whereas systematic bias pushes every trial in the same direction and requires a methodological fix."
+      },
+      {
+        q: "A student records a length as <code>8.0 &plusmn; 0.2 cm</code>. What is its <strong>fractional uncertainty</strong>?",
+        o: [
+          "0.2 cm",
+          "0.025",
+          "2.5%",
+          "40"
+        ],
+        a: 1,
+        e: "Fractional uncertainty = absolute uncertainty / measured value = 0.2 / 8.0 = 0.025 (unitless)."
+      },
+      {
+        q: "Which raw measurement is recorded with <strong>correct</strong> decimal-place matching between value and uncertainty?",
+        o: [
+          "25 &plusmn; 0.05 cm<sup>3</sup>",
+          "25.0 &plusmn; 0.05 cm<sup>3</sup>",
+          "25.00 &plusmn; 0.1 cm<sup>3</sup>",
+          "25.00 &plusmn; 0.05 cm<sup>3</sup>"
+        ],
+        a: 3,
+        e: "Both the measured value (25.00) and the uncertainty (±0.05) are expressed to 2 decimal places."
+      }
+    ], { title: "T3.3 Quick Check (8 Questions)" });
+  </script>
+</body>
+</html>

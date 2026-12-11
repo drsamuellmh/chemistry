@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H1 · Entropy, Energy Dispersal &amp; Calculating ΔS⦵ · Grade 12 R1.4 AHL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hl-hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H1</span>
+          <span class="s">&Delta;<i>S</i><sup>&ominus;</sup></span>
+          <span class="n">R1.4.1</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">AHL Only</span> Reactivity 1.4.1 &middot; HL 1 of 4</p>
+          <h1>Entropy, Energy Dispersal &amp; Calculating &Delta;<i>S</i><sup>&ominus;</sup></h1>
+          <p class="lead">If nature only sought lower enthalpy, ice would never melt and ammonium nitrate would never dissolve. The missing driving force is <strong>entropy (<i>S</i>)</strong>, the dispersal of matter and energy. Learn why <i>S</i>(g) &gt; <i>S</i>(l) &gt; <i>S</i>(s), why a perfect crystal at 0 K has zero entropy, and how to predict and calculate &Delta;<i>S</i><sup>&ominus;</sup> in J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#concept">1. Why endothermic changes happen</a>
+            <a href="#predict">2. Predicting the sign of &Delta;S</a>
+            <a href="#calc-ds">3. Calculating &Delta;S&ominus; &amp; element trap</a>
+            <a href="#ds-lab">4. Interactive &Delta;S&ominus; calculator</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="concept">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 5 &middot; Reactivity 1.4.1</p>
+        <h2>Entropy (<i>S</i>): Dispersal of Matter and Energy</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>What Entropy Actually Measures</h3>
+            <p><strong>Entropy (<i>S</i>)</strong> is a measure of the <strong>dispersal or distribution of matter and/or energy</strong> in a system (often pictured informally as the number of ways particles and energy quanta can be arranged, or "disorder").</p>
+            <ul>
+              <li>The more ways particles and energy can be distributed, the <strong>higher the entropy</strong>.</li>
+              <li><strong>State hierarchy (under the same conditions):</strong><br><span class="mono"><i>S</i>(gas) &gg; <i>S</i>(liquid) &gt; <i>S</i>(solid)</span>.</li>
+              <li><strong>Structure 1.1 Link (0 K):</strong> At absolute zero (0 K), particles in a <em>perfect crystal</em> have zero thermal kinetic energy and occupy one unique, fixed arrangement, so <strong><i>S</i> = 0 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> (Third Law of Thermodynamics).</li>
+            </ul>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Particle Dispersal: Solid &rarr; Liquid &rarr; Gas</h3>
+            <svg viewBox="0 0 360 195" style="width:100%;height:auto;display:block" role="img" aria-label="Three boxes showing ordered solid lattice with low entropy, mobile liquid particles with medium entropy, and widely dispersed gas particles with high entropy">
+              <rect x="0" y="0" width="360" height="195" rx="10" fill="#f7f9fc"/>
+              <!-- Solid -->
+              <rect x="14" y="28" width="96" height="96" rx="8" fill="#eaf2fb" stroke="#1f5a96" stroke-width="2"/>
+              <circle cx="38" cy="52" r="8" fill="#1f5a96"/><circle cx="62" cy="52" r="8" fill="#1f5a96"/><circle cx="86" cy="52" r="8" fill="#1f5a96"/>
+              <circle cx="38" cy="76" r="8" fill="#1f5a96"/><circle cx="62" cy="76" r="8" fill="#1f5a96"/><circle cx="86" cy="76" r="8" fill="#1f5a96"/>
+              <circle cx="38" cy="100" r="8" fill="#1f5a96"/><circle cx="62" cy="100" r="8" fill="#1f5a96"/><circle cx="86" cy="100" r="8" fill="#1f5a96"/>
+              <text x="62" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f">Solid (s)</text>
+              <text x="62" y="160" text-anchor="middle" font-size="10.5" fill="#5a6573">Lowest S</text>
+              <!-- Liquid -->
+              <rect x="132" y="28" width="96" height="96" rx="8" fill="#f4effb" stroke="#643899" stroke-width="2"/>
+              <circle cx="152" cy="64" r="8" fill="#643899"/><circle cx="176" cy="58" r="8" fill="#643899"/><circle cx="204" cy="68" r="8" fill="#643899"/>
+              <circle cx="158" cy="88" r="8" fill="#643899"/><circle cx="184" cy="84" r="8" fill="#643899"/><circle cx="208" cy="96" r="8" fill="#643899"/>
+              <circle cx="150" cy="108" r="8" fill="#643899"/><circle cx="174" cy="106" r="8" fill="#643899"/><circle cx="198" cy="112" r="8" fill="#643899"/>
+              <text x="180" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">Liquid (l)</text>
+              <text x="180" y="160" text-anchor="middle" font-size="10.5" fill="#5a6573">Medium S</text>
+              <!-- Gas -->
+              <rect x="250" y="28" width="96" height="96" rx="8" fill="#fdf0ec" stroke="#a23b1e" stroke-width="2"/>
+              <circle cx="270" cy="46" r="6.5" fill="#a23b1e"/><circle cx="326" cy="52" r="6.5" fill="#a23b1e"/>
+              <circle cx="294" cy="80" r="6.5" fill="#a23b1e"/><circle cx="268" cy="108" r="6.5" fill="#a23b1e"/>
+              <circle cx="328" cy="104" r="6.5" fill="#a23b1e"/>
+              <text x="298" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b1e">Gas (g)</text>
+              <text x="298" y="160" text-anchor="middle" font-size="10.5" fill="#5a6573">Highest S</text>
+              <text x="180" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2430">Entropy increases left to right (&Delta;S &gt; 0)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="predict">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 5 &middot; Qualitative Predictions</p>
+        <h2>Five Reliable Rules for Predicting the Sign of &Delta;<i>S</i></h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Change in System</th><th>Sign of &Delta;<i>S</i></th><th>Example &amp; Explanation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Melting / Vaporisation / Sublimation</strong></td><td><strong>+ (&Delta;<i>S</i> &gt; 0)</strong></td><td>H<sub>2</sub>O(s) &rarr; H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(g): particles gain translational freedom and energy disperses widely.</td></tr>
+              <tr><td><strong>Increase in moles of gas (&Delta;<i>n</i><sub>gas</sub> &gt; 0)</strong></td><td><strong>+ (&Delta;<i>S</i> &gt; 0)</strong></td><td>CaCO<sub>3</sub>(s) &rarr; CaO(s) + CO<sub>2</sub>(g): 0 mol gas &rarr; 1 mol gas (strongest predictor in reactions).</td></tr>
+              <tr><td><strong>Decrease in moles of gas (&Delta;<i>n</i><sub>gas</sub> &lt; 0)</strong></td><td><strong>&minus; (&Delta;<i>S</i> &lt; 0)</strong></td><td>N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g): 4 mol gas &rarr; 2 mol gas (fewer gas particles, fewer arrangements).</td></tr>
+              <tr><td><strong>Dissolving a solid in a liquid</strong></td><td><strong>Usually +</strong></td><td>NaCl(s) &rarr; Na<sup>+</sup>(aq) + Cl<sup>&minus;</sup>(aq): crystal lattice breaks into mobile hydrated ions.</td></tr>
+              <tr><td><strong>Raising temperature or mixing gases</strong></td><td><strong>+ (&Delta;<i>S</i> &gt; 0)</strong></td><td>Higher <i>T</i> distributes kinetic energy across more energy states; mixing spreads molecules over larger volume.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="calc-ds">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 5 &middot; Quantitative &Delta;<i>S</i><sup>&ominus;</sup></p>
+        <h2>Calculating Standard Entropy Changes (&Delta;<i>S</i><sup>&ominus;</sup>)</h2>
+
+        <div class="eq-block" style="text-align:center;font-size:18px">
+          &Delta;<i>S</i><sup>&ominus;</sup> = &Sigma;<i>S</i><sup>&ominus;</sup>(products) &minus; &Sigma;<i>S</i><sup>&ominus;</sup>(reactants)
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card top-amber">
+            <h3>Huge Examiner Trap: Elements Do NOT Have <i>S</i><sup>&ominus;</sup> = 0</h3>
+            <p>Students frequently confuse <i>S</i><sup>&ominus;</sup> with &Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup> and &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>:</p>
+            <ul>
+              <li>&Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup>[O<sub>2</sub>(g)] = 0 and &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>[O<sub>2</sub>(g)] = 0.</li>
+              <li><strong><i>S</i><sup>&ominus;</sup>[O<sub>2</sub>(g)] = +205.2 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup> (not zero)</strong> because every substance above 0 K has positive absolute entropy.</li>
+              <li>Always check physical state: <i>S</i><sup>&ominus;</sup>[H<sub>2</sub>O(l)] = 70.0 vs <i>S</i><sup>&ominus;</sup>[H<sub>2</sub>O(g)] = 188.8 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Worked Examples: Water-Gas &amp; NO<sub>2</sub> Formation</h3>
+            <p><strong>1. C(s) + H<sub>2</sub>O(g) &rarr; CO(g) + H<sub>2</sub>(g):</strong><br>
+            &Delta;<i>S</i><sup>&ominus;</sup> = [197.7 + 130.7] &minus; [5.7 + 188.8] = 328.4 &minus; 194.5 = <strong>+133.9 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> (1 mol gas &rarr; 2 mol gas &rarr; positive).</p>
+            <p style="margin-bottom:0"><strong>2. 2NO(g) + O<sub>2</sub>(g) &rarr; 2NO<sub>2</sub>(g):</strong><br>
+            &Delta;<i>S</i><sup>&ominus;</sup> = [2(240.1)] &minus; [2(210.8) + 205.2] = 480.2 &minus; 626.8 = <strong>&minus;146.6 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> (3 mol gas &rarr; 2 mol gas &rarr; negative).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="ds-lab">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 5 &middot; Interactive Bench</p>
+        <h2>Interactive Standard Entropy (&Delta;<i>S</i><sup>&ominus;</sup>) Explorer</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive &Delta;S<sup>&ominus;</sup> Workbench &middot; Section 13</span>
+              <h3>Connect &Delta;<i>n</i><sub>gas</sub> Predictions to Exact &Delta;<i>S</i><sup>&ominus;</sup> Values</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose entropy reaction">
+              <button class="btn hl-btn active" type="button" data-ds="caco3" aria-pressed="true">CaCO<sub>3</sub> Decomposition</button>
+              <button class="btn hl-btn" type="button" data-ds="haber" aria-pressed="false">Haber Process</button>
+              <button class="btn hl-btn" type="button" data-ds="n2o4" aria-pressed="false">N<sub>2</sub>O<sub>4</sub> &rarr; 2NO<sub>2</sub></button>
+              <button class="btn hl-btn" type="button" data-ds="h2ovap" aria-pressed="false">H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(g)</button>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Switch between all four changes</strong> and notice how the sign of &Delta;<i>n</i><sub>gas</sub> reliably predicts the sign of &Delta;<i>S</i><sup>&ominus;</sup>.</div>
+          <div class="eq-block" id="ds-eq" style="text-align:center;font-size:17.5px"></div>
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><span class="k">&Delta;<i>n</i><sub>gas</sub></span><span class="v" id="ds-ngas">+1 mol gas</span></div>
+            <div class="stat"><span class="k">&Sigma;<i>S</i><sup>&ominus;</sup>(products)</span><span class="v" id="ds-p">253.3 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">&Sigma;<i>S</i><sup>&ominus;</sup>(reactants)</span><span class="v" id="ds-r">92.9 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">&Delta;<i>S</i><sup>&ominus;</sup></span><span class="v" id="ds-res">+160.4 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span></div>
+          </div>
+          <div class="callout wide" id="ds-work" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 5 &middot; HL Exam Practice</p>
+        <h2>Worked HL Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-purple" style="margin-bottom:18px">
+          <h3>HL Paper 2 Worked Question 1 (3 marks)</h3>
+          <p>For the reaction <span class="mono">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g)</span>:</p>
+          <ol>
+            <li>Predict, with a reason, the sign of &Delta;<i>S</i><sup>&ominus;</sup>. [1]</li>
+            <li>Calculate &Delta;<i>S</i><sup>&ominus;</sup> given <i>S</i><sup>&ominus;</sup>: SO<sub>2</sub>(g) = 248.2, O<sub>2</sub>(g) = 205.2, SO<sub>3</sub>(g) = 256.8 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li><strong>Negative (&Delta;<i>S</i><sup>&ominus;</sup> &lt; 0)</strong> because 3 moles of gaseous reactants form 2 moles of gaseous products (&Delta;<i>n</i><sub>gas</sub> = &minus;1), decreasing dispersal of matter and energy. [1]</li>
+                <li>&Delta;<i>S</i><sup>&ominus;</sup> = [2(256.8)] &minus; [2(248.2) + 205.2] = 513.6 &minus; 701.6 [1] = <strong>&minus;188.0 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> [1].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>HL Paper 2 Worked Question 2 (3 marks)</h3>
+          <p>Explain why (a) <i>S</i><sup>&ominus;</sup>[H<sub>2</sub>O(g)] = 188.8 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup> is much larger than <i>S</i><sup>&ominus;</sup>[H<sub>2</sub>O(l)] = 70.0 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup> [2], and (b) the entropy of a perfect crystal at 0 K is predicted to be zero [1].</p>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p>(a) Gas molecules move rapidly and randomly throughout the full container volume with negligible intermolecular forces [1], creating far more ways to distribute particles and kinetic energy than in a liquid [1].</p>
+              <p>(b) At 0 K, all thermal motion ceases in a perfectly ordered crystal lattice, leaving only one possible arrangement of particles and energy (<i>S</i> = 0) [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-r14-h1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h1-entropy-and-delta-s.html");
+
+    const DS_DATA = {
+      caco3:  { eq: "CaCO<sub>3</sub>(s) &rarr; CaO(s) + CO<sub>2</sub>(g)", ngas: "+1 mol gas", p: "253.3 J K⁻¹ mol⁻¹", r: "92.9 J K⁻¹ mol⁻¹", res: "+160.4 J K⁻¹ mol⁻¹", work: "<strong>Working:</strong> (39.7 + 213.6) &minus; 92.9 = <strong>+160.4 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>. Forming CO<sub>2</sub>(g) from a solid greatly increases dispersal." },
+      haber:  { eq: "N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)", ngas: "−2 mol gas", p: "384.6 J K⁻¹ mol⁻¹", r: "584.6 J K⁻¹ mol⁻¹", res: "−200.0 J K⁻¹ mol⁻¹", work: "<strong>Working:</strong> 2(192.3) &minus; [191.6 + 3(131)] = 384.6 &minus; 584.6 = <strong>&minus;200.0 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>. Four moles of gas condense to two moles of gas." },
+      n2o4:   { eq: "N<sub>2</sub>O<sub>4</sub>(g) &#8652; 2NO<sub>2</sub>(g)", ngas: "+1 mol gas", p: "480.2 J K⁻¹ mol⁻¹", r: "304.4 J K⁻¹ mol⁻¹", res: "+175.8 J K⁻¹ mol⁻¹", work: "<strong>Working:</strong> 2(240.1) &minus; 304.4 = <strong>+175.8 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>. One gas molecule splits into two gas molecules." },
+      h2ovap: { eq: "H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(g)", ngas: "+1 mol gas", p: "188.8 J K⁻¹ mol⁻¹", r: "70.0 J K⁻¹ mol⁻¹", res: "+118.8 J K⁻¹ mol⁻¹", work: "<strong>Working:</strong> 188.8 &minus; 70.0 = <strong>+118.8 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>. Vaporising liquid water to steam produces a large entropy gain." }
+    };
+
+    const dsBtns = Array.prototype.slice.call(document.querySelectorAll("[data-ds]"));
+    function showDs(k) {
+      const d = DS_DATA[k];
+      dsBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.ds === k); b.setAttribute("aria-pressed", b.dataset.ds === k ? "true" : "false"); });
+      byId("ds-eq").innerHTML = d.eq;
+      byId("ds-ngas").textContent = d.ngas;
+      byId("ds-p").textContent = d.p;
+      byId("ds-r").textContent = d.r;
+      byId("ds-res").textContent = d.res;
+      byId("ds-work").innerHTML = d.work;
+    }
+    dsBtns.forEach(function (b) { b.addEventListener("click", function () { showDs(b.dataset.ds); }); });
+    showDs("caco3");
+
+    quickCheck(byId("qc-r14-h1"), [
+      {
+        q: "Which reaction has the LARGEST positive standard entropy change (&Delta;<i>S</i><sup>&ominus;</sup>)?",
+        o: [
+          "2NH<sub>4</sub>NO<sub>3</sub>(s) &rarr; 2N<sub>2</sub>(g) + O<sub>2</sub>(g) + 4H<sub>2</sub>O(g)",
+          "H<sub>2</sub>(g) + Cl<sub>2</sub>(g) &rarr; 2HCl(g)",
+          "N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rarr; 2NH<sub>3</sub>(g)",
+          "H<sub>2</sub>O(g) &rarr; H<sub>2</sub>O(l)"
+        ],
+        a: 0,
+        e: "Two moles of solid decompose into 7 moles of gas (&Delta;<i>n</i><sub>gas</sub> = +7), causing a massive increase in matter and energy dispersal."
+      },
+      {
+        q: "What are the standard SI units of molar entropy, <i>S</i><sup>&ominus;</sup>, in the IB Data Booklet?",
+        o: [
+          "kJ mol<sup>&minus;1</sup>",
+          "J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "J mol<sup>&minus;1</sup>",
+          "kJ K<sup>&minus;1</sup>"
+        ],
+        a: 1,
+        e: "Standard molar entropy S⦵ is always tabulated in J K⁻¹ mol⁻¹ (which is why you must divide by 1000 when combining with ΔH in kJ mol⁻¹)."
+      },
+      {
+        q: "Why is <i>S</i><sup>&ominus;</sup>[N<sub>2</sub>(g)] = +191.6 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup> rather than zero?",
+        o: [
+          "Because nitrogen gas is a compound rather than an element.",
+          "Because nitrogen gas is radioactive at room temperature.",
+          "Because entropy is zero only for a perfect crystal at 0 K.",
+          "Because nitrogen contains a strong triple covalent bond."
+        ],
+        a: 2,
+        e: "Unlike ΔH⦵f and ΔG⦵f, absolute entropy S⦵ is zero only for a perfect crystal at 0 K; at 298 K all elements have S⦵ > 0."
+      },
+      {
+        q: "Which physical change results in a DECREASE in entropy (&Delta;<i>S</i> &lt; 0)?",
+        o: [
+          "Sublimation of solid CO<sub>2</sub>(s) &rarr; CO<sub>2</sub>(g)",
+          "Melting of ice, H<sub>2</sub>O(s) &rarr; H<sub>2</sub>O(l)",
+          "Dissolving KCl(s) in water",
+          "Condensation of steam, H<sub>2</sub>O(g) &rarr; H<sub>2</sub>O(l)"
+        ],
+        a: 3,
+        e: "Condensing a gas into a liquid restricts molecular motion and reduces dispersal of matter and energy, so ΔS < 0."
+      },
+      {
+        q: "Calculate &Delta;<i>S</i><sup>&ominus;</sup> for CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l), given <i>S</i><sup>&ominus;</sup>: CH<sub>4</sub> = 186, O<sub>2</sub> = 205, CO<sub>2</sub> = 214, H<sub>2</sub>O(l) = 70 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.",
+        o: [
+          "&minus;242 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "+242 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "&minus;107 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "+107 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>"
+        ],
+        a: 0,
+        e: "Products = 214 + 2(70) = 354; Reactants = 186 + 2(205) = 596; ΔS⦵ = 354 − 596 = −242 J K⁻¹ mol⁻¹."
+      },
+      {
+        q: "Which order of standard molar entropies at 298 K is correct?",
+        o: [
+          "C(diamond) &gt; H<sub>2</sub>O(l) &gt; CO<sub>2</sub>(g)",
+          "CO<sub>2</sub>(g) &gt; H<sub>2</sub>O(l) &gt; C(diamond)",
+          "H<sub>2</sub>O(l) &gt; CO<sub>2</sub>(g) &gt; C(diamond)",
+          "C(diamond) = H<sub>2</sub>O(l) = CO<sub>2</sub>(g)"
+        ],
+        a: 1,
+        e: "Under standard conditions, S(gas) > S(liquid) > S(solid): CO₂(g) (214) > H₂O(l) (70) > C(diamond) (2.4 J K⁻¹ mol⁻¹)."
+      },
+      {
+        q: "For Ag<sup>+</sup>(aq) + Cl<sup>&minus;</sup>(aq) &rarr; AgCl(s), what is the predicted sign of &Delta;<i>S</i><sup>&ominus;</sup>?",
+        o: [
+          "Positive, because a new compound forms",
+          "Zero, because no gases are involved",
+          "Negative, because mobile aqueous ions lock into an ordered solid crystal lattice",
+          "Positive, because precipitation is exothermic"
+        ],
+        a: 2,
+        e: "Forming an ordered solid precipitate from mobile aqueous ions decreases dispersal, so ΔS⦵ < 0."
+      },
+      {
+        q: "Why does &Delta;<i>S</i><sup>&ominus;</sup> for H<sub>2</sub>(g) + I<sub>2</sub>(g) &#8652; 2HI(g) have a very small magnitude compared to N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)?",
+        o: [
+          "Because HI is a solid.",
+          "Because H<sub>2</sub> has zero entropy.",
+          "Because it is an endothermic reaction.",
+          "Because there are 2 moles of gas on both sides (&Delta;<i>n</i><sub>gas</sub> = 0)."
+        ],
+        a: 3,
+        e: "When &Delta;<i>n</i><sub>gas</sub> = 0 (2 mol gas &rarr; 2 mol gas), there is no net change in the number of gas molecules, so |&Delta;<i>S</i><sup>&ominus;</sup>| is very small."
+      }
+    ], { title: "H1 Quick Check (8 Questions)", hl: true });
+  </script>
+</body>
+</html>

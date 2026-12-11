@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H3 · Spontaneity, Sign Combinations &amp; Crossover Temperature · Grade 12 R1.4 AHL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hl-hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H3</span>
+          <span class="s"><i>T</i> = &Delta;<i>H</i>/&Delta;<i>S</i></span>
+          <span class="n">R1.4.3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">AHL Only</span> Reactivity 1.4.3 &middot; HL 3 of 4</p>
+          <h1>Spontaneity, Sign Combinations &amp; Crossover Temperature</h1>
+          <p class="lead">At constant pressure, a change is spontaneous if &Delta;<i>G</i> &lt; 0. Master all four combinations of &Delta;<i>H</i> and &Delta;<i>S</i>, plot &Delta;<i>G</i>(<i>T</i>) as a straight line with gradient &minus;&Delta;<i>S</i> and intercept &Delta;<i>H</i>, and calculate the exact crossover temperature where industrial reactions like metal extraction switch on.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#four-cases">1. The 4 &Delta;H / &Delta;S sign cases</a>
+            <a href="#plotter">2. Interactive &Delta;G vs T plotter</a>
+            <a href="#crossover">3. Crossover temperature &amp; Al2O3</a>
+            <a href="#kinetics">4. Spontaneity vs reaction rate</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="four-cases">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 5 &middot; Reactivity 1.4.3</p>
+        <h2>All Four Combinations of &Delta;<i>H</i> and &Delta;<i>S</i></h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Sign of &Delta;<i>H</i></th><th>Sign of &Delta;<i>S</i></th><th>Sign of &Delta;<i>G</i> = &Delta;<i>H</i> &minus; <i>T</i>&Delta;<i>S</i></th><th>Spontaneity</th><th>Condition &amp; Example</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Negative (&lt; 0)</strong><br>Exothermic</td>
+                <td><strong>Positive (&gt; 0)</strong><br>More dispersal</td>
+                <td><strong>Always negative (&lt; 0)</strong><br>(&minus;) + (&minus;) = (&minus;)</td>
+                <td><strong>Always spontaneous</strong> at all <i>T</i></td>
+                <td>Both enthalpy and entropy favour products (e.g. combustion of propane).</td>
+              </tr>
+              <tr>
+                <td><strong>Positive (&gt; 0)</strong><br>Endothermic</td>
+                <td><strong>Negative (&lt; 0)</strong><br>Less dispersal</td>
+                <td><strong>Always positive (&gt; 0)</strong><br>(+) + (+) = (+)</td>
+                <td><strong>Never spontaneous</strong> at any <i>T</i></td>
+                <td>Reverse reaction is always spontaneous instead (e.g. 3O<sub>2</sub> &rarr; 2O<sub>3</sub>).</td>
+              </tr>
+              <tr>
+                <td><strong>Negative (&lt; 0)</strong><br>Exothermic</td>
+                <td><strong>Negative (&lt; 0)</strong><br>Less dispersal</td>
+                <td>Negative at <strong>low <i>T</i></strong>;<br>Positive at high <i>T</i></td>
+                <td><strong>Spontaneous at low <i>T</i></strong></td>
+                <td>Requires |<i>T</i>&Delta;<i>S</i>| &lt; |&Delta;<i>H</i>| (e.g. Haber process, freezing water below 273 K).</td>
+              </tr>
+              <tr>
+                <td><strong>Positive (&gt; 0)</strong><br>Endothermic</td>
+                <td><strong>Positive (&gt; 0)</strong><br>More dispersal</td>
+                <td>Positive at low <i>T</i>;<br>Negative at <strong>high <i>T</i></strong></td>
+                <td><strong>Spontaneous at high <i>T</i></strong></td>
+                <td>Requires |<i>T</i>&Delta;<i>S</i>| &gt; |&Delta;<i>H</i>| (e.g. CaCO<sub>3</sub> decomposition, blast furnace iron extraction ~1500 &deg;C).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout purple" style="margin-top:18px">
+          <strong>Why &Delta;<i>H</i> &lt; 0, &Delta;<i>S</i> &lt; 0 Reactions Are Usually Spontaneous at Room Temperature:</strong> Because |&Delta;<i>S</i>| (in kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup>) is typically ~0.1&ndash;0.2 kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup> while |&Delta;<i>H</i>| is tens or hundreds of kJ mol<sup>&minus;1</sup>, at 298 K the <i>T</i>&Delta;<i>S</i> term is usually smaller than &Delta;<i>H</i>, so exothermic reactions stay spontaneous until heated to very high temperatures.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="plotter">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 5 &middot; Interactive &Delta;<i>G</i> vs <i>T</i> Graph</p>
+        <h2>Interactive &Delta;<i>G</i>(<i>T</i>) Linear Plotter &amp; Crossover Finder</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Thermodynamic Graph &middot; y = mx + c</span>
+              <h3>Plot &Delta;<i>G</i><sup>&ominus;</sup> = (&minus;&Delta;<i>S</i><sup>&ominus;</sup>)<i>T</i> + &Delta;<i>H</i><sup>&ominus;</sup> Across Temperature</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Load reaction preset">
+              <button class="btn hl-btn active" type="button" data-gt="al2o3" aria-pressed="true">Al<sub>2</sub>O<sub>3</sub> + 3C (+, +)</button>
+              <button class="btn hl-btn" type="button" data-gt="haber" aria-pressed="false">Haber Process (&minus;, &minus;)</button>
+              <button class="btn hl-btn" type="button" data-gt="always" aria-pressed="false">Combustion (&minus;, +)</button>
+              <button class="btn hl-btn" type="button" data-gt="never" aria-pressed="false">Ozone 3O<sub>2</sub> &rarr; 2O<sub>3</sub> (+, &minus;)</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Switch between the four cases</strong> and notice how &Delta;<i>G</i>(<i>T</i>) is a straight line with y-intercept = &Delta;<i>H</i><sup>&ominus;</sup> and slope = &minus;&Delta;<i>S</i><sup>&ominus;</sup>. The green shaded half (&Delta;<i>G</i> &lt; 0) is the spontaneous region.</div>
+
+          <div class="scroll-x">
+            <svg id="gt-svg" viewBox="0 0 660 270" style="width:100%;min-width:500px;display:block" role="img" aria-label="Graph of standard Gibbs energy versus absolute temperature showing spontaneous region below zero and crossover temperature"></svg>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><span class="k">&Delta;<i>H</i><sup>&ominus;</sup> (y-intercept)</span><span class="v" id="gt-dh">+1336 kJ mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">&Delta;<i>S</i><sup>&ominus;</sup> (&minus;slope)</span><span class="v" id="gt-ds">+581 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">Crossover <i>T</i> (&Delta;<i>G</i> = 0)</span><span class="v" id="gt-tc">2299 K</span></div>
+          </div>
+          <div class="callout wide" id="gt-note" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="crossover">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 5 &middot; Worked Crossover Calculation</p>
+        <h2>Finding the Crossover Temperature (<i>T</i> = &Delta;<i>H</i><sup>&ominus;</sup> / &Delta;<i>S</i><sup>&ominus;</sup>)</h2>
+
+        <div class="card top-purple">
+          <h3>Worked Example: Carbothermic Reduction of Aluminium Oxide</h3>
+          <p>At what temperature does <span class="mono">Al<sub>2</sub>O<sub>3</sub>(s) + 3C(s) &rarr; 2Al(s) + 3CO(g)</span> become spontaneous, given &Delta;<i>H</i><sup>&ominus;</sup> = +1336 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = +581 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>?</p>
+          <ol class="steps">
+            <li>Set &Delta;<i>G</i><sup>&ominus;</sup> = 0: <span class="mono">0 = &Delta;<i>H</i><sup>&ominus;</sup> &minus; <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> &rArr; <i>T</i> = &Delta;<i>H</i><sup>&ominus;</sup> / &Delta;<i>S</i><sup>&ominus;</sup></span>.</li>
+            <li>Convert &Delta;<i>S</i><sup>&ominus;</sup> to kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup>: 581 / 1000 = <strong>0.581 kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>.</li>
+            <li>Calculate <i>T</i> = 1336 / 0.581 = <strong>2299 K</strong> (~2026 &deg;C).</li>
+          </ol>
+          <p style="margin-bottom:0"><strong>Industrial insight:</strong> 2299 K is far too hot and expensive for a blast furnace (whereas iron extraction works at ~1500 &deg;C), which is why aluminium is extracted by <em>electrolysis</em> of molten Al<sub>2</sub>O<sub>3</sub> dissolved in cryolite (a mineral flux that lowers melting point) instead.</p>
+        </div>
+
+        <div class="card top-blue" style="margin-top:18px">
+          <h3>Worked Example 2: Exothermic (&minus;, &minus;) Crossover: Haber Process</h3>
+          <p>For <span class="mono">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>, &Delta;<i>H</i><sup>&ominus;</sup> = &minus;92.2 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = &minus;198.7 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. Find the maximum temperature at which the forward reaction is spontaneous at standard pressures.</p>
+          <div class="eq-block">
+            <i>T</i> = &Delta;<i>H</i><sup>&ominus;</sup> / &Delta;<i>S</i><sup>&ominus;</sup> = (&minus;92.2) / (&minus;0.1987) = <strong>464 K</strong> (191 &deg;C)
+          </div>
+          <p style="margin-bottom:0">Below 464 K, |<i>T</i>&Delta;<i>S</i><sup>&ominus;</sup>| &lt; |&Delta;<i>H</i><sup>&ominus;</sup>| so &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0 (spontaneous); above 464 K, &Delta;<i>G</i><sup>&ominus;</sup> &gt; 0.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="kinetics">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 5 &middot; Key Distinction</p>
+        <h2>Thermodynamic Spontaneity vs Kinetic Feasibility</h2>
+
+        <div class="myth-grid">
+          <div class="myth-card">
+            <span class="badge trap">Examiner Trap 1</span>
+            <h3>"Spontaneous means fast"</h3>
+            <p><strong>False.</strong> &Delta;<i>G</i> &lt; 0 only tells you that products are thermodynamically favoured; it gives <em>zero</em> information about reaction rate or activation energy (<i>E</i><sub>a</sub>). Converting diamond to graphite has &Delta;<i>G</i><sup>&ominus;</sup> = &minus;2.9 kJ mol<sup>&minus;1</sup> (spontaneous), yet is infinitely slow at 298 K due to a huge <i>E</i><sub>a</sub>.</p>
+          </div>
+          <div class="myth-card">
+            <span class="badge trap">Examiner Trap 2</span>
+            <h3>"Assuming &Delta;<i>H</i> and &Delta;<i>S</i> are constant with <i>T</i>"</h3>
+            <p>Calculating <i>T</i> = &Delta;<i>H</i><sup>&ominus;</sup> / &Delta;<i>S</i><sup>&ominus;</sup> uses 298 K values and assumes &Delta;<i>H</i> and &Delta;<i>S</i> do not change significantly with temperature (valid approximation provided no phase change occurs).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 5 &middot; HL Exam Practice</p>
+        <h2>Worked HL Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-purple" style="margin-bottom:18px">
+          <h3>HL Paper 2 Worked Question 1 (4 marks)</h3>
+          <p>For the thermal decomposition <span class="mono">CaCO<sub>3</sub>(s) &rarr; CaO(s) + CO<sub>2</sub>(g)</span>, &Delta;<i>H</i><sup>&ominus;</sup> = +178.5 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = +160.4 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.</p>
+          <ol>
+            <li>Explain why this reaction is non-spontaneous at 298 K but becomes spontaneous at high temperatures. [2]</li>
+            <li>Calculate the minimum temperature (in K and &deg;C) at which the decomposition becomes spontaneous. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li>Both &Delta;<i>H</i><sup>&ominus;</sup> &gt; 0 and &Delta;<i>S</i><sup>&ominus;</sup> &gt; 0 [1]. At 298 K, <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> (+47.8) &lt; &Delta;<i>H</i><sup>&ominus;</sup> (+178.5) so &Delta;<i>G</i><sup>&ominus;</sup> &gt; 0; at high <i>T</i>, <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> exceeds &Delta;<i>H</i><sup>&ominus;</sup>, making &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0 [1].</li>
+                <li><i>T</i> = 178.5 / 0.1604 = <strong>1113 K</strong> [1] (= 1113 &minus; 273 = <strong>840 &deg;C</strong>) [1].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>HL Paper 2 Worked Question 2 (3 marks)</h3>
+          <p>A plot of &Delta;<i>G</i><sup>&ominus;</sup> (y-axis, kJ mol<sup>&minus;1</sup>) against <i>T</i> (x-axis, K) for a chemical reaction is a straight line with a negative y-intercept (&minus;92 kJ mol<sup>&minus;1</sup>) and a positive gradient (+0.199 kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup>). Deduce &Delta;<i>H</i><sup>&ominus;</sup>, &Delta;<i>S</i><sup>&ominus;</sup> (in J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>), and the temperature range in which the reaction is spontaneous.</p>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p>Since &Delta;<i>G</i><sup>&ominus;</sup> = (&minus;&Delta;<i>S</i><sup>&ominus;</sup>)<i>T</i> + &Delta;<i>H</i><sup>&ominus;</sup>: y-intercept gives <strong>&Delta;<i>H</i><sup>&ominus;</sup> = &minus;92 kJ mol<sup>&minus;1</sup></strong> [1]; gradient = &minus;&Delta;<i>S</i><sup>&ominus;</sup> = +0.199 &rArr; <strong>&Delta;<i>S</i><sup>&ominus;</sup> = &minus;199 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> [1].</p>
+              <p>Spontaneous when &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0, i.e. <strong>below <i>T</i> = 92 / 0.199 = 462 K</strong> [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-r14-h3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h3-spontaneity-and-temperature.html");
+
+    const GT_DATA = {
+      al2o3:  { dh: 1336, ds: 581,  tMax: 3000, yMin: -600, yMax: 1600, tc: "2299 K", note: "<strong>Case (+, +):</strong> Endothermic with positive &Delta;<i>S</i>. Non-spontaneous at low <i>T</i>, crosses &Delta;<i>G</i> = 0 at <strong>2299 K</strong>, and becomes spontaneous at higher temperatures." },
+      haber:  { dh: -92,  ds: -198, tMax: 1000, yMin: -120, yMax: 140,  tc: "465 K",  note: "<strong>Case (&minus;, &minus;):</strong> Exothermic with negative &Delta;<i>S</i>. Spontaneous below <strong>465 K</strong>; above 465 K, the +<i>T</i>|&Delta;<i>S</i>| term overwhelms &Delta;<i>H</i>." },
+      always: { dh: -200, ds: 120,  tMax: 1000, yMin: -360, yMax: 120,  tc: "None (always < 0)", note: "<strong>Case (&minus;, +):</strong> Negative y-intercept and negative slope. The line stays inside the green spontaneous region at every temperature." },
+      never:  { dh: 285,  ds: -137, tMax: 1000, yMin: -100, yMax: 460,  tc: "None (always > 0)", note: "<strong>Case (+, &minus;):</strong> Positive y-intercept and positive slope. &Delta;<i>G</i><sup>&ominus;</sup> stays strictly positive at every temperature; only the reverse reaction is spontaneous." }
+    };
+
+    function renderGT(k) {
+      const d = GT_DATA[k];
+      const svg = byId("gt-svg");
+      function xM(t) { return 72 + (t / d.tMax) * 550; }
+      function yM(g) { return 230 - ((g - d.yMin) / (d.yMax - d.yMin)) * 200; }
+      const y0 = yM(0);
+      const gStart = d.dh;
+      const gEnd = d.dh - d.tMax * (d.ds / 1000);
+      let crossDot = "";
+      if ((d.dh > 0 && d.ds > 0) || (d.dh < 0 && d.ds < 0)) {
+        const tc = d.dh / (d.ds / 1000);
+        const cx = xM(tc);
+        const leftLbl = cx > 420;
+        crossDot = '<circle cx="' + cx + '" cy="' + y0 + '" r="6" fill="#a23b1e" stroke="#fff" stroke-width="2"/>' +
+                   '<text x="' + (leftLbl ? cx - 10 : cx + 10) + '" y="' + (y0 - 10) + '" text-anchor="' + (leftLbl ? 'end' : 'start') + '" font-size="11.5" font-weight="700" fill="#a23b1e">T = ' + Math.round(tc) + ' K</text>';
+      }
+      svg.innerHTML =
+        '<rect x="0" y="0" width="660" height="270" rx="12" fill="#f7f9fc"/>' +
+        /* Spontaneous green shaded region below y0 */
+        '<rect x="72" y="' + y0 + '" width="550" height="' + (230 - y0) + '" fill="#e6f4e8" opacity="0.65"/>' +
+        '<text x="84" y="220" text-anchor="start" font-size="11" font-weight="700" fill="#266939">Spontaneous (&Delta;G &lt; 0)</text>' +
+        '<text x="84" y="38" text-anchor="start" font-size="11" font-weight="700" fill="#a23b1e">Non-spontaneous (&Delta;G &gt; 0)</text>' +
+        /* Zero line */
+        '<line x1="72" y1="' + y0 + '" x2="622" y2="' + y0 + '" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4"/>' +
+        '<text x="64" y="' + (y0 + 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#475569">0</text>' +
+        /* Axes */
+        '<line x1="72" y1="230" x2="72" y2="22" stroke="#1b2430" stroke-width="2"/>' +
+        '<line x1="72" y1="230" x2="622" y2="230" stroke="#1b2430" stroke-width="2"/>' +
+        '<text x="20" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430" transform="rotate(-90 20 130)">&Delta;G / kJ mol⁻¹</text>' +
+        '<text x="348" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">Temperature, T / K (0 to ' + d.tMax + ' K)</text>' +
+        /* Line */
+        '<line x1="' + xM(0) + '" y1="' + yM(gStart) + '" x2="' + xM(d.tMax) + '" y2="' + yM(gEnd) + '" stroke="#643899" stroke-width="3.2"/>' +
+        crossDot;
+
+      byId("gt-dh").innerHTML = (d.dh > 0 ? "+" : "") + d.dh + " kJ mol<sup>&minus;1</sup>";
+      byId("gt-ds").innerHTML = (d.ds > 0 ? "+" : "") + d.ds + " J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>";
+      byId("gt-tc").textContent = d.tc;
+      byId("gt-note").innerHTML = d.note;
+    }
+
+    const gtBtns = Array.prototype.slice.call(document.querySelectorAll("[data-gt]"));
+    gtBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        gtBtns.forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderGT(b.dataset.gt);
+      });
+    });
+    renderGT("al2o3");
+
+    quickCheck(byId("qc-r14-h3"), [
+      {
+        q: "Under which combination of signs is a reaction spontaneous at ALL temperatures?",
+        o: [
+          "&Delta;<i>H</i> &lt; 0 and &Delta;<i>S</i> &gt; 0",
+          "&Delta;<i>H</i> &gt; 0 and &Delta;<i>S</i> &lt; 0",
+          "&Delta;<i>H</i> &lt; 0 and &Delta;<i>S</i> &lt; 0",
+          "&Delta;<i>H</i> &gt; 0 and &Delta;<i>S</i> &gt; 0"
+        ],
+        a: 0,
+        e: "When ΔH < 0 and ΔS > 0, both ΔH and −TΔS are negative, so ΔG is always negative regardless of temperature."
+      },
+      {
+        q: "A reaction has &Delta;<i>H</i><sup>&ominus;</sup> = +84.0 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = +140 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. Above what temperature does it become spontaneous?",
+        o: [
+          "0.60 K",
+          "600 K",
+          "167 K",
+          "840 K"
+        ],
+        a: 1,
+        e: "T = ΔH⦵ / ΔS⦵ = 84.0 / 0.140 = 600 K. Above 600 K, TΔS⦵ > ΔH⦵ so ΔG⦵ < 0."
+      },
+      {
+        q: "An exothermic reaction has a negative entropy change (&Delta;<i>H</i> &lt; 0, &Delta;<i>S</i> &lt; 0). When is it spontaneous?",
+        o: [
+          "Never at any temperature",
+          "Only at high temperatures where |<i>T</i>&Delta;<i>S</i>| &gt; |&Delta;<i>H</i>|",
+          "Only at low temperatures where |<i>T</i>&Delta;<i>S</i>| &lt; |&Delta;<i>H</i>|",
+          "Always at all temperatures"
+        ],
+        a: 2,
+        e: "Because −TΔS is positive when ΔS < 0, ΔG stays negative only at low temperatures where |TΔS| < |ΔH|."
+      },
+      {
+        q: "On a linear graph of &Delta;<i>G</i><sup>&ominus;</sup> (y-axis) against <i>T</i> (x-axis), what do the y-intercept and gradient represent?",
+        o: [
+          "y-intercept = &Delta;<i>S</i><sup>&ominus;</sup>; gradient = &Delta;<i>H</i><sup>&ominus;</sup>",
+          "y-intercept = &minus;&Delta;<i>S</i><sup>&ominus;</sup>; gradient = &Delta;<i>H</i><sup>&ominus;</sup>",
+          "y-intercept = &Delta;<i>H</i><sup>&ominus;</sup>; gradient = +&Delta;<i>S</i><sup>&ominus;</sup>",
+          "y-intercept = &Delta;<i>H</i><sup>&ominus;</sup>; gradient = &minus;&Delta;<i>S</i><sup>&ominus;</sup>"
+        ],
+        a: 3,
+        e: "Rewriting ΔG⦵ = (−ΔS⦵)T + ΔH⦵ in y = mx + c form gives y-intercept = ΔH⦵ and gradient m = −ΔS⦵."
+      },
+      {
+        q: "If a reaction has &Delta;<i>G</i><sup>&ominus;</sup> = &minus;250 kJ mol<sup>&minus;1</sup> at 298 K, what can we conclude about its reaction rate at 298 K?",
+        o: [
+          "Nothing; &Delta;<i>G</i><sup>&ominus;</sup> predicts thermodynamic spontaneity, not reaction rate (kinetics).",
+          "The reaction must be explosive and instantaneous.",
+          "The activation energy must be zero.",
+          "The reaction cannot be catalysed."
+        ],
+        a: 0,
+        e: "Thermodynamics (&Delta;<i>G</i>) and kinetics (<i>E</i><sub>a</sub>, rate) are independent; a strongly spontaneous reaction can still be kinetically slow."
+      },
+      {
+        q: "For freezing water, H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(s), &Delta;<i>H</i> = &minus;6.01 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i> = &minus;22.0 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. What is the freezing point predicted by <i>T</i> = &Delta;<i>H</i> / &Delta;<i>S</i>?",
+        o: [
+          "0 K",
+          "273 K",
+          "373 K",
+          "132 K"
+        ],
+        a: 1,
+        e: "T = (−6.01) / (−0.0220) = 273.2 K (0 °C), exactly where solid and liquid water coexist at equilibrium (ΔG = 0)."
+      },
+      {
+        q: "Why does the extraction of iron from iron(III) oxide in a blast furnace require temperatures around 1500 &deg;C?",
+        o: [
+          "Because the reaction has &Delta;<i>H</i> &lt; 0 and &Delta;<i>S</i> &lt; 0.",
+          "Because iron melts at 25 &deg;C.",
+          "Because the reduction is endothermic with positive &Delta;<i>S</i>, so high temperature is needed to make <i>T</i>&Delta;<i>S</i> &gt; &Delta;<i>H</i> (&Delta;<i>G</i> &lt; 0).",
+          "Because carbon dioxide is a solid at room temperature."
+        ],
+        a: 2,
+        e: "Endothermic metal-oxide reductions with gas formation (+, +) are non-spontaneous at room temperature and become feasible only at high T."
+      },
+      {
+        q: "For a reaction with &Delta;<i>H</i> &gt; 0 and &Delta;<i>S</i> &lt; 0, what can be said about the REVERSE reaction?",
+        o: [
+          "The reverse reaction is also never spontaneous.",
+          "The reverse reaction is spontaneous only at high temperatures.",
+          "The reverse reaction is at equilibrium at all temperatures.",
+          "The reverse reaction has &Delta;<i>H</i> &lt; 0 and &Delta;<i>S</i> &gt; 0, so it is spontaneous at ALL temperatures."
+        ],
+        a: 3,
+        e: "Reversing a (+, −) reaction flips both signs to (−, +), which gives ΔG < 0 at all temperatures."
+      }
+    ], { title: "H3 Quick Check (8 Questions)", hl: true });
+  </script>
+</body>
+</html>

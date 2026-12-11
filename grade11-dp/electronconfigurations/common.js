@@ -135,7 +135,6 @@ function mountGuidedSteps(activeFile) {
 
   const viewAllBtn = el("button", "view-all-btn", "Show entire page");
   viewAllBtn.type = "button";
-  viewAllBtn.setAttribute("aria-pressed", "false");
 
   let curStep = 0;
   let showAll = false;
@@ -149,19 +148,41 @@ function mountGuidedSteps(activeFile) {
   });
 
   const tabBtns = stepTitles.map(function (title, idx) {
+    const tabId = "step-tab-" + idx;
+    const sec = sections[idx];
+    if (!sec.id) sec.id = "step-panel-" + idx;
+    sec.setAttribute("role", "tabpanel");
+    sec.setAttribute("aria-labelledby", tabId);
     const b = el("button", "step-tab" + (isHL ? " hl-mode" : ""), '<span class="st-num">' + (idx + 1) + '</span><span>' + title + '</span>');
     b.type = "button";
+    b.id = tabId;
     b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", sec.id);
     b.setAttribute("aria-selected", idx === 0 ? "true" : "false");
     b.addEventListener("click", function () {
       showAll = false;
-      viewAllBtn.setAttribute("aria-pressed", "false");
       viewAllBtn.textContent = "Show entire page";
       document.body.classList.remove("all-steps-mode");
       activateStep(idx, true);
     });
     tabRow.appendChild(b);
     return b;
+  });
+
+  tabRow.addEventListener("keydown", function (ev) {
+    let nextIdx = -1;
+    if (ev.key === "ArrowRight") nextIdx = (curStep + 1) % tabBtns.length;
+    else if (ev.key === "ArrowLeft") nextIdx = (curStep - 1 + tabBtns.length) % tabBtns.length;
+    else if (ev.key === "Home") nextIdx = 0;
+    else if (ev.key === "End") nextIdx = tabBtns.length - 1;
+    if (nextIdx >= 0) {
+      ev.preventDefault();
+      showAll = false;
+      viewAllBtn.textContent = "Show entire page";
+      document.body.classList.remove("all-steps-mode");
+      activateStep(nextIdx, true);
+      tabBtns[nextIdx].focus();
+    }
   });
 
   const pagers = sections.map(function (sec, idx) {
@@ -213,6 +234,7 @@ function mountGuidedSteps(activeFile) {
       b.classList.toggle("active", isAct);
       b.classList.toggle("visited", Boolean(visited[bi]));
       b.setAttribute("aria-selected", isAct ? "true" : "false");
+      b.tabIndex = (showAll || isAct) ? 0 : -1;
     });
     if (tabBtns[idx] && tabRow.scrollWidth > tabRow.clientWidth) {
       tabRow.scrollLeft = Math.max(0, tabBtns[idx].offsetLeft - (tabRow.clientWidth - tabBtns[idx].offsetWidth) / 2);
@@ -220,13 +242,14 @@ function mountGuidedSteps(activeFile) {
     if (scrollUp && !showAll) {
       const headH = siteHead ? siteHead.offsetHeight + 8 : 68;
       const topY = barWrap.getBoundingClientRect().top + window.scrollY - headH;
-      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, topY), behavior: reduceMotion ? "auto" : "smooth" });
     }
+    document.dispatchEvent(new CustomEvent("stepchange", { detail: { idx: idx, showAll: showAll } }));
   }
 
   viewAllBtn.addEventListener("click", function () {
     showAll = !showAll;
-    viewAllBtn.setAttribute("aria-pressed", showAll ? "true" : "false");
     viewAllBtn.textContent = showAll ? "Back to step-by-step mode" : "Show entire page";
     document.body.classList.toggle("all-steps-mode", showAll);
     activateStep(curStep, false);
@@ -247,7 +270,6 @@ function mountGuidedSteps(activeFile) {
     });
     if (foundIdx >= 0) {
       showAll = false;
-      viewAllBtn.setAttribute("aria-pressed", "false");
       viewAllBtn.textContent = "Show entire page";
       document.body.classList.remove("all-steps-mode");
       activateStep(foundIdx, false);
@@ -327,6 +349,7 @@ function quickCheck(container, questions, opts) {
   const head = el("div", "qc-head");
   head.appendChild(el("h3", null, opts.title || "Quick check"));
   const scoreTop = el("span", "qc-score", "Score: 0 / " + questions.length);
+  scoreTop.setAttribute("aria-live", "polite");
   head.appendChild(scoreTop);
   root.appendChild(head);
 
@@ -361,6 +384,8 @@ function quickCheck(container, questions, opts) {
         fb.hidden = false;
         fb.className = "qc-fb " + (isRight ? "right" : "wrong");
         fb.innerHTML = (isRight ? "<strong>Correct.</strong> " : "<strong>Check the step:</strong> ") + q.e;
+        fb.tabIndex = -1;
+        fb.focus();
         if (isRight) correct += 1;
         const txt = "Score: " + correct + " / " + questions.length;
         scoreTop.textContent = txt;
@@ -379,6 +404,8 @@ function quickCheck(container, questions, opts) {
   reset.type = "button";
   reset.addEventListener("click", function () {
     quickCheck(container, questions, opts);
+    const firstOpt = container.querySelector(".qc-opt");
+    if (firstOpt) firstOpt.focus();
   });
   foot.appendChild(reset);
   foot.appendChild(scoreBot);

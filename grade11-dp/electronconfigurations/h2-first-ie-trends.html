@@ -185,6 +185,39 @@
             <p><strong>Correction:</strong> Both N and O have the exact same inner shell (1s<sup>2</sup>). Oxygen's dip is caused by <strong>spin-pair repulsion</strong> between the two electrons forced to share one 2p orbital (<span class="mono">2p<sub>x</sub><sup>2</sup></span>).</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">Worked IB Paper 2 Questions (AHL)</h3>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-purple">
+            <h4>Paper 2 Question 1 &middot; Period 3 Rise &amp; Ar &rarr; K Drop [4 marks]</h4>
+            <p>(a) Explain why first ionisation energy generally increases from sodium (Na) to argon (Ar). [2]</p>
+            <p>(b) Explain why potassium (K, 419 kJ mol<sup>&minus;1</sup>) has a much lower first ionisation energy than argon (Ar, 1520 kJ mol<sup>&minus;1</sup>). [2]</p>
+            <details class="reveal hl">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc hl-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [2]:</strong> Nuclear charge (proton number) increases across Period 3 while electrons are added to the same main shell (<i>n</i> = 3), so inner-shell shielding stays approximately constant [1]. Atomic radius decreases and electrostatic attraction on the outer electron increases [1].</li>
+                  <li><strong>(b) [2]:</strong> Potassium's outermost electron enters a new, higher main energy level (4s vs 3p), increasing distance from the nucleus [1], and experiences increased shielding from an extra full inner shell (3s<sup>2</sup> 3p<sup>6</sup>), outweighing the +1 increase in nuclear charge [1].</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-blue">
+            <h4>Paper 2 Question 2 &middot; Both Period 3 Discontinuities [4 marks]</h4>
+            <p>(a) Explain why the first ionisation energy of aluminium (578 kJ mol<sup>&minus;1</sup>) is lower than that of magnesium (738 kJ mol<sup>&minus;1</sup>). [2]</p>
+            <p>(b) Explain why the first ionisation energy of sulfur (1000 kJ mol<sup>&minus;1</sup>) is slightly lower than that of phosphorus (1012 kJ mol<sup>&minus;1</sup>). [2]</p>
+            <details class="reveal hl">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [2]:</strong> Mg is <span class="mono">[Ne] 3s<sup>2</sup></span> whereas Al is <span class="mono">[Ne] 3s<sup>2</sup> 3p<sup>1</sup></span>; the electron removed from Al comes from a higher-energy <strong>3p sublevel</strong> rather than 3s [1], which is slightly further from the nucleus and shielded by the 3s<sup>2</sup> electrons [1].</li>
+                  <li><strong>(b) [2]:</strong> P is <span class="mono">[Ne] 3s<sup>2</sup> 3p<sup>3</sup></span> (three unpaired 3p electrons) whereas S is <span class="mono">[Ne] 3s<sup>2</sup> 3p<sup>4</sup></span> (one doubly occupied 3p orbital) [1]. <strong>Spin-pair repulsion</strong> between the two electrons sharing that 3p orbital makes one electron slightly easier to remove [1].</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -201,12 +234,12 @@
               <h3>Click Any Element or Feature on the IE<sub>1</sub> Plot</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Highlight key periodicity features">
-              <button class="btn active hl-btn" type="button" data-ie-feat="beb">Be &rarr; B Dip</button>
-              <button class="btn hl-btn" type="button" data-ie-feat="no">N &rarr; O Dip</button>
-              <button class="btn hl-btn" type="button" data-ie-feat="nena">Ne &rarr; Na Shell Drop</button>
-              <button class="btn hl-btn" type="button" data-ie-feat="mgal">Mg &rarr; Al Dip</button>
-              <button class="btn hl-btn" type="button" data-ie-feat="ps">P &rarr; S Dip</button>
-              <button class="btn hl-btn" type="button" data-ie-feat="g1">Group 1 Down-Group</button>
+              <button class="btn active hl-btn" type="button" data-ie-feat="beb" aria-pressed="true">Be &rarr; B Dip</button>
+              <button class="btn hl-btn" type="button" data-ie-feat="no" aria-pressed="false">N &rarr; O Dip</button>
+              <button class="btn hl-btn" type="button" data-ie-feat="nena" aria-pressed="false">Ne &rarr; Na Shell Drop</button>
+              <button class="btn hl-btn" type="button" data-ie-feat="mgal" aria-pressed="false">Mg &rarr; Al Dip</button>
+              <button class="btn hl-btn" type="button" data-ie-feat="ps" aria-pressed="false">P &rarr; S Dip</button>
+              <button class="btn hl-btn" type="button" data-ie-feat="g1" aria-pressed="false">Group 1 Down-Group</button>
             </div>
           </div>
 
@@ -254,7 +287,7 @@
     byId("dip2-boxes").innerHTML =
       '<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">' +
         '<div><span style="font-size:12.5px;font-weight:700;color:var(--muted)">N (2p<sup>3</sup>)</span>' + renderOrbitalBoxes([{ label:"2p", boxes:3, e:3 }]) + '</div>' +
-        '<div><span style="font-size:12.5px;font-weight:700;color:#c0392b">O (2p<sup>4</sup> &middot; paired!)</span>' + renderOrbitalBoxes([{ label:"2p", boxes:3, e:4, alert:true }]) + '</div>' +
+        '<div><span style="font-size:12.5px;font-weight:700;color:#c0392b">O (2p<sup>4</sup> &middot; paired)</span>' + renderOrbitalBoxes([{ label:"2p", boxes:3, e:4, alert:true }]) + '</div>' +
       '</div>';
 
     /* Interactive Z = 1..20 IE1 Plot (2025 IB Data Booklet §9) */
@@ -344,14 +377,14 @@
         const lx = isG1 ? (cx + 12) : cx;
         const ly = isG1 ? (cy + 14) : (cy - 10);
         const anchor = isG1 ? "start" : "middle";
-        s += '<circle class="ie-pt" data-z="' + d.z + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.6" tabindex="0" role="button" aria-label="' + d.s + ', atomic number ' + d.z + ', first ionisation energy ' + d.ie + ' kJ per mole" style="cursor:pointer"/>';
+        s += '<circle class="ie-pt" data-z="' + d.z + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.6" tabindex="0" role="button" aria-pressed="' + (hi ? "true" : "false") + '" aria-label="' + d.s + ', atomic number ' + d.z + ', first ionisation energy ' + d.ie + ' kJ per mole" style="cursor:pointer"/>';
         s += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="' + (hi ? "12" : "10.5") + '" font-weight="700" fill="' + (hi ? "#c0392b" : "#1b2430") + '" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">' + d.s + '</text>';
         s += '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="middle" font-size="10" fill="#64748b">' + d.z + '</text>';
       });
 
       plotSvg.innerHTML = s;
       function pickElement(z, restoreFocus) {
-        featBtns.forEach(function (b) { b.classList.remove("active"); });
+        featBtns.forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
         activeZs = [z];
         const d = IE_DATA[z - 1];
         const per = z <= 2 ? 1 : (z <= 10 ? 2 : (z <= 18 ? 3 : 4));
@@ -389,7 +422,11 @@
     }
 
     function selectFeat(key) {
-      featBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.ieFeat === key); });
+      featBtns.forEach(function (b) {
+        const act = b.dataset.ieFeat === key;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
       const f = FEATS[key];
       activeZs = f.zs;
       const elems = f.zs.map(function (z) { return IE_DATA[z - 1]; });
@@ -411,10 +448,10 @@
       {
         q: "Why does first ionisation energy generally <strong>increase</strong> across Period 2 from lithium to neon?",
         o: [
-          "Atomic radius increases and shielding increases",
-          "Electrons enter new main energy levels further from the nucleus",
-          "Nuclear charge increases while electrons are added to the same shell, so shielding stays roughly constant and atomic radius decreases",
-          "Spin-pair repulsion decreases steadily from Li to Ne"
+          "Atomic radius increases steadily while inner-shell shielding increases",
+          "Valence electrons enter higher main energy levels further from the nucleus",
+          "Nuclear charge rises in the same shell, shrinking radius at similar shielding",
+          "Spin-pair repulsion decreases steadily across every element from Li to Ne"
         ],
         a: 2,
         e: "Across a period, protons increase while outer electrons occupy the same main shell (similar shielding), pulling the valence shell closer and raising IE<sub>1</sub>."
@@ -422,10 +459,10 @@
       {
         q: "Why is the first ionisation energy of <strong>boron (801 kJ mol<sup>&minus;1</sup>)</strong> lower than that of <strong>beryllium (900 kJ mol<sup>&minus;1</sup>)</strong>?",
         o: [
-          "Boron's outer electron is removed from a higher-energy 2p subshell that is further from the nucleus and slightly shielded by 2s electrons",
-          "Boron has a smaller nuclear charge than beryllium",
-          "Boron experiences spin-pair repulsion in its 2p orbital",
-          "Boron has an extra inner main shell compared with beryllium"
+          "Boron's outer electron is in a higher-energy 2p subshell shielded by 2s",
+          "Boron has a smaller positive nuclear charge than beryllium",
+          "Boron experiences spin-pair repulsion inside a doubly occupied 2p orbital",
+          "Boron has an extra full inner main shell compared with beryllium"
         ],
         a: 0,
         e: "B ([He] 2s<sup>2</sup> 2p<sup>1</sup>) loses a 2p electron, which is higher in energy and more shielded than a 2s electron in Be ([He] 2s<sup>2</sup>)."
@@ -433,10 +470,10 @@
       {
         q: "Why is the first ionisation energy of <strong>oxygen (1314 kJ mol<sup>&minus;1</sup>)</strong> lower than that of <strong>nitrogen (1402 kJ mol<sup>&minus;1</sup>)</strong>?",
         o: [
-          "Oxygen's outer electron enters the 3s subshell",
-          "Oxygen has a doubly occupied 2p orbital, causing spin-pair repulsion that makes one paired electron easier to remove",
-          "Oxygen has fewer protons than nitrogen",
-          "Nitrogen has greater inner-shell shielding than oxygen"
+          "Oxygen's outermost electron enters the higher-energy 3s subshell",
+          "Spin-pair repulsion in oxygen's paired 2p orbital lowers its IE<sub>1</sub>",
+          "Oxygen has a smaller nuclear charge and larger radius than nitrogen",
+          "Nitrogen experiences greater inner-shell shielding than oxygen"
         ],
         a: 1,
         e: "N is 2p<sub>x</sub><sup>1</sup> 2p<sub>y</sub><sup>1</sup> 2p<sub>z</sub><sup>1</sup> (all unpaired), whereas O is 2p<sub>x</sub><sup>2</sup> 2p<sub>y</sub><sup>1</sup> 2p<sub>z</sub><sup>1</sup>. Spin-pair repulsion in the paired 2p orbital lowers O's IE<sub>1</sub>."
@@ -455,10 +492,10 @@
       {
         q: "Why does first ionisation energy <strong>decrease</strong> down Group 1 (Li &gt; Na &gt; K)?",
         o: [
-          "Nuclear charge decreases down the group",
-          "Outer electrons move from s orbitals into p orbitals",
-          "Increased distance (more main shells) and increased inner-shell shielding outweigh the higher nuclear charge",
-          "Spin-pair repulsion increases in the outer s orbital"
+          "Nuclear charge decreases steadily as atomic number rises down the group",
+          "Valence electrons move from spherical s orbitals into higher p orbitals",
+          "Extra shells increase distance and shielding, outweighing nuclear charge",
+          "Spin-pair repulsion increases steadily inside the outer valence s orbital"
         ],
         a: 2,
         e: "Down a group, each element adds a new main energy level, increasing both distance and shielding enough to outweigh the extra protons."

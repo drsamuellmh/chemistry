@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>T3.4 · Graphing, Gradients, Intercepts, Areas &amp; Error Bars · IB DP Chemistry Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile t3">
+          <span class="z">T3.4</span>
+          <span class="s">&Delta;y/&Delta;x</span>
+          <span class="n">Tool 3</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge t3">Tool 3: Mathematics</span> Lesson 4 of 4 &middot; SL &amp; HL</p>
+          <h1>Graphing, Gradients, Intercepts, Areas &amp; Uncertainty Bars</h1>
+          <p class="lead">Graphs turn raw tables into chemical insight: reaction rates from tangents, true &Delta;<i>T</i> from extrapolated cooling curves, spontaneity temperatures from &Delta;<i>G</i><sup>&ominus;</sup> intercepts, and activation fractions from areas under Maxwell&ndash;Boltzmann curves. Practise every IB graphing skill and explore an interactive kinetics tangent bench.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#sketch-types">1. Sketch graphs &amp; graph types</a>
+            <a href="#plotting-rules">2. IB plotting standards &amp; best-fit lines</a>
+            <a href="#interp-extrap">3. Interpolation &amp; calorimetry extrapolation</a>
+            <a href="#features-tangent">4. Gradients, tangents, intercepts &amp; areas</a>
+            <a href="#check">5. Error bars, Paper 1B/2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="sketch-types">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 5 &middot; Sketch Graphs &amp; Graph Types</p>
+        <h2>Sketch Graphs vs Scaled Plots</h2>
+        <p style="max-width:var(--read)">A <strong>sketch graph</strong> shows a qualitative relationship between two variables. It has <strong>labelled axes</strong> and the correct curve shape, but <strong>no numerical scales or plotted data points</strong>. Compare the three classic Boyle&apos;s Law sketches below:</p>
+
+        <div class="card" style="margin-top:14px">
+          <div class="scroll-x">
+            <svg viewBox="0 0 780 215" style="width:100%;min-width:560px;height:auto;display:block" role="img" aria-label="Three Boyle's Law sketch graphs: P vs 1/V directly proportional straight line through origin, P vs V inversely proportional curve, and PV vs P constant horizontal line">
+              <rect x="0" y="0" width="780" height="215" rx="10" fill="#f7f9fc"/>
+              <!-- Panel 1: Directly proportional -->
+              <line x1="50" y1="165" x2="225" y2="165" stroke="#1b2430" stroke-width="2"/>
+              <line x1="50" y1="165" x2="50" y2="32" stroke="#1b2430" stroke-width="2"/>
+              <line x1="50" y1="165" x2="210" y2="45" stroke="#2e6b3f" stroke-width="2.8"/>
+              <text x="44" y="176" text-anchor="end" font-size="11" fill="#4f5b6b">0</text>
+              <text x="138" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6b3f">Directly proportional</text>
+              <text x="36" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">P</text>
+              <text x="138" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">1 / V</text>
+              <text x="138" y="203" text-anchor="middle" font-size="11" fill="#4f5b6b">Straight line through (0,0)</text>
+
+              <!-- Panel 2: Inversely proportional -->
+              <line x1="305" y1="165" x2="480" y2="165" stroke="#1b2430" stroke-width="2"/>
+              <line x1="305" y1="165" x2="305" y2="32" stroke="#1b2430" stroke-width="2"/>
+              <path d="M322,42 Q342,135 468,153" fill="none" stroke="#1f5a96" stroke-width="2.8"/>
+              <text x="299" y="176" text-anchor="end" font-size="11" fill="#4f5b6b">0</text>
+              <text x="392" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5a96">Inversely proportional</text>
+              <text x="291" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">P</text>
+              <text x="392" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">V</text>
+              <text x="392" y="203" text-anchor="middle" font-size="11" fill="#4f5b6b">Shallow curve, never hits axes</text>
+
+              <!-- Panel 3: Constant -->
+              <line x1="560" y1="165" x2="735" y2="165" stroke="#1b2430" stroke-width="2"/>
+              <line x1="560" y1="165" x2="560" y2="32" stroke="#1b2430" stroke-width="2"/>
+              <line x1="560" y1="98" x2="725" y2="98" stroke="#643899" stroke-width="2.8"/>
+              <text x="554" y="176" text-anchor="end" font-size="11" fill="#4f5b6b">0</text>
+              <text x="648" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#643899">Constant (independent)</text>
+              <text x="542" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">PV</text>
+              <text x="648" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">P</text>
+              <text x="648" y="203" text-anchor="middle" font-size="11" fill="#4f5b6b">Horizontal line (zero slope)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="card top-purple">
+            <h3>Worked Example &middot; Sketching from <i>PV</i> = <i>nRT</i></h3>
+            <p><strong>Question:</strong> Which sketch shape shows the relationship between moles of gas (<i>n</i>) and temperature (<i>T</i>) at constant pressure (<i>P</i>) and volume (<i>V</i>)?</p>
+            <p style="margin-top:8px"><strong>Solution:</strong> Rearranging <code><i>PV</i> = <i>nRT</i></code> gives <code><i>nT</i> = <i>PV</i> / <i>R</i> = constant</code>, so <code><i>n</i> = constant / <i>T</i></code>. Thus <i>n</i> is <strong>inversely proportional</strong> to <i>T</i> (a downward curve matching Panel 2 above).</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Four Graph Types Required in IB Chemistry</h3>
+            <ul>
+              <li><strong>Bar charts:</strong> comparing discrete categories (e.g. melting points of Period 3 elements).</li>
+              <li><strong>Histograms:</strong> showing frequency distributions across continuous bins.</li>
+              <li><strong>Scatter graphs:</strong> plotting paired measurements to inspect correlation and draw a trend line.</li>
+              <li><strong>Line / curve graphs:</strong> tracking continuous change (e.g. concentration vs time, pH titration curves).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="plotting-rules">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 5 &middot; IB Plotting Standards</p>
+        <h2>How to Plot a Full-Mark IB Chemistry Graph</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Mandatory 6-Point IB Plotting Checklist</h3>
+            <ol>
+              <li><strong>Clear descriptive title</strong> stating both variables and the chemical system.</li>
+              <li><strong>Axes oriented properly:</strong> independent variable (what you control/manipulate) on the <strong>x-axis</strong>; dependent variable (what you measure) on the <strong>y-axis</strong>.</li>
+              <li><strong>Axes labelled as <code>Quantity / unit</code></strong> (e.g. <code>Concentration / mol dm<sup>&minus;3</sup></code>, <code>Time / s</code>).</li>
+              <li><strong>Appropriate linear scales with NO jumps:</strong> plotted points must occupy <strong>at least half (&ge; 50%)</strong> of the available grid in both directions. <em>Rule of thumb:</em> if you could double your scale and all points still fit, your scale is too small.</li>
+              <li><strong>Plotted points marked cleanly</strong> with small, sharp crosses (<code>&times;</code>) in pencil so adjustments are clean.</li>
+              <li><strong>Best-fit line or smooth curve</strong> (never connect dots with jagged straight segments).</li>
+            </ol>
+          </div>
+
+          <div class="card top-purple">
+            <h3>Best-Fit Lines &amp; Curves (Not Always Straight)</h3>
+            <ul>
+              <li>"Line of best fit" includes both <strong>straight lines</strong> and <strong>smooth curves</strong> depending on the physical trend.</li>
+              <li>A best-fit line does <em>not</em> have to touch every data point; instead, scattered points should be <strong>evenly balanced on both sides</strong> of the line/curve, excluding clearly identified outliers.</li>
+              <li><strong>Origin (0, 0) Examiner Tip:</strong> Always ask physically whether (0, 0) must be a genuine point (for example, 0 concentration gives 0 absorbance; 0 s gives 0 cm<sup>3</sup> gas produced). If yes, (0, 0) is your most accurate anchor point.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="interp-extrap">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 5 &middot; Interpolation &amp; Extrapolation</p>
+        <h2>Interpolation vs Extrapolation &amp; Calorimetry Cooling Curves</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Interpolation vs Extrapolation</h3>
+            <ul>
+              <li><strong>Interpolation:</strong> reading an unknown value from the best-fit line <strong>between</strong> your plotted data points (generally reliable because the trend is directly supported by data on both sides).</li>
+              <li><strong>Extrapolation:</strong> extending a best-fit line <strong>beyond</strong> the plotted data range (for example, back to the moment of mixing in calorimetry, or to an axis intercept). Less certain than interpolation because the trend may change outside the measured range.</li>
+            </ul>
+            <h4 style="margin-top:12px">4-Step Calorimetry Extrapolation Method</h4>
+            <ol style="margin-top:6px">
+              <li>Record the initial baseline temperature every minute for 3&ndash;4 min before mixing (hollow blue points).</li>
+              <li>Mix the reactants at <i>t</i> = 4 min and continue recording as the mixture cools steadily (filled red points).</li>
+              <li>Draw a straight best-fit line through the linear cooling section and extrapolate it backwards (dashed) to <i>t</i> = 4 min.</li>
+              <li>Read the vertical gap between the baseline and extrapolated <i>T</i><sub>max</sub> at <i>t</i> = 4 min to obtain the heat-loss-corrected &Delta;<i>T</i>.</li>
+            </ol>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Calorimetry Temperature-Correction Extrapolation</h3>
+            <svg viewBox="0 0 400 225" style="width:100%;height:auto;display:block" role="img" aria-label="Calorimetry temperature versus time graph showing baseline before mixing at 4 min and linear cooling curve extrapolated back to 4 min to find true maximum temperature rise">
+              <rect x="0" y="0" width="400" height="225" rx="10" fill="#f7f9fc"/>
+              <!-- Axes -->
+              <line x1="52" y1="186" x2="375" y2="186" stroke="#1b2430" stroke-width="2"/>
+              <line x1="52" y1="186" x2="52" y2="24" stroke="#1b2430" stroke-width="2"/>
+              <!-- Vertical mixing line at t = 4 min (x=150) -->
+              <line x1="150" y1="186" x2="150" y2="36" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <text x="150" y="201" text-anchor="middle" font-size="11" font-weight="700" fill="#4f5b6b">t = 4 min (mixing)</text>
+              <!-- Initial baseline before mixing (y=158, hollow circles for B&W distinction) -->
+              <line x1="65" y1="158" x2="150" y2="158" stroke="#1f5a96" stroke-width="2.4"/>
+              <circle cx="70" cy="158" r="3.8" fill="#ffffff" stroke="#1f5a96" stroke-width="2"/><circle cx="96" cy="158" r="3.8" fill="#ffffff" stroke="#1f5a96" stroke-width="2"/><circle cx="122" cy="158" r="3.8" fill="#ffffff" stroke="#1f5a96" stroke-width="2"/>
+              <!-- Cooling curve points (x=210..350) & solid best-fit -->
+              <line x1="210" y1="68" x2="352" y2="108" stroke="#c02626" stroke-width="2.4"/>
+              <circle cx="210" cy="69" r="3.5" fill="#c02626"/><circle cx="245" cy="77" r="3.5" fill="#c02626"/><circle cx="280" cy="89" r="3.5" fill="#c02626"/><circle cx="315" cy="97" r="3.5" fill="#c02626"/><circle cx="350" cy="108" r="3.5" fill="#c02626"/>
+              <!-- Extrapolated dashed line back to t = 4 min (y=51) -->
+              <line x1="150" y1="51" x2="210" y2="68" stroke="#c02626" stroke-width="2.4" stroke-dasharray="5 4"/>
+              <circle cx="150" cy="51" r="4.5" fill="#2e6b3f"/>
+              <!-- Delta T arrow -->
+              <line x1="150" y1="154" x2="150" y2="57" stroke="#2e6b3f" stroke-width="2.6"/>
+              <polygon points="150,53 145,62 155,62" fill="#2e6b3f"/>
+              <text x="158" y="110" font-size="11.5" font-weight="700" fill="#2e6b3f">&Delta;T (corrected)</text>
+              <text x="160" y="45" font-size="11" font-weight="700" fill="#c02626">Extrapolated T<tspan dy="3" font-size="8.5">max</tspan><tspan dy="-3"></tspan></text>
+              <text x="215" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Time / min</text>
+              <text x="18" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430" transform="rotate(-90 18 105)">Temperature / &deg;C</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="features-tangent">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 5 &middot; Gradients, Tangents, Intercepts, Maxima/Minima &amp; Areas</p>
+        <h2>Extracting Quantitative Chemistry from Graph Features</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Gradients (Straight Lines &amp; Curve Tangents)</h3>
+            <ul>
+              <li><strong>Straight line (<code><i>y</i> = <i>mx</i> + <i>c</i></code>):</strong> draw a <strong>large right-angled triangle</strong> spanning more than half the best-fit line to minimise reading precision errors, then compute <code><i>m</i> = &Delta;<i>y</i> / &Delta;<i>x</i></code> with proper units.</li>
+              <li><strong>Curves (changing gradient):</strong> align a ruler cleanly against the curve at the chosen point to draw a <strong>tangent</strong>, then find the tangent&apos;s gradient. Multiple tangents at different times show how reaction rate decreases as reactant is consumed.</li>
+              <li><strong>Unit check:</strong> Converting a rate from <code>cm<sup>3</sup> min<sup>&minus;1</sup></code> to <code>cm<sup>3</sup> s<sup>&minus;1</sup></code> means <strong>dividing by 60</strong> (since 1 min = 60 s).</li>
+            </ul>
+          </div>
+
+          <div class="card top-green">
+            <h3>Intercepts: &Delta;<i>G</i><sup>&ominus;</sup> vs <i>T</i> (Ammonia Synthesis)</h3>
+            <svg viewBox="0 0 380 215" style="width:100%;height:auto;display:block" role="img" aria-label="Graph of standard Gibbs free energy versus temperature for ammonia synthesis showing y-intercept at minus 46 kJ mol-1 and x-intercept at 460 K">
+              <rect x="0" y="0" width="380" height="215" rx="10" fill="#f7f9fc"/>
+              <!-- Horizontal zero line (y=98) -->
+              <line x1="56" y1="98" x2="365" y2="98" stroke="#1b2430" stroke-width="2"/>
+              <line x1="56" y1="22" x2="56" y2="188" stroke="#1b2430" stroke-width="2"/>
+              <!-- Line: (0 K, -46) -> (56, 150); (460 K, 0) -> (226, 98); (700 K, +24) -> (325, 68) -->
+              <line x1="56" y1="150" x2="115" y2="132" stroke="#643899" stroke-width="2.4" stroke-dasharray="5 3"/>
+              <line x1="115" y1="132" x2="325" y2="68" stroke="#643899" stroke-width="2.6"/>
+              <!-- Intercept markers -->
+              <circle cx="56" cy="150" r="4.5" fill="#c02626"/>
+              <circle cx="226" cy="98" r="4.5" fill="#2e6b3f"/>
+              <text x="64" y="168" font-size="11" font-weight="700" fill="#c02626">y-intercept &approx; &minus;46 kJ mol&#8315;&#185;</text>
+              <text x="64" y="182" font-size="10.5" fill="#4f5b6b">(&Delta;H&#8854; &lt; 0, exothermic)</text>
+              <text x="234" y="118" text-anchor="start" font-size="11" font-weight="700" fill="#2e6b3f">x-intercept = 460 K</text>
+              <text x="234" y="132" text-anchor="start" font-size="10.5" fill="#4f5b6b">(187 &deg;C; &Delta;G&#8854; = 0)</text>
+              <text x="358" y="92" text-anchor="end" font-size="11" font-weight="700" fill="#1b2430">T / K</text>
+              <text x="18" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2430" transform="rotate(-90 18 98)">&Delta;G&#8854; / kJ mol&#8315;&#185;</text>
+            </svg>
+            <p class="muted" style="font-size:14.5px;margin-top:8px">Comparing <code>&Delta;<i>G</i><sup>&ominus;</sup> = (&minus;&Delta;<i>S</i><sup>&ominus;</sup>)<i>T</i> + &Delta;<i>H</i><sup>&ominus;</sup></code> with <code><i>y</i> = <i>mx</i> + <i>c</i></code>: y-intercept = &Delta;<i>H</i><sup>&ominus;</sup>, gradient = &minus;&Delta;<i>S</i><sup>&ominus;</sup>, and x-intercept marks where the reaction stops being <strong>spontaneous</strong> (thermodynamically favoured, &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0).</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE KINETICS TANGENT EXPLORER -->
+        <div class="bench" style="margin-top:20px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Tool 3.4 Tangent &amp; Rate Bench</span>
+              <h3>Instantaneous Reaction Rate from Curve Tangents</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Slide the time <i>t</i></strong> along the reactant concentration curve (<code>[A] = 1.00 e<sup>&minus;0.025<i>t</i></sup></code>) to see how the tangent becomes flatter as concentration falls, reducing the <strong>instantaneous rate</strong> (<code>&minus;gradient of tangent</code>, written <code>&minus;d[A]/d<i>t</i></code>).</div>
+          <div class="slider-row" style="margin-top:10px">
+            <label for="tan-t"><strong>Time <i>t</i> (s):</strong></label>
+            <input type="range" id="tan-t" min="0" max="80" step="5" value="20">
+            <span class="mono" id="tan-t-val">20 s</span>
+          </div>
+          <div class="grid-2" style="margin-top:14px;align-items:center">
+            <svg id="tan-svg" viewBox="0 0 400 235" style="width:100%;height:auto;display:block" role="img" aria-label="Interactive concentration versus time curve showing tangent line and instantaneous rate at selected time"></svg>
+            <div class="card" id="tan-out" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card top-blue">
+            <h3>Maxima &amp; Minima (Energy Profile Diagram)</h3>
+            <ul>
+              <li><strong>Maximum:</strong> highest point where gradient changes from <code>+ &rarr; 0 &rarr; &minus;</code> (represents the <strong>transition state</strong> &ndash; the highest-energy unstable intermediate peak &ndash; in <code>H<sub>2</sub> + Cl<sub>2</sub> &rarr; 2HCl</code>).</li>
+              <li><strong>Minima:</strong> lowest points where gradient changes from <code>&minus; &rarr; 0 &rarr; +</code> (represent the <strong>reactants</strong> and <strong>products</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="card top-green">
+            <h3>Areas under Curves (Maxwell&ndash;Boltzmann Distribution)</h3>
+            <ul>
+              <li>A <strong>Maxwell&ndash;Boltzmann distribution</strong> plots the number of particles against kinetic energy; the <strong>total area under the curve</strong> equals the total number of particles in the sample (stays constant when temperature changes).</li>
+              <li>The vertical activation energy line (<strong><i>E</i><sub>a</sub></strong>) splits the area into particles <em>without</em> sufficient energy (left) and particles <strong>with <i>E</i> &ge; <i>E</i><sub>a</sub></strong> able to react (shaded right tail).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 5 &middot; Uncertainty Bars &amp; Exam Practice</p>
+        <h2>Uncertainty Bars, Worked Paper 1B/2 &amp; Quick Check</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Drawing &amp; Interpreting Uncertainty (Error) Bars</h3>
+            <ul>
+              <li>An <strong>uncertainty bar</strong> is drawn above and below each plotted point (vertical bars for <code>&plusmn;&Delta;<i>y</i></code>) and/or left and right (horizontal bars for <code>&plusmn;&Delta;<i>x</i></code>) to represent the <strong>absolute uncertainty</strong> of that measurement.</li>
+              <li><strong>Size meaning:</strong> longer error bars indicate larger uncertainty (lower precision); shorter bars indicate higher precision.</li>
+              <li><strong>Checking model fit:</strong> if a straight line of best fit passes through <em>every</em> point&apos;s uncertainty bar, the data is consistent with a linear relationship within experimental uncertainty.</li>
+            </ul>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Vertical Uncertainty Bars (&plusmn;&Delta;<i>y</i>)</h3>
+            <svg viewBox="0 0 380 195" style="width:100%;height:auto;display:block" role="img" aria-label="Scatter graph with best fit line passing through vertical uncertainty bars around each plotted data point">
+              <rect x="0" y="0" width="380" height="195" rx="10" fill="#f7f9fc"/>
+              <line x1="48" y1="164" x2="355" y2="164" stroke="#1b2430" stroke-width="2"/>
+              <line x1="48" y1="164" x2="48" y2="20" stroke="#1b2430" stroke-width="2"/>
+              <line x1="65" y1="146" x2="338" y2="42" stroke="#1f5a96" stroke-width="2.4"/>
+              <!-- 4 points with vertical error bars -->
+              <line x1="95" y1="118" x2="95" y2="148" stroke="#c02626" stroke-width="2"/><line x1="89" y1="118" x2="101" y2="118" stroke="#c02626" stroke-width="2"/><line x1="89" y1="148" x2="101" y2="148" stroke="#c02626" stroke-width="2"/><circle cx="95" cy="133" r="3.5" fill="#1b2430"/>
+              <line x1="170" y1="93" x2="170" y2="123" stroke="#c02626" stroke-width="2"/><line x1="164" y1="93" x2="176" y2="93" stroke="#c02626" stroke-width="2"/><line x1="164" y1="123" x2="176" y2="123" stroke="#c02626" stroke-width="2"/><circle cx="170" cy="108" r="3.5" fill="#1b2430"/>
+              <line x1="245" y1="60" x2="245" y2="90" stroke="#c02626" stroke-width="2"/><line x1="239" y1="60" x2="251" y2="60" stroke="#c02626" stroke-width="2"/><line x1="239" y1="90" x2="251" y2="90" stroke="#c02626" stroke-width="2"/><circle cx="245" cy="75" r="3.5" fill="#1b2430"/>
+              <line x1="315" y1="36" x2="315" y2="66" stroke="#c02626" stroke-width="2"/><line x1="309" y1="36" x2="321" y2="36" stroke="#c02626" stroke-width="2"/><line x1="309" y1="66" x2="321" y2="66" stroke="#c02626" stroke-width="2"/><circle cx="315" cy="51" r="3.5" fill="#1b2430"/>
+              <text x="195" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2430">Independent variable / unit</text>
+              <text x="16" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2430" transform="rotate(-90 16 92)">Dependent / unit</text>
+              <text x="200" y="34" font-size="11" font-weight="700" fill="#c02626">Vertical bars = &plusmn;&Delta;y</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card top-purple" style="margin-top:20px">
+          <h3>Worked Question 1 &middot; Reading a &Delta;<i>G</i><sup>&ominus;</sup> vs <i>T</i> Graph (3 marks)</h3>
+          <p>For the formation of 1 mol of ammonia, <code>&frac12;N<sub>2</sub>(g) + 3/2 H<sub>2</sub>(g) &rightleftharpoons; NH<sub>3</sub>(g)</code>, a straight-line plot of &Delta;<i>G</i><sup>&ominus;</sup> (kJ mol<sup>&minus;1</sup>) against <i>T</i> (K) has a y-intercept of <code>&minus;46 kJ mol<sup>&minus;1</sup></code> and crosses the x-axis at <code>460 K</code>.<br>
+          (a) State what the y-intercept represents and whether the reaction is exothermic or endothermic. [1]<br>
+          (b) Calculate the gradient of the line (including units) and explain what happens above 460 K. [2]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--purple)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <p><strong>(a) [1 mark]:</strong> Comparing with <code>&Delta;<i>G</i><sup>&ominus;</sup> = (&minus;&Delta;<i>S</i><sup>&ominus;</sup>)<i>T</i> + &Delta;<i>H</i><sup>&ominus;</sup></code>, the y-intercept is <strong>&Delta;<i>H</i><sup>&ominus;</sup> = &minus;46 kJ mol<sup>&minus;1</sup></strong>, showing the reaction is <strong>exothermic</strong>.</p>
+              <p style="margin-top:6px"><strong>(b) [2 marks]:</strong> Gradient = &Delta;<i>y</i> / &Delta;<i>x</i> = (0 &minus; (&minus;46)) / (460 &minus; 0) = <strong>+0.10 kJ mol<sup>&minus;1</sup> K<sup>&minus;1</sup></strong> (so &Delta;<i>S</i><sup>&ominus;</sup> = &minus;100 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>) [1]. Above 460 K, &Delta;<i>G</i><sup>&ominus;</sup> becomes positive (&gt; 0), so the forward reaction ceases to be spontaneous [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Calorimetry Extrapolation &amp; Error Bars (3 marks)</h3>
+          <p>(a) Explain why extrapolating the cooling section of a calorimetry graph back to the time of mixing gives a more accurate &Delta;<i>T</i> than simply taking the highest recorded thermometer reading. [2]<br>
+          (b) A student plots a straight best-fit line that misses the uncertainty bars of three out of five points. What does this suggest? [1]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <p><strong>(a) [2 marks]:</strong> Heat is already being lost to the surroundings while the reaction is taking place and warming the thermometer [1], so the highest observed reading underestimates the true maximum temperature; extrapolating the cooling curve back to mixing time compensates for this heat loss [1].</p>
+              <p style="margin-top:6px"><strong>(b) [1 mark]:</strong> Either the true relationship is <strong>non-linear</strong>, or the student has underestimated uncertainties / has unaddressed random or systematic errors.</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-t8" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("t8-graphing-in-chemistry.html");
+
+    /* Interactive Kinetics Tangent Explorer */
+    (function () {
+      const slider = byId("tan-t");
+      const valSpan = byId("tan-t-val");
+      const svg = byId("tan-svg");
+      const out = byId("tan-out");
+      const k = 0.025; // [A] = exp(-0.025 t)
+
+      function render() {
+        const t = parseFloat(slider.value);
+        slider.setAttribute("aria-valuetext", t + " seconds");
+        valSpan.textContent = t + " s";
+        const c = Math.exp(-k * t);
+        const slope = -k * c; // d[A]/dt
+        const rate = -slope;  // positive rate
+
+        const x0 = 52, y0 = 195, w = 320, h = 165;
+        const mapX = function (tv) { return x0 + (tv / 100) * w; };
+        const mapY = function (cv) { return y0 - (cv / 1.1) * h; };
+
+        let d = "";
+        for (let tv = 0; tv <= 100; tv += 2) {
+          const px = mapX(tv), py = mapY(Math.exp(-k * tv));
+          d += (tv === 0 ? "M" : "L") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+        }
+
+        const t1 = Math.max(0, t - 24);
+        const t2 = Math.min(100, t + 28);
+        const c1 = c + slope * (t1 - t);
+        const c2 = c + slope * (t2 - t);
+        /* Clamp line endpoints inside plot y-range */
+        const clampC = function (v) { return Math.max(0, Math.min(1.08, v)); };
+
+        let ticks = "";
+        [0, 20, 40, 60, 80, 100].forEach(function (tv) {
+          const x = mapX(tv);
+          ticks += '<line x1="' + x.toFixed(1) + '" y1="' + y0 + '" x2="' + x.toFixed(1) + '" y2="' + (y0 + 5) + '" stroke="#1b2430" stroke-width="1.2"/>';
+          ticks += '<text x="' + x.toFixed(1) + '" y="' + (y0 + 17) + '" text-anchor="middle" font-size="10.5" fill="#4f5b6b">' + tv + '</text>';
+        });
+        [0.0, 0.5, 1.0].forEach(function (cv) {
+          const y = mapY(cv);
+          ticks += '<line x1="' + (x0 - 5) + '" y1="' + y.toFixed(1) + '" x2="' + x0 + '" y2="' + y.toFixed(1) + '" stroke="#1b2430" stroke-width="1.2"/>';
+          ticks += '<text x="' + (x0 - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#4f5b6b">' + cv.toFixed(1) + '</text>';
+        });
+
+        svg.innerHTML =
+          '<rect x="0" y="0" width="400" height="235" rx="10" fill="#f7f9fc"/>' +
+          ticks +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="#1b2430" stroke-width="2"/>' +
+          '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 - h) + '" stroke="#1b2430" stroke-width="2"/>' +
+          '<path d="' + d + '" fill="none" stroke="#1f5a96" stroke-width="2.8"/>' +
+          '<line x1="' + mapX(t1).toFixed(1) + '" y1="' + mapY(clampC(c1)).toFixed(1) + '" x2="' + mapX(t2).toFixed(1) + '" y2="' + mapY(clampC(c2)).toFixed(1) + '" stroke="#c02626" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+          '<circle cx="' + mapX(t).toFixed(1) + '" cy="' + mapY(c).toFixed(1) + '" r="5" fill="#c02626"/>' +
+          '<text x="' + (x0 + w / 2) + '" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Time / s</text>' +
+          '<text x="14" y="' + (y0 - h / 2) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430" transform="rotate(-90 14 ' + (y0 - h / 2) + ')">[A] / mol dm&#8315;&#179;</text>';
+
+        out.innerHTML =
+          '<h4>Tangent at <i>t</i> = ' + t + ' s</h4>' +
+          '<p><strong>Concentration:</strong> <span class="mono">[A] = ' + c.toFixed(3) + ' mol dm<sup>&minus;3</sup></span></p>' +
+          '<p style="margin-top:6px"><strong>Tangent gradient (&Delta;<i>y</i>/&Delta;<i>x</i>):</strong> <span class="mono">' + slope.toFixed(4) + ' mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span></p>' +
+          '<p style="margin-top:6px"><strong>Instantaneous rate:</strong> <span class="mono" style="color:#2e6b3f;font-weight:700">' + rate.toFixed(4) + ' mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup></span></p>' +
+          '<p class="muted" style="font-size:14.5px;margin-top:8px">Notice that the initial tangent at <i>t</i> = 0 s is steepest (maximum rate = 0.0250 mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>) and flattens as [A] decreases.</p>';
+      }
+
+      slider.addEventListener("input", render);
+      render();
+    })();
+
+    /* 8-Q Quick Check balanced {0:2, 1:2, 2:2, 3:2} in irregular order [2,0,3,1,0,2,3,1] */
+    quickCheck(byId("qc-t8"), [
+      {
+        q: "What distinguishes a <strong>sketch graph</strong> from a plotted experimental graph in IB Chemistry?",
+        o: [
+          "A sketch graph must include vertical uncertainty bars on every data point.",
+          "A sketch graph can only be drawn as a bar chart or histogram.",
+          "Labelled axes showing qualitative shape, with no numerical scales or plotted points.",
+          "A sketch graph omits both axis labels and any qualitative trend line."
+        ],
+        a: 2,
+        e: "Sketch graphs qualitatively display trends using labelled but unscaled axes without numerical data points."
+      },
+      {
+        q: "What is the standard IB rule of thumb for choosing an appropriate linear scale on a plotted graph?",
+        o: [
+          "The plotted points should occupy at least half (50%) of the grid in both directions without jumps.",
+          "Always include a broken axis jump so the points sit in the top right corner.",
+          "Every grid square must represent exactly 1 unit regardless of the data range.",
+          "Only label every fifth grid line and omit units on the axes."
+        ],
+        a: 0,
+        e: "An appropriate linear scale has no jumps and makes plotted points fill at least 50% of the grid (if you can double the scale and still fit all points, the scale is too small)."
+      },
+      {
+        q: "Reading an unknown concentration from a calibration curve at an absorbance value that lies <strong>between</strong> two known standard points is called:",
+        o: [
+          "Extrapolation",
+          "Taring",
+          "Recrystallisation",
+          "Interpolation"
+        ],
+        a: 3,
+        e: "Interpolation estimates a value within the range of plotted data points; extrapolation extends the best-fit line beyond the plotted data."
+      },
+      {
+        q: "Why should the right-angled gradient triangle drawn on a straight-line graph be made as <strong>large as possible</strong>?",
+        o: [
+          "To force the best-fit line to pass through the origin (0, 0).",
+          "To minimise percentage reading errors in &Delta;<i>y</i> and &Delta;<i>x</i>.",
+          "To turn a non-linear curve into a straight line.",
+          "To eliminate all systematic heat-loss errors in the lab."
+        ],
+        a: 1,
+        e: "Larger Δy and Δx values reduce the fractional/percentage uncertainty introduced by reading coordinates off graph paper."
+      },
+      {
+        q: "On a Maxwell&ndash;Boltzmann energy distribution curve, what does the <strong>total area</strong> under the curve represent?",
+        o: [
+          "The total number of particles in the sample.",
+          "The enthalpy change &Delta;<i>H</i> of the reaction.",
+          "The activation energy <i>E</i><sub>a</sub> of the catalyst.",
+          "The average rate of reaction in mol dm<sup>&minus;3</sup> s<sup>&minus;1</sup>."
+        ],
+        a: 0,
+        e: "Total area under a Maxwell-Boltzmann distribution equals the total number of molecules/particles; the shaded area beyond <i>E</i><sub>a</sub> represents particles with sufficient energy to react."
+      },
+      {
+        q: "On an energy profile diagram, a point where the gradient changes from positive to zero to negative is a:",
+        o: [
+          "Minimum representing the products.",
+          "y-intercept representing the entropy change.",
+          "Maximum representing the transition state (activated complex).",
+          "Horizontal asymptote representing dynamic equilibrium."
+        ],
+        a: 2,
+        e: "A maximum (gradient + → 0 → −) corresponds to the energy peak of the transition state; minima (− → 0 → +) represent reactants and products."
+      },
+      {
+        q: "What do vertical uncertainty bars drawn above and below each point on a graph represent?",
+        o: [
+          "The percentage error compared with the Data Booklet.",
+          "The value of <i>R</i><sup>2</sup> for that individual trial.",
+          "The range of the x-axis scale.",
+          "The absolute uncertainty (&plusmn;&Delta;<i>y</i>) in each plotted y-value."
+        ],
+        a: 3,
+        e: "Vertical uncertainty bars show the ± absolute uncertainty in the plotted y-values (and horizontal bars show ±Δx when significant)."
+      },
+      {
+        q: "A student calculates the gradient of a volume-vs-time tangent as <code>18.0 cm<sup>3</sup> min<sup>&minus;1</sup></code>. What is this rate in <code>cm<sup>3</sup> s<sup>&minus;1</sup></code>?",
+        o: [
+          "1080 cm<sup>3</sup> s<sup>&minus;1</sup>",
+          "0.30 cm<sup>3</sup> s<sup>&minus;1</sup>",
+          "3.33 cm<sup>3</sup> s<sup>&minus;1</sup>",
+          "0.18 cm<sup>3</sup> s<sup>&minus;1</sup>"
+        ],
+        a: 1,
+        e: "Because 1 minute = 60 seconds, 18.0 cm³ per minute = 18.0 / 60 = 0.30 cm³ s⁻¹."
+      }
+    ], { title: "T3.4 Quick Check (8 Questions)" });
+  </script>
+</body>
+</html>

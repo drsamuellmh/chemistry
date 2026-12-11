@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>H2 · Gibbs Energy Calculations (ΔG⦵ = ΔH⦵ − TΔS⦵ &amp; ΔG⦵f) · Grade 12 R1.4 AHL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hl-hero">
+      <div class="wrap">
+        <div class="tile hl">
+          <span class="z">H2</span>
+          <span class="s">&Delta;<i>G</i><sup>&ominus;</sup></span>
+          <span class="n">R1.4.2</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge hl">AHL Only</span> Reactivity 1.4.2 &middot; HL 2 of 4</p>
+          <h1>Gibbs Energy: &Delta;<i>G</i><sup>&ominus;</sup> = &Delta;<i>H</i><sup>&ominus;</sup> &minus; <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> &amp; &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup></h1>
+          <p class="lead">Gibbs energy combines enthalpy (&Delta;<i>H</i>), entropy (&Delta;<i>S</i>), and absolute temperature (<i>T</i>) into one decisive criterion for spontaneity at constant pressure. Master both IB calculation methods, defeat the &divide; 1000 unit trap permanently, and see how &Delta;<i>G</i><sup>&ominus;</sup> links to electrochemical cells (&minus;<i>nFE</i><sup>&ominus;</sup>).</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#meaning">1. What Gibbs energy represents</a>
+            <a href="#method1">2. Method 1: &Delta;H &minus; T&Delta;S &amp; unit trap</a>
+            <a href="#method2">3. Method 2: &Delta;Gf&ominus; cycles</a>
+            <a href="#solver">4. Interactive dual-method solver</a>
+            <a href="#check">5. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="meaning">
+      <div class="wrap">
+        <p class="sec-label hl">Step 1 of 5 &middot; Reactivity 1.4.2 &ndash; 1.4.3</p>
+        <h2>Why &Delta;<i>G</i> Combines Both System and Surroundings Entropy</h2>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>The Meaning of Gibbs Energy (&Delta;<i>G</i>)</h3>
+            <ul>
+              <li><strong>Useful work:</strong> &Delta;<i>G</i> represents the maximum useful (non-expansion) energy available from a reaction at constant temperature and pressure: the enthalpy released minus the "entropy cost" (<i>T</i>&Delta;<i>S</i>).</li>
+              <li><strong>Hidden Second Law connection:</strong> The universe requires &Delta;<i>S</i><sub>total</sub> = &Delta;<i>S</i><sub>system</sub> + &Delta;<i>S</i><sub>surroundings</sub> &gt; 0. Since heat flowing to surroundings gives &Delta;<i>S</i><sub>surroundings</sub> = &minus;&Delta;<i>H</i> / <i>T</i>, multiplying by &minus;<i>T</i> yields:</li>
+            </ul>
+            <div class="eq-block" style="text-align:center;font-size:18px">
+              &Delta;<i>G</i><sup>&ominus;</sup> = &Delta;<i>H</i><sup>&ominus;</sup> &minus; <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup>
+            </div>
+            <p style="margin-bottom:0">Thus <strong>&Delta;<i>G</i> &lt; 0</strong> automatically guarantees &Delta;<i>S</i><sub>total</sub> &gt; 0 (spontaneous) using <em>system properties alone</em>.</p>
+          </div>
+
+          <div class="card top-teal">
+            <h3>Reactivity 3.2 Link: Electrochemistry &amp; &Delta;<i>G</i><sup>&ominus;</sup></h3>
+            <p>In voltaic cells (R3.2), the maximum electrical work is linked directly to standard cell potential <i>E</i><sup>&ominus;</sup><sub>cell</sub>:</p>
+            <div class="eq-block" style="text-align:center;font-size:17px">
+              &Delta;<i>G</i><sup>&ominus;</sup> = &minus;<i>nFE</i><sup>&ominus;</sup><sub>cell</sub>
+            </div>
+            <ul style="margin-bottom:0">
+              <li><i>E</i><sup>&ominus;</sup><sub>cell</sub> &gt; 0 &hArr; &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0 (spontaneous voltaic cell).</li>
+              <li><i>E</i><sup>&ominus;</sup><sub>cell</sub> &lt; 0 &hArr; &Delta;<i>G</i><sup>&ominus;</sup> &gt; 0 (non-spontaneous; needs electrolysis).</li>
+              <li>Remember: <i>F</i> = 9.65 &times; 10<sup>4</sup> C mol<sup>&minus;1</sup> gives &Delta;<i>G</i><sup>&ominus;</sup> in J mol<sup>&minus;1</sup>, so divide by 1000 for kJ mol<sup>&minus;1</sup>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="method1">
+      <div class="wrap">
+        <p class="sec-label hl">Step 2 of 5 &middot; Method 1 &amp; The Unit Trap</p>
+        <h2>Method 1: Using &Delta;<i>G</i><sup>&ominus;</sup> = &Delta;<i>H</i><sup>&ominus;</sup> &minus; <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup></h2>
+
+        <div class="callout amber" style="margin-bottom:18px">
+          <strong>THE #1 IB UNIT TRAP (&divide; 1000):</strong> &Delta;<i>H</i><sup>&ominus;</sup> is in <strong>kJ mol<sup>&minus;1</sup></strong>, while &Delta;<i>S</i><sup>&ominus;</sup> is in <strong>J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>. You MUST convert &Delta;<i>S</i><sup>&ominus;</sup> to <strong>kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> (divide by 1000) and convert <i>T</i> to <strong>Kelvin</strong> (<i>T</i>(K) = <i>T</i>(&deg;C) + 273.15, commonly rounded to + 273 so 25 &deg;C = 298 K) BEFORE substituting.
+        </div>
+
+        <div class="grid-2">
+          <div class="card top-purple">
+            <h3>Worked Example 1: Decomposition of NaHCO<sub>3</sub> at 298 K</h3>
+            <p><span class="mono">2NaHCO<sub>3</sub>(s) &rarr; Na<sub>2</sub>CO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</span><br>
+            Given: &Delta;<i>H</i><sup>&ominus;</sup> = +135 kJ mol<sup>&minus;1</sup>, &Delta;<i>S</i><sup>&ominus;</sup> = +344 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.</p>
+            <ol class="steps">
+              <li>Convert &Delta;<i>S</i><sup>&ominus;</sup> to kJ: +344 / 1000 = <strong>+0.344 kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong>.</li>
+              <li>Substitute into Gibbs equation: &Delta;<i>G</i><sup>&ominus;</sup> = +135 &minus; (298 &times; 0.344) = 135 &minus; 102.51 = <strong>+32.5 kJ mol<sup>&minus;1</sup></strong>.</li>
+              <li>Interpret: &Delta;<i>G</i><sup>&ominus;</sup> &gt; 0, so baking soda does <em>not</em> spontaneously decompose at room temperature (298 K).</li>
+            </ol>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Worked Example 2: Formation of CaO at 298 K</h3>
+            <p><span class="mono">Ca(s) + &frac12;O<sub>2</sub>(g) &rarr; CaO(s)</span><br>
+            Given: &Delta;<i>H</i><sup>&ominus;</sup> = &minus;635.5 kJ mol<sup>&minus;1</sup>; <i>S</i><sup>&ominus;</sup>: Ca(s) = 41.0, O<sub>2</sub>(g) = 205.0, CaO(s) = 40.0 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.</p>
+            <ol class="steps">
+              <li>&Delta;<i>S</i><sup>&ominus;</sup> = 40.0 &minus; [41.0 + 0.5(205.0)] = 40.0 &minus; 143.5 = <strong>&minus;103.5 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></strong> = &minus;0.1035 kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup>.</li>
+              <li>&Delta;<i>G</i><sup>&ominus;</sup> = &minus;635.5 &minus; (298 &times; &minus;0.1035) = &minus;635.5 + 30.8 = <strong>&minus;604.7 kJ mol<sup>&minus;1</sup></strong>.</li>
+              <li>Interpret: &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0, so the reaction is strongly spontaneous at 298 K.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="method2">
+      <div class="wrap">
+        <p class="sec-label hl">Step 3 of 5 &middot; Method 2 (&Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>)</p>
+        <h2>Method 2: Calculating &Delta;<i>G</i><sup>&ominus;</sup> from &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup> Values</h2>
+
+        <div class="card top-purple">
+          <h3>Products Minus Reactants (Just Like &Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup>)</h3>
+          <div class="eq-block" style="text-align:center;font-size:17.5px">
+            &Delta;<i>G</i><sup>&ominus;</sup> = &Sigma;&Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>(products) &minus; &Sigma;&Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>(reactants)
+          </div>
+          <p>Just like &Delta;<i>H</i><sub>f</sub><sup>&ominus;</sup>, any element in its standard state has <strong>&Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup> = 0 kJ mol<sup>&minus;1</sup></strong> (e.g. O<sub>2</sub>(g) = 0).</p>
+          <h4>Worked Example: Combustion of Ethanol</h4>
+          <p><span class="mono">C<sub>2</sub>H<sub>5</sub>OH(l) + 3O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(g)</span><br>
+          Given &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>: C<sub>2</sub>H<sub>5</sub>OH(l) = &minus;175, O<sub>2</sub>(g) = 0, CO<sub>2</sub>(g) = &minus;394, H<sub>2</sub>O(g) = &minus;229 kJ mol<sup>&minus;1</sup>.</p>
+          <div class="eq-block">
+            &Delta;<i>G</i><sup>&ominus;</sup> = [2(&minus;394) + 3(&minus;229)] &minus; [(&minus;175) + 3(0)]<br>
+            = [&minus;788 &minus; 687] &minus; (&minus;175) = &minus;1475 + 175 = <strong>&minus;1300 kJ mol<sup>&minus;1</sup></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="solver">
+      <div class="wrap">
+        <p class="sec-label hl">Step 4 of 5 &middot; Interactive Workbench</p>
+        <h2>Interactive &Delta;<i>G</i><sup>&ominus;</sup> = &Delta;<i>H</i><sup>&ominus;</sup> &minus; <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> Calculator</h2>
+
+        <div class="bench hl-bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Gibbs Solver &middot; R1.4.2</span>
+              <h3>Test How &Delta;<i>H</i><sup>&ominus;</sup>, &Delta;<i>S</i><sup>&ominus;</sup>, and Temperature Control &Delta;<i>G</i><sup>&ominus;</sup></h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Load Gibbs preset">
+              <button class="btn hl-btn active" type="button" data-g="nahco3" aria-pressed="true">NaHCO<sub>3</sub> Decomp</button>
+              <button class="btn hl-btn" type="button" data-g="haber" aria-pressed="false">Haber Process</button>
+              <button class="btn hl-btn" type="button" data-g="caco3" aria-pressed="false">CaCO<sub>3</sub> Decomp</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Drag the Temperature slider</strong> on NaHCO<sub>3</sub> or CaCO<sub>3</sub> decomposition to watch &Delta;<i>G</i><sup>&ominus;</sup> flip from positive (non-spontaneous) to negative (spontaneous) above the crossover temperature.</div>
+
+          <div class="slider-row">
+            <label for="g-dh">&Delta;<i>H</i><sup>&ominus;</sup> (kJ mol<sup>&minus;1</sup>):</label>
+            <input type="range" id="g-dh" min="-200" max="250" step="1" value="135">
+            <span class="mono" id="g-dh-v">+135 kJ mol<sup>&minus;1</sup></span>
+          </div>
+          <div class="slider-row">
+            <label for="g-ds">&Delta;<i>S</i><sup>&ominus;</sup> (J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>):</label>
+            <input type="range" id="g-ds" min="-300" max="400" step="2" value="344">
+            <span class="mono" id="g-ds-v">+344 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span>
+          </div>
+          <div class="slider-row">
+            <label for="g-t">Temperature <i>T</i> (K):</label>
+            <input type="range" id="g-t" min="200" max="1400" step="1" value="298">
+            <span class="mono" id="g-t-v">298 K</span>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><span class="k">&minus;<i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> (kJ mol<sup>&minus;1</sup>)</span><span class="v" id="g-tds">&minus;102.5 kJ mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">Gibbs Energy &Delta;<i>G</i><sup>&ominus;</sup></span><span class="v" id="g-out">+32.5 kJ mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">Spontaneity</span><span class="v" id="g-sp">Non-spontaneous</span></div>
+          </div>
+          <div class="callout wide" id="g-work" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label hl">Step 5 of 5 &middot; HL Exam Practice</p>
+        <h2>Worked HL Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-purple" style="margin-bottom:18px">
+          <h3>HL Paper 2 Worked Question 1 (3 marks)</h3>
+          <p>For the reaction <span class="mono">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &#8652; 2NH<sub>3</sub>(g)</span>, &Delta;<i>H</i><sup>&ominus;</sup> = &minus;92.2 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = &minus;198.7 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. Calculate &Delta;<i>G</i><sup>&ominus;</sup> at 298 K and at 700 K, and comment on spontaneity.</p>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p>&Delta;<i>S</i><sup>&ominus;</sup> = &minus;0.1987 kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup> [1].</p>
+              <p>At 298 K: &Delta;<i>G</i><sup>&ominus;</sup> = &minus;92.2 &minus; 298(&minus;0.1987) = &minus;92.2 + 59.2 = <strong>&minus;33.0 kJ mol<sup>&minus;1</sup></strong> (spontaneous) [1].</p>
+              <p>At 700 K: &Delta;<i>G</i><sup>&ominus;</sup> = &minus;92.2 &minus; 700(&minus;0.1987) = &minus;92.2 + 139.1 = <strong>+46.9 kJ mol<sup>&minus;1</sup></strong> (non-spontaneous in forward direction at standard pressures) [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>HL Paper 2 Worked Question 2 (3 marks)</h3>
+          <p>Calculate &Delta;<i>G</i><sup>&ominus;</sup> for <span class="mono">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</span> given &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>: CH<sub>4</sub>(g) = &minus;50.5, CO<sub>2</sub>(g) = &minus;394.4, H<sub>2</sub>O(l) = &minus;237.1 kJ mol<sup>&minus;1</sup>.</p>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <p>&Sigma;&Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>(products) = (&minus;394.4) + 2(&minus;237.1) = &minus;868.6 kJ [1].</p>
+              <p>&Sigma;&Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>(reactants) = (&minus;50.5) + 2(0) = &minus;50.5 kJ [1].</p>
+              <p>&Delta;<i>G</i><sup>&ominus;</sup> = (&minus;868.6) &minus; (&minus;50.5) = <strong>&minus;818.1 kJ mol<sup>&minus;1</sup></strong> [1].</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-r14-h2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("h2-gibbs-energy-calculations.html");
+
+    const G_PRESETS = {
+      nahco3: { dh: 135, ds: 344, t: 298 },
+      haber:  { dh: -92, ds: -198, t: 298 },
+      caco3:  { dh: 178, ds: 160, t: 298 }
+    };
+    const dhIn = byId("g-dh"), dsIn = byId("g-ds"), tIn = byId("g-t");
+
+    function updateG() {
+      const dh = parseFloat(dhIn.value);
+      const ds = parseFloat(dsIn.value);
+      const t = parseFloat(tIn.value);
+      byId("g-dh-v").innerHTML = (dh > 0 ? "+" : "") + dh + " kJ mol<sup>&minus;1</sup>";
+      byId("g-ds-v").innerHTML = (ds > 0 ? "+" : "") + ds + " J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>";
+      byId("g-t-v").textContent = t + " K";
+      let tds = -(t * ds / 1000);
+      if (Math.abs(tds) < 0.05) tds = 0;
+      let dg = dh + tds;
+      if (Math.abs(dg) < 0.05) dg = 0;
+      byId("g-tds").innerHTML = (tds > 0 ? "+" : "") + tds.toFixed(1) + " kJ mol<sup>&minus;1</sup>";
+      byId("g-out").innerHTML = (dg > 0 ? "+" : "") + dg.toFixed(1) + " kJ mol<sup>&minus;1</sup>";
+      byId("g-sp").textContent = dg < 0 ? "Spontaneous (ΔG < 0)" : (dg > 0 ? "Non-spontaneous (ΔG > 0)" : "At equilibrium (ΔG = 0)");
+      byId("g-work").innerHTML = "<strong>Working:</strong> &Delta;<i>S</i><sup>&ominus;</sup> = " + (ds / 1000).toFixed(3) + " kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. &Delta;<i>G</i><sup>&ominus;</sup> = (" + dh + ") &minus; (" + t + " &times; " + (ds / 1000).toFixed(3) + ") = <strong>" + (dg > 0 ? "+" : "") + dg.toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>.";
+    }
+    const gBtns = Array.prototype.slice.call(document.querySelectorAll("[data-g]"));
+    gBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        const p = G_PRESETS[b.dataset.g];
+        dhIn.value = p.dh; dsIn.value = p.ds; tIn.value = p.t;
+        gBtns.forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        updateG();
+      });
+    });
+    [dhIn, dsIn, tIn].forEach(function (i) {
+      i.addEventListener("input", function () {
+        gBtns.forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+        updateG();
+      });
+    });
+    updateG();
+
+    quickCheck(byId("qc-r14-h2"), [
+      {
+        q: "A reaction has &Delta;<i>H</i><sup>&ominus;</sup> = +50.0 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = +200 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. What is &Delta;<i>G</i><sup>&ominus;</sup> at 300 K?",
+        o: [
+          "&minus;10.0 kJ mol<sup>&minus;1</sup>",
+          "&minus;59 950 kJ mol<sup>&minus;1</sup>",
+          "+110.0 kJ mol<sup>&minus;1</sup>",
+          "+10.0 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 0,
+        e: "Convert ΔS⦵ = +0.200 kJ K⁻¹ mol⁻¹. ΔG⦵ = 50.0 − (300 × 0.200) = 50.0 − 60.0 = −10.0 kJ mol⁻¹."
+      },
+      {
+        q: "What is the most common calculation error students make when applying &Delta;<i>G</i><sup>&ominus;</sup> = &Delta;<i>H</i><sup>&ominus;</sup> &minus; <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup>?",
+        o: [
+          "Using Kelvin instead of Celsius",
+          "Forgetting to divide &Delta;<i>S</i><sup>&ominus;</sup> (in J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>) by 1000 to match &Delta;<i>H</i><sup>&ominus;</sup> (in kJ mol<sup>&minus;1</sup>)",
+          "Setting &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup> of O<sub>2</sub>(g) to zero",
+          "Multiplying <i>T</i> by &Delta;<i>S</i><sup>&ominus;</sup>"
+        ],
+        a: 1,
+        e: "Mixing J and kJ produces answers off by a factor of 1000; always divide ΔS⦵ by 1000 first."
+      },
+      {
+        q: "For which substance is &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup> equal to zero at 298 K and 100 kPa?",
+        o: [
+          "CO<sub>2</sub>(g)",
+          "H<sub>2</sub>O(l)",
+          "Cl<sub>2</sub>(g)",
+          "NH<sub>3</sub>(g)"
+        ],
+        a: 2,
+        e: "Like ΔH⦵f, ΔG⦵f = 0 for any element in its standard state (Cl₂(g))."
+      },
+      {
+        q: "Given &Delta;<i>G</i><sup>&ominus;</sup> = &minus;150 kJ mol<sup>&minus;1</sup> and &Delta;<i>H</i><sup>&ominus;</sup> = &minus;180 kJ mol<sup>&minus;1</sup> at 300 K, what is &Delta;<i>S</i><sup>&ominus;</sup>?",
+        o: [
+          "+100 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "&minus;0.100 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "+0.100 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>",
+          "&minus;100 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>"
+        ],
+        a: 3,
+        e: "TΔS⦵ = ΔH⦵ − ΔG⦵ = −180 − (−150) = −30 kJ mol⁻¹ = −30 000 J mol⁻¹; ΔS⦵ = −30 000 / 300 = −100 J K⁻¹ mol⁻¹."
+      },
+      {
+        q: "How does &Delta;<i>G</i><sup>&ominus;</sup> account for the entropy change of the surroundings?",
+        o: [
+          "The &Delta;<i>H</i><sup>&ominus;</sup> term reflects heat transferred to/from the surroundings (&Delta;<i>S</i><sub>surr</sub> = &minus;&Delta;<i>H</i> / <i>T</i>).",
+          "&Delta;<i>G</i><sup>&ominus;</sup> ignores the surroundings completely.",
+          "The <i>T</i>&Delta;<i>S</i><sup>&ominus;</sup> term represents only the surroundings.",
+          "Surroundings entropy is always zero."
+        ],
+        a: 0,
+        e: "&Delta;<i>G</i> = &minus;<i>T</i>&Delta;<i>S</i><sub>total</sub> = &Delta;<i>H</i> &minus; <i>T</i>&Delta;<i>S</i><sub>sys</sub> combines both direct system entropy (&Delta;<i>S</i><sub>sys</sub>) and indirect surroundings entropy (&minus;&Delta;<i>H</i>/<i>T</i>)."
+      },
+      {
+        q: "In a voltaic cell, <i>E</i><sup>&ominus;</sup><sub>cell</sub> = +1.10 V for a 2-electron transfer (<i>F</i> = 9.65 &times; 10<sup>4</sup> C mol<sup>&minus;1</sup>). What is &Delta;<i>G</i><sup>&ominus;</sup>?",
+        o: [
+          "+212 kJ mol<sup>&minus;1</sup>",
+          "&minus;212 kJ mol<sup>&minus;1</sup>",
+          "&minus;106 kJ mol<sup>&minus;1</sup>",
+          "&minus;212 300 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 1,
+        e: "ΔG⦵ = −nFE⦵ = −(2 × 96 500 × 1.10) / 1000 = −212.3 ≈ −212 kJ mol⁻¹."
+      },
+      {
+        q: "For A &rarr; B, &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>[A] = &minus;110 and &Delta;<i>G</i><sub>f</sub><sup>&ominus;</sup>[B] = &minus;145 kJ mol<sup>&minus;1</sup>. What is &Delta;<i>G</i><sup>&ominus;</sup>?",
+        o: [
+          "+35 kJ mol<sup>&minus;1</sup>",
+          "&minus;255 kJ mol<sup>&minus;1</sup>",
+          "&minus;35 kJ mol<sup>&minus;1</sup>",
+          "+255 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 2,
+        e: "ΔG⦵ = ΣΔG⦵f(products) − ΣΔG⦵f(reactants) = (−145) − (−110) = −35 kJ mol⁻¹."
+      },
+      {
+        q: "A reaction at 27 &deg;C has &Delta;<i>H</i><sup>&ominus;</sup> = &minus;40.0 kJ mol<sup>&minus;1</sup> and &Delta;<i>S</i><sup>&ominus;</sup> = &minus;100 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>. What is &Delta;<i>G</i><sup>&ominus;</sup>?",
+        o: [
+          "&minus;70.0 kJ mol<sup>&minus;1</sup>",
+          "&minus;37.3 kJ mol<sup>&minus;1</sup>",
+          "+10.0 kJ mol<sup>&minus;1</sup>",
+          "&minus;10.0 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 3,
+        e: "T = 27 + 273 = 300 K; ΔS⦵ = −0.100 kJ K⁻¹ mol⁻¹; ΔG⦵ = −40.0 − 300(−0.100) = −40.0 + 30.0 = −10.0 kJ mol⁻¹."
+      }
+    ], { title: "H2 Quick Check (8 Questions)", hl: true });
+  </script>
+</body>
+</html>

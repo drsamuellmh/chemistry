@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S4 · Calorimetry, Cooling Curves &amp; Error Analysis · Grade 12 R1.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile sl">
+          <span class="z">S4</span>
+          <span class="s"><i>mc</i>&Delta;<i>T</i></span>
+          <span class="n">R1.1.4</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge sl">SL + HL Core</span> Reactivity 1.1.4 &amp; Tool 1 &middot; Core 4 of 4</p>
+          <h1>Calorimetry (<i>Q</i> = <i>mc</i>&Delta;<i>T</i>), Cooling Curves &amp; Error Analysis</h1>
+          <p class="lead">Calorimetry turns a thermometer reading into a molar enthalpy change. Master the two IB calorimetry setups (solution reactions in a polystyrene cup and fuel combustion under a copper can), extrapolate cooling curves for slow reactions, run live calculations, and explain why experimental values are almost always less exothermic than Data Booklet values.</p>
+          <nav class="toc" aria-label="On this page">
+            <a href="#equations">1. Q = mc&Delta;T &amp; sign rule</a>
+            <a href="#solution-cal">2. Solution calorimetry &amp; assumptions</a>
+            <a href="#cooling-curve">3. Temperature correction graphs</a>
+            <a href="#combustion-cal">4. Combustion calorimetry &amp; errors</a>
+            <a href="#calc-bench">5. Interactive calorimetry bench</a>
+            <a href="#check">6. Worked Paper 2 &amp; quick check (8 Qs)</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="equations">
+      <div class="wrap">
+        <p class="sec-label sl">Step 1 of 6 &middot; Reactivity 1.1.4</p>
+        <h2>The Two Calorimetry Equations &amp; the Sign Rule</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Step A: Thermal Energy Absorbed by Water</h3>
+            <div class="eq-block" style="text-align:center;font-size:19px">
+              <i>Q</i> = <i>m</i> &times; <i>c</i> &times; &Delta;<i>T</i>
+            </div>
+            <ul>
+              <li><strong><i>Q</i>:</strong> heat transferred to the water or solution, in <strong>J</strong>.</li>
+              <li><strong><i>m</i>:</strong> mass of the <strong>water or aqueous solution heated</strong>, in <strong>g</strong> (<em>never</em> the mass of fuel burned or solid metal added).</li>
+              <li><strong><i>c</i>:</strong> specific heat capacity of water = <strong>4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup></strong> (2025 IB Data Booklet Section 2).</li>
+              <li><strong>&Delta;<i>T</i>:</strong> <i>T</i><sub>final</sub> &minus; <i>T</i><sub>initial</sub>. No conversion needed because &Delta;<i>T</i> in &deg;C equals &Delta;<i>T</i> in K.</li>
+            </ul>
+          </div>
+
+          <div class="card top-brick">
+            <h3>Step B: Molar Enthalpy Change of Reaction</h3>
+            <div class="eq-block" style="text-align:center;font-size:19px">
+              &Delta;<i>H</i> = &minus;<i>Q</i> / <i>n</i>
+            </div>
+            <ul>
+              <li><strong><i>n</i>:</strong> moles of the <strong>limiting reactant</strong> (in solution calorimetry) or moles of <strong>fuel burned</strong> (in combustion calorimetry).</li>
+              <li><strong>Convert J &rarr; kJ:</strong> divide by 1000 so &Delta;<i>H</i> is in <strong>kJ mol<sup>&minus;1</sup></strong>.</li>
+              <li><strong>Why the minus sign?</strong> If the water gets hotter (&Delta;<i>T</i> &gt; 0, <i>Q</i> &gt; 0), the reaction <em>released</em> heat, so &Delta;<i>H</i> must be <strong>negative</strong>. If the water gets colder (&Delta;<i>T</i> &lt; 0, <i>Q</i> &lt; 0), the reaction absorbed heat, so &Delta;<i>H</i> is <strong>positive</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:16px">
+          <strong>Mixing Two Solutions Rule:</strong> When two aqueous solutions are mixed (for example, 50.0 cm<sup>3</sup> of HCl(aq) + 50.0 cm<sup>3</sup> of NaOH(aq)), the total mass heated is the <strong>sum of both volumes</strong>: <i>m</i> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> = 100.0 g (assuming density = 1.00 g cm<sup>&minus;3</sup>). Keep unrounded intermediate values in your calculator and round only the final &Delta;<i>H</i> to the lowest number of significant figures given.
+        </div>
+
+        <div class="card top-teal" style="margin-top:20px">
+          <h3>Worked Example 1: Propan-1-ol Heating 250 g of Water</h3>
+          <p>The heat from 0.0100 mol of propan-1-ol raised the temperature of 250 g of water from 298 K to 310 K. Calculate &Delta;<i>H</i><sub>c</sub>.</p>
+          <ol class="steps">
+            <li>Find &Delta;<i>T</i> = 310 &minus; 298 = +12 K.</li>
+            <li>Calculate <i>Q</i> = <i>mc</i>&Delta;<i>T</i> = 250 g &times; 4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup> &times; 12 K = +12 540 J = +12.54 kJ.</li>
+            <li>Divide by moles with the sign rule: &Delta;<i>H</i> = &minus;<i>Q</i> / <i>n</i> = &minus;12.54 kJ / 0.0100 mol = <strong>&minus;1254 kJ mol<sup>&minus;1</sup></strong> (or &minus;1.3 &times; 10<sup>3</sup> kJ mol<sup>&minus;1</sup> to 2 s.f.).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="solution-cal">
+      <div class="wrap">
+        <p class="sec-label sl">Step 2 of 6 &middot; Solution Calorimetry</p>
+        <h2>Reactions in Solution: Polystyrene Cup &amp; Five Assumptions</h2>
+
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Polystyrene Cup Calorimeter Setup</h3>
+            <svg viewBox="0 0 360 230" style="width:100%;height:auto;display:block" role="img" aria-label="Cross-section of a polystyrene cup calorimeter inside a beaker, with a lid, thermometer bulb submerged in aqueous solution, and stirrer">
+              <rect x="0" y="0" width="360" height="230" rx="10" fill="#f7f9fc"/>
+              <!-- Outer support beaker -->
+              <path d="M88 84 L96 206 L224 206 L232 84" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <!-- Polystyrene cup -->
+              <polygon points="102,78 218,78 206,196 114,196" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+              <!-- Aqueous solution -->
+              <polygon points="108,124 212,124 205,193 115,193" fill="#dbeafe" stroke="#1f5a96" stroke-width="1.4"/>
+              <!-- Lid -->
+              <rect x="96" y="72" width="128" height="8" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <!-- Thermometer -->
+              <rect x="148" y="22" width="8" height="148" rx="4" fill="#ffffff" stroke="#1b2430" stroke-width="1.5"/>
+              <circle cx="152" cy="172" r="7" fill="#a23b1e"/>
+              <line x1="152" y1="166" x2="152" y2="90" stroke="#a23b1e" stroke-width="2.4"/>
+              <!-- Stirrer -->
+              <line x1="184" y1="30" x2="184" y2="178" stroke="#1f5a96" stroke-width="2.2"/>
+              <ellipse cx="184" cy="178" rx="12" ry="4" fill="none" stroke="#1f5a96" stroke-width="2"/>
+              <!-- Labels -->
+              <text x="18" y="42" font-size="11.5" font-weight="700" fill="#a23b1e">Thermometer</text>
+              <line x1="94" y1="38" x2="146" y2="44" stroke="#a23b1e" stroke-width="1.2"/>
+              <text x="242" y="46" font-size="11.5" font-weight="700" fill="#1f5a96">Stirrer</text>
+              <line x1="238" y1="42" x2="188" y2="48" stroke="#1f5a96" stroke-width="1.2"/>
+              <text x="242" y="78" font-size="11.5" font-weight="700" fill="#475569">Insulating lid</text>
+              <line x1="238" y1="75" x2="225" y2="76" stroke="#475569" stroke-width="1.2"/>
+              <text x="242" y="128" font-size="11.5" font-weight="700" fill="#1f3a5f">Polystyrene cup</text>
+              <text x="242" y="143" font-size="10.5" fill="#5a6573">(good insulator)</text>
+              <text x="242" y="178" font-size="11.5" font-weight="700" fill="#1f5a96">Reaction solution</text>
+              <text x="242" y="193" font-size="10.5" fill="#5a6573">(bulb submerged)</text>
+            </svg>
+          </div>
+
+          <div class="card top-amber">
+            <h3>Five Standard Assumptions (Memorise for Paper 2)</h3>
+            <ol>
+              <li>The <strong>specific heat capacity</strong> of the dilute aqueous solution equals that of pure water: <strong>4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup></strong>.</li>
+              <li>The <strong>density</strong> of the dilute aqueous solution equals that of pure water: <strong>1.00 g cm<sup>&minus;3</sup></strong> (so 100.0 cm<sup>3</sup> &rarr; 100.0 g).</li>
+              <li>The <strong>heat capacity of the calorimeter</strong> (cup, thermometer, stirrer) is negligible.</li>
+              <li>The reaction goes to <strong>completion</strong> (with one reagent in excess).</li>
+              <li>There are <strong>negligible heat losses</strong> to the surroundings (improved by using a lid and insulating polystyrene).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:16px">
+          <strong>Mixing Two Solutions Rule:</strong> When two aqueous solutions are mixed (for example, 50.0 cm<sup>3</sup> of HCl(aq) + 50.0 cm<sup>3</sup> of NaOH(aq)), the total mass heated is the <strong>sum of both volumes</strong>: <i>m</i> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> = 100.0 g (assuming density = 1.00 g cm<sup>&minus;3</sup>). Keep unrounded intermediate values in your calculator and round only the final &Delta;<i>H</i> to the lowest number of significant figures given.
+        </div>
+
+        <div class="card top-teal" style="margin-top:20px">
+          <h3>Worked Example 2: Excess Iron Powder + Copper(II) Sulfate Solution</h3>
+          <p>Excess iron powder was added to 100.0 cm<sup>3</sup> of 0.200 mol dm<sup>&minus;3</sup> CuSO<sub>4</sub>(aq) in a polystyrene cup: <span class="mono">Fe(s) + CuSO<sub>4</sub>(aq) &rarr; FeSO<sub>4</sub>(aq) + Cu(s)</span>. The maximum temperature rise was 7.5 &deg;C. Determine &Delta;<i>H</i> in kJ mol<sup>&minus;1</sup>.</p>
+          <ol class="steps">
+            <li>Mass of solution (using 1.00 g cm<sup>&minus;3</sup>) = 100.0 g. Calculate <i>Q</i> = 100.0 &times; 4.18 &times; 7.5 = +3135 J = +3.135 kJ.</li>
+            <li>Limiting reactant is CuSO<sub>4</sub>(aq) (since Fe is in excess): <i>n</i> = <i>c</i> &times; <i>V</i> = 0.200 mol dm<sup>&minus;3</sup> &times; 0.1000 dm<sup>3</sup> = 0.0200 mol.</li>
+            <li>&Delta;<i>H</i> = &minus;<i>Q</i> / <i>n</i> = &minus;3.135 kJ / 0.0200 mol = &minus;156.75 kJ mol<sup>&minus;1</sup> = <strong>&minus;160 kJ mol<sup>&minus;1</sup></strong> (2 s.f., limited by 7.5 &deg;C).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="cooling-curve">
+      <div class="wrap">
+        <p class="sec-label sl">Step 3 of 6 &middot; Graphical Correction</p>
+        <h2>Temperature Correction Graphs (Extrapolating Cooling Curves)</h2>
+
+        <p style="max-width:var(--read)">Some reactions (like Zn(s) + CuSO<sub>4</sub>(aq)) are <strong>not instantaneous</strong>. While the reaction is still releasing heat, the cup is simultaneously losing heat to the room, so the thermometer never reaches the true theoretical maximum temperature. Graphical <strong>extrapolation</strong> corrects for this heat loss, assuming a <strong>constant rate of cooling</strong>.</p>
+
+        <div class="bench" style="margin-top:16px">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Cooling-Curve Extrapolation Lab &middot; R1.1.4</span>
+              <h3>Why Extrapolating Back to Mixing Time Gives the True &Delta;<i>T</i></h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Choose exothermic or endothermic cooling curve">
+              <button class="btn active" type="button" data-curve="exo" aria-pressed="true">Exothermic (Zn + CuSO<sub>4</sub>)</button>
+              <button class="btn" type="button" data-curve="endo" aria-pressed="false">Endothermic (NH<sub>4</sub>NO<sub>3</sub> dissolving)</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Toggle the extrapolation line</strong> to compare the raw peak reading (underestimated due to heat loss) with the corrected &Delta;<i>T</i> obtained by extending the linear cooling (or warming) section back to <i>t</i> = 4 min (time of mixing).</div>
+
+          <div class="btn-row" style="margin-bottom:12px">
+            <button class="btn active" type="button" id="extrap-btn" aria-pressed="true">Hide extrapolation line</button>
+          </div>
+
+          <div class="scroll-x">
+            <svg id="cool-svg" viewBox="0 0 660 290" style="width:100%;min-width:500px;display:block" role="img" aria-label="Temperature versus time graph showing pre-mixing baseline, mixing at 4 minutes, cooling curve, and linear extrapolation back to 4 minutes"></svg>
+          </div>
+
+          <div class="stat-row" style="margin-top:14px">
+            <div class="stat"><span class="k">Initial Baseline <i>T</i><sub>i</sub></span><span class="v" id="c-ti">20.0 &deg;C</span></div>
+            <div class="stat"><span class="k">Raw Measured &Delta;<i>T</i></span><span class="v" id="c-raw">+11.5 &deg;C</span></div>
+            <div class="stat"><span class="k">Extrapolated True &Delta;<i>T</i></span><span class="v" id="c-true">+13.4 &deg;C</span></div>
+          </div>
+          <div class="callout wide" id="c-note" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <div class="card top-blue" style="margin-top:18px">
+          <h3>Three-Step Method for Temperature Correction Graphs</h3>
+          <ol class="steps">
+            <li>Record the initial temperature every minute for 3&ndash;4 minutes <em>before</em> mixing to establish a steady baseline <i>T</i><sub>i</sub>.</li>
+            <li>Add the second reactant at a recorded mixing time (e.g. <i>t</i> = 4 min), stir continuously, and keep recording temperature every minute well past the peak as the mixture cools linearly.</li>
+            <li>Draw a straight line of best fit through the linear cooling (or warming) points and <strong>extrapolate backwards</strong> to the exact time of mixing (<i>t</i> = 4 min). Read the vertical difference &Delta;<i>T</i> at <i>t</i> = 4 min.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="combustion-cal">
+      <div class="wrap">
+        <p class="sec-label sl">Step 4 of 6 &middot; Combustion Calorimetry &amp; Tool 1</p>
+        <h2>Combustion Calorimetry &amp; Systematic Error Evaluation</h2>
+
+        <div class="grid-2">
+          <div class="card top-brick">
+            <h3>Spirit Burner &amp; Copper Calorimeter</h3>
+            <svg viewBox="0 0 415 240" style="width:100%;height:auto;display:block" role="img" aria-label="Spirit burner heating water inside a copper calorimeter can with a lid, thermometer, and draught shields">
+              <rect x="0" y="0" width="415" height="240" rx="10" fill="#fdf8f6"/>
+              <!-- Draught shields -->
+              <rect x="66" y="110" width="8" height="106" fill="#94a3b8"/>
+              <rect x="246" y="110" width="8" height="106" fill="#94a3b8"/>
+              <!-- Copper can -->
+              <rect x="108" y="64" width="104" height="82" rx="4" fill="#fed7aa" stroke="#a23b1e" stroke-width="2.4"/>
+              <rect x="111" y="92" width="98" height="51" fill="#dbeafe"/>
+              <rect x="104" y="58" width="112" height="7" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+              <!-- Thermometer -->
+              <rect x="156" y="16" width="7" height="114" rx="3" fill="#ffffff" stroke="#1b2430" stroke-width="1.4"/>
+              <circle cx="159.5" cy="131" r="5.5" fill="#a23b1e"/>
+              <!-- Flame -->
+              <path d="M160 150 C150 162 152 172 160 172 C168 172 170 162 160 150 Z" fill="#f59e0b" stroke="#a23b1e" stroke-width="1.2"/>
+              <!-- Spirit burner -->
+              <rect x="134" y="176" width="52" height="38" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+              <rect x="155" y="169" width="10" height="8" fill="#475569"/>
+              <rect x="137" y="190" width="46" height="21" rx="3" fill="#fef3c7"/>
+              <!-- Labels -->
+              <text x="230" y="34" font-size="11" font-weight="700" fill="#a23b1e">Thermometer</text>
+              <line x1="226" y1="31" x2="165" y2="38" stroke="#a23b1e" stroke-width="1.2"/>
+              <text x="230" y="65" font-size="11" font-weight="700" fill="#475569">Lid (reduces evaporation)</text>
+              <text x="260" y="128" font-size="11" font-weight="700" fill="#1f3a5f">Draught shield</text>
+              <text x="260" y="143" font-size="10" fill="#5a6573">(blocks air currents)</text>
+              <text x="220" y="198" font-size="11" font-weight="700" fill="#7c5100">Spirit burner</text>
+              <text x="220" y="212" font-size="10" fill="#5a6573">(weigh before &amp; after)</text>
+              <text x="160" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">Water (m)</text>
+            </svg>
+          </div>
+
+          <div class="card top-amber">
+            <h3>Why Experimental &Delta;<i>H</i><sub>c</sub> Is Always Less Exothermic (Tool 1, Inquiry 3)</h3>
+            <ul>
+              <li><strong>Heat loss to surroundings (largest error):</strong> hot gases rise around the outside of the copper can and warm the air instead of the water, causing a <strong>smaller measured &Delta;<i>T</i></strong>.</li>
+              <li><strong>Heat absorbed by the calorimeter:</strong> the copper can itself warms up, taking thermal energy that is not counted in <i>m</i><sub>water</sub><i>c</i>&Delta;<i>T</i>.</li>
+              <li><strong>Incomplete combustion:</strong> limited oxygen forms black carbon soot (C) on the base of the can and CO(g), releasing <em>less</em> energy per mole than complete combustion to CO<sub>2</sub>.</li>
+              <li><strong>Evaporation of volatile alcohol</strong> (easily vaporised liquid) from the wick between extinguishing and reweighing makes &Delta;<i>m</i><sub>fuel</sub> appear larger, lowering |&Delta;<i>H</i>|.</li>
+              <li><strong>How to reduce errors:</strong> place the can close to the flame, use a <strong>draught shield</strong>, fit a <strong>lid</strong>, stir the water, cap the wick immediately before reweighing, or use a sealed <strong>bomb calorimeter</strong> (pressurised O<sub>2</sub> vessel submerged in water).</li>
+              <li><strong>Food calorimetry (Tool 1 link):</strong> burning a weighed dry food sample (e.g. a peanut or crisp on a mounted needle) under a water-filled calorimeter follows the exact same <i>Q</i> = <i>mc</i>&Delta;<i>T</i> method to estimate energy per gram (kJ g<sup>&minus;1</sup>), and suffers from the same heat-loss and incomplete-combustion errors.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:16px">
+          <strong>Mixing Two Solutions Rule:</strong> When two aqueous solutions are mixed (for example, 50.0 cm<sup>3</sup> of HCl(aq) + 50.0 cm<sup>3</sup> of NaOH(aq)), the total mass heated is the <strong>sum of both volumes</strong>: <i>m</i> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> = 100.0 g (assuming density = 1.00 g cm<sup>&minus;3</sup>). Keep unrounded intermediate values in your calculator and round only the final &Delta;<i>H</i> to the lowest number of significant figures given.
+        </div>
+
+        <div class="card top-teal" style="margin-top:20px">
+          <h3>Worked Example 3: Spirit Burner Combustion of Propan-1-ol</h3>
+          <p>1.023 g of propan-1-ol (<i>M</i> = 60.11 g mol<sup>&minus;1</sup>) was burned in a spirit burner to heat 200 g of water in a copper calorimeter. The water temperature rose by 30 &deg;C. Calculate the experimental &Delta;<i>H</i><sub>c</sub> and compare it with the Data Booklet value (&minus;2021 kJ mol<sup>&minus;1</sup>).</p>
+          <ol class="steps">
+            <li>Calculate <i>Q</i> = 200 g &times; 4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup> &times; 30 K = +25 080 J = +25.08 kJ.</li>
+            <li>Calculate moles of propan-1-ol burned: <i>n</i> = 1.023 g / 60.11 g mol<sup>&minus;1</sup> = 0.017019 mol.</li>
+            <li>&Delta;<i>H</i><sub>c</sub> = &minus;25.08 kJ / 0.017019 mol = &minus;1473.7 kJ mol<sup>&minus;1</sup> = <strong>&minus;1.5 &times; 10<sup>3</sup> kJ mol<sup>&minus;1</sup></strong> (2 s.f., limited by 30 &deg;C).</li>
+            <li>Percentage error = |(&minus;1474 &minus; (&minus;2021)) / (&minus;2021)| &times; 100% = <strong>27.1%</strong> lower in magnitude, mainly due to heat loss to the surroundings and incomplete combustion.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="calc-bench">
+      <div class="wrap">
+        <p class="sec-label sl">Step 5 of 6 &middot; Interactive Workbench</p>
+        <h2>Interactive Calorimetry Calculator Workbench</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Solver &middot; Q = mc&Delta;T &amp; &Delta;H = &minus;Q/n</span>
+              <h3>Test Solution &amp; Combustion Calorimetry Scenarios Live</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Load calorimetry preset">
+              <button class="btn active" type="button" data-cal="fe" aria-pressed="true">Fe + CuSO<sub>4</sub> (Solution)</button>
+              <button class="btn" type="button" data-cal="prop" aria-pressed="false">Propan-1-ol (Combustion)</button>
+              <button class="btn" type="button" data-cal="nh4" aria-pressed="false">NH<sub>4</sub>NO<sub>3</sub> (Endothermic)</button>
+            </div>
+          </div>
+
+          <div class="try-prompt"><strong>Adjust the sliders below</strong> to see how doubling the water mass halves &Delta;<i>T</i> for the same reaction, or how changing the sign of &Delta;<i>T</i> flips the sign of &Delta;<i>H</i>.</div>
+
+          <div class="slider-row">
+            <label for="cal-m">Mass of water / solution, <i>m</i> (g):</label>
+            <input type="range" id="cal-m" min="50" max="300" step="10" value="100">
+            <span class="mono" id="cal-m-v">100 g</span>
+          </div>
+          <div class="slider-row">
+            <label for="cal-dt">Temperature change, &Delta;<i>T</i> (K or &deg;C):</label>
+            <input type="range" id="cal-dt" min="-15" max="40" step="0.5" value="7.5">
+            <span class="mono" id="cal-dt-v">+7.5 K</span>
+          </div>
+          <div class="slider-row">
+            <label for="cal-n">Moles of limiting reactant / fuel, <i>n</i> (mol):</label>
+            <input type="range" id="cal-n" min="0.005" max="0.100" step="0.001" value="0.020">
+            <span class="mono" id="cal-n-v">0.020 mol</span>
+          </div>
+
+          <div class="stat-row" style="margin-top:16px">
+            <div class="stat"><span class="k">Heat <i>Q</i> = <i>mc</i>&Delta;<i>T</i></span><span class="v" id="out-q">+3135 J</span></div>
+            <div class="stat"><span class="k">Molar &Delta;<i>H</i> = &minus;<i>Q</i> / <i>n</i></span><span class="v" id="out-dh">&minus;156.8 kJ mol<sup>&minus;1</sup></span></div>
+            <div class="stat"><span class="k">Classification</span><span class="v" id="out-cls">Exothermic</span></div>
+          </div>
+          <div class="callout wide" id="cal-work" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label sl">Step 6 of 6 &middot; Exam Practice</p>
+        <h2>Worked Paper 2 Questions &amp; Quick Check (8 Qs)</h2>
+
+        <div class="card top-blue" style="margin-bottom:18px">
+          <h3>Paper 2 Worked Question 1 (5 marks)</h3>
+          <p>50.0 cm<sup>3</sup> of 1.00 mol dm<sup>&minus;3</sup> HCl(aq) is mixed with 50.0 cm<sup>3</sup> of 1.00 mol dm<sup>&minus;3</sup> NaOH(aq) in an insulated polystyrene cup. The temperature rises from 21.2 &deg;C to 27.9 &deg;C.</p>
+          <ol>
+            <li>Calculate the molar enthalpy change of neutralisation, &Delta;<i>H</i><sub>neut</sub>, in kJ mol<sup>&minus;1</sup>. [3]</li>
+            <li>State two assumptions made in your calculation. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li>Total volume = 50.0 + 50.0 = 100.0 cm<sup>3</sup> &rarr; <i>m</i> = 100.0 g; &Delta;<i>T</i> = 27.9 &minus; 21.2 = +6.7 K. <i>Q</i> = 100.0 &times; 4.18 &times; 6.7 = +2800.6 J = +2.801 kJ [1]. <i>n</i>(H<sub>2</sub>O formed) = 0.0500 dm<sup>3</sup> &times; 1.00 mol dm<sup>&minus;3</sup> = 0.0500 mol [1]. &Delta;<i>H</i><sub>neut</sub> = &minus;2.801 / 0.0500 = <strong>&minus;56.0 kJ mol<sup>&minus;1</sup></strong> (or &minus;56 kJ mol<sup>&minus;1</sup> to 2 s.f.) [1].</li>
+                <li>Any two of: density of solution = 1.00 g cm<sup>&minus;3</sup>; specific heat capacity of solution = 4.18 J g<sup>&minus;1</sup> K<sup>&minus;1</sup>; negligible heat absorbed by the polystyrene cup; negligible heat loss to surroundings [2].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-teal" style="margin-bottom:24px">
+          <h3>Paper 2 Worked Question 2 (4 marks)</h3>
+          <p>A student burns 0.720 g of ethanol (<i>M</i> = 46.08 g mol<sup>&minus;1</sup>) in a spirit burner under a copper can containing 150.0 g of water. The water temperature increases by 24.0 &deg;C. The IB Data Booklet value for &Delta;<i>H</i><sub>c</sub><sup>&ominus;</sup>[C<sub>2</sub>H<sub>5</sub>OH] is &minus;1367 kJ mol<sup>&minus;1</sup>.</p>
+          <ol>
+            <li>Calculate the experimental enthalpy of combustion of ethanol in kJ mol<sup>&minus;1</sup>. [2]</li>
+            <li>Explain why the experimental magnitude is smaller than 1367 kJ mol<sup>&minus;1</sup> and suggest one practical improvement. [2]</li>
+          </ol>
+          <details class="reveal">
+            <summary>Show IB Markscheme</summary>
+            <div class="rev-body">
+              <ol>
+                <li><i>Q</i> = 150.0 &times; 4.18 &times; 24.0 = 15 048 J = 15.048 kJ; <i>n</i> = 0.720 / 46.08 = 0.015625 mol [1]. &Delta;<i>H</i><sub>c</sub> = &minus;15.048 / 0.015625 = <strong>&minus;963 kJ mol<sup>&minus;1</sup></strong> [1].</li>
+                <li>Heat is lost to the surroundings / absorbed by the copper can / incomplete combustion produces soot and CO, resulting in a smaller &Delta;<i>T</i> [1]. Improvement: add a draught shield / place a lid on the calorimeter / calibrate the calorimeter's heat capacity / use a bomb calorimeter [1].</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-s4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("s4-calorimetry-and-errors.html");
+
+    /* Cooling curve interactive SVG */
+    let curveMode = "exo";
+    let showExtrap = true;
+
+    function renderCurve() {
+      const svg = byId("cool-svg");
+      const isExo = curveMode === "exo";
+      const pts = isExo
+        ? [[0,20.0],[1,20.0],[2,20.0],[3,20.0],[5,29.5],[6,31.5],[7,31.0],[8,30.2],[9,29.4],[10,28.6]]
+        : [[0,22.0],[1,22.0],[2,22.0],[3,22.0],[5,15.5],[6,14.8],[7,15.3],[8,15.9],[9,16.5],[10,17.1]];
+      const tMin = isExo ? 18 : 11;
+      const tMax = isExo ? 36 : 25;
+      function xMap(t) { return 70 + t * 54; }
+      function yMap(temp) { return 245 - ((temp - tMin) / (tMax - tMin)) * 210; }
+
+      let dots = "";
+      pts.forEach(function (pt) {
+        dots += '<circle cx="' + xMap(pt[0]) + '" cy="' + yMap(pt[1]) + '" r="4.5" fill="#1f5a96"/>';
+      });
+      const baseY = yMap(isExo ? 20.0 : 22.0);
+      const extrapT = isExo ? 33.4 : 13.5;
+      const extrapY = yMap(extrapT);
+      const endPt = pts[pts.length - 1];
+      const startLinear = pts[6];
+      const yTicks = isExo ? [20, 25, 30, 35] : [12, 16, 20, 24];
+      const tickMarkup = yTicks.map(function (tv) {
+        const yy = yMap(tv);
+        return '<line x1="65" y1="' + yy + '" x2="70" y2="' + yy + '" stroke="#1b2430" stroke-width="1.5"/>' +
+               '<text x="61" y="' + (yy + 4) + '" text-anchor="end" font-size="10.5" fill="#5a6573">' + tv + '</text>';
+      }).join("");
+      const extrapLine = showExtrap
+        ? '<line x1="' + xMap(4) + '" y1="' + extrapY + '" x2="' + xMap(10) + '" y2="' + yMap(endPt[1]) + '" stroke="#a23b1e" stroke-width="2.4" stroke-dasharray="6 4"/>' +
+          '<line x1="' + xMap(4) + '" y1="' + baseY + '" x2="' + xMap(4) + '" y2="' + extrapY + '" stroke="#266939" stroke-width="3"/>' +
+          '<circle cx="' + xMap(4) + '" cy="' + extrapY + '" r="5" fill="#a23b1e"/>' +
+          '<text x="' + (xMap(4) + 10) + '" y="' + ((baseY + extrapY) / 2 + 4) + '" font-size="12" font-weight="700" fill="#266939">True &Delta;T = ' + (isExo ? "+13.4" : "&minus;8.5") + ' &deg;C</text>'
+        : '';
+
+      svg.innerHTML =
+        '<rect x="0" y="0" width="660" height="290" rx="12" fill="#f7f9fc"/>' +
+        '<line x1="70" y1="245" x2="70" y2="25" stroke="#1b2430" stroke-width="2"/>' +
+        '<line x1="70" y1="245" x2="625" y2="245" stroke="#1b2430" stroke-width="2"/>' +
+        tickMarkup +
+        '<text x="22" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430" transform="rotate(-90 22 138)">Temperature / &deg;C</text>' +
+        '<text x="348" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b2430">Time / min</text>' +
+        /* Mixing line at t = 4 */
+        '<line x1="' + xMap(4) + '" y1="245" x2="' + xMap(4) + '" y2="30" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+        '<text x="' + xMap(4) + '" y="262" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">4 (mixing)</text>' +
+        '<text x="' + xMap(0) + '" y="262" text-anchor="middle" font-size="11" fill="#5a6573">0</text>' +
+        '<text x="' + xMap(10) + '" y="262" text-anchor="middle" font-size="11" fill="#5a6573">10</text>' +
+        /* Baseline */
+        '<line x1="' + xMap(0) + '" y1="' + baseY + '" x2="' + xMap(4) + '" y2="' + baseY + '" stroke="#1f5a96" stroke-width="2.4"/>' +
+        /* Solid linear cooling/warming fit */
+        '<line x1="' + xMap(startLinear[0]) + '" y1="' + yMap(startLinear[1]) + '" x2="' + xMap(endPt[0]) + '" y2="' + yMap(endPt[1]) + '" stroke="#1f5a96" stroke-width="2.4"/>' +
+        extrapLine + dots;
+
+      byId("c-ti").innerHTML = isExo ? "20.0 &deg;C" : "22.0 &deg;C";
+      byId("c-raw").innerHTML = isExo ? "+11.5 &deg;C" : "&minus;7.2 &deg;C";
+      byId("c-true").innerHTML = isExo ? "+13.4 &deg;C" : "&minus;8.5 &deg;C";
+      byId("c-note").innerHTML = isExo
+        ? "<strong>Exothermic cooling curve:</strong> Because Zn + CuSO<sub>4</sub> takes ~2 minutes to finish, heat escapes during mixing. Extending the linear cooling slope (&minus;0.8 &deg;C min<sup>&minus;1</sup>) back 3 minutes from <i>t</i> = 7 to <i>t</i> = 4 min gives 31.0 + 2.4 = 33.4 &deg;C (true &Delta;<i>T</i> = +13.4 &deg;C, recovering 1.9 &deg;C)."
+        : "<strong>Endothermic warming curve:</strong> As NH<sub>4</sub>NO<sub>3</sub> dissolves, the cold solution absorbs heat from the room. Extrapolating the linear warming section back to <i>t</i> = 4 min recovers the true minimum temperature (true &Delta;<i>T</i> = &minus;8.5 &deg;C instead of &minus;7.2 &deg;C).";
+    }
+
+    const curveBtns = Array.prototype.slice.call(document.querySelectorAll("[data-curve]"));
+    curveBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        curveMode = b.dataset.curve;
+        curveBtns.forEach(function (x) {
+          const on = x === b;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderCurve();
+      });
+    });
+    const extrapBtn = byId("extrap-btn");
+    extrapBtn.addEventListener("click", function () {
+      showExtrap = !showExtrap;
+      extrapBtn.classList.toggle("active", showExtrap);
+      extrapBtn.setAttribute("aria-pressed", showExtrap ? "true" : "false");
+      extrapBtn.textContent = showExtrap ? "Hide extrapolation line" : "Show extrapolation line";
+      renderCurve();
+    });
+    renderCurve();
+
+    /* Calorimetry interactive workbench */
+    const PRESETS = {
+      fe:   { m: 100, dt: 7.5,  n: 0.020 },
+      prop: { m: 200, dt: 30.0, n: 0.017 },
+      nh4:  { m: 100, dt: -4.0, n: 0.065 }
+    };
+    const mIn = byId("cal-m"), dtIn = byId("cal-dt"), nIn = byId("cal-n");
+    function updateCalc() {
+      const m = parseFloat(mIn.value);
+      const dt = parseFloat(dtIn.value);
+      const n = parseFloat(nIn.value);
+      byId("cal-m-v").textContent = m + " g";
+      byId("cal-dt-v").textContent = (dt > 0 ? "+" : "") + dt.toFixed(1) + " K";
+      byId("cal-n-v").textContent = n.toFixed(3) + " mol";
+      const q = m * 4.18 * dt;
+      let dh = -(q / 1000) / n;
+      if (Math.abs(dh) < 0.05) dh = 0;
+      const qRound = Math.abs(q) < 0.5 ? 0 : Math.round(q);
+      byId("out-q").textContent = (qRound > 0 ? "+" : "") + qRound + " J";
+      byId("out-dh").innerHTML = (dh > 0 ? "+" : "") + dh.toFixed(1) + " kJ mol<sup>&minus;1</sup>";
+      byId("out-cls").textContent = dt > 0 ? "Exothermic (ΔH < 0)" : (dt < 0 ? "Endothermic (ΔH > 0)" : "No change");
+      byId("cal-work").innerHTML =
+        "<strong>Working:</strong> <i>Q</i> = " + m + " &times; 4.18 &times; (" + dt.toFixed(1) + ") = " + qRound + " J = " + (qRound / 1000).toFixed(3) + " kJ. " +
+        "Then &Delta;<i>H</i> = &minus;(" + (qRound / 1000).toFixed(3) + " kJ) / " + n.toFixed(3) + " mol = <strong>" + (dh > 0 ? "+" : "") + dh.toFixed(1) + " kJ mol<sup>&minus;1</sup></strong>.";
+    }
+    const calBtns = Array.prototype.slice.call(document.querySelectorAll("[data-cal]"));
+    calBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        const pr = PRESETS[b.dataset.cal];
+        mIn.value = pr.m; dtIn.value = pr.dt; nIn.value = pr.n;
+        calBtns.forEach(function (x) {
+          const on = x === b;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        updateCalc();
+      });
+    });
+    [mIn, dtIn, nIn].forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        calBtns.forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+        updateCalc();
+      });
+    });
+    updateCalc();
+
+    quickCheck(byId("qc-s4"), [
+      {
+        q: "In a spirit-burner combustion calorimetry experiment, which mass should be substituted for <i>m</i> in <i>Q</i> = <i>mc</i>&Delta;<i>T</i>?",
+        o: [
+          "The mass of water in the calorimeter being heated",
+          "The mass of fuel burned in the spirit burner",
+          "The combined mass of the spirit burner and the fuel",
+          "The mass of carbon dioxide gas produced"
+        ],
+        a: 0,
+        e: "Q = mcΔT calculates the thermal energy absorbed by the water, so m must be the mass of the water (and c = 4.18 J g⁻¹ K⁻¹)."
+      },
+      {
+        q: "50.0 cm<sup>3</sup> of 2.00 mol dm<sup>&minus;3</sup> HCl is mixed with 50.0 cm<sup>3</sup> of 2.00 mol dm<sup>&minus;3</sup> NaOH. Assuming density = 1.00 g cm<sup>&minus;3</sup>, what value of <i>m</i> should be used in <i>Q</i> = <i>mc</i>&Delta;<i>T</i>?",
+        o: [
+          "50.0 g",
+          "100.0 g",
+          "200.0 g",
+          "4.00 g"
+        ],
+        a: 1,
+        e: "Both solutions mix together to form 100.0 cm³ of aqueous solution, which is all heated by the reaction, so m = 100.0 g."
+      },
+      {
+        q: "Why is a linear cooling curve extrapolated back to the time of mixing in a slow displacement reaction?",
+        o: [
+          "To convert Celsius into Kelvin automatically",
+          "To find the molar mass of the metal powder",
+          "To compensate for heat lost to the surroundings while the reaction was taking place",
+          "To measure the activation energy of the reaction"
+        ],
+        a: 2,
+        e: "During a non-instantaneous reaction, heat escapes before the peak is reached; extrapolating the cooling line back to mixing time estimates the true ΔT."
+      },
+      {
+        q: "Which assumption is made when extrapolating the cooling section of a temperature-time graph as a straight line?",
+        o: [
+          "The reaction is endothermic.",
+          "No heat is lost to the surroundings after mixing.",
+          "The specific heat capacity increases with time.",
+          "The rate of cooling is constant."
+        ],
+        a: 3,
+        e: "A straight-line extrapolation assumes that the mixture cools at a constant rate over that small temperature interval."
+      },
+      {
+        q: "When 0.0500 mol of a salt dissolves in 100.0 g of water, the temperature drops by 3.00 K. What is &Delta;<i>H</i><sub>sol</sub>?",
+        o: [
+          "+25.1 kJ mol<sup>&minus;1</sup>",
+          "&minus;25.1 kJ mol<sup>&minus;1</sup>",
+          "+1254 kJ mol<sup>&minus;1</sup>",
+          "&minus;1.25 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 0,
+        e: "Q = 100.0 × 4.18 × (−3.00) = −1254 J = −1.254 kJ; ΔH = −Q / n = +1.254 / 0.0500 = +25.1 kJ mol⁻¹ (endothermic)."
+      },
+      {
+        q: "In a spirit-burner experiment, black soot forms on the bottom of the copper can. How does this affect the calculated magnitude of &Delta;<i>H</i><sub>c</sub>?",
+        o: [
+          "It makes &Delta;<i>H</i><sub>c</sub> more exothermic than the Data Booklet value.",
+          "It makes &Delta;<i>H</i><sub>c</sub> less exothermic (smaller magnitude) due to incomplete combustion.",
+          "It has no effect because soot cancels out in <i>Q</i> = <i>mc</i>&Delta;<i>T</i>.",
+          "It flips the sign of &Delta;<i>H</i><sub>c</sub> from negative to positive."
+        ],
+        a: 1,
+        e: "Black soot indicates incomplete combustion, which releases less thermal energy per mole of fuel burned, giving a smaller &Delta;<i>T</i> and a less exothermic &Delta;<i>H</i><sub>c</sub>."
+      },
+      {
+        q: "Excess Zn(s) is added to 50.0 cm<sup>3</sup> of 0.400 mol dm<sup>&minus;3</sup> CuSO<sub>4</sub>(aq). What value of <i>n</i> is used in &Delta;<i>H</i> = &minus;<i>Q</i> / <i>n</i>?",
+        o: [
+          "0.400 mol",
+          "20.0 mol",
+          "0.0200 mol",
+          "0.0500 mol"
+        ],
+        a: 2,
+        e: "CuSO₄ is the limiting reactant: n = c × V = 0.400 mol dm⁻³ × 0.0500 dm³ = 0.0200 mol."
+      },
+      {
+        q: "If 0.0250 mol of methanol heats 150.0 g of water by 20.0 K, what is the experimental &Delta;<i>H</i><sub>c</sub>?",
+        o: [
+          "+502 kJ mol<sup>&minus;1</sup>",
+          "&minus;12.5 kJ mol<sup>&minus;1</sup>",
+          "&minus;314 kJ mol<sup>&minus;1</sup>",
+          "&minus;502 kJ mol<sup>&minus;1</sup>"
+        ],
+        a: 3,
+        e: "Q = 150.0 × 4.18 × 20.0 = 12 540 J = 12.54 kJ; ΔH = −12.54 / 0.0250 = −501.6 ≈ −502 kJ mol⁻¹."
+      }
+    ], { title: "S4 Quick Check (8 Questions)" });
+  </script>
+</body>
+</html>

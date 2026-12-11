@@ -122,9 +122,9 @@
           <div class="card top-teal">
             <h3>What Convergence Proves About the Atom</h3>
             <ul>
-              <li><strong>Energy levels themselves converge at higher energy:</strong> The gap between <i>n</i> = 1 and <i>n</i> = 2 is huge (75% of the total ionisation energy!). The gap from <i>n</i> = 2 to <i>n</i> = 3 is much smaller, <i>n</i> = 3 to <i>n</i> = 4 smaller still, and so on.</li>
+              <li><strong>Energy levels themselves converge at higher energy:</strong> The gap between <i>n</i> = 1 and <i>n</i> = 2 is huge (75% of the total ionisation energy). The gap from <i>n</i> = 2 to <i>n</i> = 3 is much smaller, <i>n</i> = 3 to <i>n</i> = 4 smaller still, and so on.</li>
               <li><strong>Maximum energy = ionisation (<i>n</i> = &infin;):</strong> Because consecutive energy levels get closer together, an electron reaches a finite upper energy limit (<i>n</i> = &infin;) where it completely escapes the nucleus's electrostatic attraction.</li>
-              <li><strong>HL bridge (S1.3.6):</strong> At HL, the frequency of this convergence limit (<i>n</i> = &infin; &rarr; <i>n</i> = 1) is used to calculate the exact first ionisation energy of hydrogen!</li>
+              <li><strong>HL bridge (S1.3.6):</strong> At HL, the frequency of this convergence limit (<i>n</i> = &infin; &rarr; <i>n</i> = 1) is used to calculate the exact first ionisation energy of hydrogen.</li>
             </ul>
           </div>
         </div>
@@ -189,8 +189,29 @@
           </div>
         </div>
 
+        <h3 style="margin-top:22px">Seeing Convergence Numerically: Hydrogen's Four Visible Lines (<i>n</i> &rarr; 2)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transition</th>
+                <th>Colour</th>
+                <th>Wavelength (<i>&lambda;</i>)</th>
+                <th>Gap from Previous Line</th>
+                <th>Energy Released (&Delta;<i>E</i>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><i>n</i> = 3 &rarr; <i>n</i> = 2</strong></td><td>Red</td><td>656.3 nm</td><td>Start of visible series</td><td>182 kJ mol<sup>&minus;1</sup></td></tr>
+              <tr><td><strong><i>n</i> = 4 &rarr; <i>n</i> = 2</strong></td><td>Cyan (blue-green)</td><td>486.1 nm</td><td><strong>170.2 nm</strong></td><td>246 kJ mol<sup>&minus;1</sup> (+64)</td></tr>
+              <tr><td><strong><i>n</i> = 5 &rarr; <i>n</i> = 2</strong></td><td>Blue</td><td>434.0 nm</td><td><strong>52.1 nm</strong> (much closer)</td><td>276 kJ mol<sup>&minus;1</sup> (+30)</td></tr>
+              <tr><td><strong><i>n</i> = 6 &rarr; <i>n</i> = 2</strong></td><td>Violet</td><td>410.2 nm</td><td><strong>23.8 nm</strong> (converging rapidly)</td><td>292 kJ mol<sup>&minus;1</sup> (+16)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="callout" style="margin-top:18px">
-          <strong>Markscheme Sketching Rules for Energy Levels:</strong> Whenever an IB Paper 2 question asks you to draw the energy levels of hydrogen (<i>n</i> = 1 to <i>n</i> = 5 or <i>n</i> = &infin;), you MUST draw the horizontal lines <strong>getting progressively closer together as <i>n</i> increases</strong> (never equally spaced!). Also check arrow direction: <strong>downward arrows = emission</strong>; <strong>upward arrows = absorption</strong>.
+          <strong>Markscheme Sketching Rules for Energy Levels:</strong> Whenever an IB Paper 2 question asks you to draw the energy levels of hydrogen (<i>n</i> = 1 to <i>n</i> = 5 or <i>n</i> = &infin;), you MUST draw the horizontal lines <strong>getting progressively closer together as <i>n</i> increases</strong> (never equally spaced). Also check arrow direction: <strong>downward arrows = emission</strong>; <strong>upward arrows = absorption</strong>.
         </div>
       </div>
     </section>
@@ -208,10 +229,10 @@
               <h3>Click a Series or Specific Transition</h3>
             </div>
             <div class="btn-row" role="group" aria-label="Filter hydrogen emission series">
-              <button class="btn active" type="button" data-series="vis">Visible (to <i>n</i> = 2)</button>
-              <button class="btn" type="button" data-series="uv">Ultraviolet (to <i>n</i> = 1)</button>
-              <button class="btn" type="button" data-series="ir">Infrared (to <i>n</i> = 3)</button>
-              <button class="btn" type="button" data-series="all">Show All 3 Series</button>
+              <button class="btn active" type="button" data-series="vis" aria-pressed="true">Visible (to <i>n</i> = 2)</button>
+              <button class="btn" type="button" data-series="uv" aria-pressed="false">Ultraviolet (to <i>n</i> = 1)</button>
+              <button class="btn" type="button" data-series="ir" aria-pressed="false">Infrared (to <i>n</i> = 3)</button>
+              <button class="btn" type="button" data-series="all" aria-pressed="false">Show All 3 Series</button>
             </div>
           </div>
 
@@ -221,10 +242,11 @@
 
           <div class="grid-2" style="margin-top:14px;align-items:stretch">
             <div class="scroll-x">
-              <svg id="h-ladder-svg" viewBox="0 0 760 345" style="width:100%;min-width:520px;display:block;border-radius:10px;background:#f8fafc;border:1px solid #d7e0ea" role="img" aria-label="Hydrogen atom converging energy level diagram showing transitions to n=1 UV, n=2 visible, and n=3 infrared"></svg>
+              <svg id="h-ladder-svg" viewBox="0 0 760 345" style="width:100%;min-width:440px;display:block;border-radius:10px;background:#f8fafc;border:1px solid #d7e0ea" role="img" aria-label="Hydrogen atom converging energy level diagram showing transitions to n=1 UV, n=2 visible, and n=3 infrared"></svg>
             </div>
             <div class="card" style="padding:12px;display:grid;justify-items:center;align-content:center;gap:6px">
-              <canvas id="bohr-canvas" width="300" height="300" style="width:100%;max-width:290px;aspect-ratio:1/1;display:block;border-radius:10px;background:#0d1320" aria-label="Animated Bohr model of hydrogen showing electron dropping between shells and emitting a quantised photon"></canvas>
+              <canvas id="bohr-canvas" width="300" height="300" style="width:100%;max-width:290px;aspect-ratio:1/1;display:block;border-radius:10px;background:#0d1320" role="img" aria-label="Animated Bohr model of hydrogen showing electron dropping between shells and emitting a quantised photon"></canvas>
+              <button class="btn" id="bohr-toggle" type="button" style="font-size:13px;padding:4px 12px">Pause animation</button>
               <p class="muted" style="font-size:12.5px;text-align:center;margin:0">Live quantum jump: electron falls from upper shell to lower shell and emits a single photon (&Delta;<i>E</i> = <i>hf</i>).</p>
             </div>
           </div>
@@ -279,6 +301,41 @@
             <p><strong>Correction:</strong> Transitions to <i>n</i> = 1 have the largest energy gap and emit high-energy <strong>ultraviolet (UV)</strong> photons. Visible light comes strictly from transitions falling to <strong><i>n</i> = 2</strong>; infrared comes from transitions falling to <strong><i>n</i> = 3</strong>.</p>
           </div>
         </div>
+
+        <h3 style="margin-top:26px">Worked IB Paper 2 Questions</h3>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card top-blue">
+            <h4>Paper 2 Question 1 &middot; Convergence &amp; Energy Levels [4 marks]</h4>
+            <p>(a) State what happens to the spacing between lines in the visible emission spectrum of hydrogen as frequency increases. [1]</p>
+            <p>(b) Explain what this observation reveals about the energy levels in the hydrogen atom. [2]</p>
+            <p>(c) State what the limit of convergence represents for an electron in the hydrogen atom. [1]</p>
+            <details class="reveal">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [1]:</strong> The lines get closer together (converge) as frequency increases (towards the violet end).</li>
+                  <li><strong>(b) [2]:</strong> The main energy levels (<i>n</i> = 1, 2, 3, ...) get progressively closer together in energy as <i>n</i> increases [1], so the energy differences (&Delta;<i>E</i>) between adjacent high levels become smaller and smaller [1].</li>
+                  <li><strong>(c) [1]:</strong> Ionisation (the electron escapes the electrostatic attraction of the nucleus at <i>n</i> = &infin;).</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="card top-teal">
+            <h4>Paper 2 Question 2 &middot; Transitions &amp; Bohr's Limitations [4 marks]</h4>
+            <p>(a) Identify whether each transition in hydrogen represents UV emission, visible emission, IR emission, or absorption: (i) <i>n</i> = 4 &rarr; <i>n</i> = 1; (ii) <i>n</i> = 5 &rarr; <i>n</i> = 2; (iii) <i>n</i> = 2 &rarr; <i>n</i> = 4. [3]</p>
+            <p>(b) State one reason why Bohr's 1913 model could not explain the line emission spectrum of helium. [1]</p>
+            <details class="reveal">
+              <summary>Show IB markscheme</summary>
+              <div class="step-calc" style="margin-top:10px">
+                <ol>
+                  <li><strong>(a) [3]:</strong> (i) <i>n</i> = 4 &rarr; <i>n</i> = 1: <strong>UV emission</strong> [1]; (ii) <i>n</i> = 5 &rarr; <i>n</i> = 2: <strong>visible emission</strong> [1]; (iii) <i>n</i> = 2 &rarr; <i>n</i> = 4: <strong>absorption</strong> (moving to a higher level) [1].</li>
+                  <li><strong>(b) [1]:</strong> Helium has two electrons (multi-electron atom), so electron-electron repulsions split main shells into sublevels that Bohr's one-electron model cannot predict.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -331,22 +388,40 @@
     const hStats = byId("h-stats");
     const hExplain = byId("h-explain");
 
+    let lastRenderedSeries = null;
+
     function renderHSim() {
-      seriesBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.series === curSeries); });
+      seriesBtns.forEach(function (b) {
+        const act = b.dataset.series === curSeries;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
 
       const visibleTrans = curSeries === "all" ? TRANS : TRANS.filter(function (t) { return t.series === curSeries; });
       if (!visibleTrans.some(function (t) { return t.id === curTransId; })) {
         curTransId = visibleTrans[0].id;
       }
 
-      transBtnsHost.innerHTML = "";
-      visibleTrans.forEach(function (t) {
-        const fromTxt = t.from === 7 ? "&infin;" : t.from;
-        const b = el("button", "btn" + (t.id === curTransId ? " active" : ""), "<i>n</i> = " + fromTxt + " &rarr; " + t.to);
-        b.type = "button";
-        b.addEventListener("click", function () { curTransId = t.id; renderHSim(); });
-        transBtnsHost.appendChild(b);
-      });
+      if (lastRenderedSeries !== curSeries) {
+        lastRenderedSeries = curSeries;
+        transBtnsHost.innerHTML = "";
+        visibleTrans.forEach(function (t) {
+          const fromTxt = t.from === 7 ? "&infin;" : t.from;
+          const act = t.id === curTransId;
+          const b = el("button", "btn" + (act ? " active" : ""), "<i>n</i> = " + fromTxt + " &rarr; " + t.to);
+          b.type = "button";
+          b.dataset.tid = t.id;
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+          b.addEventListener("click", function () { curTransId = t.id; renderHSim(); });
+          transBtnsHost.appendChild(b);
+        });
+      } else {
+        transBtnsHost.querySelectorAll("button").forEach(function (b) {
+          const act = b.dataset.tid === curTransId;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+      }
 
       const activeT = TRANS.find(function (t) { return t.id === curTransId; });
 
@@ -411,6 +486,7 @@
           ? "All drops ending at <i>n</i> = 2 release medium-energy photons in the <strong>visible</strong> spectrum (red 3&rarr;2 up to violet 6&rarr;2)."
           : "All drops ending at <i>n</i> = 3 cross small upper-shell energy gaps and therefore emit low-energy <strong>infrared (IR)</strong> photons.");
       hExplain.innerHTML = '<div class="callout-title">Transition <i>n</i> = ' + fromTxt + ' &rarr; <i>n</i> = ' + activeT.to + ' (' + activeT.reg + ')</div><p>' + activeT.note + ' ' + seriesContext + '</p>';
+      if (typeof drawBohrJump === "function") drawBohrJump();
     }
 
     seriesBtns.forEach(function (b) {
@@ -455,7 +531,7 @@
       bohrCtx.fillText("+", cx, cy + 3.5);
 
       /* Cycle: 0..0.35 orbit upper -> 0.35..0.55 jump down -> 0.55..1.0 orbit lower + photon flies out */
-      const phase = reduceMotionS2 ? 0.68 : (bohrT % 1);
+      const phase = (bohrPaused && bohrT === 0) ? 0.68 : (bohrT % 1);
       const rHi = radii[t.from];
       const rLo = radii[t.to];
       let rCur = rLo;
@@ -505,7 +581,7 @@
         bohrCtx.fillStyle = "#f8fafc";
         bohrCtx.font = "700 10.5px -apple-system, sans-serif";
         bohrCtx.textAlign = "center";
-        bohrCtx.fillText("h\u03BD (" + t.nm + " nm)", px0 + 18, cy - 16);
+        bohrCtx.fillText("hf (" + t.nm + " nm)", px0 + 18, cy - 16);
       }
 
       bohrCtx.fillStyle = "#cbd5e1";
@@ -517,17 +593,42 @@
       bohrCtx.fillText("\u0394E = " + t.dE + " kJ mol\u207B\u00B9", 12, 288);
     }
 
-    renderHSim();
-    drawBohrJump();
-    if (!reduceMotionS2) {
-      (function animBohr() {
+    const bohrToggleBtn = byId("bohr-toggle");
+    const bohrSection = byId("h-sim");
+    let bohrPaused = reduceMotionS2;
+    let bohrRafId = null;
+    function stopBohrLoop() {
+      if (bohrRafId) { cancelAnimationFrame(bohrRafId); bohrRafId = null; }
+    }
+    function syncBohrLoop() {
+      const visible = !bohrPaused && !document.hidden && (!bohrSection || !bohrSection.hidden);
+      if (visible) startBohrLoop();
+      else stopBohrLoop();
+    }
+    if (bohrToggleBtn) {
+      bohrToggleBtn.textContent = bohrPaused ? "Play animation" : "Pause animation";
+      bohrToggleBtn.addEventListener("click", function () {
+        bohrPaused = !bohrPaused;
+        bohrToggleBtn.textContent = bohrPaused ? "Play animation" : "Pause animation";
+        syncBohrLoop();
+      });
+    }
+    function startBohrLoop() {
+      if (bohrRafId || bohrPaused) return;
+      function animBohr() {
+        if (bohrPaused || document.hidden || (bohrSection && bohrSection.hidden)) { bohrRafId = null; return; }
         bohrT += 0.006;
         drawBohrJump();
-        requestAnimationFrame(animBohr);
-      })();
+        bohrRafId = requestAnimationFrame(animBohr);
+      }
+      bohrRafId = requestAnimationFrame(animBohr);
     }
+    renderHSim();
+    document.addEventListener("visibilitychange", syncBohrLoop);
+    document.addEventListener("stepchange", syncBohrLoop);
+    syncBohrLoop();
 
-    /* Quick Check S2: 6 questions [3, 1, 0, 2, 3, 1] */
+    /* Quick Check S2: 8 questions [3, 1, 0, 2, 3, 1, 0, 2] */
     quickCheck(byId("qc-s2"), [
       {
         q: "Which electron transition in a hydrogen atom emits radiation in the <strong>ultraviolet (UV)</strong> region?",
@@ -541,23 +642,23 @@
         e: "Emission requires falling to a lower shell. Drops to <i>n</i> = 1 have the largest energy gaps and emit ultraviolet (UV) photons."
       },
       {
-        q: "In the visible emission spectrum of hydrogen, which transition produces the <strong>red</strong> line (longest wavelength, lowest visible energy)?",
+        q: "In the visible emission spectrum of hydrogen, which transition produces the <strong>violet</strong> line (shortest visible wavelength, 410 nm)?",
         o: [
-          "<i>n</i> = 6 &rarr; <i>n</i> = 2",
           "<i>n</i> = 3 &rarr; <i>n</i> = 2",
-          "<i>n</i> = 2 &rarr; <i>n</i> = 3",
-          "<i>n</i> = 2 &rarr; <i>n</i> = 1"
+          "<i>n</i> = 6 &rarr; <i>n</i> = 2",
+          "<i>n</i> = 2 &rarr; <i>n</i> = 6",
+          "<i>n</i> = 6 &rarr; <i>n</i> = 1"
         ],
         a: 1,
-        e: "Visible lines all end at <i>n</i> = 2. Red has the lowest energy in the visible region, so it corresponds to the smallest drop to <i>n</i> = 2: <i>n</i> = 3 &rarr; <i>n</i> = 2 (656 nm)."
+        e: "Visible lines end at <i>n</i> = 2. Violet has the highest energy among the four main visible lines, corresponding to <i>n</i> = 6 &rarr; <i>n</i> = 2 (410 nm)."
       },
       {
         q: "Why do the lines in each series of the hydrogen emission spectrum converge at higher frequencies?",
         o: [
-          "The main energy levels themselves get closer together in energy as <i>n</i> increases",
-          "Electrons move slower in higher energy levels",
-          "The speed of light decreases at higher frequencies",
-          "Higher energy levels hold fewer electrons"
+          "Main energy levels get closer in energy as <i>n</i> rises",
+          "Electrons slow down sharply in higher energy shells",
+          "The speed of light falls steadily at higher frequency",
+          "Outer energy levels hold progressively fewer electrons"
         ],
         a: 0,
         e: "Because consecutive shells (<i>n</i> = 3, 4, 5, 6...) are spaced closer and closer in energy, transitions from higher levels differ by progressively smaller amounts of energy and frequency."
@@ -576,26 +677,48 @@
       {
         q: "What physical process corresponds to the convergence limit (<i>n</i> = &infin;) of the hydrogen emission spectrum?",
         o: [
-          "The electron colliding with the nucleus",
-          "Formation of a continuous rainbow from white light",
-          "Excitation from <i>n</i> = 1 to <i>n</i> = 2",
-          "Complete removal of the electron from the atom (ionisation)"
+          "An electron colliding directly with the nucleus",
+          "White light dispersing into a continuous rainbow",
+          "Excitation of an electron from <i>n</i> = 1 to <i>n</i> = 2",
+          "Complete removal of the electron from the atom"
         ],
         a: 3,
-        e: "At <i>n</i> = &infin;, the electron reaches its maximum bound energy and escapes the attraction of the nucleus, forming an H<sup>+</sup> ion."
+        e: "At <i>n</i> = &infin;, the electron reaches its maximum bound energy and escapes the attraction of the nucleus (ionisation), forming an H<sup>+</sup> ion."
       },
       {
         q: "Which statement correctly identifies a limitation of Bohr's 1913 atomic model?",
         o: [
           "It cannot explain why hydrogen emits discrete spectral lines",
-          "It only works accurately for one-electron species like hydrogen and does not explain multi-electron spectra",
-          "It assumes energy is continuous rather than quantised",
-          "It predicts that transitions to <i>n</i> = 1 emit infrared light"
+          "It fails to explain the line spectra of multi-electron atoms",
+          "It assumes electron energy is continuous rather than quantised",
+          "It predicts that transitions to <i>n</i> = 1 emit infrared photons"
         ],
         a: 1,
         e: "Bohr's model explained hydrogen's line spectrum using quantised levels, but assumed fixed spherical orbits and failed for multi-electron atoms."
+      },
+      {
+        q: "Which electron transition in hydrogen releases the <strong>largest</strong> amount of energy?",
+        o: [
+          "<i>n</i> = 2 &rarr; <i>n</i> = 1",
+          "<i>n</i> = 6 &rarr; <i>n</i> = 2",
+          "<i>n</i> = 6 &rarr; <i>n</i> = 3",
+          "<i>n</i> = 4 &rarr; <i>n</i> = 2"
+        ],
+        a: 0,
+        e: "Because energy levels converge rapidly as <i>n</i> rises, the single <i>n</i> = 2 &rarr; 1 gap (984 kJ mol<sup>&minus;1</sup>, UV) is more than three times larger than <i>n</i> = 6 &rarr; 2 (292 kJ mol<sup>&minus;1</sup>, visible violet)."
+      },
+      {
+        q: "Which transition in the hydrogen atom represents <strong>absorption</strong> of a visible photon?",
+        o: [
+          "<i>n</i> = 5 &rarr; <i>n</i> = 2",
+          "<i>n</i> = 1 &rarr; <i>n</i> = 5",
+          "<i>n</i> = 2 &rarr; <i>n</i> = 5",
+          "<i>n</i> = 3 &rarr; <i>n</i> = 5"
+        ],
+        a: 2,
+        e: "Absorption moves an electron upward to a higher energy level. Transitions between <i>n</i> = 2 and higher shells lie in the visible region, so <i>n</i> = 2 &rarr; <i>n</i> = 5 absorbs a blue visible photon (434 nm)."
       }
-    ], { title: "S2 Quick Check (6 questions)", note: "Test your understanding of hydrogen transitions, convergence, and Bohr's model." });
+    ], { title: "S2 Quick Check (8 questions)", note: "Test your understanding of hydrogen transitions, convergence, and Bohr's model." });
   </script>
 </body>
 </html>

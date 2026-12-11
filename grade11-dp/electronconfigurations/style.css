@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Structure 1.2: The Nuclear Atom · Spacious Student-First Design System
+   Structure 1.3: Electron Configurations · Spacious Student-First Design System
    Dr Samuel Lee · ISNS · Cikgu Kimia
    Designed for calm visual clarity, generous whitespace, and one-step-at-a-time flow.
    Zero external CDN requests (works offline in China).
@@ -482,10 +482,11 @@ section.block > .wrap {
   letter-spacing: 0.06em;
   color: var(--navy);
 }
-.callout.hl .callout-title { color: var(--purple); }
-.callout.warn .callout-title { color: var(--amber); }
+.callout.hl .callout-title, .callout.purple .callout-title { color: var(--purple); }
+.callout.warn .callout-title, .callout.amber .callout-title { color: var(--amber); }
 .callout.trap .callout-title { color: var(--bad); }
-.callout.good .callout-title { color: var(--good); }
+.callout.good .callout-title, .callout.teal .callout-title { color: var(--good); }
+.callout.wide p, .callout.wide li { max-width: none; }
 
 /* ---------- Airy Grids & Cards ---------- */
 .grid-2 {
@@ -1497,4 +1498,22 @@ select, input[type="text"], input[type="number"] { max-width: 100%; }
 }
 .stat-box.hl-box { background: #f6f2fb; border-color: #d6c5ec; }
 .stat-box.hl-box .sv { color: #4c2678; }
+
+/* ---------- V2 Audit Polish: Badges, Nested Tables, Hover, Motion & Print ---------- */
+.badge.trap {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border: 1px solid #f0b8b8;
+}
+.card .table-wrap > table { min-width: 0; }
+.map-node:hover rect, .map-node:focus-visible rect { filter: brightness(0.96); }
+.map-node:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media print {
+  canvas, .stat, .eq-block { break-inside: avoid; }
+}
+
 
