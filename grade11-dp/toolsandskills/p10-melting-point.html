@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 10: Melting Point Determination · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 10</span>
+          <span class="s">m.p.</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 10 of 10</span> Practical Book &sect;2.9 (Video #11: 3 Videos) &middot; SL &amp; HL</p>
+          <h1>Melting Point Determination (Purity, Mixed m.p. &amp; Aspirin)</h1>
+          <p class="lead">Melting point determination identifies solid organic compounds and evaluates purity after synthesis or recrystallisation. Apply lattice-disruption theory, capillary packing, slow 1&ndash;2 &deg;C min<sup>&minus;1</sup> heating, mixed melting points, and Paper 1B evaluations.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Pure vs impure theory &amp; apparatus SVG</a>
+            <a href="#sop"><span class="n">2</span> 12-step capillary procedure &amp; mixed m.p. test</a>
+            <a href="#errors"><span class="n">3</span> Errors, directional effects &amp; improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive melting point purity diagnostician</a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Lattice Disruption &amp; Apparatus</p>
+        <h2>How Impurities Affect Melting Point &amp; Apparatus Setup</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Pure vs Impure Melting Behaviour</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Pure solid:</strong> melts sharply over a <strong>narrow 1&ndash;2 &deg;C range</strong> right at the literature value (e.g. pure aspirin <strong>138&ndash;140 &deg;C</strong>; benzoic acid <strong>122 &deg;C</strong>; salicylic acid <strong>159 &deg;C</strong>; naphthalene <strong>80 &deg;C</strong>).</li>
+              <li><strong>Impure solid:</strong> impurities disrupt the regular crystal lattice and weaken intermolecular packing &rarr; two simultaneous signatures:
+                <br>1. <strong>Depressed (lower) onset temperature</strong> (when the first liquid droplet appears), AND
+                <br>2. <strong>Broad melting range</strong> (often &gt; 5 &deg;C wide, e.g. 122&ndash;133 &deg;C).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>The Mixed Melting Point Test (Confirming Identity)</h3>
+            <p>Suppose your unknown melts sharply at 121&ndash;122 &deg;C, matching two literature candidates (A and B). How do you confirm which one it is?</p>
+            <ul style="margin-top:8px">
+              <li>Grind a <strong>50:50 mixture</strong> of your unknown with an authentic sample of pure A and measure its melting point:</li>
+              <li><strong>Still sharp at 121&ndash;122 &deg;C:</strong> they are the <strong>same compound</strong> (unknown = A).</li>
+              <li><strong>Depressed &amp; broadened (e.g. 104&ndash;114 &deg;C):</strong> A acts as an impurity &rarr; they are <strong>different compounds</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Thiele Tube / Oil Bath &amp; Magnified Capillary Melting Stages</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 780 210" style="width:100%;min-width:580px;height:auto;display:block" role="img" aria-label="Melting point apparatus showing thermometer with capillary tube packed 2-3 mm aligned next to bulb inside oil bath, plus magnified view of solid, onset of melting, and fully melted clear liquid">
+              <rect x="0" y="0" width="780" height="210" rx="10" fill="#f7f9fc"/>
+              <!-- Left: Apparatus -->
+              <rect x="16" y="16" width="330" height="178" rx="8" fill="#ffffff" stroke="#d5dde6"/>
+              <text x="181" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f5a96">Oil Bath / Thiele Tube Alignment</text>
+              <!-- Oil bath beaker (oil fill starts at y=96 so rubber band at y=86 sits ABOVE oil) -->
+              <rect x="52" y="76" width="110" height="96" rx="4" fill="#ffffff" stroke="#9a5200" stroke-width="2"/>
+              <rect x="54" y="96" width="106" height="74" rx="2" fill="#fef3c7"/>
+              <text x="107" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c5100">Mineral oil bath</text>
+              <!-- Thermometer -->
+              <rect x="92" y="44" width="8" height="96" rx="3" fill="#ffffff" stroke="#1b2430" stroke-width="1.5"/>
+              <circle cx="96" cy="142" r="6" fill="#b91c1c"/>
+              <!-- Capillary tube -->
+              <rect x="106" y="68" width="6" height="78" rx="2" fill="#ffffff" stroke="#1f5a96" stroke-width="1.4"/>
+              <rect x="107" y="132" width="4" height="13" fill="#643899"/>
+              <!-- Rubber band -->
+              <line x1="90" y1="86" x2="114" y2="86" stroke="#2e6b3f" stroke-width="3"/>
+              <!-- Labels -->
+              <text x="176" y="88" font-size="11" font-weight="700" fill="#2e6b3f">Band ABOVE oil</text>
+              <text x="176" y="122" font-size="11" font-weight="700" fill="#643899">2&ndash;3 mm dry powder</text>
+              <text x="176" y="138" font-size="11" font-weight="700" fill="#b91c1c">Level with bulb</text>
+              <text x="176" y="164" font-size="10.5" fill="#4f5b6b">Heat 1&ndash;2 &deg;C min&#8315;&sup1;</text>
+
+              <!-- Right: 3 Melting Stages -->
+              <rect x="362" y="16" width="402" height="178" rx="8" fill="#ffffff" stroke="#d5dde6"/>
+              <text x="563" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6b3f">Recording Melting Range (Start &rarr; Complete)</text>
+
+              <!-- Tube 1: Solid -->
+              <rect x="408" y="54" width="24" height="96" rx="10" fill="#f8fafc" stroke="#1b2430" stroke-width="2"/>
+              <rect x="410" y="106" width="20" height="42" rx="6" fill="#cbd5e1"/>
+              <text x="420" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#1b2430">Solid</text>
+              <text x="420" y="182" text-anchor="middle" font-size="10" fill="#4f5b6b">Before m.p.</text>
+
+              <!-- Tube 2: Onset -->
+              <rect x="551" y="54" width="24" height="96" rx="10" fill="#f8fafc" stroke="#1b2430" stroke-width="2"/>
+              <rect x="553" y="114" width="20" height="34" rx="6" fill="#93c5fd"/>
+              <rect x="556" y="122" width="14" height="18" rx="3" fill="#cbd5e1"/>
+              <text x="563" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">T&#8321; (Onset)</text>
+              <text x="563" y="182" text-anchor="middle" font-size="10" fill="#4f5b6b">First liquid drop</text>
+
+              <!-- Tube 3: Clear Liquid -->
+              <rect x="694" y="54" width="24" height="96" rx="10" fill="#f8fafc" stroke="#1b2430" stroke-width="2"/>
+              <rect x="696" y="116" width="20" height="32" rx="6" fill="#bfdbfe"/>
+              <text x="706" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#2e6b3f">T&#8322; (Clear)</text>
+              <text x="706" y="182" text-anchor="middle" font-size="10" fill="#4f5b6b">Last crystal gone</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Videos #11 (3 Videos) (Requires Internet)</span>
+          <p><strong>Watch all 3 clips on Notion:</strong> <em>Orgo Lab 2: Melting-Point Apparatus</em>, <em>Melting Point Determination: The Mel-Temp</em>, and <em>Determining the Melting Point of a Solid (Aspirin)</em>, then test yourself on our 12-question Paper 1B check in Step 5.</p>
+          <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Videos #11 (Notion) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Standard Operating Procedure</p>
+        <h2>12-Step Melting Point Procedure &amp; Why Every Step Matters</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Steps</th><th>Exact Laboratory Action</th><th>Why This Matters (Paper 1B Markscheme)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>Ensure the solid is <strong>completely dry</strong> and crush it into a fine uniform powder with a mortar and pestle.</td><td>Residual water/solvent acts as an impurity, depressing and broadening the m.p.; fine powder packs tightly for uniform heat transfer.</td></tr>
+              <tr><td><strong>2&ndash;5</strong></td><td>Press the open end of a thin-walled capillary (sealed at one end) into powder; drop down a long glass tube or tap gently to pack a <strong>2&ndash;3 mm</strong> column at the closed end.</td><td>Too tall a column (&gt; 5 mm) creates a vertical temperature gradient, artificially broadening the observed melting range.</td></tr>
+              <tr><td><strong>6&ndash;7</strong></td><td>Mount in a digital Mel-Temp / Stuart apparatus, or band to a thermometer with the powder <strong>exactly level with the thermometer bulb</strong> (rubber band above oil level).</td><td>Ensures the thermometer measures the exact temperature of the sample rather than a warmer/cooler oil layer.</td></tr>
+              <tr><td><strong>8</strong></td><td>Run a quick rough trial if m.p. is unknown, then use a <strong>fresh capillary</strong> and heat slowly at <strong>1&ndash;2 &deg;C min<sup>&minus;1</sup></strong> within 10&ndash;15 &deg;C of the expected m.p.</td><td>Fast heating creates thermal lag between the block/oil and sample inside glass, causing overshoot and an artificially high/broad range.</td></tr>
+              <tr><td><strong>9&ndash;12</strong></td><td>Record <strong><i>T</i><sub>1</sub></strong> (first visible droplet of liquid) and <strong><i>T</i><sub>2</sub></strong> (last solid crystal disappears) as a range (e.g. <code>138&ndash;140 &deg;C</code>); never reuse a melted sample.</td><td>Melting is reported as a range, never a single point; previously melted samples may have decomposed or crystallised differently.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; IB Evaluation</p>
+        <h2>Melting Point Errors &amp; Specific Paper 1B Improvements</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Procedure</th><th>Directional Effect on Recorded m.p. Range</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Heating too rapidly (&gt; 5 &deg;C min<sup>&minus;1</sup>) near m.p.</td><td>Thermal lag &rarr; recorded m.p. appears <strong>too HIGH and too BROAD</strong></td><td>Systematic</td><td>Reduce heating rate to <strong>1&ndash;2 &deg;C min<sup>&minus;1</sup></strong> when within 10 &deg;C of expected m.p. (use a programmable digital m.p. apparatus).</td></tr>
+              <tr><td>Sample still damp with recrystallisation solvent</td><td>Solvent acts as impurity &rarr; m.p. <strong>too LOW and BROAD</strong></td><td>Systematic</td><td>Dry crystals thoroughly in a desiccator to constant mass before packing the capillary.</td></tr>
+              <tr><td>Packing sample column too tall (&gt; 5 mm)</td><td>Bottom melts before top &rarr; artificially <strong>BROAD range</strong></td><td>Systematic</td><td>Pack a tight column strictly 2&ndash;3 mm high at the closed base of the capillary tube.</td></tr>
+              <tr><td>Oil bath not stirred / thermometer bulb misaligned</td><td>Uneven temperature gradient &rarr; inaccurate m.p.</td><td>Random / Systematic</td><td>Stir oil bath continuously (or use an aluminium-block digital apparatus) and align sample level with the thermometer bulb.</td></tr>
+              <tr><td>Reusing a cooled capillary that was already melted</td><td>Thermal decomposition products lower the second m.p.</td><td>Systematic</td><td>Always prepare a fresh capillary with unheated dry powder for every repeat determination.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Interpreting Aspirin Synthesis Data</span>
+          <p><strong>Exam Challenge:</strong> Pure aspirin melts at 138&ndash;140 &deg;C and pure salicylic acid melts at 159 &deg;C. A student synthesises aspirin from salicylic acid and measures a melting range of <strong>129&ndash;136 &deg;C</strong>. Another student asks: <em>&ldquo;Since salicylic acid melts HIGHER at 159 &deg;C, shouldn&apos;t salicylic acid contamination raise aspirin&apos;s melting point above 140 &deg;C?&rdquo;</em> Explain why that student is wrong.</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <p><strong>Any</strong> soluble impurity &ndash; even one with a higher pure melting point like salicylic acid (159 &deg;C) &ndash; disrupts the regular crystal lattice of aspirin, weakening intermolecular forces and causing <strong>melting point depression and broadening</strong> (below 138 &deg;C).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Melting Point Purity &amp; Mixed-m.p. Diagnostician</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 10 Evaluator</span>
+              <h3>Evaluate Purity &amp; Identity from Measured Melting Range</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Choose a target compound and enter your observed onset (<i>T</i><sub>1</sub>) and complete-melt (<i>T</i><sub>2</sub>) temperatures</strong> to receive an instant IB Paper 1B purity verdict.</div>
+
+          <div class="input-grid">
+            <div class="field-box">
+              <label for="p10-ref">Expected compound (literature m.p.)</label>
+              <select id="p10-ref">
+                <option value="Aspirin|139">Aspirin (138–140 °C)</option>
+                <option value="Benzoic acid|122">Benzoic acid (122 °C)</option>
+                <option value="Salicylic acid|159">Salicylic acid (159 °C)</option>
+                <option value="Naphthalene|80">Naphthalene (80 °C)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="p10-t1">Onset temperature <i>T</i><sub>1</sub> (&deg;C)</label>
+              <input type="number" id="p10-t1" value="138" min="20" max="300" step="0.5">
+            </div>
+            <div class="field-box">
+              <label for="p10-t2">Complete melt <i>T</i><sub>2</sub> (&deg;C)</label>
+              <input type="number" id="p10-t2" value="140" min="20" max="300" step="0.5">
+            </div>
+          </div>
+
+          <div class="result-strip" id="p10-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Evaluating Recrystallisation via Melting Point (3 marks)</h3>
+          <p>Before recrystallisation, crude benzoic acid (literature m.p. 122 &deg;C) melts at <code>112&ndash;119 &deg;C</code>. After recrystallisation, it melts at <code>121&ndash;122 &deg;C</code>. Explain what both ranges tell you about purity.</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>Crude sample: depressed onset (112 vs 122 &deg;C) and broad range (7 &deg;C wide) indicate <strong>impurities disrupting the crystal lattice</strong> [1].</li>
+                <li>Recrystallised sample: raised to match literature value (122 &deg;C) with a <strong>sharp 1 &deg;C range</strong> (121&ndash;122 &deg;C) [1].</li>
+                <li>This confirms recrystallisation successfully removed impurities and produced a <strong>highly pure</strong> solid [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Mixed Melting Point Deduction (3 marks)</h3>
+          <p>An unknown white solid U melts sharply at 121&ndash;122 &deg;C. When mixed 1:1 with pure benzoic acid (m.p. 122 &deg;C), the mixture melts at 105&ndash;114 &deg;C. When mixed 1:1 with pure Compound Z (m.p. 122 &deg;C), the mixture melts at 121&ndash;122 &deg;C. Identify U and explain your reasoning.</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>Unknown U is <strong>Compound Z</strong> [1].</li>
+                <li>Mixing U with benzoic acid depressed and broadened the m.p. (105&ndash;114 &deg;C), proving they are different substances acting as impurities to each other [1].</li>
+                <li>Mixing U with Z gave an unchanged sharp m.p. (121&ndash;122 &deg;C), confirming they are chemically identical [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p10" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p10-melting-point.html");
+
+    /* Interactive Melting Point Purity Diagnostician */
+    (function () {
+      const rEl = byId("p10-ref");
+      const t1El = byId("p10-t1");
+      const t2El = byId("p10-t2");
+      const out = byId("p10-out");
+      function update() {
+        const parts = rEl.value.split("|");
+        const name = parts[0];
+        const lit = parseFloat(parts[1]);
+        const t1 = parseFloat(t1El.value);
+        const t2 = parseFloat(t2El.value);
+        if (!Number.isFinite(t1) || !Number.isFinite(t2) || t1 < -273.15 || t2 < t1) {
+          out.innerHTML = "<strong style='color:#b91c1c'>Invalid range:</strong> Enter valid temperatures (&ge; &minus;273.15 &deg;C) with complete-melt <i>T</i><sub>2</sub> &ge; onset <i>T</i><sub>1</sub>.";
+          return;
+        }
+        const width = t2 - t1;
+        let verdict = "";
+        if (width <= 2.5 && Math.abs(t2 - lit) <= 2.5) {
+          verdict = "<strong style='color:#1b4d29'>High Purity Confirmed:</strong> Sharp range (" + width.toFixed(1) + " &deg;C wide) matching literature " + name + " (" + lit + " &deg;C).";
+        } else if (width <= 2.5 && t2 < lit - 2.5) {
+          verdict = "<strong style='color:#9a5200'>Sharp but Strongly Depressed (Likely Different Pure Compound or Eutectic):</strong> Complete melt is " + (lit - t2).toFixed(1) + " &deg;C below literature " + name + " (" + lit + " &deg;C). Confirm identity with a mixed melting point test.";
+        } else if (t1 < lit - 2.5 && width > 2.5) {
+          verdict = "<strong style='color:#b91c1c'>Impure or Damp Sample:</strong> Depressed onset (" + (lit - t1).toFixed(1) + " &deg;C below literature) and broad range (" + width.toFixed(1) + " &deg;C wide). Recrystallise and dry to constant mass.";
+        } else if (t2 > lit + 2.5) {
+          verdict = "<strong style='color:#9a5200'>Likely Heating Too Fast (or Different Compound):</strong> Reading exceeds literature " + lit + " &deg;C. Repeat with a fresh capillary heating at 1&ndash;2 &deg;C min<sup>&minus;1</sup>.";
+        } else {
+          verdict = "<strong>Borderline / Slightly Impure:</strong> Range is " + width.toFixed(1) + " &deg;C wide near literature " + lit + " &deg;C. Consider a second recrystallisation or mixed melting point check.";
+        }
+        out.innerHTML = "<p><strong>Observed range:</strong> " + t1.toFixed(1) + "&ndash;" + t2.toFixed(1) + " &deg;C (width " + width.toFixed(1) + " &deg;C vs literature " + lit + " &deg;C)</p><p style='margin-top:6px'>" + verdict + "</p>";
+      }
+      [rEl, t1El, t2El].forEach(function (x) {
+        x.addEventListener("input", update);
+        x.addEventListener("change", update);
+      });
+      update();
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [3,1,0,2,1,3,2,0,3,0,2,1] */
+    quickCheck(byId("qc-p10"), [
+      {
+        q: "How does a small amount of soluble impurity affect the melting point of a crystalline organic solid?",
+        o: [
+          "Raises the onset temperature and narrows the melting range.",
+          "Leaves both onset temperature and melting range unchanged.",
+          "Raises the onset temperature and widens the melting range.",
+          "Lowers the onset temperature and widens the melting range."
+        ],
+        a: 3,
+        e: "Impurities disrupt crystal-lattice packing and weaken intermolecular forces, causing melting point depression (lower onset) and broadening."
+      },
+      {
+        q: "What is the recommended heating rate when approaching within 10 &deg;C of the expected melting point?",
+        o: [
+          "10&ndash;15 &deg;C per minute",
+          "1&ndash;2 &deg;C per minute",
+          "30 &deg;C per minute",
+          "0.01 &deg;C per hour"
+        ],
+        a: 1,
+        e: "Slow heating (1–2 °C min⁻¹) keeps the sample and thermometer in thermal equilibrium so onset and completion temperatures are accurate."
+      },
+      {
+        q: "What happens if a student heats a capillary tube <strong>too rapidly</strong> (&gt; 8 &deg;C min<sup>&minus;1</sup>) during a melting point determination?",
+        o: [
+          "Thermal lag makes the recorded melting point too high and broad.",
+          "The melting point appears 15 &deg;C lower than the true value.",
+          "The sample sublimes instantly into a pure sharp crystal.",
+          "The thermometer reading freezes permanently at 100 &deg;C."
+        ],
+        a: 0,
+        e: "Because heat takes time to conduct through glass and powder, rapid heating lets the thermometer race ahead of the melting solid, giving an artificially high/broad reading."
+      },
+      {
+        q: "How tall should the packed column of dry powdered solid be inside the sealed end of a melting-point capillary tube?",
+        o: [
+          "20&ndash;30 mm high",
+          "10&ndash;15 mm high",
+          "2&ndash;3 mm high",
+          "Fill the entire 100 mm capillary"
+        ],
+        a: 2,
+        e: "A compact 2–3 mm column heats uniformly; taller columns (> 5 mm) suffer thermal gradients that artificially broaden the melting range."
+      },
+      {
+        q: "In a mixed melting point test, equal masses of unknown X (m.p. 138&ndash;139 &deg;C) and pure aspirin (m.p. 138&ndash;140 &deg;C) are ground together and melt sharply at <strong>138&ndash;139 &deg;C</strong>. What does this confirm?",
+        o: [
+          "Unknown X is definitely salicylic acid, not aspirin.",
+          "Unknown X is chemically identical to pure aspirin.",
+          "Unknown X is completely insoluble in mineral oil.",
+          "The melting point apparatus thermometer is broken."
+        ],
+        a: 1,
+        e: "No melting-point depression or broadening upon 50:50 mixing confirms the two solids are the same pure substance."
+      },
+      {
+        q: "Why should a previously melted capillary sample NEVER be cooled and reused for a second melting-point trial?",
+        o: [
+          "Glass capillary tubes shrink permanently after one heating.",
+          "The thermometer bulb stops reading accurately after one run.",
+          "Mineral oil leaks through the sealed glass bottom of the tube.",
+          "The solid may have thermally decomposed or changed crystal form."
+        ],
+        a: 3,
+        e: "Thermal decomposition products act as impurities, depressing the second reading; always pack a fresh capillary for repeat verification."
+      },
+      {
+        q: "Which two temperatures define a properly reported IB melting point range?",
+        o: [
+          "Room temperature and the boiling point of the liquid.",
+          "The temperature when heating starts and when the oil smokes.",
+          "First appearance of liquid droplets and disappearance of last solid.",
+          "The highest temperature reached minus 5 &deg;C."
+        ],
+        a: 2,
+        e: "Report T₁ (first visible liquid onset) to T₂ (complete transition to clear liquid), e.g. 138–140 °C."
+      },
+      {
+        q: "Why must the solid sample be <strong>completely dry</strong> before packing into a capillary tube?",
+        o: [
+          "Trapped solvent acts as an impurity, lowering and broadening m.p.",
+          "Wet powder raises the melting point 20 &deg;C above literature.",
+          "Dry powder conducts electricity better inside the oil bath.",
+          "Water reacts with glass capillaries to form sodium carbonate."
+        ],
+        a: 0,
+        e: "Residual recrystallisation solvent disrupts the crystal lattice just like any other impurity, depressing and broadening the observed range."
+      },
+      {
+        q: "In a Thiele tube / oil-bath setup, why must the packed powder at the base of the capillary align <strong>level with the thermometer bulb</strong>?",
+        o: [
+          "To prevent the rubber band from snapping in cold air.",
+          "To block convection currents from moving around the oil bath.",
+          "To allow the powder to dissolve directly into the mineral oil.",
+          "To ensure the thermometer reads the sample&apos;s exact temperature."
+        ],
+        a: 3,
+        e: "Temperature varies vertically in an oil bath; aligning sample and bulb eliminates systematic temperature-gradient offset."
+      },
+      {
+        q: "Pure acetanilide melts at 114 &deg;C. Which observed range indicates the <strong>purest</strong> sample of acetanilide?",
+        o: [
+          "113&ndash;114 &deg;C",
+          "106&ndash;113 &deg;C",
+          "102&ndash;110 &deg;C",
+          "110&ndash;119 &deg;C"
+        ],
+        a: 0,
+        e: "113–114 °C is both sharp (1 °C range) and matches the accepted literature value (114 °C)."
+      },
+      {
+        q: "Why does replacing a manual oil bath with a <strong>digital melting-point apparatus</strong> (e.g. Mel-Temp / Stuart) improve Paper 1B precision?",
+        o: [
+          "It eliminates the need to dry damp crystals before testing.",
+          "It heats samples at 50 &deg;C min<sup>&minus;1</sup> to save laboratory time.",
+          "It provides programmable slow ramps and &plusmn;0.1 &deg;C digital readouts.",
+          "It automatically converts impure mixtures into pure single crystals."
+        ],
+        a: 2,
+        e: "Digital apparatuses offer controlled slow ramp rates (1 °C min⁻¹), uniform metal-block heating, magnified viewing, and ±0.1 °C resolution."
+      },
+      {
+        q: "Why does a small amount of higher-melting urea (133 &deg;C) contaminating benzoic acid (122 &deg;C) <strong>lower</strong> the melting point below 122 &deg;C?",
+        o: [
+          "Urea reacts with benzoic acid to form liquid water at 100 &deg;C.",
+          "Foreign molecules disrupt the crystal lattice and weaken IMFs.",
+          "Urea has a lower molar mass than mineral oil in the bath.",
+          "Benzoic acid always melts at 110 &deg;C whenever powdered."
+        ],
+        a: 1,
+        e: "Any foreign impurity disrupts regular lattice packing, lowering the energy needed to break intermolecular forces regardless of the impurity's own pure m.p."
+      }
+    ], { title: "Lab 10 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

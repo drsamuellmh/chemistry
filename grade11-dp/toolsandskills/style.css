@@ -1479,16 +1479,22 @@ html, body {
 }
 .result-strip strong { color: #1b4d29; }
 
-/* ---------- V2 Additions: Paper 1B Reflection, Video Cards, Checklist & Full Quiz ---------- */
+/* ---------- V2/V3 Additions: Paper 1B Reflection, Video Cards, Model Lab Deep-Dives & Full Quiz ---------- */
 .tile.inq { background: linear-gradient(145deg, #9a5200, #6d3900); color: #ffffff; border-color: #9a5200; }
 .tile.quiz { background: linear-gradient(145deg, #a23b1e, #782711); color: #ffffff; border-color: #a23b1e; }
+.tile.lab { background: linear-gradient(145deg, #0f766e, #115e59); color: #ffffff; border-color: #0f766e; }
 .tile.inq .z, .tile.quiz .z { color: rgba(255, 255, 255, 0.86); }
-.tile.inq .s, .tile.quiz .s { color: #ffffff; }
+.tile.inq .s, .tile.quiz .s, .tile.lab .s { color: #ffffff; }
 .tile.inq .n, .tile.quiz .n { color: rgba(255, 255, 255, 0.84); }
+.tile.lab .z, .tile.lab .n { color: rgba(255, 255, 255, 0.94); }
 .badge.inq { background: var(--amber-soft); color: var(--amber); border-color: #ebd08c; }
 .badge.quiz { background: var(--brick-soft); color: var(--brick); border-color: #ebc2b5; }
+.badge.lab { background: #e6f6f4; color: #0f5f58; border-color: #9ed9d1; }
 .drawer-link.inq-item { border-left: 4px solid #e6a82e; }
 .drawer-link.quiz-item { border-left: 4px solid #e07a5f; }
+.drawer-link.lab-item { border-left: 4px solid #2dd4bf; }
+.drawer-link.lab-item[aria-current="page"] { border-left-color: #0f766e; }
+.drawer-link.lab-item[aria-current="page"] strong { color: #0f5f58; }
 
 .reflect-card {
   margin-top: 18px;
@@ -1542,6 +1548,8 @@ section.block > .wrap > .video-card { margin-top: 0; }
 }
 .video-card .btn-row .vc-link { margin-top: 0; }
 .video-card .vc-link:hover { background: #174473; }
+.video-card .vc-link.vc-quiz { background: #0f766e; }
+.video-card .vc-link.vc-quiz:hover { background: #0b5a54; }
 
 .checklist-list { list-style: none; padding: 0; margin: 14px 0 0 0; display: flex; flex-direction: column; gap: 10px; }
 .checklist-item {
@@ -1565,8 +1573,9 @@ section.block > .wrap > .video-card { margin-top: 0; }
 }
 
 @media print {
-  .tile.inq, .tile.quiz { background: #ffffff !important; border: 2px solid #000000 !important; }
-  .tile.inq *, .tile.quiz * { color: #000000 !important; }
+  .tile.inq, .tile.quiz, .tile.lab { background: #ffffff !important; border: 2px solid #000000 !important; }
+  .tile.inq *, .tile.quiz *, .tile.lab * { color: #000000 !important; }
+  .badge { background: #ffffff !important; color: #000000 !important; border-color: #666666 !important; }
   .reflect-card, .video-card, .checklist-item, .bd-card {
     background: #ffffff !important;
     border: 1px solid #888888 !important;

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 3: Gas Collection Methods · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 3</span>
+          <span class="s">Gas</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 3 of 10</span> Practical Book &sect;2.3 (Videos #3 &amp; #4) &middot; SL &amp; HL</p>
+          <h1>Gas Collection: Water Displacement &amp; Gas Syringe</h1>
+          <p class="lead">Gas collection measures evolved gas volume over time for kinetics (initial rates) and stoichiometry (limiting reactants, molar mass). Compare gas syringe vs water displacement side by side, diagnose solubility and vapour-pressure traps, and practise IB Paper 1B evaluations.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Theory &amp; side-by-side apparatus SVG</a>
+            <a href="#sop"><span class="n">2</span> Step-by-step procedures &amp; method comparison</a>
+            <a href="#errors"><span class="n">3</span> Errors, directional effects &amp; improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive gas method &amp; error selector</a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Theory &amp; Apparatus Comparison</p>
+        <h2>Ideal Gas Law Link &amp; Dual Apparatus Diagram</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Quantitative Principle</h3>
+            <p>At constant temperature <i>T</i> and pressure <i>P</i>, the Ideal Gas Law (<code><i>PV</i> = <i>nRT</i></code>) shows that gas volume is directly proportional to moles of gas evolved:</p>
+            <div class="formula-box" style="margin-top:10px">
+              <code><i>n</i> = <i>V</i> / <i>V</i><sub>m</sub> &nbsp; (22.7 dm<sup>3</sup> mol<sup>&minus;1</sup> at STP: 273 K, 100 kPa)</code>
+            </div>
+            <ul style="margin-top:10px">
+              <li><strong>Kinetics:</strong> plot gas volume (cm<sup>3</sup>) vs time (s); gradient of tangent at <i>t</i> = 0 gives initial rate (cm<sup>3</sup> s<sup>&minus;1</sup>).</li>
+              <li><strong>Stoichiometry:</strong> final plateau volume gives total moles of gas to determine limiting reactant, % purity, or <i>M</i><sub>r</sub>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Gas Solubility &amp; Density Rules (Paper 1B Favourite)</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Insoluble / sparingly soluble gases (H<sub>2</sub>, O<sub>2</sub>, N<sub>2</sub>):</strong> suitable for <em>both</em> gas syringe and water displacement.</li>
+              <li><strong>Moderately soluble gas (CO<sub>2</sub>):</strong> dissolves in pure water (forming H<sub>2</sub>CO<sub>3</sub>) &rarr; use a <strong>gas syringe</strong>, or collect over <strong>saturated NaCl(aq) (brine)</strong> or pre-saturated CO<sub>2</sub> water.</li>
+              <li><strong>Highly soluble gases (NH<sub>3</sub>, HCl, SO<sub>2</sub>):</strong> <em>never</em> collect over water; use a dry gas syringe (or downward/upward delivery in a fume cupboard).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Side-by-Side Comparison: Gas Syringe vs Inverted Cylinder over Water</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 780 215" style="width:100%;min-width:580px;height:auto;display:block" role="img" aria-label="Side by side diagrams of Method 1 Gas Syringe attached to conical flask and Method 2 Inverted Measuring Cylinder over a water trough">
+              <rect x="0" y="0" width="780" height="215" rx="10" fill="#f7f9fc"/>
+              <!-- Method 1 -->
+              <rect x="16" y="16" width="366" height="183" rx="8" fill="#ffffff" stroke="#d5dde6"/>
+              <text x="199" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#2e6b3f">Method 1: Gas Syringe (Any Gas, &le;100 cm&sup3;)</text>
+              <!-- Flask -->
+              <path d="M72 90 L72 104 L46 164 L114 164 L88 104 L88 90 Z" fill="#eef5fc" stroke="#1b2430" stroke-width="2"/>
+              <path d="M54 146 L106 146 L112 163 L48 163 Z" fill="#bfdbfe"/>
+              <rect x="70" y="84" width="20" height="10" rx="2" fill="#4f5b6b"/>
+              <!-- Tubing -->
+              <path d="M80 84 L80 68 L170 68 L170 112 L192 112" fill="none" stroke="#1f5a96" stroke-width="3"/>
+              <!-- Syringe barrel -->
+              <rect x="192" y="96" width="128" height="32" rx="3" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+              <rect x="255" y="100" width="12" height="24" fill="#2e6b3f"/>
+              <line x1="267" y1="112" x2="355" y2="112" stroke="#4f5b6b" stroke-width="4"/>
+              <line x1="355" y1="100" x2="355" y2="124" stroke="#4f5b6b" stroke-width="4"/>
+              <!-- Ticks -->
+              <line x1="210" y1="96" x2="210" y2="105" stroke="#1b2430" stroke-width="1.2"/>
+              <line x1="230" y1="96" x2="230" y2="105" stroke="#1b2430" stroke-width="1.2"/>
+              <line x1="250" y1="96" x2="250" y2="105" stroke="#1b2430" stroke-width="1.2"/>
+              <line x1="270" y1="96" x2="270" y2="105" stroke="#1b2430" stroke-width="1.2"/>
+              <line x1="290" y1="96" x2="290" y2="105" stroke="#1b2430" stroke-width="1.2"/>
+              <text x="199" y="185" text-anchor="middle" font-size="11.5" fill="#4f5b6b">Direct reading (&plusmn;0.5 cm&sup3;); check leaks &amp; plunger friction</text>
+
+              <!-- Method 2 -->
+              <rect x="398" y="16" width="366" height="183" rx="8" fill="#ffffff" stroke="#d5dde6"/>
+              <text x="581" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5a96">Method 2: Water Displacement (Insoluble Gases)</text>
+              <!-- Flask -->
+              <path d="M446 90 L446 104 L420 164 L488 164 L462 104 L462 90 Z" fill="#eef5fc" stroke="#1b2430" stroke-width="2"/>
+              <path d="M428 146 L480 146 L486 163 L422 163 Z" fill="#bfdbfe"/>
+              <rect x="444" y="84" width="20" height="10" rx="2" fill="#4f5b6b"/>
+              <!-- Trough -->
+              <rect x="546" y="132" width="180" height="36" fill="#dbeafe" stroke="#1f5a96" stroke-width="2"/>
+              <!-- Inverted cylinder -->
+              <rect x="614" y="54" width="44" height="102" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+              <rect x="616" y="106" width="40" height="50" fill="#bfdbfe"/>
+              <text x="636" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">Gas</text>
+              <!-- Delivery tube -->
+              <path d="M454 84 L454 68 L560 68 L560 154 L632 154 L632 140" fill="none" stroke="#1f5a96" stroke-width="3"/>
+              <!-- Bubbles -->
+              <circle cx="634" cy="130" r="3" fill="#ffffff" stroke="#1f5a96" stroke-width="1"/>
+              <circle cx="638" cy="118" r="3.5" fill="#ffffff" stroke="#1f5a96" stroke-width="1"/>
+              <text x="581" y="185" text-anchor="middle" font-size="11.5" fill="#4f5b6b">Large capacity (&le;500 cm&sup3;); H&#8322;, O&#8322; only (not CO&#8322;/NH&#8323;)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Videos #3 &amp; #4 &amp; Practice Quiz (Requires Internet)</span>
+          <p><strong>Watch:</strong> <em>Gas Collection (Displacement Method)</em> and <em>Gas Collection (Gas Syringe)</em> on Mr Lee&apos;s Notion Model Laboratory, then try the Gemini Gas Collection Quiz and our 12-question offline Paper 1B check.</p>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Videos #3 &amp; #4 (Notion) &rarr;</a>
+            <a class="vc-link vc-quiz" href="https://gemini.google.com/share/9ace68d4a5ad" target="_blank" rel="noopener noreferrer">Attempt Gemini Quiz: Gas Collection &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Standard Operating Procedures</p>
+        <h2>Step-by-Step Procedures &amp; Advantages vs Disadvantages</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Method 1: Gas Syringe Procedure</h3>
+            <ol style="margin-top:8px">
+              <li>Check that the plunger slides smoothly without sticking; push fully to <strong>0.0 cm<sup>3</sup></strong>.</li>
+              <li>Connect to the conical flask with airtight rubber tubing and <strong>bung</strong> (rubber stopper); gently push/pull plunger to test for leaks.</li>
+              <li>Add reactants, insert bung immediately (or tip a suspended solid inside a sealed flask), and start stopwatch at <i>t</i> = 0.</li>
+              <li>Record volume every 10 s (fast reaction) or 30 s (slow) until volume stays constant for 1 minute; record ambient temperature and pressure.</li>
+            </ol>
+            <p style="margin-top:10px"><strong>Pros:</strong> works for <em>any</em> gas (soluble or insoluble); direct digital-free reading; crisp kinetics curves.<br>
+            <strong>Cons:</strong> plunger friction (random error); small max capacity (typically 100 cm<sup>3</sup>); leaks at joints.</p>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Method 2: Water Displacement Procedure</h3>
+            <ol style="margin-top:8px">
+              <li>Fill a measuring cylinder or inverted burette completely with water and invert into a water trough with zero trapped air bubbles.</li>
+              <li>Clamp vertically with the delivery tube tucked just inside the mouth under water.</li>
+              <li>Add reactants, seal bung immediately, and start timer; record displaced water volume at fixed intervals.</li>
+              <li>Let the system return to room temperature before final reading; align inner and outer water levels (or correct for water vapour pressure <i>P</i><sub>H2O</sub>).</li>
+            </ol>
+            <p style="margin-top:10px"><strong>Pros:</strong> zero plunger friction; collects large volumes (up to 500 cm<sup>3</sup>).<br>
+            <strong>Cons:</strong> fails for soluble gases (CO<sub>2</sub>, NH<sub>3</sub>, SO<sub>2</sub>, HCl); collected gas is saturated with water vapour (Dalton&apos;s Law).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; IB Evaluation</p>
+        <h2>Gas Collection Errors, Directional Effects &amp; Specific Improvements</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Procedure</th><th>Directional Effect on Recorded Volume / Rate</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Delay inserting bung after mixing reactants</td><td>Initial gas escapes into room &rarr; total volume <strong>too LOW</strong></td><td>Systematic</td><td>Suspend solid in a small vial/cotton thread inside the sealed flask and tip to mix <em>after</em> the bung is sealed (or use a divided flask).</td></tr>
+              <tr><td>Leaks at bung or tubing connections</td><td>Gas escapes continuously &rarr; volume <strong>too LOW</strong></td><td>Systematic</td><td>Pressure-test all seals before mixing; use snug rubber bungs and tight silicone tubing.</td></tr>
+              <tr><td>Collecting CO<sub>2</sub> over pure water</td><td>CO<sub>2</sub> dissolves (CO<sub>2</sub> + H<sub>2</sub>O &harr; H<sub>2</sub>CO<sub>3</sub>) &rarr; volume <strong>too LOW</strong></td><td>Systematic</td><td>Switch to a dry gas syringe, OR collect over <strong>saturated NaCl(aq) (brine)</strong> where CO<sub>2</sub> solubility is greatly reduced.</td></tr>
+              <tr><td>Sticking glass syringe plunger (friction)</td><td>Plunger jumps in steps &rarr; irregular kinetic readings</td><td>Random</td><td>Use a Teflon-coated plunger or lightly lubricate with silicone grease, and verify smooth movement before starting.</td></tr>
+              <tr><td>Exothermic reaction warms gas inside flask</td><td>Thermal expansion (Charles&apos; Law) &rarr; volume <strong>too HIGH</strong></td><td>Systematic</td><td>Immerse the reaction flask in a thermostatically controlled water bath at 25.0 &plusmn; 0.5 &deg;C.</td></tr>
+              <tr><td>Ignoring water vapour pressure over water</td><td>Total gas pressure includes <i>P</i><sub>H2O</sub> &rarr; dry gas moles <strong>overestimated</strong></td><td>Systematic</td><td>Subtract vapour pressure of water at lab temperature: <i>P</i><sub>dry gas</sub> = <i>P</i><sub>atm</sub> &minus; <i>P</i><sub>H2O</sub>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Paper 1B Gas-Loss Design</span>
+          <p><strong>Exam Challenge:</strong> A student reacts CaCO<sub>3</sub> chips with HCl(aq) to find the percentage purity of limestone by collecting CO<sub>2</sub> over water. Their calculated purity is 76% (true value 92%). Identify <strong>two</strong> distinct systematic errors in their method that both push calculated purity too low, and give one specific apparatus fix for each.</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>Error 1 (Solubility):</strong> CO<sub>2</sub> dissolves appreciably in pure water, reducing collected volume &rarr; <strong>Fix:</strong> collect in a dry gas syringe or over saturated NaCl(aq) (brine).</li>
+                <li><strong>Error 2 (Bung delay):</strong> CO<sub>2</sub> escapes during the 1&ndash;2 s between dropping CaCO<sub>3</sub> into HCl and sealing the bung &rarr; <strong>Fix:</strong> suspend the CaCO<sub>3</sub> in a small ignition tube on a thread inside the sealed flask and tilt to start the reaction after sealing.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Gas Collection Method &amp; Error Selector</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 3 Decision Trainer</span>
+              <h3>Choose the Right Apparatus for Six IB Syllabus Gases</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Select a gas and target volume</strong> to see whether water displacement, gas syringe, or fume-cupboard downward delivery is valid, plus the exact Paper 1B justification.</div>
+
+          <div class="input-grid">
+            <div class="field-box">
+              <label for="p3-gas">Gas produced</label>
+              <select id="p3-gas">
+                <option value="H2">Hydrogen, H₂(g) (Mg + HCl)</option>
+                <option value="O2">Oxygen, O₂(g) (H₂O₂ + MnO₂)</option>
+                <option value="CO2">Carbon dioxide, CO₂(g) (CaCO₃ + HCl)</option>
+                <option value="NH3">Ammonia, NH₃(g) (NH₄Cl + NaOH)</option>
+                <option value="Cl2">Chlorine, Cl₂(g) (MnO₂ + conc. HCl)</option>
+                <option value="SO2">Sulfur dioxide, SO₂(g) (Na₂S₂O₃ + HCl)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="p3-vol">Expected total volume</label>
+              <select id="p3-vol">
+                <option value="small">60 cm³ (small / kinetics)</option>
+                <option value="large">250 cm³ (large / stoichiometry)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-strip" id="p3-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Molar Mass of a Reactive Metal (4 marks)</h3>
+          <p><code>0.060 g</code> of magnesium ribbon reacts with excess HCl(aq) at 298 K and 100.0 kPa, producing <code>59.0 cm<sup>3</sup></code> of H<sub>2</sub>(g) in a gas syringe.<br>
+          (a) Calculate the experimental molar mass of Mg using <code><i>PV</i> = <i>nRT</i></code> (<i>R</i> = 8.31 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>). [3]<br>
+          (b) Suggest why the experimental molar mass is slightly higher than the Data Booklet value (24.31 g mol<sup>&minus;1</sup>). [1]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>(a) <i>V</i> = 5.90 &times; 10<sup>&minus;5</sup> m<sup>3</sup>, <i>P</i> = 1.000 &times; 10<sup>5</sup> Pa [1]; <i>n</i> = <i>PV</i> / <i>RT</i> = (100000 &times; 5.90 &times; 10<sup>&minus;5</sup>) / (8.31 &times; 298) = 2.383 &times; 10<sup>&minus;3</sup> mol [1]; <i>M</i> = 0.060 / 2.383 &times; 10<sup>&minus;3</sup> = <strong>25.2 g mol<sup>&minus;1</sup></strong> (25 g mol<sup>&minus;1</sup> to 2 s.f.) [1].</li>
+                <li>(b) Some H<sub>2</sub> escaped before the bung was sealed (or an uncleaned MgO oxide layer reduced actual Mg mass), giving a smaller <i>V</i> and smaller <i>n</i>, which inflates <i>M</i> = <i>m</i>/<i>n</i> [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Comparing Mass-Loss vs Gas Syringe (3 marks)</h3>
+          <p>Why is tracking the rate of <code>Mg(s) + 2HCl(aq) &rarr; MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</code> by <strong>mass loss on a balance</strong> much less suitable than using a gas syringe, whereas mass loss works well for CaCO<sub>3</sub> + HCl?</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>H<sub>2</sub> has an extremely low molar mass (<strong>2.02 g mol<sup>&minus;1</sup></strong>), so 60 cm<sup>3</sup> of H<sub>2</sub> weighs only ~0.005 g [1].</li>
+                <li>On a standard 2 d.p. (&plusmn;0.01 g) or 3 d.p. balance, the mass drop is too small to measure accurately (huge % uncertainty) [1].</li>
+                <li>CO<sub>2</sub> has a much higher molar mass (<strong>44.01 g mol<sup>&minus;1</sup></strong>), giving a 22&times; larger, easily measurable mass drop [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p3" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p3-gas-collection.html");
+
+    /* Interactive Gas Method Selector */
+    (function () {
+      const gEl = byId("p3-gas");
+      const vEl = byId("p3-vol");
+      const out = byId("p3-out");
+      const info = {
+        H2: { sol: "Very low solubility in water; less dense than air.", small: "<strong>Best choice: 100 cm<sup>3</sup> Gas Syringe</strong> (direct kinetics reading) or <strong>Water Displacement</strong> (zero friction).", large: "<strong>Best choice: Water Displacement</strong> in a 250&ndash;500 cm<sup>3</sup> inverted cylinder (H<sub>2</sub> is virtually insoluble and exceeds syringe capacity)." },
+        O2: { sol: "Very low solubility in water; similar density to air.", small: "<strong>Best choice: 100 cm<sup>3</sup> Gas Syringe</strong> or <strong>Water Displacement</strong> (both valid for O<sub>2</sub>).", large: "<strong>Best choice: Water Displacement</strong> in a 250&ndash;500 cm<sup>3</sup> inverted cylinder (low solubility, no capacity cap)." },
+        CO2: { sol: "Moderately soluble in water (forms H<sub>2</sub>CO<sub>3</sub>); denser than air.", small: "<strong>Best choice: Dry 100 cm<sup>3</sup> Gas Syringe</strong> (avoids dissolution loss). Never use pure water displacement.", large: "<strong>Best choice: Displacement over Saturated NaCl(aq) (brine)</strong> or mass-loss on a balance (CO<sub>2</sub> dissolves too much in pure water)." },
+        NH3: { sol: "Extremely soluble in water (alkaline); less dense than air; toxic/pungent.", small: "<strong>Best choice: Dry Gas Syringe in a fume cupboard</strong> (or upward delivery into inverted dry tube). Never use water.", large: "<strong>Best choice: Fume-cupboard dry upward delivery or pressure sensor</strong> (water would dissolve almost all NH<sub>3</sub> instantaneously)." },
+        Cl2: { sol: "Moderately soluble in water; denser than air; acutely toxic green-yellow gas.", small: "<strong>Best choice: Dry Gas Syringe or downward delivery in a fume cupboard</strong>. Never use pure water.", large: "<strong>Best choice: Downward delivery into a dry upright cylinder in a fume cupboard</strong> (or displacement over saturated brine in fume cupboard)." },
+        SO2: { sol: "Highly soluble in water (forms H<sub>2</sub>SO<sub>3</sub>); denser than air; toxic.", small: "<strong>Best choice: Dry Gas Syringe inside a fume cupboard</strong>. Never collect over water.", large: "<strong>Best choice: Downward delivery into a dry cylinder inside a fume cupboard</strong> (avoids dissolution and inhalation hazard)." }
+      };
+      function update() {
+        const g = info[gEl.value];
+        const v = vEl.value;
+        out.innerHTML = "<p><strong>Gas properties:</strong> " + g.sol + "</p><p style='margin-top:6px'>" + g[v] + "</p>";
+      }
+      gEl.addEventListener("change", update);
+      vEl.addEventListener("change", update);
+      update();
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [3,1,2,0,2,3,0,1,2,0,3,1] */
+    quickCheck(byId("qc-p3"), [
+      {
+        q: "Why does collecting CO<sub>2</sub>(g) by displacement of <strong>pure water</strong> produce a systematically low gas volume?",
+        o: [
+          "CO<sub>2</sub> is much less dense than air and escapes out the top.",
+          "CO<sub>2</sub> condenses into solid dry ice at room temperature.",
+          "CO<sub>2</sub> reacts rapidly with the glass walls of the cylinder.",
+          "CO<sub>2</sub> dissolves appreciably in water to form carbonic acid."
+        ],
+        a: 3,
+        e: "CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq) removes evolved gas into solution, systematically lowering the measured volume."
+      },
+      {
+        q: "Which liquid can replace pure water in a displacement trough to reduce CO<sub>2</sub> dissolution loss?",
+        o: [
+          "Aqueous sodium hydroxide, NaOH(aq)",
+          "Saturated sodium chloride solution (brine)",
+          "Dilute aqueous ammonia, NH<sub>3</sub>(aq)",
+          "Ice-cold deionised water at 2 &deg;C"
+        ],
+        a: 1,
+        e: "Salting-out in saturated NaCl(aq) sharply lowers CO₂ solubility (alkalis like NaOH/NH₃ would absorb CO₂ chemically, and colder water dissolves MORE gas)."
+      },
+      {
+        q: "A student drops Mg ribbon into HCl(aq) and takes 2 seconds to push in the rubber bung. How does this affect the measured total H<sub>2</sub> volume and the calculated molar mass of Mg?",
+        o: [
+          "Volume too high; calculated molar mass of Mg too low.",
+          "Volume unaffected; calculated molar mass of Mg unchanged.",
+          "Volume too low; calculated molar mass of Mg too high.",
+          "Volume too low; calculated molar mass of Mg too low."
+        ],
+        a: 2,
+        e: "Escaped H₂ lowers measured V → lower calculated n(H₂) = n(Mg) → M = m / n is systematically too HIGH."
+      },
+      {
+        q: "How can a student eliminate gas escape caused by the delay in inserting the bung after adding a solid reactant to acid?",
+        o: [
+          "Suspend the solid inside the sealed flask and tilt to mix.",
+          "Use a larger measuring cylinder filled with warm tap water.",
+          "Start the stopwatch two seconds after inserting the bung.",
+          "Double the volume of acid while leaving the flask unstoppered."
+        ],
+        a: 0,
+        e: "Suspending the solid in a small vial/thread inside the already-sealed flask lets you start the reaction by tilting with zero gas lost."
+      },
+      {
+        q: "In a gas syringe experiment, the glass plunger sticks slightly and moves forward in jerky steps. What type of error is this, and how is it reduced?",
+        o: [
+          "Systematic error; fix by doubling the acid concentration.",
+          "Systematic error; fix by heating the syringe with a Bunsen.",
+          "Random error; fix with a Teflon plunger or light silicone grease.",
+          "Zero error; fix by subtracting 5.0 cm<sup>3</sup> from every reading."
+        ],
+        a: 2,
+        e: "Plunger friction causes irregular sticking (random scatter in kinetic readings); a Teflon-coated plunger or light silicone lubrication lets it glide smoothly."
+      },
+      {
+        q: "An exothermic reaction heats the gas inside the collection flask from 20 &deg;C to 35 &deg;C during the run. How does this affect the recorded gas volume?",
+        o: [
+          "Volume is systematically too low because gas contracts on heating.",
+          "Volume is unchanged because gas volume does not depend on <i>T</i>.",
+          "Volume drops to zero once the temperature exceeds 30 &deg;C.",
+          "Volume is systematically too high due to thermal expansion."
+        ],
+        a: 3,
+        e: "By Charles' Law (V ∝ T), warmer gas expands, inflating the recorded volume unless the flask is held in a constant-temperature water bath."
+      },
+      {
+        q: "When gas is collected over water at 25 &deg;C (<i>P</i><sub>atm</sub> = 101.3 kPa, vapour pressure of water <i>P</i><sub>H2O</sub> = 3.2 kPa), what is the partial pressure of the <strong>dry gas</strong>?",
+        o: [
+          "98.1 kPa",
+          "104.5 kPa",
+          "101.3 kPa",
+          "31.7 kPa"
+        ],
+        a: 0,
+        e: "By Dalton's Law of partial pressures: P_dry = P_total − P_H2O = 101.3 − 3.2 = 98.1 kPa."
+      },
+      {
+        q: "Which advantage does water displacement have over a standard 100 cm<sup>3</sup> gas syringe when collecting H<sub>2</sub>(g)?",
+        o: [
+          "It works equally well for highly soluble ammonia and HCl gases.",
+          "It keeps the collected gas completely free of water vapour.",
+          "It has no plunger friction and can collect larger gas volumes.",
+          "It eliminates the need to check tubing seals for gas leaks."
+        ],
+        a: 2,
+        e: "Inverted cylinders (250–500 cm³) avoid plunger friction and handle larger volumes cleanly for insoluble gases like H₂ and O₂."
+      },
+      {
+        q: "During a kinetics run collecting O<sub>2</sub>(g) from H<sub>2</sub>O<sub>2</sub> decomposition, how do you confirm the reaction has reached completion?",
+        o: [
+          "Stop timing after exactly 60 seconds regardless of volume.",
+          "Continue recording until volume stays constant for at least 1 min.",
+          "Stop as soon as the plunger passes the 50 cm<sup>3</sup> mark.",
+          "Remove the bung every 30 seconds to smell for oxygen gas."
+        ],
+        a: 1,
+        e: "A constant gas volume plateau over consecutive readings (at least 1 minute) confirms gas evolution has genuinely ceased."
+      },
+      {
+        q: "A <code>50 cm<sup>3</sup></code> gas syringe (&plusmn;0.5 cm<sup>3</sup>) records a final volume of <code>40.0 cm<sup>3</sup></code>. What is the percentage uncertainty in this volume?",
+        o: [
+          "1.25%",
+          "0.50%",
+          "2.50%",
+          "0.80%"
+        ],
+        a: 0,
+        e: "% uncertainty = (0.5 / 40.0) × 100% = 1.25%."
+      },
+      {
+        q: "Why should a student avoid using a 100 cm<sup>3</sup> gas syringe if a stoichiometric calculation predicts 140 cm<sup>3</sup> of H<sub>2</sub>(g) will be evolved?",
+        o: [
+          "Hydrogen gas reacts explosively with glass above 100 cm<sup>3</sup>.",
+          "Gas syringes cannot measure any volume above 50 cm<sup>3</sup>.",
+          "The ideal gas constant <i>R</i> changes above 100 cm<sup>3</sup>.",
+          "The plunger will be forced out of the barrel, losing gas."
+        ],
+        a: 3,
+        e: "Exceeding syringe capacity pushes the plunger out of the barrel; scale down reactant mass/volume or switch to a 250 cm³ inverted cylinder."
+      },
+      {
+        q: "In a water-displacement kinetics experiment, why is the delivery tube positioned inside the inverted cylinder <em>before</em> adding the reactants?",
+        o: [
+          "To boil the water in the trough before gas bubbles arrive.",
+          "To capture the very first gas bubbles without losing volume.",
+          "To dissolve any trapped air bubbles into the water trough.",
+          "To reduce the atmospheric pressure acting on the trough."
+        ],
+        a: 1,
+        e: "Pre-positioning the delivery tube inside the inverted cylinder ensures no initial gas escapes into the room once mixing begins."
+      }
+    ], { title: "Lab 3 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

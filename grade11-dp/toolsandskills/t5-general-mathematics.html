@@ -28,7 +28,7 @@
             <a href="#mean-sci-approx">2. Mean, range, sci notation &amp; assumptions</a>
             <a href="#four-percentages">3. Four percentage formulas + calculator</a>
             <a href="#data-prop-rates">4. Data types, proportionality &amp; rates</a>
-            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (8 Qs)</a>
+            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (12 Qs)</a>
           </nav>
         </div>
       </div>
@@ -409,23 +409,23 @@
       {
         q: "Two students measure the boiling point of an unknown liquid as 78.0 &deg;C and 82.0 &deg;C. Neither knows the true literature value. What is the percentage difference between their measurements?",
         o: [
-          "4.88%",
           "5.00%",
+          "4.88%",
           "5.13%",
           "4.00%"
         ],
-        a: 1,
+        a: 0,
         e: "Average = (78.0 + 82.0)/2 = 80.0 °C. % difference = (|78.0 − 82.0| / 80.0) × 100 = 4.0 / 80.0 × 100 = 5.00%."
       },
       {
         q: "Which pair of variables are BOTH discrete quantitative variables?",
         o: [
-          "Stoichiometric coefficients and principal energy levels",
           "Temperature of a reaction and mass of precipitate",
+          "Stoichiometric coefficients and principal energy levels",
           "Volume of gas collected and pH of a buffer solution",
           "Colour of copper(II) sulfate solution and time elapsed"
         ],
-        a: 0,
+        a: 1,
         e: "Discrete variables take separate countable values (integers like coefficients and quantum shells), whereas temperature, mass, volume, pH, and time are continuous."
       },
       {
@@ -482,8 +482,52 @@
         ],
         a: 0,
         e: "Round only the coefficient a (8.463 → 8.5 because the 3rd digit is 6 ≥ 5), keeping the power of ten × 10⁻⁵ unchanged."
+      },
+      {
+        q: "A <code>6.00 ppm</code> Mg<sup>2+</sup> calibration standard is prepared by diluting <code>3.00 cm<sup>3</sup></code> of stock solution to <code>50.00 cm<sup>3</sup></code>. What was the stock concentration?",
+        o: [
+          "18.0 ppm",
+          "36.0 ppm",
+          "100 ppm",
+          "0.360 ppm"
+        ],
+        a: 2,
+        e: "Using c₁V₁ = c₂V₂: c₁ = (6.00 × 50.00) / 3.00 = 100 ppm (3 s.f.)."
+      },
+      {
+        q: "Two students measure the same unknown enthalpy change independently and obtain <code>&minus;48.0</code> and <code>&minus;52.0 kJ mol<sup>&minus;1</sup></code> (no literature value available). Which formula compares their agreement?",
+        o: [
+          "Percentage difference using the mean (50.0)",
+          "Percentage yield of the limiting reactant",
+          "Percentage error against a zero baseline",
+          "Order of magnitude rounded to 10<sup>2</sup> kJ"
+        ],
+        a: 0,
+        e: "When comparing two equal-status experimental values without an accepted literature value, use % difference = |v₁ − v₂| / |(v₁ + v₂)/2| × 100% = 4.0 / 50.0 × 100 = 8.0%."
+      },
+      {
+        q: "What is the order of magnitude of <code>7.2 &times; 10<sup>&minus;4</sup></code>?",
+        o: [
+          "10<sup>&minus;5</sup>",
+          "10<sup>&minus;4</sup>",
+          "10<sup>&minus;2</sup>",
+          "10<sup>&minus;3</sup>"
+        ],
+        a: 3,
+        e: "Because the coefficient 7.2 ≥ 5 (or more strictly ≥ √10 ≈ 3.16), round up one power of ten: 10⁻⁴ → 10⁻³."
+      },
+      {
+        q: "An aqueous solution has <code>pH = 2.30</code>. What is <code>[H<sup>+</sup>]</code> in mol dm<sup>&minus;3</sup>?",
+        o: [
+          "2.3 &times; 10<sup>&minus;2</sup> mol dm<sup>&minus;3</sup>",
+          "5.0 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup>",
+          "2.0 &times; 10<sup>&minus;3</sup> mol dm<sup>&minus;3</sup>",
+          "1.0 &times; 10<sup>&minus;2.30</sup> &times; 10<sup>2</sup> mol dm<sup>&minus;3</sup>"
+        ],
+        a: 1,
+        e: "[H⁺] = 10⁻ᵖᴴ = 10⁻²·³⁰ = 5.01 × 10⁻³ → 5.0 × 10⁻³ mol dm⁻³ (2 d.p. in pH gives 2 s.f. in [H⁺])."
       }
-    ], { title: "T3.1 Quick Check (8 Questions)" });
+    ], { title: "T3.1 Quick Check (12 Questions)" });
   </script>
 </body>
 </html>

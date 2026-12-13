@@ -15,7 +15,17 @@ const LESSONS = [
   { file: "t7-processing-uncertainties.html",        title: "Uncertainties, Accuracy/Precision, Propagation & R²",         short: "T3.3 Uncertainties",   num: "T3.3", level: "SL+HL", group: "T3",   idxLabel: "Tool 3 · 3 of 4" },
   { file: "t8-graphing-in-chemistry.html",           title: "Data Tables, Graphing, HL Linearisation & Error Bars",        short: "T3.4 Graphing",        num: "T3.4", level: "SL+HL", group: "T3",   idxLabel: "Tool 3 · 4 of 4" },
   { file: "t10-inquiry-and-paper1b-strategy.html",   title: "Inquiry 1–3, Evaluation Templates & Paper 1B Strategy",       short: "I1–I3 Paper 1B",       num: "I1–3", level: "SL+HL", group: "INQ",  idxLabel: "Inquiry & 1B" },
-  { file: "quiz-paper1b-comprehensive.html",         title: "Full Paper 1B & Tools 1–3 Exam Quiz (24 Qs)",                 short: "24-Q Exam Quiz",       num: "Quiz", level: "SL+HL", group: "QUIZ", idxLabel: "24-Q Exam Quiz" }
+  { file: "quiz-paper1b-comprehensive.html",         title: "Full Paper 1B & Tools 1–3 Exam Quiz (24 Qs)",                 short: "24-Q Exam Quiz",       num: "Quiz", level: "SL+HL", group: "QUIZ", idxLabel: "24-Q Exam Quiz" },
+  { file: "p1-standard-solution.html",               title: "Lab 1: Preparing a Standardised Solution",                    short: "Lab 1 Std Soln",       num: "Lab 1",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 1 of 10" },
+  { file: "p2-titration.html",                       title: "Lab 2: Acid–Base & Redox Titration Technique",                short: "Lab 2 Titration",      num: "Lab 2",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 2 of 10" },
+  { file: "p3-gas-collection.html",                  title: "Lab 3: Gas Collection (Water Displacement & Gas Syringe)",    short: "Lab 3 Gas Coll.",      num: "Lab 3",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 3 of 10" },
+  { file: "p4-calorimetry.html",                     title: "Lab 4: Calorimetry & Enthalpy of Neutralisation",             short: "Lab 4 Calorimetry",    num: "Lab 4",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 4 of 10" },
+  { file: "p5-spectrophotometry.html",               title: "Lab 5: Using a Spectrophotometer (Colorimetry & Beer–Lambert)", short: "Lab 5 Spec.",        num: "Lab 5",  level: "SL+HL", group: "LAB", idxLabel: "Model Lab · 5 of 10" },
+  { file: "p6-electrochemical-cells.html",           title: "Lab 6: Electrochemical Cells (Voltaic Cells & E⊖)",           short: "Lab 6 Cells",          num: "Lab 6",  level: "SL+HL", group: "LAB", idxLabel: "Model Lab · 6 of 10" },
+  { file: "p7-chromatography.html",                  title: "Lab 7: Chromatography (Paper & TLC)",                         short: "Lab 7 Chrom.",         num: "Lab 7",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 7 of 10" },
+  { file: "p8-distillation-and-reflux.html",         title: "Lab 8: Distillation (Simple & Fractional) & Reflux",          short: "Lab 8 Dist/Reflux",    num: "Lab 8",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 8 of 10" },
+  { file: "p9-recrystallisation.html",               title: "Lab 9: Recrystallisation (Purifying an Impure Solid)",        short: "Lab 9 Recryst.",       num: "Lab 9",  level: "SL",    group: "LAB", idxLabel: "Model Lab · 9 of 10" },
+  { file: "p10-melting-point.html",                  title: "Lab 10: Melting Point Determination (Purity & Aspirin)",      short: "Lab 10 m.p.",          num: "Lab 10", level: "SL",    group: "LAB", idxLabel: "Model Lab · 10 of 10" }
 ];
 
 function el(tag, cls, html) {
@@ -38,7 +48,7 @@ function mountNav(activeFile) {
 
   host.className = "wrap head-main";
   const defaultLabel = activeFile === "index.html"
-    ? 'All 11 Modules <span aria-hidden="true">&#9662;</span>'
+    ? 'All 21 Modules <span aria-hidden="true">&#9662;</span>'
     : curLesson.idxLabel + ' &middot; All Modules <span aria-hidden="true">&#9662;</span>';
 
   host.innerHTML =
@@ -62,7 +72,8 @@ function mountNav(activeFile) {
       l.group === "T2" ? " tool2-item" :
       l.group === "T3" ? " tool3-item" :
       l.group === "INQ" ? " inq-item" :
-      l.group === "QUIZ" ? " quiz-item" : ""
+      l.group === "QUIZ" ? " quiz-item" :
+      l.group === "LAB" ? " lab-item" : ""
     );
     return '<a class="' + cls + '" href="' + l.file + '"' + cur + '><strong>' + l.idxLabel + '</strong>' + l.title + '</a>';
   }
@@ -72,6 +83,7 @@ function mountNav(activeFile) {
   const t2Cards = LESSONS.filter(function (l) { return l.group === "T2"; }).map(renderCard).join("");
   const t3Cards = LESSONS.filter(function (l) { return l.group === "T3"; }).map(renderCard).join("");
   const inqQuizCards = LESSONS.filter(function (l) { return l.group === "INQ" || l.group === "QUIZ"; }).map(renderCard).join("");
+  const labCards = LESSONS.filter(function (l) { return l.group === "LAB"; }).map(renderCard).join("");
 
   drawer.innerHTML =
     '<div class="wrap">' +
@@ -85,6 +97,8 @@ function mountNav(activeFile) {
       '<div class="drawer-grid">' + t3Cards + '</div>' +
       '<div class="drawer-group-label">Inquiry 1&ndash;3, Paper 1B Strategy &amp; Full Exam Quiz</div>' +
       '<div class="drawer-grid">' + inqQuizCards + '</div>' +
+      '<div class="drawer-group-label">Model Laboratory Deep-Dives (10 Core Practicals)</div>' +
+      '<div class="drawer-grid">' + labCards + '</div>' +
     '</div>';
   siteHead.appendChild(drawer);
 
@@ -136,7 +150,7 @@ function mountGuidedSteps(activeFile) {
 
   const tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
   const stepTitles = sections.map(function (sec, idx) {
-    if (tocLinks[idx]) return tocLinks[idx].textContent.replace(/^\d+\.\s*/, "").trim();
+    if (tocLinks[idx]) return tocLinks[idx].textContent.replace(/^\s*\d+\.?\s+/, "").trim();
     const h2 = sec.querySelector("h2");
     return h2 ? h2.textContent.trim() : ("Part " + (idx + 1));
   });
@@ -228,7 +242,7 @@ function mountGuidedSteps(activeFile) {
       finishLink.href = nextLesson.file;
       pager.appendChild(finishLink);
     } else {
-      const doneLink = el("a", "step-pager-btn next tools-next", "&#10003; All Tools 1&ndash;3 Complete &middot; Back to Course Map");
+      const doneLink = el("a", "step-pager-btn next tools-next", "&#10003; All 21 Modules Complete &middot; Back to Course Map");
       doneLink.href = "index.html";
       pager.appendChild(doneLink);
     }
@@ -281,9 +295,9 @@ function mountGuidedSteps(activeFile) {
   function syncFromHash() {
     const hash = (window.location.hash || "").replace(/^#/, "");
     if (!hash) return false;
-    const escHash = (window.CSS && typeof window.CSS.escape === "function") ? window.CSS.escape(hash) : hash;
+    const target = byId(hash);
     const foundIdx = sections.findIndex(function (sec) {
-      return sec.id === hash || sec.querySelector("#" + escHash);
+      return sec.id === hash || (target && sec.contains(target));
     });
     if (foundIdx >= 0) {
       showAll = false;

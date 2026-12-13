@@ -28,7 +28,7 @@
             <a href="#three-forms">2. Absolute, fractional &amp; % uncertainty</a>
             <a href="#propagation">3. Propagation rules + interactive bench</a>
             <a href="#errors-r2">4. Systematic vs random &amp; R² explorer</a>
-            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (8 Qs)</a>
+            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (12 Qs)</a>
           </nav>
         </div>
       </div>
@@ -548,8 +548,52 @@
         ],
         a: 3,
         e: "Both the measured value (25.00) and the uncertainty (±0.05) are expressed to 2 decimal places."
+      },
+      {
+        q: "Four repeated titration trials give 24.10, 24.15, 24.20, and 24.15 cm<sup>3</sup>, while the true literature value is 21.50 cm<sup>3</sup>. How are these results best described?",
+        o: [
+          "High precision, low accuracy (dominated by systematic error).",
+          "High accuracy, low precision (dominated by random scatter).",
+          "Both high accuracy and high precision with zero error.",
+          "Low accuracy and low precision due to wide random spread."
+        ],
+        a: 0,
+        e: "Tight agreement within 0.10 cm³ shows high precision, but a consistent +2.65 cm³ offset from the true value indicates low accuracy (systematic bias)."
+      },
+      {
+        q: "A burette has a constant zero offset of <code>+0.05 cm<sup>3</sup></code>. Initial reading is <code>0.05 cm<sup>3</sup></code> and final reading is <code>18.45 cm<sup>3</sup></code>. What is the true titre delivered?",
+        o: [
+          "18.50 cm<sup>3</sup> (offset adds)",
+          "18.35 cm<sup>3</sup> (offset doubles)",
+          "18.40 cm<sup>3</sup> (constant zero error cancels)",
+          "18.45 cm<sup>3</sup> (initial reading ignored)"
+        ],
+        a: 2,
+        e: "Subtracting two readings from the same instrument cancels any constant additive zero offset: (18.45 − 0.05) = 18.40 cm³."
+      },
+      {
+        q: "In a calculation, individual percentage uncertainties are: mass <code>0.12%</code>, pipette volume <code>0.16%</code>, and &Delta;<i>T</i> <code>3.80%</code>. Which upgrade reduces total uncertainty the most?",
+        o: [
+          "Replacing the 3 d.p. balance with a 4 d.p. balance.",
+          "Replacing the &plusmn;0.5 &deg;C thermometer with a &plusmn;0.1 &deg;C probe.",
+          "Replacing the 25 cm<sup>3</sup> pipette with a 50 cm<sup>3</sup> measuring cylinder.",
+          "Recording the laboratory barometric pressure to 5 s.f."
+        ],
+        a: 1,
+        e: "Always target the largest % uncertainty contributor first: ΔT (3.80%) dominates over mass (0.12%) and pipette (0.16%)."
+      },
+      {
+        q: "A student obtains a linear calibration graph with <code><i>R</i><sup>2</sup> = 0.996</code>. What does this value indicate?",
+        o: [
+          "The experiment has 0.4% systematic percentage error.",
+          "The independent variable definitely caused the change.",
+          "The gradient of the straight line equals 0.996.",
+          "99.6% of variance in y is explained by the linear fit."
+        ],
+        a: 3,
+        e: "R² measures how closely points cluster around the fitted model (goodness of fit), not accuracy or proof of causation."
       }
-    ], { title: "T3.3 Quick Check (8 Questions)" });
+    ], { title: "T3.3 Quick Check (12 Questions)" });
   </script>
 </body>
 </html>

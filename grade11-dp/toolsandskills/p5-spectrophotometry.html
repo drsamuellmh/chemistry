@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 5: Using a Spectrophotometer · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 5</span>
+          <span class="s">A=&epsilon;cl</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 5 of 10</span> Practical Book &sect;2.5 (Video #6) &middot; SL &amp; HL</p>
+          <h1>Using a Spectrophotometer (Colorimetry &amp; Beer&ndash;Lambert)</h1>
+          <p class="lead">Spectrophotometry measures how much light at a chosen wavelength (&lambda;<sub>max</sub>) is absorbed by a coloured solution to find unknown concentrations, monitor kinetics, or determine <i>K</i><sub>c</sub>. Practise blank zeroing, cuvette handling, Beer&ndash;Lambert deviations, and Paper 1B evaluations.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Beer&ndash;Lambert Law &amp; optical path SVG</a>
+            <a href="#sop"><span class="n">2</span> 8-step procedure &amp; &lambda;<sub>max</sub> selection</a>
+            <a href="#errors"><span class="n">3</span> Errors, directional effects &amp; improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive Beer&ndash;Lambert &amp; &lambda;<sub>max</sub> lab</a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Beer&ndash;Lambert Law &amp; Instrument Design</p>
+        <h2>Core Equations, Complementary Colours &amp; Optical Path</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Beer&ndash;Lambert Law &amp; Absorbance</h3>
+            <div class="formula-box" style="margin-top:8px">
+              <code><i>A</i> = &epsilon;<i>cl</i> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; <i>A</i> = &minus;log<sub>10</sub>(<i>I</i> / <i>I</i><sub>0</sub>) = &minus;log<sub>10</sub>(<i>T</i>)</code>
+            </div>
+            <ul style="margin-top:10px">
+              <li><strong><i>A</i>:</strong> absorbance (unitless; <i>A</i> = 0 when 100% of light transmits; <i>A</i> = 1.0 when 10% transmits).</li>
+              <li><strong>&epsilon;:</strong> molar absorptivity (dm<sup>3</sup> mol<sup>&minus;1</sup> cm<sup>&minus;1</sup>), constant for a species at a fixed &lambda;.</li>
+              <li><strong><i>l</i>:</strong> optical path length through the <strong>cuvette</strong> (small transparent sample cell; standard = <strong>1.00 cm</strong>).</li>
+              <li><strong>Calibration curve:</strong> plotting <i>A</i> vs <i>c</i> gives a straight line through (0, 0) with gradient = &epsilon;<i>l</i>.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Choosing &lambda;<sub>max</sub> (Complementary Colour Rule)</h3>
+            <p>A coloured solution transmits its observed colour and absorbs its <strong>complementary colour</strong> (opposite on the IB Data Booklet &sect;15 colour wheel):</p>
+            <ul style="margin-top:8px">
+              <li><strong>Blue CuSO<sub>4</sub>(aq):</strong> absorbs <strong>orange/red</strong> light (&lambda;<sub>max</sub> &approx; 635&ndash;800 nm).</li>
+              <li><strong>Purple KMnO<sub>4</sub>(aq):</strong> absorbs <strong>yellow-green</strong> light (&lambda;<sub>max</sub> &approx; 525 nm).</li>
+              <li><strong>Red/pink Co<sup>2+</sup> or [Fe(SCN)]<sup>2+</sup>:</strong> absorbs <strong>green/blue-green</strong> light (&lambda;<sub>max</sub> &approx; 480&ndash;510 nm).</li>
+              <li><strong>Yellow [Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> / CrO<sub>4</sub><sup>2&minus;</sup>:</strong> absorbs <strong>violet/blue</strong> light (&lambda;<sub>max</sub> &approx; 400&ndash;450 nm, higher energy).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Inside a Spectrophotometer: Light Path &amp; Cuvette Orientation</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 780 175" style="width:100%;min-width:580px;height:auto;display:block" role="img" aria-label="Spectrophotometer optical diagram showing light source, monochromator selecting lambda max, incident intensity I0 entering clear cuvette face of 1.00 cm path length, transmitted intensity I reaching detector and digital readout">
+              <rect x="0" y="0" width="780" height="175" rx="10" fill="#f7f9fc"/>
+              <!-- Light source -->
+              <rect x="22" y="54" width="96" height="58" rx="8" fill="#fef3c7" stroke="#9a5200" stroke-width="2"/>
+              <text x="70" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5100">Light Source</text>
+              <text x="70" y="96" text-anchor="middle" font-size="10.5" fill="#4f5b6b">(White light)</text>
+              <!-- Beam 1 -->
+              <line x1="118" y1="83" x2="168" y2="83" stroke="#d97706" stroke-width="4"/>
+              <!-- Monochromator -->
+              <rect x="168" y="48" width="126" height="70" rx="8" fill="#eef5fc" stroke="#1f5a96" stroke-width="2"/>
+              <text x="231" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">Monochromator</text>
+              <text x="231" y="94" text-anchor="middle" font-size="11" fill="#1b2430">Selects &lambda;<tspan dy="3" font-size="8.5">max</tspan></text>
+              <text x="231" y="109" text-anchor="middle" font-size="10" fill="#4f5b6b">(Complementary)</text>
+              <!-- Incident beam I0 -->
+              <line x1="294" y1="83" x2="380" y2="83" stroke="#b91c1c" stroke-width="4"/>
+              <text x="337" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">I&#8320;</text>
+              <!-- Cuvette -->
+              <rect x="380" y="44" width="62" height="78" rx="4" fill="#bfdbfe" stroke="#1f5a96" stroke-width="2.5"/>
+              <text x="411" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Cuvette</text>
+              <text x="411" y="96" text-anchor="middle" font-size="10.5" fill="#1f5a96">l = 1.00 cm</text>
+              <text x="411" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#2e6b3f">Clear sides face beam</text>
+              <text x="411" y="155" text-anchor="middle" font-size="10.5" fill="#4f5b6b">(Hold frosted sides only)</text>
+              <!-- Transmitted beam I -->
+              <line x1="442" y1="83" x2="528" y2="83" stroke="#f87171" stroke-width="2.5"/>
+              <text x="485" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">I &lt; I&#8320;</text>
+              <!-- Detector -->
+              <rect x="528" y="54" width="100" height="58" rx="8" fill="#eaf5ed" stroke="#2e6b3f" stroke-width="2"/>
+              <text x="578" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#2e6b3f">Photodetector</text>
+              <text x="578" y="96" text-anchor="middle" font-size="10.5" fill="#4f5b6b">Measures I / I&#8320;</text>
+              <!-- Arrow to readout -->
+              <line x1="628" y1="83" x2="658" y2="83" stroke="#1b2430" stroke-width="2"/>
+              <polygon points="658,78 666,83 658,88" fill="#1b2430"/>
+              <!-- Display -->
+              <rect x="666" y="54" width="92" height="58" rx="8" fill="#1b2430"/>
+              <text x="712" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#34d399">A = 0.625</text>
+              <text x="712" y="98" text-anchor="middle" font-size="10" fill="#cbd5e1">Digital Readout</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Video #6 &amp; 2 Practice Quizzes (Requires Internet)</span>
+          <p><strong>Watch:</strong> <em>Using a Spectrophotometer</em> on Mr Lee&apos;s Notion Model Laboratory, then test yourself on both companion Gemini quizzes and our 12-question offline Paper 1B check.</p>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Video #6 (Notion) &rarr;</a>
+            <a class="vc-link vc-quiz" href="https://gemini.google.com/share/5f1313349319" target="_blank" rel="noopener noreferrer">Gemini Quiz: Spectrophotometer (Part 1) &rarr;</a>
+            <a class="vc-link vc-quiz" href="https://gemini.google.com/share/59fb687afd78" target="_blank" rel="noopener noreferrer">Gemini Quiz: Spectrophotometer (Part 2) &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Standard Operating Procedure</p>
+        <h2>8-Step Spectrophotometry Procedure &amp; Why Every Step Matters</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Step</th><th>Exact Laboratory Action</th><th>Why This Matters (Paper 1B Markscheme)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>Scan 400&ndash;700 nm to locate <strong>&lambda;<sub>max</sub></strong> (wavelength of maximum absorbance, complementary to solution colour).</td><td>Maximises sensitivity (steepest calibration slope) and minimises deviations from Beer&ndash;Lambert Law.</td></tr>
+              <tr><td><strong>2</strong></td><td>Prepare at least <strong>5 calibration standards</strong> spanning the unknown&apos;s expected range using volumetric pipettes and volumetric flasks.</td><td>Ensures the unknown can be found by <strong>interpolation</strong> (never risky extrapolation) and checks linearity.</td></tr>
+              <tr><td><strong>3&ndash;4</strong></td><td>Fill a cuvette with the <strong>blank</strong> (exact same solvent/matrix without coloured analyte), wipe clear faces with lint-free tissue, insert with clear sides aligned to the beam, and press <strong>Zero / Calibrate</strong> (<i>A</i> = 0.000).</td><td>Subtracts background absorbance and reflection caused by the cuvette walls and solvent itself.</td></tr>
+              <tr><td><strong>5&ndash;6</strong></td><td>Rinse the cuvette with a little of the next standard (going from <strong>lowest to highest concentration</strong>), wipe clear faces, tap out air bubbles, measure in triplicate, and plot <i>A</i> vs <i>c</i>.</td><td>Measuring dilute-to-concentrated minimises carry-over contamination; wiping removes fingerprints that scatter light.</td></tr>
+              <tr><td><strong>7&ndash;8</strong></td><td>Measure the unknown solution at the same &lambda;<sub>max</sub> and path length; interpolate <i>c</i><sub>unknown</sub> from the best-fit line (or <i>c</i> = <i>A</i> / gradient). If <i>A</i> &gt; 1.0, dilute quantitatively and multiply back.</td><td>Beer&ndash;Lambert linearity breaks down in concentrated solutions (<i>A</i> &gt; 1.0) due to solute&ndash;solute interactions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; IB Evaluation</p>
+        <h2>Spectrophotometry Errors, Directional Effects &amp; Specific Improvements</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Procedure</th><th>Directional Effect on Absorbance / [Unknown]</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fingerprints or smudges on clear cuvette faces</td><td>Light scattered/blocked &rarr; <i>A</i> <strong>too HIGH</strong> &rarr; [unknown] too HIGH</td><td>Systematic</td><td>Hold cuvettes by the frosted sides only and wipe clear optical faces with lint-free lens tissue before every reading.</td></tr>
+              <tr><td>Forgetting to zero with a solvent blank</td><td>Cuvette + solvent absorbance stays added &rarr; <i>A</i> <strong>too HIGH</strong></td><td>Systematic</td><td>Zero the instrument using a matched cuvette containing the exact solvent matrix before measuring standards and unknown.</td></tr>
+              <tr><td>Air bubbles clinging inside the cuvette</td><td>Bubbles scatter incident beam &rarr; erratic / high <i>A</i></td><td>Random</td><td>Tap the cuvette gently before inserting and inspect the optical path visually for bubbles.</td></tr>
+              <tr><td>Cuvette inserted rotated 90&deg; (frosted sides in beam)</td><td>Massive light scattering &rarr; wildly inflated <i>A</i></td><td>Random / Gross</td><td>Align the embossed arrow/mark on the cuvette with the light-path indicator in the sample chamber every time.</td></tr>
+              <tr><td>Measuring a very concentrated sample (<i>A</i> &gt; 1.5)</td><td>Negative deviation below Beer&ndash;Lambert line &rarr; [unknown] <strong>too LOW</strong></td><td>Systematic</td><td>Dilute the unknown quantitatively (volumetric pipette + volumetric flask) so <i>A</i> falls in the linear 0.1&ndash;0.8 range, then multiply by the dilution factor.</td></tr>
+              <tr><td>Choosing a non-complementary wavelength</td><td>Very flat calibration slope &rarr; poor sensitivity &amp; high % uncertainty</td><td>Systematic</td><td>Scan 400&ndash;700 nm first and lock the monochromator to &lambda;<sub>max</sub> for all readings.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; May 2025 Paper 1B Style</span>
+          <p><strong>Exam Challenge:</strong> A student measures the absorbance of a copper(II) sulfate solution of unknown concentration and gets <i>A</i> = 0.480 after diluting <code>10.00 cm<sup>3</sup></code> of the unknown to <code>100.0 cm<sup>3</sup></code>. Their calibration curve has equation <i>A</i> = 2.40<i>c</i> (<i>c</i> in mol dm<sup>&minus;3</sup>). What is the concentration of the <strong>undiluted</strong> unknown, and why did they dilute it first?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>Diluted concentration:</strong> <i>c</i><sub>dil</sub> = 0.480 / 2.40 = <strong>0.200 mol dm<sup>&minus;3</sup></strong>.</li>
+                <li><strong>Undiluted concentration:</strong> Dilution factor = 100.0 / 10.00 = 10 &rarr; <i>c</i><sub>orig</sub> = 0.200 &times; 10 = <strong>2.00 mol dm<sup>&minus;3</sup></strong>.</li>
+                <li><strong>Why dilute?</strong> At 2.00 mol dm<sup>&minus;3</sup>, the solution is far too concentrated for Beer&ndash;Lambert linearity (solute&ndash;solute interactions and detector saturation cause negative deviations).</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Spectrophotometer Wavelength &amp; Beer&ndash;Lambert Solver</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 5 Calculator</span>
+              <h3>Convert Transmittance &harr; Absorbance &amp; Find Unknown Concentration</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Choose a coloured complex, enter measured absorbance <i>A</i>, and choose a dilution factor</strong> to see the complementary &lambda;<sub>max</sub>, % transmittance, and undiluted concentration (plus a Beer&ndash;Lambert linearity warning if <i>A</i> &gt; 1.0).</div>
+
+          <div class="input-grid">
+            <div class="field-box">
+              <label for="p5-ion">Coloured species (&epsilon; at &lambda;<sub>max</sub>, <i>l</i> = 1.00 cm)</label>
+              <select id="p5-ion">
+                <option value="Cu|12.0|Blue|Orange-red (~635–800 nm)">Cu²⁺(aq): ε = 12.0 dm³ mol⁻¹ cm⁻¹</option>
+                <option value="Mn|2400|Purple|Yellow-green (~525 nm)">MnO₄⁻(aq): ε = 2400 dm³ mol⁻¹ cm⁻¹</option>
+                <option value="FeSCN|4500|Blood-red|Blue-green (~480 nm)">[Fe(SCN)]²⁺(aq): ε = 4500 dm³ mol⁻¹ cm⁻¹</option>
+                <option value="Co|4.8|Pink-red|Green (~510 nm)">[Co(H₂O)₆]²⁺(aq): ε = 4.8 dm³ mol⁻¹ cm⁻¹</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="p5-abs">Measured absorbance <i>A</i></label>
+              <input type="number" id="p5-abs" value="0.480" min="0.01" max="2.50" step="0.02">
+            </div>
+            <div class="field-box">
+              <label for="p5-dil">Dilution factor (1 = undiluted)</label>
+              <select id="p5-dil">
+                <option value="1" selected>1&times; (undiluted)</option>
+                <option value="5">5&times; (20 &rarr; 100 cm³)</option>
+                <option value="10">10&times; (10 &rarr; 100 cm³)</option>
+                <option value="25">25&times; (10 &rarr; 250 cm³)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-strip" id="p5-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Calibration Curve &amp; Molar Absorptivity (4 marks)</h3>
+          <p>A 1.00 cm cuvette calibration curve for [Fe(SCN)]<sup>2+</sup>(aq) at 480 nm gives a straight line passing through the origin and (<code>1.50 &times; 10<sup>&minus;4</sup> mol dm<sup>&minus;3</sup></code>, <code><i>A</i> = 0.675</code>).<br>
+          (a) Calculate the molar absorptivity &epsilon; with units. [2]<br>
+          (b) An unknown sample gives <i>A</i> = 0.360. Calculate its concentration. [2]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>(a) Gradient = &epsilon;<i>l</i> = 0.675 / (1.50 &times; 10<sup>&minus;4</sup>) = <strong>4500 dm<sup>3</sup> mol<sup>&minus;1</sup> cm<sup>&minus;1</sup></strong> (since <i>l</i> = 1.00 cm) [2].</li>
+                <li>(b) <i>c</i> = <i>A</i> / (&epsilon;<i>l</i>) = 0.360 / 4500 = <strong>8.00 &times; 10<sup>&minus;5</sup> mol dm<sup>&minus;3</sup></strong> [2].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Monitoring Kinetics with a Colorimeter (3 marks)</h3>
+          <p>Why can the reaction <code>Br<sub>2</sub>(aq) + HCOOH(aq) &rarr; 2H<sup>+</sup>(aq) + 2Br<sup>&minus;</sup>(aq) + CO<sub>2</sub>(g)</code> be monitored continuously using a spectrophotometer without stopping the reaction?</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>Reactant Br<sub>2</sub>(aq) is <strong>orange-brown</strong> while all products are <strong>colourless</strong> [1].</li>
+                <li>Absorbance at &lambda;<sub>max</sub> of Br<sub>2</sub> (~400 nm) decreases directly in proportion to [Br<sub>2</sub>] via Beer&ndash;Lambert Law (<i>A</i> &prop; <i>c</i>) [1].</li>
+                <li>Continuous logging avoids <strong>quenching</strong> (rapidly stopping the reaction) and titrating aliquots, giving high-frequency real-time kinetic data [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p5" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p5-spectrophotometry.html");
+
+    /* Interactive Beer-Lambert & Lambda Max Solver */
+    (function () {
+      const iEl = byId("p5-ion");
+      const aEl = byId("p5-abs");
+      const dEl = byId("p5-dil");
+      const out = byId("p5-out");
+      function update() {
+        const parts = iEl.value.split("|");
+        const eps = parseFloat(parts[1]);
+        const col = parts[2];
+        const comp = parts[3];
+        const A = parseFloat(aEl.value);
+        const dil = parseFloat(dEl.value);
+        if (!Number.isFinite(A) || A <= 0) {
+          out.innerHTML = "Enter a positive absorbance value (typically 0.05 to 1.00).";
+          return;
+        }
+        const Tpct = Math.pow(10, -A) * 100;
+        const cDil = A / eps;
+        const cOrig = cDil * dil;
+        const warn = A > 1.0
+          ? " <strong style='color:#b91c1c'>Warning: A &gt; 1.0 (&lt;10% light transmitted) &rarr; Beer&ndash;Lambert deviates from linearity; dilute quantitatively first.</strong>"
+          : A < 0.1
+            ? " <strong style='color:#9a5200'>Low absorbance (A &lt; 0.1, &gt;79% transmitted):</strong> high relative detector noise; use a more concentrated solution or longer path length."
+            : " Within linear Beer&ndash;Lambert range (0.1 &le; A &le; 1.0).";
+        out.innerHTML =
+          "<p><strong>Solution colour:</strong> " + col + " &rarr; <strong>Set &lambda;<sub>max</sub> to:</strong> " + comp + " &nbsp;|&nbsp; <strong>Transmittance:</strong> " + Tpct.toFixed(1) + "%</p>" +
+          "<p style='margin-top:6px'><strong>Cuvette [species]:</strong> " + cDil.toExponential(3) + " mol dm<sup>&minus;3</sup> &nbsp;|&nbsp; <strong>Undiluted [species]:</strong> <strong>" + cOrig.toExponential(3) + " mol dm<sup>&minus;3</sup></strong>." + warn + "</p>";
+      }
+      [iEl, aEl, dEl].forEach(function (x) {
+        x.addEventListener("input", update);
+        x.addEventListener("change", update);
+      });
+      update();
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [2,3,0,1,3,0,2,1,0,2,3,1] */
+    quickCheck(byId("qc-p5"), [
+      {
+        q: "Why should a spectrophotometer be zeroed using a <strong>solvent blank</strong> before measuring any coloured standard?",
+        o: [
+          "To convert absorbance units directly into molar mass.",
+          "To increase the path length of the cuvette from 1 to 2 cm.",
+          "To subtract light absorbed or reflected by the cuvette and solvent.",
+          "To prevent the coloured solute from decomposing under UV light."
+        ],
+        a: 2,
+        e: "Zeroing with a blank removes background reflection/absorption from the cuvette walls and solvent matrix so only solute absorbance is recorded."
+      },
+      {
+        q: "An aqueous solution of KMnO<sub>4</sub> appears deep <strong>purple</strong>. Which region of the visible spectrum should be selected as &lambda;<sub>max</sub>?",
+        o: [
+          "Deep violet (~400 nm) to match the observed solution colour.",
+          "Infrared (~2000 nm) to excite covalent bond stretches.",
+          "Deep red (~700 nm) because red light has the lowest frequency.",
+          "Yellow-green (~525 nm), the complementary colour absorbed."
+        ],
+        a: 3,
+        e: "Set the monochromator to the complementary colour absorbed by the solution: purple transmits red+blue and strongly absorbs yellow-green (~525 nm)."
+      },
+      {
+        q: "A student leaves fingerprints on the clear optical faces of a cuvette before measuring an unknown sample. How does this affect absorbance and calculated concentration?",
+        o: [
+          "Absorbance is too high, so calculated concentration is too high.",
+          "Absorbance is too low, so calculated concentration is too low.",
+          "Absorbance is unaffected because the blank removes fingerprints.",
+          "Absorbance becomes negative on the digital readout."
+        ],
+        a: 0,
+        e: "Fingerprints scatter and block transmitted light I, inflating A = −log₁₀(I/I₀) and causing a systematically too high concentration."
+      },
+      {
+        q: "If a coloured solution transmits exactly <strong>10.0%</strong> of the incident light (<i>I</i> / <i>I</i><sub>0</sub> = 0.100), what is its absorbance <i>A</i>?",
+        o: [
+          "0.100",
+          "1.00",
+          "10.0",
+          "0.900"
+        ],
+        a: 1,
+        e: "A = −log₁₀(I/I₀) = −log₁₀(0.100) = 1.00."
+      },
+      {
+        q: "Why should calibration standards be measured in order from <strong>lowest concentration to highest concentration</strong> when reusing a single cuvette?",
+        o: [
+          "Concentrated solutions permanently stain glass cuvettes black.",
+          "The Beer&ndash;Lambert Law only applies when absorbance rises.",
+          "The monochromator resets to zero after every concentrated sample.",
+          "Residual droplets of dilute solution cause far less carry-over bias."
+        ],
+        a: 3,
+        e: "Going dilute-to-concentrated (with a small rinse of the next standard) minimises contamination from residual high-concentration droplets."
+      },
+      {
+        q: "A calibration curve for CuSO<sub>4</sub>(aq) has equation <code><i>A</i> = 12.5<i>c</i></code>. An unknown gives <i>A</i> = 0.500. What is its concentration?",
+        o: [
+          "0.0400 mol dm<sup>&minus;3</sup>",
+          "6.25 mol dm<sup>&minus;3</sup>",
+          "25.0 mol dm<sup>&minus;3</sup>",
+          "0.400 mol dm<sup>&minus;3</sup>"
+        ],
+        a: 0,
+        e: "c = A / 12.5 = 0.500 / 12.5 = 0.0400 mol dm⁻³."
+      },
+      {
+        q: "Why does a calibration curve bend <strong>downward</strong> (below the straight Beer&ndash;Lambert line) at very high concentrations?",
+        o: [
+          "The cuvette path length doubles once concentration exceeds 0.5 M.",
+          "Solute molecules stop absorbing photons above 0.5 mol dm<sup>&minus;3</sup>.",
+          "Solute&ndash;solute interactions alter &epsilon; and stray light limits high <i>A</i>.",
+          "Water evaporates instantaneously inside the sealed sample holder."
+        ],
+        a: 2,
+        e: "Beer–Lambert Law assumes independent, non-interacting absorbing particles in dilute solution; at high concentration, ion/molecular interactions cause negative deviation."
+      },
+      {
+        q: "An unknown sample gives <i>A</i> = 1.95, well above the highest calibration standard (<i>A</i> = 0.80). What is the correct laboratory action?",
+        o: [
+          "Dilute quantitatively into the linear range and multiply back.",
+          "Extrapolate the straight line up to <i>A</i> = 1.95 on the graph.",
+          "Switch the wavelength away from &lambda;<sub>max</sub> until <i>A</i> drops to 0.50.",
+          "Wipe the cuvette with water to lower the absorbance to 0.80."
+        ],
+        a: 0,
+        e: "Never extrapolate above the linear range; dilute quantitatively (e.g. 10.00 → 50.00 cm³), measure inside the calibration curve, and multiply by the dilution factor."
+      },
+      {
+        q: "What happens if a cuvette is placed into the spectrophotometer rotated 90&deg; so the light beam passes through the <strong>frosted sides</strong>?",
+        o: [
+          "Frosted surfaces amplify the beam, giving a negative absorbance.",
+          "Frosted surfaces scatter light, giving an erroneously high absorbance.",
+          "The path length drops to 0.50 cm, halving the molar absorptivity.",
+          "Nothing changes because frosted plastic is optically identical."
+        ],
+        a: 1,
+        e: "Frosted sides are textured for finger gripping and scatter incident light strongly, falsely inflating absorbance."
+      },
+      {
+        q: "Which statement correctly compares a <strong>spectrophotometer</strong> with a simple filter <strong>colorimeter</strong>?",
+        o: [
+          "A filter colorimeter scans 400&ndash;700 nm continuously to plot spectra.",
+          "Neither instrument obeys the Beer&ndash;Lambert Law in dilute solution.",
+          "A spectrophotometer selects narrow wavelengths for higher sensitivity.",
+          "A spectrophotometer can only analyse solid crystalline powders."
+        ],
+        a: 2,
+        e: "Spectrophotometers use a monochromator/grating to isolate narrow wavelengths and scan full absorption spectra, whereas colorimeters use broad coloured filters."
+      },
+      {
+        q: "(HL) Complex A appears <strong>orange</strong> while Complex B appears <strong>violet</strong>. Which absorbs higher-energy photons?",
+        o: [
+          "Complex B, because it absorbs low-energy red light.",
+          "Both absorb the exact same photon energy at 550 nm.",
+          "Neither absorbs visible photons because both are coloured.",
+          "Complex A, because it absorbs shorter-wavelength blue light."
+        ],
+        a: 3,
+        e: "Orange Complex A absorbs complementary blue light (~470 nm, shorter λ, higher E = hc/λ); violet Complex B absorbs complementary yellow light (~580 nm, lower E)."
+      },
+      {
+        q: "Which is the best IB Paper 1B improvement to reduce random error in spectrophotometric calibration measurements?",
+        o: [
+          "Prepare only two standards and skip zeroing with the blank.",
+          "Measure each of at least 5 standards in triplicate and average.",
+          "Switch from volumetric flasks to 50 cm<sup>3</sup> measuring cylinders.",
+          "Leave the sample chamber lid open while recording absorbance."
+        ],
+        a: 1,
+        e: "Measuring ≥5 volumetric standards in triplicate (and discarding outliers > 0.005 A) directly reduces random reading noise and verifies linearity."
+      }
+    ], { title: "Lab 5 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

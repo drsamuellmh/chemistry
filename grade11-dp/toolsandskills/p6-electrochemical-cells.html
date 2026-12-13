@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 6: Electrochemical Cells (Voltaic &amp; Electrolytic) · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 6</span>
+          <span class="s">E&ominus;</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 6 of 10</span> Practical Book &sect;2.6 (Video #7: 3 Videos) &middot; SL &amp; HL</p>
+          <h1>Electrochemical Cells: Voltaic Cells, Salt Bridges &amp; <i>E</i><sup>&ominus;</sup></h1>
+          <p class="lead">Voltaic (galvanic) cells convert spontaneous redox energy into electrical potential, while electrolytic cells use a DC power supply to drive non-spontaneous reactions. Practise salt-bridge design, high-resistance voltmeters, HL competing aqueous discharge, and Paper 1B evaluations.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Voltaic vs electrolytic &amp; Daniell cell SVG</a>
+            <a href="#sop"><span class="n">2</span> Step-by-step procedure, SHE &amp; HL electrolysis</a>
+            <a href="#errors"><span class="n">3</span> Errors, deviations from <i>E</i><sup>&ominus;</sup> &amp; improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive voltaic cell builder &amp; <i>E</i><sup>&ominus;</sup><sub>cell</sub></a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Voltaic vs Electrolytic Cells</p>
+        <h2>Polarity, Electron Flow &amp; The Zn/Cu Daniell Cell</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Voltaic (Galvanic) Cell Rules</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Spontaneous</strong> redox reaction (<i>E</i><sup>&ominus;</sup><sub>cell</sub> &gt; 0, &Delta;<i>G</i><sup>&ominus;</sup> &lt; 0) generates electrical energy.</li>
+              <li><strong>Anode (negative &minus;):</strong> oxidation occurs (more reactive metal / more negative <i>E</i><sup>&ominus;</sup> loses e<sup>&minus;</sup>).</li>
+              <li><strong>Cathode (positive +):</strong> reduction occurs (less reactive metal / more positive <i>E</i><sup>&ominus;</sup> gains e<sup>&minus;</sup>).</li>
+              <li><strong>External circuit:</strong> electrons flow <strong>anode &rarr; cathode</strong> through the wire.</li>
+              <li><strong>Salt bridge:</strong> inert ions (e.g. K<sup>+</sup>, NO<sub>3</sub><sup>&minus;</sup>) migrate to maintain electrical neutrality (anions &rarr; anode, cations &rarr; cathode).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Electrolytic Cell Rules (Contrast)</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Non-spontaneous</strong> redox reaction driven by an external <strong>DC power supply</strong>.</li>
+              <li><strong>Anode (positive +):</strong> oxidation still occurs here (connected to + terminal of DC supply).</li>
+              <li><strong>Cathode (negative &minus;):</strong> reduction still occurs here (connected to &minus; terminal of DC supply).</li>
+              <li><strong>Universal mnemonic:</strong> <strong>AN OX / RED CAT</strong> is true in <em>both</em> cell types; only the +/- signs flip.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Standard Zn(s) | Zn<sup>2+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s) Voltaic Cell (<i>E</i><sup>&ominus;</sup><sub>cell</sub> = +1.10 V)</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 780 230" style="width:100%;min-width:580px;height:auto;display:block" role="img" aria-label="Daniell voltaic cell showing zinc anode in ZnSO4 on left, copper cathode in CuSO4 on right, KNO3 salt bridge connecting beakers, high-resistance voltmeter reading +1.10 V, and electron flow left to right">
+              <rect x="0" y="0" width="780" height="230" rx="10" fill="#f7f9fc"/>
+              <!-- Left beaker Zn -->
+              <rect x="75" y="102" width="170" height="106" rx="4" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+              <rect x="77" y="138" width="166" height="68" fill="#eef5fc"/>
+              <rect x="108" y="80" width="24" height="108" fill="#94a3b8" stroke="#1b2430" stroke-width="1.8"/>
+              <text x="120" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Zn</text>
+              <text x="160" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">1.00 mol dm&#8315;&sup3; ZnSO&#8324;</text>
+              <text x="120" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">ANODE (&minus;): Zn &rarr; Zn&sup2;&#8314; + 2e&#8315;</text>
+
+              <!-- Right beaker Cu -->
+              <rect x="535" y="102" width="170" height="106" rx="4" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+              <rect x="537" y="138" width="166" height="68" fill="#bfdbfe"/>
+              <rect x="648" y="80" width="24" height="108" fill="#c2410c" stroke="#1b2430" stroke-width="1.8"/>
+              <text x="660" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Cu</text>
+              <text x="620" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5a96">1.00 mol dm&#8315;&sup3; CuSO&#8324;</text>
+              <text x="640" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b3f">CATHODE (+): Cu&sup2;&#8314; + 2e&#8315; &rarr; Cu</text>
+
+              <!-- Salt bridge -->
+              <path d="M210 164 L210 92 Q210 74 228 74 L552 74 Q570 74 570 92 L570 164" fill="none" stroke="#d97706" stroke-width="18" stroke-linecap="round"/>
+              <path d="M210 164 L210 92 Q210 74 228 74 L552 74 Q570 74 570 92 L570 164" fill="none" stroke="#fef3c7" stroke-width="12" stroke-linecap="round"/>
+              <text x="390" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c5100">Salt Bridge: KNO&#8323;(aq) / agar &middot; NO&#8323;&#8315; &larr; | &rarr; K&#8314;</text>
+
+              <!-- Wire & High-R Voltmeter -->
+              <path d="M120 80 L120 32 L344 32" fill="none" stroke="#1b2430" stroke-width="2.5"/>
+              <path d="M436 32 L660 32 L660 80" fill="none" stroke="#1b2430" stroke-width="2.5"/>
+              <rect x="344" y="14" width="92" height="36" rx="18" fill="#1b2430"/>
+              <text x="390" y="37" text-anchor="middle" font-size="13.5" font-weight="700" fill="#34d399">+1.10 V</text>
+              <!-- e- arrows -->
+              <polygon points="240,27 252,32 240,37" fill="#b91c1c"/>
+              <text x="238" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">e&#8315; flow &rarr;</text>
+              <polygon points="540,27 552,32 540,37" fill="#b91c1c"/>
+              <text x="545" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">e&#8315; flow &rarr;</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Videos #7 (3 Videos) &amp; Practice Quiz (Requires Internet)</span>
+          <p><strong>Watch all 3 clips:</strong> <em>Voltaic Cell: How Does It Work?</em>, <em>Galvanic Cells Explained in Under 5 Minutes</em>, and <em>A-level Lab: Constructing Electrochemical Cells &amp; Measuring Electrode Potentials</em>, then attempt the Gemini Quiz.</p>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Videos #7 (Notion) &rarr;</a>
+            <a class="vc-link vc-quiz" href="https://gemini.google.com/share/74da6ad21c5d" target="_blank" rel="noopener noreferrer">Attempt Gemini Quiz: Voltaic Cells &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Standard Procedure, SHE &amp; HL Electrolysis</p>
+        <h2>Setting Up a Voltaic Cell &amp; HL Standard Conditions</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>6-Step Voltaic Cell Procedure</h3>
+            <ol style="margin-top:8px">
+              <li><strong>Clean metal electrodes</strong> with emery/sandpaper (removes insulating oxide film) and rinse with deionised water.</li>
+              <li>Place each electrode in a separate beaker containing <strong>1.00 mol dm<sup>&minus;3</sup></strong> of its own metal ion at <strong>298 K</strong>.</li>
+              <li>Soak filter paper (or fill a U-tube with agar gel) in saturated <strong>KNO<sub>3</sub>(aq)</strong> (inert; never reacts to precipitate AgCl or PbCl<sub>2</sub>).</li>
+              <li>Dip the salt bridge ends into both half-cells without letting the two solutions mix directly.</li>
+              <li>Connect both electrodes to a <strong>high-resistance digital voltmeter (&gt; 1 M&Omega;)</strong>.</li>
+              <li>Record the stable cell potential <i>E</i><sub>cell</sub>; the electrode giving a positive reading at the (+) terminal is the <strong>cathode</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="card top-purple">
+            <h3>HL Extensions: SHE, Aqueous Electrolysis &amp; Electroplating <span class="badge hl">HL</span></h3>
+            <ul style="margin-top:8px">
+              <li><strong>Standard Hydrogen Electrode (SHE):</strong> Pt electrode, 1.00 mol dm<sup>&minus;3</sup> H<sup>+</sup>(aq), H<sub>2</sub>(g) at 100 kPa, 298 K; assigned <i>E</i><sup>&ominus;</sup> = 0.00 V.</li>
+              <li><strong>Aqueous electrolysis competition:</strong> at the <strong>cathode</strong>, the species with the <em>more positive</em> <i>E</i><sup>&ominus;</sup> is reduced; at the <strong>anode</strong>, the species with the <em>less positive</em> <i>E</i><sup>&ominus;</sup> is oxidised (e.g. inert Pt in CuSO<sub>4</sub>(aq): Cu deposits at cathode, O<sub>2</sub> from H<sub>2</sub>O evolves at anode).</li>
+              <li><strong>Electroplating:</strong> object to be plated = <strong>cathode (&minus;)</strong>, pure plating metal = <strong>anode (+)</strong>, electrolyte contains the plating metal ion (concentration stays constant).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; IB Evaluation</p>
+        <h2>Electrochemical Cell Errors &amp; Specific Paper 1B Improvements</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Procedure</th><th>Effect on Measured Voltage / Current</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Metal electrodes not cleaned with emery paper</td><td>Surface oxide coating increases resistance &rarr; lower / unstable <i>E</i></td><td>Systematic</td><td>Polish both metal strips with fine emery paper and rinse with deionised water immediately before immersion.</td></tr>
+              <tr><td>Using a low-resistance voltmeter</td><td>Draws current &rarr; electrode <strong>polarisation</strong> (local ion build-up lowering voltage) &amp; IR drop &rarr; <i>E</i> <strong>too LOW</strong></td><td>Systematic</td><td>Use a high-resistance digital voltmeter (&gt; 1 M&Omega;) so negligible current flows during potential measurement.</td></tr>
+              <tr><td>Concentrations not 1.00 mol dm<sup>&minus;3</sup> or <i>T</i> &ne; 298 K</td><td>Measured <i>E</i> deviates from Data Booklet <i>E</i><sup>&ominus;</sup><sub>cell</sub></td><td>Systematic</td><td>Prepare 1.00 mol dm<sup>&minus;3</sup> half-cell solutions in volumetric flasks and hold beakers in a 298 K water bath.</td></tr>
+              <tr><td>Salt bridge dries out or is omitted</td><td>Charge builds up in half-cells &rarr; circuit incomplete &rarr; <i>E</i> drops to <strong>0.00 V</strong></td><td>Fatal / Systematic</td><td>Use an agar-gel U-tube containing saturated KNO<sub>3</sub>(aq) so the bridge stays moist without bulk mixing.</td></tr>
+              <tr><td>Using KCl(aq) salt bridge with Ag<sup>+</sup> or Pb<sup>2+</sup> half-cell</td><td>Insoluble AgCl(s) or PbCl<sub>2</sub>(s) precipitates, altering [M<sup>n+</sup>]</td><td>Systematic</td><td>Always use inert <strong>KNO<sub>3</sub>(aq)</strong> or NH<sub>4</sub>NO<sub>3</sub>(aq) (all nitrates are soluble).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Paper 1B Salt Bridge Trap</span>
+          <p><strong>Exam Challenge:</strong> A student replaces the KNO<sub>3</sub>(aq) salt bridge with a <strong>copper wire</strong> dipping into both half-cells, reasoning that copper conducts electricity even better than ions. Explain why the cell fails to produce a steady standard potential.</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <p>A metal wire conducts <strong>electrons</strong>, not ions, so it cannot supply cations/anions to neutralise the charge building up in each half-cell. Worse, the copper wire itself reacts chemically with the solutions and creates unwanted competing electrode potentials.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Voltaic Cell Builder &amp; Standard <i>E</i><sup>&ominus;</sup><sub>cell</sub> Predictor</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 6 Simulator (Data Booklet &sect;19)</span>
+              <h3>Pair Any Two Half-Cells to Identify Anode, Cathode &amp; <i>E</i><sup>&ominus;</sup><sub>cell</sub></h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Choose Half-Cell 1 and Half-Cell 2</strong> to automatically determine which electrode is oxidised (anode &minus;), which is reduced (cathode +), electron direction, and standard cell potential <i>E</i><sup>&ominus;</sup><sub>cell</sub>.</div>
+
+          <div class="input-grid">
+            <div class="field-box">
+              <label for="p6-h1">Half-Cell 1 (298 K, 1.00 mol dm<sup>&minus;3</sup>)</label>
+              <select id="p6-h1">
+                <option value="Mg|-2.37|Mg²⁺/Mg">Mg²⁺(aq) / Mg(s)  (E⊖ = −2.37 V)</option>
+                <option value="Zn|-0.76|Zn²⁺/Zn" selected>Zn²⁺(aq) / Zn(s)  (E⊖ = −0.76 V)</option>
+                <option value="Fe|-0.45|Fe²⁺/Fe">Fe²⁺(aq) / Fe(s)  (E⊖ = −0.45 V)</option>
+                <option value="Cu|+0.34|Cu²⁺/Cu">Cu²⁺(aq) / Cu(s)  (E⊖ = +0.34 V)</option>
+                <option value="Ag|+0.80|Ag⁺/Ag">Ag⁺(aq) / Ag(s)  (E⊖ = +0.80 V)</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="p6-h2">Half-Cell 2 (298 K, 1.00 mol dm<sup>&minus;3</sup>)</label>
+              <select id="p6-h2">
+                <option value="Mg|-2.37|Mg²⁺/Mg">Mg²⁺(aq) / Mg(s)  (E⊖ = −2.37 V)</option>
+                <option value="Zn|-0.76|Zn²⁺/Zn">Zn²⁺(aq) / Zn(s)  (E⊖ = −0.76 V)</option>
+                <option value="Fe|-0.45|Fe²⁺/Fe">Fe²⁺(aq) / Fe(s)  (E⊖ = −0.45 V)</option>
+                <option value="Cu|+0.34|Cu²⁺/Cu" selected>Cu²⁺(aq) / Cu(s)  (E⊖ = +0.34 V)</option>
+                <option value="Ag|+0.80|Ag⁺/Ag">Ag⁺(aq) / Ag(s)  (E⊖ = +0.80 V)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-strip" id="p6-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Constructing a Fe / Ag Voltaic Cell (4 marks)</h3>
+          <p>Given <i>E</i><sup>&ominus;</sup>(Fe<sup>2+</sup>/Fe) = &minus;0.45 V and <i>E</i><sup>&ominus;</sup>(Ag<sup>+</sup>/Ag) = +0.80 V:<br>
+          (a) Calculate <i>E</i><sup>&ominus;</sup><sub>cell</sub> and write the balanced overall spontaneous equation. [2]<br>
+          (b) State why KNO<sub>3</sub>(aq) must be used in the salt bridge instead of KCl(aq), and state which half-cell receives NO<sub>3</sub><sup>&minus;</sup> ions. [2]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>(a) <i>E</i><sup>&ominus;</sup><sub>cell</sub> = +0.80 &minus; (&minus;0.45) = <strong>+1.25 V</strong> [1]; Fe(s) + 2Ag<sup>+</sup>(aq) &rarr; Fe<sup>2+</sup>(aq) + 2Ag(s) [1].</li>
+                <li>(b) Cl<sup>&minus;</sup> from KCl would precipitate insoluble <strong>AgCl(s)</strong> with Ag<sup>+</sup>(aq), whereas all nitrates are soluble [1]; NO<sub>3</sub><sup>&minus;</sup> anions migrate into the <strong>Fe anode half-cell</strong> to balance newly formed Fe<sup>2+</sup> ions [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Why Measured Cell Voltage Is Below <i>E</i><sup>&ominus;</sup><sub>cell</sub> (3 marks)</h3>
+          <p>A student builds a Zn/Cu cell and measures +0.98 V instead of +1.10 V. Give <strong>three</strong> distinct practical reasons for this lower reading.</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>Half-cell solutions were not at standard <strong>1.00 mol dm<sup>&minus;3</sup></strong> concentration (or lab temperature was not 298 K) [1].</li>
+                <li>Oxide film on the Zn or Cu electrode was not sanded clean [1].</li>
+                <li>A low-resistance voltmeter drew current, causing internal resistance (IR) voltage drop / polarisation [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p6" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p6-electrochemical-cells.html");
+
+    /* Interactive Voltaic Cell Builder */
+    (function () {
+      const h1 = byId("p6-h1");
+      const h2 = byId("p6-h2");
+      const out = byId("p6-out");
+      function update() {
+        const a = h1.value.split("|");
+        const b = h2.value.split("|");
+        if (a[0] === b[0]) {
+          out.innerHTML = "<strong>Same half-cell selected:</strong> <i>E</i><sup>&ominus;</sup><sub>cell</sub> = 0.00 V (no net potential difference). Pick two different metals.";
+          return;
+        }
+        const eA = parseFloat(a[1]);
+        const eB = parseFloat(b[1]);
+        const cathode = eA > eB ? a : b;
+        const anode = eA > eB ? b : a;
+        const eCell = Math.abs(eA - eB);
+        out.innerHTML =
+          "<p><strong>Anode (&minus;, oxidation):</strong> " + anode[2] + " (<i>E</i><sup>&ominus;</sup> = " + anode[1] + " V) &nbsp;|&nbsp; <strong>Cathode (+, reduction):</strong> " + cathode[2] + " (<i>E</i><sup>&ominus;</sup> = " + cathode[1] + " V)</p>" +
+          "<p style='margin-top:6px'><strong>Standard <i>E</i><sup>&ominus;</sup><sub>cell</sub>:</strong> <strong>+" + eCell.toFixed(2) + " V</strong> &middot; Electrons flow through external wire from <strong>" + anode[0] + " &rarr; " + cathode[0] + "</strong>; NO<sub>3</sub><sup>&minus;</sup> migrates into the " + anode[0] + " half-cell.</p>";
+      }
+      h1.addEventListener("change", update);
+      h2.addEventListener("change", update);
+      update();
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [1,0,3,2,0,3,1,2,3,1,0,2] */
+    quickCheck(byId("qc-p6"), [
+      {
+        q: "What is the primary function of the <strong>salt bridge</strong> in a voltaic (galvanic) cell?",
+        o: [
+          "To conduct electrons directly between the two metal electrodes.",
+          "To complete the circuit by allowing ions to maintain neutrality.",
+          "To supply extra metal cations so the anode never loses mass.",
+          "To heat both half-cells uniformly to 298 K."
+        ],
+        a: 1,
+        e: "The salt bridge allows inert anions and cations to migrate into each half-cell, preventing charge build-up and completing the internal circuit."
+      },
+      {
+        q: "Why should a <strong>high-resistance voltmeter (&gt; 1 M&Omega;)</strong> be used when measuring standard cell potential <i>E</i><sup>&ominus;</sup><sub>cell</sub>?",
+        o: [
+          "It draws negligible current, preventing polarisation and IR drop.",
+          "It doubles the measured cell voltage for easier reading.",
+          "It forces electrons to flow from the cathode back to the anode.",
+          "It replaces the need for a salt bridge between the beakers."
+        ],
+        a: 0,
+        e: "Drawing current drops the terminal voltage below the true EMF due to internal resistance and electrode polarisation; a high-resistance voltmeter prevents current flow."
+      },
+      {
+        q: "In a Mg / Cu voltaic cell (<i>E</i><sup>&ominus;</sup><sub>Mg</sub> = &minus;2.37 V, <i>E</i><sup>&ominus;</sup><sub>Cu</sub> = +0.34 V), which direction do electrons flow in the external wire?",
+        o: [
+          "From copper to magnesium through the salt bridge.",
+          "From copper to magnesium through the external wire.",
+          "Electrons do not move once the voltmeter is connected.",
+          "From magnesium (anode) to copper (cathode) through the wire."
+        ],
+        a: 3,
+        e: "Mg has the more negative E⊖, so Mg is oxidised at the anode (−) and electrons flow through the external wire from Mg to the Cu cathode (+)."
+      },
+      {
+        q: "Why is KCl(aq) unsuitable as a salt-bridge electrolyte in a cell containing an Ag<sup>+</sup>(aq) / Ag(s) half-cell?",
+        o: [
+          "Potassium ions oxidise silver metal directly into Ag<sup>+</sup>.",
+          "KCl is a non-electrolyte that cannot conduct ionic charge.",
+          "Chloride ions precipitate insoluble AgCl(s), changing [Ag<sup>+</sup>].",
+          "KCl reacts with water to produce explosive hydrogen gas."
+        ],
+        a: 2,
+        e: "Cl⁻ diffuses into the Ag⁺ half-cell and forms insoluble AgCl(s), lowering [Ag⁺] and altering the electrode potential. Use KNO₃(aq) instead."
+      },
+      {
+        q: "Why must metal strips (such as Zn or Mg) be rubbed with emery paper immediately before assembling a voltaic cell?",
+        o: [
+          "To remove insulating oxide layers that hinder electron transfer.",
+          "To reduce the molar mass of the metal electrode before weighing.",
+          "To increase the concentration of the electrolyte above 1.00 M.",
+          "To magnetise the strip so cations attract to the surface."
+        ],
+        a: 0,
+        e: "Reactive metals rapidly form passive oxide coatings in air; sanding exposes clean metal for reliable electrochemical contact."
+      },
+      {
+        q: "What happens to the mass of the <strong>anode</strong> and <strong>cathode</strong> as a Zn / Cu Daniell cell operates under load?",
+        o: [
+          "Both zinc and copper electrodes gain equal mass.",
+          "Both zinc and copper electrodes lose equal mass.",
+          "Zinc cathode gains mass while copper anode dissolves.",
+          "Zinc anode loses mass while copper cathode gains mass."
+        ],
+        a: 3,
+        e: "Zn(s) → Zn²⁺(aq) + 2e⁻ dissolves the Zn anode (mass decreases), while Cu²⁺(aq) + 2e⁻ → Cu(s) plates copper onto the Cu cathode (mass increases)."
+      },
+      {
+        q: "Which set of conditions defines a <strong>standard electrode potential (<i>E</i><sup>&ominus;</sup>)</strong>?",
+        o: [
+          "273 K, 100 kPa, and 0.10 mol dm<sup>&minus;3</sup> aqueous solutions.",
+          "298 K, 100 kPa, and 1.00 mol dm<sup>&minus;3</sup> aqueous solutions.",
+          "298 K, 1000 kPa, and saturated aqueous salt solutions.",
+          "373 K, 100 kPa, and 1.00 mol dm<sup>&minus;3</sup> aqueous solutions."
+        ],
+        a: 1,
+        e: "Standard electrochemical conditions are 298 K (25 °C), 100 kPa for gases, and 1.00 mol dm⁻³ for all aqueous ions."
+      },
+      {
+        q: "In an <strong>electrolytic cell</strong>, which statement correctly identifies the polarity and reaction at the anode?",
+        o: [
+          "Anode is negative and is the site of reduction.",
+          "Anode is negative and is the site of oxidation.",
+          "Anode is positive and is the site of reduction.",
+          "Anode is positive and is the site of oxidation."
+        ],
+        a: 3,
+        e: "Oxidation ALWAYS happens at the anode (AN OX); in an electrolytic cell, the anode is connected to the positive (+) terminal of the DC power supply."
+      },
+      {
+        q: "(HL) When electroplating a steel key with silver using AgNO<sub>3</sub>(aq), how should the electrodes be connected?",
+        o: [
+          "Steel key at anode (+), platinum rod at cathode (&minus;).",
+          "Pure silver at cathode (&minus;), steel key at anode (+).",
+          "Steel key at cathode (&minus;), pure silver strip at anode (+).",
+          "Both steel key and silver strip connected to the positive pole."
+        ],
+        a: 2,
+        e: "Ag⁺(aq) + e⁻ → Ag(s) deposits silver onto the cathode (−), so the key must be the cathode; the pure silver anode dissolves to replenish Ag⁺."
+      },
+      {
+        q: "(HL) In the Standard Hydrogen Electrode (SHE), why is a <strong>platinum</strong> electrode used instead of zinc?",
+        o: [
+          "Platinum dissolves into Pt<sup>2+</sup> to provide extra electrons.",
+          "Platinum is inert, conducts electrons, and catalyses H<sub>2</sub>/H<sup>+</sup>.",
+          "Platinum has a lower melting point than hydrogen gas.",
+          "Platinum reacts with HCl to generate H<sub>2</sub> gas automatically."
+        ],
+        a: 1,
+        e: "Platinised platinum provides an inert conductive surface that adsorbs H₂ and catalyses the 2H⁺(aq) + 2e⁻ ⇌ H₂(g) equilibrium."
+      },
+      {
+        q: "Calculate <i>E</i><sup>&ominus;</sup><sub>cell</sub> for a voltaic cell built from Fe<sup>2+</sup>/Fe (&minus;0.45 V) and Cu<sup>2+</sup>/Cu (+0.34 V).",
+        o: [
+          "+0.79 V",
+          "&minus;0.11 V",
+          "+0.11 V",
+          "&minus;0.79 V"
+        ],
+        a: 0,
+        e: "E⊖_cell = E⊖_cathode − E⊖_anode = +0.34 − (−0.45) = +0.79 V."
+      },
+      {
+        q: "Why does preparing a salt bridge with <strong>agar gel + KNO<sub>3</sub></strong> improve a voltaic cell compared with a loose liquid-filled U-tube?",
+        o: [
+          "Agar gel doubles the standard electrode potential of copper.",
+          "Agar gel converts the voltaic cell into an electrolytic cell.",
+          "Agar gel prevents bulk solution mixing while preserving ion flow.",
+          "Agar gel eliminates the need to clean oxide off metal strips."
+        ],
+        a: 2,
+        e: "Agar gel immobilises the liquid so the two half-cell electrolytes do not siphon or mix, while still permitting smooth ionic migration."
+      }
+    ], { title: "Lab 6 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

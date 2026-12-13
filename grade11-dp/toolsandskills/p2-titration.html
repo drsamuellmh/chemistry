@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 2: Acid–Base &amp; Redox Titration · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 2</span>
+          <span class="s">Titre</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 2 of 10</span> Practical Book &sect;2.2 &middot; SL &amp; HL</p>
+          <h1>Acid&ndash;Base &amp; Redox Titration Technique</h1>
+          <p class="lead">Titration determines an unknown concentration by reacting an exact pipetted <strong>aliquot</strong> (measured portion) of <strong>analyte</strong> (unknown in the flask) with a standard <strong>titrant</strong> (known solution in the burette). Practise indicator selection, the critical burette-vs-conical-flask rinsing rule, <strong>concordant</strong> (agreeing within &plusmn;0.10 cm<sup>3</sup>) titre filtering, and full Paper 1B directional error analysis.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Theory, indicators &amp; apparatus SVG</a>
+            <a href="#sop"><span class="n">2</span> 15-step procedure &amp; rinsing rules</a>
+            <a href="#errors"><span class="n">3</span> Errors, directional effects &amp; improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive titration error &amp; endpoint bench</a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Principles, Indicators &amp; Setup</p>
+        <h2>Equivalence Point, Indicator Selection &amp; Apparatus Diagram</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Stoichiometry &amp; Titration Types</h3>
+            <p>At the <strong>equivalence point</strong>, titrant and analyte have reacted in exact stoichiometric mole ratio:</p>
+            <div class="formula-box" style="margin-top:10px">
+              <code><i>n</i>(analyte) / <i>a</i> = <i>n</i>(titrant) / <i>b</i></code>
+            </div>
+            <ul style="margin-top:10px">
+              <li><strong>Acid&ndash;base titrations:</strong> strong/strong, weak acid/strong base, strong acid/weak base (e.g. H<sub>2</sub>SO<sub>4</sub> + 2NaOH &rarr; <i>n</i>(H<sub>2</sub>SO<sub>4</sub>) = <i>n</i>(NaOH)/2).</li>
+              <li><strong>Redox titrations:</strong> acidified MnO<sub>4</sub><sup>&minus;</sup> / Fe<sup>2+</sup> (self-indicating: colourless &rarr; first permanent pale pink when MnO<sub>4</sub><sup>&minus;</sup> is in the burette), MnO<sub>4</sub><sup>&minus;</sup> / C<sub>2</sub>O<sub>4</sub><sup>2&minus;</sup>, and I<sub>2</sub> / S<sub>2</sub>O<sub>3</sub><sup>2&minus;</sup> (starch indicator added near pale yellow endpoint: blue-black &rarr; colourless).</li>
+              <li><strong>Back titrations:</strong> react an insoluble solid (e.g. CaCO<sub>3</sub>) with excess standard acid, then titrate the remaining acid.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>IB Acid&ndash;Base Indicator Selection (Data Booklet &sect;18)</h3>
+            <div class="table-wrap" style="margin-top:8px">
+              <table>
+                <thead>
+                  <tr><th>Titration Type</th><th>Eq. pH</th><th>Suitable Indicator</th><th>Colour Change</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Strong acid + Strong base</td><td>7</td><td>Phenolphthalein <em>or</em> Methyl orange</td><td>Colourless &harr; pink <em>or</em> Red &harr; yellow</td></tr>
+                  <tr><td>Weak acid + Strong base</td><td>&gt; 7</td><td><strong>Phenolphthalein</strong> (8.2&ndash;10.0)</td><td>Colourless &rarr; pale pink</td></tr>
+                  <tr><td>Strong acid + Weak base</td><td>&lt; 7</td><td><strong>Methyl orange</strong> (3.1&ndash;4.4)</td><td>Yellow &rarr; orange/red</td></tr>
+                  <tr><td>Weak acid + Weak base</td><td>~7 (no steep jump)</td><td><strong>No indicator</strong> (use pH meter)</td><td>No sharp colour change</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Standard IB Titration Apparatus &amp; Key Control Features</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 760 220" style="width:100%;min-width:560px;height:auto;display:block" role="img" aria-label="Titration setup showing clamped 50 cm3 burette with funnel removed, air-free jet, conical flask on white tile, and key rinsing rules">
+              <rect x="0" y="0" width="760" height="220" rx="10" fill="#f7f9fc"/>
+              <!-- Stand -->
+              <rect x="70" y="196" width="150" height="10" rx="3" fill="#4f5b6b"/>
+              <rect x="92" y="20" width="8" height="178" fill="#4f5b6b"/>
+              <!-- Clamp -->
+              <rect x="100" y="72" width="60" height="8" fill="#64748b"/>
+              <!-- Burette -->
+              <rect x="158" y="22" width="14" height="96" fill="#eef5fc" stroke="#1f5a96" stroke-width="2"/>
+              <rect x="160" y="46" width="10" height="70" fill="#bfdbfe"/>
+              <!-- Tap & jet -->
+              <rect x="152" y="114" width="26" height="6" rx="2" fill="#1f5a96"/>
+              <polygon points="162,120 168,120 166,134 164,134" fill="#1f5a96"/>
+              <!-- White tile -->
+              <rect x="122" y="188" width="90" height="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+              <!-- Conical flask -->
+              <path d="M158 140 L158 152 L134 186 L196 186 L172 152 L172 140 Z" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+              <path d="M142 174 L188 174 L194 185 L136 185 Z" fill="#fce7f3"/>
+
+              <!-- Callout labels -->
+              <line x1="176" y1="30" x2="238" y2="30" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="245" y="34" font-size="12.5" font-weight="700" fill="#b91c1c">Funnel REMOVED before reading (prevents extra drips)</text>
+
+              <line x1="176" y1="68" x2="238" y2="68" stroke="#1f5a96" stroke-width="1.5"/>
+              <text x="245" y="72" font-size="12.5" font-weight="700" fill="#1f5a96">Burette (&plusmn;0.05 cm&sup3;/reading; titre &plusmn;0.10 cm&sup3;): rinse WITH titrant</text>
+
+              <line x1="172" y1="126" x2="238" y2="126" stroke="#7c5100" stroke-width="1.5"/>
+              <text x="245" y="130" font-size="12.5" font-weight="700" fill="#7c5100">Jet filled &amp; air-bubble free before taking initial reading</text>
+
+              <line x1="192" y1="166" x2="238" y2="166" stroke="#2e6b3f" stroke-width="1.5"/>
+              <text x="245" y="170" font-size="12.5" font-weight="700" fill="#2e6b3f">Conical flask: rinse with DEIONISED WATER ONLY (never analyte)</text>
+
+              <line x1="214" y1="192" x2="238" y2="192" stroke="#4f5b6b" stroke-width="1.5"/>
+              <text x="245" y="196" font-size="12.5" font-weight="700" fill="#1b2430">White tile underneath: makes first permanent endpoint colour clear</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Video #2 &amp; Practice Quiz (Requires Internet)</span>
+          <p><strong>Watch:</strong> <em>Introduction to Titration (Step by Step)</em> on Mr Lee&apos;s Notion Model Laboratory, then attempt the companion Gemini quiz and the 12-question offline Paper 1B check below.</p>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Video #2 (Notion) &rarr;</a>
+            <a class="vc-link vc-quiz" href="https://gemini.google.com/share/cfa63e423a29" target="_blank" rel="noopener noreferrer">Attempt Gemini Quiz: Titration &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Standard Operating Procedure</p>
+        <h2>The 15-Step Titration Procedure &amp; The Golden Rinsing Rule</h2>
+
+        <div class="callout" style="margin-bottom:16px">
+          <strong>The Golden Rinsing Rule (Tested Every Year on Paper 1B):</strong>
+          <br>&bull; <strong>Burette &amp; volumetric pipette:</strong> rinse with deionised water, then rinse 2&ndash;3 times with the <strong>solution they will hold</strong> (prevents dilution of titrant or analyte).
+          <br>&bull; <strong>Conical flask:</strong> rinse with <strong>deionised water ONLY</strong>. Leaving pure water droplets in the conical flask does <em>not</em> change the exact moles of analyte pipetted into it.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Stage</th><th>Key Procedure Steps</th><th>Why This Matters (IB Markscheme Reason)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Prepare burette (1&ndash;5)</strong></td><td>Rinse with water then 2&ndash;3 small portions of titrant; fill above 0.00 cm<sup>3</sup>; run solution through jet to expel air bubbles; <strong>remove funnel</strong>; record initial reading to 2 d.p. (&plusmn;0.05 cm<sup>3</sup>).</td><td>Prevents titrant dilution, prevents air bubbles inflating delivered volume, and stops funnel drips from adding unmeasured titrant.</td></tr>
+              <tr><td><strong>Prepare flask (6&ndash;7)</strong></td><td>Use a volumetric pipette (rinsed with analyte) to transfer exactly 25.00 cm<sup>3</sup> into a clean conical flask (rinsed with deionised water only); add <strong>2&ndash;3 drops</strong> of indicator; place on a white tile.</td><td>Volumetric pipette delivers exact known moles (&plusmn;0.04 cm<sup>3</sup>); excess indicator (weak acid/base) would react with titrant and skew the endpoint.</td></tr>
+              <tr><td><strong>Rough trial (8)</strong></td><td>Run titrant fairly quickly while swirling until the colour changes permanently; record approximate rough volume (<strong>never</strong> include in the mean).</td><td>Locates the approximate endpoint quickly so accurate trials can slow down ~2 cm<sup>3</sup> before equivalence.</td></tr>
+              <tr><td><strong>Accurate trials (9&ndash;13)</strong></td><td>Run quickly to 2 cm<sup>3</sup> below rough value, rinse inner flask walls with a squirt of deionised water, then add <strong>dropwise / half-drops</strong> while swirling continuously; stop at the <strong>first permanent colour change</strong>; read bottom of meniscus at eye level.</td><td>Rinsing flask walls washes splashed reagent back into the reaction without changing moles; dropwise addition avoids overshooting.</td></tr>
+              <tr><td><strong>Concordance (14&ndash;15)</strong></td><td>Repeat until at least <strong>two (ideally three) concordant titres</strong> agree within <strong>&plusmn;0.10 cm<sup>3</sup></strong>; average only concordant titres (discard rough and outliers).</td><td>Reduces random endpoint-detection error and proves procedural reproducibility.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; IB Evaluation</p>
+        <h2>Titration Errors, Directional Effects &amp; Specific Improvements</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Titration</th><th>Directional Effect on Recorded Titre</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Burette rinsed with water only (not titrant)</td><td>Titrant diluted &rarr; larger volume needed &rarr; titre <strong>too HIGH</strong></td><td>Systematic</td><td>Rinse the burette 2&ndash;3 times with 5&ndash;10 cm<sup>3</sup> of titrant and discard rinsings before filling.</td></tr>
+              <tr><td>Air bubble trapped in burette jet dislodges mid-run</td><td>Recorded reading includes air volume &rarr; titre <strong>too HIGH</strong></td><td>Systematic / Random</td><td>Open tap fully before taking the initial reading until a continuous, bubble-free stream flows through the jet.</td></tr>
+              <tr><td>Funnel left in top of burette</td><td>Drips enter burette mid-run &rarr; meniscus rises (smaller final reading) &rarr; recorded titre <strong>too LOW</strong></td><td>Systematic / Random</td><td>Remove the filling funnel immediately after filling and before recording the initial burette reading.</td></tr>
+              <tr><td>Conical flask rinsed with analyte before pipetting</td><td>Extra moles of analyte present &rarr; titre <strong>too HIGH</strong></td><td>Systematic</td><td>Rinse the conical flask with deionised water only (never with the analyte solution).</td></tr>
+              <tr><td>Overshooting the endpoint (deep pink instead of pale pink)</td><td>Excess titrant added past equivalence &rarr; titre <strong>too HIGH</strong></td><td>Random / Systematic</td><td>Place a white tile under the flask and add titrant dropwise (or half-drops) within 1&ndash;2 cm<sup>3</sup> of the rough endpoint while swirling continuously.</td></tr>
+              <tr><td>Very small titre (&lt; 10 cm<sup>3</sup>) in a 50 cm<sup>3</sup> burette</td><td>High % uncertainty (&plusmn;0.10 / 8.00 = 1.25%)</td><td>Precision limit</td><td>Dilute the titrant (or use a 25.00 cm<sup>3</sup> burette) so concordant titres fall in the 15&ndash;35 cm<sup>3</sup> range.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Following the Error Chain</span>
+          <p><strong>Paper 1B Chain Question:</strong> A student determines the concentration of unknown HCl(aq) (pipetted into the conical flask) by titrating with standard NaOH(aq) from a burette. Suppose the burette was wet with deionised water and NOT rinsed with NaOH(aq). Trace the full directional chain: (1) true [NaOH] in burette, (2) recorded NaOH titre volume, and (3) final calculated [HCl].</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>(1) True [NaOH] in burette:</strong> Diluted by residual water &rarr; <strong>lower</strong> than the label value.</li>
+                <li><strong>(2) Recorded NaOH titre:</strong> A larger volume of diluted NaOH is needed to neutralise the HCl &rarr; recorded titre is <strong>too HIGH</strong>.</li>
+                <li><strong>(3) Calculated [HCl]:</strong> The student multiplies this inflated titre by the undiluted label [NaOH], so calculated <i>n</i>(NaOH) and calculated <strong>[HCl] are systematically too HIGH</strong>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Titration Directional Error &amp; Stoichiometry Trainer</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 2 Simulator</span>
+              <h3>Trace How Burette &amp; Flask Mistakes Shift Calculated [Analyte]</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Select a titration scenario</strong> (25.00 cm<sup>3</sup> of unknown HCl titrated with 0.1000 mol dm<sup>&minus;3</sup> NaOH; true [HCl] = 0.0800 mol dm<sup>&minus;3</sup>, true titre = 20.00 cm<sup>3</sup>) to see the exact numerical impact on recorded titre and calculated [HCl].</div>
+
+          <div class="btn-row" id="p2-btns" style="margin-top:12px" role="group" aria-label="Select titration error scenario">
+            <button class="btn active" type="button" data-sc="0" aria-pressed="true">Ideal Titration</button>
+            <button class="btn" type="button" data-sc="1" aria-pressed="false">Burette Wet with Water</button>
+            <button class="btn" type="button" data-sc="2" aria-pressed="false">Air Bubble Dislodges</button>
+            <button class="btn" type="button" data-sc="3" aria-pressed="false">Flask Wet with Water</button>
+            <button class="btn" type="button" data-sc="4" aria-pressed="false">Flask Rinsed with HCl</button>
+            <button class="btn" type="button" data-sc="5" aria-pressed="false">Overshot Endpoint (+0.40 cm&sup3;)</button>
+          </div>
+          <div class="result-strip" id="p2-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Concordant Titres &amp; Diprotic Acid Calculation (4 marks)</h3>
+          <p>25.00 cm<sup>3</sup> aliquots of H<sub>2</sub>SO<sub>4</sub>(aq) are titrated with <code>0.100 mol dm<sup>&minus;3</sup></code> NaOH(aq): Rough = 24.10 cm<sup>3</sup>, Trial 1 = 23.45 cm<sup>3</sup>, Trial 2 = 23.90 cm<sup>3</sup>, Trial 3 = 23.50 cm<sup>3</sup>, Trial 4 = 23.40 cm<sup>3</sup>.<br>
+          (a) Calculate the mean concordant titre with its absolute uncertainty. [2]<br>
+          (b) Calculate [H<sub>2</sub>SO<sub>4</sub>] in mol dm<sup>&minus;3</sup>. [2]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>(a) Exclude Rough (24.10) and non-concordant Trial 2 (23.90). Concordant cluster (within 0.10 cm<sup>3</sup>): 23.45, 23.50, 23.40 &rarr; mean = <strong>23.45 &plusmn; 0.10 cm<sup>3</sup></strong> [2].</li>
+                <li>(b) <i>n</i>(NaOH) = 0.100 &times; 0.02345 = 2.345 &times; 10<sup>&minus;3</sup> mol; from H<sub>2</sub>SO<sub>4</sub> + 2NaOH &rarr; Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O, <i>n</i>(H<sub>2</sub>SO<sub>4</sub>) = 2.345 &times; 10<sup>&minus;3</sup> / 2 = 1.1725 &times; 10<sup>&minus;3</sup> mol [1]; [H<sub>2</sub>SO<sub>4</sub>] = 1.1725 &times; 10<sup>&minus;3</sup> / 0.02500 = <strong>0.0469 mol dm<sup>&minus;3</sup></strong> [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Back Titration Concept (3 marks)</h3>
+          <p>Why is a <strong>back titration</strong> used to determine the percentage of CaCO<sub>3</sub> in an eggshell instead of titrating the eggshell directly with HCl(aq)?</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>CaCO<sub>3</sub> is <strong>insoluble in water</strong>, so it cannot form an aqueous solution of known volume for direct titration [1].</li>
+                <li>The heterogeneous solid&ndash;acid reaction is too slow to give a sharp, instantaneous endpoint [1].</li>
+                <li>Reacting with a known <strong>excess</strong> of standard HCl(aq) ensures complete reaction; the unreacted HCl(aq) is then titrated sharply with standard NaOH(aq) [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p2" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p2-titration.html");
+
+    /* Interactive Titration Error Trainer */
+    (function () {
+      const data = [
+        { titre: "20.00 cm³", calc: "0.0800 mol dm⁻³", err: "0.0%", msg: "<strong>No systematic error.</strong> Burette rinsed with NaOH, pipette with HCl, conical flask with deionised water only, jet bubble-free." },
+        { titre: "21.05 cm³", calc: "0.0842 mol dm⁻³", err: "+5.3% (Too HIGH)", msg: "<strong>Systematic error:</strong> Residual water diluted NaOH in the burette (~5%), so more volume was needed to neutralise the HCl, inflating calculated [HCl]." },
+        { titre: "20.80 cm³", calc: "0.0832 mol dm⁻³", err: "+4.0% (Too HIGH)", msg: "<strong>Systematic/Random error:</strong> A 0.80 cm³ air bubble flushed out of the jet during the run, so the burette scale recorded 0.80 cm³ of air as delivered NaOH." },
+        { titre: "20.00 cm³", calc: "0.0800 mol dm⁻³", err: "0.0% (No effect)", msg: "<strong>No error:</strong> Pure deionised water left in the conical flask lowers [HCl] temporarily, but the <em>exact moles</em> of HCl pipetted into the flask are unchanged." },
+        { titre: "20.60 cm³", calc: "0.0824 mol dm⁻³", err: "+3.0% (Too HIGH)", msg: "<strong>Systematic error:</strong> Rinsing the conical flask with HCl left extra moles of HCl inside before the 25.00 cm³ aliquot was added, requiring a larger NaOH titre." },
+        { titre: "20.40 cm³", calc: "0.0816 mol dm⁻³", err: "+2.0% (Too HIGH)", msg: "<strong>Endpoint overshoot:</strong> Adding 0.40 cm³ past equivalence inflates the titre and calculated [HCl]. Fix by adding dropwise over a white tile near the endpoint." }
+      ];
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#p2-btns button"));
+      const out = byId("p2-out");
+      function show(i) {
+        const d = data[i];
+        btns.forEach(function (b, bi) {
+          const act = bi === i;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        out.innerHTML =
+          "<p><strong>Recorded NaOH titre:</strong> <span class='mono'>" + d.titre + "</span> &nbsp;|&nbsp; <strong>Calculated [HCl]:</strong> <span class='mono'>" + d.calc + "</span> &nbsp;|&nbsp; <strong>Error:</strong> " + d.err + "</p>" +
+          "<p style='margin-top:6px'>" + d.msg + "</p>";
+      }
+      btns.forEach(function (b, idx) { b.addEventListener("click", function () { show(idx); }); });
+      show(0);
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [1,3,0,2,3,1,2,0,1,3,0,2] */
+    quickCheck(byId("qc-p2"), [
+      {
+        q: "When titrating weak ethanoic acid (CH<sub>3</sub>COOH) with strong NaOH(aq), which indicator is appropriate and why?",
+        o: [
+          "Methyl orange, because equivalence lies below pH 5.",
+          "Phenolphthalein, because equivalence lies above pH 7.",
+          "Universal indicator, because it shows every pH unit.",
+          "Starch solution, because ethanoic acid oxidises iodide."
+        ],
+        a: 1,
+        e: "Weak acid + strong base forms a basic conjugate salt (CH₃COO⁻), so equivalence occurs at pH ~8.7, matching phenolphthalein's pH 8.2–10.0 range."
+      },
+      {
+        q: "Why does rinsing the inside walls of the conical flask with deionised water mid-titration improve accuracy without changing the endpoint volume?",
+        o: [
+          "Deionised water neutralises excess indicator inside the flask.",
+          "Deionised water lowers the pH at equivalence by 2 units.",
+          "Deionised water increases the concentration of the burette titrant.",
+          "It washes splashed reagent into the bulk without changing moles."
+        ],
+        a: 3,
+        e: "Washing droplets off the glass walls ensures all pipetted analyte reacts, while added pure water does not alter the number of moles of analyte."
+      },
+      {
+        q: "An air bubble trapped below the burette tap flushes out mid-titration. How does this affect the recorded titre?",
+        o: [
+          "Recorded titre is too high because air volume is counted as titrant.",
+          "Recorded titre is too low because air blocks the meniscus.",
+          "Recorded titre is unaffected because air has negligible mass.",
+          "Recorded titre becomes negative on the burette scale."
+        ],
+        a: 0,
+        e: "As the bubble escapes, the meniscus drops further than the actual liquid delivered into the flask, making final − initial artificially too high."
+      },
+      {
+        q: "Which set of titres (in cm<sup>3</sup>) should be averaged to obtain the mean concordant titre?",
+        o: [
+          "Rough 22.80, Trial 1 22.10, Trial 2 22.45, Trial 3 22.15 (average all four)",
+          "Rough 22.80, Trial 1 22.10, Trial 2 22.45 (average first three)",
+          "Trial 1 22.10, Trial 3 22.15, Trial 4 22.05 (all within &plusmn;0.10 cm<sup>3</sup>)",
+          "Trial 2 22.45 and Rough 22.80 (highest two readings only)"
+        ],
+        a: 2,
+        e: "Exclude the rough trial and outliers; average only concordant trials within ±0.10 cm³ (22.05, 22.10, 22.15 → mean 22.10 cm³)."
+      },
+      {
+        q: "A student leaves the filling funnel sitting in the top of the burette and a droplet falls inside mid-titration. How does this affect the recorded titre?",
+        o: [
+          "It increases the burette uncertainty to &plusmn;1.0 cm<sup>3</sup>.",
+          "It turns the acid&ndash;base titration into a redox titration.",
+          "It has no effect because the meniscus never moves.",
+          "It raises the final meniscus, making the recorded titre too low."
+        ],
+        a: 3,
+        e: "A drop falling into the burette raises the liquid level (smaller final scale reading), so final − initial is artificially smaller than the true volume delivered."
+      },
+      {
+        q: "In an iodine&ndash;thiosulfate (I<sub>2</sub> / S<sub>2</sub>O<sub>3</sub><sup>2&minus;</sup>) redox titration, when should starch indicator be added?",
+        o: [
+          "Before any thiosulfate is added, while I<sub>2</sub> is dark brown.",
+          "Near the endpoint, once the solution fades to pale straw yellow.",
+          "Only after the solution has already turned completely colourless.",
+          "Directly into the burette mixed with the sodium thiosulfate."
+        ],
+        a: 1,
+        e: "Adding starch too early in high [I₂] traps iodine in a poorly reversible starch–iodine complex; adding it at pale yellow gives a sharp blue-black → colourless endpoint."
+      },
+      {
+        q: "Why is a <strong>white tile</strong> placed underneath the conical flask during a titration?",
+        o: [
+          "To insulate the conical flask against exothermic heat loss.",
+          "To stabilise the clamp stand and prevent burette parallax.",
+          "To provide contrast so the first subtle colour change is spotted.",
+          "To reflect UV light into the indicator molecules."
+        ],
+        a: 2,
+        e: "A plain white background makes the very first permanent pale pink (or orange) tint easy to detect, minimising endpoint overshoot."
+      },
+      {
+        q: "25.00 cm<sup>3</sup> of Na<sub>2</sub>CO<sub>3</sub>(aq) reacts completely with 20.00 cm<sup>3</sup> of 0.150 mol dm<sup>&minus;3</sup> HCl(aq) (<code>Na<sub>2</sub>CO<sub>3</sub> + 2HCl &rarr; 2NaCl + H<sub>2</sub>O + CO<sub>2</sub></code>). What is [Na<sub>2</sub>CO<sub>3</sub>]?",
+        o: [
+          "0.0600 mol dm<sup>&minus;3</sup>",
+          "0.120 mol dm<sup>&minus;3</sup>",
+          "0.240 mol dm<sup>&minus;3</sup>",
+          "0.0300 mol dm<sup>&minus;3</sup>"
+        ],
+        a: 0,
+        e: "n(HCl) = 0.150 × 0.02000 = 3.00 × 10⁻³ mol; n(Na₂CO₃) = 3.00 × 10⁻³ / 2 = 1.50 × 10⁻³ mol; c = 1.50 × 10⁻³ / 0.02500 = 0.0600 mol dm⁻³."
+      },
+      {
+        q: "A titration yields a very small mean titre of <code>6.40 &plusmn; 0.10 cm<sup>3</sup></code> (% unc = 1.56%). Which change most effectively lowers this percentage uncertainty?",
+        o: [
+          "Switching from a 50 cm<sup>3</sup> burette to a 100 cm<sup>3</sup> measuring cylinder.",
+          "Diluting the burette titrant by a factor of 3 to triple the titre.",
+          "Using ten drops of phenolphthalein instead of two drops.",
+          "Rounding the burette reading to one decimal place."
+        ],
+        a: 1,
+        e: "Tripling the titre (~19.20 cm³) while keeping absolute burette uncertainty at ±0.10 cm³ cuts percentage uncertainty by a factor of 3 (to ~0.52%)."
+      },
+      {
+        q: "How should a 25.00 cm<sup>3</sup> volumetric pipette be prepared before transferring unknown acid into the conical flask?",
+        o: [
+          "Rinse with deionised water only and leave water droplets inside.",
+          "Dry it in a 200 &deg;C oven immediately before pipetting.",
+          "Rinse with the burette titrant solution to match concentrations.",
+          "Rinse with deionised water, then rinse with the unknown acid."
+        ],
+        a: 3,
+        e: "Final rinsing with the analyte ensures residual droplets have the exact same concentration as the sample, preventing dilution."
+      },
+      {
+        q: "Why should the meniscus of an intense purple KMnO<sub>4</sub>(aq) solution in a burette be read at the <strong>top</strong> of the meniscus?",
+        o: [
+          "Dark purple hides the bottom curve; reading the top cancels offset.",
+          "KMnO<sub>4</sub> forms an upward convex meniscus like liquid mercury.",
+          "KMnO<sub>4</sub> reacts with glass and etches the lower graduation marks.",
+          "Reading the top doubles the precision from &plusmn;0.05 to &plusmn;0.01 cm<sup>3</sup>."
+        ],
+        a: 0,
+        e: "Dark opaque solutions like KMnO₄ obscure the bottom of the meniscus; reading the top consistently for both initial and final readings cancels the constant offset."
+      },
+      {
+        q: "Which statement correctly distinguishes the <strong>equivalence point</strong> from the <strong>endpoint</strong> of a titration?",
+        o: [
+          "The equivalence point is always 5 cm<sup>3</sup> higher than the endpoint.",
+          "Both terms mean the exact moment the student stops swirling.",
+          "Equivalence is stoichiometric completion; endpoint is the indicator change.",
+          "Endpoint is calculated from moles; equivalence is seen by eye."
+        ],
+        a: 2,
+        e: "The equivalence point is the theoretical stoichiometric point; the endpoint is the observed indicator colour change, chosen to coincide closely with equivalence."
+      }
+    ], { title: "Lab 2 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

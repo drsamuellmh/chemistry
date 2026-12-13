@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 8: Distillation &amp; Heating under Reflux · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 8</span>
+          <span class="s">Reflux</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 8 of 10</span> Practical Book &sect;2.8 (Video #9: 5 Videos) &middot; SL &amp; HL</p>
+          <h1>Distillation (Simple &amp; Fractional) &amp; Heating under Reflux</h1>
+          <p class="lead">Distillation separates miscible liquids by boiling point and isolates volatile organic products (such as aldehydes), while reflux heats volatile reaction mixtures continuously without losing vapour (such as oxidising ethanol to ethanoic acid). Compare both setups, safety rules, and Paper 1B evaluations.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Distillation vs reflux &amp; side-by-side SVG</a>
+            <a href="#sop"><span class="n">2</span> Procedures &amp; ethanol oxidation (ethanal vs ethanoic acid)</a>
+            <a href="#errors"><span class="n">3</span> Errors, safety traps &amp; specific improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive distillation vs reflux trainer</a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Distillation vs Reflux Principles</p>
+        <h2>Core Distinction &amp; Side-by-Side Apparatus Diagram</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Distillation (Separation &amp; Isolation)</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Purpose:</strong> separate <strong>miscible</strong> (completely mixing) liquids with different boiling points (lowest b.p. vaporises first, condenses in a downward-angled Liebig condenser, and collects as <strong>distillate</strong>).</li>
+              <li><strong>Simple distillation:</strong> works cleanly when boiling points differ by <strong>&ge; 25 &deg;C</strong> (or separating a liquid from a dissolved non-volatile solid).</li>
+              <li><strong>Fractional distillation:</strong> adds a glass-bead <strong>fractionating column</strong> for closer boiling points (&lt; 25 &deg;C difference, e.g. ethanol 78 &deg;C / water 100 &deg;C, or crude oil).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Heating under Reflux (Prolonged Reaction)</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Purpose:</strong> boil a volatile reaction mixture for 30&ndash;60 minutes to increase reaction rate and drive completion <em>without losing reactants, products, or solvent</em>.</li>
+              <li><strong>Setup:</strong> Liebig condenser clamped <strong>vertically</strong> above the round-bottom flask; rising vapour condenses and drips continuously back into the flask.</li>
+              <li><strong>Critical safety rule:</strong> the top of the reflux condenser MUST remain <strong>open to the atmosphere</strong> (heating a sealed system builds pressure and shatters glass).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Side-by-Side Apparatus: Simple Distillation vs Vertical Reflux</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 780 230" style="width:100%;min-width:580px;height:auto;display:block" role="img" aria-label="Side by side diagrams of Simple Distillation with thermometer bulb at side-arm and downward Liebig condenser on left, and Vertical Reflux with open top and water in at bottom on right">
+              <rect x="0" y="0" width="780" height="230" rx="10" fill="#f7f9fc"/>
+              <!-- Left: Simple Distillation -->
+              <rect x="14" y="14" width="424" height="202" rx="8" fill="#ffffff" stroke="#d5dde6"/>
+              <text x="226" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2e6b3f">Simple Distillation (Isolates Lower-b.p. Product)</text>
+              <!-- Heating mantle -->
+              <rect x="54" y="170" width="84" height="26" rx="5" fill="#fef3c7" stroke="#9a5200" stroke-width="1.8"/>
+              <text x="96" y="187" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c5100">Mantle</text>
+              <!-- Round bottom flask -->
+              <circle cx="96" cy="146" r="28" fill="#eef5fc" stroke="#1b2430" stroke-width="2"/>
+              <rect x="86" y="72" width="20" height="50" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+              <!-- Thermometer -->
+              <line x1="96" y1="46" x2="96" y2="96" stroke="#b91c1c" stroke-width="2.5"/>
+              <circle cx="96" cy="96" r="4" fill="#b91c1c"/>
+              <text x="155" y="62" font-size="10.5" font-weight="700" fill="#b91c1c">Bulb at side-arm</text>
+              <line x1="102" y1="95" x2="152" y2="65" stroke="#b91c1c" stroke-width="1.2"/>
+              <!-- Side arm & angled condenser -->
+              <line x1="106" y1="94" x2="310" y2="146" stroke="#1b2430" stroke-width="6"/>
+              <line x1="106" y1="94" x2="310" y2="146" stroke="#ffffff" stroke-width="2.5"/>
+              <!-- Water jacket -->
+              <polygon points="150,94 276,126 268,148 142,116" fill="rgba(59,130,246,0.22)" stroke="#1f5a96" stroke-width="1.8"/>
+              <line x1="258" y1="145" x2="232" y2="162" stroke="#1f5a96" stroke-width="1.4"/>
+              <text x="150" y="172" font-size="10.5" font-weight="700" fill="#1f5a96">Water IN (bottom)</text>
+              <text x="160" y="90" font-size="10.5" font-weight="700" fill="#1f5a96">Water OUT (top)</text>
+              <!-- Receiving flask -->
+              <path d="M318 148 L318 158 L298 192 L352 192 L332 158 L332 148 Z" fill="#eef5fc" stroke="#1b2430" stroke-width="1.8"/>
+              <text x="378" y="182" font-size="10.5" font-weight="700" fill="#2e6b3f">Distillate</text>
+
+              <!-- Right: Vertical Reflux -->
+              <rect x="454" y="14" width="312" height="202" rx="8" fill="#ffffff" stroke="#d5dde6"/>
+              <text x="610" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5a96">Vertical Reflux (Complete Reaction)</text>
+              <!-- Mantle -->
+              <rect x="520" y="172" width="76" height="24" rx="5" fill="#fef3c7" stroke="#9a5200" stroke-width="1.8"/>
+              <text x="558" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c5100">Mantle</text>
+              <!-- Round bottom flask -->
+              <circle cx="558" cy="150" r="24" fill="#eef5fc" stroke="#1b2430" stroke-width="2"/>
+              <!-- Vertical condenser -->
+              <rect x="544" y="52" width="28" height="74" fill="rgba(59,130,246,0.22)" stroke="#1f5a96" stroke-width="1.8"/>
+              <rect x="553" y="48" width="10" height="82" fill="#ffffff" stroke="#1b2430" stroke-width="1.6"/>
+              <!-- Labels -->
+              <text x="668" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">OPEN TOP (no stopper)</text>
+              <line x1="564" y1="48" x2="594" y2="52" stroke="#b91c1c" stroke-width="1.4"/>
+              <text x="665" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f5a96">Water OUT (top)</text>
+              <text x="665" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f5a96">Water IN (bottom)</text>
+              <text x="665" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e6b3f">Anti-bumping granules</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Videos #9 (5 Videos) (Requires Internet)</span>
+          <p><strong>Watch all 5 clips on Notion:</strong> <em>Simple &amp; Fractional Distillation</em>, <em>Separating Liquids by Distillation</em>, <em>Simple Distillation</em>, <em>Reflux Technique</em>, and <em>Reflux: Oxidation of Ethanol (A-level Practical)</em>, then test yourself on our 12-question Paper 1B check in Step 5.</p>
+          <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Videos #9 (Notion) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Classic IB Organic Application</p>
+        <h2>Oxidation of Primary Alcohols: Distillation vs Reflux</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Partial Oxidation &rarr; Aldehyde (Distillation)</h3>
+            <p>To isolate <strong>ethanal</strong> (b.p. 20 &deg;C) from ethanol (b.p. 78 &deg;C) using acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>/H<sub>2</sub>SO<sub>4</sub> (orange Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> &rarr; green Cr<sup>3+</sup>):</p>
+            <div class="formula-box" style="margin-top:8px">
+              <code>CH<sub>3</sub>CH<sub>2</sub>OH + [O] &rarr; CH<sub>3</sub>CHO + H<sub>2</sub>O</code>
+            </div>
+            <ul style="margin-top:8px">
+              <li>Use <strong>distillation immediately</strong> with alcohol in excess (drop oxidant slowly into hot alcohol).</li>
+              <li>Because ethanal lacks hydrogen bonding, its b.p. (20 &deg;C) is far lower than ethanol (78 &deg;C) and ethanoic acid (118 &deg;C), so it distils out as soon as it forms before it can oxidise further.</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Complete Oxidation &rarr; Carboxylic Acid (Reflux)</h3>
+            <p>To convert ethanol completely into <strong>ethanoic acid</strong> (b.p. 118 &deg;C):</p>
+            <div class="formula-box" style="margin-top:8px">
+              <code>CH<sub>3</sub>CH<sub>2</sub>OH + 2[O] &rarr; CH<sub>3</sub>COOH + H<sub>2</sub>O</code>
+            </div>
+            <ul style="margin-top:8px">
+              <li>Use <strong>excess</strong> acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> and heat under <strong>vertical reflux</strong> for 20&ndash;30 minutes.</li>
+              <li>Any volatile ethanal formed condenses in the vertical condenser and drips back into the flask to react with remaining oxidant until all becomes ethanoic acid.</li>
+              <li>After cooling, switch to <strong>distillation</strong> to isolate the pure ethanoic acid product.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; Safety</p>
+        <h2>Distillation &amp; Reflux Errors &amp; Specific Improvements</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Setup / Procedure</th><th>Effect on Yield, Purity or Safety</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Omitting anti-bumping granules</td><td>Superheating &rarr; violent bumping splashes liquid into condenser</td><td>Safety / Random</td><td>Add 2&ndash;3 porous ceramic anti-bumping granules before heating to provide smooth nucleation sites for bubbles.</td></tr>
+              <tr><td>Cooling water connected IN at top, OUT at bottom</td><td>Water drains down by gravity leaving air pockets &rarr; poor cooling &rarr; vapour escapes</td><td>Systematic</td><td>Connect cold water hose to the <strong>lower inlet</strong> and outlet to the upper port so the jacket fills completely against gravity.</td></tr>
+              <tr><td>Thermometer bulb placed too high or submerged in liquid (distillation)</td><td>Reads wrong boiling temperature &rarr; impure fraction collected</td><td>Systematic</td><td>Position the thermometer bulb exactly level with the <strong>side-arm</strong> of the still head to measure vapour entering the condenser.</td></tr>
+              <tr><td>Stoppering the top of a reflux condenser</td><td>Trapped vapour builds high pressure &rarr; glassware shatters</td><td>Fatal Safety</td><td>Always leave the top of the vertical reflux condenser open to the atmosphere.</td></tr>
+              <tr><td>Heating flammable ethanol with a naked Bunsen flame</td><td>Ignites escaping organic vapours (fire hazard)</td><td>Safety</td><td>Heat indirectly with an electric heating mantle or hot-water bath away from naked flames.</td></tr>
+              <tr><td>Using simple distillation for b.p. difference &lt; 25 &deg;C</td><td>Co-distillation gives impure mixed distillate</td><td>Systematic</td><td>Insert a packed <strong>fractionating column</strong> between flask and still head for repeated vaporisation&ndash;condensation cycles.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; Why Ethanol/Water Cannot Reach 100% by Simple Distillation</span>
+          <p><strong>Exam Challenge:</strong> Ethanol boils at 78 &deg;C and water boils at 100 &deg;C (22 &deg;C apart). Even with a good fractionating column, why does the distillate collected at 78.2 &deg;C max out at ~95.6% ethanol (never 100% pure ethanol)?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <p>Ethanol and water form a <strong>minimum-boiling azeotrope</strong> (95.6% ethanol / 4.4% water by mass, b.p. 78.2 &deg;C) whose vapour has the exact same composition as the boiling liquid, preventing further separation by simple or fractional distillation alone.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Distillation vs Reflux Setup &amp; Organic Product Trainer</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 8 Decision Bench</span>
+              <h3>Match the Organic Task to the Correct Glassware &amp; Conditions</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Choose an organic chemistry objective</strong> to see the exact apparatus required (Simple Distillation, Fractional Distillation, or Reflux), reagent ratio, and key IB Paper 1B control points.</div>
+
+          <div class="btn-row" id="p8-btns" style="margin-top:12px" role="group" aria-label="Select organic synthesis or separation task">
+            <button class="btn active" type="button" data-t="0" aria-pressed="true">Propan-1-ol &rarr; Propanal</button>
+            <button class="btn" type="button" data-t="1" aria-pressed="false">Propan-1-ol &rarr; Propanoic Acid</button>
+            <button class="btn" type="button" data-t="2" aria-pressed="false">Propan-2-ol &rarr; Propanone</button>
+            <button class="btn" type="button" data-t="3" aria-pressed="false">Separate Hexane (69 &deg;C) + Octane (126 &deg;C)</button>
+            <button class="btn" type="button" data-t="4" aria-pressed="false">Separate Ethanol (78 &deg;C) + Water (100 &deg;C)</button>
+          </div>
+          <div class="result-strip" id="p8-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Diagnosing Three Errors in a Reflux Diagram (3 marks)</h3>
+          <p>A student draws a reflux setup for oxidising ethanol to ethanoic acid showing: (i) a rubber stopper sealing the top of the vertical condenser, (ii) cold water entering the top port of the condenser, and (iii) a naked Bunsen flame heating the flask. State why each feature is wrong and how to fix it.</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>(i) Sealed top traps vapour &rarr; dangerous pressure build-up / explosion; <strong>leave top open</strong> [1].</li>
+                <li>(ii) Water entering at top drains out leaving air gaps &rarr; inefficient cooling; <strong>connect water IN at bottom, OUT at top</strong> [1].</li>
+                <li>(iii) Ethanol is highly flammable; <strong>use an electric heating mantle or hot-water bath</strong> instead of a Bunsen flame [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Explaining Boiling Point Order in Alcohol Oxidation (3 marks)</h3>
+          <p>Explain in terms of intermolecular forces why propanal (b.p. 49 &deg;C) can be distilled off from a reacting mixture of propan-1-ol (b.p. 97 &deg;C) and propanoic acid (b.p. 141 &deg;C).</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>Propanal has only <strong>dipole&ndash;dipole</strong> and London dispersion forces (no &minus;OH group, so no hydrogen bonding between propanal molecules) [1].</li>
+                <li>Propan-1-ol and propanoic acid both form stronger <strong>hydrogen bonds</strong> (propanoic acid forms H-bonded dimers), giving much higher boiling points [1].</li>
+                <li>Therefore propanal vaporises first at ~49 &deg;C and escapes through the condenser before further oxidation occurs [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p8" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p8-distillation-and-reflux.html");
+
+    /* Interactive Distillation vs Reflux Trainer */
+    (function () {
+      const tasks = [
+        { mode: "Simple Distillation (Immediate)", detail: "Primary alcohol &rarr; aldehyde (b.p. 49 &deg;C). Use <strong>alcohol in excess</strong> and distill off propanal as soon as it forms so it cannot oxidise further to propanoic acid. Collect fraction at 48&ndash;51 &deg;C." },
+        { mode: "Vertical Reflux (then Distill to Isolate)", detail: "Primary alcohol &rarr; carboxylic acid. Use <strong>excess acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></strong> and reflux 20&ndash;30 min so intermediate propanal condenses back into the flask for complete oxidation." },
+        { mode: "Vertical Reflux (then Distill)", detail: "Secondary alcohol &rarr; ketone. Reflux with acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (orange &rarr; green). Ketones resist further oxidation, so reflux gives high yield without over-oxidation." },
+        { mode: "Simple Distillation", detail: "Boiling point difference is <strong>57 &deg;C (&ge; 25 &deg;C)</strong>. Simple distillation with bulb at side-arm cleanly separates hexane first at 69 &deg;C, leaving octane in the flask." },
+        { mode: "Fractional Distillation", detail: "Boiling point difference is only <strong>22 &deg;C (&lt; 25 &deg;C)</strong>. Use a glass-bead fractionating column for multiple condensation/vaporisation cycles (note ethanol&ndash;water azeotrope limits purity to ~95.6%)." }
+      ];
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#p8-btns button"));
+      const out = byId("p8-out");
+      function show(i) {
+        btns.forEach(function (b, bi) {
+          const act = bi === i;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        out.innerHTML = "<p><strong>Required Setup:</strong> " + tasks[i].mode + "</p><p style='margin-top:6px'>" + tasks[i].detail + "</p>";
+      }
+      btns.forEach(function (b, idx) { b.addEventListener("click", function () { show(idx); }); });
+      show(0);
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [0,3,1,2,3,1,0,2,1,0,3,2] */
+    quickCheck(byId("qc-p8"), [
+      {
+        q: "Why must cold cooling water always enter a Liebig condenser at the <strong>bottom</strong> port and exit at the <strong>top</strong>?",
+        o: [
+          "To fill the jacket completely against gravity for full cooling.",
+          "To make the distillate boil faster inside the inner tube.",
+          "To prevent anti-bumping granules from entering the jacket.",
+          "To increase the boiling point of the organic solvent."
+        ],
+        a: 0,
+        e: "Entering at the bottom forces water upward against gravity, eliminating air pockets and keeping the entire condenser jacket cool."
+      },
+      {
+        q: "In simple distillation, where must the <strong>thermometer bulb</strong> be positioned?",
+        o: [
+          "Submerged deep inside the boiling liquid in the flask.",
+          "Touching the bottom of the empty receiving conical flask.",
+          "Inside the rubber water hose exiting the Liebig condenser.",
+          "Directly level with the side-arm leading into the condenser."
+        ],
+        a: 3,
+        e: "Placing the bulb level with the side-arm measures the exact temperature of the vapour passing over into the condenser."
+      },
+      {
+        q: "What is the purpose of adding <strong>anti-bumping granules</strong> to a round-bottom flask before distillation or reflux?",
+        o: [
+          "To act as a chemical catalyst for alcohol oxidation.",
+          "To provide nucleation sites that prevent bumping.",
+          "To absorb water vapour so the distillate is 100% dry.",
+          "To lower the boiling point of ethanol by 20 &deg;C."
+        ],
+        a: 1,
+        e: "Porous ceramic granules release tiny air bubbles that promote smooth, even boiling instead of sudden violent superheated bursts."
+      },
+      {
+        q: "Why is <strong>heating under reflux</strong> used instead of distillation when oxidising ethanol to ethanoic acid?",
+        o: [
+          "Ethanoic acid has a lower boiling point than ethanal.",
+          "Reflux removes water continuously so the reaction reverses.",
+          "Distillation cannot be used with acidified dichromate(VI).",
+          "Reflux returns volatile ethanal to the flask for full oxidation."
+        ],
+        a: 3,
+        e: "Reflux condenses volatile ethanol and intermediate ethanal back into the hot oxidising mixture until complete oxidation to ethanoic acid occurs."
+      },
+      {
+        q: "When separating two miscible liquids whose boiling points differ by only <strong>14 &deg;C</strong>, which modification is needed?",
+        o: [
+          "Remove the Liebig condenser and boil in an open beaker.",
+          "Insert a fractionating column packed with glass beads.",
+          "Add a rubber stopper to the top of the receiving flask.",
+          "Heat the round-bottom flask at maximum flame intensity."
+        ],
+        a: 1,
+        e: "When Δb.p. < 25 °C, a fractionating column provides a large surface area for repeated vaporisation–condensation cycles, giving cleaner separation."
+      },
+      {
+        q: "What colour change is observed inside the round-bottom flask when ethanol is refluxed with acidified potassium dichromate(VI)?",
+        o: [
+          "Green to bright orange",
+          "Purple to colourless",
+          "Orange to green",
+          "Colourless to brick red"
+        ],
+        a: 2,
+        e: "Orange Cr₂O₇²⁻(aq) (+6) is reduced to green Cr³⁺(aq) (+3) as ethanol is oxidised."
+      },
+      {
+        q: "Why is an <strong>electric heating mantle</strong> preferred over a Bunsen burner when refluxing flammable organic liquids?",
+        o: [
+          "It removes naked flames and delivers uniform, controlled heat.",
+          "It heats the condenser jacket faster than the round-bottom flask.",
+          "It eliminates the need for anti-bumping granules during boiling.",
+          "It prevents the thermometer bulb from breaking at 100 &deg;C."
+        ],
+        a: 0,
+        e: "Electric heating mantles eliminate ignition sources for flammable vapours and avoid localised hot spots that cause bumping."
+      },
+      {
+        q: "What happens if a student accidentally clamps a distillation condenser angled <strong>upward</strong> instead of downward?",
+        o: [
+          "The lower-boiling distillate collects twice as quickly.",
+          "The thermometer bulb measures the melting point instead.",
+          "Condensed liquid drips back into the flask instead of collecting.",
+          "The cooling water freezes inside the outer glass jacket."
+        ],
+        a: 2,
+        e: "In distillation, the condenser must slope downward toward the receiving flask so gravity carries the condensed distillate out."
+      },
+      {
+        q: "When preparing ethanal from ethanol by distillation, why is it important to keep the <strong>ethanol in excess</strong> and distill immediately?",
+        o: [
+          "It prevents ethanal from oxidising further to ethanoic acid.",
+          "Excess ethanol lowers the boiling point of water to 20 &deg;C.",
+          "Excess dichromate(VI) cannot dissolve in aqueous ethanol.",
+          "Ethanal is insoluble in ethanol and floats on top."
+        ],
+        a: 0,
+        e: "Limiting the oxidising agent and distilling low-boiling ethanal (20 °C) immediately stops over-oxidation to ethanoic acid."
+      },
+      {
+        q: "Why should the top of a vertical reflux condenser NEVER be sealed with a rubber bung?",
+        o: [
+          "Atmospheric oxygen is required as a reactant to boil the solvent.",
+          "Heating a sealed system builds pressure and can shatter glass.",
+          "A rubber bung stops cold water flowing through the outer jacket.",
+          "The bung absorbs all of the organic product out of the flask."
+        ],
+        a: 1,
+        e: "Thermal expansion and vapour pressure inside a closed glass apparatus can cause violent glass shattering."
+      },
+      {
+        q: "During simple distillation of a mixture of liquid A (b.p. 65 &deg;C) and liquid B (b.p. 115 &deg;C), when should you swap to a fresh receiving flask?",
+        o: [
+          "Before the thermometer bulb even reaches 50 &deg;C.",
+          "As soon as the very first drop condenses at 65 &deg;C.",
+          "Only after the round-bottom flask boils completely dry.",
+          "Once the thermometer temperature rises above 67 &deg;C."
+        ],
+        a: 3,
+        e: "Pure A distils while the plateau stays at ~65 ± 2 °C; once temperature rises, A is depleted and a mixed intermediate fraction is coming over."
+      },
+      {
+        q: "Why does refluxing a tertiary alcohol such as 2-methylpropan-2-ol with acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> produce NO colour change?",
+        o: [
+          "Tertiary alcohols boil at too low a temperature to reflux.",
+          "Tertiary alcohols are completely insoluble in sulfuric acid.",
+          "The &minus;OH carbon has no C&minus;H bond to break without C&minus;C cleavage.",
+          "Acidified dichromate(VI) only reacts with inorganic salts."
+        ],
+        a: 2,
+        e: "Mild oxidation requires removing a hydrogen atom from the carbon bonded to −OH; tertiary alcohols lack this C−H bond, so K₂Cr₂O₇ remains orange."
+      }
+    ], { title: "Lab 8 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

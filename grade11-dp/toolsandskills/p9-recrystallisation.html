@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 9: Recrystallisation · Model Laboratory Deep-Dive · IB DP Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div data-nav></div></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="tile lab">
+          <span class="z">Lab 9</span>
+          <span class="s">Pure</span>
+          <span class="n">Model Lab</span>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="badge lab">Model Laboratory &middot; Practical 9 of 10</span> Practical Book &sect;2.10 (Video #10: 3 Videos) &middot; SL &amp; HL</p>
+          <h1>Recrystallisation: Purifying an Impure Solid</h1>
+          <p class="lead">Recrystallisation purifies a crude solid by exploiting steep solubility differences between hot and cold solvent. Learn solvent selection, why minimum hot solvent and slow cooling matter, Buchner vacuum filtration, and Paper 1B yield-vs-purity troubleshooting.</p>
+          <nav class="toc" aria-label="Steps in this practical">
+            <a href="#theory"><span class="n">1</span> Solubility curve &amp; 5-stage workflow SVG</a>
+            <a href="#sop"><span class="n">2</span> 6-stage procedure &amp; why each step matters</a>
+            <a href="#errors"><span class="n">3</span> Errors, yield vs purity &amp; improvements</a>
+            <a href="#bench"><span class="n">4</span> Interactive recrystallisation troubleshooter</a>
+            <a href="#check"><span class="n">5</span> Paper 1B worked Qs &amp; 12-Q quick check</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="block" id="theory">
+      <div class="wrap">
+        <p class="sec-label tools">Step 1 of 5 &middot; Solvent Selection &amp; Separation Principle</p>
+        <h2>The Ideal Recrystallisation Solvent &amp; Workflow Diagram</h2>
+
+        <div class="grid-2">
+          <div class="card top-green">
+            <h3>Four Criteria for an Ideal Solvent</h3>
+            <ul style="margin-top:8px">
+              <li><strong>Desired compound:</strong> very soluble in <strong>hot</strong> solvent, but poorly soluble in <strong>cold</strong> solvent (steep solubility curve).</li>
+              <li><strong>Soluble impurities:</strong> remain dissolved in the cold <strong>mother liquor</strong> (the leftover filtrate) even in an ice bath.</li>
+              <li><strong>Insoluble impurities:</strong> remain solid in hot solvent so they can be removed by <strong>hot fluted filtration</strong> (fan-folded filter paper for fast flow).</li>
+              <li><strong>Inert &amp; volatile:</strong> does not react chemically with the compound and evaporates easily during drying (e.g. water, ethanol, ethanol&ndash;water, ethyl ethanoate).</li>
+            </ul>
+          </div>
+
+          <div class="card top-blue">
+            <h3>Why Percentage Recovery Is Always &lt; 100%</h3>
+            <div class="formula-box" style="margin-top:8px">
+              <code>% recovery = (mass of pure dry crystals / mass of crude solid) &times; 100%</code>
+            </div>
+            <p style="margin-top:10px">Even with perfect technique, some desired product always remains dissolved in the cold mother liquor (finite cold solubility), and impurities are removed. An apparent recovery <strong>&gt; 100%</strong> proves the crystals are still <strong>wet with solvent</strong>.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>5-Stage Recrystallisation Workflow (Hot Filtration &rarr; Slow Cooling &rarr; Buchner Vacuum)</h3>
+          <div class="scroll-x" style="margin-top:10px">
+            <svg viewBox="0 0 780 175" style="width:100%;min-width:600px;height:auto;display:block" role="img" aria-label="Five stage recrystallisation workflow: minimum hot solvent dissolve, hot fluted filtration removing insoluble impurities, slow cooling to room temperature then ice bath, Buchner vacuum filtration with cold solvent wash, and drying to constant mass">
+              <rect x="0" y="0" width="780" height="175" rx="10" fill="#f7f9fc"/>
+              <!-- 5 boxes -->
+              <rect x="14" y="24" width="136" height="126" rx="8" fill="#fef3c7" stroke="#9a5200" stroke-width="1.8"/>
+              <text x="82" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5100">1. Dissolve Hot</text>
+              <text x="82" y="74" text-anchor="middle" font-size="11" fill="#1b2430">Add MINIMUM</text>
+              <text x="82" y="90" text-anchor="middle" font-size="11" fill="#1b2430">hot solvent</text>
+              <text x="82" y="114" text-anchor="middle" font-size="10.5" fill="#4f5b6b">(~10 cm&sup3;/g start)</text>
+              <text x="82" y="132" text-anchor="middle" font-size="10.5" fill="#4f5b6b">Maximises yield</text>
+
+              <line x1="150" y1="87" x2="168" y2="87" stroke="#4f5b6b" stroke-width="2"/>
+              <polygon points="168,82 176,87 168,92" fill="#4f5b6b"/>
+
+              <rect x="176" y="24" width="136" height="126" rx="8" fill="#eef5fc" stroke="#1f5a96" stroke-width="1.8"/>
+              <text x="244" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5a96">2. Hot Filtration</text>
+              <text x="244" y="74" text-anchor="middle" font-size="11" fill="#1b2430">Pre-warmed</text>
+              <text x="244" y="90" text-anchor="middle" font-size="11" fill="#1b2430">fluted filter</text>
+              <text x="244" y="114" text-anchor="middle" font-size="10.5" fill="#4f5b6b">Removes insoluble</text>
+              <text x="244" y="132" text-anchor="middle" font-size="10.5" fill="#4f5b6b">dust &amp; charcoal</text>
+
+              <line x1="312" y1="87" x2="330" y2="87" stroke="#4f5b6b" stroke-width="2"/>
+              <polygon points="330,82 338,87 330,92" fill="#4f5b6b"/>
+
+              <rect x="338" y="24" width="136" height="126" rx="8" fill="#eaf5ed" stroke="#2e6b3f" stroke-width="1.8"/>
+              <text x="406" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#2e6b3f">3. Cool Slowly</text>
+              <text x="406" y="74" text-anchor="middle" font-size="11" fill="#1b2430">Room temp first,</text>
+              <text x="406" y="90" text-anchor="middle" font-size="11" fill="#1b2430">then ice bath</text>
+              <text x="406" y="114" text-anchor="middle" font-size="10.5" fill="#4f5b6b">Large pure crystals;</text>
+              <text x="406" y="132" text-anchor="middle" font-size="10.5" fill="#4f5b6b">impurities stay in soln</text>
+
+              <line x1="474" y1="87" x2="492" y2="87" stroke="#4f5b6b" stroke-width="2"/>
+              <polygon points="492,82 500,87 492,92" fill="#4f5b6b"/>
+
+              <rect x="500" y="24" width="136" height="126" rx="8" fill="#f3e8ff" stroke="#643899" stroke-width="1.8"/>
+              <text x="568" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#643899">4. Buchner Filter</text>
+              <text x="568" y="74" text-anchor="middle" font-size="11" fill="#1b2430">Vacuum suction +</text>
+              <text x="568" y="90" text-anchor="middle" font-size="11" fill="#1b2430">small COLD wash</text>
+              <text x="568" y="114" text-anchor="middle" font-size="10.5" fill="#4f5b6b">Removes clinging</text>
+              <text x="568" y="132" text-anchor="middle" font-size="10.5" fill="#4f5b6b">mother liquor</text>
+
+              <line x1="636" y1="87" x2="654" y2="87" stroke="#4f5b6b" stroke-width="2"/>
+              <polygon points="654,82 662,87 654,92" fill="#4f5b6b"/>
+
+              <rect x="662" y="24" width="104" height="126" rx="8" fill="#ffffff" stroke="#1b2430" stroke-width="1.8"/>
+              <text x="714" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">5. Dry &amp; m.p.</text>
+              <text x="714" y="76" text-anchor="middle" font-size="11" fill="#1b2430">Desiccator /</text>
+              <text x="714" y="92" text-anchor="middle" font-size="11" fill="#1b2430">warm oven</text>
+              <text x="714" y="116" text-anchor="middle" font-size="10.5" fill="#2e6b3f">Verify purity</text>
+              <text x="714" y="132" text-anchor="middle" font-size="10.5" fill="#2e6b3f">via sharp m.p.</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <span class="vc-kicker">Model Laboratory Videos #10 (3 Videos) (Requires Internet)</span>
+          <p><strong>Watch all 3 clips on Notion:</strong> <em>Recrystallization</em>, <em>Recrystallization and Melting Point Analysis</em>, and <em>How To Recrystallize A Solid</em>, then test yourself on our 12-question Paper 1B check in Step 5.</p>
+          <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Videos #10 (Notion) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="block" id="sop">
+      <div class="wrap">
+        <p class="sec-label tools">Step 2 of 5 &middot; Standard Operating Procedure</p>
+        <h2>Why Every Step of Recrystallisation Matters in Paper 1B</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Stage</th><th>Exact Laboratory Action</th><th>Why This Matters (Paper 1B Markscheme)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Solvent choice</strong></td><td>Test small samples in cold vs hot solvent; pick solvent where solid is insoluble cold and soluble hot.</td><td>Maximises crystal recovery on cooling while leaving soluble impurities behind in the filtrate.</td></tr>
+              <tr><td><strong>2. Dissolve hot</strong></td><td>Add the <strong>minimum volume</strong> of hot solvent (~10 cm<sup>3</sup>/g start, then 2 cm<sup>3</sup> increments) near boiling until solid just dissolves.</td><td>Excess solvent holds more desired product in solution upon cooling, cutting percentage yield.</td></tr>
+              <tr><td><strong>3. Hot filtration</strong></td><td>Filter hot quickly through <strong>fluted filter paper</strong> in a pre-warmed stemless funnel (if insoluble impurities or decolourising charcoal are present).</td><td>Removes insoluble impurities before crystals form; pre-warming prevents premature crystallisation inside the funnel stem.</td></tr>
+              <tr><td><strong>4. Cool slowly</strong></td><td>Cool undisturbed to room temperature first (~30 min), <em>then</em> transfer to an ice bath. If <strong>supersaturated</strong> (still dissolved below saturation temperature), scratch the glass wall or add a seed crystal.</td><td>Slow cooling grows large, well-ordered crystals that exclude impurities; rapid <strong>shock-cooling</strong> (plunging straight into ice) traps impurities inside tiny crystals.</td></tr>
+              <tr><td><strong>5. Vacuum filter &amp; wash</strong></td><td>Collect crystals on a <strong>Buchner funnel</strong> under suction; wash crystals with a <strong>small volume of ice-cold solvent</strong>.</td><td>Faster separation and drier crystals than gravity filtration; ice-cold wash rinses off impure mother liquor without redissolving crystals.</td></tr>
+              <tr><td><strong>6. Dry &amp; verify</strong></td><td>Press between filter papers and dry in a desiccator or oven well below the melting point until constant mass; verify purity by melting point (Lab 10).</td><td>Residual solvent inflates apparent yield (&gt; 100%) and depresses/broadens the melting point.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="errors">
+      <div class="wrap">
+        <p class="sec-label tools">Step 3 of 5 &middot; Error Analysis &amp; IB Evaluation</p>
+        <h2>Recrystallisation Errors: Yield vs Purity Trade-Offs</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error in Procedure</th><th>Effect on Yield and/or Purity</th><th>Error Type</th><th>Specific IB Paper 1B Improvement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Using too much hot solvent</td><td>More desired product stays dissolved in cold mother liquor &rarr; <strong>lower yield</strong></td><td>Systematic</td><td>Start with ~10 cm<sup>3</sup> hot solvent per gram and add extra 2 cm<sup>3</sup> portions only until solid just dissolves.</td></tr>
+              <tr><td>Shock-cooling immediately in ice bath</td><td>Rapid precipitation traps soluble impurities inside tiny crystals &rarr; <strong>lower purity</strong></td><td>Systematic</td><td>Cool undisturbed to room temperature over ~30 min (or inside a warm water beaker) before placing in an ice bath.</td></tr>
+              <tr><td>Skipping hot filtration (or using cold funnel)</td><td>Insoluble impurities contaminate crystals, or product crystallises in funnel (yield loss)</td><td>Systematic</td><td>Pre-heat a stemless funnel and fluted filter paper with a small portion of hot solvent before filtering rapidly.</td></tr>
+              <tr><td>Washing crystals with warm or excessive solvent</td><td>Purified crystals redissolve into filtrate &rarr; <strong>lower yield</strong></td><td>Systematic</td><td>Wash Buchner filter cake with 1&ndash;2 small portions of ice-cold pure solvent only.</td></tr>
+              <tr><td>Incomplete drying before weighing</td><td>Trapped solvent adds mass &rarr; <strong>apparent yield too HIGH</strong> &amp; depressed m.p.</td><td>Systematic</td><td>Dry crystals in a desiccator (or oven below m.p.) to constant mass before weighing and testing m.p.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reflect-card">
+          <span class="rf-kicker">Pause, Think &amp; Reflect &middot; 2025 Paper 1B Yield vs Purity</span>
+          <p><strong>Exam Challenge:</strong> Student A recrystallises 5.00 g of crude aspirin and recovers 4.60 g (92%), whose melting point is 124&ndash;133 &deg;C (literature 138&ndash;140 &deg;C). Student B recovers 3.65 g (73%), whose melting point is 138&ndash;139 &deg;C. Whose recrystallisation succeeded better, and what two mistakes likely explain Student A&apos;s result?</p>
+          <details>
+            <summary>Check IB Paper 1B Reasoning</summary>
+            <div style="margin-top:8px">
+              <ul>
+                <li><strong>Student B succeeded:</strong> sharp melting point (1 &deg;C range) matching literature (138&ndash;140 &deg;C) confirms high purity; 73% recovery is normal due to mother-liquor retention.</li>
+                <li><strong>Student A&apos;s likely mistakes:</strong> (1) <strong>shock-cooling too fast</strong> trapped impurities in the crystal lattice, and/or (2) <strong>incomplete drying</strong> left residual solvent, inflating apparent mass while depressing and broadening the melting point.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="bench">
+      <div class="wrap">
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
+        <h2>Recrystallisation Yield &amp; Troubleshooting Bench</h2>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <span class="bench-kicker">Interactive Lab 9 Diagnostics</span>
+              <h3>Diagnose Common Recrystallisation Lab Problems</h3>
+            </div>
+          </div>
+          <div class="try-prompt"><strong>Select a lab problem encountered during recrystallisation</strong> to see the chemical cause and the exact IB Paper 1B fix.</div>
+
+          <div class="btn-row" id="p9-btns" style="margin-top:12px" role="group" aria-label="Select recrystallisation troubleshooting scenario">
+            <button class="btn active" type="button" data-p="0" aria-pressed="true">No crystals appear on cooling</button>
+            <button class="btn" type="button" data-p="1" aria-pressed="false">Crystals clog hot funnel</button>
+            <button class="btn" type="button" data-p="2" aria-pressed="false">Recovery is 106% of crude</button>
+            <button class="btn" type="button" data-p="3" aria-pressed="false">Crystals are tiny &amp; impure</button>
+            <button class="btn" type="button" data-p="4" aria-pressed="false">Coloured impurity remains</button>
+          </div>
+          <div class="result-strip" id="p9-out" aria-live="polite" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="block" id="check">
+      <div class="wrap">
+        <p class="sec-label tools">Step 5 of 5 &middot; Exam Practice</p>
+        <h2>Worked Paper 1B Questions &amp; Enriched 12-Question Quick Check</h2>
+
+        <div class="card top-green">
+          <h3>Worked Question 1 &middot; Solubility Calculation &amp; Maximum Theoretical Recovery (4 marks)</h3>
+          <p>Compound X has solubility <code>12.0 g per 100 cm<sup>3</sup></code> in boiling water (100 &deg;C) and <code>1.5 g per 100 cm<sup>3</sup></code> in ice water (0 &deg;C). A student dissolves <code>6.00 g</code> of pure X in the minimum volume of boiling water, then cools to 0 &deg;C.<br>
+          (a) Calculate the minimum volume of boiling water needed to dissolve 6.00 g of X. [1]<br>
+          (b) Calculate the maximum mass of X that crystallises at 0 &deg;C and the % recovery. [3]</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>(a) Minimum volume = (6.00 / 12.0) &times; 100 = <strong>50.0 cm<sup>3</sup></strong> [1].</li>
+                <li>(b) Mass staying dissolved in 50.0 cm<sup>3</sup> at 0 &deg;C = 1.5 &times; (50.0 / 100) = 0.75 g [1]; mass crystallised = 6.00 &minus; 0.75 = <strong>5.25 g</strong> [1]; % recovery = (5.25 / 6.00) &times; 100 = <strong>87.5%</strong> [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card top-blue" style="margin-top:16px">
+          <h3>Worked Question 2 &middot; Why Cold Solvent Is Used to Wash Crystals (2 marks)</h3>
+          <p>After vacuum filtration on a Buchner funnel, why are the collected crystals rinsed with a small volume of <strong>ice-cold</strong> solvent rather than warm solvent or skipping the rinse altogether?</p>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Reveal IB Markscheme</summary>
+            <div style="margin-top:10px">
+              <ul>
+                <li>Rinsing washes away clinging impure <strong>mother liquor</strong> from crystal surfaces (skipping leaves soluble impurities behind) [1].</li>
+                <li>Using <strong>ice-cold</strong> solvent in small volume keeps crystal solubility minimal so purified product does not redissolve and lower yield [1].</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div id="qc-p9" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-nav" data-foot></div>
+      <p class="credit" data-credit></p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>
+    mountChrome("p9-recrystallisation.html");
+
+    /* Interactive Recrystallisation Troubleshooter */
+    (function () {
+      const probs = [
+        "<strong>Cause:</strong> Solution is either supersaturated (lacks nucleation sites) or too much solvent was added.<br><strong>Fix:</strong> Gently scratch the inner glass wall below the liquid surface with a glass rod, or add a tiny pure <strong>seed crystal</strong>. If still clear, boil off excess solvent carefully and cool again.",
+        "<strong>Cause:</strong> The filter funnel was cold, cooling the hot saturated solution prematurely so crystals formed inside the funnel stem.<br><strong>Fix:</strong> Pre-warm a <strong>stemless funnel</strong> and fluted filter paper by pouring a few cm<sup>3</sup> of hot solvent through first, and filter rapidly.",
+        "<strong>Cause:</strong> Solvent/water is still trapped in the crystals (incomplete drying), adding extra mass above the original crude sample.<br><strong>Fix:</strong> Press crystals between dry filter papers and dry in a desiccator (or oven well below m.p.) to <strong>constant mass</strong>.",
+        "<strong>Cause:</strong> Rapid shock-cooling (placing hot flask straight into ice) caused fast, disordered precipitation trapping soluble impurities.<br><strong>Fix:</strong> Repeat recrystallisation, allowing the hot filtrate to cool <strong>slowly to room temperature</strong> undisturbed (~30 min) before chilling in ice.",
+        "<strong>Cause:</strong> Trace high-molar-mass coloured organic impurities are adsorbing to crystals.<br><strong>Fix:</strong> Add a small spatula tip of <strong>activated charcoal</strong> (decolourising carbon) to the warm solution, boil briefly, and remove the charcoal by hot fluted filtration before cooling."
+      ];
+      const btns = Array.prototype.slice.call(document.querySelectorAll("#p9-btns button"));
+      const out = byId("p9-out");
+      function show(i) {
+        btns.forEach(function (b, bi) {
+          const act = bi === i;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", act ? "true" : "false");
+        });
+        out.innerHTML = probs[i];
+      }
+      btns.forEach(function (b, idx) { b.addEventListener("click", function () { show(idx); }); });
+      show(0);
+    })();
+
+    /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [2,0,1,3,0,2,3,1,2,3,0,1] */
+    quickCheck(byId("qc-p9"), [
+      {
+        q: "What solubility profile makes a liquid an <strong>ideal recrystallisation solvent</strong> for a target solid?",
+        o: [
+          "Very soluble in cold solvent and insoluble in hot solvent.",
+          "Insoluble in both hot and cold solvent at all temperatures.",
+          "Very soluble in hot solvent and poorly soluble in cold solvent.",
+          "Very soluble in both hot and cold solvent at all temperatures."
+        ],
+        a: 2,
+        e: "High hot solubility dissolves the solid in a small volume, while low cold solubility forces most of the pure product to crystallise on cooling."
+      },
+      {
+        q: "What happens if a student adds <strong>twice the minimum volume</strong> of hot solvent when dissolving an impure solid?",
+        o: [
+          "More product stays dissolved on cooling, lowering percentage yield.",
+          "The melting point of the recovered crystals rises above literature.",
+          "Insoluble impurities dissolve permanently into the crystals.",
+          "The crystals precipitate instantly before any cooling begins."
+        ],
+        a: 0,
+        e: "Excess solvent holds extra desired solute in the cold mother liquor, reducing the mass of crystals recovered."
+      },
+      {
+        q: "Why should the hot filtrate be cooled <strong>slowly to room temperature</strong> before being placed into an ice bath?",
+        o: [
+          "Slow cooling evaporates all the solvent so no filtration is needed.",
+          "Slow cooling grows large, ordered crystals that exclude impurities.",
+          "Fast cooling melts the glass conical flask in the ice bath.",
+          "Ice baths only work after crystals have turned into a gas."
+        ],
+        a: 1,
+        e: "Slow cooling lets molecules pack selectively into a pure crystal lattice; rapid shock-cooling traps soluble impurities inside tiny crystals."
+      },
+      {
+        q: "What is the purpose of performing a <strong>hot filtration</strong> through pre-warmed fluted filter paper before cooling?",
+        o: [
+          "To collect the pure final crystals on the filter paper.",
+          "To cool the solution rapidly below 0 &deg;C.",
+          "To remove soluble impurities that dissolve in cold solvent.",
+          "To remove insoluble impurities before crystals form."
+        ],
+        a: 3,
+        e: "Hot filtration removes insoluble solids (dust, unreacted insoluble residue, or decolourising charcoal) while the desired compound stays dissolved in the hot filtrate."
+      },
+      {
+        q: "Why is a <strong>Buchner funnel</strong> under vacuum suction preferred over gravity filtration for collecting recrystallised solids?",
+        o: [
+          "It separates crystals rapidly and pulls mother liquor out more dryly.",
+          "It heats the crystals above their melting point during filtration.",
+          "It eliminates the need to wash crystals with cold solvent.",
+          "It raises the solubility of the pure crystals in ice water."
+        ],
+        a: 0,
+        e: "Reduced-pressure filtration is much faster and draws impure mother liquor away from the crystal cake thoroughly."
+      },
+      {
+        q: "If no crystals form even after cooling a saturated hot solution in an ice bath, what is a valid laboratory step to induce crystallisation?",
+        o: [
+          "Add 50 cm<sup>3</sup> of extra hot solvent to dilute the mixture.",
+          "Boil the flask until the liquid turns dark brown.",
+          "Scratch the inner glass wall with a rod or add a seed crystal.",
+          "Pour the solution directly down the sink and start over."
+        ],
+        a: 2,
+        e: "Scratching the glass wall or introducing a tiny pure seed crystal provides nucleation sites to break supersaturation."
+      },
+      {
+        q: "During Buchner filtration, a student washes the collected crystals with 30 cm<sup>3</sup> of <strong>warm</strong> solvent instead of a few cm<sup>3</sup> of ice-cold solvent. What is the effect?",
+        o: [
+          "The crystals become 100% pure with a 100% yield.",
+          "Insoluble dust precipitates back onto the filter paper.",
+          "The melting point rises 10 &deg;C above the literature value.",
+          "Purified crystals redissolve, sharply lowering yield."
+        ],
+        a: 3,
+        e: "Because the compound is soluble in warm solvent, washing with warm or excessive solvent dissolves purified crystals back into the filtrate."
+      },
+      {
+        q: "What happens to <strong>soluble impurities</strong> (present in small amounts) during a successful recrystallisation?",
+        o: [
+          "They are removed as solid residue during hot filtration.",
+          "They stay dissolved in the cold mother liquor and pass through.",
+          "They sublime directly out of the open conical flask.",
+          "They react with the filter paper to form insoluble salts."
+        ],
+        a: 1,
+        e: "Soluble impurities remain below their saturation limit even in cold solvent, so they stay in the filtrate (mother liquor)."
+      },
+      {
+        q: "A student starts with <code>4.00 g</code> of crude benzoic acid and obtains <code>3.10 g</code> of pure dry crystals after recrystallisation. What is the percentage recovery?",
+        o: [
+          "129%",
+          "22.5%",
+          "31.0%",
+          "77.5%"
+        ],
+        a: 3,
+        e: "% recovery = (3.10 / 4.00) × 100% = 77.5%."
+      },
+      {
+        q: "Why is <strong>fluted</strong> (fan-folded) filter paper used for the hot filtration step?",
+        o: [
+          "It traps all soluble impurities inside its chemical pores.",
+          "It cools the hot filtrate down to 0 &deg;C immediately.",
+          "Its larger surface area speeds filtration before crystals form.",
+          "It prevents the filter paper from fitting into a funnel."
+        ],
+        a: 2,
+        e: "Fluted filter paper provides maximum surface area and airflow channels so hot liquid passes through quickly before cooling and crystallising in the funnel."
+      },
+      {
+        q: "After recrystallisation, a student reports <strong>105% recovery</strong> of pure crystals. What is the most likely cause?",
+        o: [
+          "The crystals were not completely dried and still hold solvent.",
+          "The student used too much hot solvent during dissolution.",
+          "The student washed the filter cake with warm solvent.",
+          "Some crystals were lost inside the hot fluted filter."
+        ],
+        a: 0,
+        e: "All three other errors lower yield below 100%; retained solvent/water adds unremoved mass, pushing apparent recovery over 100%."
+      },
+      {
+        q: "How can a chemist verify that recrystallisation genuinely improved the purity of a solid organic product?",
+        o: [
+          "Check that the mass increased by at least 20%.",
+          "Measure its melting point and confirm a sharp 1&ndash;2 &deg;C range.",
+          "Dissolve it again in cold water and measure the volume.",
+          "Weigh the empty Buchner funnel on a 1 d.p. balance."
+        ],
+        a: 1,
+        e: "A sharp melting range (1–2 °C) matching the accepted literature value (or a single spot on TLC) confirms high purity."
+      }
+    ], { title: "Lab 9 Enriched Paper 1B Quick Check (12 Questions)" });
+  </script>
+</body>
+</html>

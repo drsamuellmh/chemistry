@@ -28,7 +28,7 @@
             <a href="#databases">2. Chemical databases</a>
             <a href="#models-simulations">3. Models &amp; simulations</a>
             <a href="#spreadsheets-modelling">4. Spreadsheets, calibration &amp; 3D models</a>
-            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (8 Qs)</a>
+            <a href="#check">5. Worked Paper 1B/2 &amp; quick check (12 Qs)</a>
           </nav>
         </div>
       </div>
@@ -513,8 +513,52 @@
         ],
         a: 3,
         e: "Connecting a digital pH probe to a spreadsheet simplifies organising raw data, running formulas, and plotting accurate pH curves."
+      },
+      {
+        q: "Which spreadsheet formula correctly calculates the sample standard deviation of repeated trials stored in cells <code>B2</code> through <code>B6</code>?",
+        o: [
+          "<code>=AVERAGE(B2:B6)</code>",
+          "<code>=STDEV.S(B2:B6)</code>",
+          "<code>=SUM(B2:B6)</code>",
+          "<code>=MAX(B2:B6)</code>"
+        ],
+        a: 1,
+        e: "=STDEV.S(B2:B6) computes the sample standard deviation of a small set of experimental trials."
+      },
+      {
+        q: "A student wants to look up an experimental infrared (IR) and <sup>1</sup>H NMR spectrum for an unknown ester. Which database is specifically designed for spectral data?",
+        o: [
+          "SDBS (Spectral Database for Organic Compounds)",
+          "PhET States of Matter simulation",
+          "MolView 3D sketcher",
+          "A school thermometer calibration sheet"
+        ],
+        a: 0,
+        e: "SDBS (hosted by AIST) provides verified experimental IR, MS, ¹H NMR, and ¹³C NMR spectra for thousands of organic compounds."
+      },
+      {
+        q: "Why does a spectrophotometer give a systematically HIGH absorbance reading if fingerprints are left on the clear cuvette faces?",
+        o: [
+          "Fingerprints double the concentration of solute in the cuvette.",
+          "Fingerprints reflect extra light directly into the detector.",
+          "Smudges scatter and block incident light, lowering transmitted <i>I</i>.",
+          "Fingerprints change the selected monochromator wavelength."
+        ],
+        a: 2,
+        e: "Blocked/scattered light reduces transmitted intensity I, which inflates A = −log₁₀(I/I₀)."
+      },
+      {
+        q: "What is a key limitation of using an interactive <strong>computer simulation</strong> (e.g. PhET) instead of a wet laboratory experiment for an IB investigation?",
+        o: [
+          "Simulations cannot display continuous variables on graphs.",
+          "Simulations always produce larger random scatter than labs.",
+          "Simulations cannot vary temperature or concentration.",
+          "Simulations omit real-world systematic errors like heat loss or leaks."
+        ],
+        a: 3,
+        e: "Simulations rely on idealised mathematical models, so they cannot capture authentic experimental limitations such as heat loss, friction, or reagent impurities."
       }
-    ], { title: "T2 Quick Check (8 Questions)" });
+    ], { title: "T2 Quick Check (12 Questions)" });
   </script>
 </body>
 </html>
