@@ -43,9 +43,9 @@
         <div class="grid-2">
           <div class="card top-green">
             <h3>Stoichiometry &amp; Titration Types</h3>
-            <p>At the <strong>equivalence point</strong>, titrant and analyte have reacted in exact stoichiometric mole ratio:</p>
+            <p>At the <strong>equivalence point</strong>, the titrant and analyte have reacted completely in the exact mole ratio shown by the balanced chemical equation:</p>
             <div class="formula-box" style="margin-top:10px">
-              <code><i>n</i>(analyte) / <i>a</i> = <i>n</i>(titrant) / <i>b</i></code>
+              <code>1. <i>n</i>(titrant) = <i>c</i> &times; <i>V</i> &nbsp;&rarr;&nbsp; 2. Use balanced mole ratio to find <i>n</i>(analyte) &nbsp;&rarr;&nbsp; 3. <i>c</i>(analyte) = <i>n</i> / <i>V</i></code>
             </div>
             <ul style="margin-top:10px">
               <li><strong>Acid&ndash;base titrations:</strong> strong/strong, weak acid/strong base, strong acid/weak base (e.g. H<sub>2</sub>SO<sub>4</sub> + 2NaOH &rarr; <i>n</i>(H<sub>2</sub>SO<sub>4</sub>) = <i>n</i>(NaOH)/2).</li>
@@ -114,11 +114,11 @@
         </div>
 
         <div class="video-card">
-          <span class="vc-kicker">Model Laboratory Video #2 &amp; Practice Quiz (Requires Internet)</span>
-          <p><strong>Watch:</strong> <em>Introduction to Titration (Step by Step)</em> on Mr Lee&apos;s Notion Model Laboratory, then attempt the companion Gemini quiz and the 12-question offline Paper 1B check below.</p>
+          <span class="vc-kicker">Model Laboratory Video #2 &amp; Offline Practice (Requires Internet for Video)</span>
+          <p><strong>Watch:</strong> <em>Introduction to Titration (Step by Step)</em> on Mr Lee&apos;s Notion Model Laboratory, then test yourself on the permanent 12-question offline Paper 1B check in Step 5.</p>
           <div class="btn-row" style="margin-top:10px">
             <a class="vc-link" href="https://cikgukimia.notion.site/Model-Laboratory-29a5c0dab82680a4a199d150649bc1dc?source=copy_link" target="_blank" rel="noopener noreferrer">Watch Model Lab Video #2 (Notion) &rarr;</a>
-            <a class="vc-link vc-quiz" href="https://gemini.google.com/share/cfa63e423a29" target="_blank" rel="noopener noreferrer">Attempt Gemini Quiz: Titration &rarr;</a>
+            <a class="vc-link vc-quiz" href="#check">Jump to 12-Q Paper 1B Quiz &darr;</a>
           </div>
         </div>
       </div>
@@ -195,27 +195,110 @@
     <!-- STEP 4 -->
     <section class="block" id="bench">
       <div class="wrap">
-        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Practical Bench</p>
-        <h2>Titration Directional Error &amp; Stoichiometry Trainer</h2>
+        <p class="sec-label tools">Step 4 of 5 &middot; Interactive Virtual Titration Bench</p>
+        <h2>Hands-On Virtual Titration Simulator</h2>
 
         <div class="bench">
           <div class="bench-head">
             <div>
-              <span class="bench-kicker">Interactive Lab 2 Simulator</span>
-              <h3>Trace How Burette &amp; Flask Mistakes Shift Calculated [Analyte]</h3>
+              <span class="bench-kicker">Interactive Lab 2 Apparatus</span>
+              <h3>Run the Titration Yourself &amp; Spot the Exact Pale-Pink Endpoint</h3>
+            </div>
+            <span class="qc-score" id="p2-readout" aria-live="polite">Titre: 0.00 cm<sup>3</sup></span>
+          </div>
+          <div class="try-prompt"><strong>Operate the burette below:</strong> Add NaOH(aq) (0.1000 mol dm<sup>&minus;3</sup>) into 25.00 cm<sup>3</sup> of unknown HCl(aq) with phenolphthalein. Use big pours at first, then switch to <strong>1 drop (+0.05 cm<sup>3</sup>)</strong> to catch the very first permanent pale-pink tint without overshooting, then click <strong>Check My Endpoint</strong>. Try switching the Lab Condition to see how wet glassware or an air bubble shifts your titre.</div>
+
+          <div class="grid-2" style="margin-top:14px;align-items:start">
+            <!-- Left: Live Visual Burette + Flask SVG -->
+            <div class="card" style="padding:12px">
+              <svg id="p2-svg" viewBox="0 0 360 320" style="width:100%;height:auto;display:block" role="img" aria-label="Interactive titration apparatus showing burette liquid level, jet, falling drop, conical flask on white tile, and zoomed meniscus">
+                <rect x="0" y="0" width="360" height="320" rx="10" fill="#f7f9fc"/>
+                <!-- Retort stand -->
+                <rect x="26" y="294" width="175" height="10" rx="3" fill="#475569"/>
+                <rect x="44" y="18" width="8" height="278" fill="#475569"/>
+                <rect x="52" y="88" width="66" height="8" rx="2" fill="#64748b"/>
+
+                <!-- Burette tube (0 cm3 at y=34, 30 cm3 at y=164) -->
+                <rect x="116" y="24" width="18" height="148" fill="#ffffff" stroke="#1f5a96" stroke-width="2"/>
+                <rect id="p2-liq" x="118" y="34" width="14" height="136" fill="#93c5fd"/>
+                <path id="p2-men" d="M118 34 Q125 39 132 34" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+                <!-- Scale ticks -->
+                <line x1="116" y1="34" x2="124" y2="34" stroke="#1b2430" stroke-width="1.2"/><text x="108" y="38" text-anchor="end" font-size="10" fill="#4f5b6b">0</text>
+                <line x1="116" y1="77" x2="124" y2="77" stroke="#1b2430" stroke-width="1.2"/><text x="108" y="81" text-anchor="end" font-size="10" fill="#4f5b6b">10</text>
+                <line x1="116" y1="120" x2="124" y2="120" stroke="#1b2430" stroke-width="1.2"/><text x="108" y="124" text-anchor="end" font-size="10" fill="#4f5b6b">20</text>
+                <line x1="116" y1="164" x2="124" y2="164" stroke="#1b2430" stroke-width="1.2"/><text x="108" y="168" text-anchor="end" font-size="10" fill="#4f5b6b">30</text>
+
+                <!-- Tap & Jet -->
+                <rect x="108" y="170" width="34" height="7" rx="3" fill="#1f5a96"/>
+                <polygon points="121,177 129,177 127,196 123,196" fill="#93c5fd" stroke="#1f5a96" stroke-width="1.4"/>
+                <!-- Optional trapped air bubble -->
+                <circle id="p2-bubble" cx="125" cy="186" r="4" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5" opacity="0"/>
+                <!-- Animated falling drop -->
+                <circle id="p2-drop" cx="125" cy="204" r="3.5" fill="#60a5fa" opacity="0"/>
+
+                <!-- White tile -->
+                <rect x="74" y="284" width="102" height="9" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <!-- Conical flask -->
+                <path d="M116 212 L116 228 L84 282 L166 282 L134 228 L134 212 Z" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+                <path id="p2-flask-liq" d="M96 262 L154 262 L164 280 L86 280 Z" fill="#eef5fc"/>
+                <text id="p2-flask-lbl" x="125" y="275" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b2430">Colourless</text>
+
+                <!-- Right Panel inside SVG: Zoomed Meniscus + Live pH Curve -->
+                <rect x="192" y="22" width="154" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="269" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">Live Burette Reading</text>
+                <text id="p2-big-vol" x="269" y="72" text-anchor="middle" font-size="24" font-weight="700" fill="#1b2430">0.00 cm&sup3;</text>
+                <text id="p2-ph-txt" x="269" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#2e6b3f">Flask pH: 1.10</text>
+                <text id="p2-state-txt" x="269" y="114" text-anchor="middle" font-size="10.5" fill="#4f5b6b">Acidic (keep adding)</text>
+
+                <!-- Mini live pH curve box -->
+                <rect x="192" y="144" width="154" height="148" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="269" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5a96">Live Titration pH Curve</text>
+                <!-- Axes -->
+                <line x1="214" y1="266" x2="334" y2="266" stroke="#475569" stroke-width="1.5"/>
+                <line x1="214" y1="176" x2="214" y2="266" stroke="#475569" stroke-width="1.5"/>
+                <!-- Phenolphthalein band pH 8.2-10.0 -->
+                <rect x="215" y="201" width="118" height="12" fill="rgba(219,39,119,0.16)"/>
+                <text x="331" y="210" text-anchor="end" font-size="8.5" fill="#be185d">Phenolphthalein</text>
+                <text x="209" y="182" text-anchor="end" font-size="9" fill="#4f5b6b">14</text>
+                <text x="209" y="224" text-anchor="end" font-size="9" fill="#4f5b6b">7</text>
+                <text x="209" y="268" text-anchor="end" font-size="9" fill="#4f5b6b">0</text>
+                <text x="274" y="284" text-anchor="middle" font-size="9.5" fill="#4f5b6b">NaOH added (cm&sup3;)</text>
+                <polyline id="p2-curve" points="214,259" fill="none" stroke="#1f5a96" stroke-width="2.2"/>
+                <circle id="p2-dot" cx="214" cy="259" r="4" fill="#b91c1c"/>
+              </svg>
+            </div>
+
+            <!-- Right: Hands-On Controls -->
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="field-box">
+                <label for="p2-cond">1. Choose Lab Condition (try Clean first, then test faults)</label>
+                <select id="p2-cond">
+                  <option value="clean">Clean setup (true endpoint = 20.00 cm³)</option>
+                  <option value="wet_bur">Fault: Burette wet with water (NaOH diluted 5%)</option>
+                  <option value="bubble">Fault: 0.80 cm³ air bubble trapped in burette jet</option>
+                  <option value="wet_flk">Test: Conical flask wet with deionised water</option>
+                  <option value="hcl_flk">Fault: Conical flask rinsed with HCl analyte</option>
+                </select>
+              </div>
+
+              <div>
+                <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px">2. Add NaOH(aq) from Burette</p>
+                <div class="btn-row" role="group" aria-label="Add titrant volume controls">
+                  <button class="btn" type="button" data-add="5">+5.00 cm<sup>3</sup></button>
+                  <button class="btn" type="button" data-add="1">+1.00 cm<sup>3</sup></button>
+                  <button class="btn" type="button" data-add="0.1">+0.10 cm<sup>3</sup></button>
+                  <button class="btn primary" type="button" data-add="0.05">+0.05 cm<sup>3</sup> (1 drop)</button>
+                </div>
+              </div>
+
+              <div class="btn-row" role="group" aria-label="Check endpoint or reset">
+                <button class="btn active" type="button" id="p2-check">3. Stop &amp; Check My Endpoint</button>
+                <button class="btn" type="button" id="p2-reset">Reset Burette</button>
+              </div>
+
+              <div class="result-strip" id="p2-out" aria-live="polite">Add NaOH(aq) using the buttons above and stop as soon as the conical flask turns permanent <strong>pale pink</strong>.</div>
             </div>
           </div>
-          <div class="try-prompt"><strong>Select a titration scenario</strong> (25.00 cm<sup>3</sup> of unknown HCl titrated with 0.1000 mol dm<sup>&minus;3</sup> NaOH; true [HCl] = 0.0800 mol dm<sup>&minus;3</sup>, true titre = 20.00 cm<sup>3</sup>) to see the exact numerical impact on recorded titre and calculated [HCl].</div>
-
-          <div class="btn-row" id="p2-btns" style="margin-top:12px" role="group" aria-label="Select titration error scenario">
-            <button class="btn active" type="button" data-sc="0" aria-pressed="true">Ideal Titration</button>
-            <button class="btn" type="button" data-sc="1" aria-pressed="false">Burette Wet with Water</button>
-            <button class="btn" type="button" data-sc="2" aria-pressed="false">Air Bubble Dislodges</button>
-            <button class="btn" type="button" data-sc="3" aria-pressed="false">Flask Wet with Water</button>
-            <button class="btn" type="button" data-sc="4" aria-pressed="false">Flask Rinsed with HCl</button>
-            <button class="btn" type="button" data-sc="5" aria-pressed="false">Overshot Endpoint (+0.40 cm&sup3;)</button>
-          </div>
-          <div class="result-strip" id="p2-out" aria-live="polite" style="margin-top:14px"></div>
         </div>
       </div>
     </section>
@@ -273,31 +356,152 @@
   <script>
     mountChrome("p2-titration.html");
 
-    /* Interactive Titration Error Trainer */
+    /* Hands-On Virtual Titration Simulator */
     (function () {
-      const data = [
-        { titre: "20.00 cm³", calc: "0.0800 mol dm⁻³", err: "0.0%", msg: "<strong>No systematic error.</strong> Burette rinsed with NaOH, pipette with HCl, conical flask with deionised water only, jet bubble-free." },
-        { titre: "21.05 cm³", calc: "0.0842 mol dm⁻³", err: "+5.3% (Too HIGH)", msg: "<strong>Systematic error:</strong> Residual water diluted NaOH in the burette (~5%), so more volume was needed to neutralise the HCl, inflating calculated [HCl]." },
-        { titre: "20.80 cm³", calc: "0.0832 mol dm⁻³", err: "+4.0% (Too HIGH)", msg: "<strong>Systematic/Random error:</strong> A 0.80 cm³ air bubble flushed out of the jet during the run, so the burette scale recorded 0.80 cm³ of air as delivered NaOH." },
-        { titre: "20.00 cm³", calc: "0.0800 mol dm⁻³", err: "0.0% (No effect)", msg: "<strong>No error:</strong> Pure deionised water left in the conical flask lowers [HCl] temporarily, but the <em>exact moles</em> of HCl pipetted into the flask are unchanged." },
-        { titre: "20.60 cm³", calc: "0.0824 mol dm⁻³", err: "+3.0% (Too HIGH)", msg: "<strong>Systematic error:</strong> Rinsing the conical flask with HCl left extra moles of HCl inside before the 25.00 cm³ aliquot was added, requiring a larger NaOH titre." },
-        { titre: "20.40 cm³", calc: "0.0816 mol dm⁻³", err: "+2.0% (Too HIGH)", msg: "<strong>Endpoint overshoot:</strong> Adding 0.40 cm³ past equivalence inflates the titre and calculated [HCl]. Fix by adding dropwise over a white tile near the endpoint." }
-      ];
-      const btns = Array.prototype.slice.call(document.querySelectorAll("#p2-btns button"));
-      const out = byId("p2-out");
-      function show(i) {
-        const d = data[i];
-        btns.forEach(function (b, bi) {
-          const act = bi === i;
-          b.classList.toggle("active", act);
-          b.setAttribute("aria-pressed", act ? "true" : "false");
-        });
-        out.innerHTML =
-          "<p><strong>Recorded NaOH titre:</strong> <span class='mono'>" + d.titre + "</span> &nbsp;|&nbsp; <strong>Calculated [HCl]:</strong> <span class='mono'>" + d.calc + "</span> &nbsp;|&nbsp; <strong>Error:</strong> " + d.err + "</p>" +
-          "<p style='margin-top:6px'>" + d.msg + "</p>";
+      const condEl = byId("p2-cond");
+      const outEl = byId("p2-out");
+      const readEl = byId("p2-readout");
+      const liqEl = byId("p2-liq");
+      const menEl = byId("p2-men");
+      const bubEl = byId("p2-bubble");
+      const dropEl = byId("p2-drop");
+      const flkEl = byId("p2-flask-liq");
+      const flkLbl = byId("p2-flask-lbl");
+      const bigVol = byId("p2-big-vol");
+      const phTxt = byId("p2-ph-txt");
+      const stTxt = byId("p2-state-txt");
+      const curveEl = byId("p2-curve");
+      const dotEl = byId("p2-dot");
+
+      const CONDS = {
+        clean:   { eq: 20.00, bubble: 0,    note: "Clean setup: burette rinsed with NaOH, flask with deionised water only." },
+        wet_bur: { eq: 21.05, bubble: 0,    note: "Wet burette diluted NaOH by ~5%, so you needed <strong>21.05 cm<sup>3</sup></strong> instead of 20.00 cm<sup>3</sup> &rarr; calculated [HCl] is systematically <strong>too HIGH</strong>." },
+        bubble:  { eq: 20.00, bubble: 0.80, note: "A 0.80 cm<sup>3</sup> air bubble flushed out of the jet on the first pour, inflating your recorded burette reading by +0.80 cm<sup>3</sup> &rarr; calculated [HCl] is systematically <strong>too HIGH</strong>." },
+        wet_flk: { eq: 20.00, bubble: 0,    note: "Pure deionised water in the conical flask did NOT change the moles of HCl pipetted, so the true endpoint stays exactly <strong>20.00 cm<sup>3</sup></strong>." },
+        hcl_flk: { eq: 20.60, bubble: 0,    note: "Rinsing the conical flask with HCl left extra moles of acid inside, shifting the endpoint up to <strong>20.60 cm<sup>3</sup></strong> &rarr; calculated [HCl] is systematically <strong>too HIGH</strong>." }
+      };
+
+      let volAdded = 0;
+      let bubbleFlushed = false;
+      let pts = [];
+
+      function calcPH(vEff, eq) {
+        const nH = 0.0020 * (eq / 20.00);
+        const nOH = 0.0020 * (vEff / 20.00);
+        const vTot = (25 + vEff) / 1000;
+        if (Math.abs(nH - nOH) < 1e-7) return 7.00;
+        if (nH > nOH) return Math.max(0.8, -Math.log10((nH - nOH) / vTot));
+        return Math.min(13.2, 14 + Math.log10((nOH - nH) / vTot));
       }
-      btns.forEach(function (b, idx) { b.addEventListener("click", function () { show(idx); }); });
-      show(0);
+
+      function render(flashDrop) {
+        const cfg = CONDS[condEl.value];
+        const vRec = volAdded;
+        const vEff = Math.max(0, volAdded - (bubbleFlushed ? cfg.bubble : 0));
+        const ph = calcPH(vEff, cfg.eq);
+
+        /* Burette meniscus y: 0 cm3 -> 34, 30 cm3 -> 164 */
+        const y = Math.min(164, 34 + (vRec / 30) * 130);
+        liqEl.setAttribute("y", y.toFixed(1));
+        liqEl.setAttribute("height", Math.max(0, 170 - y).toFixed(1));
+        menEl.setAttribute("d", "M118 " + y.toFixed(1) + " Q125 " + (y + 5).toFixed(1) + " 132 " + y.toFixed(1));
+
+        /* Air bubble visibility */
+        bubEl.setAttribute("opacity", (cfg.bubble > 0 && !bubbleFlushed) ? "1" : "0");
+
+        /* Flask colour */
+        const diff = vEff - cfg.eq;
+        if (diff < -0.5) {
+          flkEl.setAttribute("fill", "#eef5fc");
+          flkLbl.textContent = "Colourless";
+          flkLbl.setAttribute("fill", "#1b2430");
+          stTxt.textContent = "Acidic (keep adding)";
+          stTxt.setAttribute("fill", "#4f5b6b");
+        } else if (diff < -0.02) {
+          flkEl.setAttribute("fill", "#fdf2f8");
+          flkLbl.textContent = "Faint flash...";
+          flkLbl.setAttribute("fill", "#9d174d");
+          stTxt.textContent = "Almost there: go dropwise";
+          stTxt.setAttribute("fill", "#9a5200");
+        } else if (diff <= 0.12) {
+          flkEl.setAttribute("fill", "#fbcfe8");
+          flkLbl.textContent = "Pale Pink";
+          flkLbl.setAttribute("fill", "#831843");
+          stTxt.textContent = "Endpoint reached: stop now";
+          stTxt.setAttribute("fill", "#1b4d29");
+        } else {
+          flkEl.setAttribute("fill", "#db2777");
+          flkLbl.textContent = "OVERSHOT";
+          flkLbl.setAttribute("fill", "#ffffff");
+          stTxt.textContent = "Overshot (deep magenta)";
+          stTxt.setAttribute("fill", "#b91c1c");
+        }
+
+        readEl.innerHTML = "Titre: " + vRec.toFixed(2) + " cm<sup>3</sup>";
+        bigVol.textContent = vRec.toFixed(2) + " cm\u00B3";
+        phTxt.textContent = "Flask pH: " + ph.toFixed(2);
+
+        /* Mini pH curve plot */
+        const px = 214 + Math.min(30, vRec) / 30 * 118;
+        const py = 266 - (ph / 14) * 90;
+        if (!pts.length || pts[pts.length - 1].v < vRec) {
+          pts.push({ v: vRec, x: px, y: py });
+        }
+        curveEl.setAttribute("points", pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" "));
+        dotEl.setAttribute("cx", px.toFixed(1));
+        dotEl.setAttribute("cy", py.toFixed(1));
+
+        if (flashDrop) {
+          dropEl.setAttribute("opacity", "1");
+          setTimeout(function () { dropEl.setAttribute("opacity", "0"); }, 220);
+        }
+      }
+
+      function resetSim() {
+        volAdded = 0;
+        bubbleFlushed = false;
+        pts = [];
+        render(false);
+        const cfg = CONDS[condEl.value];
+        outEl.innerHTML = cfg.bubble > 0
+          ? "<strong>Notice the red-outlined air bubble in the burette jet.</strong> Start adding NaOH(aq) and watch what happens to your recorded volume."
+          : "Add NaOH(aq) using the buttons above and stop at the very first permanent <strong>pale pink</strong> colour.";
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll("[data-add]")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          const step = parseFloat(b.getAttribute("data-add"));
+          const cfg = CONDS[condEl.value];
+          if (cfg.bubble > 0 && !bubbleFlushed) {
+            bubbleFlushed = true;
+            volAdded = Math.min(30, +(volAdded + cfg.bubble + step).toFixed(2));
+            outEl.innerHTML = "<strong style='color:#b91c1c'>Bubble flushed out:</strong> The 0.80 cm<sup>3</sup> air bubble escaped the jet, jumping your burette reading ahead by +0.80 cm<sup>3</sup> without adding any NaOH.";
+          } else {
+            volAdded = Math.min(30, +(volAdded + step).toFixed(2));
+          }
+          render(true);
+        });
+      });
+
+      byId("p2-check").addEventListener("click", function () {
+        const cfg = CONDS[condEl.value];
+        const vEff = Math.max(0, volAdded - (bubbleFlushed ? cfg.bubble : 0));
+        const diff = vEff - cfg.eq;
+        const calcC = (0.1000 * volAdded) / 25.00;
+        const errPct = ((calcC - 0.0800) / 0.0800) * 100;
+        const errSign = errPct >= 0 ? "+" : "";
+        if (diff < -0.02) {
+          outEl.innerHTML = "<strong style='color:#9a5200'>Stopped too early (" + volAdded.toFixed(2) + " cm<sup>3</sup>):</strong> Solution is still colourless/acidic. Keep adding NaOH dropwise until the first pale pink stays.";
+        } else if (diff <= 0.12) {
+          outEl.innerHTML = "<p><strong style='color:#1b4d29'>Spot-on endpoint technique.</strong> Recorded titre = <span class='mono'>" + volAdded.toFixed(2) + " cm<sup>3</sup></span> &rarr; Calculated [HCl] = <span class='mono'>" + calcC.toFixed(4) + " mol dm<sup>&minus;3</sup></span> (vs true 0.0800: <strong>" + errSign + errPct.toFixed(1) + "%</strong>).</p><p style='margin-top:6px'>" + cfg.note + "</p>";
+        } else {
+          outEl.innerHTML = "<p><strong style='color:#b91c1c'>Overshot endpoint (" + volAdded.toFixed(2) + " cm<sup>3</sup>, deep magenta).</strong> Calculated [HCl] = <span class='mono'>" + calcC.toFixed(4) + " mol dm<sup>&minus;3</sup></span> (<strong>" + errSign + errPct.toFixed(1) + "%</strong> error). Click Reset and switch to 1-drop additions near 19.5 cm<sup>3</sup>.</p>";
+        }
+      });
+
+      byId("p2-reset").addEventListener("click", resetSim);
+      condEl.addEventListener("change", resetSim);
+      resetSim();
     })();
 
     /* 12-Q Enriched Paper 1B Quick Check: exact {0:3, 1:3, 2:3, 3:3}, irregular [1,3,0,2,3,1,2,0,1,3,0,2] */
