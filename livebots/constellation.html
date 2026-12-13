@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live Bot Map · Constellation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .stage { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 50%, #111a33 0%, #080c17 55%, #04060c 100%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .card { position: absolute; z-index: 6; width: 290px; max-width: calc(100% - 24px); padding: 14px 16px;
+    border-radius: var(--radius); border: 1px solid var(--line); background: rgba(12, 18, 32, 0.95);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+  .card[hidden] { display: none; }
+  .card .k { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; }
+  .card h2 { margin: 4px 0 2px; font-size: 1.1rem; }
+  .card p { color: #c3cce0; font-size: 0.92rem; margin: 0 0 8px; }
+  .card ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.9rem; }
+  .card .none { color: var(--stale); font-style: italic; }
+  .card .close { position: absolute; top: 8px; right: 8px; background: none; border: 0; color: var(--muted);
+    font-size: 1.2rem; cursor: pointer; padding: 4px 6px; }
+  .projects { position: absolute; left: 14px; top: 14px; z-index: 5; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel); font-size: 0.86rem; max-width: 280px; }
+  .projects h2 { font-size: 0.78rem; margin: 0 0 6px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .projects ul { list-style: none; margin: 0; padding: 0; }
+  .projects li { display: flex; gap: 8px; align-items: center; padding: 2px 0; cursor: pointer; }
+  .projects li .dia { width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid #f5d27a; flex: 0 0 auto; }
+  .projects .none { color: var(--muted); }
+  @media (max-width: 720px) {
+    .card { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; }
+    .projects { max-width: 200px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Live Bot Map</h1>
+    <span class="live" id="live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <nav class="nav" aria-label="Views">
+    <a href="./">Dashboard</a>
+    <a href="map.html">Map</a>
+    <a href="list.html">List</a>
+    <a href="constellation.html" aria-current="page">Constellation</a>
+  </nav>
+</header>
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="Constellation of bots, clusters and projects"></canvas>
+  <aside class="projects" id="projects"></aside>
+  <div class="card" id="card" hidden></div>
+  <div class="notice" id="notice" hidden></div>
+</main>
+<footer class="ticker" aria-label="Live activity ticker">
+  <span class="label">ACTIVITY</span>
+  <div class="track-wrap"><div class="track" id="ticker"></div></div>
+</footer>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const BM = window.BotMap;
+  const canvas = document.getElementById('cv');
+  const ctx = canvas.getContext('2d');
+  const stage = document.getElementById('stage');
+  const card = document.getElementById('card');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PROJECT_COLOR = '#f5d27a';
+
+  let feed = null, clusters = {};
+  let nodes = [];   // {type, key, x, y, r, data}
+  let links = [];   // {a, b, kind}
+  let dpr = 1, W = 0, H = 0, scale = 1, ox = 0, oy = 0;
+  const VW = 1600, VH = 1000;
+
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  function hubSlotsC(n) {
+    if (n <= 1) return [[0, 0]];
+    const out = [];
+    if (n === 7) {
+      out.push([0, 0]);
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 3;
+        out.push([Math.cos(a), Math.sin(a)]);
+      }
+      return out;
+    }
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (n % 2 === 0 ? Math.PI / n : 0) + i * 2 * Math.PI / n;
+      out.push([Math.cos(a), Math.sin(a)]);
+    }
+    return out;
+  }
+
+  function build(feed) {
+    nodes = []; links = [];
+    const cx = VW / 2, cy = VH / 2;
+    const cls = feed.clusters;
+    const nc = cls.length;
+    const hubs = {};
+    const portrait = H > W * 1.15;
+    const slots = hubSlotsC(nc);
+    cls.forEach(function (c, i) {
+      const hx = cx + slots[i][0] * (portrait ? 330 : 470), hy = cy + slots[i][1] * (portrait ? 400 : 320);
+      const a = Math.atan2(slots[i][1], slots[i][0] * 0.7);
+      const hub = { type: 'cluster', key: 'c:' + c.key, x: hx, y: hy, r: 30, data: c, angle: a };
+      hubs[c.key] = hub; nodes.push(hub);
+    });
+    const botNodes = {};
+    const mobile = W < 600;
+    const hubR = 30;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.font = '500 12.5px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+    const hubList = nodes.filter(function (n) { return n.type === 'cluster'; });
+    hubList.forEach(function (h) {
+      ctx.font = '650 15px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+      const w = ctx.measureText(h.data.name).width + 12;
+      h.labelBox = { x: h.x - w / 2, y: h.y + hubR + 8, w: w, h: 22 };
+    });
+    ctx.font = '500 12.5px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+    function overlaps(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+    function circleRect(cx, cy, r, b) {
+      const nx = Math.max(b.x, Math.min(cx, b.x + b.w)), ny = Math.max(b.y, Math.min(cy, b.y + b.h));
+      return Math.hypot(cx - nx, cy - ny) < r;
+    }
+    const placed = [];
+    function boxBlocked(box) {
+      if (box.x < 10 || box.x + box.w > VW - 10 || box.y < 10 || box.y + box.h > VH - 10) return true;
+      for (const h of hubList) {
+        if (circleRect(h.x, h.y, hubR + 6, box)) return true;
+        if (overlaps(box, h.labelBox)) return true;
+      }
+      for (const m of placed) {
+        if (circleRect(m.x, m.y, m.r + 6, box)) return true;
+        if (m.labelBox && overlaps(box, m.labelBox)) return true;
+      }
+      return false;
+    }
+    const byCluster = {};
+    feed.bots.forEach(function (b) { (byCluster[b.cluster] = byCluster[b.cluster] || []).push(b); });
+    cls.forEach(function (c) {
+      const hub = hubs[c.key]; if (!hub) return;
+      const list = (byCluster[c.key] || []).slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+      const isCentre = Math.hypot(hub.x - cx, hub.y - cy) < 1;
+      const outward = isCentre ? -Math.PI / 2 : Math.atan2(hub.y - cy, hub.x - cx);
+      list.forEach(function (b) {
+        const r = 9;
+        const lw = ctx.measureText(b.name).width + 10, lh = 19;
+        let best = null;
+        for (let ring = 0; ring < 7 && !best; ring++) {
+          const dist = (portrait ? 80 : 105) + ring * 42;
+          const slotsN = 12 + ring * 4;
+          for (let k = 0; k < slotsN && !best; k++) {
+            const stp = Math.ceil(k / 2) * (2 * Math.PI / slotsN) * (k % 2 === 0 ? 1 : -1);
+            const a = outward + stp;
+            // centre hub: keep bots in the upper arc so the area below stays open
+            if (isCentre && Math.sin(a) > 0.35) continue;
+            const x = hub.x + Math.cos(a) * dist * 1.1, y = hub.y + Math.sin(a) * dist;
+            let bad = false;
+            for (const h of hubList) {
+              if (Math.hypot(x - h.x, y - h.y) < hubR + r + 24) bad = true;
+              if (circleRect(x, y, r + 5, h.labelBox)) bad = true;
+            }
+            for (const m of placed) {
+              if (Math.hypot(x - m.x, y - m.y) < m.r + r + 18) bad = true;
+              if (m.labelBox && circleRect(x, y, r + 4, m.labelBox)) bad = true;
+            }
+            if (bad) continue;
+            const opts = [
+              { side: 'below', box: { x: x - lw / 2, y: y + r + 5, w: lw, h: lh } },
+              { side: 'above', box: { x: x - lw / 2, y: y - r - 5 - lh, w: lw, h: lh } },
+              { side: 'right', box: { x: x + r + 6, y: y - lh / 2, w: lw, h: lh } },
+              { side: 'left', box: { x: x - r - 6 - lw, y: y - lh / 2, w: lw, h: lh } }
+            ];
+            for (const o of opts) {
+              if (!boxBlocked(o.box)) { best = { x: x, y: y, side: o.side, labelBox: o.box }; break; }
+            }
+          }
+        }
+        if (!best) {
+          const x = hub.x + Math.cos(outward) * 120, y = hub.y + Math.sin(outward) * 120;
+          best = { x: x, y: y, side: 'below', labelBox: null };
+        }
+        const nd = { type: 'bot', key: 'b:' + b.id, x: best.x, y: best.y, r: r, side: best.side, labelBox: best.labelBox, data: b, cluster: c };
+        botNodes[b.id] = nd; nodes.push(nd); placed.push(nd);
+        links.push({ a: hub, b: nd, kind: 'member' });
+      });
+    });
+    ctx.restore();
+    // projects: placed on an inner ring around the centre, deterministic by slug
+    const projects = feed.projects.slice().sort(function (a, b) { return a.slug < b.slug ? -1 : 1; });
+    projects.forEach(function (p, i) {
+      const a = -Math.PI / 2 + ((i + 0.5) / Math.max(1, projects.length)) * Math.PI * 2 + 0.3;
+      const px = projects.length === 1 ? cx + 230 : cx + Math.cos(a) * 250;
+      const py = projects.length === 1 ? cy : cy + Math.sin(a) * 170;
+      const nd = { type: 'project', key: 'p:' + p.slug, x: px, y: py, data: p };
+      nodes.push(nd);
+      p.bots.forEach(function (id) { if (botNodes[id]) links.push({ a: nd, b: botNodes[id], kind: 'project' }); });
+    });
+  }
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    scale = Math.min(W / VW, H / VH) * 0.95;
+    ox = (W - VW * scale) / 2; oy = (H - VH * scale) / 2;
+    fitToContent();
+  }
+
+  // Scale/centre the virtual canvas on the actual content bounds so portrait
+  // screens (phones) use the available height instead of leaving it empty.
+  function fitToContent() {
+    if (!nodes.length || !W || !H) return;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const add = function (x, y) { minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); };
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    nodes.forEach(function (n) {
+      const r = n.type === 'cluster' ? 34 : n.type === 'project' ? 30 : 12;
+      add(n.x - r, n.y - r); add(n.x + r, n.y + r);
+      const lbl = n.type === 'cluster' ? n.data.name : n.type === 'project' ? n.data.name : (W >= 600 ? n.data.name : '');
+      if (lbl) {
+        ctx.font = '600 15px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+        const tw = ctx.measureText(lbl).width;
+        if (n.type === 'bot' && (n.side === 'left' || n.side === 'right')) {
+          if (n.side === 'left') add(n.x - r - tw - 14, n.y); else add(n.x + r + tw + 14, n.y);
+        } else { add(n.x - tw / 2 - 6, n.y); add(n.x + tw / 2 + 6, n.y); }
+        add(n.x, n.y + r + 60);
+        add(n.x, n.y - r - 30);
+      }
+      if (n.type === 'cluster' && W < 600) { const tw = 150; add(n.x - tw / 2, n.y + r + 40); add(n.x + tw / 2, n.y); }
+    });
+    ctx.restore();
+    const m = W < 600 ? 10 : 24;
+    const topReserve = W < 600 ? 90 : 0;   // projects panel
+    const k = Math.min((W - 2 * m) / (maxX - minX), (H - 2 * m - topReserve) / (maxY - minY));
+    scale = Math.min(k, 1.15);
+    ox = W / 2 - ((minX + maxX) / 2) * scale;
+    oy = (H + topReserve) / 2 - ((minY + maxY) / 2) * scale;
+  }
+  function S(p) { return { x: p.x * scale + ox, y: p.y * scale + oy }; }
+
+  function drawStars() {
+    ctx.fillStyle = 'rgba(170,190,240,0.35)';
+    for (let i = 0; i < 220; i++) {
+      const p = S({ x: hash('x' + i) % VW, y: hash('y' + i) % VH });
+      const tw = reduced ? 1 : 0.6 + 0.4 * Math.sin(Date.now() / 900 + i);
+      ctx.globalAlpha = tw * (0.3 + (hash('b' + i) % 7) / 10);
+      ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, (0.5 + (hash('r' + i) % 10) / 9) * dpr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function draw(now) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!feed) return;
+    drawStars();
+    links.forEach(function (l) {
+      const a = S(l.a), b = S(l.b);
+      ctx.beginPath(); ctx.moveTo(a.x * dpr, a.y * dpr); ctx.lineTo(b.x * dpr, b.y * dpr);
+      if (l.kind === 'project') {
+        ctx.strokeStyle = hexA(PROJECT_COLOR, 0.55); ctx.setLineDash([6 * dpr, 5 * dpr]); ctx.lineWidth = 1.4 * dpr;
+      } else {
+        ctx.strokeStyle = hexA(l.a.data.color, 0.28); ctx.setLineDash([]); ctx.lineWidth = 1 * dpr;
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    // draw order: clusters, projects, bots
+    ['cluster', 'project', 'bot'].forEach(function (type) {
+      nodes.filter(function (n) { return n.type === type; }).forEach(function (n) { drawNode(n, now); });
+    });
+  }
+
+  function label(text, x, y, size, color, weight) {
+    ctx.font = (weight || '500') + ' ' + (size * dpr) + 'px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const tw = ctx.measureText(text).width;
+    ctx.fillStyle = 'rgba(4,6,12,0.7)';
+    ctx.fillRect(x - tw / 2 - 4 * dpr, y - 1 * dpr, tw + 8 * dpr, size * 1.35 * dpr);
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+
+  function drawNode(n, now) {
+    const p = S(n);
+    const X = p.x * dpr, Y = p.y * dpr;
+    if (n.type === 'cluster') {
+      const c = n.data;
+      const R = n.r * scale;
+      const g = ctx.createRadialGradient(X, Y, 0, X, Y, R * 3);
+      g.addColorStop(0, hexA(c.color, 0.35)); g.addColorStop(1, hexA(c.color, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, R * 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0b1122'; ctx.strokeStyle = c.color; ctx.lineWidth = 2 * dpr;
+      ctx.beginPath(); ctx.arc(X, Y, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e8edf7';
+      ctx.font = '650 ' + (Math.max(9, 13 * scale) * dpr) + 'px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(c.bot_count), X, Y);
+      label(c.name, X, Y + R + 8 * scale * dpr, Math.max(10, 15 * scale), c.color, '650');
+    } else if (n.type === 'project') {
+      const R = 20 * scale;
+      ctx.save(); ctx.translate(X, Y); ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#1a1608'; ctx.strokeStyle = PROJECT_COLOR; ctx.lineWidth = 2 * dpr;
+      ctx.shadowColor = PROJECT_COLOR; ctx.shadowBlur = 14 * dpr;
+      ctx.fillRect(-R, -R, R * 2, R * 2); ctx.strokeRect(-R, -R, R * 2, R * 2);
+      ctx.restore();
+      label(n.data.name, X, Y + R * 1.6 + 6 * dpr, Math.max(10, 14 * scale), PROJECT_COLOR, '600');
+      if (!n.data.bots.length) {
+        label('No bots linked yet', X, Y + R * 1.6 + (6 + Math.max(10, 14 * scale) * 1.4) * dpr, Math.max(9, 12 * scale), '#93a0b8');
+      }
+    } else {
+      const b = n.data;
+      const c = n.cluster || { color: '#90a4ae' };
+      const t = BM.tier(b, now);
+      const R = (7 + Math.min(6, Math.sqrt(b.activity_24h || 0) * 1.6)) * scale;
+      if (t !== 'dim') {
+        const ph = t === 'pulsing' && !reduced ? (Math.sin(now / 450) + 1) / 2 : 0.5;
+        const g = ctx.createRadialGradient(X, Y, R * 0.5, X, Y, R * (2.2 + ph));
+        g.addColorStop(0, hexA(c.color, t === 'pulsing' ? 0.7 : 0.45)); g.addColorStop(1, hexA(c.color, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, R * (2.2 + ph), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(X, Y, R, 0, Math.PI * 2);
+      ctx.fillStyle = t === 'dim' ? hexA(c.color, 0.35) : '#ffffff';
+      ctx.fill();
+      if (W >= 600) {
+        const size = 12.5;
+        ctx.font = '500 ' + (size * dpr) + 'px -apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+        const tw = ctx.measureText(b.name).width / dpr;
+        let lx = p.x, ly = p.y + R / dpr + 5;
+        ctx.textBaseline = 'top';
+        if (n.side === 'above') ly = p.y - R / dpr - 5 - size * 1.35;
+        else if (n.side === 'right') { lx = p.x + R / dpr + 6 + tw / 2 + 5; ly = p.y - size * 0.67; }
+        else if (n.side === 'left') { lx = p.x - R / dpr - 6 - tw / 2 - 5; ly = p.y - size * 0.67; }
+        label(b.name, lx * dpr, ly * dpr, size, t === 'dim' ? '#b3bdd1' : '#f2f5fb');
+      }
+    }
+  }
+
+  function loop() { draw(Date.now()); if (!reduced) requestAnimationFrame(loop); else setTimeout(loop, 1000); }
+
+  function hit(sx, sy) {
+    let best = null, bd = Infinity;
+    nodes.forEach(function (n) {
+      const p = S(n);
+      const d = Math.hypot(p.x - sx, p.y - sy);
+      const r = n.type === 'cluster' ? n.r * scale + 6 : n.type === 'project' ? 26 * scale : 16;
+      if (d <= r && d < bd) { best = n; bd = d; }
+    });
+    return best;
+  }
+
+  function showCard(n, sx, sy) {
+    if (!n) { card.hidden = true; return; }
+    const botsById = {}; feed.bots.forEach(function (b) { botsById[b.id] = b; });
+    let html = '<button class="close" type="button" aria-label="Close">×</button>';
+    if (n.type === 'bot') {
+      const b = n.data, c = clusters[b.cluster] || { name: '' };
+      html += '<div class="k">' + BM.esc(c.name) + '</div><h2>' + BM.esc(b.name) + '</h2><p>' + BM.esc(b.role) + '</p>' +
+        '<p>Last active: ' + BM.esc(BM.formatTime(b.last_active_ms)) + '<br>Doing now: ' + BM.esc(b.doing) + '</p>';
+    } else if (n.type === 'project') {
+      const p = n.data;
+      html += '<div class="k">Project</div><h2>' + BM.esc(p.name) + '</h2>';
+      html += p.bots.length ? '<ul>' + p.bots.map(function (id) { return '<li>' + BM.esc(botsById[id] ? botsById[id].name : id) + '</li>'; }).join('') + '</ul>'
+        : '<p class="none">No bots linked yet</p>';
+    } else {
+      const c = n.data;
+      const members = feed.bots.filter(function (b) { return b.cluster === c.key; });
+      html += '<div class="k">Cluster</div><h2>' + BM.esc(c.name) + '</h2><ul>' +
+        members.map(function (b) { return '<li>' + BM.esc(b.name) + '</li>'; }).join('') + '</ul>';
+    }
+    card.innerHTML = html;
+    card.hidden = false;
+    card.querySelector('.close').onclick = function () { card.hidden = true; };
+    if (window.innerWidth > 720) {
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      let x = sx + 18, y = sy + 18;
+      if (x + cw > W - 8) x = sx - cw - 18;
+      if (y + ch > H - 8) y = sy - ch - 18;
+      card.style.left = Math.max(8, x) + 'px'; card.style.top = Math.max(8, y) + 'px';
+    }
+  }
+
+  canvas.addEventListener('click', function (e) {
+    const r = canvas.getBoundingClientRect();
+    showCard(hit(e.clientX - r.left, e.clientY - r.top), e.clientX - r.left, e.clientY - r.top);
+  });
+  window.addEventListener('resize', resize);
+
+  function renderProjects() {
+    const el = document.getElementById('projects');
+    if (!feed.projects.length) {
+      el.innerHTML = '<h2>Projects</h2><div class="none">No projects published yet.</div>';
+      return;
+    }
+    el.innerHTML = '<h2>Projects</h2><ul>' + feed.projects.map(function (p) {
+      return '<li data-slug="' + BM.esc(p.slug) + '"><span class="dia"></span>' + BM.esc(p.name) +
+        (p.bots.length ? ' <span class="none">(' + p.bots.length + ')</span>' : ' <span class="none">· No bots linked yet</span>') + '</li>';
+    }).join('') + '</ul>';
+    el.querySelectorAll('li').forEach(function (li) {
+      li.onclick = function () {
+        const n = nodes.find(function (x) { return x.key === 'p:' + li.dataset.slug; });
+        if (n) { const p = S(n); showCard(n, p.x, p.y); }
+      };
+    });
+  }
+
+  resize();
+  loop();
+  BM.startPolling({
+    onData: function (f, info) {
+      feed = f; clusters = BM.clusterMap(f);
+      BM.updateLiveBadge(document.getElementById('live'), f, false);
+      document.getElementById('notice').hidden = true;
+      if (info.changed || info.initial) {
+        build(f);
+        fitToContent();
+        BM.renderStats(document.getElementById('stats'), f);
+        BM.renderTicker(document.getElementById('ticker'), f);
+        renderProjects();
+      }
+    },
+    onError: function (e, last) {
+      BM.updateLiveBadge(document.getElementById('live'), last, true);
+      const n = document.getElementById('notice');
+      if (!last) { n.hidden = false; n.textContent = 'Could not load the live feed. Retrying every minute.'; }
+    }
+  });
+  setInterval(function () { if (feed) BM.updateLiveBadge(document.getElementById('live'), feed, false); }, 15000);
+})();
+</script>
+</body>
+</html>

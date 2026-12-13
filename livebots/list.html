@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live Bot Map · List</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<style>
+  main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 40px; }
+  .group { margin-bottom: 30px; }
+  .group h2 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin: 0 0 12px; font-weight: 650; }
+  .group h2 .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .group h2 .n { color: var(--muted); font-weight: 500; font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .bot { position: relative; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 14px 18px;
+    background: linear-gradient(180deg, #101a2e, #0c1220); overflow: hidden; }
+  .bot::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); opacity: 0.85; }
+  .bot header { display: flex; align-items: center; gap: 10px; }
+  .bot .ind { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; background: #3a4560; }
+  .bot.pulsing .ind { background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,0.6); animation: livepulse 2s infinite; }
+  .bot.glowing .ind { background: var(--c); box-shadow: 0 0 8px 2px var(--c); }
+  .bot h3 { margin: 0; font-size: 1.02rem; font-weight: 650; }
+  .bot .role { margin: 6px 0 10px; color: #c3cce0; font-size: 0.92rem; min-height: 1.4em; }
+  .bot .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 0.84rem; }
+  .bot .meta b { color: var(--text); font-weight: 500; }
+  .bot .doing { display: inline-block; padding: 0 8px; border-radius: 999px; border: 1px solid rgba(122,162,255,0.35);
+    background: rgba(122,162,255,0.14); color: var(--text); }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  @media (max-width: 720px) { main { padding: 16px 14px 30px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Live Bot Map</h1>
+    <span class="live" id="live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <nav class="nav" aria-label="Views">
+    <a href="./">Dashboard</a>
+    <a href="map.html">Map</a>
+    <a href="list.html" aria-current="page">List</a>
+    <a href="constellation.html">Constellation</a>
+  </nav>
+</header>
+<div class="controls">
+  <input type="search" id="q" placeholder="Search bots, roles, clusters…" aria-label="Search bots" autocomplete="off">
+  <div class="chips" id="chips" role="group" aria-label="Filter by cluster"></div>
+  <label class="legend" style="gap:8px;align-items:center">Sort
+    <select id="sort" aria-label="Sort bots">
+      <option value="recent">Most recent</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+</div>
+<main id="main"><p class="empty">Loading…</p></main>
+<footer class="ticker" aria-label="Live activity ticker">
+  <span class="label">ACTIVITY</span>
+  <div class="track-wrap"><div class="track" id="ticker"></div></div>
+</footer>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const BM = window.BotMap;
+  let feed = null, clusters = {}, query = '', clusterFilter = '', sort = 'recent';
+  const main = document.getElementById('main');
+
+  function renderChips() {
+    const el = document.getElementById('chips');
+    el.innerHTML = feed.clusters.map(function (c) {
+      return '<button type="button" class="chip" data-key="' + BM.esc(c.key) + '" style="--c:' + BM.esc(c.color) +
+        '" aria-pressed="' + (clusterFilter === c.key) + '"><span class="sw"></span>' + BM.esc(c.name) +
+        ' <span class="n">' + c.bot_count + '</span></button>';
+    }).join('');
+    el.querySelectorAll('.chip').forEach(function (btn) {
+      btn.onclick = function () {
+        clusterFilter = clusterFilter === btn.dataset.key ? '' : btn.dataset.key;
+        renderChips(); render();
+      };
+    });
+  }
+
+  function render() {
+    if (!feed) return;
+    const now = Date.now();
+    let shown = 0;
+    const html = feed.clusters.map(function (c) {
+      let bots = feed.bots.filter(function (b) { return b.cluster === c.key && BM.matches(b, query, clusterFilter, clusters); });
+      if (!bots.length) return '';
+      bots = bots.slice().sort(sort === 'name'
+        ? function (a, b) { return a.name.localeCompare(b.name); }
+        : function (a, b) { return (b.last_active_ms || 0) - (a.last_active_ms || 0); });
+      shown += bots.length;
+      return '<section class="group" style="--c:' + BM.esc(c.color) + '"><h2><span class="sw"></span>' + BM.esc(c.name) +
+        ' <span class="n">' + bots.length + (bots.length === 1 ? ' bot' : ' bots') + '</span></h2><div class="grid">' +
+        bots.map(function (b) {
+          const t = BM.tier(b, now);
+          return '<article class="bot ' + t + '"><header><span class="ind" aria-hidden="true"></span><h3>' + BM.esc(b.name) + '</h3></header>' +
+            '<p class="role">' + BM.esc(b.role) + '</p>' +
+            '<div class="meta"><span>Last active <b>' + BM.esc(b.last_active_ms == null ? 'never' : BM.ago(b.last_active_ms, now)) + '</b></span>' +
+            '<span class="doing">' + BM.esc(b.doing) + '</span></div>' +
+            '<div class="meta" style="margin-top:4px"><span>' + BM.esc(BM.formatTime(b.last_active_ms)) + '</span></div></article>';
+        }).join('') + '</div></section>';
+    }).join('');
+    main.innerHTML = shown ? html : '<p class="empty">No bots match your search.</p>';
+  }
+
+  document.getElementById('q').addEventListener('input', function (e) { query = e.target.value.trim(); render(); });
+  document.getElementById('sort').addEventListener('change', function (e) { sort = e.target.value; render(); });
+
+  BM.startPolling({
+    onData: function (f, info) {
+      feed = f; clusters = BM.clusterMap(f);
+      BM.updateLiveBadge(document.getElementById('live'), f, false);
+      if (info.changed || info.initial) {
+        BM.renderStats(document.getElementById('stats'), f);
+        BM.renderTicker(document.getElementById('ticker'), f);
+        renderChips(); render();
+      }
+    },
+    onError: function (e, last) {
+      BM.updateLiveBadge(document.getElementById('live'), last, true);
+      if (!last) main.innerHTML = '<p class="empty">Could not load the live feed. Retrying every minute.</p>';
+    }
+  });
+  setInterval(function () {
+    if (feed) { BM.updateLiveBadge(document.getElementById('live'), feed, false); render(); }
+  }, 30000);
+})();
+</script>
+</body>
+</html>

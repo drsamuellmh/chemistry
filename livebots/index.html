@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live Bot Map · Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Live Bot Map</h1>
+    <span class="sub">Dashboard</span>
+  </div>
+  <nav class="nav" aria-label="Views">
+    <a href="./" aria-current="page">Dashboard</a>
+    <a href="map.html">Map</a>
+    <a href="list.html">List</a>
+    <a href="constellation.html">Constellation</a>
+  </nav>
+  <div class="right">
+    <span class="clock" id="clock" aria-label="Current time in Malaysia"></span>
+    <span class="live" id="live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+  </div>
+</header>
+<main class="dash">
+  <div class="notice" id="notice" hidden></div>
+  <p class="dash-intro" id="intro">Loading the live feed…</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search bots, roles, groups…" aria-label="Search bots" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+  </div>
+  <section class="office" aria-label="Office: one desk per bot">
+    <div class="floor" id="floor"><p class="office-empty">Loading…</p></div>
+    <div class="office-legend" id="legend">At a desk = active in the last hour · walking = idle · as of …</div>
+  </section>
+  <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+  <section class="sums" id="sums" aria-label="Live summaries"></section>
+  <p class="dash-note">Shows only bot names, roles, times and generic activity labels — never message content. Zero-usage feed, refreshed about every minute.</p>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

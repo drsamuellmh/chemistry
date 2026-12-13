@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live Bot Map · Map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .stage { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #0f1830 0%, #080c17 55%, #05070e 100%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas.dragging { cursor: grabbing; }
+  .card { position: absolute; z-index: 6; width: 290px; max-width: calc(100% - 24px); padding: 14px 16px;
+    border-radius: var(--radius); border: 1px solid var(--line); background: rgba(12, 18, 32, 0.95);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5); backdrop-filter: blur(6px); pointer-events: auto; }
+  .card[hidden] { display: none; }
+  .card .k { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.07em; }
+  .card .k .sw { width: 9px; height: 9px; border-radius: 50%; }
+  .card h2 { margin: 4px 0 2px; font-size: 1.1rem; }
+  .card .role { color: #c3cce0; font-size: 0.92rem; margin: 0 0 10px; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 0.88rem; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; }
+  .card .doing { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(122,162,255,0.16);
+    border: 1px solid rgba(122,162,255,0.35); }
+  .card .close { position: absolute; top: 8px; right: 8px; background: none; border: 0; color: var(--muted);
+    font-size: 1.2rem; cursor: pointer; line-height: 1; padding: 4px 6px; }
+  .zoomctl { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+  .zoomctl button { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); cursor: pointer; font-size: 1.1rem; }
+  .hint { position: absolute; left: 14px; bottom: 12px; color: #6f7c96; font-size: 0.78rem; z-index: 3; pointer-events: none; }
+  @media (max-width: 720px) {
+    .card { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Live Bot Map</h1>
+    <span class="live" id="live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <nav class="nav" aria-label="Views">
+    <a href="./">Dashboard</a>
+    <a href="map.html" aria-current="page">Map</a>
+    <a href="list.html">List</a>
+    <a href="constellation.html">Constellation</a>
+  </nav>
+</header>
+<div class="controls">
+  <input type="search" id="q" placeholder="Search bots, roles, clusters…" aria-label="Search bots" autocomplete="off">
+  <div class="chips" id="chips" role="group" aria-label="Filter by cluster"></div>
+  <button class="btn" id="reset" type="button">Reset view</button>
+  <div class="legend" aria-hidden="true">
+    <span><i class="p"></i>Active &lt; 10 min</span>
+    <span><i class="g"></i>Active &lt; 24 h</span>
+    <span><i class="d"></i>Older / idle</span>
+  </div>
+</div>
+<main class="stage" id="stage">
+  <canvas id="map" aria-label="Map of bots grouped by cluster"></canvas>
+  <div class="card" id="card" hidden role="dialog" aria-live="polite"></div>
+  <div class="zoomctl">
+    <button type="button" id="zin" aria-label="Zoom in">+</button>
+    <button type="button" id="zout" aria-label="Zoom out">−</button>
+  </div>
+  <div class="hint">Scroll or pinch to zoom · drag to pan · tap a bot for details</div>
+  <div class="notice" id="notice" hidden></div>
+</main>
+<footer class="ticker" aria-label="Live activity ticker">
+  <span class="label">ACTIVITY</span>
+  <div class="track-wrap"><div class="track" id="ticker"></div></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const BM = window.BotMap;
+  const canvas = document.getElementById('map');
+  const ctx = canvas.getContext('2d');
+  const stage = document.getElementById('stage');
+  const card = document.getElementById('card');
+  const notice = document.getElementById('notice');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // World coordinates (fixed virtual canvas). Layout depends only on cluster keys
+  // and bot ids, so positions are stable across refreshes.
+  const WORLD_W = 1, WORLD_H = 1; // layout is computed in stage pixels; kept for star field bounds
+  let feed = null, clusters = {}, layout = { hubs: {}, nodes: {} };
+  let view = { x: 0, y: 0, scale: 1 }, target = null;
+  let hoverId = null, selectedId = null, pinned = false;
+  let query = '', clusterFilter = '';
+  let dpr = 1, W = 0, H = 0;
+
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  const LABEL_FONT = '-apple-system, "Segoe UI", Calibri, Arial, sans-serif';
+  let labelFontPx = 13;   // bot label size in screen px
+  let hubFontPx = 15;     // hub label size in screen px
+  let unit = 1;           // world units per screen px at the fitted view
+  let showBotLabels = true;
+  let layoutScale = 1;
+  const NODE_R = 18;      // layout radius (constant so positions never depend on activity)
+
+  // Fixed hub slots per cluster count. Chosen by cluster position in clusters.json,
+  // so hubs never move between refreshes. Coordinates are fractions of the canvas.
+  function hubSlots(n) {
+    const cx = 0.5, cy = 0.5;
+    if (n <= 1) return [[0.5, 0.5]];
+    const out = [];
+    if (n === 7) {
+      out.push([0.5, 0.5]);
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 3;
+        out.push([0.5 + Math.cos(a) * 0.345, 0.5 + Math.sin(a) * 0.335]);
+      }
+      return out;
+    }
+    const rx = 0.31, ry = 0.31;
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (n % 2 === 0 ? Math.PI / n : 0) + i * 2 * Math.PI / n;
+      out.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]);
+    }
+    return out;
+  }
+
+  function rectsOverlap(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function circleHitsRect(cx, cy, r, b) {
+    const nx = Math.max(b.x, Math.min(cx, b.x + b.w));
+    const ny = Math.max(b.y, Math.min(cy, b.y + b.h));
+    return Math.hypot(cx - nx, cy - ny) < r;
+  }
+
+  function splitLines(text, maxW) {
+    const words = String(text).split(' ');
+    const lines = []; let line = '';
+    words.forEach(function (w) {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function computeLayout(feed) {
+    const hubs = {}, nodes = {};
+    const mobile = W < 600;
+    labelFontPx = mobile ? 11 : 13;
+    hubFontPx = mobile ? 12 : 15;
+    showBotLabels = !mobile;
+    const fit = fitScale();
+    unit = 1 / fit;
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    const cls = feed.clusters.slice();
+    const slots = hubSlots(cls.length);
+    const hubR = (mobile ? 26 : 40) * unit;
+    cls.forEach(function (c, i) {
+      const hx = slots[i][0] * W, hy = slots[i][1] * H;
+      const away = Math.atan2(slots[i][1] - 0.5, slots[i][0] - 0.5);
+      const hub = { x: hx, y: hy, cluster: c, r: hubR, boxes: [],
+                    away: (cls.length > 1 && Math.hypot(slots[i][0] - 0.5, slots[i][1] - 0.5) > 0.01) ? away : Math.PI / 2 };
+      // hub label box under the hub
+      ctx.font = '650 ' + hubFontPx + 'px ' + LABEL_FONT;
+      const lines = splitLines(c.name, (mobile ? 110 : 190));
+      let wmax = 0; lines.forEach(function (l) { wmax = Math.max(wmax, ctx.measureText(l).width); });
+      const lh = hubFontPx * 1.25;
+      hub.boxes.push({ x: hx - (wmax + 12) / 2, y: hy + hubR + 6, w: wmax + 12, h: lh * lines.length + 4 });
+      hubs[c.key] = hub;
+    });
+    const hubList = Object.keys(hubs).map(function (k) { return hubs[k]; });
+
+    ctx.font = '500 ' + labelFontPx + 'px ' + LABEL_FONT;
+
+    function labelOptions(x, y, r, lw, lh) {
+      return [
+        { side: 'below', box: { x: x - lw / 2, y: y + r + 5, w: lw, h: lh } },
+        { side: 'above', box: { x: x - lw / 2, y: y - r - 5 - lh, w: lw, h: lh } },
+        { side: 'right', box: { x: x + r + 6, y: y - lh / 2, w: lw, h: lh } },
+        { side: 'left', box: { x: x - r - 6 - lw, y: y - lh / 2, w: lw, h: lh } }
+      ];
+    }
+
+    function blocked(box, pad) {
+      pad = pad || 0;
+      const b = { x: box.x - pad, y: box.y - pad, w: box.w + 2 * pad, h: box.h + 2 * pad };
+      if (b.x < 2 || b.x + b.w > W - 2 || b.y < 2 || b.y + b.h > H - 2) return true;
+      for (const h of hubList) {
+        if (circleHitsRect(h.x, h.y, h.r + 6, b)) return true;
+        for (const hb of h.boxes) if (rectsOverlap(b, hb)) return true;
+      }
+      for (const id in nodes) {
+        const n = nodes[id];
+        if (circleHitsRect(n.x, n.y, n.r + 6, b)) return true;
+        if (n.labelBox && rectsOverlap(b, n.labelBox)) return true;
+      }
+      return false;
+    }
+
+    const byCluster = {};
+    feed.bots.forEach(function (b) { (byCluster[b.cluster] = byCluster[b.cluster] || []).push(b); });
+
+    cls.forEach(function (c) {
+      const hub = hubs[c.key];
+      const list = (byCluster[c.key] || []).slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+      list.forEach(function (b) {
+        const r = NODE_R * unit * (mobile ? 0.75 : 1);
+        const lw = showBotLabels ? ctx.measureText(b.name).width + 10 : 0;
+        const lh = labelFontPx * 1.35 + 2;
+        let best = null;
+        for (let ring = 0; ring < 8 && !best; ring++) {
+          const dist = hubR + r + (28 + ring * 34) * unit * (mobile ? 0.8 : 1) + 10;
+          const slotsN = 12 + ring * 6;
+          for (let k = 0; k < slotsN && !best; k++) {
+            const step = Math.ceil(k / 2) * (2 * Math.PI / slotsN) * (k % 2 === 0 ? 1 : -1);
+            const a = hub.away + step;
+            const x = hub.x + Math.cos(a) * dist;
+            const y = hub.y + Math.sin(a) * dist;
+            if (x < r + 2 || x > W - r - 2 || y < r + 2 || y > H - r - 2) continue;
+            let bad = false;
+            for (const h of hubList) {
+              if (Math.hypot(x - h.x, y - h.y) < h.r + r + 18) bad = true;
+              for (const hb of h.boxes) if (circleHitsRect(x, y, r + 6, hb)) bad = true;
+            }
+            for (const id in nodes) {
+              const m = nodes[id];
+              if (Math.hypot(x - m.x, y - m.y) < m.r + r + 16) bad = true;
+              if (m.labelBox && circleHitsRect(x, y, r + 5, m.labelBox)) bad = true;
+            }
+            if (bad) continue;
+            if (!showBotLabels) { best = { x: x, y: y, side: 'below', labelBox: null }; break; }
+            for (const o of labelOptions(x, y, r, lw, lh)) {
+              if (!blocked(o.box, 2)) { best = { x: x, y: y, side: o.side, labelBox: o.box }; break; }
+            }
+          }
+        }
+        if (!best) {
+          const a = hub.away;
+          best = { x: hub.x + Math.cos(a) * (hubR + 80), y: hub.y + Math.sin(a) * (hubR + 80), side: 'below', labelBox: null };
+        }
+        nodes[b.id] = { x: best.x, y: best.y, hub: hub, r: r, side: best.side, labelBox: best.labelBox };
+      });
+    });
+    // Fit everything (nodes, hubs, labels) into the stage with a small margin.
+    const boxes = [];
+    hubList.forEach(function (h) {
+      boxes.push({ x: h.x - h.r, y: h.y - h.r, w: 2 * h.r, h: 2 * h.r });
+      h.boxes.forEach(function (b) { boxes.push(b); });
+    });
+    for (const id in nodes) {
+      const n = nodes[id];
+      boxes.push({ x: n.x - n.r, y: n.y - n.r, w: 2 * n.r, h: 2 * n.r });
+      if (n.labelBox) boxes.push(n.labelBox);
+    }
+    if (boxes.length) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      boxes.forEach(function (b) {
+        minX = Math.min(minX, b.x); minY = Math.min(minY, b.y);
+        maxX = Math.max(maxX, b.x + b.w); maxY = Math.max(maxY, b.y + b.h);
+      });
+      const m = mobile ? 8 : 18;
+      const k = Math.min(1, (W - 2 * m) / (maxX - minX), (H - 2 * m) / (maxY - minY));
+      const bcx = (minX + maxX) / 2, bcy = (minY + maxY) / 2;
+      const tx = function (x) { return W / 2 + (x - bcx) * k; };
+      const ty = function (y) { return H / 2 + (y - bcy) * k; };
+      const tb = function (b) { return { x: tx(b.x), y: ty(b.y), w: b.w * k, h: b.h * k }; };
+      hubList.forEach(function (h) { h.x = tx(h.x); h.y = ty(h.y); h.r *= k; h.boxes = h.boxes.map(tb); });
+      for (const id in nodes) {
+        const n = nodes[id];
+        n.x = tx(n.x); n.y = ty(n.y); n.r *= k;
+        if (n.labelBox) n.labelBox = tb(n.labelBox);
+      }
+      layoutScale = k;
+    }
+    ctx.restore();
+    return { hubs: hubs, nodes: nodes };
+  }
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  }
+
+  function fitScale() { return 1; }
+
+  function resetView(animate) {
+    setView({ scale: 1, x: 0, y: 0 }, animate);
+  }
+
+  function setView(v, animate) {
+    if (animate && !reduced) target = v; else { view = v; target = null; }
+  }
+
+  function worldToScreen(p) { return { x: p.x * view.scale + view.x, y: p.y * view.scale + view.y }; }
+  function screenToWorld(x, y) { return { x: (x - view.x) / view.scale, y: (y - view.y) / view.scale }; }
+
+  function nodeRadius(bot) {
+    return 13 + Math.min(9, Math.sqrt(bot.activity_24h || 0) * 2.2);
+  }
+
+  function isMatch(bot) { return BM.matches(bot, query, clusterFilter, clusters); }
+  function filtering() { return !!(query || clusterFilter); }
+
+  function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  function drawBackground() {
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // subtle star field fixed to world
+    ctx.fillStyle = 'rgba(160,180,230,0.18)';
+    for (let i = 0; i < 140; i++) {
+      const p = worldToScreen({ x: (hash('sx' + i) % 10000) / 10000 * W, y: (hash('sy' + i) % 10000) / 10000 * H });
+      const r = 0.6 + (hash('sr' + i) % 10) / 12;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function draw(now) {
+    if (target) {
+      const k = 0.12;
+      view.x += (target.x - view.x) * k; view.y += (target.y - view.y) * k;
+      view.scale += (target.scale - view.scale) * k;
+      if (Math.abs(target.x - view.x) < 0.3 && Math.abs(target.y - view.y) < 0.3 && Math.abs(target.scale - view.scale) < 0.001) {
+        view = target; target = null;
+      }
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!feed) return;
+    drawBackground();
+    const s = view.scale;
+    const filt = filtering();
+
+    // spokes + hubs
+    feed.bots.forEach(function (b) {
+      const n = layout.nodes[b.id]; if (!n) return;
+      const c = clusters[b.cluster] || { color: '#90a4ae' };
+      const a = worldToScreen(n), h = worldToScreen(n.hub);
+      const dim = filt && !isMatch(b);
+      ctx.strokeStyle = hexA(c.color, dim ? 0.05 : 0.22);
+      ctx.lineWidth = 1 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(h.x * dpr, h.y * dpr);
+      const mx = (h.x + a.x) / 2, my = (h.y + a.y) / 2 + 10 * s;
+      ctx.quadraticCurveTo(mx * dpr, my * dpr, a.x * dpr, a.y * dpr);
+      ctx.stroke();
+    });
+
+    feed.clusters.forEach(function (c) {
+      const hub = layout.hubs[c.key]; if (!hub) return;
+      const p = worldToScreen(hub);
+      const dim = clusterFilter && clusterFilter !== c.key;
+      const R = hub.r * s;
+      const g = ctx.createRadialGradient(p.x * dpr, p.y * dpr, 0, p.x * dpr, p.y * dpr, R * 2.2 * dpr / s * s);
+      g.addColorStop(0, hexA(c.color, dim ? 0.08 : 0.32));
+      g.addColorStop(1, hexA(c.color, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, R * 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = dim ? 'rgba(20,28,46,0.9)' : '#0d1426';
+      ctx.strokeStyle = hexA(c.color, dim ? 0.25 : 0.9);
+      ctx.lineWidth = 2 * dpr;
+      ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // count inside hub
+      ctx.fillStyle = dim ? 'rgba(232,237,247,0.35)' : '#e8edf7';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '650 ' + (Math.max(12, (hub.r / unit) * 0.5 * s) * dpr) + 'px ' + LABEL_FONT;
+      ctx.fillText(String(c.bot_count), p.x * dpr, p.y * dpr);
+      // hub label below the hub circle (fixed screen size)
+      const lfs = Math.max(10.5, hubFontPx * Math.min(1.25, Math.max(0.85, s)));
+      ctx.font = '650 ' + (lfs * dpr) + 'px ' + LABEL_FONT;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const lines = splitLines(c.name, (W < 600 ? 110 : 190) * dpr);
+      let ly = (p.y + R + 6 * s) * dpr;
+      lines.forEach(function (l) {
+        const tw = ctx.measureText(l).width;
+        ctx.fillStyle = 'rgba(7,11,20,0.78)';
+        roundRect(p.x * dpr - tw / 2 - 6 * dpr, ly - 2 * dpr, tw + 12 * dpr, lfs * 1.3 * dpr, 5 * dpr);
+        ctx.fill();
+        ctx.fillStyle = dim ? 'rgba(232,237,247,0.35)' : c.color;
+        ctx.fillText(l, p.x * dpr, ly);
+        ly += lfs * 1.25 * dpr;
+      });
+    });
+
+    // bots
+    feed.bots.forEach(function (b) {
+      const n = layout.nodes[b.id]; if (!n) return;
+      const c = clusters[b.cluster] || { color: '#90a4ae' };
+      const p = worldToScreen(n);
+      const t = BM.tier(b, now);
+      const dimmed = filt && !isMatch(b);
+      let r = n.r * s * (nodeRadius(b) / NODE_R);
+      let alpha = dimmed ? 0.18 : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (t === 'pulsing') {
+        const ph = reduced ? 0.5 : (Math.sin(now / 450) + 1) / 2;
+        ctx.fillStyle = hexA(c.color, 0.18 + 0.22 * ph);
+        ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, r * (1.9 + 0.6 * ph), 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'glowing') {
+        const g = ctx.createRadialGradient(p.x * dpr, p.y * dpr, r * 0.6, p.x * dpr, p.y * dpr, r * 2.4);
+        g.addColorStop(0, hexA(c.color, 0.45)); g.addColorStop(1, hexA(c.color, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, r * 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, r, 0, Math.PI * 2);
+      if (t === 'dim') { ctx.fillStyle = '#1a2338'; ctx.fill(); ctx.strokeStyle = hexA(c.color, 0.55); }
+      else { ctx.fillStyle = c.color; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; }
+      ctx.lineWidth = (b.id === selectedId || b.id === hoverId ? 3 : 1.5) * dpr;
+      ctx.stroke();
+      if (filt && !dimmed) {
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2 * dpr;
+        ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, r + 5 * s, 0, Math.PI * 2); ctx.stroke();
+      }
+      // labels: fixed screen size, placed on the side chosen by the layout
+      if (showBotLabels || b.id === hoverId || b.id === selectedId) {
+        const lfs = labelFontPx;
+        ctx.font = '500 ' + (lfs * dpr) + 'px ' + LABEL_FONT;
+        ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+        const label = b.name;
+        const tw = ctx.measureText(label).width;
+        const lh = lfs * 1.35 * dpr;
+        const gap = 5 * Math.max(0.8, s);
+        let lx = p.x * dpr, ly = (p.y + r + gap) * dpr;
+        if (n.side === 'above') { ly = (p.y - r - gap) * dpr - lh; }
+        else if (n.side === 'right') { lx = (p.x + r + gap + 1) * dpr + tw / 2 + 5 * dpr; ly = p.y * dpr - lh / 2; }
+        else if (n.side === 'left') { lx = (p.x - r - gap - 1) * dpr - tw / 2 - 5 * dpr; ly = p.y * dpr - lh / 2; }
+        ctx.fillStyle = 'rgba(7,11,20,0.72)';
+        roundRect(lx - tw / 2 - 5 * dpr, ly, tw + 10 * dpr, lh, 4 * dpr);
+        ctx.fill();
+        ctx.fillStyle = t === 'dim' ? '#b3bdd1' : '#f2f5fb';
+        ctx.fillText(label, lx, ly + (lh - lfs * dpr) / 2);
+      }
+      ctx.restore();
+    });
+  }
+
+  function wrapText(text, x, y, maxW, lh) {
+    const words = String(text).split(' ');
+    const lines = []; let line = '';
+    words.forEach(function (w) {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+    });
+    if (line) lines.push(line);
+    const startY = y - ((lines.length - 1) * lh) / 2;
+    lines.forEach(function (l, i) { ctx.fillText(l, x, startY + i * lh); });
+  }
+
+  function loop() {
+    draw(Date.now());
+    if (!reduced || target) requestAnimationFrame(loop);
+    else setTimeout(loop, 1000);
+  }
+
+  function hitTest(sx, sy) {
+    if (!feed) return null;
+    let best = null, bestD = Infinity;
+    feed.bots.forEach(function (b) {
+      const n = layout.nodes[b.id]; if (!n) return;
+      const p = worldToScreen(n);
+      const d = Math.hypot(p.x - sx, p.y - sy);
+      const r = Math.max(14, n.r * view.scale + 6);
+      if (d <= r && d < bestD) { best = b; bestD = d; }
+    });
+    return best;
+  }
+
+  function showCard(bot, sx, sy) {
+    if (!bot) { card.hidden = true; return; }
+    const c = clusters[bot.cluster] || { name: 'Other / unsorted', color: '#90a4ae' };
+    const t = BM.tier(bot, Date.now());
+    const status = t === 'pulsing' ? 'Active in the last 10 min' : t === 'glowing' ? 'Active in the last 24 h' : 'Quiet';
+    card.innerHTML =
+      '<button class="close" type="button" aria-label="Close">×</button>' +
+      '<div class="k"><span class="sw" style="background:' + BM.esc(c.color) + '"></span>' + BM.esc(c.name) + '</div>' +
+      '<h2>' + BM.esc(bot.name) + '</h2>' +
+      '<p class="role">' + BM.esc(bot.role) + '</p>' +
+      '<dl>' +
+      '<dt>Last active</dt><dd>' + BM.esc(BM.formatTime(bot.last_active_ms)) +
+      (bot.last_active_ms != null ? ' <span style="color:var(--muted)">(' + BM.esc(BM.ago(bot.last_active_ms)) + ')</span>' : '') + '</dd>' +
+      '<dt>Doing now</dt><dd><span class="doing">' + BM.esc(bot.doing) + '</span></dd>' +
+      '<dt>Status</dt><dd>' + BM.esc(status) + '</dd>' +
+      '</dl>';
+    card.hidden = false;
+    card.querySelector('.close').onclick = function () { pinned = false; selectedId = null; card.hidden = true; };
+    if (window.innerWidth > 720) {
+      const cw = card.offsetWidth, ch = card.offsetHeight;
+      let x = sx + 18, y = sy + 18;
+      if (x + cw > W - 8) x = sx - cw - 18;
+      if (y + ch > H - 8) y = sy - ch - 18;
+      card.style.left = Math.max(8, x) + 'px';
+      card.style.top = Math.max(8, y) + 'px';
+    }
+  }
+
+  function zoomTo(points, animate, pad) {
+    if (!points.length) return;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    points.forEach(function (p) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); });
+    pad = pad || 160;
+    const bw = Math.max(200, maxX - minX + pad * 2), bh = Math.max(200, maxY - minY + pad * 2);
+    const s = Math.min(W / bw, H / bh, fitScale() * 3.2);
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    setView({ scale: s, x: W / 2 - cx * s, y: H / 2 - cy * s }, animate);
+  }
+
+  function applyFilterZoom() {
+    if (!feed) return;
+    if (!filtering()) { resetView(true); return; }
+    const pts = [];
+    feed.bots.forEach(function (b) { if (isMatch(b) && layout.nodes[b.id]) pts.push(layout.nodes[b.id]); });
+    if (clusterFilter && layout.hubs[clusterFilter]) pts.push(layout.hubs[clusterFilter]);
+    zoomTo(pts, true, 140);
+  }
+
+  function renderChips() {
+    const el = document.getElementById('chips');
+    if (!feed) return;
+    el.innerHTML = feed.clusters.map(function (c) {
+      return '<button type="button" class="chip" data-key="' + BM.esc(c.key) + '" style="--c:' + BM.esc(c.color) +
+        '" aria-pressed="' + (clusterFilter === c.key) + '"><span class="sw"></span>' + BM.esc(c.name) +
+        ' <span class="n">' + c.bot_count + '</span></button>';
+    }).join('');
+    el.querySelectorAll('.chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        clusterFilter = clusterFilter === btn.dataset.key ? '' : btn.dataset.key;
+        renderChips(); applyFilterZoom();
+      });
+    });
+  }
+
+  // pointer interactions
+  let drag = null, moved = false;
+  const pointers = new Map();
+  let pinchDist = 0;
+  canvas.addEventListener('pointerdown', function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) { drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; moved = false; canvas.classList.add('dragging'); }
+    if (pointers.size === 2) {
+      const p = Array.from(pointers.values());
+      pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    }
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    const rect = canvas.getBoundingClientRect();
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const p = Array.from(pointers.values());
+      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      if (pinchDist) {
+        const cx = (p[0].x + p[1].x) / 2 - rect.left, cy = (p[0].y + p[1].y) / 2 - rect.top;
+        zoomAt(cx, cy, d / pinchDist);
+      }
+      pinchDist = d; moved = true; return;
+    }
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.hypot(dx, dy) > 4) moved = true;
+      target = null;
+      view.x = drag.vx + dx; view.y = drag.vy + dy;
+      return;
+    }
+    if (e.pointerType === 'mouse') {
+      const b = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      hoverId = b ? b.id : null;
+      canvas.style.cursor = b ? 'pointer' : 'grab';
+      if (!pinned) showCard(b, e.clientX - rect.left, e.clientY - rect.top);
+    }
+  });
+  function endPointer(e) {
+    const rect = canvas.getBoundingClientRect();
+    pointers.delete(e.pointerId);
+    canvas.classList.remove('dragging');
+    if (drag && !moved) {
+      const b = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      if (b) { pinned = true; selectedId = b.id; showCard(b, e.clientX - rect.left, e.clientY - rect.top); }
+      else { pinned = false; selectedId = null; card.hidden = true; }
+    }
+    if (pointers.size === 0) drag = null;
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', function (e) { pointers.delete(e.pointerId); drag = null; });
+  canvas.addEventListener('pointerleave', function () { hoverId = null; if (!pinned) card.hidden = true; });
+
+  function zoomAt(sx, sy, factor) {
+    const ns = Math.max(fitScale() * 0.5, Math.min(fitScale() * 6, view.scale * factor));
+    const w = screenToWorld(sx, sy);
+    target = null;
+    view.scale = ns; view.x = sx - w.x * ns; view.y = sy - w.y * ns;
+  }
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * 0.0015));
+  }, { passive: false });
+  document.getElementById('zin').onclick = function () { zoomAt(W / 2, H / 2, 1.3); };
+  document.getElementById('zout').onclick = function () { zoomAt(W / 2, H / 2, 1 / 1.3); };
+  document.getElementById('reset').onclick = function () {
+    query = ''; clusterFilter = ''; document.getElementById('q').value = '';
+    pinned = false; selectedId = null; card.hidden = true;
+    renderChips(); resetView(true);
+  };
+
+  let qTimer = null;
+  document.getElementById('q').addEventListener('input', function (e) {
+    query = e.target.value.trim();
+    clearTimeout(qTimer);
+    qTimer = setTimeout(applyFilterZoom, 250);
+  });
+
+  window.addEventListener('resize', function () {
+    resize();
+    if (feed) layout = computeLayout(feed);
+    resetView(false);
+  });
+
+  function onData(f, info) {
+    notice.hidden = true;
+    feed = f;
+    clusters = BM.clusterMap(f);
+    BM.updateLiveBadge(document.getElementById('live'), f, false);
+    if (info.changed || info.initial) {
+      layout = computeLayout(f);
+      BM.renderStats(document.getElementById('stats'), f);
+      BM.renderTicker(document.getElementById('ticker'), f);
+      renderChips();
+      if (selectedId) {
+        const b = f.bots.find(function (x) { return x.id === selectedId; });
+        if (b && pinned) { const p = worldToScreen(layout.nodes[b.id]); showCard(b, p.x, p.y); }
+      }
+      if (info.initial) resetView(false);
+    }
+  }
+  function onError(e, last) {
+    BM.updateLiveBadge(document.getElementById('live'), last, true);
+    if (!last) { notice.hidden = false; notice.textContent = 'Could not load the live feed. Retrying every minute.'; }
+  }
+
+  resize();
+  resetView(false);
+  loop();
+  BM.startPolling({ onData: onData, onError: onError });
+  setInterval(function () { if (feed) BM.updateLiveBadge(document.getElementById('live'), feed, false); }, 15000);
+})();
+</script>
+</body>
+</html>
